@@ -417,6 +417,56 @@ test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses 
   assert.equal(result.earthSpanRefusedCount, 1);
 });
 
+test('return cell with only through-sun converged branches reports stall', async () => {
+  const modules = await loadModules();
+  const body = modules.byDesignation.get('99942');
+  assert.ok(body, 'Apophis should exist in fixture');
+  const muKm3S2 = 1.32712440018e11;
+  const atApoapsis = lowPerihelionEllipseState(Math.PI);
+  const afterPerihelion = lowPerihelionEllipseState(Math.PI / 2);
+  const result = modules.computeReturnPorkchopGrid(
+    body.elements,
+    {
+      depStartJD: modules.J2000_TDB_JULIAN_DATE,
+      depEndJD: modules.J2000_TDB_JULIAN_DATE,
+      tofMinDays: 200,
+      tofMaxDays: 200,
+      nDep: 1,
+      nTof: 1,
+    },
+    0,
+    {
+      getEarthStateAtTdbSeconds: (tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: afterPerihelion.positionKm[0] * 1000, y: afterPerihelion.positionKm[1] * 1000, z: 0 },
+        velocityMps: { x: 0, y: 0, z: 0 },
+      }),
+      propagateTargetStateAtTdbSeconds: (_elements, tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: atApoapsis.positionKm[0] * 1000, y: atApoapsis.positionKm[1] * 1000, z: 0 },
+        velocityMps: { x: atApoapsis.velocityKmps[0] * 1000, y: atApoapsis.velocityKmps[1] * 1000, z: 0 },
+      }),
+      solveLambert: () => ({
+        M: 0,
+        branches: [
+          { branch: 'left', converged: true, x: -0.2, v1: atApoapsis.velocityKmps, v2: [0, 0, 0] },
+          { branch: 'right', converged: true, x: 0.2, v1: atApoapsis.velocityKmps, v2: [0, 0, 0] },
+        ],
+      }),
+    },
+    1_000 * secondsPerDay,
+  );
+
+  const [cell] = result.cells;
+  assert.equal(cell.status, 'stall');
+  assert.equal(cell.selectedBranch, null);
+  assert.equal(cell.branches.length, 2);
+  assert.ok(cell.branches.every((branch) => branch.converged));
+  assert.ok(cell.branches.every((branch) => branch.refusalReason === 'through-sun'));
+});
+
 test('return selection uses asteroid-departure speed, excludes flags, ties to M=0, and pairs support at departure', async () => {
   const modules = await loadModules();
   const selected = modules.selectReturnBranch([

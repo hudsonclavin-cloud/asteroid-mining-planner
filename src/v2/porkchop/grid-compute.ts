@@ -470,15 +470,16 @@ export function computeReturnPorkchopGrid(
         M,
         gridParams.supportBoundary,
       );
+      const selectedBranch = selectReturnBranch(branches);
       cells[cellIndex] = {
         depJD,
         tofDays,
-        status: branches.some((branch) => branch.converged) ? 'ok' : 'stall',
+        status: selectedBranch === null ? 'stall' : 'ok',
         M,
         asteroidDepartureTdbSeconds,
         earthArrivalTdbSeconds,
         branches,
-        selectedBranch: selectReturnBranch(branches),
+        selectedBranch,
       };
       cellIndex += 1;
     }
