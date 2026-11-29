@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-11-28 from command output on branch `s20-burn`; `origin/main` was `d0f1fc8` (PR #24, Front B). Front B was merged on 2026-11-27 BEFORE its four-lens audit (DEC-20-9); nothing deployed (`docs/` unchanged). The audit runs on main next, and Front B does not deploy until it passes. This STATUS commit is the last commit on its branch.**
+> **Refreshed 2026-11-28 from command output on branch `s20-front-b-fix`; `origin/main` was `bc65f08`. Front B's audit fixes and its kernel oracle are on this branch; a short re-audit runs before Front B deploys with Fronts C and D. This STATUS commit is the last commit on its branch.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -34,12 +34,12 @@ npm run verify ; npm --prefix mcp test
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `d0f1fc8` | `d0f1fc8 Merge pull request #24 from hudsonclavin-cloud/s20-front-b` |
-| This record | branch `s20-burn` | From `d0f1fc8`: TRADEMARKS.md, CITATION.cff, mutation-survivor tests, Slice 21-30 pre-research packs; this STATUS commit last |
+| origin/main before this record | `bc65f08` | `bc65f08 Merge pull request #25 from hudsonclavin-cloud/s20-burn` |
+| This record | branch `s20-front-b-fix` | From `bc65f08`: X1-X5 fixes and kernel oracle, SLICE_20 §9.9 hand-committed by Hudson, this STATUS commit last |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
 **Merged since the prior record (`origin/main` was `0d31cda`), oldest first:** `75606da` PR #13 long-run research · `f6ba35d` PR #14 long-run 2 · `f066cc1` PR #15 Front A text sweep · `34716d0` PR #1 K2 momentum bank · `35e63d6` PR #16 mcp-config · `ebc045a` Front A tail (B1, B3, B4, B6, B7) · `c1d88a7` PR #17 NHATS research · `d05fac2` PR #18 MCP scope · `da27cb5` Slice 20 §9 rulings · `cf94d88` PR #19 s20-a-cache (MCP fix, CI mcp job, DEC-20-15 cache; contains `87631ae`, `b3b0f0e`, `69eea08`, `75867c0`) · `b25a37b` PR #20 s20-close-a (SLICE_20 §9.7, STATUS refresh) · `69ccc06` PR #21 overnight research runs 1 and 2 (research only; merged without a STATUS commit) · `4f97cac` PR #22 s20-b0 Front B entry gate (research only; merged without a STATUS commit).
-**Open work not on main:** branch `s20-burn` (chores and groundwork). Front B audit pending on main; then Fronts C and D.
+**Open work not on main:** branch `s20-front-b-fix` (Front B audit fixes). Next: re-audit, then Fronts C and D.
 **Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles live since `cf94d88` (checked 2026-11-19): `aboutV2-DL_Fcx9X.js`, `compareV2-Cdr7Y37T.js`, `porkchopV2-CU68GLWB.js`, `solarSystemV2-DMCzKWJd.js`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages): 1,167,454 bytes.
 Solar-system ephemeris window 2026-11-01..2027-03-31 TDB; refresh due before 2027-03-31 (S20_00)
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
