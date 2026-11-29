@@ -10,8 +10,10 @@ import {
   type PorkchopEphemerisDependencies,
   type PorkchopGridParams,
   type PorkchopReturnBranch,
+  type PorkchopReturnBodyMetadata,
   type PorkchopReturnCell,
   type PorkchopReturnGridParams,
+  type PorkchopReturnGridMetadata,
 } from './grid-compute.js';
 
 export type PorkchopWorkerDirection = 'outbound' | 'return';
@@ -37,6 +39,7 @@ interface PorkchopWorkerReturnComputeMessage {
   readonly bodyElements: AsteroidOrbitalElements;
   readonly gridParams: PorkchopReturnGridParams;
   readonly M: number;
+  readonly bodyMetadata?: PorkchopReturnBodyMetadata;
 }
 
 export type PorkchopWorkerComputeMessage =
@@ -85,6 +88,7 @@ export interface PorkchopWorkerReturnGridResultMessage {
   readonly M: number;
   readonly cells: readonly PorkchopWorkerReturnCell[];
   readonly earthSpanRefusedCount: number;
+  readonly metadata: PorkchopReturnGridMetadata;
   readonly compute_ms: number;
 }
 
@@ -157,6 +161,7 @@ function stripReturnBranch(branch: PorkchopReturnBranch): PorkchopWorkerReturnBr
     ...(branch.refusalReason === undefined ? {} : { refusalReason: branch.refusalReason }),
     elementProvenance: branch.elementProvenance,
     tier: branch.tier,
+    notSupplied: branch.notSupplied,
     support: branch.support,
     notEvaluated: branch.notEvaluated,
   };
@@ -256,6 +261,7 @@ export function installPorkchopWorker(
       message.M,
       depsForGrid,
       earthStateSeries[earthStateSeries.length - 1].tdbSeconds,
+      message.bodyMetadata,
     );
     scope.postMessage({
       type: 'grid-result',
@@ -264,6 +270,7 @@ export function installPorkchopWorker(
       M: message.M,
       cells: result.cells.map(stripReturnCell),
       earthSpanRefusedCount: result.earthSpanRefusedCount,
+      metadata: result.metadata,
       compute_ms: result.compute_ms,
     });
   });

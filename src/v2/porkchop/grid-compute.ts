@@ -1,5 +1,6 @@
 import type { AsteroidOrbitalElements } from '../core/constants/asteroids.js';
 import type { CanonicalState } from '../core/types.js';
+import { FRAME_HELIO_J2000_ICRF } from '../core/frames/ids.js';
 import { GM_SUN_M3_S2 } from '../core/propagators/keplerian.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../core/units.js';
 import { dlaDegFromVInf } from '../core/lambert/dla.js';
@@ -65,6 +66,31 @@ export interface PorkchopReturnGridParams extends PorkchopGridParams {
 
 export type PorkchopReturnCellStatus = 'ok' | 'no_solution' | 'stall' | 'earth-span';
 
+export interface PorkchopReturnBodyMetadata {
+  readonly elementProvenance?: string;
+  readonly tier?: string;
+}
+
+export interface PorkchopReturnGridMetadata {
+  readonly units: {
+    readonly velocities: 'km/s';
+    readonly vInf: 'km/s';
+    readonly C3: 'km^2/s^2';
+    readonly epochs: 'TDB seconds';
+  };
+  readonly vectorFrame: typeof FRAME_HELIO_J2000_ICRF;
+}
+
+export const RETURN_GRID_METADATA: PorkchopReturnGridMetadata = {
+  units: {
+    velocities: 'km/s',
+    vInf: 'km/s',
+    C3: 'km^2/s^2',
+    epochs: 'TDB seconds',
+  },
+  vectorFrame: FRAME_HELIO_J2000_ICRF,
+};
+
 export interface PorkchopReturnBranch {
   readonly branch: 'single' | 'left' | 'right';
   readonly converged: boolean;
@@ -83,6 +109,7 @@ export interface PorkchopReturnBranch {
   readonly refusalReason?: SunArcAssessment['refusalReason'];
   readonly elementProvenance: string | null;
   readonly tier: string | null;
+  readonly notSupplied: readonly ('elementProvenance' | 'tier')[];
   readonly support: boolean | null;
   readonly notEvaluated: {
     readonly bPlane: null;
@@ -110,6 +137,7 @@ export interface PorkchopReturnCell {
 export interface PorkchopReturnGridResult {
   readonly cells: readonly PorkchopReturnCell[];
   readonly earthSpanRefusedCount: number;
+  readonly metadata: PorkchopReturnGridMetadata;
   readonly compute_ms: number;
 }
 
@@ -241,6 +269,15 @@ function notEvaluatedReturnFields(): PorkchopReturnBranch['notEvaluated'] {
   };
 }
 
+function notSuppliedReturnMetadata(
+  bodyMetadata: PorkchopReturnBodyMetadata | undefined,
+): readonly ('elementProvenance' | 'tier')[] {
+  return [
+    ...(bodyMetadata?.elementProvenance === undefined ? ['elementProvenance' as const] : []),
+    ...(bodyMetadata?.tier === undefined ? ['tier' as const] : []),
+  ];
+}
+
 function mapReturnBranches(
   result: MultiRevResult,
   asteroidPositionKm: Vec3Km,
@@ -253,7 +290,9 @@ function mapReturnBranches(
   muKm3S2: number,
   M: number,
   supportBoundary: SupportBoundary | undefined,
+  bodyMetadata: PorkchopReturnBodyMetadata | undefined,
 ): readonly PorkchopReturnBranch[] {
+  const notSupplied = notSuppliedReturnMetadata(bodyMetadata);
   return result.branches.map((branch) => {
     const vInfEX = branch.v2[0] - earthVelocityKmps[0];
     const vInfEY = branch.v2[1] - earthVelocityKmps[1];
@@ -290,8 +329,9 @@ function mapReturnBranches(
       muKm3S2,
       arrivalDeclinationDeg: arrivalDeclinationDeg(vInfE),
       ...(sunArc?.refusalReason === undefined ? {} : { refusalReason: sunArc.refusalReason }),
-      elementProvenance: null,
-      tier: null,
+      elementProvenance: bodyMetadata?.elementProvenance ?? null,
+      tier: bodyMetadata?.tier ?? null,
+      notSupplied,
       support: isReturnDepartureUnsupported(asteroidDepartureJd, supportBoundary),
       notEvaluated: notEvaluatedReturnFields(),
     };
@@ -394,6 +434,7 @@ export function computeReturnPorkchopGrid(
   M: number,
   deps: PorkchopEphemerisDependencies,
   earthMaxTdbSeconds: number,
+  bodyMetadata?: PorkchopReturnBodyMetadata,
 ): PorkchopReturnGridResult {
   const solveLambert = deps.solveLambert ?? lambertMultiRev;
   const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
@@ -473,6 +514,7 @@ export function computeReturnPorkchopGrid(
         MU_SUN_KM3_S2,
         M,
         gridParams.supportBoundary,
+        bodyMetadata,
       );
       const selectedBranch = selectReturnBranch(branches);
       cells[cellIndex] = {
@@ -493,6 +535,7 @@ export function computeReturnPorkchopGrid(
   return {
     cells,
     earthSpanRefusedCount,
+    metadata: RETURN_GRID_METADATA,
     compute_ms:
       typeof startedAtMs === 'number' && typeof endedAtMs === 'number'
         ? endedAtMs - startedAtMs

@@ -507,6 +507,9 @@ test('return cell with only through-sun converged branches reports stall', async
   assert.equal(cell.branches.length, 2);
   assert.ok(cell.branches.every((branch) => branch.converged));
   assert.ok(cell.branches.every((branch) => branch.refusalReason === 'through-sun'));
+  assert.equal(cell.branches[0].elementProvenance, null);
+  assert.equal(cell.branches[0].tier, null);
+  assert.deepEqual(cell.branches[0].notSupplied, ['elementProvenance', 'tier']);
 });
 
 test('return branch values preserve arrival C3, declination, null not-evaluated fields, and M', async () => {
@@ -539,10 +542,14 @@ test('return branch values preserve arrival C3, declination, null not-evaluated 
       }),
       solveLambert: () => ({
         M: 2,
-        branches: [{ branch: 'single', converged: true, x: 0, v1: [10, 20, 30], v2: [4, 5, 12] }],
+        branches: [
+          { branch: 'single', converged: true, x: 0, v1: [10, 20, 30], v2: [4, 5, 12] },
+          { branch: 'left', converged: true, x: -0.2, v1: [11, 21, 31], v2: [5, 6, 13] },
+        ],
       }),
     },
     1_000 * secondsPerDay,
+    { elementProvenance: 'MPC orbit solution v3', tier: 'L1' },
   );
 
   const branch = result.cells[0].branches[0];
@@ -550,6 +557,18 @@ test('return branch values preserve arrival C3, declination, null not-evaluated 
   assert.equal(branch.arrivalC3, 185);
   assert.ok(branch.arrivalDeclinationDeg > 0);
   assert.equal(branch.notEvaluated.bPlane, null);
+  assert.deepEqual(result.metadata, {
+    units: {
+      velocities: 'km/s',
+      vInf: 'km/s',
+      C3: 'km^2/s^2',
+      epochs: 'TDB seconds',
+    },
+    vectorFrame: 'FRAME_HELIO_J2000_ICRF',
+  });
+  assert.ok(result.cells[0].branches.every((candidate) => candidate.elementProvenance === 'MPC orbit solution v3'));
+  assert.ok(result.cells[0].branches.every((candidate) => candidate.tier === 'L1'));
+  assert.ok(result.cells[0].branches.every((candidate) => candidate.notSupplied.length === 0));
 });
 
 test('outbound DLA uses the nonzero heliocentric v-infinity z component', async () => {
@@ -1008,8 +1027,9 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
   };
 
   modules.installPorkchopWorker(fakeScope, {
-    computeReturnGrid: (_bodyElements, _gridParams, _M, deps, earthMaxTdbSeconds) => {
+    computeReturnGrid: (_bodyElements, _gridParams, _M, deps, earthMaxTdbSeconds, bodyMetadata) => {
       assert.equal(earthMaxTdbSeconds, 0);
+      assert.deepEqual(bodyMetadata, { elementProvenance: 'test-elements', tier: 'L2' });
       assert.deepEqual(deps.getEarthStateAtTdbSeconds(0), {
         frame: 'FRAME_HELIO_J2000_ICRF',
         tdbSeconds: 0,
@@ -1018,6 +1038,15 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
       });
       return {
         earthSpanRefusedCount: 1,
+        metadata: {
+          units: {
+            velocities: 'km/s',
+            vInf: 'km/s',
+            C3: 'km^2/s^2',
+            epochs: 'TDB seconds',
+          },
+          vectorFrame: 'FRAME_HELIO_J2000_ICRF',
+        },
         compute_ms: 7.5,
         cells: [
           {
@@ -1046,6 +1075,7 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
                 refusalReason: 'through-sun',
                 elementProvenance: null,
                 tier: null,
+                notSupplied: ['elementProvenance', 'tier'],
                 support: false,
                 notEvaluated: {
                   bPlane: null,
@@ -1099,6 +1129,7 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
         nTof: 1,
       },
       M: 0,
+      bodyMetadata: { elementProvenance: 'test-elements', tier: 'L2' },
     },
   });
 
@@ -1108,6 +1139,15 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
     bodyId: 'asteroid-99942',
     M: 0,
     earthSpanRefusedCount: 1,
+    metadata: {
+      units: {
+        velocities: 'km/s',
+        vInf: 'km/s',
+        C3: 'km^2/s^2',
+        epochs: 'TDB seconds',
+      },
+      vectorFrame: 'FRAME_HELIO_J2000_ICRF',
+    },
     compute_ms: 7.5,
     cells: [
       {
@@ -1136,6 +1176,7 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
             refusalReason: 'through-sun',
             elementProvenance: null,
             tier: null,
+            notSupplied: ['elementProvenance', 'tier'],
             support: false,
             notEvaluated: {
               bPlane: null,

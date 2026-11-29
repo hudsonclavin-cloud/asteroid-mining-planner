@@ -1,7 +1,5 @@
 import { BODY_CONSTANTS } from '../core/constants/bodies.js';
-import { GM_EARTH_M3_S2 } from '../core/constants/physical.js';
-
-export const EARTH_MU_KM3_PER_S2 = GM_EARTH_M3_S2 / 1_000_000_000;
+import { EARTH_MU_KM3_PER_S2 } from './delta-v.js';
 export const NHATS_ENTRY_ALTITUDE_KM = 125;
 export const NHATS_ENTRY_SPEED_LIMIT_KMPS = 12;
 export const EARTH_ENTRY_RADIUS_KM = BODY_CONSTANTS.earth.radiusM / 1_000 + NHATS_ENTRY_ALTITUDE_KM;
