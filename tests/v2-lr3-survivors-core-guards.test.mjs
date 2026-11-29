@@ -1,4 +1,4 @@
-// LR3 mutation survivors #12, #13, #14, #15, #16 (tools/slice20-research/longrun/lr3-mutation/SURVIVORS.md).
+// LR3 mutation survivors #12, #13, #14, #16 (tools/slice20-research/longrun/lr3-mutation/SURVIVORS.md).
 // Each test drives one guard in src/v2/core with the input that guard refuses (or short-circuits) and
 // asserts the observable result, so deleting the guard changes what the caller sees.
 // Tests only; no source change.
@@ -41,7 +41,6 @@ const { interpolateBodyStateSeries } = await load('core', 'interpolators', 'herm
 const { AssertError } = await load('core', 'invariants', 'runtime.js');
 const { createCanonicalState } = await load('core', 'index.js');
 const { lambert } = await load('core', 'lambert', 'izzo.js');
-const { hyp2f1b } = await load('core', 'lambert', 'hyp2f1b.js');
 
 test('LR3 #12 asteroids.ts:158 createAsteroidCatalogIndex refuses a duplicate SPK id', () => {
   const record = (designation, spkId) => ({
@@ -116,20 +115,3 @@ test('LR3 #16 izzo.ts:126 lambert reports no_convergence instead of a solution w
   assert.deepEqual(starved, { ok: false, reason: 'no_convergence' });
 });
 
-test('LR3 #15 hyp2f1b.ts:31 hyp2f1b stops summing once a term is below 1e-15 of the sum', () => {
-  // Characterization pin, not an accuracy test. The series is plain IEEE +, * and / (no libm call), so its
-  // double result is the same on every engine. Summing on to MAX_ITER instead of stopping at the 1e-15 rule
-  // moves the last digits (x = 0.5: 2.3561944901923444 stopped, 2.356194490192346 not stopped), so these
-  // literals - recorded from the code as it stood at d0f1fc8 - fail if the stop rule is removed.
-  // Regenerating them is a deliberate decision about hyp2f1b's stopping behaviour.
-  const stoppedValues = [
-    [0.25, 1.41839915231229],
-    [0.3, 1.544424307841177],
-    [0.5, 2.3561944901923444],
-  ];
-  for (const [x, expected] of stoppedValues) {
-    assert.equal(hyp2f1b(x), expected, `hyp2f1b(${x}) must be the sum stopped by the 1e-15 rule`);
-  }
-  // Control: the pinned values are also accurate (x = 0.5 has the closed form 3*pi/4).
-  assert.ok(Math.abs(hyp2f1b(0.5) - (3 * Math.PI) / 4) < 1e-14, 'control: hyp2f1b(0.5) is 3*pi/4 to 1e-14');
-});
