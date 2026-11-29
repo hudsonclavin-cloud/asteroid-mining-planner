@@ -173,6 +173,7 @@ function stripReturnCell(cell: PorkchopReturnCell): PorkchopWorkerReturnCell {
     ...(cell.earthLastSampleTdbSeconds === undefined
       ? {}
       : { earthLastSampleTdbSeconds: cell.earthLastSampleTdbSeconds }),
+    ...(cell.refusalReason === undefined ? {} : { refusalReason: cell.refusalReason }),
     branches: cell.branches.map(stripReturnBranch),
     selectedBranch: cell.selectedBranch,
   };

@@ -455,6 +455,7 @@ test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses 
   assert.equal(result.cells[1].earthArrivalTdbSeconds, earthMaxTdbSeconds);
   assert.equal(result.cells[2].status, 'earth-span', 'arrival after the last Earth sample is refused');
   assert.equal(result.cells[2].earthLastSampleTdbSeconds, earthMaxTdbSeconds);
+  assert.equal(result.cells[2].refusalReason, 'earth-span');
   assert.equal(result.earthSpanRefusedCount, 1);
 });
 
@@ -1202,6 +1203,7 @@ test('porkchop worker derives the Earth span and refuses a past arrival without 
   assert.equal(result.cells[0].status, 'earth-span');
   assert.equal(result.cells[0].earthLastSampleTdbSeconds, 0);
   assert.equal(result.cells[0].earthArrivalTdbSeconds, secondsPerDay);
+  assert.equal(result.cells[0].refusalReason, 'earth-span');
   assert.deepEqual(result.cells[0].branches, []);
   assert.equal(result.cells[0].selectedBranch, null);
 });

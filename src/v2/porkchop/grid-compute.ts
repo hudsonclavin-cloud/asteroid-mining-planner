@@ -102,6 +102,7 @@ export interface PorkchopReturnCell {
   readonly asteroidDepartureTdbSeconds: number;
   readonly earthArrivalTdbSeconds: number;
   readonly earthLastSampleTdbSeconds?: number;
+  readonly refusalReason?: 'earth-span';
   readonly branches: readonly PorkchopReturnBranch[];
   readonly selectedBranch: number | null;
 }
@@ -426,6 +427,7 @@ export function computeReturnPorkchopGrid(
           asteroidDepartureTdbSeconds,
           earthArrivalTdbSeconds,
           earthLastSampleTdbSeconds: earthMaxTdbSeconds,
+          refusalReason: 'earth-span',
           branches: [],
           selectedBranch: null,
         };
