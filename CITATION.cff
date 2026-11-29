@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Aster, please cite it as below."
+title: "Aster: asteroid mission planning with evidence-carrying answers"
+authors:
+  - family-names: "Clavin"
+    given-names: "Hudson"
+repository-code: "https://github.com/hudsonclavin-cloud/asteroid-mining-planner"
+url: "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/"
+license: MIT
+type: software

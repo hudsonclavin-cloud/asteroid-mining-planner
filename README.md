@@ -136,3 +136,6 @@ failures — is deliberately part of the artifact.
 | `src/v2/SLICE_*_FOUNDING.md` | per-slice design records — additive-only, hook-enforced |
 | `INVARIANTS.md`, `AGENTS.md`, `STATUS.md` | standing rules, agent rules, current state |
 | `NOTICE` | third-party attribution (Izzo/poliastro, JPL SBDB/Horizons, Tycho-2, Solar System Scope CC BY 4.0, NASA SVS) |
+
+## License and name
+Code: MIT (see `LICENSE`). The name "Aster" is not licensed with the code; see `TRADEMARKS.md`.
