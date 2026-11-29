@@ -375,8 +375,7 @@ test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses 
       tofMinDays: 200,
       tofMaxDays: 400,
       nDep: 1,
-      nTof: 2,
-      earthMaxTdbSeconds,
+      nTof: 3,
     },
     0,
     {
@@ -400,9 +399,10 @@ test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses 
         };
       },
     },
+    earthMaxTdbSeconds,
   );
 
-  assert.equal(calls.length, 1, 'Earth-span refusal must occur before Lambert');
+  assert.equal(calls.length, 2, 'Earth-span refusal must occur before Lambert');
   assert.deepEqual(calls[0].r1, [100_000_000, 200_000_000, 300_000_000]);
   assert.deepEqual(calls[0].r2, [400_000_000, 500_000_000, 600_000_000]);
   assert.equal(calls[0].M, 0);
@@ -410,8 +410,10 @@ test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses 
   assert.deepEqual(result.cells[0].branches[0].vInfE, [36, 45, 54]);
   assert.deepEqual(result.cells[0].branches[0].vInfAsteroidDeparture, [9, 18, 27]);
   assert.equal(result.cells[0].branches[0].earthArrivalTdbSeconds, departureTdbSeconds + 200 * secondsPerDay);
-  assert.equal(result.cells[1].status, 'earth-span');
-  assert.equal(result.cells[1].earthLastSampleTdbSeconds, earthMaxTdbSeconds);
+  assert.equal(result.cells[1].status, 'ok', 'arrival exactly at the last Earth sample is computed');
+  assert.equal(result.cells[1].earthArrivalTdbSeconds, earthMaxTdbSeconds);
+  assert.equal(result.cells[2].status, 'earth-span', 'arrival after the last Earth sample is refused');
+  assert.equal(result.cells[2].earthLastSampleTdbSeconds, earthMaxTdbSeconds);
   assert.equal(result.earthSpanRefusedCount, 1);
 });
 
@@ -453,7 +455,6 @@ test('return selection uses asteroid-departure speed, excludes flags, ties to M=
       tofMaxDays: 200,
       nDep: 1,
       nTof: 1,
-      earthMaxTdbSeconds: departureSeconds + 300 * secondsPerDay,
       supportBoundary: { encounterJd: depJD + 100, encounterDateLabel: '2002-10-01', encounterBody: '99942' },
     },
     0,
@@ -475,6 +476,7 @@ test('return selection uses asteroid-departure speed, excludes flags, ties to M=
         branches: [{ branch: 'single', converged: true, x: 0, v1: [10, 20, 30], v2: [40, 50, 60] }],
       }),
     },
+    departureSeconds + 300 * secondsPerDay,
   );
   assert.equal(supportedAtDeparture.cells[0].branches[0].support, false);
 });
@@ -829,7 +831,8 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
   };
 
   modules.installPorkchopWorker(fakeScope, {
-    computeReturnGrid: (_bodyElements, _gridParams, _M, deps) => {
+    computeReturnGrid: (_bodyElements, _gridParams, _M, deps, earthMaxTdbSeconds) => {
+      assert.equal(earthMaxTdbSeconds, 0);
       assert.deepEqual(deps.getEarthStateAtTdbSeconds(0), {
         frame: 'FRAME_HELIO_J2000_ICRF',
         tdbSeconds: 0,
@@ -969,6 +972,60 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
       },
     ],
   });
+});
+
+test('porkchop worker derives the Earth span and refuses a past arrival without a caller-supplied end', async () => {
+  const modules = await loadModules();
+  const body = modules.byDesignation.get('99942');
+  assert.ok(body, 'Apophis should exist in fixture');
+  const handlers = new Map();
+  const posted = [];
+  const fakeScope = {
+    addEventListener(type, handler) {
+      handlers.set(type, handler);
+    },
+    postMessage(message) {
+      posted.push(message);
+    },
+  };
+
+  modules.installPorkchopWorker(fakeScope);
+  const onMessage = handlers.get('message');
+  const earthStateSeries = [{
+    frame: 'FRAME_HELIO_J2000_ICRF',
+    tdbSeconds: 0,
+    positionM: { x: 1, y: 2, z: 3 },
+    velocityMps: { x: 4, y: 5, z: 6 },
+  }];
+  onMessage({ data: { type: 'init', earthStateSeries } });
+  posted.shift();
+  onMessage({
+    data: {
+      type: 'compute-grid',
+      direction: 'return',
+      bodyId: body.bodyId,
+      bodyElements: body.elements,
+      gridParams: {
+        depStartJD: modules.J2000_TDB_JULIAN_DATE,
+        depEndJD: modules.J2000_TDB_JULIAN_DATE,
+        tofMinDays: 1,
+        tofMaxDays: 1,
+        nDep: 1,
+        nTof: 1,
+      },
+      M: 0,
+    },
+  });
+
+  const result = posted.shift();
+  assert.equal(result.type, 'grid-result');
+  assert.equal(result.direction, 'return');
+  assert.equal(result.earthSpanRefusedCount, 1);
+  assert.equal(result.cells[0].status, 'earth-span');
+  assert.equal(result.cells[0].earthLastSampleTdbSeconds, 0);
+  assert.equal(result.cells[0].earthArrivalTdbSeconds, secondsPerDay);
+  assert.deepEqual(result.cells[0].branches, []);
+  assert.equal(result.cells[0].selectedBranch, null);
 });
 
 test('porkchop worker rejects a compute message without an explicit direction', async () => {

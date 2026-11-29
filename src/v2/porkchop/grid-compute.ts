@@ -59,8 +59,6 @@ export interface PorkchopGridResult {
 }
 
 export interface PorkchopReturnGridParams extends PorkchopGridParams {
-  /** Runtime Earth span in TDB seconds; return cells after this epoch refuse. */
-  readonly earthMaxTdbSeconds?: number;
   /** Optional L1 support boundary; it flags asteroid departure, never Earth arrival. */
   readonly supportBoundary?: SupportBoundary;
 }
@@ -392,6 +390,7 @@ export function computeReturnPorkchopGrid(
   gridParams: PorkchopReturnGridParams,
   M: number,
   deps: PorkchopEphemerisDependencies,
+  earthMaxTdbSeconds: number,
 ): PorkchopReturnGridResult {
   const solveLambert = deps.solveLambert ?? lambertMultiRev;
   const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
@@ -415,10 +414,7 @@ export function computeReturnPorkchopGrid(
     for (const tofDays of tofGridDays) {
       const tofSeconds = tofDays * SECONDS_PER_DAY;
       const earthArrivalTdbSeconds = asteroidDepartureTdbSeconds + tofSeconds;
-      if (
-        typeof gridParams.earthMaxTdbSeconds === 'number' &&
-        earthArrivalTdbSeconds > gridParams.earthMaxTdbSeconds
-      ) {
+      if (earthArrivalTdbSeconds > earthMaxTdbSeconds) {
         earthSpanRefusedCount += 1;
         cells[cellIndex] = {
           depJD,
@@ -427,7 +423,7 @@ export function computeReturnPorkchopGrid(
           M,
           asteroidDepartureTdbSeconds,
           earthArrivalTdbSeconds,
-          earthLastSampleTdbSeconds: gridParams.earthMaxTdbSeconds,
+          earthLastSampleTdbSeconds: earthMaxTdbSeconds,
           branches: [],
           selectedBranch: null,
         };

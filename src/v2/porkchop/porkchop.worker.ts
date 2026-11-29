@@ -254,6 +254,7 @@ export function installPorkchopWorker(
       message.gridParams,
       message.M,
       depsForGrid,
+      earthStateSeries[earthStateSeries.length - 1].tdbSeconds,
     );
     scope.postMessage({
       type: 'grid-result',
