@@ -359,6 +359,47 @@ test('DEC-20-14 flags only a low-perihelion flown arc and excludes it from selec
   assert.equal(cell.selectedBranch, 1);
 });
 
+test('return through-sun refusal uses the solar mu, not Earth mu', async () => {
+  const modules = await loadModules();
+  const body = modules.byDesignation.get('99942');
+  assert.ok(body, 'Apophis should exist in fixture');
+  const atApoapsis = lowPerihelionEllipseState(Math.PI);
+  const afterPerihelion = lowPerihelionEllipseState(Math.PI / 2);
+  const result = modules.computeReturnPorkchopGrid(
+    body.elements,
+    {
+      depStartJD: modules.J2000_TDB_JULIAN_DATE,
+      depEndJD: modules.J2000_TDB_JULIAN_DATE,
+      tofMinDays: 200,
+      tofMaxDays: 200,
+      nDep: 1,
+      nTof: 1,
+    },
+    0,
+    {
+      getEarthStateAtTdbSeconds: (tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: afterPerihelion.positionKm[0] * 1000, y: afterPerihelion.positionKm[1] * 1000, z: 0 },
+        velocityMps: { x: 0, y: 0, z: 0 },
+      }),
+      propagateTargetStateAtTdbSeconds: (_elements, tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: atApoapsis.positionKm[0] * 1000, y: atApoapsis.positionKm[1] * 1000, z: 0 },
+        velocityMps: { x: atApoapsis.velocityKmps[0] * 1000, y: atApoapsis.velocityKmps[1] * 1000, z: 0 },
+      }),
+      solveLambert: () => ({
+        M: 0,
+        branches: [{ branch: 'single', converged: true, x: 0, v1: atApoapsis.velocityKmps, v2: [0, 0, 0] }],
+      }),
+    },
+    1_000 * secondsPerDay,
+  );
+
+  assert.equal(result.cells[0].branches[0].refusalReason, 'through-sun');
+});
+
 test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses after the runtime Earth span', async () => {
   const modules = await loadModules();
   const body = modules.byDesignation.get('99942');
@@ -465,6 +506,91 @@ test('return cell with only through-sun converged branches reports stall', async
   assert.equal(cell.branches.length, 2);
   assert.ok(cell.branches.every((branch) => branch.converged));
   assert.ok(cell.branches.every((branch) => branch.refusalReason === 'through-sun'));
+});
+
+test('return branch values preserve arrival C3, declination, null not-evaluated fields, and M', async () => {
+  const modules = await loadModules();
+  const body = modules.byDesignation.get('99942');
+  assert.ok(body, 'Apophis should exist in fixture');
+  const result = modules.computeReturnPorkchopGrid(
+    body.elements,
+    {
+      depStartJD: modules.J2000_TDB_JULIAN_DATE,
+      depEndJD: modules.J2000_TDB_JULIAN_DATE,
+      tofMinDays: 200,
+      tofMaxDays: 200,
+      nDep: 1,
+      nTof: 1,
+    },
+    2,
+    {
+      getEarthStateAtTdbSeconds: (tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: 120_000_000_000, y: 0, z: 0 },
+        velocityMps: { x: 0, y: 0, z: 0 },
+      }),
+      propagateTargetStateAtTdbSeconds: (_elements, tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: 0, y: 140_000_000_000, z: 0 },
+        velocityMps: { x: 0, y: 0, z: 0 },
+      }),
+      solveLambert: () => ({
+        M: 2,
+        branches: [{ branch: 'single', converged: true, x: 0, v1: [10, 20, 30], v2: [4, 5, 12] }],
+      }),
+    },
+    1_000 * secondsPerDay,
+  );
+
+  const branch = result.cells[0].branches[0];
+  assert.equal(branch.M, 2);
+  assert.equal(branch.arrivalC3, 185);
+  assert.ok(branch.arrivalDeclinationDeg > 0);
+  assert.equal(branch.notEvaluated.bPlane, null);
+});
+
+test('outbound DLA uses the nonzero heliocentric v-infinity z component', async () => {
+  const modules = await loadModules();
+  const body = modules.byDesignation.get('99942');
+  assert.ok(body, 'Apophis should exist in fixture');
+  const result = modules.computePorkchopGrid(
+    body.elements,
+    {
+      depStartJD: modules.J2000_TDB_JULIAN_DATE,
+      depEndJD: modules.J2000_TDB_JULIAN_DATE,
+      tofMinDays: 200,
+      tofMaxDays: 200,
+      nDep: 1,
+      nTof: 1,
+    },
+    0,
+    {
+      getEarthStateAtTdbSeconds: (tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: 150_000_000_000, y: 0, z: 0 },
+        velocityMps: { x: 0, y: 0, z: 0 },
+      }),
+      propagateTargetStateAtTdbSeconds: (_elements, tdbSeconds) => ({
+        frame: 'FRAME_HELIO_J2000_ICRF',
+        tdbSeconds,
+        positionM: { x: 0, y: 150_000_000_000, z: 0 },
+        velocityMps: { x: 0, y: 0, z: 0 },
+      }),
+      solveLambert: () => ({
+        M: 0,
+        branches: [{ branch: 'single', converged: true, x: 0, v1: [3, 4, 5], v2: [0, 0, 0] }],
+      }),
+    },
+  );
+
+  const branch = result.cells[0].branches[0];
+  const expectedDla = Math.asin(5 / Math.hypot(3, 4, 5)) * 180 / Math.PI;
+  const zeroZDla = Math.asin(0 / Math.hypot(3, 4, 0)) * 180 / Math.PI;
+  assert.equal(branch.dlaDeg, expectedDla);
+  assert.notEqual(branch.dlaDeg, zeroZDla);
 });
 
 test('return selection uses asteroid-departure speed, excludes flags, ties to M=0, and pairs support at departure', async () => {
@@ -916,6 +1042,7 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
                 M: 0,
                 muKm3S2: 1.32712440018e11,
                 arrivalDeclinationDeg: 27.123,
+                refusalReason: 'through-sun',
                 elementProvenance: null,
                 tier: null,
                 support: false,
@@ -1005,6 +1132,7 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
             M: 0,
             muKm3S2: 1.32712440018e11,
             arrivalDeclinationDeg: 27.123,
+            refusalReason: 'through-sun',
             elementProvenance: null,
             tier: null,
             support: false,

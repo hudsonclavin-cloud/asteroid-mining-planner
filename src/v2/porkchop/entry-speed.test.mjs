@@ -78,3 +78,11 @@ test('three controlled NHATS trajectories use model-B control dV without returni
     assert.notEqual(screen.naturalEntrySpeedKmps.toFixed(3), '12.000', row.des);
   }
 });
+
+test('entry-speed screen uses a strict greater-than boundary at 12 km/s', async () => {
+  const { NHATS_ENTRY_VINF_LIMIT_KMPS, screenEntrySpeed } = await loadModule();
+  const exact = screenEntrySpeed(NHATS_ENTRY_VINF_LIMIT_KMPS);
+  assert.equal(exact.exceedsLimit, false);
+  const above = screenEntrySpeed(NHATS_ENTRY_VINF_LIMIT_KMPS + 1e-9);
+  assert.equal(above.exceedsLimit, true);
+});

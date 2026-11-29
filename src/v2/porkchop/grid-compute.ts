@@ -221,6 +221,8 @@ function resolveSelectedBranch(branches: readonly PorkchopBranch[]): number | nu
 }
 
 function arrivalDeclinationDeg(vector: Vec3Km): number | null {
+  // Return declination follows OQ-20-6's +Z-north convention in the same
+  // heliocentric ICRF (equatorial-aligned J2000) frame used directly by dla.ts.
   const magnitude = magnitude3(vector[0], vector[1], vector[2]);
   return magnitude > 0 && Number.isFinite(magnitude)
     ? Math.atan2(vector[2], Math.hypot(vector[0], vector[1])) * 180 / Math.PI
