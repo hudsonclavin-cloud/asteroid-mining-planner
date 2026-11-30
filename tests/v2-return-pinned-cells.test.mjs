@@ -72,7 +72,6 @@ test('return kernel matches the pinned izzo vectors for M0, M1, and M2 cases', a
         tofMaxDays: pinned.tofDays,
         nDep: 1,
         nTof: 1,
-        earthMaxTdbSeconds: modules.earth.at(-1).tdbSeconds,
       },
       pinned.M,
       {
@@ -86,6 +85,7 @@ test('return kernel matches the pinned izzo vectors for M0, M1, and M2 cases', a
           return toCanon(asteroid);
         },
       },
+      modules.earth.at(-1).tdbSeconds,
     );
     const branch = result.cells[0].branches.find((candidate) => candidate.branch === pinned.branch);
     assert.ok(branch?.converged, `${pinned.id}: pinned branch converged`);

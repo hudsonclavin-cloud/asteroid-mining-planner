@@ -60,6 +60,8 @@ const MU_SUN = 1.32712440018e11;
 const SECONDS_PER_DAY = 86400;
 const REL_TOL = 1e-12;
 
+assert.equal(tMinForM(0.5, 0), 0, 'LR3 #17: M=0 returns the zero-revolution minimum before Halley');
+
 function relDiff(a, b) {
     return Math.abs(a - b) / Math.max(Math.abs(b), 1);
 }

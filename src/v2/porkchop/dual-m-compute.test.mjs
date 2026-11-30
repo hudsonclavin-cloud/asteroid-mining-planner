@@ -205,7 +205,6 @@ test('computeDualReturnFamilyGrids issues explicit return M=0 then M=1 messages'
     ...REQUEST,
     gridParams: {
       ...REQUEST.gridParams,
-      earthMaxTdbSeconds: 2.0e9,
     },
   };
 

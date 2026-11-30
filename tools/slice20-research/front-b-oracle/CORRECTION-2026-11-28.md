@@ -1,0 +1,3 @@
+# Correction (2026-11-28, four-lens audit B-1)
+
+The 480,000-cell dataset in this directory was produced by `tools/slice20-research/overnight/on2-oracle/build-return-cells.mjs`, which calls `lambertMultiRev` directly with its own geometry. It did not exercise Front B's return kernel, the through-Sun check, the return selection or the indexed Earth lookup. `stamp-w6-input.mjs` rewrote the input's `headCommit` to `f24c024`, so the README's "generated from committed W5" overstates what ran. The "23,308 non-converged" figure reported in chat is not in this evidence; the committed data excludes 423 cells at vallado's default settings and 225 at tight settings. Nothing here is deleted. The kernel oracle is `tools/slice20-research/front-b-oracle-2/`.

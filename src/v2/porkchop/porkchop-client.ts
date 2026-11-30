@@ -2,6 +2,7 @@ import type { CanonicalState } from '../core/types.js';
 import type { AsteroidOrbitalElements } from '../core/constants/asteroids.js';
 import type {
   PorkchopGridParams,
+  PorkchopReturnBodyMetadata,
   PorkchopReturnGridParams,
 } from './grid-compute.js';
 import type {
@@ -26,6 +27,7 @@ export interface PorkchopClient {
     readonly bodyElements: AsteroidOrbitalElements;
     readonly gridParams: PorkchopReturnGridParams;
     readonly M: number;
+    readonly bodyMetadata?: PorkchopReturnBodyMetadata;
   }): Promise<PorkchopWorkerReturnGridResultMessage>;
   dispose(): void;
 }
@@ -129,7 +131,7 @@ export async function createPorkchopClient(
         return message;
       });
     },
-    async computeReturnGrid({ direction, bodyId, bodyElements, gridParams, M }) {
+    async computeReturnGrid({ direction, bodyId, bodyElements, gridParams, M, bodyMetadata }) {
       if (disposed) {
         throw new Error('Porkchop client has been disposed');
       }
@@ -146,6 +148,7 @@ export async function createPorkchopClient(
           bodyElements,
           gridParams,
           M,
+          bodyMetadata,
         };
         worker.postMessage(message);
       }).then((message) => {
