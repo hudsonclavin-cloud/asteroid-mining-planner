@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-11-28 from command output on branch `s20-front-b-fix`; `origin/main` was `bc65f08`. Front B's audit fixes and its kernel oracle are on this branch; a short re-audit runs before Front B deploys with Fronts C and D. This STATUS commit is the last commit on its branch.**
+> **Refreshed 2026-12-01 from command output on branch `s20-docs-followup`; `origin/main` was `50272cc` (PR #26, Front B audit fixes; re-audit PASS-WITH-NOTES). This branch commits the Slice 20–30 roadmap and text corrections; Front B deploys with Fronts C and D. This STATUS commit is the last commit on its branch.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -34,12 +34,12 @@ npm run verify ; npm --prefix mcp test
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `bc65f08` | `bc65f08 Merge pull request #25 from hudsonclavin-cloud/s20-burn` |
-| This record | branch `s20-front-b-fix` | From `bc65f08`: X1-X5 fixes and kernel oracle, SLICE_20 §9.9 hand-committed by Hudson, this STATUS commit last |
+| origin/main before this record | `50272cc` | `50272cc Merge pull request #26 from hudsonclavin-cloud/s20-front-b-fix` |
+| This record | branch `s20-docs-followup` | From `50272cc`: roadmap and supersession banner, pre-research pack addenda, stale-statement corrections, re-audit report, INVARIANTS and SLICE_20 §9.10 hand-committed by Hudson, this STATUS commit last |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
-**Merged since the prior record (`origin/main` was `0d31cda`), oldest first:** `75606da` PR #13 long-run research · `f6ba35d` PR #14 long-run 2 · `f066cc1` PR #15 Front A text sweep · `34716d0` PR #1 K2 momentum bank · `35e63d6` PR #16 mcp-config · `ebc045a` Front A tail (B1, B3, B4, B6, B7) · `c1d88a7` PR #17 NHATS research · `d05fac2` PR #18 MCP scope · `da27cb5` Slice 20 §9 rulings · `cf94d88` PR #19 s20-a-cache (MCP fix, CI mcp job, DEC-20-15 cache; contains `87631ae`, `b3b0f0e`, `69eea08`, `75867c0`) · `b25a37b` PR #20 s20-close-a (SLICE_20 §9.7, STATUS refresh) · `69ccc06` PR #21 overnight research runs 1 and 2 (research only; merged without a STATUS commit) · `4f97cac` PR #22 s20-b0 Front B entry gate (research only; merged without a STATUS commit).
-**Open work not on main:** branch `s20-front-b-fix` (Front B audit fixes). Next: re-audit, then Fronts C and D.
+**Merged since the prior record (`origin/main` was `0d31cda`), oldest first:** `75606da` PR #13 long-run research · `f6ba35d` PR #14 long-run 2 · `f066cc1` PR #15 Front A text sweep · `34716d0` PR #1 K2 momentum bank · `35e63d6` PR #16 mcp-config · `ebc045a` Front A tail (B1, B3, B4, B6, B7) · `c1d88a7` PR #17 NHATS research · `d05fac2` PR #18 MCP scope · `da27cb5` Slice 20 §9 rulings · `cf94d88` PR #19 s20-a-cache (MCP fix, CI mcp job, DEC-20-15 cache; contains `87631ae`, `b3b0f0e`, `69eea08`, `75867c0`) · `b25a37b` PR #20 s20-close-a (SLICE_20 §9.7, STATUS refresh) · `69ccc06` PR #21 overnight research runs 1 and 2 (research only; merged without a STATUS commit) · `4f97cac` PR #22 s20-b0 Front B entry gate (research only; merged without a STATUS commit) · `0e54367` PR #23 s20-rulings-b (SLICE_20 §9.8 rulings) · `d0f1fc8` PR #24 s20-front-b (Front B; merged before its audit, nothing deployed) · `bc65f08` PR #25 s20-burn (chores, survivor tests, pre-research packs) · `50272cc` PR #26 s20-front-b-fix (audit fixes, kernel oracle, §9.9; re-audit PASS-WITH-NOTES).
+**Open work not on main:** branch `s20-docs-followup` (roadmap and text corrections). Next: the Front C/D charter (supported-windows filter; return panel and `VInfValue`), then Fronts E–F.
 **Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles live since `cf94d88` (checked 2026-11-19): `aboutV2-DL_Fcx9X.js`, `compareV2-Cdr7Y37T.js`, `porkchopV2-CU68GLWB.js`, `solarSystemV2-DMCzKWJd.js`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages): 1,167,454 bytes.
 Solar-system ephemeris window 2026-11-01..2027-03-31 TDB; refresh due before 2027-03-31 (S20_00)
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
@@ -365,7 +365,7 @@ The ui-overlay porkchop **also** passes `M: 1` (`app/ui-overlay/overlay.ts:339`)
 **CI history:** Runs #70-72 were red, root-caused to two **false test-fixture premises** in `tests/v2-compare-data.test.mjs`, not source defects. The earlier diagnosis (fabricated delivered-mass, back-derived `liveMin`) was **retracted** after adjudication against `compare-data.ts:303-308` and `compare-data.ts:330-335`, which were already correct. Fixtures repaired at `88b9133`.
 
 **Environmental exception registry: EMPTY (retired 2026-08-13).** The former AGENTS.md §9.1 rule 1 exception — `tests/v2-golden/launch-vehicles.golden.test.mjs` failing to load on local Node 20 with `ERR_UNKNOWN_FILE_EXTENSION` on a `.ts` import — is RETIRED: the laptop runs Node v24.18.0, the file loads and passes, and the full suite is **74/74 · 256 · 0** (Hudson, 2026-08-13). The last Node-20 machine (the iMac) is retired; the Node-version unify is effectively complete for the local environment.
-**CI gap, still open (L4-1):** CI runs neither the MCP package tests nor the Slice 16 suite, and the default `npm test` is not truthful about coverage.
+**CI gap, still open (L4-1):** CI runs neither the MCP package tests nor the Slice 16 suite, and the default `npm test` is not truthful about coverage. *Update 2026-12-01: the MCP half is closed (CI builds, tests and evaluates `mcp/` since `6ace68c`, 2026-11-18); the Slice 16 suite is parked, the study being archived (roadmap §7).*
 
 **Front A commit ledger (Slice 17):**
 
@@ -417,7 +417,7 @@ The ui-overlay porkchop **also** passes `M: 1` (`app/ui-overlay/overlay.ts:339`)
 4. **Orbit-class tabs do not filter the 3D point cloud** (ATE/APO/AMO/IEO) — a screening class cannot be isolated visually.
 5. **Node local-version unify:** align local Node 20 -> 24 to retire the `tests/v2-golden/launch-vehicles.golden.test.mjs` environmental exception.
 6. **Work HUDSON'S QUEUE** in `tools/slice16-harness/CLOSE_REPORT.md`; all 14 paths under `tools/slice16-harness/runs/` are tracked evidence.
-7. CI hardening (L4-1/L4-3): MCP + Slice 16 suites into Actions; truthful default `npm test`.
+7. CI hardening (L4-1/L4-3): MCP suite into Actions — done (`6ace68c`); Slice 16 suite — parked (roadmap §7, revisit at the Slice 29 charter); truthful default `npm test` — open.
 
 8. **Slice 18 carried items (2026-09-21):** merge `claude/s18-close-out` (ff-only) and push, then run the browser checklist from the close-out report (2015 D1 on the PC modal, detailed route and compare; 2018 LA's badge; 99942's L1 boundary at 2028-09-12 with the appended 2029-04-13 sentence; a comet such as 162P showing the comet sentence; the overlay modal's M=1 contour toggle; the catalog legend and tooltips); rule OQ-18-1; assign OQ-18-2 / OQ-18-3; decide the eager tier-artifact fetch (open item above). See also **Slice 19 — carried forward from the 2026-09-21 horizon recon** below, whose item 1 is a live literal-label defect on a trust surface.
 
@@ -461,8 +461,8 @@ distinction already produced one wrong set of figures.
    `:159-165`), which holds 5,479 daily records ending 2040-12-31. A 2026->2060 departure grid needs ~12,785 daily
    records — ~7,306 are missing — and the TOF axis reaches a further 1,826 days beyond the last departure. The
    Horizons pull is a prerequisite, not a parallel task.
-   (b) *The generator aborts itself.* `MAX_RUNTIME_SECONDS = 75 * 60` (`:96`), checked every `PROGRESS_INTERVAL = 250`
-   bodies (`:97`, `:330-334`). The recorded full run was `wallTimeSeconds` 3,137.744173; a 2060 run at the same rate
+   (b) *The generator aborts itself.* `MAX_RUNTIME_SECONDS = 75 * 60` (`:111`), checked every `PROGRESS_INTERVAL = 250`
+   bodies (`:112`, `:315-319`). The recorded full run was `wallTimeSeconds` 3,137.744173; a 2060 run at the same rate
    is ~7,321 s, so the guard trips partway through and has to be raised deliberately, with a reason.
    Note what does **not** scale: the cache's own file size. `bestWindows` is capped at 5 per body
    (`precompute-lambert-screen.mjs:132` and `:136-137`) and the record count is the catalog's 41,906, so the horizon
