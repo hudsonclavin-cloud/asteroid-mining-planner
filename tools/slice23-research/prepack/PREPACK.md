@@ -101,3 +101,19 @@ No new dataset is required by the attachment points above: the arc's `v1`, `v2`,
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** one scene root and one render loop to attach to (`runtime.ts:1223`, `:1336`, `:2331`), one existing orbit-line module to imitate (`asteroid-orbits.ts`, 2 exports plus constants), The arc's numbers already exist per cell. What does not exist: the hand-off between pages, a time domain beyond 151 days, and any tube code.
 - **What changes an estimate:** (a) whether the arc must be animated against planets (forces the time-domain decision); (b) whether Slice 22's integrator supplies the path; (c) the browser-verification gate before any deploy.
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 23 | Mission View | Outbound and return arcs in the 3D view inside an honest uncertainty tube | C5–C9 (doc hygiene) | 22 | 28–36 | ≈ Apr → mid-May |
+
+**Section 1, from the roadmap's §3:**
+
+- **23 Mission View.** DEC-18-4's deferral ends. The arc is drawn inside a tube sized from Slice 22's measured error, not from element sigmas. Long-span data loads asynchronously (Slice 11's eager-swap cost stays respected). Exit: the tube is honest; a Clome read finds it legible, not broken.
+
+**Section 8, the roadmap's estimate:** 28–36 hours, window ≈ Apr → mid-May; both [Speculative, ±30%] (roadmap §2 footnote).

@@ -50,8 +50,8 @@ C3=0 / sub-floor: clamp to t=0 (darkest), never NaN.
 ### Earth-departure Earth-state source (DEC-11C-5, `src/v2/SLICE_11_FOUNDING.md`)
 
 Two-span split: the **porkchop worker** uses its OWN long-span Earth fixture at `src/v2/data/`
-(2026–2040 departure window). The **3D scene** uses the 90-day runtime fixture
-(`loadSolarSystemStatesBrowser`). Do not merge these two sources.
+(2026–2040 departure window). The **3D scene** uses the rolling runtime fixtures
+(`loadSolarSystemStatesBrowser`; `src/v2/data/horizons-*-rolling.json`, regenerated in November 2026 to span 2026-11-01 to 2027-03-31 TDB). Do not merge these two sources.
 
 ### DLA frame convention (DEC-12-2, LOCKED — measured; do NOT reintroduce the rotation)
 

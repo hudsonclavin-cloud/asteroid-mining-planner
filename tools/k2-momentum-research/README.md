@@ -5,6 +5,8 @@ Kernel K2 is still CONCEPT in `strategy/IDEA_KERNELS_2026-09.md`, and its prereq
 does not exist. Nothing here authorizes implementation. Promotion follows slice-discipline: pre-research →
 founding doc → multi-agent audit for any math that moves into `src/v2/core/`.
 
+> **Update 2026-12-01.** K1's math now exists on `main`: the return-leg kernel `computeReturnPorkchopGrid` (Slice 20 Front B, PR #24 `d0f1fc8`; audit fixes PR #26 `50272cc`). The return view (Front D) is not built yet, and nothing of K1 is deployed. K2 is placed at Slice 27 (Momentum Bank) in `strategy/ASTER_ROADMAP_2026-11.md`. The paragraph above is kept as written.
+
 ## What it answers
 
 This is the Aster → Skyhook interface named in K2. Aster supplies one number per body, the **Earth-arrival v∞**.

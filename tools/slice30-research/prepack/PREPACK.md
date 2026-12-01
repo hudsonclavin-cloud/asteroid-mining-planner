@@ -99,3 +99,24 @@ Five `WebSearch` calls were also made to find these pages; their summaries are n
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** zero existing satellite, aircraft or airspace code in `src/v2`; three data feeds each with its own quota, auth and terms (two official terms pages read in full for limits, one blocked); one clean-room SGP4 (not in the repo) plus an oracle; an Earth orientation that today is a static tilted figure.
 - **What changes an estimate:** build-time snapshot versus live browser calls; whether aircraft are in scope at all; the legal reading of each licence (several are MISSING here); whether the ground track needs Earth rotation first (G24).
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 30 | Launch Day | Hourly launch-window refinement: site geometry, satellite conjunction screen, weather climatology (Traffic base) | backlog hygiene | 29 | 36–48 | ≈ Jan → Mar 2028 |
+
+**Section 1, from the roadmap's §3:**
+
+- **30 Launch Day.** The first Traffic capability, as a lens the planner can ping: on a chosen day, which hour to launch given site geometry, a satellite conjunction screen and weather climatology. Labelled screening-grade, never a real collision-avoidance or airspace clearance. Exit: an hourly window with every input's provenance and its refusal state.
+
+**Section 8, the roadmap's estimate:** 36–48 hours, window ≈ Jan → Mar 2028; both [Speculative, ±30%] (roadmap §2 footnote).
+
+**Roadmap §7 notes that bind this slice:**
+
+- Slice 30: CelesTrak stopped serving 6-digit catalog numbers in TLE format on 2026-07-11, so use the GP/OMM formats.
+- Slice 30: data terms still MISSING (OpenSky returned 403; Space-Track needs an account and its user agreement read by Hudson).

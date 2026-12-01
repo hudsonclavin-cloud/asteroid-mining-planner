@@ -21,7 +21,7 @@ C1. Minimum marker size is 8 CSS px, NOT 6.
 C2. Frame convention is UNVERIFIED.
     Source proposed "Frame: heliocentric ecliptic / Up: +Z ecliptic north".
     Neither the P0-R2 nor P0-F1d recon established which frame the view
-    actually uses. TOP_DOWN_ECLIPTIC_NORMAL_ICRF appears in runtime.ts:447,
+    actually uses. TOP_DOWN_ECLIPTIC_NORMAL_ICRF appears in runtime.ts:361 (:447 when triaged),
     which suggests ICRF is involved, but that is not the same claim.
     BLOCKED on a recon that reads the transform chain before any frame
     label ships.

@@ -105,3 +105,23 @@ No network request was needed for G27; **network probes: 0** (none attempted, no
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** K2 prototype is 8 files in the directory plus 3 in `literature/` (about 68 kB of js, mjs and html, 10 kB of markdown, and a 1.1 MB PDF); the Aster side already returns `vInfEKmps`, `arrivalDeclinationDeg` and `earthArrivalTdbSeconds` per cell; K2 reads **one** number plus a declination.
 - **What changes an estimate:** (a) if the slice needs a population-scale arrival picture it depends on the Slice 21 return screening cache and its ~52-minute regeneration; (b) promoting K2 math from `tools/` into `src/v2/core/` triggers the multi-agent audit gate (K2 README:5-6); (c) the entry-speed formula duplicated in K2 and Aster should be reconciled once, not twice.
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 27 | Momentum Bank | K2: Aster → Skyhook catch envelope from K1's v∞ vector | remainder of open fronts | 20, 22 | 32–40 | ≈ Aug 2027 |
+
+**Section 1, from the roadmap's §3:**
+
+- **27 Momentum Bank.** K2 made real: catch envelope from K1's vector against Skyhook Rev A (hash-pinned `rev_a.json`, never quoted from memory), recoil and reboost, missed-catch safety, destination comparison. Exit: a sourced answer to "can a Rev A tip catch this return?" per body.
+
+**Section 8, the roadmap's estimate:** 32–40 hours, window ≈ Aug 2027; both [Speculative, ±30%] (roadmap §2 footnote).
+
+**Roadmap §7 notes that bind this slice:**
+
+- Slice 27: Skyhook's on-disk `rev_a.json` is CRLF and hashes differently from K2's pin. Pin the git blob, or hash after LF normalisation.

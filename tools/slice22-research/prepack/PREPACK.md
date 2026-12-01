@@ -120,3 +120,19 @@ Four `WebSearch` calls were also made (bibliographic leads; not network probes o
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** the propagator seam already exists (`PorkchopEphemerisDependencies`, two call sites to supply it); the work is the integrator, the perturber ephemerides (a new multi-year fixture for at least Jupiter and Saturn, same format as the existing Horizons fixtures, about 219 B per body-day by the G21 measurement), the term ablation, and an audit.
 - **What changes an estimate:** (a) whether Uranus/Neptune are needed (none in the repo); (b) whether Yarkovsky or comet terms are in scope; (c) whether the grid keeps one call per cell or moves to dense output; (d) the audit gate for `src/v2/core`.
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 22 | Gravity | n-body asteroid propagation with planetary perturbations: position fidelity beyond the orbit epoch | A-mut remainder (mutation survivors) | 21 | 40–56 | ≈ Feb → early Apr |
+
+**Section 1, from the roadmap's §3:**
+
+- **22 Gravity.** A frame-agnostic numerical propagator (forces as callbacks; cislunar-ready), validated against Horizons truth and poliastro matched-force runs. It attacks the drift Slice 18 measured (up to 3.3e8 km over 2026–2040). Exit: a measured, published error per tier that is smaller than today's, with a disclosure where it is not.
+
+**Section 8, the roadmap's estimate:** 40–56 hours, window ≈ Feb → early Apr; both [Speculative, ±30%] (roadmap §2 footnote).

@@ -101,3 +101,19 @@ All packet inputs are already produced by the repository's own code; **no extern
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** the envelope type is 1 file (`mcp/src/envelope/index.ts`, 15 exports) plus a zod output schema starting at `envelope-schema.ts:36`; the pinned-cell data is 4 interfaces (`PorkchopPinnedReadout` 13 fields, `DeltaVStackBreakdown` 7, `CostCardState` 11, `PorkchopReturnBranch` 19); the web side has 0 envelope code.
 - **What changes an estimate:** where the packet is built (browser or MCP), the build-time provenance bake, per-field confidence grading, and whether the return leg is included (its readout is not wired to a pinned-panel type yet: no `PorkchopReturnPinnedReadout` type was found).
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 26 | Aster Dossier | One-click evidence packet; absorbs "Explain This Cell" | C12 (citation-check CI, STATUS generator) | 25 | 24–32 | ≈ Jul |
+
+**Section 1, from the roadmap's §3:**
+
+- **26 Aster Dossier.** Export any analysis as an evidence packet: every number with provenance, every refusal shown. "Explain This Cell" ships here as the packet's per-cell view. Exit: a skeptic can re-run every number from the packet.
+
+**Section 8, the roadmap's estimate:** 24–32 hours, window ≈ Jul; both [Speculative, ±30%] (roadmap §2 footnote).

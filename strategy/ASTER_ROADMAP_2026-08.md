@@ -316,3 +316,6 @@ the pointer.
   reference-only. Convergence: this same pipeline pattern serves the
   satellite snapshots (D-A′) and the rolling sky fixtures — one freshness
   mechanism, three customers.
+
+---
+**SUPERSEDED 2026-11-27.** This August plan (rev B) is replaced by `strategy/ASTER_ROADMAP_2026-11.md`, adopted that day, which records in its §8 what happened to every item here. Kept unchanged as history.
