@@ -96,6 +96,7 @@
   - Launch Day (Slice 30) is its first operational use.
 - Joint return objective (OQ-20-1), catalog-wide return cache (OQ-20-5), thermal perihelion limit → candidates inside Slices 21–27 by DEC, not new slices.
 - Slice 16 suite in CI; retire the dead `inner-solar-system` and `earth-moon` routes; consolidate the six UTC↔TDB inlines → backlog hygiene fronts (Slices 27–30).
+  - Measured 2026-12-01 (Aster Idea Bank, idea 51; re-run by Nova on Node 22): `tools/slice16-harness/test/` holds 6 files and 191 tests, all passing, and no CI job runs them (`tools/run-tests.mjs` searches only `tests/` and `src/v2/`). The fix is one step after the MCP build: `node --test tools/slice16-harness/test/*.test.mjs`. The study is archived, so the step waits; revisit at the Slice 29 charter, where Family Link may reuse the harness. Three harness docs give the directory form, which runs nothing (`tools/slice16-harness/PRE_RUN_GATE.md:56`, `tools/slice16-harness/RUNBOOK.md:41`, `RUNBOOK.md:217`).
 - **Scaffold branch** `infra/next-slice-scaffold-20261106`: read-only reference until the Slice 28 charter, never merged as-is (its session broke AGENTS §2.1; ruling 2026-11-29). Anything useful from it is rebuilt under a normal dispatch.
 - **LR3 mutation survivors:** 15 killed by the burn run, survivor 17 next; the remaining ~935 go to a risk-ranked backlog, not a Slice 20 obligation.
 - **Facts found by the burn run that bind later slices:**
@@ -154,3 +155,4 @@
 - 2026-11-27 — Hudson approved everything, with one change: the IP and patent track starts now. First trademark knockout recorded in §6.
 - 2026-11-29 — Burn run merged groundwork: pre-research packs for Slices 21–30 under `tools/slice<N>-research/prepack/` (§1 and §8 to be filled once this file is committed). Truth-fixture end corrected to 2045-12-28. Rulings: scaffold branch kept as reference only; survivor 15 loosened or dropped; survivor 11 kept.
 - 2026-11-29 — Two corrections before this file entered the repository (Nova): rule 1 named §10 (the risk block) as the swap record; it is §11. Slice 21's refusal share gave only overnight N4's coarse 31.4%; the founding doc's 26.5% (§9.4) is now beside it.
+- 2026-12-01 — Parking list: the Slice 16 suite's CI gap measured and kept parked, the study being archived (§7; from the Aster Idea Bank's idea 51, Hudson 2026-12-01).
