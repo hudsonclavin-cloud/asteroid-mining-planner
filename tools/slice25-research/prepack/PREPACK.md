@@ -124,3 +124,19 @@ Result: `signature` `{"version":"1.3","source":"NASA/JPL Small-Body Database (SB
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** the catalog is 52.97 MB raw / 8.12 MB gzip; the screening cache 8.08 MB raw / 1.11 MB gzip; the About page change is a few lines in one 457-line file plus its pinned tests.
 - **What changes an estimate:** sharding the catalog touches all six page and tool paths listed above, not one; adding albedo and taxonomy to every record grows the 53 MB file and forces the cache regeneration (about 52 minutes recorded).
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 25 | Aster Prospect | The catalog as a product: name and identity, lean per-body payload, About and MCP surfacing | F4 (token migration) | 23, 24 | 36–48 | ≈ Jun → early Jul |
+
+**Section 1, from the roadmap's §3:**
+
+- **25 Aster Prospect.** Name and identity (trademark knockout first, §6), the per-body record path (the porkchop stops downloading ~9 MB to draw one body), the MCP package on the About page, catalog restyle. Exit: a stranger understands "which asteroid should we care about" in one screen.
+
+**Section 8, the roadmap's estimate:** 36–48 hours, window ≈ Jun → early Jul; both [Speculative, ±30%] (roadmap §2 footnote).

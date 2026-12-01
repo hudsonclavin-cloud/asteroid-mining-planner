@@ -102,3 +102,19 @@ Nearest committed statements (not the roadmap):
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** the registry is one file (`mcp/src/index.ts`) with seven `registerTool` calls spread over seven tool modules; the envelope contract is reusable as is except for the cross-lens gaps in the table above; the cost model supplies delivered mass only, so every money number is new domain import.
 - **What changes an estimate:** one server versus two packages; whether `envelope_version` changes; the price-data source and its terms; whether the Ledger seat and charter arrive first.
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 29 | Ledger + Family Link | Aster Ledger v0 ("does the business case close?") and lens-to-lens messaging through the agent interface | backlog hygiene | 25, 26 | 28–36 | ≈ Nov 2027 → Jan 2028 |
+
+**Section 1, from the roadmap's §3:**
+
+- **29 Ledger + Family Link.** Ledger v0 on the Slice-13 cost model with the honest-numbers rules (sensitivity, i.e. "what flips GREEN→RED", ships here). Lenses call each other through the agent interface with evidence envelopes: the planner asks Ledger whether a window closes. Exit: one cross-lens question answered end to end with provenance.
+
+**Section 8, the roadmap's estimate:** 28–36 hours, window ≈ Nov 2027 → Jan 2028; both [Speculative, ±30%] (roadmap §2 footnote).

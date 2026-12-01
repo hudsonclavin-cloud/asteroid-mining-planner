@@ -124,3 +124,19 @@ The response is **byte-identical** to `vendor/naif/pck00010.tpc` (`Buffer.compar
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** 8 planets' pole/PM triples are in one 126 kB kernel (about 24 lines to read); there are 2 hard-coded tilt constants and 2 tilt groups to replace; 0 pole constants exist in code; Uranus and Neptune are absent from the shipped view; of the 15 QOL rows in the table, 10 have some code present (T3-1 and T3-2 only partly), 3 were not found (T3-3, T4-1, T4-2), 1 is blocked on a recon (C2) and 1 is a logged open bug (the footer text).
 - **What changes an estimate:** whether planets spin; whether the QOL tiers are in this slice; whether Uranus/Neptune and long outer-planet ephemerides enter (a new fixture and a payload cost, see G21/G22).
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 24 | Living Sky | Planet axes corrected, Uranus and Neptune, launch sites, labels and QOL backlog | G (planetary axes, math-gated) | 21 | 24–32 | ≈ late May → early Jun |
+
+**Section 1, from the roadmap's §3:**
+
+- **24 Living Sky.** Planetary poles from the vendored PCK (G), Uranus and Neptune, launch and landing sites on WGS84, the label system and the triaged QOL backlog. Exit: axes within stated tolerance of reference images.
+
+**Section 8, the roadmap's estimate:** 24–32 hours, window ≈ late May → early Jun; both [Speculative, ±30%] (roadmap §2 footnote).

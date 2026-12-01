@@ -142,3 +142,19 @@ most over a day). Same frame, centre and units. The planetary data reaches 2041 
 | 2052-01-01 | 4,018 | +5.29 MB | +0.88 MB | 12.50 MB | 3.56 MB |
 
 - **What changes a size estimate:** (a) the fixture is plain JSON shipped as-is, so every added year costs raw bytes on the porkchop page unless it is served compressed; (b) the cache regeneration, not the fetch, dominates wall time (about 52 minutes recorded); (c) the stale generator path and the 4,500 s guard are likely small extra tasks; (d) if the rolling-fixture refresh is folded in, it adds the 8 fetch commands and 4 builders above.
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 21 | Horizon | Earth and planet ephemeris to 2060; a disclosure state past the truth fixture's end (2045-12-28) | D (re-runnable evidence), E6–E9, rolling-sky CI regeneration | 20 | 32–44 | ≈ Jan → early Feb 2027 |
+
+**Section 1, from the roadmap's §3:**
+
+- **21 Horizon.** Earth past 2040 (26.5% of paired-return cells are refused today, SLICE_20 §9.4; 31.4% on overnight N4's coarse grid, §9.8) and the grid to 2060, with a fourth disclosure state past the truth fixture's last sample (2045-12-28, measured by the burn run; earlier documents say "2046"). The rolling sky data expires **2027-03-31**: this slice regenerates it or ships the CI cron that does. Exit: no Earth-span refusal before 2060; regenerated caches with provenance tests.
+
+**Section 8, the roadmap's estimate:** 32–44 hours, window ≈ Jan → early Feb 2027; both [Speculative, ±30%] (roadmap §2 footnote).

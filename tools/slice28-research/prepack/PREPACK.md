@@ -117,3 +117,19 @@ Probe tally for this pack: 4 requests; 2 returned HTTP 200 (the NTRS retry and a
 - **Roadmap's estimate: MISSING** (roadmap not supplied).
 - **Measured here:** the scaffold is 206 lines of low-thrust source (`edelbaum.ts` 82 + `types.ts` 124) and 317 lines of low-thrust tests (121 + 116 + 80), plus the 184-line draft founding doc; the Edelbaum path needs no integrator; Sims-Flanagan needs an optimizer; direct integration needs Slice 22's integrator.
 - **What changes an estimate:** which of the three methods is chosen; whether the scaffold branch is reused or rewritten; whether engine data and published oracles can be sourced; the multi-agent audit required before any flag turns on.
+
+## Addendum 2026-12-01 — roadmap text for sections 1 and 8
+
+The roadmap is now committed at `strategy/ASTER_ROADMAP_2026-11.md` (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). Sections 1 and 8 above are kept as written; this addendum supplies what they marked MISSING. The roadmap, adopted 2026-11-27, governs slice names and numbers.
+
+**Section 1, from the roadmap's §2:**
+
+| Slice | Name | Headline | Carried front (first) | Depends on | Est. h* | Window* |
+|---|---|---|---|---|---|---|
+| 28 | Low-Thrust | Ion-engine trajectories: thrust and coast arcs, toggleable thrust vectors | backlog hygiene | 22, 23 | 40–56 | ≈ Sep → Nov |
+
+**Section 1, from the roadmap's §3:**
+
+- **28 Low-Thrust.** Ion-engine trajectories on Slice 22's integrator, with thrust and coast arcs in Mission View. Solar sails stay out (untested, per Hudson). Exit: oracle-validated low-thrust transfers for a sample of bodies.
+
+**Section 8, the roadmap's estimate:** 40–56 hours, window ≈ Sep → Nov; both [Speculative, ±30%] (roadmap §2 footnote).
