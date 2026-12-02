@@ -1,0 +1,494 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { h, render } from 'preact';
+import { runTsc } from './helpers/run-tsc.mjs';
+
+// S20 Front C, Step 9 commit B (DEC-20-6, SLICE_20 SS9.11 items 5 and 6; DEC-20-14):
+// the porkchop view's ranked readouts (grid extremes, global-minimum readout) honour
+// the supported-windows filter, with copy C-5..C-7 and their controls; the through-sun
+// token and its C-9 sentence reach the pinned readout. Each test names the mutant it kills.
+// The fake-DOM harness below is copied verbatim from tests/v2-porkchop-honesty.test.mjs
+// (that file is not edited).
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
+const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-porkchop-filter-ui');
+const viewSourcePath = path.join(repoRoot, 'src', 'v2', 'porkchop', 'porkchop-view.ts');
+const DASH = String.fromCharCode(0x2014);
+
+async function loadPorkchopView() {
+  fs.rmSync(tempOutDir, { recursive: true, force: true });
+  fs.mkdirSync(tempOutDir, { recursive: true });
+  const result = runTsc([
+    '--pretty', 'false', '--outDir', tempOutDir, '--rootDir', path.join(repoRoot, 'src', 'v2'),
+    '--module', 'NodeNext', '--target', 'ES2020', '--moduleResolution', 'NodeNext', '--isolatedModules', 'true',
+    viewSourcePath,
+  ], { cwd: repoRoot, encoding: 'utf8' });
+  assert.equal(result.status, 0, `tsc compilation failed\n${result.stderr || result.stdout}`);
+  return import(`${pathToFileURL(path.join(tempOutDir, 'porkchop', 'porkchop-view.js')).href}?filterui=${Date.now()}`);
+}
+
+class FakeNode {
+  constructor(ownerDocument, nodeType) {
+    this.ownerDocument = ownerDocument;
+    this.nodeType = nodeType;
+    this.parentNode = null;
+    this.childNodes = [];
+  }
+
+  appendChild(child) {
+    return this.insertBefore(child, null);
+  }
+
+  insertBefore(child, before) {
+    if (child.parentNode) {
+      child.parentNode.removeChild(child);
+    }
+    child.parentNode = this;
+    if (before === null || before === undefined) {
+      this.childNodes.push(child);
+      return child;
+    }
+    const index = this.childNodes.indexOf(before);
+    this.childNodes.splice(index < 0 ? this.childNodes.length : index, 0, child);
+    return child;
+  }
+
+  removeChild(child) {
+    const index = this.childNodes.indexOf(child);
+    if (index >= 0) {
+      this.childNodes.splice(index, 1);
+      child.parentNode = null;
+    }
+    return child;
+  }
+
+  replaceChildren(...children) {
+    for (const child of [...this.childNodes]) {
+      this.removeChild(child);
+    }
+    for (const child of children) {
+      this.appendChild(child);
+    }
+  }
+
+  remove() {
+    this.parentNode?.removeChild(this);
+  }
+
+  get firstChild() {
+    return this.childNodes[0] ?? null;
+  }
+
+  get nextSibling() {
+    if (!this.parentNode) {
+      return null;
+    }
+    const index = this.parentNode.childNodes.indexOf(this);
+    return index >= 0 ? this.parentNode.childNodes[index + 1] ?? null : null;
+  }
+
+  get textContent() {
+    return this.childNodes.map((child) => child.textContent).join('');
+  }
+
+  set textContent(value) {
+    this.replaceChildren(this.ownerDocument.createTextNode(String(value)));
+  }
+}
+
+class FakeTextNode extends FakeNode {
+  constructor(ownerDocument, text) {
+    super(ownerDocument, 3);
+    this.data = text;
+  }
+
+  get nodeValue() {
+    return this.data;
+  }
+
+  set nodeValue(value) {
+    this.data = String(value);
+  }
+
+  get textContent() {
+    return this.data;
+  }
+
+  set textContent(value) {
+    this.data = String(value);
+  }
+}
+
+function canvasContext() {
+  return {
+    imageSmoothingEnabled: false,
+    fillStyle: '',
+    strokeStyle: '',
+    lineWidth: 1,
+    lineCap: 'butt',
+    createImageData: (width, height) => ({ data: new Uint8ClampedArray(width * height * 4), width, height }),
+    putImageData() {},
+    clearRect() {},
+    drawImage() {},
+    fillRect() {},
+    save() {},
+    restore() {},
+    beginPath() {},
+    moveTo() {},
+    lineTo() {},
+    arc() {},
+    rect() {},
+    fill() {},
+    stroke() {},
+    setLineDash() {},
+  };
+}
+
+class FakeElement extends FakeNode {
+  constructor(ownerDocument, localName) {
+    super(ownerDocument, 1);
+    this.localName = localName;
+    this.nodeName = localName.toUpperCase();
+    this.attributes = new Map();
+    this.style = { cssText: '', setProperty() {} };
+    this.className = '';
+    this.ownerSVGElement = undefined;
+    this.listeners = new Map();
+    this.width = 1000;
+    this.height = 500;
+  }
+
+  setAttribute(name, value) {
+    this.attributes.set(name, String(value));
+    if (name === 'class') {
+      this.className = String(value);
+    }
+  }
+
+  getAttribute(name) {
+    return this.attributes.get(name) ?? null;
+  }
+
+  removeAttribute(name) {
+    this.attributes.delete(name);
+  }
+
+  addEventListener(type, handler) {
+    this.listeners.set(type, handler);
+  }
+
+  removeEventListener(type, handler) {
+    if (this.listeners.get(type) === handler) {
+      this.listeners.delete(type);
+    }
+  }
+
+  dispatchEvent(event) {
+    const nextEvent = event ?? {};
+    nextEvent.target = this;
+    nextEvent.currentTarget = this;
+    const directKey = Object.keys(this.l ?? {}).find((key) => key.toLowerCase().startsWith(nextEvent.type.toLowerCase()));
+    const directHandler = directKey === undefined ? undefined : this.l[directKey];
+    if (typeof directHandler === 'function') {
+      directHandler(nextEvent);
+      return true;
+    }
+    const handler = this.listeners.get(nextEvent.type)
+      ?? this.listeners.get([...this.listeners.keys()].find((key) => key.toLowerCase() === nextEvent.type.toLowerCase()));
+    handler?.call(this, nextEvent);
+    return true;
+  }
+
+  getContext(kind) {
+    return kind === '2d' ? canvasContext() : null;
+  }
+
+  get clientWidth() {
+    return 760;
+  }
+
+  get clientHeight() {
+    return 420;
+  }
+
+  getBoundingClientRect() {
+    return { left: 0, top: 0, right: 760, bottom: 420, width: 760, height: 420 };
+  }
+}
+
+class FakeDocument {
+  constructor() {
+    this.nodeType = 9;
+    this.body = new FakeElement(this, 'body');
+  }
+
+  createElement(localName) {
+    return new FakeElement(this, localName);
+  }
+
+  createElementNS(_namespace, localName) {
+    return new FakeElement(this, localName);
+  }
+
+  createTextNode(text) {
+    return new FakeTextNode(this, String(text));
+  }
+}
+
+class FakeWindow {
+  constructor(document) {
+    this.document = document;
+    this.listeners = new Map();
+  }
+
+  addEventListener(type, handler) {
+    this.listeners.set(type, handler);
+  }
+
+  removeEventListener(type, handler) {
+    if (this.listeners.get(type) === handler) {
+      this.listeners.delete(type);
+    }
+  }
+}
+
+function findElements(node, localName) {
+  const found = [];
+  if (node.localName === localName) {
+    found.push(node);
+  }
+  for (const child of node.childNodes ?? []) {
+    found.push(...findElements(child, localName));
+  }
+  return found;
+}
+
+async function flushEffects() {
+  for (let index = 0; index < 20; index += 1) {
+    await Promise.resolve();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+}
+
+function makeCell(depJD, tofDays, c3) {
+  return {
+    depJD,
+    tofDays,
+    status: 'ok',
+    M: 0,
+    branches: [{
+      branch: 'single',
+      converged: true,
+      c3,
+      vInfDep: Math.sqrt(c3),
+      vInfArr: 1,
+      dlaDeg: 0,
+      x: 0,
+      v1: [0, 0, 0],
+      v2: [0, 0, 0],
+    }],
+    selectedBranch: 0,
+  };
+}
+
+const bodyElements = {
+  aM: 1.1 * 149597870700,
+  e: 0.1,
+  iRad: 0,
+  omRad: 0,
+  wRad: 0,
+  maRad: 0,
+  epochTdbSeconds: 0,
+};
+
+const gridParams = {
+  depStartJD: 2461041.500800741,
+  depEndJD: 2461042.500800741,
+  tofMinDays: 200,
+  tofMaxDays: 300,
+  nDep: 2,
+  nTof: 2,
+};
+
+async function withFakeDom(callback) {
+  const previous = {
+    document: globalThis.document,
+    window: globalThis.window,
+    Node: globalThis.Node,
+    Element: globalThis.Element,
+    HTMLElement: globalThis.HTMLElement,
+  };
+  const document = new FakeDocument();
+  globalThis.document = document;
+  globalThis.window = new FakeWindow(document);
+  globalThis.Node = FakeNode;
+  globalThis.Element = FakeElement;
+  globalThis.HTMLElement = FakeElement;
+  try {
+    return await callback(document);
+  } finally {
+    globalThis.document = previous.document;
+    globalThis.window = previous.window;
+    globalThis.Node = previous.Node;
+    globalThis.Element = previous.Element;
+    globalThis.HTMLElement = previous.HTMLElement;
+  }
+}
+
+// ---------------------------------------------------------------- Step 9B tests
+// Cells in the view's order: [dep0 tofMin, dep0 tofMax, dep1 tofMin, dep1 tofMax].
+const A00 = gridParams.depStartJD + gridParams.tofMinDays;
+const A10 = gridParams.depEndJD + gridParams.tofMinDays;
+const A11 = gridParams.depEndJD + gridParams.tofMaxDays;
+const boundaryAt = (encounterJd) => ({ encounterJd, encounterDateLabel: '2028-09-12', encounterBody: 'Earth' });
+const gridCells = () => [
+  makeCell(gridParams.depStartJD, gridParams.tofMinDays, 5), // arrives A00: supported when the boundary is A10
+  makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.5), // arrives dep0 + tofMax
+  makeCell(gridParams.depEndJD, gridParams.tofMinDays, 2), // arrives A10
+  makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 9), // arrives A11
+];
+
+async function mountView(PorkchopView, document, extra) {
+  const readouts = { minimum: undefined };
+  const props = {
+    client: { computeGrid: async () => ({ cells: gridCells(), compute_ms: 1 }) },
+    bodyId: 'asteroid-99942', bodyLabel: 'Apophis', bodyElements, gridParams, M: 0, showGridExtremes: true,
+    onGlobalMinimumCellChange: (readout) => { readouts.minimum = readout; },
+    ...extra,
+  };
+  const mount = document.createElement('div');
+  render(h(PorkchopView, props), mount);
+  await flushEffects();
+  return { mount, readouts, props };
+}
+
+// Mutants killed: filter ignored (extremes still name the unsupported 1.5 and 9); count not shown; plural/singular swapped.
+test('filter on: extremes and the global-minimum readout come from supported cells; C-5 under the heading', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const { mount, readouts } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: true, onHideUnsupportedChange: () => {} });
+    const text = mount.textContent;
+    assert.ok(text.includes(`3 cells hidden from these extremes: they arrive after the date Aster can vouch for this orbit ${DASH} show them`), text);
+    assert.match(text, /Lowest departure C3 in this grid.*5\.000000/);
+    assert.doesNotMatch(text, /1\.500000|9\.000000/);
+    assert.equal(readouts.minimum.c3, 5, 'the global-minimum readout is the lowest SUPPORTED c3');
+    render(null, mount);
+    await flushEffects();
+  });
+});
+
+test('filter on, exactly one cell hidden: C-5s', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const { mount } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A11), hideUnsupported: true, onHideUnsupportedChange: () => {} });
+    assert.ok(mount.textContent.includes(`1 cell hidden from these extremes: it arrives after the date Aster can vouch for this orbit ${DASH} show it`));
+    render(null, mount);
+    await flushEffects();
+  });
+});
+
+// Mutants killed: C-7 missing; filter-off extremes changing; the existing unsupported-region note on an extreme dropped.
+test('filter off: C-7, the unfiltered extremes, and the unchanged unsupported-region note', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const { mount, readouts } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: false, onHideUnsupportedChange: () => {} });
+    const text = mount.textContent;
+    assert.ok(text.includes(`Showing 3 cells that arrive after the date Aster can vouch for this orbit ${DASH} hide them`), text);
+    assert.doesNotMatch(text, /hidden from these extremes/);
+    assert.match(text, /1\.500000/);
+    assert.match(text, /9\.000000/);
+    assert.match(text, /arrives after the 2028-09-12 encounter \(unsupported region\)/);
+    assert.equal(readouts.minimum.c3, 1.5);
+    render(null, mount);
+    await flushEffects();
+  });
+});
+
+// Mutant killed: the filter applied when the prop is absent (every other surface must be unchanged).
+test('hideUnsupported absent behaves as off; no boundary (L2) shows no notice in either state', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const absent = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10) });
+    assert.match(absent.mount.textContent, /1\.500000/);
+    assert.equal(absent.readouts.minimum.c3, 1.5);
+    for (const hideUnsupported of [true, false]) {
+      const l2 = await mountView(PorkchopView, document, { hideUnsupported, onHideUnsupportedChange: () => {} });
+      assert.doesNotMatch(l2.mount.textContent, /hidden from these extremes|Showing \d+ cells?|No cell in this grid/);
+      assert.match(l2.mount.textContent, /1\.500000/);
+      assert.equal(l2.readouts.minimum.c3, 1.5);
+      render(null, l2.mount);
+    }
+    render(null, absent.mount);
+    await flushEffects();
+  });
+});
+
+// Mutants killed: "No solvable cells" shown instead of C-6; an empty panel; the extremes list still shown.
+test('filter on, no supported cell: C-6 and a refusal state, never an empty panel', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const { mount, readouts } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A00), hideUnsupported: true, onHideUnsupportedChange: () => {} });
+    const text = mount.textContent;
+    assert.ok(text.includes(`No cell in this grid arrives before 2028-09-12; 4 unsupported cells are hidden ${DASH} show them`), text);
+    assert.doesNotMatch(text, /No solvable cells in this grid/);
+    assert.doesNotMatch(text, /Lowest departure C3 in this grid/);
+    assert.equal(readouts.minimum, null, 'no supported cell, so no global-minimum readout');
+    const single = await mountView(PorkchopView, document, {
+      supportBoundary: boundaryAt(A00), hideUnsupported: true, onHideUnsupportedChange: () => {},
+      client: { computeGrid: async () => ({ cells: gridCells().map((cell, i) => (i === 0 ? cell : { ...cell, status: 'no_solution', selectedBranch: null, branches: [] })), compute_ms: 1 }) },
+    });
+    assert.ok(single.mount.textContent.includes(`1 unsupported cell is hidden ${DASH} show it`), single.mount.textContent);
+    render(null, mount);
+    render(null, single.mount);
+    await flushEffects();
+  });
+});
+
+// Mutants killed: the control being a span; the handler not receiving the NEW state; accessible name != visible text.
+test('the control is a real button named by its text and reports the new state', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const calls = [];
+    const on = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: true, onHideUnsupportedChange: (v) => calls.push(v) });
+    const showThem = findElements(on.mount, 'button').find((b) => b.textContent === 'show them');
+    assert.ok(showThem, 'a button named "show them"');
+    showThem.dispatchEvent({ type: 'click' });
+    assert.deepEqual(calls, [false], 'turning the filter off');
+    const off = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: false, onHideUnsupportedChange: (v) => calls.push(v) });
+    const hideThem = findElements(off.mount, 'button').find((b) => b.textContent === 'hide them');
+    assert.ok(hideThem, 'a button named "hide them"');
+    hideThem.dispatchEvent({ type: 'click' });
+    assert.deepEqual(calls, [false, true], 'turning the filter back on');
+    render(null, on.mount);
+    render(null, off.mount);
+    await flushEffects();
+  });
+});
+
+// Mutant killed: the status token or its C-9 sentence missing from the pinned readout.
+test('a pinned through-sun cell shows the token (C-8) and the C-9 sentence', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const flagged = (depJD, tofDays) => ({
+      depJD, tofDays, status: 'through-sun', M: 0, selectedBranch: null,
+      branches: [{ branch: 'single', converged: true, c3: 3, vInfDep: 1, vInfArr: 1, dlaDeg: 0, x: 0, v1: [0, 0, 0], v2: [0, 0, 0], refusalReason: 'through-sun' }],
+    });
+    const cells = [makeCell(gridParams.depStartJD, gridParams.tofMinDays, 5), flagged(gridParams.depStartJD, gridParams.tofMaxDays),
+      makeCell(gridParams.depEndJD, gridParams.tofMinDays, 6), makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 7)];
+    const events = [];
+    const { mount } = await mountView(PorkchopView, document, {
+      client: { computeGrid: async () => ({ cells, compute_ms: 1 }) }, onPinnedCellChange: (r) => events.push(r),
+    });
+    findElements(mount, 'canvas')[0].dispatchEvent({ type: 'click', clientX: 1, clientY: 1 });
+    await flushEffects();
+    assert.equal(events.at(-1).status, 'through-sun');
+    assert.ok(mount.textContent.includes('through-sun'));
+    assert.ok(mount.textContent.includes('Refused: every solution for this cell flies through the Sun (perihelion below one solar radius).'));
+    render(null, mount);
+    await flushEffects();
+  });
+});
