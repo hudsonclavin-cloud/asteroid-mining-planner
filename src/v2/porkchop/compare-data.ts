@@ -21,13 +21,23 @@
 // DEC-17-10 bounds validation refuses out-of-span departure windows as a
 // VALUE, never a throw and never a clamp.
 
-import { computePorkchopGrid } from './grid-compute.js';
+import { computePorkchopGrid, computeReturnPorkchopGrid } from './grid-compute.js';
 import type {
   PorkchopCell,
   PorkchopEphemerisDependencies,
+  PorkchopReturnBodyMetadata,
+  PorkchopReturnBranch,
 } from './grid-compute.js';
+import {
+  RETURN_STAY_MAX_DAYS,
+  RETURN_STAY_MIN_DAYS,
+  pairedReturnGridParams,
+} from './return-selection.js';
+import { entryControlDvModelBKmps, screenEntrySpeed, type EntrySpeedScreen } from './entry-speed.js';
+import { selectPairedReturn, segmentWithSupportFilter, type PairedReturnSelection } from './supported-filter.js';
+import type { SupportBoundary } from './support-boundary.js';
+import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../core/units.js';
 import { assessPropagation } from './propagation-guard.js';
-import { liveGridMin, segmentWindows } from './segment-windows.js';
 import type { SegmentWindowsResult } from './segment-windows.js';
 import { toSegmentGrid } from './segment-grid.js';
 import { deliveredMassKg, payloadAtC3, spacecraftDvTotalMps } from './launch-vehicles.js';
@@ -48,6 +58,10 @@ export const COMPARE_BODY_CAP = 5;
 export interface CompareBodyInput {
   readonly bodyId: string;
   readonly bodyElements: AsteroidOrbitalElements;
+  /** L1 support boundary (supportBoundaryFor(tier)); absent for every other tier. */
+  readonly supportBoundary?: SupportBoundary;
+  /** Provenance echoed onto the paired return's branch fields; absent fields are reported as not supplied. */
+  readonly bodyMetadata?: PorkchopReturnBodyMetadata;
 }
 
 export interface CompareDataParams {
@@ -100,6 +114,23 @@ export interface CompareDataParams {
   readonly vehicle: LaunchVehicle;
   readonly dvBudget: SpacecraftDvBudget;
   readonly missionMode?: MissionMode;
+  /**
+   * DEC-20-6 / SLICE_20 SS9.11 item 3. true = mask cells arriving at or after a
+   * body's support date BEFORE segmentation (mask, then segment). Absent or
+   * false = the pre-Front-C behaviour, field for field.
+   */
+  readonly hideUnsupported?: boolean;
+  /**
+   * SS9.11 item 4: compute the paired return (M = 0 only, DEC-20-2) at each ok
+   * body's best practical window. Absent = not computed. earthMaxTdbSeconds is
+   * the Earth series' last sample (TDB seconds since J2000), passed to the
+   * kernel as its own argument; when absent it is derived from earthSpanJdTdb.
+   */
+  readonly pairedReturn?: {
+    readonly nDep: number;
+    readonly nTof: number;
+    readonly earthMaxTdbSeconds?: number;
+  };
 }
 
 /** D-04 — provenance echo. Every field is read from the computation that
@@ -121,6 +152,52 @@ export interface CompareEcho {
   readonly depCellDays: number;
 }
 
+/** The Step 5 support fields, without the large arrays. */
+export interface CompareSupport {
+  readonly boundary: SupportBoundary | undefined;
+  readonly filterApplied: boolean;
+  readonly hiddenWindowCount: number;
+  readonly noSupportedWindow: boolean;
+  readonly supportedLiveMin: number | null;
+  readonly unfilteredLiveMin: number | null;
+}
+
+export interface ComparePairedReturnGrid {
+  /** Compare computes M = 0 only (DEC-20-2); the M = 1 family is not computed here (SS9.4 item 5 disclosure). */
+  readonly M: 0;
+  readonly m1NotComputed: true;
+  readonly nDep: number;
+  readonly nTof: number;
+  readonly depStartJD: number;
+  readonly depEndJD: number;
+  readonly tofMinDays: number;
+  readonly tofMaxDays: number;
+  readonly stayMinDays: number;
+  readonly stayMaxDays: number;
+  readonly earthMaxTdbSeconds: number;
+  readonly computeMs: number;
+}
+
+export type ComparePairedReturn =
+  | { readonly kind: 'no-outbound-window' }
+  | {
+      readonly kind: 'computed';
+      readonly selection: PairedReturnSelection;
+      /** The selected cell and branch (every DEC-20-1 field), or null when nothing was selected. */
+      readonly cell: {
+        readonly depJD: number;
+        readonly tofDays: number;
+        readonly asteroidDepartureTdbSeconds: number;
+        readonly earthArrivalTdbSeconds: number;
+      } | null;
+      readonly branch: PorkchopReturnBranch | null;
+      readonly entry: {
+        readonly screen: EntrySpeedScreen;
+        readonly controlDvModelBKmps: number;
+      } | null;
+      readonly grid: ComparePairedReturnGrid;
+    };
+
 export interface CompareBodyOk {
   readonly ok: true;
   readonly bodyId: string;
@@ -135,6 +212,9 @@ export interface CompareBodyOk {
   /** Launch payload at bestPractical.c3, from the same committed curve lookup. */
   readonly payloadAtC3: PayloadAtC3Result | null;
   readonly echo: CompareEcho;
+  readonly support: CompareSupport;
+  /** Absent when params.pairedReturn is absent. */
+  readonly pairedReturn?: ComparePairedReturn;
 }
 
 export type CompareRefusalReason =
@@ -245,23 +325,40 @@ export function computeCompareData(
       deps,
     );
 
-    const segmentGrid = toSegmentGrid(gridResult.cells, {
-      nDep: params.nDep,
-      nTof: params.nTof,
-      depStartJd: params.depStartJdTdb,
-      depCellDays,
-      tofMinDays: params.tofMinDays,
-      tofCellDays,
-    });
+    // Mask, then segment (DEC-20-6, SS9.11 item 3). With no boundary, or with
+    // the filter off, `filtered` IS the unfiltered pass: the pre-Front-C
+    // behaviour, field for field.
+    const outcome = segmentWithSupportFilter(
+      gridResult.cells,
+      {
+        nDep: params.nDep,
+        nTof: params.nTof,
+        depStartJd: params.depStartJdTdb,
+        depCellDays,
+        tofMinDays: params.tofMinDays,
+        tofCellDays,
+      },
+      {
+        thresholdMode: params.thresholdMode,
+        deltaKm2S2: params.deltaKm2S2,
+        absoluteKm2S2: params.absoluteKm2S2,
+        connectivity: 8,
+        bMinCells: params.bMinCells,
+      },
+      body.supportBoundary,
+      params.hideUnsupported === true,
+    );
 
     // D-04: liveMin is measured directly rather than back-derived as
     // (threshold - Δ). The forward identity liveMin + Δ === threshold is
     // float-exact on the fixture bodies, but the inverse is not guaranteed to
     // round-trip, and this value is displayed.
-    const measuredLiveMin = liveGridMin(segmentGrid.cells);
-    const liveMin = Number.isFinite(measuredLiveMin) ? measuredLiveMin : null;
-
-    if (liveMin === null) {
+    //
+    // The 'no-convergence' refusal stays tied to the UNFILTERED live minimum: a
+    // body whose converged cells are all unsupported is not 'no-convergence'; it
+    // is noSupportedWindow. The echoed liveMin is the one the threshold was
+    // actually anchored on (the supported minimum while the filter is applied).
+    if (outcome.unfilteredLiveMin === null) {
       results.push({
         ok: false,
         bodyId: body.bodyId,
@@ -272,14 +369,8 @@ export function computeCompareData(
       });
       continue;
     }
-
-    const segmentation = segmentWindows(segmentGrid, {
-      thresholdMode: params.thresholdMode,
-      deltaKm2S2: params.deltaKm2S2,
-      absoluteKm2S2: params.absoluteKm2S2,
-      connectivity: 8,
-      bMinCells: params.bMinCells,
-    });
+    const liveMin = outcome.filterApplied ? outcome.supportedLiveMin : outcome.unfilteredLiveMin;
+    const segmentation = outcome.filtered;
 
     const bestC3 = segmentation.bestPractical?.c3 ?? null;
     const payloadAtBestC3: PayloadAtC3Result | null =
@@ -304,7 +395,7 @@ export function computeCompareData(
       payloadAtC3: payloadAtBestC3,
       echo: {
         liveMin,
-        liveMinNearZeroC3Degenerate: isNearZeroC3Degenerate(liveMin),
+        liveMinNearZeroC3Degenerate: liveMin !== null && isNearZeroC3Degenerate(liveMin),
         bestPracticalNearZeroC3Degenerate:
           segmentation.bestPractical !== null &&
           isNearZeroC3Degenerate(segmentation.bestPractical.c3),
@@ -315,8 +406,101 @@ export function computeCompareData(
         nTof: params.nTof,
         depCellDays,
       },
+      support: {
+        boundary: body.supportBoundary,
+        filterApplied: outcome.filterApplied,
+        hiddenWindowCount: outcome.hiddenWindowCount,
+        noSupportedWindow: outcome.noSupportedWindow,
+        supportedLiveMin: outcome.supportedLiveMin,
+        unfilteredLiveMin: outcome.unfilteredLiveMin,
+      },
+      ...(params.pairedReturn === undefined
+        ? {}
+        : { pairedReturn: computePairedReturn(body, segmentation, params, deps) }),
     });
   }
 
   return results;
+}
+
+/**
+ * SS9.11 item 4: the paired return at a body's best practical window (after the
+ * filter), M = 0 only (DEC-20-2), selected by DEC-20-2's objective under the
+ * same filter. The body already passed the propagation guard above, so this
+ * reuses that verdict rather than computing a second one. The 20,000 return
+ * cells are deliberately not stored.
+ */
+function computePairedReturn(
+  body: CompareBodyInput,
+  segmentation: SegmentWindowsResult,
+  params: CompareDataParams,
+  deps: PorkchopEphemerisDependencies,
+): ComparePairedReturn {
+  const requested = params.pairedReturn;
+  const best = segmentation.bestPractical;
+  if (requested === undefined || best === null) {
+    return { kind: 'no-outbound-window' };
+  }
+  const arrivalJd = best.argmin.depJd + best.argmin.tofDays;
+  const arrivalTdbSeconds = (arrivalJd - J2000_TDB_JULIAN_DATE) * SECONDS_PER_DAY;
+  const earthMaxTdbSeconds =
+    requested.earthMaxTdbSeconds ??
+    (params.earthSpanJdTdb.lastSample - J2000_TDB_JULIAN_DATE) * SECONDS_PER_DAY;
+  // The Earth maximum is passed to the kernel as its own argument; the spread of
+  // earthMaxTdbSeconds inside pairedReturnGridParams is not relied on (it names a
+  // field PorkchopReturnGridParams does not have).
+  const window = pairedReturnGridParams(arrivalTdbSeconds, { nDep: requested.nDep, nTof: requested.nTof });
+  const gridParams = {
+    depStartJD: window.depStartJD,
+    depEndJD: window.depEndJD,
+    tofMinDays: window.tofMinDays,
+    tofMaxDays: window.tofMaxDays,
+    nDep: window.nDep,
+    nTof: window.nTof,
+    ...(body.supportBoundary === undefined ? {} : { supportBoundary: body.supportBoundary }),
+  };
+  const returnGrid = computeReturnPorkchopGrid(
+    body.bodyElements,
+    gridParams,
+    0,
+    deps,
+    earthMaxTdbSeconds,
+    body.bodyMetadata,
+  );
+  const selection = selectPairedReturn([returnGrid], params.hideUnsupported === true);
+  const grid: ComparePairedReturnGrid = {
+    M: 0,
+    m1NotComputed: true,
+    nDep: window.nDep,
+    nTof: window.nTof,
+    depStartJD: window.depStartJD,
+    depEndJD: window.depEndJD,
+    tofMinDays: window.tofMinDays,
+    tofMaxDays: window.tofMaxDays,
+    stayMinDays: RETURN_STAY_MIN_DAYS,
+    stayMaxDays: RETURN_STAY_MAX_DAYS,
+    earthMaxTdbSeconds,
+    computeMs: returnGrid.compute_ms,
+  };
+  if (selection.kind !== 'selected') {
+    return { kind: 'computed', selection, cell: null, branch: null, entry: null, grid };
+  }
+  const cell = returnGrid.cells[selection.cellIndex];
+  const branch = cell.branches[selection.branchIndex];
+  return {
+    kind: 'computed',
+    selection,
+    cell: {
+      depJD: cell.depJD,
+      tofDays: cell.tofDays,
+      asteroidDepartureTdbSeconds: cell.asteroidDepartureTdbSeconds,
+      earthArrivalTdbSeconds: cell.earthArrivalTdbSeconds,
+    },
+    branch,
+    entry: {
+      screen: screenEntrySpeed(branch.vInfEKmps),
+      controlDvModelBKmps: entryControlDvModelBKmps(branch.vInfEKmps),
+    },
+    grid,
+  };
 }
