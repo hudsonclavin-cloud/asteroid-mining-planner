@@ -2,7 +2,9 @@ import type { AsteroidOrbitalElements } from '../core/constants/asteroids.js';
 import type { CanonicalState } from '../core/types.js';
 import { propagateKeplerianStateVectors } from '../core/propagators/keplerian.js';
 import { interpolateIndexedBodyStateSeries } from './earth-index.js';
+import { assessPropagation, type PropagationRefusalReason } from './propagation-guard.js';
 import {
+  RETURN_GRID_METADATA,
   computePorkchopGrid,
   computeReturnPorkchopGrid,
   type PorkchopBranch,
@@ -90,6 +92,15 @@ export interface PorkchopWorkerReturnGridResultMessage {
   readonly earthSpanRefusedCount: number;
   readonly metadata: PorkchopReturnGridMetadata;
   readonly compute_ms: number;
+  /**
+   * Present only when the propagation guard refused the body (NOTE-d): the
+   * refusal is a value, never a thrown RangeError. `message` is the guard's
+   * verbatim sentence.
+   */
+  readonly propagationRefusal?: {
+    readonly reason: PropagationRefusalReason;
+    readonly message: string;
+  };
 }
 
 export type PorkchopWorkerGridResultMessage =
@@ -251,6 +262,25 @@ export function installPorkchopWorker(
         M: message.M,
         cells: result.cells.map(stripCell),
         compute_ms: result.compute_ms,
+      });
+      return;
+    }
+
+    // NOTE-d: the return kernel propagates the body at every departure, and the
+    // propagator throws on a non-elliptical orbit (2015 D1, e = 1.0035). Refuse
+    // as a value before any grid work.
+    const propagation = assessPropagation(message.bodyElements);
+    if (propagation.propagatable === false) {
+      scope.postMessage({
+        type: 'grid-result',
+        direction: 'return',
+        bodyId: message.bodyId,
+        M: message.M,
+        cells: [],
+        earthSpanRefusedCount: 0,
+        metadata: RETURN_GRID_METADATA,
+        compute_ms: 0,
+        propagationRefusal: { reason: propagation.reason, message: propagation.message },
       });
       return;
     }
