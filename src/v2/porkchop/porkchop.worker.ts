@@ -173,7 +173,7 @@ function stripReturnBranch(branch: PorkchopReturnBranch): PorkchopWorkerReturnBr
     elementProvenance: branch.elementProvenance,
     tier: branch.tier,
     notSupplied: branch.notSupplied,
-    support: branch.support,
+    departureAfterSupport: branch.departureAfterSupport,
     notEvaluated: branch.notEvaluated,
   };
 }

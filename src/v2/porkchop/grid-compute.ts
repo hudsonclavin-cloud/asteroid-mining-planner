@@ -6,7 +6,7 @@ import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../core/units.js';
 import { dlaDegFromVInf } from '../core/lambert/dla.js';
 import { lambertMultiRev, type MultiRevResult } from '../core/lambert/lambert-multi-rev.js';
 import { assessSunArc, type SunArcAssessment } from './sun-arc.js';
-import { isReturnDepartureUnsupported, selectReturnBranch } from './return-selection.js';
+import { isReturnDepartureAfterSupport, selectReturnBranch } from './return-selection.js';
 import type { SupportBoundary } from './support-boundary.js';
 
 const METERS_PER_KILOMETER = 1000;
@@ -110,7 +110,7 @@ export interface PorkchopReturnBranch {
   readonly elementProvenance: string | null;
   readonly tier: string | null;
   readonly notSupplied: readonly ('elementProvenance' | 'tier')[];
-  readonly support: boolean | null;
+  readonly departureAfterSupport: boolean | null;
   readonly notEvaluated: {
     readonly bPlane: null;
     readonly entryFlightPathAngle: null;
@@ -332,7 +332,7 @@ function mapReturnBranches(
       elementProvenance: bodyMetadata?.elementProvenance ?? null,
       tier: bodyMetadata?.tier ?? null,
       notSupplied,
-      support: isReturnDepartureUnsupported(asteroidDepartureJd, supportBoundary),
+      departureAfterSupport: isReturnDepartureAfterSupport(asteroidDepartureJd, supportBoundary),
       notEvaluated: notEvaluatedReturnFields(),
     };
   });
