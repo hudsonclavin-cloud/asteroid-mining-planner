@@ -48,7 +48,7 @@ export interface PorkchopBranch {
 export interface PorkchopCell {
   readonly depJD: number;
   readonly tofDays: number;
-  readonly status: 'ok' | 'no_solution' | 'stall';
+  readonly status: 'ok' | 'no_solution' | 'stall' | 'through-sun';
   readonly M: number;
   readonly branches: readonly PorkchopBranch[];
   readonly selectedBranch: number | null;
@@ -64,7 +64,7 @@ export interface PorkchopReturnGridParams extends PorkchopGridParams {
   readonly supportBoundary?: SupportBoundary;
 }
 
-export type PorkchopReturnCellStatus = 'ok' | 'no_solution' | 'stall' | 'earth-span';
+export type PorkchopReturnCellStatus = 'ok' | 'no_solution' | 'stall' | 'through-sun' | 'earth-span';
 
 export interface PorkchopReturnBodyMetadata {
   readonly elementProvenance?: string;
@@ -229,6 +229,23 @@ function mapBranches(
   }
 
   return branches;
+}
+
+/**
+ * Status of a cell with no selected branch (DEC-20-14, SLICE_20 SS9.11 item 9a):
+ * 'through-sun' when at least one branch converged and every converged branch
+ * is refused through the Sun; otherwise 'stall'.
+ */
+export function statusWithoutSelection(
+  branches: readonly { readonly converged: boolean; readonly refusalReason?: string }[],
+): 'through-sun' | 'stall' {
+  let anyConverged = false;
+  for (const branch of branches) {
+    if (!branch.converged) continue;
+    anyConverged = true;
+    if (branch.refusalReason !== 'through-sun') return 'stall';
+  }
+  return anyConverged ? 'through-sun' : 'stall';
 }
 
 function resolveSelectedBranch(branches: readonly PorkchopBranch[]): number | null {
@@ -403,7 +420,7 @@ export function computePorkchopGrid(
       cells[cellIndex] = {
         depJD,
         tofDays,
-        status: selectedBranch === null ? 'stall' : 'ok',
+        status: selectedBranch === null ? statusWithoutSelection(branches) : 'ok',
         M,
         branches,
         selectedBranch,
@@ -520,7 +537,7 @@ export function computeReturnPorkchopGrid(
       cells[cellIndex] = {
         depJD,
         tofDays,
-        status: selectedBranch === null ? 'stall' : 'ok',
+        status: selectedBranch === null ? statusWithoutSelection(branches) : 'ok',
         M,
         asteroidDepartureTdbSeconds,
         earthArrivalTdbSeconds,

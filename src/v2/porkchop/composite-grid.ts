@@ -32,7 +32,7 @@
 export interface CompositableCell {
   readonly depJD: number;
   readonly tofDays: number;
-  readonly status: 'ok' | 'no_solution' | 'stall';
+  readonly status: 'ok' | 'no_solution' | 'stall' | 'through-sun';
   readonly M: number;
   readonly selectedBranch: number | null;
   readonly branches: readonly { readonly c3: number }[];
@@ -63,6 +63,11 @@ export interface CompositeCounts {
 export interface CompositeGridResult<C extends CompositableCell> {
   readonly cells: readonly C[];
   readonly counts: CompositeCounts;
+}
+
+/** 'through-sun' is a reason-named stall (DEC-20-14): it takes a stall's place and priority. */
+function isStallLike(status: CompositableCell['status']): boolean {
+  return status === 'stall' || status === 'through-sun';
 }
 
 /** Selected-branch C3 for a cell, or null when the cell has no converged selection. */
@@ -149,11 +154,11 @@ export function compositeGrids<C extends CompositableCell>(
 
     // Neither family solved. Preserve a `stall` over a `no_solution` (:207).
     neither += 1;
-    if (a.status === 'stall') {
+    if (isStallLike(a.status)) {
       neitherStall += 1;
       cells[index] = a;
       fromM0 += 1;
-    } else if (b.status === 'stall') {
+    } else if (isStallLike(b.status)) {
       neitherStall += 1;
       cells[index] = b;
       fromM1 += 1;

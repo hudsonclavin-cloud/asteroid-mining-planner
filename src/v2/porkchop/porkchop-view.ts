@@ -22,6 +22,7 @@ import { FeasibilityBadge } from '../app/design/components/FeasibilityBadge.js';
 import { computeDualFamilyGrids, type DualFamilyGrids } from './dual-m-compute.js';
 import { compositeGrids, gridExtremes } from './composite-grid.js';
 import { assessPropagation } from './propagation-guard.js';
+import { THROUGH_SUN_REFUSAL_COPY, THROUGH_SUN_STATUS_TOKEN } from './supported-filter-copy.js';
 import {
   boundaryTofDaysAtDeparture,
   isArrivalAfterEncounter,
@@ -1457,6 +1458,9 @@ export function PorkchopView(props: PorkchopViewProps) {
             { style: 'display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:13px;line-height:1.5;' },
             h('span', null, 'Solver status'),
             h('span', null, pinnedReadout.status),
+            ...(pinnedReadout.status === THROUGH_SUN_STATUS_TOKEN
+              ? [h('span', null, ''), h('span', null, THROUGH_SUN_REFUSAL_COPY)]
+              : []),
             h('span', null, 'Departure'),
             h('span', null, formatJdTdb(pinnedReadout.depJD)),
             h('span', null, 'Arrival'),

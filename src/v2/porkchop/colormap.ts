@@ -1,4 +1,4 @@
-export type PorkchopCellStatus = 'ok' | 'no_solution' | 'stall';
+export type PorkchopCellStatus = 'ok' | 'no_solution' | 'stall' | 'through-sun';
 export type Rgb = readonly [number, number, number];
 
 export const C3_COLOR_MIN = 1;
@@ -64,7 +64,7 @@ export function colorForPorkchopCell(status: PorkchopCellStatus, c3Km2S2: number
   if (status === 'no_solution') {
     return NO_SOLUTION_RGB;
   }
-  if (status === 'stall') {
+  if (status === 'stall' || status === 'through-sun') {
     return STALL_RGB;
   }
   return c3ToViridisRgb(c3Km2S2 ?? C3_COLOR_MAX);

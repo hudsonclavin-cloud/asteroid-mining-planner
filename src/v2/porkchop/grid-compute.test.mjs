@@ -502,7 +502,7 @@ test('return cell with only through-sun converged branches reports stall', async
   );
 
   const [cell] = result.cells;
-  assert.equal(cell.status, 'stall');
+  assert.equal(cell.status, 'through-sun');
   assert.equal(cell.selectedBranch, null);
   assert.equal(cell.branches.length, 2);
   assert.ok(cell.branches.every((branch) => branch.converged));
