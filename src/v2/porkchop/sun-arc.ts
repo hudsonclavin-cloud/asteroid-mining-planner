@@ -46,7 +46,6 @@ export function assessSunArc(
   M: number,
 ): SunArcAssessment {
   const radius = magnitude(r1Km);
-  const speedSquared = dot(v1Kmps, v1Kmps);
   const angularMomentum = cross(r1Km, v1Kmps);
   const hSquared = dot(angularMomentum, angularMomentum);
   const hMagnitude = Math.sqrt(hSquared);
@@ -73,10 +72,6 @@ export function assessSunArc(
     passesPerihelion = departureTrueAnomaly > arrivalTrueAnomaly;
   }
 
-  // Keep the speed calculation in the element derivation visible to reviewers;
-  // it also makes a non-finite input produce a non-flagged diagnostic result
-  // rather than a silent exception in the hot grid path.
-  void speedSquared;
   const refusalReason = perihelionKm < SOLAR_PERIHELION_LIMIT_KM && passesPerihelion
     ? THROUGH_SUN_REASON
     : undefined;
