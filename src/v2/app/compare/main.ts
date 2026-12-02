@@ -29,7 +29,7 @@
 // interval, day values at 3 significant figures).
 
 import { h, render } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
 import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
 import {
   C3_GRID_SAMPLING_DISCLOSURE,
@@ -54,7 +54,20 @@ import {
   type CompareBodyResult,
   type CompareEcho,
 } from '../../porkchop/compare-data.js';
-import { COMPARE_BODIES_CAP, parseCompareBodies } from '../../porkchop/compare-url.js';
+import {
+  COMPARE_BODIES_CAP,
+  parseCompareBodies,
+  parseHideUnsupported,
+  withHideUnsupported,
+} from '../../porkchop/compare-url.js';
+import {
+  hiddenWindowsNotice,
+  lowestSupportedC3Line,
+  noSupportedWindowNotice,
+  shownUnsupportedWindowsNotice,
+  type FilterNotice,
+} from '../../porkchop/supported-filter-copy.js';
+import { filterCellsForReadouts } from '../../porkchop/supported-filter.js';
 import { C3Value, type GridDescriptor } from '../design/components/C3Value.js';
 import { NearZeroC3Badge } from '../design/components/NearZeroC3Badge.js';
 import {
@@ -125,6 +138,9 @@ const TOF_MIN_DAYS = 182.5;
 const TOF_MAX_DAYS = 1826.25;
 const DELTA_KM2S2 = 5;
 const B_MIN_CELLS = 2;
+/** Paired-return grid for compare: parity with the porkchop outbound grid (SS9.11 item 8). */
+const PAIRED_RETURN_N_DEP = 200;
+const PAIRED_RETURN_N_TOF = 100;
 const COMPARE_GRID = requestedC3GridFromArgs({
   departureStartUtc: DEPARTURE_WINDOW_START_UTC,
   departureEndUtc: DEPARTURE_WINDOW_END_UTC,
@@ -744,6 +760,28 @@ function payloadCurveProvenance(vehicle: LaunchVehicle, c3: number, payloadKg: n
   return null;
 }
 
+/**
+ * The supported-windows filter as the row sees it (DEC-20-6). Absent = the row
+ * renders without any filter notice (the pre-Front-C view); the page always
+ * passes it. `hideUnsupported` is the page's filter state (default ON), and
+ * `onToggle` flips it.
+ */
+interface CompareFilterView {
+  readonly hideUnsupported: boolean;
+  readonly onToggle: () => void;
+}
+
+const FILTER_CONTROL_STYLE =
+  'display:inline;margin:0 0 0 2px;padding:0;border:0;background:transparent;color:#7dd3fc;font:inherit;text-decoration:underline;cursor:pointer;';
+
+/** One approved notice sentence followed by its real <button> control (accessible name = visible text). */
+function renderFilterNotice(notice: FilterNotice, onToggle: () => void) {
+  return h('span', { style: NOTE_STYLE }, [
+    notice.text,
+    h('button', { type: 'button', onClick: onToggle, style: FILTER_CONTROL_STYLE }, notice.control),
+  ]);
+}
+
 function renderOkRow(
   result: CompareBodyOk,
   label: string,
@@ -756,10 +794,30 @@ function renderOkRow(
   hideNearZeroC3: boolean,
   nearZeroC3HiddenCount: number,
   vehicle?: LaunchVehicle,
+  filter?: CompareFilterView,
 ) {
   const { segmentation, echo } = result;
   const best = segmentation.bestPractical;
   const supportBoundary = supportBoundaryFor(tier);
+  // Filter notices exist only for a body with a support boundary (L1 with an encounter).
+  const filterView = filter !== undefined && supportBoundary !== undefined ? filter : undefined;
+  const hiddenWindows = filterView === undefined ? 0 : result.support.hiddenWindowCount;
+  const noSupportedWindow = filterView?.hideUnsupported === true && result.support.noSupportedWindow;
+  const hiddenNotice =
+    filterView !== undefined && filterView.hideUnsupported && !noSupportedWindow && hiddenWindows >= 1
+      ? renderFilterNotice(hiddenWindowsNotice(hiddenWindows), filterView.onToggle)
+      : null;
+  const shownNotice =
+    filterView !== undefined && !filterView.hideUnsupported && hiddenWindows >= 1
+      ? renderFilterNotice(shownUnsupportedWindowsNotice(hiddenWindows), filterView.onToggle)
+      : null;
+  const noSupportedNotice =
+    filterView !== undefined && noSupportedWindow && supportBoundary !== undefined
+      ? renderFilterNotice(
+          noSupportedWindowNotice(hiddenWindows, supportBoundary.encounterDateLabel),
+          filterView.onToggle,
+        )
+      : null;
   const arrivalAfterSupport =
     best !== null &&
     supportBoundary !== undefined &&
@@ -792,14 +850,33 @@ function renderOkRow(
   );
 
   const compareGridLabel = formatRequestedC3GridLabel(COMPARE_GRID);
-  const globalMinLine = echo.liveMinNearZeroC3Degenerate && hideNearZeroC3
+  // C-4 replaces the "global minimum" line ONLY while the filter is on and hides at least one cell.
+  const filterHidesCells =
+    filterView !== undefined &&
+    filterView.hideUnsupported &&
+    supportBoundary !== undefined &&
+    filterCellsForReadouts(result.grid.cells, supportBoundary, true).hiddenSolvableCellCount >= 1;
+  const supportedLiveMin = filterView === undefined ? null : result.support.supportedLiveMin;
+  // With no supported cell there is no floor to quote (liveMin is null): no line, never a non-finite number.
+  const globalMinLine = noSupportedWindow
+    ? null
+    : echo.liveMinNearZeroC3Degenerate && hideNearZeroC3
     ? h('span', { style: NOTE_STYLE }, nearZeroC3HiddenNotice(nearZeroC3HiddenCount))
-    : h(
-        'span',
-        { style: NOTE_STYLE },
-        `global minimum ${formatC3WithUnits(echo.liveMin ?? Number.NaN)} (${compareGridLabel})`,
-        NearZeroC3Badge({ flagged: echo.liveMinNearZeroC3Degenerate }),
-      );
+    : filterHidesCells && supportBoundary !== undefined
+      ? supportedLiveMin === null
+        ? null
+        : h(
+            'span',
+            { style: NOTE_STYLE },
+            lowestSupportedC3Line(formatC3WithUnits(supportedLiveMin), compareGridLabel, supportBoundary.encounterDateLabel),
+            NearZeroC3Badge({ flagged: echo.liveMinNearZeroC3Degenerate }),
+          )
+      : h(
+          'span',
+          { style: NOTE_STYLE },
+          `global minimum ${formatC3WithUnits(echo.liveMin ?? Number.NaN)} (${compareGridLabel})`,
+          NearZeroC3Badge({ flagged: echo.liveMinNearZeroC3Degenerate }),
+        );
 
   return h('tr', { key: result.bodyId }, [
     h('td', { style: CELL_STYLE }, [
@@ -819,14 +896,17 @@ function renderOkRow(
     // Best practical window — or the honest negative, which names its own
     // binding constraint (see describeNoPracticalWindow).
     h('td', { style: CELL_STYLE }, best === null
-      ? (() => {
-          const copy = describeNoPracticalWindow(segmentation, echo, B_MIN_CELLS);
-          return [
-            h('span', { style: 'color:#cbd5e1;' }, copy.headline),
-            h('span', { style: NOTE_STYLE }, copy.note),
-            globalMinLine,
-          ];
-        })()
+      ? noSupportedNotice !== null
+        // C-2 stands IN PLACE of the best window: never an empty cell.
+        ? [noSupportedNotice, globalMinLine]
+        : (() => {
+            const copy = describeNoPracticalWindow(segmentation, echo, B_MIN_CELLS);
+            return [
+              h('span', { style: 'color:#cbd5e1;' }, copy.headline),
+              h('span', { style: NOTE_STYLE }, copy.note),
+              globalMinLine,
+            ];
+          })()
       : [
           echo.bestPracticalNearZeroC3Degenerate && hideNearZeroC3
             ? h('span', { style: 'color:#cbd5e1;font-weight:600;' }, nearZeroC3HiddenNotice(nearZeroC3HiddenCount))
@@ -854,6 +934,8 @@ function renderOkRow(
                 ),
               ]
             : null,
+          hiddenNotice,
+          shownNotice,
           globalMinLine,
         ]),
 
@@ -883,12 +965,15 @@ function renderOkRow(
         : null,
     ]),
 
-    h('td', { style: CELL_STYLE }, [
-      h('span', null, formatC3WithUnits(segmentation.threshold.valueKm2S2)),
-      h('span', { style: NOTE_STYLE }, segmentation.threshold.mode === 'relative'
-        ? `${echo.deltaKm2S2} ${C3_UNITS} above this body's own floor of ${formatC3WithUnits(echo.liveMin ?? Number.NaN)}`
-        : `disclosed screening boundary, ${formatC3WithUnits(echo.absoluteKm2S2)}`),
-    ]),
+    // With no supported cell there is no floor to anchor on: show a dash, never a non-finite number.
+    h('td', { style: CELL_STYLE }, noSupportedWindow
+      ? [h('span', { style: 'color:#94a3b8;' }, '—')]
+      : [
+          h('span', null, formatC3WithUnits(segmentation.threshold.valueKm2S2)),
+          h('span', { style: NOTE_STYLE }, segmentation.threshold.mode === 'relative'
+            ? `${echo.deltaKm2S2} ${C3_UNITS} above this body's own floor of ${formatC3WithUnits(echo.liveMin ?? Number.NaN)}`
+            : `disclosed screening boundary, ${formatC3WithUnits(echo.absoluteKm2S2)}`),
+        ]),
 
     // A4c — size + orbit quality (catalog facts).
     ...renderFactCells(facts),
@@ -994,6 +1079,19 @@ function ComparePage() {
   const [thresholdMode, setThresholdMode] = useState<'relative' | 'absolute'>('relative');
   const [hideNearZeroC3, setHideNearZeroC3] = useState(false);
   const [busy, setBusy] = useState(false);
+  // DEC-20-6 / SS9.11 item 6: the supported-windows filter is ON unless the
+  // URL says `unsupported=show`. The control rewrites the URL in place and
+  // recomputes; nothing is stored between visits.
+  const [hideUnsupported, setHideUnsupported] = useState(() => parseHideUnsupported(window.location.search));
+  const toggleHideUnsupported = useCallback(() => {
+    const next = !hideUnsupported;
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `${window.location.pathname}${withHideUnsupported(window.location.search, next)}${window.location.hash}`,
+    );
+    setHideUnsupported(next);
+  }, [hideUnsupported]);
 
   const requestedBodyIds = useMemo(() => parseCompareBodies(window.location.search), []);
 
@@ -1045,7 +1143,13 @@ function ComparePage() {
             throw new Error(`No fidelity tier assignment for ${body.designation}`);
           }
           tiers.set(body.bodyId, tier);
-          bodies.push({ bodyId: body.bodyId, bodyElements: body.elements });
+          const supportBoundary = supportBoundaryFor(tier);
+          bodies.push({
+            bodyId: body.bodyId,
+            bodyElements: body.elements,
+            ...(supportBoundary === undefined ? {} : { supportBoundary }),
+            bodyMetadata: { tier: tier.tier },
+          });
         }
         if (bodies.length === 0) {
           throw new Error(
@@ -1104,6 +1208,14 @@ function ComparePage() {
             },
             vehicle: sources.vehicle,
             dvBudget: REFERENCE_DV_BUDGET,
+            hideUnsupported,
+            // SS9.11 item 4: the paired return is computed per body (M = 0 only) and
+            // carried on the result; Front D renders it. Nothing on this page reads it yet.
+            pairedReturn: {
+              nDep: PAIRED_RETURN_N_DEP,
+              nTof: PAIRED_RETURN_N_TOF,
+              earthMaxTdbSeconds: sources.earthStateSeries[sources.earthStateSeries.length - 1].tdbSeconds,
+            },
           },
           {
             getEarthStateAtTdbSeconds: (tdbSeconds) =>
@@ -1148,7 +1260,7 @@ function ComparePage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [sources, thresholdMode]);
+  }, [sources, thresholdMode, hideUnsupported]);
 
   const pageStyle = 'max-width:1200px;margin:0 auto;padding:32px 24px 64px;color:#eef2ff;font-family:system-ui,-apple-system,sans-serif;';
 
@@ -1308,6 +1420,7 @@ function ComparePage() {
                 hideNearZeroC3,
                 nearZeroC3HiddenCount,
                 data.vehicle,
+                { hideUnsupported, onToggle: toggleHideUnsupported },
               ),
         ];
         if (isExpanded && result.ok) {

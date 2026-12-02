@@ -1,0 +1,192 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { runTsc } from './helpers/run-tsc.mjs';
+
+// S20 Front C, Step 9 commit A (DEC-20-6, SLICE_20 SS9.11 items 3, 5, 6): the
+// compare row's supported-windows filter notices, copy C-1..C-4, and their
+// controls. Render-level: renderOkRow is compiled and called directly, as the
+// existing compare honesty tests do. Each test names the mutant it kills.
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
+const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-compare-filter-ui');
+const compareSourcePath = path.join(repoRoot, 'src', 'v2', 'app', 'compare', 'main.ts');
+const DASH = String.fromCharCode(0x2014);
+
+async function loadRenderers() {
+  fs.rmSync(tempOutDir, { recursive: true, force: true });
+  fs.mkdirSync(tempOutDir, { recursive: true });
+  const result = runTsc([
+    '--pretty', 'false', '--outDir', tempOutDir, '--rootDir', path.join(repoRoot, 'src', 'v2'),
+    '--module', 'NodeNext', '--target', 'ES2020', '--moduleResolution', 'NodeNext', '--isolatedModules', 'true',
+    compareSourcePath,
+  ], { cwd: repoRoot, encoding: 'utf8' });
+  assert.equal(result.status, 0, `tsc compilation failed\n${result.stderr || result.stdout}`);
+  const emittedPath = path.join(tempOutDir, 'app', 'compare', 'main.js');
+  const emitted = fs.readFileSync(emittedPath, 'utf8');
+  const mountStart = emitted.lastIndexOf("const mount = document.getElementById('app');");
+  assert.notEqual(mountStart, -1);
+  fs.writeFileSync(emittedPath, `${emitted.slice(0, mountStart)}\nexport { renderOkRow };\n`);
+  return import(`${pathToFileURL(emittedPath).href}?filterui=${Date.now()}`);
+}
+
+function textOf(value) {
+  if (value === null || value === undefined || typeof value === 'boolean') return '';
+  if (typeof value === 'string' || typeof value === 'number') return String(value);
+  if (Array.isArray(value)) return value.map(textOf).join('');
+  if (typeof value === 'object' && value.props) return textOf(value.props.children);
+  return '';
+}
+
+function buttonsIn(value, found = []) {
+  if (Array.isArray(value)) {
+    value.forEach((child) => buttonsIn(child, found));
+  } else if (value !== null && typeof value === 'object' && value.props) {
+    if (value.type === 'button') found.push(value);
+    buttonsIn(value.props.children, found);
+  }
+  return found;
+}
+
+const tierArtifact = JSON.parse(fs.readFileSync(path.join(repoRoot, 'docs', 'tier-sizing-per-body.json'), 'utf8'));
+const APOPHIS_TIER = tierArtifact.records['99942'];
+const FK3_TIER = tierArtifact.records['2020 FK3'];
+assert.equal(APOPHIS_TIER.tier, 'L1');
+assert.equal(FK3_TIER.tier, 'L2');
+const APOPHIS_ENCOUNTER_JD = APOPHIS_TIER.encounter.jd;
+
+function component(c3, dateIso, depJd) {
+  return { breadthCells: 2, breadthDays: 7, minC3: c3, cellCount: 4, tofSpanDays: 0, argmin: { depJd, dateIso, tofDays: 232.3 } };
+}
+
+/** An ok compare result. `best: null` models a body with no practical window (the noSupportedWindow case). */
+function okResult({ bestC3 = 4, depJd = 2461300.5, best = true, support = {}, cells = [] } = {}) {
+  const practical = best ? component(bestC3, '2026-10-01', depJd) : null;
+  return {
+    ok: true,
+    bodyId: 'asteroid-99942',
+    grid: { cells, computeMs: 1 },
+    segmentation: {
+      components: practical ? [practical] : [],
+      practical: practical ? [practical] : [],
+      bestPractical: practical ? { c3: practical.minC3, argmin: practical.argmin } : null,
+      threshold: { mode: 'relative', valueKm2S2: best ? bestC3 + 5 : Infinity },
+    },
+    deliveredMass: best ? 900 : null,
+    payloadAtC3: null,
+    echo: {
+      liveMin: best ? bestC3 : null, liveMinNearZeroC3Degenerate: false, bestPracticalNearZeroC3Degenerate: false,
+      deltaKm2S2: 5, absoluteKm2S2: 25, dvBudgetMps: 1200, nDep: 731, nTof: 100, depCellDays: 7,
+    },
+    support: {
+      boundary: undefined, filterApplied: true, hiddenWindowCount: 0, noSupportedWindow: false,
+      supportedLiveMin: best ? bestC3 : null, unfilteredLiveMin: 1, ...support,
+    },
+  };
+}
+
+const render = (m, result, tier, view, label = 'Apophis') =>
+  m.renderOkRow(result, label, 'vehicle', false, () => {}, undefined, undefined, tier, false, 0, undefined, view);
+
+// Mutants killed: C-1 shown with the filter off; singular/plural swapped; control missing.
+test('filter on, one window hidden: C-1s with its "show it" control; three hidden: C-1 with "show them"', async () => {
+  const m = await loadRenderers();
+  const toggle = () => {};
+  const one = render(m, okResult({ support: { hiddenWindowCount: 1 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
+  assert.ok(textOf(one).includes(`1 window hidden: it arrives after the date Aster can vouch for this orbit ${DASH} show it`));
+  assert.doesNotMatch(textOf(one), /ARRIVES AFTER SUPPORTED DATE/, 'the filter-on best window is supported, so no badge');
+  assert.doesNotMatch(textOf(one), /Showing /);
+  const three = render(m, okResult({ support: { hiddenWindowCount: 3 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
+  assert.ok(textOf(three).includes(`3 windows hidden: they arrive after the date Aster can vouch for this orbit ${DASH} show them`));
+  const none = render(m, okResult({ support: { hiddenWindowCount: 0 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
+  assert.doesNotMatch(textOf(none), /hidden:/, 'nothing hidden, no notice');
+});
+
+// Mutant killed: an empty cell, or the usual no-practical-window copy, when no window is supported.
+test('filter on, no supported window: C-2 stands in place of the best window, never an empty cell or a non-finite number', async () => {
+  const m = await loadRenderers();
+  const row = render(m, okResult({ best: false, support: { hiddenWindowCount: 2, noSupportedWindow: true, supportedLiveMin: null } }),
+    APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
+  const text = textOf(row);
+  assert.ok(text.includes(`No window in this grid arrives before 2028-09-12; 2 unsupported windows are hidden ${DASH} show them`));
+  assert.doesNotMatch(text, /NaN|Infinity|undefined|null/);
+  assert.doesNotMatch(text, /global minimum/, 'no supported cell, so there is no floor to quote');
+  const single = render(m, okResult({ best: false, support: { hiddenWindowCount: 1, noSupportedWindow: true, supportedLiveMin: null } }),
+    APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
+  assert.ok(textOf(single).includes(`1 unsupported window is hidden ${DASH} show it`));
+});
+
+// Mutants killed: C-3 missing with the filter off; the existing badge and sentence changed or shown with the filter on.
+test('filter off: C-3 beside the unchanged badge and sentence', async () => {
+  const m = await loadRenderers();
+  const unsupportedBest = okResult({ bestC3: 1, depJd: APOPHIS_ENCOUNTER_JD + 1, support: { hiddenWindowCount: 2, filterApplied: false } });
+  const text = textOf(render(m, unsupportedBest, APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
+  assert.doesNotMatch(text, /hidden:/, 'C-1 belongs to the filter-on state only');
+  assert.match(text, /ARRIVES AFTER SUPPORTED DATE/);
+  assert.match(text, /after 2028-09-12, the last date Aster's orbit for Apophis is supported\. Not certified; ranking unchanged\./);
+  assert.ok(text.includes(`Showing 2 windows that arrive after the date Aster can vouch for this orbit ${DASH} hide them`));
+  const one = textOf(render(m, okResult({ support: { hiddenWindowCount: 1, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
+  assert.ok(one.includes(`Showing 1 window that arrives after the date Aster can vouch for this orbit ${DASH} hide it`));
+  const nothing = textOf(render(m, okResult({ support: { hiddenWindowCount: 0, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
+  assert.doesNotMatch(nothing, /Showing /);
+});
+
+// Mutant killed: a notice rendered for a body with no support boundary.
+test('an L2 body renders no filter notice in either state', async () => {
+  const m = await loadRenderers();
+  for (const hideUnsupported of [true, false]) {
+    const text = textOf(render(m, okResult({ support: { hiddenWindowCount: 0, filterApplied: false } }), FK3_TIER, { hideUnsupported, onToggle: () => {} }, '2020 FK3'));
+    assert.doesNotMatch(text, /hidden:|Showing |No window in this grid|lowest supported/);
+    assert.match(text, /global minimum/);
+  }
+});
+
+// Mutants killed: C-4 shown with the filter off; C-4 not replacing the global-minimum line; C-4 with zero hidden cells.
+test('C-4 replaces the global-minimum line only while the filter is on and hides at least one cell', async () => {
+  const m = await loadRenderers();
+  const cell = (arrival) => ({ depJD: arrival - 300, tofDays: 300, status: 'ok', selectedBranch: 0, branches: [{ c3: 2 }] });
+  const withHidden = [cell(APOPHIS_ENCOUNTER_JD - 10), cell(APOPHIS_ENCOUNTER_JD + 10)];
+  const on = textOf(render(m, okResult({ bestC3: 4, cells: withHidden, support: { hiddenWindowCount: 1, supportedLiveMin: 3.5 } }),
+    APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} }));
+  assert.match(on, /lowest supported C3 3\.50 km²\/s² \(.+\); cells arriving on or after 2028-09-12 are excluded/);
+  assert.doesNotMatch(on, /global minimum/);
+  const off = textOf(render(m, okResult({ bestC3: 4, cells: withHidden, support: { hiddenWindowCount: 1, filterApplied: false } }),
+    APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
+  assert.match(off, /global minimum/);
+  assert.doesNotMatch(off, /lowest supported/);
+  const noneHidden = textOf(render(m, okResult({ bestC3: 4, cells: [cell(APOPHIS_ENCOUNTER_JD - 10)], support: { hiddenWindowCount: 0 } }),
+    APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} }));
+  assert.match(noneHidden, /global minimum/);
+  assert.doesNotMatch(noneHidden, /lowest supported/);
+});
+
+// Mutants killed: the control being a span; accessible name differing from the visible text; the handler not wired.
+test('the control is a real button whose accessible name is its visible text and which flips the filter', async () => {
+  const m = await loadRenderers();
+  let toggles = 0;
+  const onToggle = () => { toggles += 1; };
+  const on = render(m, okResult({ support: { hiddenWindowCount: 2 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle });
+  const control = buttonsIn(on).find((b) => textOf(b) === 'show them');
+  assert.ok(control, 'a button named "show them"');
+  assert.equal(control.props.type, 'button');
+  assert.equal(control.props['aria-label'], undefined, 'no aria-label overriding the visible text');
+  control.props.onClick();
+  assert.equal(toggles, 1);
+  const off = render(m, okResult({ support: { hiddenWindowCount: 2, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle });
+  const hide = buttonsIn(off).find((b) => textOf(b) === 'hide them');
+  assert.ok(hide, 'a button named "hide them"');
+  hide.props.onClick();
+  assert.equal(toggles, 2);
+});
+
+// Mutant killed: the default view changing when no filter view is supplied (existing callers keep the pre-Front-C row).
+test('without a filter view the row renders exactly as before, with no notice', async () => {
+  const m = await loadRenderers();
+  const unsupportedBest = okResult({ bestC3: 1, depJd: APOPHIS_ENCOUNTER_JD + 1, support: { hiddenWindowCount: 4 } });
+  const text = textOf(render(m, unsupportedBest, APOPHIS_TIER, undefined));
+  assert.match(text, /ARRIVES AFTER SUPPORTED DATE/);
+  assert.doesNotMatch(text, /hidden:|Showing /);
+});

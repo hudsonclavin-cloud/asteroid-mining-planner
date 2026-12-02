@@ -65,3 +65,52 @@ export function serializeCompareBodies(bodyIds: readonly string[]): string {
   }
   return `${COMPARE_BODIES_PARAM}=${ids.map(encodeURIComponent).join(',')}`;
 }
+
+// ---------------------------------------------------------------------------
+// ?unsupported= (DEC-20-6, SLICE_20 SS9.11 item 6). One parameter on both the
+// compare and porkchop pages: `unsupported=show` turns the supported-windows
+// filter OFF; absent, or any other value, leaves it ON. Nothing is stored
+// between visits. The parameter is read and written without touching any
+// other parameter's bytes (URLSearchParams would re-encode `bodies=a,b`).
+// ---------------------------------------------------------------------------
+
+export const UNSUPPORTED_PARAM = 'unsupported';
+export const UNSUPPORTED_SHOW_VALUE = 'show';
+
+function queryOf(search: string): string {
+  const questionIdx = search.indexOf('?');
+  const query = questionIdx === -1 ? search : search.slice(questionIdx + 1);
+  const hashIdx = query.indexOf('#');
+  return hashIdx === -1 ? query : query.slice(0, hashIdx);
+}
+
+function isUnsupportedPair(pair: string): boolean {
+  const eq = pair.indexOf('=');
+  let key = eq === -1 ? pair : pair.slice(0, eq);
+  try {
+    key = decodeURIComponent(key);
+  } catch {
+    // A malformed escape cannot name our parameter; compare it as written.
+  }
+  return key === UNSUPPORTED_PARAM;
+}
+
+/** true = the filter is ON (the default); false only for exactly `unsupported=show`. */
+export function parseHideUnsupported(search: string): boolean {
+  const raw = new URLSearchParams(queryOf(search)).get(UNSUPPORTED_PARAM);
+  return raw !== UNSUPPORTED_SHOW_VALUE;
+}
+
+/**
+ * The query string (with a leading '?', or '' when empty) for the requested
+ * filter state: every other pair is kept byte for byte, every existing
+ * `unsupported` pair is dropped, and `unsupported=show` is appended only when
+ * the filter is off.
+ */
+export function withHideUnsupported(search: string, hideUnsupported: boolean): string {
+  const pairs = queryOf(search).split('&').filter((pair) => pair !== '' && !isUnsupportedPair(pair));
+  if (!hideUnsupported) {
+    pairs.push(`${UNSUPPORTED_PARAM}=${UNSUPPORTED_SHOW_VALUE}`);
+  }
+  return pairs.length === 0 ? '' : `?${pairs.join('&')}`;
+}
