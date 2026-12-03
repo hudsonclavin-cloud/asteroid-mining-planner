@@ -459,7 +459,7 @@ test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses 
   assert.equal(result.earthSpanRefusedCount, 1);
 });
 
-test('return cell with only through-sun converged branches reports stall', async () => {
+test('return cell with only through-sun converged branches reports through-sun', async () => {
   const modules = await loadModules();
   const body = modules.byDesignation.get('99942');
   assert.ok(body, 'Apophis should exist in fixture');
