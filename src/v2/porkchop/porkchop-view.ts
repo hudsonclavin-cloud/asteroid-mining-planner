@@ -23,6 +23,15 @@ import { computeDualFamilyGrids, type DualFamilyGrids } from './dual-m-compute.j
 import { compositeGrids, gridExtremes } from './composite-grid.js';
 import { assessPropagation } from './propagation-guard.js';
 import {
+  hiddenCellsNotice,
+  noSupportedCellNotice,
+  shownUnsupportedCellsNotice,
+  THROUGH_SUN_REFUSAL_COPY,
+  THROUGH_SUN_STATUS_TOKEN,
+  type FilterNotice,
+} from './supported-filter-copy.js';
+import { filterCellsForReadouts } from './supported-filter.js';
+import {
   boundaryTofDaysAtDeparture,
   isArrivalAfterEncounter,
   unsupportedCellMessage,
@@ -169,6 +178,17 @@ export interface PorkchopViewProps {
    * boundary is drawn. Undefined (every other surface) changes nothing.
    */
   readonly supportBoundary?: SupportBoundary | undefined;
+  /**
+   * DEC-20-6 / SLICE_20 SS9.11 item 5: with a support boundary, true removes the
+   * cells that arrive at or after the encounter from the RANKED readouts (the grid
+   * extremes, the global-minimum readout). The heatmap keeps DEC-18-7's darkened
+   * region and dashed boundary either way. The page owns this state (default ON,
+   * `unsupported=show` turns it off); undefined behaves as false, so every other
+   * surface is unchanged.
+   */
+  readonly hideUnsupported?: boolean | undefined;
+  /** Called by the notice's control with the NEW state; the page owns the URL and the state. */
+  readonly onHideUnsupportedChange?: ((hideUnsupported: boolean) => void) | undefined;
   /**
    * S18 Item 7 — DEC-5's OVERLAY ruling: M=0 heatmap by default with a small
    * toggle that adds the M=1 family as a contour layer (not a second heatmap).
@@ -686,14 +706,20 @@ export function PorkchopView(props: PorkchopViewProps) {
   // for good. The readout must still reach a terminal state — reuse the existing
   // "no solvable cells" variant rather than sitting on "Computing…" forever.
   const propagation = useMemo(() => assessPropagation(props.bodyElements), [props.bodyElements]);
+  // DEC-20-6: the ranked readouts are computed from the cells the filter leaves.
+  const readoutFilter = useMemo(
+    () => (cells === null ? null : filterCellsForReadouts(cells, props.supportBoundary, props.hideUnsupported === true)),
+    [cells, props.supportBoundary, props.hideUnsupported],
+  );
+  const readoutCells = readoutFilter === null ? null : readoutFilter.cells;
   const extremes = useMemo(
     () =>
-      cells !== null
-        ? gridExtremes(cells)
+      readoutCells !== null
+        ? gridExtremes(readoutCells)
         : propagation.propagatable
           ? null
           : { kind: 'no-solvable-cells' as const, okCount: 0 as const },
-    [cells, propagation],
+    [readoutCells, propagation],
   );
   const contourSegments = useMemo(
     () => (cells === null ? [] : buildContourSegments(cells, props.gridParams, C3_CONTOUR_LEVELS, getSelectedBranchC3)),
@@ -1078,13 +1104,47 @@ export function PorkchopView(props: PorkchopViewProps) {
     [hoverCell, launchSite],
   );
   const globalMinimumCell = useMemo(
-    () => (cells === null ? null : findGlobalMinimumCell(cells)),
-    [cells],
+    () => (readoutCells === null ? null : findGlobalMinimumCell(readoutCells)),
+    [readoutCells],
   );
   const globalMinimumReadout = useMemo(
     () => (globalMinimumCell === null ? null : buildPinnedReadout(globalMinimumCell, launchSite)),
     [globalMinimumCell, launchSite],
   );
+  // C-5..C-7: one notice under the Grid extremes heading, for a body with a support boundary.
+  const readoutNotice: FilterNotice | null = (() => {
+    const boundary = props.supportBoundary;
+    if (readoutFilter === null || boundary === undefined) {
+      return null;
+    }
+    const hidden = readoutFilter.hiddenSolvableCellCount;
+    if (props.hideUnsupported === true) {
+      if (readoutFilter.noSupportedCell) {
+        return noSupportedCellNotice(hidden, boundary.encounterDateLabel);
+      }
+      return hidden >= 1 ? hiddenCellsNotice(hidden) : null;
+    }
+    return hidden >= 1 ? shownUnsupportedCellsNotice(hidden) : null;
+  })();
+  const readoutNoticeNode =
+    readoutNotice === null
+      ? null
+      : h(
+          'div',
+          { style: 'font-size:12px;line-height:1.5;margin-bottom:10px;color:#cbd5e1;' },
+          readoutNotice.text,
+          props.onHideUnsupportedChange === undefined
+            ? readoutNotice.control
+            : h(
+                'button',
+                {
+                  type: 'button',
+                  style: 'display:inline;margin:0 0 0 2px;padding:0;border:0;background:transparent;color:#7dd3fc;font:inherit;text-decoration:underline;cursor:pointer;',
+                  onClick: () => props.onHideUnsupportedChange?.(props.hideUnsupported !== true),
+                },
+                readoutNotice.control,
+              ),
+        );
   const depEndLabel = formatJdTdb(props.gridParams.depEndJD);
   const depStartLabel = formatJdTdb(props.gridParams.depStartJD);
   const tofMinLabel = `${formatNumber(props.gridParams.tofMinDays, 1)} d`;
@@ -1411,10 +1471,13 @@ export function PorkchopView(props: PorkchopViewProps) {
             { style: 'font-size:12px;opacity:0.8;line-height:1.5;margin-bottom:10px;' },
             'Facts about the displayed grid. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.',
           ),
+          readoutNoticeNode,
           extremes === null
             ? h('div', { style: 'font-size:13px;opacity:0.75;' }, 'Computing…')
             : extremes.kind === 'no-solvable-cells'
-              ? h('div', { style: 'font-size:13px;opacity:0.75;' }, 'No solvable cells in this grid.')
+              ? readoutFilter?.noSupportedCell === true
+                ? null // C-6 above already says why; "No solvable cells" would contradict it
+                : h('div', { style: 'font-size:13px;opacity:0.75;' }, 'No solvable cells in this grid.')
               : h(
                   'div',
                   { style: 'display:flex;flex-direction:column;gap:8px;' },
@@ -1457,6 +1520,9 @@ export function PorkchopView(props: PorkchopViewProps) {
             { style: 'display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:13px;line-height:1.5;' },
             h('span', null, 'Solver status'),
             h('span', null, pinnedReadout.status),
+            ...(pinnedReadout.status === THROUGH_SUN_STATUS_TOKEN
+              ? [h('span', null, ''), h('span', null, THROUGH_SUN_REFUSAL_COPY)]
+              : []),
             h('span', null, 'Departure'),
             h('span', null, formatJdTdb(pinnedReadout.depJD)),
             h('span', null, 'Arrival'),

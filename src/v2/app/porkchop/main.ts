@@ -55,6 +55,7 @@ import { displayBodyLabel } from '../../boundary/display-body-label.js';
 import { loadTierAssignments, type TierAssignment } from '../../boundary/tier-assignments.js';
 import { fullTierDisclosure, L1_CRITERION, legendLineFor } from '../../porkchop/tier-disclosure.js';
 import { supportBoundaryFor } from '../../porkchop/support-boundary.js';
+import { parseHideUnsupported, withHideUnsupported } from '../../porkchop/compare-url.js';
 import { PORKCHOP_DEPARTURE_END_UTC, PORKCHOP_DEPARTURE_START_UTC } from '../../porkchop/grid-span.js';
 import {
   Fk3GuidedTour,
@@ -354,6 +355,14 @@ function PorkchopDedicatedPage() {
   const [globalMinimumReadout, setGlobalMinimumReadout] = useState<PorkchopPinnedReadout | null>(null);
   const [showDlaContours, setShowDlaContours] = useState(true);
   const [hideNearZeroC3, setHideNearZeroC3] = useState(false);
+  // DEC-20-6 / SS9.11 item 6: the supported-windows filter on the ranked readouts is ON
+  // unless the URL says `unsupported=show`. The control rewrites the URL in place; nothing
+  // is stored between visits.
+  const [hideUnsupported, setHideUnsupported] = useState(() => parseHideUnsupported(location.search));
+  const handleHideUnsupportedChange = useCallback((next: boolean) => {
+    history.replaceState(history.state, '', `${location.pathname}${withHideUnsupported(location.search, next)}${location.hash}`);
+    setHideUnsupported(next);
+  }, []);
   const [selectedLaunchSite, setSelectedLaunchSite] = useState<LaunchSite>(CAPE_CANAVERAL);
   const [selectedVehicle, setSelectedVehicle] = useState<LaunchVehicle>(LAUNCH_VEHICLES[0]);
   const [selectedMode, setSelectedMode] = useState<MissionMode>('one-way');
@@ -1098,6 +1107,8 @@ function PorkchopDedicatedPage() {
         launchSite: selectedLaunchSite,
         // S18 Item 6: L1 bodies get the encounter boundary; every other tier passes undefined.
         supportBoundary: supportBoundaryFor(pageState.tier),
+        hideUnsupported,
+        onHideUnsupportedChange: handleHideUnsupportedChange,
       }),
     ),
     tourStep === null

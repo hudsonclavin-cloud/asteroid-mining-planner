@@ -459,7 +459,7 @@ test('return kernel uses asteroid-departure/Earth-arrival endpoints and refuses 
   assert.equal(result.earthSpanRefusedCount, 1);
 });
 
-test('return cell with only through-sun converged branches reports stall', async () => {
+test('return cell with only through-sun converged branches reports through-sun', async () => {
   const modules = await loadModules();
   const body = modules.byDesignation.get('99942');
   assert.ok(body, 'Apophis should exist in fixture');
@@ -502,7 +502,7 @@ test('return cell with only through-sun converged branches reports stall', async
   );
 
   const [cell] = result.cells;
-  assert.equal(cell.status, 'stall');
+  assert.equal(cell.status, 'through-sun');
   assert.equal(cell.selectedBranch, null);
   assert.equal(cell.branches.length, 2);
   assert.ok(cell.branches.every((branch) => branch.converged));
@@ -633,10 +633,10 @@ test('return selection uses asteroid-departure speed, excludes flags, ties to M=
   assert.equal(paired.nTof, 4);
 
   const boundary = { encounterJd: paired.depStartJD, encounterDateLabel: '2028-10-01', encounterBody: '99942' };
-  assert.equal(modules.isReturnDepartureUnsupported(paired.depStartJD - 1, boundary), false);
-  assert.equal(modules.isReturnDepartureUnsupported(paired.depStartJD, boundary), false);
-  assert.equal(modules.isReturnDepartureUnsupported(paired.depStartJD + 1, boundary), true);
-  assert.equal(modules.isReturnDepartureUnsupported(paired.depStartJD, undefined), null);
+  assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD - 1, boundary), false);
+  assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD, boundary), true);
+  assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD + 1, boundary), true);
+  assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD, undefined), null);
 
   const body = modules.byDesignation.get('99942');
   assert.ok(body, 'Apophis should exist in fixture');
@@ -674,7 +674,7 @@ test('return selection uses asteroid-departure speed, excludes flags, ties to M=
     },
     departureSeconds + 300 * secondsPerDay,
   );
-  assert.equal(supportedAtDeparture.cells[0].branches[0].support, false);
+  assert.equal(supportedAtDeparture.cells[0].branches[0].departureAfterSupport, false);
 });
 
 function buildValidatedReference(modules, body, depUtc, tofDays, M) {
@@ -1076,7 +1076,7 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
                 elementProvenance: null,
                 tier: null,
                 notSupplied: ['elementProvenance', 'tier'],
-                support: false,
+                departureAfterSupport: false,
                 notEvaluated: {
                   bPlane: null,
                   entryFlightPathAngle: null,
@@ -1177,7 +1177,7 @@ test('porkchop worker return direction preserves vectors, endpoint epochs, and E
             elementProvenance: null,
             tier: null,
             notSupplied: ['elementProvenance', 'tier'],
-            support: false,
+            departureAfterSupport: false,
             notEvaluated: {
               bPlane: null,
               entryFlightPathAngle: null,
