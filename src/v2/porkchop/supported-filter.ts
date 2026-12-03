@@ -56,6 +56,18 @@ export interface SupportFilteredSegmentation {
   readonly filterApplied: boolean;
   /** Filter on AND no supported practical window AND at least one window hidden. */
   readonly noSupportedWindow: boolean;
+  /**
+   * B-1 fix (2026-12-03 addendum): filter on AND every converged cell in the grid is
+   * unsupported — not merely "no practical window survives masking" (that is
+   * `noSupportedWindow`, which requires at least one unfiltered practical window to
+   * report as hidden), but literally zero supported converged cells at all, so
+   * `supportedLiveMin` is null and the masked threshold would otherwise resolve to
+   * Infinity. Distinct from `noSupportedWindow`: a body can have `hiddenWindowCount`
+   * 0 here because there was never a practical (or any) unfiltered window to begin
+   * with, which is exactly the case `noSupportedWindow`'s `hiddenWindowCount >= 1`
+   * guard does not catch.
+   */
+  readonly allUnsupportedNoWindow: boolean;
   /** Live minimum over supported converged cells; null when none. Equals unfilteredLiveMin with no boundary. */
   readonly supportedLiveMin: number | null;
   readonly unfilteredLiveMin: number | null;
@@ -118,19 +130,18 @@ export function segmentWithSupportFilter(
       hiddenWindowCount: 0,
       filterApplied: false,
       noSupportedWindow: false,
+      allUnsupportedNoWindow: false,
       supportedLiveMin: unfilteredLiveMin,
       unfilteredLiveMin,
     };
   }
 
-  let hiddenWindowCount = 0;
-  for (const window of unfiltered.practical) {
-    if (argminIsUnsupported(window.argmin, cells, geometry, boundary)) {
-      hiddenWindowCount += 1;
-    }
-  }
-
   // Mask: an excluded cell becomes { c3: null, converged: false } BEFORE segmentation.
+  // Computed before the hiddenWindowCount loop below (moved up from its original
+  // position after that loop) because the loop's second case (2026-12-03 addendum,
+  // F-1 fix) needs `filtered.components` to tell a window whose argmin cell is
+  // itself supported, but whose breadth shrank below bMinCells once the rest of its
+  // component was masked away, from one that survived masking intact.
   const mask = unsupportedSegmentIndices(cells, geometry, boundary);
   const maskedGrid: SegmentGrid = {
     ...grid,
@@ -140,12 +151,40 @@ export function segmentWithSupportFilter(
   const filterApplied = hideUnsupported;
   const filtered = filterApplied ? segmentWindows(maskedGrid, segmentParams) : unfiltered;
 
+  // F-1 fix (2026-12-03 addendum): a window is "hidden" when EITHER its argmin cell
+  // is itself unsupported (original case), OR its argmin cell is supported but the
+  // masked re-segmentation no longer carries it as a practical window — i.e. masking
+  // away the rest of its unfiltered component left a remnant too narrow to meet
+  // bMinCells (DEC-17-3/DEC-17-8 B_min stays exactly as-is: a breadth-1 remnant is
+  // still correctly excluded from `practical`; it is the HIDDEN-COUNT accounting that
+  // was blind to this case, undercounting by exactly one such window per body in the
+  // audit's five F-1 samples). Matching is by argmin identity (depJD, tofDays): masking
+  // never changes a still-present cell's own c3, so a still-supported argmin remains
+  // the minimum of whatever component it ends up in post-mask.
+  let hiddenWindowCount = 0;
+  for (const window of unfiltered.practical) {
+    if (argminIsUnsupported(window.argmin, cells, geometry, boundary)) {
+      hiddenWindowCount += 1;
+      continue;
+    }
+    const survivesAsPractical = filtered.practical.some(
+      (component) =>
+        component.argmin.depJd === window.argmin.depJd && component.argmin.tofDays === window.argmin.tofDays,
+    );
+    if (!survivesAsPractical) {
+      hiddenWindowCount += 1;
+    }
+  }
+
   return {
     filtered,
     unfiltered,
     hiddenWindowCount,
     filterApplied,
     noSupportedWindow: filterApplied && filtered.bestPractical === null && hiddenWindowCount >= 1,
+    // B-1 fix (2026-12-03 addendum): zero supported converged cells at all — distinct
+    // from, and not implied by, noSupportedWindow (see the field's own doc comment).
+    allUnsupportedNoWindow: filterApplied && supportedLiveMin === null,
     supportedLiveMin,
     unfilteredLiveMin,
   };

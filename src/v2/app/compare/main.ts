@@ -61,8 +61,10 @@ import {
   withHideUnsupported,
 } from '../../porkchop/compare-url.js';
 import {
+  allUnsupportedNoWindowNotice,
   hiddenWindowsNotice,
   lowestSupportedC3Line,
+  NO_THRESHOLD_TOKEN,
   noSupportedWindowNotice,
   shownUnsupportedWindowsNotice,
   type FilterNotice,
@@ -532,8 +534,18 @@ function describeNoPracticalWindow(
   echo: CompareEcho,
   bMinCells: number,
 ): { headline: string; note: string } {
-  const thresholdText = formatC3WithUnits(segmentation.threshold.valueKm2S2);
-  const floorText = formatC3WithUnits(echo.liveMin ?? Number.NaN);
+  // B-1 fix (2026-12-03 addendum): never feed a non-finite number into
+  // formatC3WithUnits — `?? Number.NaN` defeated its own `value === null` refusal
+  // path (NaN !== null), which is how "NaN"/"Infinity" reached the screen. `echo.liveMin`
+  // is passed through as-is (it is already `number | null`); the threshold is coerced
+  // to null when non-finite, letting formatC3WithUnits's existing null handling render
+  // the honest "—" in both cases. This function should no longer be reachable at all
+  // when every converged cell is unsupported (see allUnsupportedNoWindow upstream in
+  // renderOkRow), but the guard stays here too as the hard backstop the dispatch asked for.
+  const thresholdText = formatC3WithUnits(
+    Number.isFinite(segmentation.threshold.valueKm2S2) ? segmentation.threshold.valueKm2S2 : null,
+  );
+  const floorText = formatC3WithUnits(echo.liveMin);
 
   if (segmentation.components.length === 0) {
     return {
@@ -818,6 +830,19 @@ function renderOkRow(
           filterView.onToggle,
         )
       : null;
+  // B-1 fix (2026-12-03 addendum): every converged cell is unsupported, but
+  // hiddenWindowCount is 0 (there was never an unfiltered practical window to count as
+  // hidden) — noSupportedWindow's `hiddenWindowCount >= 1` guard does not cover this
+  // case, which previously fell through to describeNoPracticalWindow's NaN/Infinity path.
+  const allUnsupportedNoWindow =
+    filterView?.hideUnsupported === true && !noSupportedWindow && result.support.allUnsupportedNoWindow;
+  const allUnsupportedNotice =
+    filterView !== undefined && allUnsupportedNoWindow && supportBoundary !== undefined
+      ? renderFilterNotice(
+          allUnsupportedNoWindowNotice(supportBoundary.encounterDateLabel),
+          filterView.onToggle,
+        )
+      : null;
   const arrivalAfterSupport =
     best !== null &&
     supportBoundary !== undefined &&
@@ -858,7 +883,11 @@ function renderOkRow(
     filterCellsForReadouts(result.grid.cells, supportBoundary, true).hiddenSolvableCellCount >= 1;
   const supportedLiveMin = filterView === undefined ? null : result.support.supportedLiveMin;
   // With no supported cell there is no floor to quote (liveMin is null): no line, never a non-finite number.
-  const globalMinLine = noSupportedWindow
+  // B-1 fix (2026-12-03 addendum): gate on allUnsupportedNoWindow too, same reasoning as
+  // the threshold-cell renderer above — noSupportedWindow alone misses the
+  // hiddenWindowCount === 0 case — and drop the `?? Number.NaN` (see describeNoPracticalWindow's
+  // own comment for why that pattern defeats formatC3WithUnits's null handling).
+  const globalMinLine = noSupportedWindow || allUnsupportedNoWindow
     ? null
     : echo.liveMinNearZeroC3Degenerate && hideNearZeroC3
     ? h('span', { style: NOTE_STYLE }, nearZeroC3HiddenNotice(nearZeroC3HiddenCount))
@@ -874,7 +903,7 @@ function renderOkRow(
       : h(
           'span',
           { style: NOTE_STYLE },
-          `global minimum ${formatC3WithUnits(echo.liveMin ?? Number.NaN)} (${compareGridLabel})`,
+          `global minimum ${formatC3WithUnits(echo.liveMin)} (${compareGridLabel})`,
           NearZeroC3Badge({ flagged: echo.liveMinNearZeroC3Degenerate }),
         );
 
@@ -899,6 +928,10 @@ function renderOkRow(
       ? noSupportedNotice !== null
         // C-2 stands IN PLACE of the best window: never an empty cell.
         ? [noSupportedNotice, globalMinLine]
+        : allUnsupportedNotice !== null
+          // C-11 stands IN PLACE of the best window too (B-1 fix, 2026-12-03 addendum):
+          // never describeNoPracticalWindow's NaN/Infinity path when nothing is supported.
+          ? [allUnsupportedNotice]
         : (() => {
             const copy = describeNoPracticalWindow(segmentation, echo, B_MIN_CELLS);
             return [
@@ -966,12 +999,20 @@ function renderOkRow(
     ]),
 
     // With no supported cell there is no floor to anchor on: show a dash, never a non-finite number.
-    h('td', { style: CELL_STYLE }, noSupportedWindow
-      ? [h('span', { style: 'color:#94a3b8;' }, '—')]
+    // B-1 fix (2026-12-03 addendum): this is the second site (main.ts ~969-977 in the
+    // dispatch's original line numbering) that fed `?? Number.NaN` into formatC3WithUnits
+    // and an unguarded, possibly-Infinity `segmentation.threshold.valueKm2S2` — missed on
+    // first pass of this fix because `noSupportedWindow` alone does not cover the
+    // allUnsupportedNoWindow case (hiddenWindowCount === 0, see field doc comment).
+    h('td', { style: CELL_STYLE }, noSupportedWindow || allUnsupportedNoWindow
+      // N-3 ratification (2026-12-03 addendum): tracked as C-12, not inlined.
+      ? [h('span', { style: 'color:#94a3b8;' }, NO_THRESHOLD_TOKEN)]
       : [
-          h('span', null, formatC3WithUnits(segmentation.threshold.valueKm2S2)),
+          h('span', null, formatC3WithUnits(
+            Number.isFinite(segmentation.threshold.valueKm2S2) ? segmentation.threshold.valueKm2S2 : null,
+          )),
           h('span', { style: NOTE_STYLE }, segmentation.threshold.mode === 'relative'
-            ? `${echo.deltaKm2S2} ${C3_UNITS} above this body's own floor of ${formatC3WithUnits(echo.liveMin ?? Number.NaN)}`
+            ? `${echo.deltaKm2S2} ${C3_UNITS} above this body's own floor of ${formatC3WithUnits(echo.liveMin)}`
             : `disclosed screening boundary, ${formatC3WithUnits(echo.absoluteKm2S2)}`),
         ]),
 

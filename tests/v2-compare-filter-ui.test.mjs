@@ -83,6 +83,7 @@ function okResult({ bestC3 = 4, depJd = 2461300.5, best = true, support = {}, ce
     },
     support: {
       boundary: undefined, filterApplied: true, hiddenWindowCount: 0, noSupportedWindow: false,
+      allUnsupportedNoWindow: false,
       supportedLiveMin: best ? bestC3 : null, unfilteredLiveMin: 1, ...support,
     },
   };
@@ -117,6 +118,37 @@ test('filter on, no supported window: C-2 stands in place of the best window, ne
   const single = render(m, okResult({ best: false, support: { hiddenWindowCount: 1, noSupportedWindow: true, supportedLiveMin: null } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
   assert.ok(textOf(single).includes(`1 unsupported window is hidden ${DASH} show it`));
+});
+
+// B-1 fix (S20-FRONT-C-FIX-2026-12-03-A): a body with zero supported converged cells AND
+// hiddenWindowCount 0 (there was never an unfiltered practical window to count as hidden)
+// previously fell through to describeNoPracticalWindow and printed "No window at or below
+// Infinity" / "...grid: NaN." with no control. Confirmed against real catalog bodies 2020
+// XS and 2026 EZ2 outside this synthetic harness (see the dispatch's final report).
+test('filter on, every converged cell unsupported with zero unfiltered practical windows: C-11, never NaN/Infinity, with a working filter-off control', async () => {
+  const m = await loadRenderers();
+  const toggle = () => {};
+  const row = render(
+    m,
+    okResult({
+      best: false,
+      support: {
+        hiddenWindowCount: 0,
+        noSupportedWindow: false,
+        allUnsupportedNoWindow: true,
+        supportedLiveMin: null,
+      },
+    }),
+    APOPHIS_TIER,
+    { hideUnsupported: true, onToggle: toggle },
+  );
+  const text = textOf(row);
+  assert.ok(
+    text.includes("Every solvable cell in this grid arrives after the 2028-09-12 Earth encounter, so no supported window can be shown."),
+  );
+  assert.doesNotMatch(text, /NaN|Infinity|undefined/);
+  const names = buttonsIn(row).map((b) => textOf(b));
+  assert.ok(names.includes('turn off the filter'), 'a working filter-off control, not silence');
 });
 
 // Mutants killed: C-3 missing with the filter off; the existing badge and sentence changed or shown with the filter on.

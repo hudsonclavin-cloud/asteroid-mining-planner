@@ -158,6 +158,8 @@ export interface CompareSupport {
   readonly filterApplied: boolean;
   readonly hiddenWindowCount: number;
   readonly noSupportedWindow: boolean;
+  /** B-1 fix (2026-12-03 addendum): zero supported converged cells at all. See supported-filter.ts. */
+  readonly allUnsupportedNoWindow: boolean;
   readonly supportedLiveMin: number | null;
   readonly unfilteredLiveMin: number | null;
 }
@@ -411,6 +413,7 @@ export function computeCompareData(
         filterApplied: outcome.filterApplied,
         hiddenWindowCount: outcome.hiddenWindowCount,
         noSupportedWindow: outcome.noSupportedWindow,
+        allUnsupportedNoWindow: outcome.allUnsupportedNoWindow,
         supportedLiveMin: outcome.supportedLiveMin,
         unfilteredLiveMin: outcome.unfilteredLiveMin,
       },

@@ -64,3 +64,25 @@ export function shownUnsupportedCellsNotice(n: number): FilterNotice {
     ? { text: 'Showing 1 cell that arrives after the date Aster can vouch for this orbit — ', control: 'hide it' }
     : { text: `Showing ${n} cells that arrive after the date Aster can vouch for this orbit — `, control: 'hide them' };
 }
+
+/**
+ * C-11 (S20-FRONT-C-FIX-2026-12-03-A addendum, B-1): compare, filter on, EVERY
+ * converged cell in the grid is unsupported — `allUnsupportedNoWindow`, distinct from
+ * C-2/noSupportedWindow (which requires a hidden-window count of at least 1). Replaces
+ * the NaN/Infinity-producing fallthrough to describeNoPracticalWindow.
+ */
+export function allUnsupportedNoWindowNotice(date: string): FilterNotice {
+  return {
+    text: `Every solvable cell in this grid arrives after the ${date} Earth encounter, so no supported window can be shown. `,
+    control: 'turn off the filter',
+  };
+}
+
+/**
+ * C-12 (S20-FRONT-C-FIX-2026-12-03-A addendum, N-3 ratification): the compare
+ * threshold cell's token for "no threshold to show" (noSupportedWindow or
+ * allUnsupportedNoWindow) — the same em dash formatC3WithUnits already uses as its
+ * own null/refusal rendering elsewhere on this page. Tracked here rather than
+ * inlined so it is one named string, not a repeated literal.
+ */
+export const NO_THRESHOLD_TOKEN = '—';

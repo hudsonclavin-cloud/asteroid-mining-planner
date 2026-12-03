@@ -1,3 +1,7 @@
-# S20-OVERNIGHT2 FINAL
-tools/slice20-research/overnight2/LOG.md
-tools/slice20-research/overnight2/REPORT.md
+# S20-FRONT-C-FIX-2026-12-03-A commit 1 (B-1 + F-1)
+src/v2/porkchop/supported-filter.ts
+src/v2/porkchop/compare-data.ts
+src/v2/porkchop/supported-filter-copy.ts
+src/v2/app/compare/main.ts
+tests/v2-compare-filter-ui.test.mjs
+tests/v2-supported-filter.test.mjs
