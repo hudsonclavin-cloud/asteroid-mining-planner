@@ -516,3 +516,46 @@ Evidence: `tools/slice20-research/nhats/` (PR #17, merged at `c1d88a7`). 200 tra
 4. **The record.** The report is committed at `tools/slice20-research/front-b-reaudit/AUDIT_REPORT.md` (`9fd5baf`, sha256 `2ec804f8e59ed7e5e70918366d7fb430ac7ca985d41e8ccb20b505113d7939bb`), saved from its chat output; the clone's own copy was deleted with the clone. It did not check the browser, a production build or a deploy. Front D's open notes stay in §9.9 item 7.
 5. **Roadmap.** `strategy/ASTER_ROADMAP_2026-11.md` (adopted 2026-11-27) is committed (`734faa6`, sha256 `4f59059ba166a487e8673b3defa5a5748e2ef1c91d9e9f3ae45dd836752a0b59`). The August roadmap carries a supersession banner (`c5aa08f`). The ten Slice 21–30 pre-research packs carry the roadmap's §2–§3 text as dated addenda (`1c3832d`). The burn report's stale statements (its open item 10) are corrected in `6c4b3d0`, in INVARIANTS.md by Hudson's hand-commit, and in STATUS.md's record commit, which also brings the L4-1 CI gap up to date. The Slice 16 suite's CI gap (Aster Idea Bank, idea 51: 6 files, 191 tests, never run in CI) is measured and kept parked in the roadmap's §7 (`f14972d`), the study being archived. `tools/slice10-research/extend-horizons-fixture.mjs:7-13` still builds the old output path; that is code and stays with Slice 21 H0.
 6. **Nova misses, continued from §9.9 item 6.** Nova 18: the roadmap as adopted named §10 (the risk block) as its swap record, and gave Slice 21's refusal share as overnight N4's coarse 31.4% alone; both were corrected before the file entered the repository (roadmap §11, 2026-11-29). Nova 19: the STATUS specs for the last three records left the merged-since list at PR #22; this record's STATUS commit adds PRs #23 to #26. Nova 20: rev A of this record's dispatch did not say to open a new thread, and it was started in the re-audit's thread; it stopped at Phase 0 having changed nothing. Rev B says so.
+
+### §9.11 Front C/D charter rulings — Hudson, 2026-12-01 (multiple choice)
+Asked by Nova in the charter session from `1c51e93`; answers verbatim in the session record. Nova's pre-research findings are items 13 and 14.
+1. **Run shape.** One branch, `s20-front-cd`, from `1c51e93`. Front C runs first (dispatch S20-FRONT-C-2026-12-01-C; rev A stopped at its baseline install with no change made), then its audit, then Front D on the same branch, then one end gate and one merge. Nothing merges before its audit. Hudson has about 2–4 hours before 2026-12-08: Front C and its audit run before then, Front D in the winter break.
+2. **Front C audit.** Two lenses (mathematician, adversarial) and a mutation check, by a fresh session.
+3. **Compare filter mechanism: mask, then segment.** With the filter on, a cell that arrives at or after the support date is a hole before segmentation. The live minimum, the threshold, the best practical window, the window counts, all three DEC-17-3 metrics and the delivered mass then come from supported cells only. The hidden count is the number of practical windows in an unfiltered pass whose best cell arrives at or after the date.
+   - Hudson first asked for a user toggle between three methods: mask; segment, then drop windows whose best cell is unsupported; drop any window that touches the boundary. After Nova's objection (three "best" answers on one page), mask ships alone.
+   - The other two methods are built as pure functions that the UI does not use. Front C measures how often the three disagree on an L1 sample (`tools/slice20-research/front-c/gap/`).
+   - **Open check (Hudson, 2026-12-01): we have to check for a gap.** If the gap report shows material disagreement, a method toggle is a candidate for Slice 21, decided at the Slice 21 charter with the report in hand.
+4. **Compare gets a paired-return column** (Hudson, against Nova's recommendation of none).
+   - Per body, at its best practical window after the filter: the return grid at 200 × 100, M = 0 only (DEC-20-2), selected by DEC-20-2's objective under the same filter.
+   - It carries the M = 1 disclosure of §9.4 item 5 and the no-supported-return refusal of §9.4 item 7.
+   - This settles the reading of DEC-20-2's "where compare is involved" and §9.4 item 7's "Fronts C and D".
+5. **Porkchop filter scope.** The filter applies to the ranked readouts: the grid extremes, the global-minimum readout and the paired-return selection. The heatmap keeps DEC-18-7's darkened region and dashed boundary. The hidden count and its control sit under the grid extremes.
+6. **Filter state (Nova's design, recorded so Hudson can object).** One URL parameter on both pages: `unsupported=show` turns the filter off; when it is absent, the filter is on. Nothing is stored between visits.
+7. **Front D minimal panel.** The panel contains:
+   - the paired return for the pinned cell, with every DEC-20-1 field;
+   - the natural entry speed and the entry-control ΔV (§9.8 item 4);
+   - the not-evaluated set, the Earth-span refused count, the hidden count and the refusal states;
+   - the epoch-age line (§9.5 item 8);
+   - the standalone return grid as a data link: a download of the computed paired return grid as compact columnar JSON (metadata once, the selected branch per cell at full precision, with units, frame, epochs and provenance).
+
+   A return heatmap view is polish, cuttable to Slice 21.
+8. **Paired-return grid.** 200 × 100 on both pages (parity with the porkchop outbound grid): M = 0 and M = 1 on the porkchop page, M = 0 on compare.
+   - Measured by Nova (cloud, Node 22.23.5, Apophis and Bennu, one run each): 0.19–0.34 s for M = 0 and M = 1 together.
+   - The raw result is 51–53 MB as JSON, and 38 MB with the selected branch only; hence the compact export.
+9. **Kernel fixes, inside Front C's audit.**
+   - (a) A cell that has at least one converged branch, and every one of its converged branches refused by DEC-20-14, reports status `through-sun` on both legs, instead of `stall` (§9.9 item 7).
+   - (b) The return branch field `support`, which was true when the departure was unsupported, is renamed `departureAfterSupport`, and its edge is aligned with outbound: departing at or after the support date is unsupported. By this ruling the expectation at `src/v2/porkchop/grid-compute.test.mjs:637` (a departure exactly at the encounter) changes from supported to unsupported.
+   - (c) Every return-grid entry point passes the propagation guard: 2015 D1 is refused as a value and never thrown.
+10. **NOTE-b.** `sun-arc.ts` has 84 lines, so §9.9 item 7's pointer "141-144" does not resolve (the first audit report is not committed). Front C removes `void speedSquared;` and its comment if a read confirms nothing depends on it; otherwise it records why the statement stays.
+11. **Symmetric-return sentence.** Rewritten in Front D by mechanism, with no numbers, pointing to the Return leg panel. `symmetric-return-error.json` is no longer fetched; the file stays.
+12. **Defaults confirmed as ruled.**
+    - OQ-20-4: no new MCP return tool in Slice 20.
+    - OQ-20-6: the declination of the v∞,E velocity vector, with the sign convention labelled in the UI and the export.
+    - OQ-20-2: S_max = 730.5 d, shown as a screening choice, not a sourced value.
+13. **Pre-research findings (Nova, 2026-12-01, cloud clone at `1c51e93`).**
+    - The filter acts only where a support boundary exists: L1 bodies with an encounter, 10,150 of 41,906 (`docs/tier-sizing-per-body.json`). 2020 FK3 is L2, so the bare-page tour is unaffected.
+    - The kernel logs one console line per M = 1 no-solution cell (§9.7 item 7), and the paired return adds such lines on every pin. Logged; the fix stays with Slice 21.
+14. **Copy and tests.**
+    - Copy [C]: §C of `S20-FRONT-CD-COPY-2026-12-01-A` is approved before Front C runs; §D is approved before Front D's dispatch is written.
+    - Test amendments ruled in advance: a test that renders the default compare or porkchop view of an L1 body and asserts pre-filter behaviour keeps every original assertion and gains an explicit filter-off setup (`unsupported=show`). A new test asserts the default-on behaviour for the same body. Any other change to an existing test is a STOP.
+    - Added 2026-12-02 (Hudson, after Front C stopped at Step 3): `grid-compute.test.mjs:1079` and `:1180` rename `support` to `departureAfterSupport` with the same value, and `:505` expects `through-sun` instead of `stall`. Class rule: an existing test may change only by (i) that rename with the same boolean, or (ii) `stall` → `through-sun` where the same test asserts that every converged branch is refused through the Sun. Any other change is still a STOP. Nova misses 21–23 are recorded here: the dispatch did not check the toolchain after `npm ci` (21), did not install `mcp/` as CI does (22), and its pre-research missed these three test lines (23).
