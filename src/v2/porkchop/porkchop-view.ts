@@ -1112,11 +1112,22 @@ export function PorkchopView(props: PorkchopViewProps) {
     () => (globalMinimumCell === null ? null : buildPinnedReadout(globalMinimumCell, launchSite)),
     [globalMinimumCell, launchSite],
   );
-  // C-5..C-7: one notice under the Grid extremes heading, for a body with a support boundary.
-  const readoutNotice: FilterNotice | null = (() => {
+  // C-5..C-7, C-13: the notices under the Grid extremes heading, for a body with a
+  // support boundary. H-1 fix (S20_FRONT_C_FIX_ROUND3_2026-12-04): noPreDateSolution
+  // (C-13) and the hidden-solvable-cell count (C-5) are two INDEPENDENT populations —
+  // cells that never solved before the boundary vs. cells the filter masked — that
+  // happen to share this one computed block. The old single-FilterNotice return let
+  // the C-13 branch short-circuit before the `hidden >= 1` check below it, silently
+  // dropping the hidden-count disclosure whenever both conditions held simultaneously
+  // (re-derived case: body 1620, M=1 — 4 pre-date cells, 0 solved, AND 15,930 solvable
+  // cells arriving at/after the boundary). Both notices render together when both
+  // conditions hold, same array-of-notices composition app/compare/main.ts already
+  // uses for its own multiple independent notices (hiddenNotice/shownNotice/
+  // noSupportedNotice/allUnsupportedNotice).
+  const readoutNotices: readonly FilterNotice[] = (() => {
     const boundary = props.supportBoundary;
     if (readoutFilter === null || boundary === undefined) {
-      return null;
+      return [];
     }
     const hidden = readoutFilter.hiddenSolvableCellCount;
     if (props.hideUnsupported === true) {
@@ -1125,33 +1136,42 @@ export function PorkchopView(props: PorkchopViewProps) {
       // ("no cell in this grid arrives before {date}"); noPreDateSolution is cells DO
       // arrive before the date, none of them solved — a different sentence (C-13).
       if (readoutFilter.noPreDateCell) {
-        return noSupportedCellNotice(hidden, boundary.encounterDateLabel);
+        // C-6's own sentence already discloses the hidden-unsupported count inline
+        // ("N unsupported cell(s) is/are hidden"); every cell in the grid arrives
+        // at/after the boundary here, so a separate C-5 line would just repeat it.
+        return [noSupportedCellNotice(hidden, boundary.encounterDateLabel)];
       }
       if (readoutFilter.noPreDateSolution) {
-        return noPreDateSolutionNotice(boundary.encounterDateLabel);
+        // H-1 fix: C-13 (no pre-date cell solved) and C-5 (cells the filter masked)
+        // are independent — a body can have both at once. Render both.
+        return hidden >= 1
+          ? [noPreDateSolutionNotice(boundary.encounterDateLabel), hiddenCellsNotice(hidden)]
+          : [noPreDateSolutionNotice(boundary.encounterDateLabel)];
       }
-      return hidden >= 1 ? hiddenCellsNotice(hidden) : null;
+      return hidden >= 1 ? [hiddenCellsNotice(hidden)] : [];
     }
-    return hidden >= 1 ? shownUnsupportedCellsNotice(hidden) : null;
+    return hidden >= 1 ? [shownUnsupportedCellsNotice(hidden)] : [];
   })();
   const readoutNoticeNode =
-    readoutNotice === null
+    readoutNotices.length === 0
       ? null
-      : h(
-          'div',
-          { style: 'font-size:12px;line-height:1.5;margin-bottom:10px;color:#cbd5e1;' },
-          readoutNotice.text,
-          props.onHideUnsupportedChange === undefined
-            ? readoutNotice.control
-            : h(
-                'button',
-                {
-                  type: 'button',
-                  style: 'display:inline;margin:0 0 0 2px;padding:0;border:0;background:transparent;color:#7dd3fc;font:inherit;text-decoration:underline;cursor:pointer;',
-                  onClick: () => props.onHideUnsupportedChange?.(props.hideUnsupported !== true),
-                },
-                readoutNotice.control,
-              ),
+      : readoutNotices.map((notice, index) =>
+          h(
+            'div',
+            { key: index, style: 'font-size:12px;line-height:1.5;margin-bottom:10px;color:#cbd5e1;' },
+            notice.text,
+            props.onHideUnsupportedChange === undefined
+              ? notice.control
+              : h(
+                  'button',
+                  {
+                    type: 'button',
+                    style: 'display:inline;margin:0 0 0 2px;padding:0;border:0;background:transparent;color:#7dd3fc;font:inherit;text-decoration:underline;cursor:pointer;',
+                    onClick: () => props.onHideUnsupportedChange?.(props.hideUnsupported !== true),
+                  },
+                  notice.control,
+                ),
+          ),
         );
   const depEndLabel = formatJdTdb(props.gridParams.depEndJD);
   const depStartLabel = formatJdTdb(props.gridParams.depStartJD);

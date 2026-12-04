@@ -448,6 +448,39 @@ test('filter on, no supported cell: C-6 and a refusal state, never an empty pane
   });
 });
 
+// H-1 fix (S20_FRONT_C_FIX_ROUND3_2026-12-04): noPreDateSolutionNotice (C-13) used to
+// short-circuit before the `hidden >= 1` check below it, so a body with BOTH (a) at
+// least one pre-date cell that never solved and (b) at least one solvable cell the
+// filter hides lost the second disclosure entirely. Re-derived case (body 1620, M=1,
+// production grid): 4 pre-date cells, 0 solved, AND 15,930 solvable cells arriving at
+// or after the boundary — both facts must render. Fixture here: cell 0 (the grid's
+// only pre-date cell, arrives before the boundary) never solved; cells 1-3 solve and
+// arrive at/after the boundary, so both C-13 and C-5 apply simultaneously.
+// Mutant killed: either notice dropped when both conditions hold; the C-13 branch
+// short-circuiting before the hidden-count check (the exact H-1 regression).
+test('filter on, both no-pre-date-solution AND hidden solvable cells: C-13 and C-5 both render', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const noPreDateSolutionCells = () => [
+      { depJD: gridParams.depStartJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+      makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.5),
+      makeCell(gridParams.depEndJD, gridParams.tofMinDays, 2),
+      makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 9),
+    ];
+    const { mount, readouts } = await mountView(PorkchopView, document, {
+      supportBoundary: boundaryAt(A10), hideUnsupported: true, onHideUnsupportedChange: () => {},
+      client: { computeGrid: async () => ({ cells: noPreDateSolutionCells(), compute_ms: 1 }) },
+    });
+    const text = mount.textContent;
+    assert.ok(text.includes(`No cell before 2028-09-12 has a solution ${DASH} turn off the filter`), text);
+    assert.ok(text.includes(`3 cells hidden from these extremes: they arrive after the date Aster can vouch for this orbit ${DASH} show them`), text);
+    assert.doesNotMatch(text, /No solvable cells in this grid/);
+    assert.equal(readouts.minimum, null, 'the only pre-date cell never solved, so no global-minimum readout');
+    render(null, mount);
+    await flushEffects();
+  });
+});
+
 // Mutants killed: the control being a span; the handler not receiving the NEW state; accessible name != visible text.
 test('the control is a real button named by its text and reports the new state', async () => {
   const { PorkchopView } = await loadPorkchopView();
