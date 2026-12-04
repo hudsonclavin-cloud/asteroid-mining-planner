@@ -479,13 +479,14 @@ test('approved copy: C-1..C-7 verbatim with the U+2014 dash, singular and plural
   // question, 2026-12-03: fixed the same way as C-2) — generic, no claim about WHY.
   assert.deepEqual(m.hiddenWindowsNotice(3), { text: `3 windows are affected by the filter ${dash} `, control: 'show them' });
   assert.deepEqual(m.hiddenWindowsNotice(1), { text: `1 window is affected by the filter ${dash} `, control: 'show it' });
-  // C-2 (S20_FRONT_C_FIX_ROUND2_2026-12-03, Hudson's G-3 ruling): the hidden-count
-  // clause is now generic ("N window(s) is/are affected by the filter") — no claim
-  // about WHY, since G-1's fix means a hidden window is not always one whose own
-  // argmin "arrives after the date" (it can be a supported argmin whose component
-  // shrank below B_min after masking). The lead clause is unchanged.
-  assert.deepEqual(m.noSupportedWindowNotice(2, '2028-09-12'), { text: `No window in this grid arrives before 2028-09-12; 2 windows are affected by the filter ${dash} `, control: 'show them' });
-  assert.deepEqual(m.noSupportedWindowNotice(1, '2028-09-12'), { text: `No window in this grid arrives before 2028-09-12; 1 window is affected by the filter ${dash} `, control: 'show it' });
+  // C-2 (S20_FRONT_C_FIX_ROUND3_2026-12-04, Hudson's H-2 ruling): the old lead clause
+  // ("No window in this grid arrives before {date}") is DROPPED entirely — it is not
+  // reliably true (a window whose cells arrive before the boundary can still fail to
+  // survive masking via breadth-collapse, the same G-1 mechanism). New wording claims
+  // only what's actually true: no PRACTICAL window survives, full stop. The `date`
+  // argument is still accepted (call-site stability) but no longer appears in the text.
+  assert.deepEqual(m.noSupportedWindowNotice(2, '2028-09-12'), { text: `No practical window survives the filter ${dash} 2 windows are affected by the filter ${dash} `, control: 'show them' });
+  assert.deepEqual(m.noSupportedWindowNotice(1, '2028-09-12'), { text: `No practical window survives the filter ${dash} 1 window is affected by the filter ${dash} `, control: 'show it' });
   assert.deepEqual(m.shownUnsupportedWindowsNotice(4), { text: `Showing 4 windows that arrive after the date Aster can vouch for this orbit ${dash} `, control: 'hide them' });
   assert.deepEqual(m.shownUnsupportedWindowsNotice(1), { text: `Showing 1 window that arrives after the date Aster can vouch for this orbit ${dash} `, control: 'hide it' });
   assert.equal(m.lowestSupportedC3Line('12.34', '200 x 100', '2028-09-12'), 'lowest supported C3 12.34 (200 x 100); cells arriving on or after 2028-09-12 are excluded');

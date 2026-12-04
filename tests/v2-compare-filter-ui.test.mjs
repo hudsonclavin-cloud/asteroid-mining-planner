@@ -114,14 +114,18 @@ test('filter on, no supported window: C-2 stands in place of the best window, ne
   const row = render(m, okResult({ best: false, support: { hiddenWindowCount: 2, noSupportedWindow: true, supportedLiveMin: null } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
   const text = textOf(row);
-  // G-3 ruling (S20_FRONT_C_FIX_ROUND2_2026-12-03): the hidden-count clause is generic
-  // ("N windows are affected by the filter"), no claim about why.
-  assert.ok(text.includes(`No window in this grid arrives before 2028-09-12; 2 windows are affected by the filter ${DASH} show them`));
+  // H-2 ruling (S20_FRONT_C_FIX_ROUND3_2026-12-04): the old lead clause ("No window
+  // in this grid arrives before {date}") was dropped — not reliably true (a window
+  // whose cells arrive before the boundary can still fail to survive masking via
+  // breadth-collapse). New wording claims only what's actually true: no PRACTICAL
+  // window survives, full stop.
+  assert.ok(text.includes(`No practical window survives the filter ${DASH} 2 windows are affected by the filter ${DASH} show them`));
+  assert.doesNotMatch(text, /arrives before/, 'the old arrival-claim clause must be gone');
   assert.doesNotMatch(text, /NaN|Infinity|undefined|null/);
   assert.doesNotMatch(text, /global minimum/, 'no supported cell, so there is no floor to quote');
   const single = render(m, okResult({ best: false, support: { hiddenWindowCount: 1, noSupportedWindow: true, supportedLiveMin: null } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
-  assert.ok(textOf(single).includes(`1 window is affected by the filter ${DASH} show it`));
+  assert.ok(textOf(single).includes(`No practical window survives the filter ${DASH} 1 window is affected by the filter ${DASH} show it`));
 });
 
 // B-1 fix (S20-FRONT-C-FIX-2026-12-03-A): a body with zero supported converged cells AND

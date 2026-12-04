@@ -39,18 +39,20 @@ export function hiddenWindowsNotice(n: number): FilterNotice {
 }
 
 /**
- * C-2 / C-2s: compare, filter on, no supported window; {date} is the boundary's
- * encounterDateLabel. Wording per Hudson's ruling (2026-12-03, verbatim): the
- * hidden-count disclosure is generic — "N windows are affected by the filter" —
- * with no claim about WHY (arrival-after-date vs squeezed-below-B_min-after-mask;
- * G-1 fix, round 2). The lead clause ("No window in this grid arrives before
- * {date}") is untouched: it is independently true of `noSupportedWindow` itself,
- * not of the hidden-count mechanism G-1 touches.
+ * C-2 / C-2s: compare, filter on, no supported window. Wording per Hudson's ruling
+ * (2026-12-04, verbatim, round 3 H-2 fix): drop the old lead clause ("No window in
+ * this grid arrives before {date}") entirely rather than patch it — it is not
+ * reliably true (a window whose cells arrive before the boundary can still fail to
+ * survive masking via breadth-collapse, the same G-1 mechanism; see H-3's shared-
+ * definition fix in supported-filter.ts). Replace with a clause that claims only
+ * what's actually true: no PRACTICAL window survives, full stop. The `date`
+ * parameter is kept for call-site stability but is no longer used in the text —
+ * the new wording makes no claim about arrival dates.
  */
-export function noSupportedWindowNotice(n: number, date: string): FilterNotice {
+export function noSupportedWindowNotice(n: number, _date: string): FilterNotice {
   return n === 1
-    ? { text: `No window in this grid arrives before ${date}; 1 window is affected by the filter — `, control: 'show it' }
-    : { text: `No window in this grid arrives before ${date}; ${n} windows are affected by the filter — `, control: 'show them' };
+    ? { text: 'No practical window survives the filter — 1 window is affected by the filter — ', control: 'show it' }
+    : { text: `No practical window survives the filter — ${n} windows are affected by the filter — `, control: 'show them' };
 }
 
 /** C-3 / C-3s: compare, filter off, at least one window the filter would hide. */

@@ -1,2 +1,3 @@
-src/v2/porkchop/porkchop-view.ts
-tests/v2-porkchop-filter-ui.test.mjs
+src/v2/porkchop/supported-filter-copy.ts
+src/v2/porkchop/supported-filter.test.mjs
+tests/v2-compare-filter-ui.test.mjs
