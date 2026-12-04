@@ -186,3 +186,38 @@ test('G-1 regression (relative mode, genuine case unaffected): argmin supported 
   assert.equal(outcome.hiddenWindowCount, 1, 'genuinely hidden: the supported argmin lost its only other member');
   assert.equal(outcome.noSupportedWindow, true);
 });
+
+// ---------------------------------------------------------------------------
+// H-3 fix (S20_FRONT_C_FIX_ROUND3_2026-12-04, Step 2): hiddenWindowCount used to be
+// computed against `filtered.practical`, which was literally `unfiltered.practical`
+// (the SAME array, same object) whenever `hideUnsupported` was false — the UI
+// filter-OFF state never actually ran the masked segmentation, so the membership
+// check degenerated to "is this cell a member of the list it's already in?", always
+// true. That silently fell back to the cruder "argmin itself unsupported" check for
+// any genuine sub-B_min-after-mask hidden window, producing a DIFFERENT count than
+// the filter-ON path for the identical underlying grid (the audit's toggle mismatch,
+// re-derived here with the same breadth-1-remnant shape as the F-1/G-1 tests above).
+// The fix computes the masked segmentation unconditionally, so both the on-path and
+// the off-path hidden-count loop read from the exact same `maskedSegmentation` object
+// — one shared definition, not two kept in sync by hand.
+test('H-3 fix: hidden-window count is identical with the filter on or off (same grid, same boundary)', async () => {
+  const { segmentWithSupportFilter } = await loadModule();
+  // Same breadth-1-remnant shape as the F-1 test: idx1 (supported, argmin) + idx2
+  // (unsupported) form the only unfiltered practical window; masking idx2 away leaves
+  // a breadth-1 remnant below bMinCells, so the window must be hidden under either
+  // filter state for the count to mean the same thing both times.
+  const cells = [cell(0, null), cell(1, 1.0), cell(2, 1.2), cell(3, null)];
+  const boundary = { encounterJd: 1.5, encounterDateLabel: 'TEST', encounterBody: 'TEST' }; // idx2+ unsupported
+  const on = segmentWithSupportFilter(cells, GEOMETRY, SEGMENT_PARAMS, boundary, true);
+  const off = segmentWithSupportFilter(cells, GEOMETRY, SEGMENT_PARAMS, boundary, false);
+  assert.equal(on.hiddenWindowCount, 1, 'filter-on: genuinely hidden (sanity, matches the F-1 test above)');
+  assert.equal(off.hiddenWindowCount, on.hiddenWindowCount, 'filter-off must report the SAME count as filter-on for the same grid');
+  assert.equal(off.filterApplied, false, 'sanity: the off case really is filter-off');
+  // Toggle on -> off -> on again: stable across repeated toggles, not just one flip.
+  const onAgain = segmentWithSupportFilter(cells, GEOMETRY, SEGMENT_PARAMS, boundary, true);
+  assert.equal(onAgain.hiddenWindowCount, on.hiddenWindowCount);
+  // Also true in relative-threshold mode (the compare page's actual default).
+  const onRel = segmentWithSupportFilter(cells, GEOMETRY, RELATIVE_PARAMS_DEFAULT, boundary, true);
+  const offRel = segmentWithSupportFilter(cells, GEOMETRY, RELATIVE_PARAMS_DEFAULT, boundary, false);
+  assert.equal(offRel.hiddenWindowCount, onRel.hiddenWindowCount, 'stable across the toggle in relative mode too');
+});

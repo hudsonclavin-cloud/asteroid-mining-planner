@@ -158,7 +158,20 @@ export function segmentWithSupportFilter(
   };
   const supportedLiveMin = finiteOrNull(liveGridMin(maskedGrid.cells));
   const filterApplied = hideUnsupported;
-  const filtered = filterApplied ? segmentWindows(maskedGrid, segmentParams) : unfiltered;
+  // H-3 fix (2026-12-04 addendum, round 3): the masked segmentation is computed
+  // UNCONDITIONALLY, regardless of filterApplied/hideUnsupported. Previously
+  // `filtered` was `unfiltered` itself when the UI filter was off, which made the
+  // membership check below vacuous (a window's argmin cell trivially "is a member
+  // of unfiltered.practical" since that's the exact same list) — collapsing the
+  // hidden-count mechanism to the old, cruder "argmin itself unsupported" check
+  // only in that state. That let toggling the filter change the reported count for
+  // the identical underlying grid (the H-3 on/off mismatch; re-derived example:
+  // body 8566 reporting 2 windows hidden with the filter off but 1 with it on).
+  // `maskedSegmentation` is the ONE shared definition both the on-path (`filtered`,
+  // what's actually rendered) and the hidden-count loop use — not two definitions
+  // kept in sync by hand.
+  const maskedSegmentation = segmentWindows(maskedGrid, segmentParams);
+  const filtered = filterApplied ? maskedSegmentation : unfiltered;
 
   // F-1 fix (2026-12-03 addendum): a window is "hidden" when EITHER its argmin cell
   // is itself unsupported (original case), OR its argmin cell is supported but the
@@ -177,15 +190,16 @@ export function segmentWithSupportFilter(
   // audit found reported such a window hidden even though its argmin cell is present,
   // still supported, and still part of a practical component — a false positive. The
   // correct test is: does the cell at this argmin's own epochs appear as a MEMBER of any
-  // component in `filtered.practical` — regardless of whether it is that component's own
-  // argmin?
+  // component in `maskedSegmentation.practical` — regardless of whether it is that
+  // component's own argmin? This is computed against `maskedSegmentation` directly (H-3
+  // fix), not `filtered`, so the result is identical whether the UI filter is on or off.
   let hiddenWindowCount = 0;
   for (const window of unfiltered.practical) {
     if (argminIsUnsupported(window.argmin, cells, geometry, boundary)) {
       hiddenWindowCount += 1;
       continue;
     }
-    const survivesAsPractical = filtered.practical.some((component) =>
+    const survivesAsPractical = maskedSegmentation.practical.some((component) =>
       (component.members ?? []).some(
         (cell) => cell.depJd === window.argmin.depJd && cell.tofDays === window.argmin.tofDays,
       ),
