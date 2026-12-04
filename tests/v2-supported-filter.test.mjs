@@ -103,3 +103,86 @@ test('F-1 no over-correction: a window that survives masking fully intact is NOT
   assert.equal(outcome.noSupportedWindow, false);
   assert.equal(outcome.filtered.bestPractical.c3, 1.0);
 });
+
+// ---------------------------------------------------------------------------
+// G-1 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03, Step 1): the hidden-count loop
+// used to test EXACT ARGMIN IDENTITY against `filtered.practical` ("is this
+// cell that component's own argmin?") instead of MEMBERSHIP ("does this cell
+// appear anywhere in that component?"). Masking can raise the live minimum
+// (supported cells only), which raises the relative-mode threshold, which can
+// merge two unfiltered windows into one masked component whose argmin is a
+// DIFFERENT cell than either original argmin — a supported argmin cell that
+// lost none of its own membership was still reported hidden by the identity
+// check. Round 1's tests (above) were all `thresholdMode: 'absolute'`, which
+// cannot exercise this: an absolute threshold never moves when the live
+// minimum changes. These tests use `thresholdMode: 'relative'` — the compare
+// page's actual default (app/compare/main.ts) — per G-6/the round-2 dispatch.
+const RELATIVE_PARAMS_DELTA2 = { thresholdMode: 'relative', deltaKm2S2: 2, connectivity: 8, bMinCells: 2 };
+const RELATIVE_PARAMS_DEFAULT = { thresholdMode: 'relative', connectivity: 8, bMinCells: 2 };
+
+test('G-1 fix: relative-mode merge — a supported argmin that keeps all its own members is NOT hidden, even when masking merges it into a component whose argmin moved elsewhere', async () => {
+  const { segmentWithSupportFilter } = await loadModule();
+  // 9-cell 1D grid (nTof=1, depJD === depIdx, tofDays 0):
+  //   0: hole
+  //   1: c3=2.0  supported  <- window A argmin
+  //   2: c3=2.1  supported  <- window A member
+  //   3: c3=3.0  supported  <- BRIDGE: non-member pre-mask (3.0 > T_old=2.5),
+  //                            member post-mask (3.0 <= T_new=4.0)
+  //   4: c3=2.2  supported  <- window B argmin
+  //   5: c3=2.3  supported  <- window B member
+  //   6: hole (isolates idx7 so it never joins A/B pre-mask)
+  //   7: c3=0.5  UNSUPPORTED (masked away) <- global live min, drives T_old down
+  //   8: hole
+  // Unfiltered live min = 0.5 (idx7) -> T_old = 0.5 + 2 = 2.5: idx3 (3.0) is
+  // NOT a member, so A = {1,2} and B = {4,5} are two separate practical
+  // windows (idx7 is an isolated singleton, not practical, irrelevant here).
+  // Masking removes idx7 -> masked live min = 2.0 (idx1) -> T_new = 2.0 + 2 =
+  // 4.0: idx3 (3.0) NOW qualifies, bridging {1,2,3,4,5} into ONE component
+  // whose argmin is idx1 (c3 2.0, still the lowest) — NOT idx4. Window B's
+  // argmin cell (idx4) is supported and still a member of a practical
+  // component; it must not be reported hidden just because that component's
+  // own argmin is no longer idx4.
+  const nDep = 9;
+  const geometry = { nDep, nTof: 1, depStartJd: 0, depCellDays: 1, tofMinDays: 0, tofCellDays: 1 };
+  const cells = [
+    cell(0, null),
+    cell(1, 2.0),
+    cell(2, 2.1),
+    cell(3, 3.0),
+    cell(4, 2.2),
+    cell(5, 2.3),
+    cell(6, null),
+    cell(7, 0.5),
+    cell(8, null),
+  ];
+  const boundary = { encounterJd: 6.5, encounterDateLabel: 'TEST', encounterBody: 'TEST' }; // only idx7(+8) unsupported
+  const outcome = segmentWithSupportFilter(cells, geometry, RELATIVE_PARAMS_DELTA2, boundary, true);
+
+  // Sanity on the setup itself, so a future refactor that breaks the fixture
+  // (rather than the fix) fails loudly here instead of silently passing below.
+  assert.equal(outcome.unfiltered.practical.length, 2, 'unfiltered: two separate practical windows (A, B)');
+  assert.equal(outcome.unfiltered.practical[0].argmin.depJd, 1, 'window A argmin is idx1');
+  assert.equal(outcome.unfiltered.practical[1].argmin.depJd, 4, 'window B argmin is idx4');
+  assert.equal(outcome.filtered.practical.length, 1, 'masked: A and B merged into one component via the bridge');
+  assert.equal(outcome.filtered.practical[0].argmin.depJd, 1, 'the merged component\'s argmin is idx1, NOT idx4 — this is the mechanism');
+  assert.equal(outcome.filtered.practical[0].breadthCells, 5, 'merged component spans idx1..idx5');
+
+  // The actual fix assertion: window B's argmin (idx4) is supported, still a
+  // member of the merged practical component — NOT hidden.
+  assert.equal(outcome.hiddenWindowCount, 0, 'G-1: neither window lost membership; nothing is actually hidden');
+});
+
+test('G-1 regression (relative mode, genuine case unaffected): argmin supported but its only other member masked away, remnant sub-B_min, IS reported hidden', async () => {
+  const { segmentWithSupportFilter } = await loadModule();
+  // Same shape as the absolute-mode F-1 test above, but thresholdMode: relative,
+  // to satisfy the G-6 requirement that every new/modified test for this
+  // function runs in relative mode, not just absolute.
+  const cells = [cell(0, null), cell(1, 1.0), cell(2, 1.2), cell(3, null)];
+  const boundary = { encounterJd: 1.5, encounterDateLabel: 'TEST', encounterBody: 'TEST' }; // idx2+ unsupported
+  const outcome = segmentWithSupportFilter(cells, GEOMETRY, RELATIVE_PARAMS_DEFAULT, boundary, true);
+  assert.equal(outcome.unfiltered.practical.length, 1, 'one unfiltered practical window (idx1+idx2)');
+  assert.equal(outcome.unfiltered.practical[0].argmin.depJd, 1, 'argmin is the supported cell');
+  assert.equal(outcome.filtered.practical.length, 0, 'masking leaves only a breadth-1 remnant: not practical');
+  assert.equal(outcome.hiddenWindowCount, 1, 'genuinely hidden: the supported argmin lost its only other member');
+  assert.equal(outcome.noSupportedWindow, true);
+});

@@ -261,6 +261,131 @@ test('conn4 is not implemented and throws; malformed grid shape throws', async (
   );
 });
 
+// ------------------------------------------------- G-1 fix regression guard
+//
+// S20_FRONT_C_FIX_ROUND2_2026-12-03 Step 1: `members` is a new, additive
+// field on WindowComponent (every member cell of the component, in grid
+// epochs — populated from data the connected-components walk already
+// visits). This snapshot guards that adding it changed NOTHING else:
+// baseline captured by running segmentWindows on these exact four grids
+// BEFORE the `members` field existed (committed alongside this test), then
+// diffed here with `members` stripped out. A mutant that perturbs any
+// existing field (minC3, argmin, breadthCells, breadthDays, cellCount,
+// tofSpanDays, practical/bestPractical selection, threshold) fails this test.
+const PRE_MEMBERS_BASELINE = {
+  diag2x2: {
+    components: [
+      {
+        minC3: 2, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 182.5 },
+        breadthCells: 2, breadthDays: 7.004109589041096, cellCount: 2, tofSpanDays: 16.603535353535353,
+      },
+    ],
+    practical: [
+      {
+        minC3: 2, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 182.5 },
+        breadthCells: 2, breadthDays: 7.004109589041096, cellCount: 2, tofSpanDays: 16.603535353535353,
+      },
+    ],
+    bestPractical: { c3: 2, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 182.5 } },
+    threshold: { mode: 'absolute', valueKm2S2: 25 },
+  },
+  argmin4x3: {
+    components: [
+      {
+        minC3: 1, argmin: { depJd: 2461055.509019919, dateIso: '2026-01-15', tofDays: 199.10353535353536 },
+        breadthCells: 4, breadthDays: 21.012328767123286, cellCount: 12, tofSpanDays: 33.207070707070706,
+      },
+    ],
+    practical: [
+      {
+        minC3: 1, argmin: { depJd: 2461055.509019919, dateIso: '2026-01-15', tofDays: 199.10353535353536 },
+        breadthCells: 4, breadthDays: 21.012328767123286, cellCount: 12, tofSpanDays: 33.207070707070706,
+      },
+    ],
+    bestPractical: { c3: 1, argmin: { depJd: 2461055.509019919, dateIso: '2026-01-15', tofDays: 199.10353535353536 } },
+    threshold: { mode: 'absolute', valueKm2S2: 25 },
+  },
+  bmin5x1: {
+    components: [
+      {
+        minC3: 2, argmin: { depJd: 2461069.517239097, dateIso: '2026-01-29', tofDays: 182.5 },
+        breadthCells: 1, breadthDays: 0, cellCount: 1, tofSpanDays: 0,
+      },
+      {
+        minC3: 3, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 182.5 },
+        breadthCells: 2, breadthDays: 7.004109589041096, cellCount: 2, tofSpanDays: 0,
+      },
+    ],
+    practical: [
+      {
+        minC3: 3, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 182.5 },
+        breadthCells: 2, breadthDays: 7.004109589041096, cellCount: 2, tofSpanDays: 0,
+      },
+    ],
+    bestPractical: { c3: 3, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 182.5 } },
+    threshold: { mode: 'absolute', valueKm2S2: 25 },
+  },
+  singletons5x5: {
+    components: [
+      {
+        minC3: 7, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 182.5 },
+        breadthCells: 1, breadthDays: 0, cellCount: 1, tofSpanDays: 0,
+      },
+      {
+        minC3: 11, argmin: { depJd: 2461041.500800741, dateIso: '2026-01-01', tofDays: 248.9141414141414 },
+        breadthCells: 1, breadthDays: 0, cellCount: 1, tofSpanDays: 0,
+      },
+      {
+        minC3: 11, argmin: { depJd: 2461069.517239097, dateIso: '2026-01-29', tofDays: 182.5 },
+        breadthCells: 1, breadthDays: 0, cellCount: 1, tofSpanDays: 0,
+      },
+      {
+        minC3: 15, argmin: { depJd: 2461069.517239097, dateIso: '2026-01-29', tofDays: 248.9141414141414 },
+        breadthCells: 1, breadthDays: 0, cellCount: 1, tofSpanDays: 0,
+      },
+    ],
+    practical: [],
+    bestPractical: null,
+    threshold: { mode: 'absolute', valueKm2S2: 25 },
+  },
+};
+
+function stripMembers(result) {
+  return {
+    components: result.components.map(({ members, ...rest }) => rest),
+    practical: result.practical.map(({ members, ...rest }) => rest),
+    bestPractical: result.bestPractical,
+    threshold: result.threshold,
+  };
+}
+
+test('G-1 regression guard: adding `members` changes no existing field (4 fixed grids, byte-identical to pre-change baseline)', async () => {
+  const { segmentWindows } = await loadModule();
+  const grids = {
+    diag2x2: makeGrid(2, 2, (dep, tof) => (dep === tof ? member(2.0) : hole())),
+    argmin4x3: makeGrid(4, 3, (dep, tof) => member(dep === 2 && tof === 1 ? 1.0 : 5.0)),
+    bmin5x1: makeGrid(5, 1, (dep) => {
+      if (dep <= 1) return member(3.0);
+      if (dep === 4) return member(2.0);
+      return hole();
+    }),
+    singletons5x5: makeGrid(5, 5, (dep, tof) => (dep % 4 === 0 && tof % 4 === 0 ? member(7 + dep + tof) : hole())),
+  };
+  for (const [name, grid] of Object.entries(grids)) {
+    const result = segmentWindows(grid, { thresholdMode: 'absolute', absoluteKm2S2: 25 });
+    assert.deepEqual(stripMembers(result), PRE_MEMBERS_BASELINE[name], `${name} diverged from pre-members baseline`);
+    // The new field itself: present, cell-count-conserving, argmin is a member.
+    for (const comp of result.components) {
+      assert.ok(Array.isArray(comp.members), `${name}: members missing`);
+      assert.equal(comp.members.length, comp.cellCount, `${name}: members length != cellCount`);
+      assert.ok(
+        comp.members.some((m) => m.depJd === comp.argmin.depJd && m.tofDays === comp.argmin.tofDays),
+        `${name}: argmin cell not present in its own component's members`,
+      );
+    }
+  }
+});
+
 // ------------------------------------------------------------- property test
 
 test('property: random grids — component minima bound, practical subset, sort, cell conservation', async () => {
@@ -289,14 +414,27 @@ test('property: random grids — component minima bound, practical subset, sort,
       : Infinity;
     let prev = -Infinity;
     let cellSum = 0;
+    const seenMembers = new Set();
     for (const comp of result.components) {
       assert.ok(comp.minC3 >= globalMin - 1e-9, `component min below global min (trial ${trial})`);
       assert.ok(comp.minC3 >= prev, `components not sorted (trial ${trial})`);
       prev = comp.minC3;
       cellSum += comp.cellCount;
       assert.equal(comp.breadthDays, (comp.breadthCells - 1) * DEP_CELL_DAYS);
+      // members: count-conserving, argmin is a member, globally disjoint across components.
+      assert.equal(comp.members.length, comp.cellCount, `members length != cellCount (trial ${trial})`);
+      assert.ok(
+        comp.members.some((m) => m.depJd === comp.argmin.depJd && m.tofDays === comp.argmin.tofDays),
+        `argmin not in its own members (trial ${trial})`,
+      );
+      for (const m of comp.members) {
+        const key = `${m.depJd}|${m.tofDays}`;
+        assert.ok(!seenMembers.has(key), `member cell claimed by two components (trial ${trial})`);
+        seenMembers.add(key);
+      }
     }
     assert.equal(cellSum, memberCells.length, `cell conservation (trial ${trial})`);
+    assert.equal(seenMembers.size, memberCells.length, `members union != member cells (trial ${trial})`);
     for (const p of result.practical) {
       assert.ok(result.components.includes(p), `practical ⊄ components (trial ${trial})`);
       assert.ok(p.breadthCells >= 2);

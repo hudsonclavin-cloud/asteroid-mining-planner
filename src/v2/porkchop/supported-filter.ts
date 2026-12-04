@@ -6,6 +6,15 @@
 // counts and everything downstream come from supported cells only. The hidden
 // count is measured on the UNFILTERED pass.
 //
+// Hidden-count accounting (G-1 fix, 2026-12-03 addendum: SS9.11): an unfiltered
+// practical window's argmin cell, if itself supported, is checked for MEMBERSHIP
+// in any post-mask practical component — NOT for being that component's argmin.
+// Masking can raise the live minimum (supported cells only), which shifts the
+// relative threshold, which can merge two unfiltered windows into one masked
+// component whose argmin is a different cell than either original argmin; a
+// supported argmin cell that lost none of its own membership must not be
+// reported hidden just because the merged component's argmin moved.
+//
 // Pure module: no app/ or view imports. The outbound edge is NOT re-implemented
 // here; it is isArrivalAfterEncounter (support-boundary.ts), the same predicate
 // the return leg's isReturnDepartureAfterSupport mirrors.
@@ -158,18 +167,28 @@ export function segmentWithSupportFilter(
   // bMinCells (DEC-17-3/DEC-17-8 B_min stays exactly as-is: a breadth-1 remnant is
   // still correctly excluded from `practical`; it is the HIDDEN-COUNT accounting that
   // was blind to this case, undercounting by exactly one such window per body in the
-  // audit's five F-1 samples). Matching is by argmin identity (depJD, tofDays): masking
-  // never changes a still-present cell's own c3, so a still-supported argmin remains
-  // the minimum of whatever component it ends up in post-mask.
+  // audit's five F-1 samples).
+  //
+  // G-1 fix (2026-12-03 addendum): "survives as practical" is MEMBERSHIP, not argmin
+  // identity. A still-supported argmin cell keeps its own c3 unchanged by masking, but
+  // it does not follow that it remains the ARGMIN of whatever masked component it ends
+  // up in — masking can raise the live minimum and merge two unfiltered windows into one
+  // masked component with a different (lower-c3) argmin. The exact-identity check G-1's
+  // audit found reported such a window hidden even though its argmin cell is present,
+  // still supported, and still part of a practical component — a false positive. The
+  // correct test is: does the cell at this argmin's own epochs appear as a MEMBER of any
+  // component in `filtered.practical` — regardless of whether it is that component's own
+  // argmin?
   let hiddenWindowCount = 0;
   for (const window of unfiltered.practical) {
     if (argminIsUnsupported(window.argmin, cells, geometry, boundary)) {
       hiddenWindowCount += 1;
       continue;
     }
-    const survivesAsPractical = filtered.practical.some(
-      (component) =>
-        component.argmin.depJd === window.argmin.depJd && component.argmin.tofDays === window.argmin.tofDays,
+    const survivesAsPractical = filtered.practical.some((component) =>
+      (component.members ?? []).some(
+        (cell) => cell.depJd === window.argmin.depJd && cell.tofDays === window.argmin.tofDays,
+      ),
     );
     if (!survivesAsPractical) {
       hiddenWindowCount += 1;

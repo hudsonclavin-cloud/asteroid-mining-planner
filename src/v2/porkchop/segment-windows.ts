@@ -63,6 +63,16 @@ export interface WindowComponent {
   cellCount: number;
   /** Derived: (tof-index span) * tofCellDays. */
   tofSpanDays: number;
+  /**
+   * Every member cell of this component, by its own grid epochs (G-1 fix,
+   * 2026-12-03 addendum: SS9.11). Populated by segmentWindows from the same
+   * connected-components walk that already visits every cell to compute
+   * breadthCells/cellCount — no second pass. Optional because
+   * classifyComponents accepts summary-only WindowComponent-shaped objects
+   * (committed artifact fixtures, unit tests) that never had per-cell data to
+   * supply it; every object segmentWindows itself returns has it populated.
+   */
+  members?: ReadonlyArray<{ readonly depJd: number; readonly tofDays: number }>;
 }
 
 export interface ResolvedThreshold {
@@ -224,12 +234,17 @@ export function segmentWindows(
     let minTof = Infinity;
     let maxTof = -Infinity;
     let cellCount = 0;
+    const members: { depJd: number; tofDays: number }[] = [];
 
     while (stack.length > 0) {
       const idx = stack.pop() as number;
       const depIdx = idx % nDep;
       const tofIdx = (idx - depIdx) / nDep;
       cellCount += 1;
+      members.push({
+        depJd: grid.depStartJd + depIdx * grid.depCellDays,
+        tofDays: grid.tofMinDays + tofIdx * grid.tofCellDays,
+      });
       const c3 = cells[idx].c3 as number;
       if (
         c3 < minC3 ||
@@ -271,6 +286,7 @@ export function segmentWindows(
       breadthDays: (breadthCells - 1) * grid.depCellDays,
       cellCount,
       tofSpanDays: (maxTof - minTof) * grid.tofCellDays,
+      members,
     });
   }
 
