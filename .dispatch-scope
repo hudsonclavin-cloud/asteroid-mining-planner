@@ -1,1 +1,4 @@
+src/v2/porkchop/supported-filter-copy.ts
+src/v2/porkchop/supported-filter.test.mjs
 src/v2/SLICE_20_FOUNDING.md
+tests/v2-compare-filter-ui.test.mjs

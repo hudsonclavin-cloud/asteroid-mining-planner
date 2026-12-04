@@ -97,13 +97,15 @@ test('filter on, one window hidden: C-1s with its "show it" control; three hidde
   const m = await loadRenderers();
   const toggle = () => {};
   const one = render(m, okResult({ support: { hiddenWindowCount: 1 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.ok(textOf(one).includes(`1 window hidden: it arrives after the date Aster can vouch for this orbit ${DASH} show it`));
+  // C-1 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum, follow-up, Hudson's ruling:
+  // fixed the same way as C-2) — generic, no claim about why.
+  assert.ok(textOf(one).includes(`1 window is affected by the filter ${DASH} show it`));
   assert.doesNotMatch(textOf(one), /ARRIVES AFTER SUPPORTED DATE/, 'the filter-on best window is supported, so no badge');
   assert.doesNotMatch(textOf(one), /Showing /);
   const three = render(m, okResult({ support: { hiddenWindowCount: 3 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.ok(textOf(three).includes(`3 windows hidden: they arrive after the date Aster can vouch for this orbit ${DASH} show them`));
+  assert.ok(textOf(three).includes(`3 windows are affected by the filter ${DASH} show them`));
   const none = render(m, okResult({ support: { hiddenWindowCount: 0 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.doesNotMatch(textOf(none), /hidden:/, 'nothing hidden, no notice');
+  assert.doesNotMatch(textOf(none), /affected by the filter/, 'nothing hidden, no notice');
 });
 
 // Mutant killed: an empty cell, or the usual no-practical-window copy, when no window is supported.

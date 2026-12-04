@@ -439,12 +439,46 @@ test('paired return: all-earth-span, none-converged, and the earth-span sum over
   assert.equal(m.selectPairedReturn([rgrid([rcell([branch()])], 2), rgrid([span()], 5)], true).earthSpanRefusedCount, 7);
 });
 
+// Mutant killed (C-1 fix, S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum, Hudson's
+// ruling): a window hidden by breadth-collapse (its own argmin cell arrives BEFORE
+// the boundary, but part of its component is masked away, shrinking the remnant
+// below bMinCells) still reaches the C-1 (hiddenWindowsNotice) code path — not just
+// C-2 — because a supported window (a separate, wholly-pre-boundary component)
+// survives, so noSupportedWindow is false and app/compare/main.ts's hiddenNotice
+// condition (filterApplied && !noSupportedWindow && hiddenWindows >= 1) is the one
+// that fires. Asserts the rendered notice uses the new generic wording, not an
+// "arrives after" claim.
+test('C-1 breadth-collapse: hidden window with a SUPPORTED argmin, alongside a surviving window', async () => {
+  const m = await loadModules();
+  // depIdx 0-3: window A, c3 3 each, fully before the boundary, survives masking.
+  // depIdx 4: separator (c3 far above any threshold).
+  // depIdx 5-6: window B, argmin at depIdx 5 (c3 5, supported — arrival < boundary);
+  // depIdx 6 (c3 6) arrives at/after the boundary and is masked, leaving a
+  // breadth-1 remnant at depIdx 5 alone — below bMinCells (2) — so window B is
+  // hidden even though its own argmin cell was never itself unsupported.
+  // depIdx 7: separator.
+  const cells = row([3, 3, 3, 3, 1000, 5, 6, 1000]);
+  const boundary = boundaryAt(BASE_ARRIVAL + 6); // masks depIdx >= 6
+  const out = m.segmentWithSupportFilter(cells, geometryFor(8, 1), PARAMS, boundary, true);
+  assert.equal(out.unfiltered.practical.length, 2, 'window A (depIdx 0-3) and window B (depIdx 5-6)');
+  assert.equal(out.filtered.bestPractical.c3, 3, 'window A survives masking intact');
+  assert.equal(out.filtered.practical.length, 1, 'window B\'s remnant (depIdx 5 alone) is below bMinCells');
+  assert.equal(out.hiddenWindowCount, 1, 'window B is hidden by breadth-collapse, not by its own argmin arriving after the boundary');
+  assert.equal(out.noSupportedWindow, false, 'window A survives, so this is the C-1 path, not C-2');
+  const notice = m.hiddenWindowsNotice(out.hiddenWindowCount);
+  const dash = String.fromCharCode(0x2014);
+  assert.deepEqual(notice, { text: `1 window is affected by the filter ${dash} `, control: 'show it' },
+    'generic wording — no "arrives after" claim about a window whose argmin was never itself unsupported');
+});
+
 // ---- copy (C-1 .. C-7), singular and plural ----
 test('approved copy: C-1..C-7 verbatim with the U+2014 dash, singular and plural', async () => {
   const m = await loadModules();
   const dash = String.fromCharCode(0x2014);
-  assert.deepEqual(m.hiddenWindowsNotice(3), { text: `3 windows hidden: they arrive after the date Aster can vouch for this orbit ${dash} `, control: 'show them' });
-  assert.deepEqual(m.hiddenWindowsNotice(1), { text: `1 window hidden: it arrives after the date Aster can vouch for this orbit ${dash} `, control: 'show it' });
+  // C-1 (S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum, Hudson's ruling on the C-1 open
+  // question, 2026-12-03: fixed the same way as C-2) — generic, no claim about WHY.
+  assert.deepEqual(m.hiddenWindowsNotice(3), { text: `3 windows are affected by the filter ${dash} `, control: 'show them' });
+  assert.deepEqual(m.hiddenWindowsNotice(1), { text: `1 window is affected by the filter ${dash} `, control: 'show it' });
   // C-2 (S20_FRONT_C_FIX_ROUND2_2026-12-03, Hudson's G-3 ruling): the hidden-count
   // clause is now generic ("N window(s) is/are affected by the filter") — no claim
   // about WHY, since G-1's fix means a hidden window is not always one whose own

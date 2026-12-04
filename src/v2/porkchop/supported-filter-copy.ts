@@ -19,11 +19,23 @@ export interface FilterNotice {
 const AFTER_DATE_CLAUSE = 'arrive after the date Aster can vouch for this orbit — ';
 const AFTER_DATE_CLAUSE_ONE = 'arrives after the date Aster can vouch for this orbit — ';
 
-/** C-1 / C-1s: compare, filter on, at least one window hidden. */
+/**
+ * C-1 / C-1s (S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum, Hudson's ruling on the
+ * C-1 open question, 2026-12-03, verbatim: "fix it the same way as C-2"): compare,
+ * filter on, at least one window hidden but at least one supported window survives.
+ * Reworded to the same generic pattern as C-2 (`noSupportedWindowNotice`) — "N
+ * window(s) is/are affected by the filter" — with no claim about WHY (arrival-
+ * after-date vs squeezed-below-B_min-after-mask; the G-1 fix means a hidden window
+ * is not always one whose own argmin "arrives after the date" — it can be a
+ * supported argmin whose component's breadth shrank below B_min after masking).
+ * Round 2's own founding-doc addendum (SLICE_20_FOUNDING.md SS9.11) had flagged
+ * this as the same defect C-2 had before Hudson's ruling and left it unchanged
+ * pending that ruling; this is that fix.
+ */
 export function hiddenWindowsNotice(n: number): FilterNotice {
   return n === 1
-    ? { text: '1 window hidden: it ' + AFTER_DATE_CLAUSE_ONE, control: 'show it' }
-    : { text: `${n} windows hidden: they ` + AFTER_DATE_CLAUSE, control: 'show them' };
+    ? { text: '1 window is affected by the filter — ', control: 'show it' }
+    : { text: `${n} windows are affected by the filter — `, control: 'show them' };
 }
 
 /**
