@@ -54,8 +54,11 @@ function buttonsIn(value, found = []) {
 const tierArtifact = JSON.parse(fs.readFileSync(path.join(repoRoot, 'docs', 'tier-sizing-per-body.json'), 'utf8'));
 const APOPHIS_TIER = tierArtifact.records['99942'];
 const FK3_TIER = tierArtifact.records['2020 FK3'];
+const VENUS_TIER = tierArtifact.records['391508'];
 assert.equal(APOPHIS_TIER.tier, 'L1');
 assert.equal(FK3_TIER.tier, 'L2');
+assert.equal(VENUS_TIER.tier, 'L1');
+assert.equal(VENUS_TIER.encounter.body, 'Venus', 'sanity: 391508 really is a non-Earth encounter');
 const APOPHIS_ENCOUNTER_JD = APOPHIS_TIER.encounter.jd;
 
 function component(c3, dateIso, depJd) {
@@ -133,10 +136,45 @@ test('filter on, no supported window: C-2 stands in place of the best window, ne
 // previously fell through to describeNoPracticalWindow and printed "No window at or below
 // Infinity" / "...grid: NaN." with no control. Confirmed against real catalog bodies 2020
 // XS and 2026 EZ2 outside this synthetic harness (see the dispatch's final report).
+//
+// H-4 fix (S20_FRONT_C_FIX_ROUND3_2026-12-04): the ORIGINAL version of this test used
+// APOPHIS_TIER as its only fixture. Apophis's real encounter body happens to BE "Earth",
+// so a regression that re-hardcoded the literal string "Earth" in place of reading
+// `boundary.encounterBody` would leave this test green — it could not tell the two
+// apart. The PRIMARY assertion below now uses 391508 (Venus encounter, re-verified
+// above against the committed tier artifact) specifically so that a re-hardcoded
+// "Earth" fails loudly; the original Apophis case is kept as a secondary check.
 test('filter on, every converged cell unsupported with zero unfiltered practical windows: C-11, never NaN/Infinity, with a working filter-off control', async () => {
   const m = await loadRenderers();
   const toggle = () => {};
-  const row = render(
+  const venusRow = render(
+    m,
+    okResult({
+      best: false,
+      support: {
+        hiddenWindowCount: 0,
+        noSupportedWindow: false,
+        allUnsupportedNoWindow: true,
+        supportedLiveMin: null,
+      },
+    }),
+    VENUS_TIER,
+    { hideUnsupported: true, onToggle: toggle },
+  );
+  const venusText = textOf(venusRow);
+  // G-4 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): "at or after" (N-2), encounterBody
+  // read from the boundary — PRIMARY assertion, non-Earth body (H-4 fix, see above).
+  assert.ok(
+    venusText.includes(`Every solvable cell in this grid arrives at or after the 2026-06-01 Venus encounter, so no supported window can be shown ${DASH}`),
+    venusText,
+  );
+  assert.doesNotMatch(venusText, /NaN|Infinity|undefined|Earth/);
+  const venusNames = buttonsIn(venusRow).map((b) => textOf(b));
+  assert.ok(venusNames.includes('turn off the filter'), 'a working filter-off control, not silence');
+
+  // Secondary check: the same path for an Earth-encounter body (Apophis), confirming
+  // the fix did not special-case Venus — both read the same `boundary.encounterBody`.
+  const earthRow = render(
     m,
     okResult({
       best: false,
@@ -150,16 +188,11 @@ test('filter on, every converged cell unsupported with zero unfiltered practical
     APOPHIS_TIER,
     { hideUnsupported: true, onToggle: toggle },
   );
-  const text = textOf(row);
-  // G-4 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): "at or after" (N-2), encounterBody
-  // read from the boundary (Apophis's real encounter is Earth, so the text is
-  // unchanged here beyond the wording/dash fixes), em-dash-and-space ending.
+  const earthText = textOf(earthRow);
   assert.ok(
-    text.includes(`Every solvable cell in this grid arrives at or after the 2028-09-12 Earth encounter, so no supported window can be shown ${DASH}`),
+    earthText.includes(`Every solvable cell in this grid arrives at or after the 2028-09-12 Earth encounter, so no supported window can be shown ${DASH}`),
   );
-  assert.doesNotMatch(text, /NaN|Infinity|undefined/);
-  const names = buttonsIn(row).map((b) => textOf(b));
-  assert.ok(names.includes('turn off the filter'), 'a working filter-off control, not silence');
+  assert.doesNotMatch(earthText, /NaN|Infinity|undefined/);
 });
 
 // Mutants killed: C-3 missing with the filter off; the existing badge and sentence changed or shown with the filter on.

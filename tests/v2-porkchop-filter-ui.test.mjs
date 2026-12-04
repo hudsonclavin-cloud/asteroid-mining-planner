@@ -481,6 +481,42 @@ test('filter on, both no-pre-date-solution AND hidden solvable cells: C-13 and C
   });
 });
 
+// H-4 fix (S20_FRONT_C_FIX_ROUND3_2026-12-04): G-2's porkchop-view.ts wiring for
+// `noPreDateSolution` (the `if (readoutFilter.noPreDateSolution) return
+// noPreDateSolutionNotice(...)` branch added in 8497d6e) shipped with NO UI-level
+// test at all — 8497d6e touched porkchop-view.ts but never touched this test file;
+// the only coverage was at the data layer (filterCellsForReadouts itself, in
+// src/v2/porkchop/supported-filter.test.mjs), which cannot tell whether the VIEW
+// actually renders C-13 when `hidden` is 0 and no other notice applies. This is one
+// of H-4's "three unprotected fixes" (the other two: the encounterBody hardcoding
+// test above, and the H-1 fix's own compound case). Fixture: the grid's one
+// pre-date cell never solved, and every other cell is ALSO unsolvable, so
+// hiddenSolvableCellCount is 0 and C-13 must stand alone with no C-5 beside it.
+// Mutant killed: the noPreDateSolution branch removed or never reached at the view
+// layer, or rendering "No solvable cells in this grid" instead of C-13.
+test('filter on, no-pre-date-solution alone (hidden = 0): C-13 renders with no C-5 beside it', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const allUnsolvedCells = () => [
+      { depJD: gridParams.depStartJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+      { depJD: gridParams.depStartJD, tofDays: gridParams.tofMaxDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+      { depJD: gridParams.depEndJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+      { depJD: gridParams.depEndJD, tofDays: gridParams.tofMaxDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+    ];
+    const { mount, readouts } = await mountView(PorkchopView, document, {
+      supportBoundary: boundaryAt(A10), hideUnsupported: true, onHideUnsupportedChange: () => {},
+      client: { computeGrid: async () => ({ cells: allUnsolvedCells(), compute_ms: 1 }) },
+    });
+    const text = mount.textContent;
+    assert.ok(text.includes(`No cell before 2028-09-12 has a solution ${DASH} turn off the filter`), text);
+    assert.doesNotMatch(text, /cells? hidden from these extremes/);
+    assert.doesNotMatch(text, /No solvable cells in this grid/);
+    assert.equal(readouts.minimum, null);
+    render(null, mount);
+    await flushEffects();
+  });
+});
+
 // Mutants killed: the control being a span; the handler not receiving the NEW state; accessible name != visible text.
 test('the control is a real button named by its text and reports the new state', async () => {
   const { PorkchopView } = await loadPorkchopView();
