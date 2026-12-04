@@ -59,7 +59,11 @@ export interface SupportFilteredSegmentation {
   /** The result in effect: the masked segmentation when the filter applies, else the unfiltered one (same object). */
   readonly filtered: SegmentWindowsResult;
   readonly unfiltered: SegmentWindowsResult;
-  /** Practical windows of the UNFILTERED pass whose argmin cell arrives at or after the encounter. 0 with no boundary. */
+  /**
+   * Counted windows: practical windows of the UNFILTERED pass whose argmin cell is in no
+   * practical window of the masked pass, either because it arrives at or after the
+   * encounter or because too little of its window is left. 0 with no boundary.
+   */
   readonly hiddenWindowCount: number;
   /** True when a boundary exists AND the filter is on. */
   readonly filterApplied: boolean;
@@ -166,7 +170,7 @@ export function segmentWithSupportFilter(
   // hidden-count mechanism to the old, cruder "argmin itself unsupported" check
   // only in that state. That let toggling the filter change the reported count for
   // the identical underlying grid (the H-3 on/off mismatch; re-derived example:
-  // body 8566 reporting 2 windows hidden with the filter off but 1 with it on).
+  // body 8566 reporting 2 windows hidden with the filter on but 1 with it off).
   // `maskedSegmentation` is the ONE shared definition both the on-path (`filtered`,
   // what's actually rendered) and the hidden-count loop use — not two definitions
   // kept in sync by hand.
