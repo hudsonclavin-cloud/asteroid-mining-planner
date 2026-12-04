@@ -1,3 +1,2 @@
-# S20_FRONT_C_FIX_ROUND5_2026-12-04 commit 5 (founding doc, comments)
-src/v2/SLICE_20_FOUNDING.md
-src/v2/porkchop/supported-filter.ts
+# S20_FRONT_C_FIX_ROUND5_2026-12-04 commit 6 (comment and indentation)
+src/v2/app/compare/main.ts

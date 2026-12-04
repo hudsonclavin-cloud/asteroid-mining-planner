@@ -537,7 +537,7 @@ function refusalCopy(reason: string, detail: string): { title: string; body: str
  * 163693 is the second case, not the first: at Δ=5 it has five windows under
  * the threshold and every one of them is a single departure. Telling a
  * reviewer "no window at or below T" there would be false — there are five —
- * would point them at the one lever that cannot help.
+ * and would point them at the one lever that cannot help.
  *
  * `maskedBy` is set only while the filter is on and hides at least one solved cell. The
  * segmentation and the floor then describe the cells arriving before that encounter, not
@@ -1034,11 +1034,11 @@ function renderOkRow(
                   'span',
                   { style: NOTE_STYLE + 'color:#fbbf24;' },
                   arrivesAfterEncounterNote(
-                  formatArrivalDate(best.argmin.depJd, best.argmin.tofDays),
-                  supportBoundary.encounterDateLabel,
-                  supportBoundary.encounterBody,
-                  label,
-                ),
+                    formatArrivalDate(best.argmin.depJd, best.argmin.tofDays),
+                    supportBoundary.encounterDateLabel,
+                    supportBoundary.encounterBody,
+                    label,
+                  ),
                 ),
               ]
             : null,
