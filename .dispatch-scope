@@ -1,2 +1,1 @@
-tests/v2-compare-filter-ui.test.mjs
-tests/v2-porkchop-filter-ui.test.mjs
+src/v2/SLICE_20_FOUNDING.md
