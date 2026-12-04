@@ -1,8 +1,2 @@
-# S20_FRONT_C_FIX_ROUND5_2026-12-04 commit 1 (copy)
-src/v2/porkchop/supported-filter-copy.ts
+# S20_FRONT_C_FIX_ROUND5_2026-12-04 commit 2 (no-practical-window text)
 src/v2/app/compare/main.ts
-src/v2/porkchop/porkchop-view.ts
-src/v2/porkchop/supported-filter.test.mjs
-tests/v2-compare-filter-ui.test.mjs
-tests/v2-compare-honesty.test.mjs
-tests/v2-porkchop-filter-ui.test.mjs

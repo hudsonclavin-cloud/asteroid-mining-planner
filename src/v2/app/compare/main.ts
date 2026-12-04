@@ -103,6 +103,7 @@ import {
   arrivalJd,
   isArrivalAfterEncounter,
   supportBoundaryFor,
+  type SupportBoundary,
 } from '../../porkchop/support-boundary.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
@@ -531,12 +532,18 @@ function refusalCopy(reason: string, detail: string): { title: string; body: str
  * 163693 is the second case, not the first: at Δ=5 it has five windows under
  * the threshold and every one of them is a single departure. Telling a
  * reviewer "no window at or below T" there would be false — there are five —
- * and would point them at the one lever that cannot help.
+ * would point them at the one lever that cannot help.
+ *
+ * `maskedBy` is set only while the filter is on and hides at least one solved cell. The
+ * segmentation and the floor then describe the cells arriving before that encounter, not
+ * the whole grid, so the text says so and names no binding constraint: a window the
+ * filter removed may be the reason, and neither lever alone is then the answer.
  */
 function describeNoPracticalWindow(
   segmentation: CompareBodyOk['segmentation'],
   echo: CompareEcho,
   bMinCells: number,
+  maskedBy?: SupportBoundary,
 ): { headline: string; note: string } {
   // B-1 fix (2026-12-03 addendum): never feed a non-finite number into
   // formatC3WithUnits — `?? Number.NaN` defeated its own `value === null` refusal
@@ -550,14 +557,24 @@ function describeNoPracticalWindow(
     Number.isFinite(segmentation.threshold.valueKm2S2) ? segmentation.threshold.valueKm2S2 : null,
   );
   const floorText = formatC3WithUnits(echo.liveMin);
+  const among = maskedBy === undefined
+    ? null
+    : `among cells arriving before the ${maskedBy.encounterDateLabel} ${maskedBy.encounterBody} encounter`;
 
   if (segmentation.components.length === 0) {
-    return {
-      headline: `No window at or below ${thresholdText}`,
-      note:
-        `Best departure energy found anywhere in the grid: ${floorText}. ` +
-        `The threshold is the binding constraint here.`,
-    };
+    return among === null
+      ? {
+          headline: `No window at or below ${thresholdText}`,
+          note:
+            `Best departure energy found anywhere in the grid: ${floorText}. ` +
+            `The threshold is the binding constraint here.`,
+        }
+      : {
+          headline: `No window at or below ${thresholdText} ${among}`,
+          note:
+            `Best departure energy among those cells: ${floorText}. ` +
+            `Later arrivals are excluded by the filter.`,
+        };
   }
 
   const widestCells = segmentation.components.reduce(
@@ -565,12 +582,16 @@ function describeNoPracticalWindow(
     0,
   );
   const count = segmentation.components.length;
+  const narrow =
+    `is too narrow to qualify — the widest spans ` +
+    `${widestCells} departure${widestCells === 1 ? '' : 's'}, and ${bMinCells} are required. `;
   return {
-    headline: `${count} window${count === 1 ? '' : 's'} found, ${count === 1 ? 'it is' : 'none'} wide enough`,
-    note:
-      `Every window at or below ${thresholdText} is too narrow to qualify — the widest spans ` +
-      `${widestCells} departure${widestCells === 1 ? '' : 's'}, and ${bMinCells} are required. ` +
-      `Best departure energy ${floorText}. The breadth qualifier is binding, not the threshold.`,
+    headline: count === 1 ? '1 window found, it is not wide enough' : `${count} windows found, none wide enough`,
+    note: among === null
+      ? `Every window at or below ${thresholdText} ${narrow}` +
+        `Best departure energy ${floorText}. The breadth qualifier is binding, not the threshold.`
+      : `Every window at or below ${thresholdText} ${among} ${narrow}` +
+        `Best departure energy among those cells: ${floorText}.`,
   };
 }
 
@@ -972,7 +993,12 @@ function renderOkRow(
           // never describeNoPracticalWindow's NaN/Infinity path when nothing is supported.
           ? [allUnsupportedNotice]
         : (() => {
-            const copy = describeNoPracticalWindow(segmentation, echo, B_MIN_CELLS);
+            const copy = describeNoPracticalWindow(
+              segmentation,
+              echo,
+              B_MIN_CELLS,
+              filterHidesCells ? supportBoundary : undefined,
+            );
             return [
               h('span', { style: 'color:#cbd5e1;' }, copy.headline),
               h('span', { style: NOTE_STYLE }, copy.note),
