@@ -100,15 +100,14 @@ test('filter on, one window hidden: C-1s with its "show it" control; three hidde
   const m = await loadRenderers();
   const toggle = () => {};
   const one = render(m, okResult({ support: { hiddenWindowCount: 1 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  // C-1 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum, follow-up, Hudson's ruling:
-  // fixed the same way as C-2) — generic, no claim about why.
-  assert.ok(textOf(one).includes(`1 window is affected by the filter ${DASH} show it`));
+  // C-1, Round 5 wording (S20_FRONT_C_FIX_ROUND5_2026-12-04).
+  assert.ok(textOf(one).includes(`The best departure of 1 window found without the filter is in no qualifying window once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(one));
   assert.doesNotMatch(textOf(one), /ARRIVES AFTER SUPPORTED DATE/, 'the filter-on best window is supported, so no badge');
-  assert.doesNotMatch(textOf(one), /Showing /);
+  assert.doesNotMatch(textOf(one), /With the filter on/);
   const three = render(m, okResult({ support: { hiddenWindowCount: 3 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.ok(textOf(three).includes(`3 windows are affected by the filter ${DASH} show them`));
+  assert.ok(textOf(three).includes(`The best departure of 3 windows found without the filter is in no qualifying window once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(three));
   const none = render(m, okResult({ support: { hiddenWindowCount: 0 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.doesNotMatch(textOf(none), /affected by the filter/, 'nothing hidden, no notice');
+  assert.doesNotMatch(textOf(none), /The best departure of/, 'nothing hidden, no notice');
 });
 
 // Mutant killed: an empty cell, or the usual no-practical-window copy, when no window is supported.
@@ -117,18 +116,14 @@ test('filter on, no supported window: C-2 stands in place of the best window, ne
   const row = render(m, okResult({ best: false, support: { hiddenWindowCount: 2, noSupportedWindow: true, supportedLiveMin: null } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
   const text = textOf(row);
-  // H-2 ruling (S20_FRONT_C_FIX_ROUND3_2026-12-04): the old lead clause ("No window
-  // in this grid arrives before {date}") was dropped — not reliably true (a window
-  // whose cells arrive before the boundary can still fail to survive masking via
-  // breadth-collapse). New wording claims only what's actually true: no PRACTICAL
-  // window survives, full stop.
-  assert.ok(text.includes(`No practical window survives the filter ${DASH} 2 windows are affected by the filter ${DASH} show them`));
+  // C-2, Round 5 wording (S20_FRONT_C_FIX_ROUND5_2026-12-04).
+  assert.ok(text.includes(`No window qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded; 2 windows qualify without the filter ${DASH} turn off the filter`), text);
   assert.doesNotMatch(text, /arrives before/, 'the old arrival-claim clause must be gone');
   assert.doesNotMatch(text, /NaN|Infinity|undefined|null/);
   assert.doesNotMatch(text, /global minimum/, 'no supported cell, so there is no floor to quote');
   const single = render(m, okResult({ best: false, support: { hiddenWindowCount: 1, noSupportedWindow: true, supportedLiveMin: null } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
-  assert.ok(textOf(single).includes(`No practical window survives the filter ${DASH} 1 window is affected by the filter ${DASH} show it`));
+  assert.ok(textOf(single).includes(`No window qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded; 1 window qualifies without the filter ${DASH} turn off the filter`), textOf(single));
 });
 
 // B-1 fix (S20-FRONT-C-FIX-2026-12-03-A): a body with zero supported converged cells AND
@@ -202,12 +197,12 @@ test('filter off: C-3 beside the unchanged badge and sentence', async () => {
   const text = textOf(render(m, unsupportedBest, APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
   assert.doesNotMatch(text, /hidden:/, 'C-1 belongs to the filter-on state only');
   assert.match(text, /ARRIVES AFTER SUPPORTED DATE/);
-  assert.match(text, /after 2028-09-12, the last date Aster's orbit for Apophis is supported\. Not certified; ranking unchanged\./);
-  assert.ok(text.includes(`Showing 2 windows that arrive after the date Aster can vouch for this orbit ${DASH} hide them`));
+  assert.match(text, /, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; ranking unchanged\./);
+  assert.ok(text.includes(`With the filter on, the best departure of 2 of these windows would be in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), text);
   const one = textOf(render(m, okResult({ support: { hiddenWindowCount: 1, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
-  assert.ok(one.includes(`Showing 1 window that arrives after the date Aster can vouch for this orbit ${DASH} hide it`));
+  assert.ok(one.includes(`With the filter on, the best departure of 1 of these windows would be in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), one);
   const nothing = textOf(render(m, okResult({ support: { hiddenWindowCount: 0, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
-  assert.doesNotMatch(nothing, /Showing /);
+  assert.doesNotMatch(nothing, /With the filter on/);
 });
 
 // Mutant killed: a notice rendered for a body with no support boundary.
@@ -227,7 +222,7 @@ test('C-4 replaces the global-minimum line only while the filter is on and hides
   const withHidden = [cell(APOPHIS_ENCOUNTER_JD - 10), cell(APOPHIS_ENCOUNTER_JD + 10)];
   const on = textOf(render(m, okResult({ bestC3: 4, cells: withHidden, support: { hiddenWindowCount: 1, supportedLiveMin: 3.5 } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} }));
-  assert.match(on, /lowest supported C3 3\.50 km²\/s² \(.+\); cells arriving on or after 2028-09-12 are excluded/);
+  assert.match(on, /lowest supported C3 3\.50 km²\/s² \(.+\); cells arriving at or after the 2028-09-12 Earth encounter are excluded/);
   assert.doesNotMatch(on, /global minimum/);
   const off = textOf(render(m, okResult({ bestC3: 4, cells: withHidden, support: { hiddenWindowCount: 1, filterApplied: false } }),
     APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
@@ -245,15 +240,15 @@ test('the control is a real button whose accessible name is its visible text and
   let toggles = 0;
   const onToggle = () => { toggles += 1; };
   const on = render(m, okResult({ support: { hiddenWindowCount: 2 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle });
-  const control = buttonsIn(on).find((b) => textOf(b) === 'show them');
-  assert.ok(control, 'a button named "show them"');
+  const control = buttonsIn(on).find((b) => textOf(b) === 'turn off the filter');
+  assert.ok(control, 'a button named "turn off the filter"');
   assert.equal(control.props.type, 'button');
   assert.equal(control.props['aria-label'], undefined, 'no aria-label overriding the visible text');
   control.props.onClick();
   assert.equal(toggles, 1);
   const off = render(m, okResult({ support: { hiddenWindowCount: 2, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle });
-  const hide = buttonsIn(off).find((b) => textOf(b) === 'hide them');
-  assert.ok(hide, 'a button named "hide them"');
+  const hide = buttonsIn(off).find((b) => textOf(b) === 'turn on the filter');
+  assert.ok(hide, 'a button named "turn on the filter"');
   hide.props.onClick();
   assert.equal(toggles, 2);
 });

@@ -62,10 +62,14 @@ import {
 } from '../../porkchop/compare-url.js';
 import {
   allUnsupportedNoWindowNotice,
+  arrivesAfterEncounterNote,
+  HIDE_UNSUPPORTED_CHECKBOX_LABEL,
+  HIDE_UNSUPPORTED_WINDOWS_LABEL,
   hiddenWindowsNotice,
   lowestSupportedC3Line,
   NO_THRESHOLD_TOKEN,
   noSupportedWindowNotice,
+  SHOW_UNSUPPORTED_WINDOWS_LABEL,
   shownUnsupportedWindowsNotice,
   type FilterNotice,
 } from '../../porkchop/supported-filter-copy.js';
@@ -816,17 +820,23 @@ function renderOkRow(
   const hiddenWindows = filterView === undefined ? 0 : result.support.hiddenWindowCount;
   const noSupportedWindow = filterView?.hideUnsupported === true && result.support.noSupportedWindow;
   const hiddenNotice =
-    filterView !== undefined && filterView.hideUnsupported && !noSupportedWindow && hiddenWindows >= 1
-      ? renderFilterNotice(hiddenWindowsNotice(hiddenWindows), filterView.onToggle)
+    filterView !== undefined && supportBoundary !== undefined && filterView.hideUnsupported && !noSupportedWindow && hiddenWindows >= 1
+      ? renderFilterNotice(
+          hiddenWindowsNotice(hiddenWindows, supportBoundary.encounterDateLabel, supportBoundary.encounterBody),
+          filterView.onToggle,
+        )
       : null;
   const shownNotice =
-    filterView !== undefined && !filterView.hideUnsupported && hiddenWindows >= 1
-      ? renderFilterNotice(shownUnsupportedWindowsNotice(hiddenWindows), filterView.onToggle)
+    filterView !== undefined && supportBoundary !== undefined && !filterView.hideUnsupported && hiddenWindows >= 1
+      ? renderFilterNotice(
+          shownUnsupportedWindowsNotice(hiddenWindows, supportBoundary.encounterDateLabel, supportBoundary.encounterBody),
+          filterView.onToggle,
+        )
       : null;
   const noSupportedNotice =
     filterView !== undefined && noSupportedWindow && supportBoundary !== undefined
       ? renderFilterNotice(
-          noSupportedWindowNotice(hiddenWindows, supportBoundary.encounterDateLabel),
+          noSupportedWindowNotice(hiddenWindows, supportBoundary.encounterDateLabel, supportBoundary.encounterBody),
           filterView.onToggle,
         )
       : null;
@@ -897,7 +907,12 @@ function renderOkRow(
         : h(
             'span',
             { style: NOTE_STYLE },
-            lowestSupportedC3Line(formatC3WithUnits(supportedLiveMin), compareGridLabel, supportBoundary.encounterDateLabel),
+            lowestSupportedC3Line(
+              formatC3WithUnits(supportedLiveMin),
+              compareGridLabel,
+              supportBoundary.encounterDateLabel,
+              supportBoundary.encounterBody,
+            ),
             NearZeroC3Badge({ flagged: echo.liveMinNearZeroC3Degenerate }),
           )
       : h(
@@ -927,7 +942,7 @@ function renderOkRow(
             onClick: filterView.onToggle,
             style: 'display:block;margin-top:6px;font-size:11px;padding:4px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#cbd5e1;cursor:pointer;',
           },
-          filterView.hideUnsupported ? 'show unsupported windows' : 'hide unsupported windows',
+          filterView.hideUnsupported ? SHOW_UNSUPPORTED_WINDOWS_LABEL : HIDE_UNSUPPORTED_WINDOWS_LABEL,
         );
 
   return h('tr', { key: result.bodyId }, [
@@ -987,7 +1002,12 @@ function renderOkRow(
                 h(
                   'span',
                   { style: NOTE_STYLE + 'color:#fbbf24;' },
-                  `This window arrives ${formatArrivalDate(best.argmin.depJd, best.argmin.tofDays)}, after ${supportBoundary.encounterDateLabel}, the last date Aster's orbit for ${label} is supported. Not certified; ranking unchanged.`,
+                  arrivesAfterEncounterNote(
+                  formatArrivalDate(best.argmin.depJd, best.argmin.tofDays),
+                  supportBoundary.encounterDateLabel,
+                  supportBoundary.encounterBody,
+                  label,
+                ),
                 ),
               ]
             : null,
@@ -1471,7 +1491,7 @@ function ComparePage() {
         checked: hideUnsupported,
         onInput: toggleHideUnsupported,
       }),
-      'Hide unsupported windows',
+      HIDE_UNSUPPORTED_CHECKBOX_LABEL,
     ),
 
     h('table', { style: 'width:100%;border-collapse:collapse;' + (busy ? 'opacity:0.45;pointer-events:none;' : '') }, [

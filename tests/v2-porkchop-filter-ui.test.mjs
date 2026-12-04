@@ -372,7 +372,7 @@ test('filter on: extremes and the global-minimum readout come from supported cel
   await withFakeDom(async (document) => {
     const { mount, readouts } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: true, onHideUnsupportedChange: () => {} });
     const text = mount.textContent;
-    assert.ok(text.includes(`3 cells hidden from these extremes: they arrive after the date Aster can vouch for this orbit ${DASH} show them`), text);
+    assert.ok(text.includes(`3 solved cells hidden from these extremes: they arrive at or after the 2028-09-12 Earth encounter ${DASH} show them`), text);
     assert.match(text, /Lowest departure C3 in this grid.*5\.000000/);
     assert.doesNotMatch(text, /1\.500000|9\.000000/);
     assert.equal(readouts.minimum.c3, 5, 'the global-minimum readout is the lowest SUPPORTED c3');
@@ -385,7 +385,7 @@ test('filter on, exactly one cell hidden: C-5s', async () => {
   const { PorkchopView } = await loadPorkchopView();
   await withFakeDom(async (document) => {
     const { mount } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A11), hideUnsupported: true, onHideUnsupportedChange: () => {} });
-    assert.ok(mount.textContent.includes(`1 cell hidden from these extremes: it arrives after the date Aster can vouch for this orbit ${DASH} show it`));
+    assert.ok(mount.textContent.includes(`1 solved cell hidden from these extremes: it arrives at or after the 2028-09-12 Earth encounter ${DASH} show it`));
     render(null, mount);
     await flushEffects();
   });
@@ -397,7 +397,7 @@ test('filter off: C-7, the unfiltered extremes, and the unchanged unsupported-re
   await withFakeDom(async (document) => {
     const { mount, readouts } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: false, onHideUnsupportedChange: () => {} });
     const text = mount.textContent;
-    assert.ok(text.includes(`Showing 3 cells that arrive after the date Aster can vouch for this orbit ${DASH} hide them`), text);
+    assert.ok(text.includes(`Showing 3 solved cells that arrive at or after the 2028-09-12 Earth encounter ${DASH} hide them`), text);
     assert.doesNotMatch(text, /hidden from these extremes/);
     assert.match(text, /1\.500000/);
     assert.match(text, /9\.000000/);
@@ -417,7 +417,7 @@ test('hideUnsupported absent behaves as off; no boundary (L2) shows no notice in
     assert.equal(absent.readouts.minimum.c3, 1.5);
     for (const hideUnsupported of [true, false]) {
       const l2 = await mountView(PorkchopView, document, { hideUnsupported, onHideUnsupportedChange: () => {} });
-      assert.doesNotMatch(l2.mount.textContent, /hidden from these extremes|Showing \d+ cells?|No cell in this grid/);
+      assert.doesNotMatch(l2.mount.textContent, /hidden from these extremes|Showing \d+ solved cells?|No cell in this grid/);
       assert.match(l2.mount.textContent, /1\.500000/);
       assert.equal(l2.readouts.minimum.c3, 1.5);
       render(null, l2.mount);
@@ -433,7 +433,7 @@ test('filter on, no supported cell: C-6 and a refusal state, never an empty pane
   await withFakeDom(async (document) => {
     const { mount, readouts } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A00), hideUnsupported: true, onHideUnsupportedChange: () => {} });
     const text = mount.textContent;
-    assert.ok(text.includes(`No cell in this grid arrives before 2028-09-12; 4 unsupported cells are hidden ${DASH} show them`), text);
+    assert.ok(text.includes(`No cell in this grid arrives before the 2028-09-12 Earth encounter; the filter hides all 4 cells, 4 of them solved ${DASH} turn off the filter`), text);
     assert.doesNotMatch(text, /No solvable cells in this grid/);
     assert.doesNotMatch(text, /Lowest departure C3 in this grid/);
     assert.equal(readouts.minimum, null, 'no supported cell, so no global-minimum readout');
@@ -441,7 +441,7 @@ test('filter on, no supported cell: C-6 and a refusal state, never an empty pane
       supportBoundary: boundaryAt(A00), hideUnsupported: true, onHideUnsupportedChange: () => {},
       client: { computeGrid: async () => ({ cells: gridCells().map((cell, i) => (i === 0 ? cell : { ...cell, status: 'no_solution', selectedBranch: null, branches: [] })), compute_ms: 1 }) },
     });
-    assert.ok(single.mount.textContent.includes(`1 unsupported cell is hidden ${DASH} show it`), single.mount.textContent);
+    assert.ok(single.mount.textContent.includes(`the filter hides all 4 cells, 1 of them solved ${DASH} turn off the filter`), single.mount.textContent);
     render(null, mount);
     render(null, single.mount);
     await flushEffects();
@@ -472,8 +472,8 @@ test('filter on, both no-pre-date-solution AND hidden solvable cells: C-13 and C
       client: { computeGrid: async () => ({ cells: noPreDateSolutionCells(), compute_ms: 1 }) },
     });
     const text = mount.textContent;
-    assert.ok(text.includes(`No cell before 2028-09-12 has a solution ${DASH} turn off the filter`), text);
-    assert.ok(text.includes(`3 cells hidden from these extremes: they arrive after the date Aster can vouch for this orbit ${DASH} show them`), text);
+    assert.ok(text.includes(`No cell arriving before the 2028-09-12 Earth encounter has a solution ${DASH} turn off the filter`), text);
+    assert.ok(text.includes(`3 solved cells hidden from these extremes: they arrive at or after the 2028-09-12 Earth encounter ${DASH} show them`), text);
     assert.doesNotMatch(text, /No solvable cells in this grid/);
     assert.equal(readouts.minimum, null, 'the only pre-date cell never solved, so no global-minimum readout');
     render(null, mount);
@@ -508,7 +508,7 @@ test('filter on, no-pre-date-solution alone (hidden = 0): C-13 renders with no C
       client: { computeGrid: async () => ({ cells: allUnsolvedCells(), compute_ms: 1 }) },
     });
     const text = mount.textContent;
-    assert.ok(text.includes(`No cell before 2028-09-12 has a solution ${DASH} turn off the filter`), text);
+    assert.ok(text.includes(`No cell arriving before the 2028-09-12 Earth encounter has a solution ${DASH} turn off the filter`), text);
     assert.doesNotMatch(text, /cells? hidden from these extremes/);
     assert.doesNotMatch(text, /No solvable cells in this grid/);
     assert.equal(readouts.minimum, null);

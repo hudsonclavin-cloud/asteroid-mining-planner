@@ -1136,21 +1136,22 @@ export function PorkchopView(props: PorkchopViewProps) {
       // ("no cell in this grid arrives before {date}"); noPreDateSolution is cells DO
       // arrive before the date, none of them solved — a different sentence (C-13).
       if (readoutFilter.noPreDateCell) {
-        // C-6's own sentence already discloses the hidden-unsupported count inline
-        // ("N unsupported cell(s) is/are hidden"); every cell in the grid arrives
-        // at/after the boundary here, so a separate C-5 line would just repeat it.
-        return [noSupportedCellNotice(hidden, boundary.encounterDateLabel)];
+        // C-6's own sentence already carries both counts (every cell removed, and how
+        // many of those solved), so a separate C-5 line would just repeat it.
+        const removed = (cells?.length ?? 0) - readoutFilter.cells.length;
+        return [noSupportedCellNotice(removed, hidden, boundary.encounterDateLabel, boundary.encounterBody)];
       }
       if (readoutFilter.noPreDateSolution) {
         // H-1 fix: C-13 (no pre-date cell solved) and C-5 (cells the filter masked)
         // are independent — a body can have both at once. Render both.
+        const noSolution = noPreDateSolutionNotice(boundary.encounterDateLabel, boundary.encounterBody);
         return hidden >= 1
-          ? [noPreDateSolutionNotice(boundary.encounterDateLabel), hiddenCellsNotice(hidden)]
-          : [noPreDateSolutionNotice(boundary.encounterDateLabel)];
+          ? [noSolution, hiddenCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody)]
+          : [noSolution];
       }
-      return hidden >= 1 ? [hiddenCellsNotice(hidden)] : [];
+      return hidden >= 1 ? [hiddenCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody)] : [];
     }
-    return hidden >= 1 ? [shownUnsupportedCellsNotice(hidden)] : [];
+    return hidden >= 1 ? [shownUnsupportedCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody)] : [];
   })();
   const readoutNoticeNode =
     readoutNotices.length === 0

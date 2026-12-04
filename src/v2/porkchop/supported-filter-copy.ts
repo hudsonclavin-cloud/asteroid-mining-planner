@@ -1,7 +1,33 @@
-// Approved copy for the supported-windows filter and the through-sun status
-// (S20-FRONT-CD-COPY-2026-12-01-A section C, strings C-1 .. C-10; S20-FRONT-C-FIX-
-// 2026-12-03-A addendum: C-11, C-12; S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum: C-13).
+// Approved copy for the supported-windows filter and the through-sun status.
 // UI code imports these; it never retypes them. The em dash is U+2014, written as —.
+//
+// Source list: S20-FRONT-CD-COPY-2026-12-01-A section C (C-1 .. C-10). Rulings since are
+// recorded in SLICE_20_FOUNDING.md SS9.11. "Round 5" is S20_FRONT_C_FIX_ROUND5_2026-12-04,
+// worded under Hudson's ruling of 2026-12-04 ("do round 5 keep the most truthful wording"),
+// reviewed by Nova the same day.
+//
+//   C-1   reworded: Hudson 2026-12-03 ("fix it the same way as C-2"); again in Round 5
+//   C-2   reworded: Hudson 2026-12-03 (G-3) and 2026-12-04 (H-2); again in Round 5
+//   C-3   reworded in Round 5
+//   C-4   reworded in Round 5
+//   C-5   reworded in Round 5
+//   C-6   reworded in Round 5
+//   C-7   reworded in Round 5
+//   C-8   as listed
+//   C-9   as listed
+//   C-10  exists in the source list and adds no new string (the return grid reuses
+//         propagationRefusalMessage in propagation-guard.ts), so nothing here exports it
+//   C-11  added by S20-FRONT-C-FIX-2026-12-03-A; reworded in round 2 (G-4)
+//   C-12  added by S20-FRONT-C-FIX-2026-12-03-A
+//   C-13  added in round 2 (G-2); reworded in Round 5
+//
+// Strings with no id: the arrives-after note under a best window (reworded in Round 5) and
+// the three persistent toggle labels (added in round 2, G-5; moved here in Round 5, text
+// unchanged).
+//
+// A "counted window" (C-1, C-2, C-3) is a window that qualifies without the filter and
+// whose best departure is in no qualifying window once late arrivals are excluded
+// (supported-filter.ts, hiddenWindowCount).
 
 /** C-8: the status token a through-sun cell reports. */
 export const THROUGH_SUN_STATUS_TOKEN = 'through-sun';
@@ -16,77 +42,83 @@ export interface FilterNotice {
   readonly control: string;
 }
 
-const AFTER_DATE_CLAUSE = 'arrive after the date Aster can vouch for this orbit — ';
-const AFTER_DATE_CLAUSE_ONE = 'arrives after the date Aster can vouch for this orbit — ';
+/** The excluded population, named the way the predicate defines it (arrival >= the encounter instant). */
+function lateArrivals(date: string, encounterBody: string): string {
+  return `arrivals at or after the ${date} ${encounterBody} encounter`;
+}
 
-/**
- * C-1 / C-1s (S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum, Hudson's ruling on the
- * C-1 open question, 2026-12-03, verbatim: "fix it the same way as C-2"): compare,
- * filter on, at least one window hidden but at least one supported window survives.
- * Reworded to the same generic pattern as C-2 (`noSupportedWindowNotice`) — "N
- * window(s) is/are affected by the filter" — with no claim about WHY (arrival-
- * after-date vs squeezed-below-B_min-after-mask; the G-1 fix means a hidden window
- * is not always one whose own argmin "arrives after the date" — it can be a
- * supported argmin whose component's breadth shrank below B_min after masking).
- * Round 2's own founding-doc addendum (SLICE_20_FOUNDING.md SS9.11) had flagged
- * this as the same defect C-2 had before Hudson's ruling and left it unchanged
- * pending that ruling; this is that fix.
- */
-export function hiddenWindowsNotice(n: number): FilterNotice {
-  return n === 1
-    ? { text: '1 window is affected by the filter — ', control: 'show it' }
-    : { text: `${n} windows are affected by the filter — `, control: 'show them' };
+/** C-1 / C-1s: compare, filter on, at least one window counted and at least one window still qualifies. */
+export function hiddenWindowsNotice(n: number, date: string, encounterBody: string): FilterNotice {
+  return {
+    text: `The best departure of ${n} window${n === 1 ? '' : 's'} found without the filter is in no qualifying window once ${lateArrivals(date, encounterBody)} are excluded — `,
+    control: 'turn off the filter',
+  };
 }
 
 /**
- * C-2 / C-2s: compare, filter on, no supported window. Wording per Hudson's ruling
- * (2026-12-04, verbatim, round 3 H-2 fix): drop the old lead clause ("No window in
- * this grid arrives before {date}") entirely rather than patch it — it is not
- * reliably true (a window whose cells arrive before the boundary can still fail to
- * survive masking via breadth-collapse, the same G-1 mechanism; see H-3's shared-
- * definition fix in supported-filter.ts). Replace with a clause that claims only
- * what's actually true: no PRACTICAL window survives, full stop. The `date`
- * parameter is kept for call-site stability but is no longer used in the text —
- * the new wording makes no claim about arrival dates.
+ * C-2 / C-2s: compare, filter on, no practical window. No window qualifies, so every
+ * window that qualifies without the filter is a counted one and n is their number.
  */
-export function noSupportedWindowNotice(n: number, _date: string): FilterNotice {
-  return n === 1
-    ? { text: 'No practical window survives the filter — 1 window is affected by the filter — ', control: 'show it' }
-    : { text: `No practical window survives the filter — ${n} windows are affected by the filter — `, control: 'show them' };
+export function noSupportedWindowNotice(n: number, date: string, encounterBody: string): FilterNotice {
+  return {
+    text: `No window qualifies once ${lateArrivals(date, encounterBody)} are excluded; ${n === 1 ? '1 window qualifies' : `${n} windows qualify`} without the filter — `,
+    control: 'turn off the filter',
+  };
 }
 
-/** C-3 / C-3s: compare, filter off, at least one window the filter would hide. */
-export function shownUnsupportedWindowsNotice(n: number): FilterNotice {
-  return n === 1
-    ? { text: 'Showing 1 window that ' + AFTER_DATE_CLAUSE_ONE, control: 'hide it' }
-    : { text: `Showing ${n} windows that ` + AFTER_DATE_CLAUSE, control: 'hide them' };
+/** C-3 / C-3s: compare, filter off, at least one window counted. */
+export function shownUnsupportedWindowsNotice(n: number, date: string, encounterBody: string): FilterNotice {
+  return {
+    text: `With the filter on, the best departure of ${n} of these windows would be in no qualifying window, because ${lateArrivals(date, encounterBody)} are excluded — `,
+    control: 'turn on the filter',
+  };
 }
 
 /** C-4: replaces the "global minimum" line only while the filter is on and hides at least one cell. */
-export function lowestSupportedC3Line(c3: string, grid: string, date: string): string {
-  return `lowest supported C3 ${c3} (${grid}); cells arriving on or after ${date} are excluded`;
+export function lowestSupportedC3Line(c3: string, grid: string, date: string, encounterBody: string): string {
+  return `lowest supported C3 ${c3} (${grid}); cells arriving at or after the ${date} ${encounterBody} encounter are excluded`;
 }
 
-/** C-5 / C-5s: porkchop grid extremes, filter on, at least one cell hidden. */
-export function hiddenCellsNotice(n: number): FilterNotice {
+/** C-5 / C-5s: porkchop grid extremes, filter on, at least one solved cell hidden. */
+export function hiddenCellsNotice(n: number, date: string, encounterBody: string): FilterNotice {
   return n === 1
-    ? { text: '1 cell hidden from these extremes: it arrives after the date Aster can vouch for this orbit — ', control: 'show it' }
-    : { text: `${n} cells hidden from these extremes: they arrive after the date Aster can vouch for this orbit — `, control: 'show them' };
+    ? { text: `1 solved cell hidden from these extremes: it arrives at or after the ${date} ${encounterBody} encounter — `, control: 'show it' }
+    : { text: `${n} solved cells hidden from these extremes: they arrive at or after the ${date} ${encounterBody} encounter — `, control: 'show them' };
 }
 
-/** C-6 / C-6s: porkchop, filter on, no supported cell. */
-export function noSupportedCellNotice(n: number, date: string): FilterNotice {
-  return n === 1
-    ? { text: `No cell in this grid arrives before ${date}; 1 unsupported cell is hidden — `, control: 'show it' }
-    : { text: `No cell in this grid arrives before ${date}; ${n} unsupported cells are hidden — `, control: 'show them' };
+/**
+ * C-6: porkchop, filter on, no cell arrives before the encounter. `total` is the number of
+ * cells the filter removes; `solved` is how many of those have a solution.
+ */
+export function noSupportedCellNotice(total: number, solved: number, date: string, encounterBody: string): FilterNotice {
+  return {
+    text: `No cell in this grid arrives before the ${date} ${encounterBody} encounter; the filter hides all ${total} cell${total === 1 ? '' : 's'}, ${solved} of them solved — `,
+    control: 'turn off the filter',
+  };
 }
 
-/** C-7 / C-7s: porkchop, filter off, at least one cell the filter would hide. */
-export function shownUnsupportedCellsNotice(n: number): FilterNotice {
+/** C-7 / C-7s: porkchop, filter off, at least one solved cell the filter would hide. */
+export function shownUnsupportedCellsNotice(n: number, date: string, encounterBody: string): FilterNotice {
   return n === 1
-    ? { text: 'Showing 1 cell that arrives after the date Aster can vouch for this orbit — ', control: 'hide it' }
-    : { text: `Showing ${n} cells that arrive after the date Aster can vouch for this orbit — `, control: 'hide them' };
+    ? { text: `Showing 1 solved cell that arrives at or after the ${date} ${encounterBody} encounter — `, control: 'hide it' }
+    : { text: `Showing ${n} solved cells that arrive at or after the ${date} ${encounterBody} encounter — `, control: 'hide them' };
 }
+
+/** The note under a best window that arrives at or after the encounter (compare). */
+export function arrivesAfterEncounterNote(
+  arrival: string,
+  date: string,
+  encounterBody: string,
+  label: string,
+): string {
+  return `This window arrives ${arrival}, at or after the ${date} ${encounterBody} encounter. Aster's orbit for ${label} is not supported from then on. Not certified; ranking unchanged.`;
+}
+
+/** The persistent per-row toggle (compare), labelled by what it does next. */
+export const SHOW_UNSUPPORTED_WINDOWS_LABEL = 'show unsupported windows';
+export const HIDE_UNSUPPORTED_WINDOWS_LABEL = 'hide unsupported windows';
+/** The persistent page checkbox (compare). */
+export const HIDE_UNSUPPORTED_CHECKBOX_LABEL = 'Hide unsupported windows';
 
 /**
  * C-11 (S20-FRONT-C-FIX-2026-12-03-A addendum, B-1): compare, filter on, EVERY
@@ -118,18 +150,14 @@ export function allUnsupportedNoWindowNotice(date: string, encounterBody: string
 export const NO_THRESHOLD_TOKEN = '—';
 
 /**
- * C-13 (S20_FRONT_C_FIX_ROUND2_2026-12-03 addendum, G-2 fix): porkchop, filter on,
- * at least one cell arrives before {date} (so C-6/`noPreDateCell` is false) but NONE
- * of them has a solution — `noPreDateSolution`. Distinct from C-6, which is a literal
- * claim that no cell arrives before the date at all; re-derived case (1620, M=1,
- * production grid): 4 cells arrive before the encounter, 0 of them solve. No count in
- * the sentence — the pre-date cells that failed to solve are not a "hidden" count (the
- * filter did not hide them; they never solved), so there is nothing a "show them"
- * control would reveal. The control reuses C-11's "turn off the filter" wording.
+ * C-13 (G-2 fix): porkchop, filter on, at least one cell arrives before the encounter (so
+ * C-6 does not apply) but NONE of those has a solution — `noPreDateSolution`. Re-derived
+ * case (1620, M=1, production grid): 4 cells arrive before the encounter, 0 of them solve.
+ * No count: the pre-encounter cells that failed to solve were not hidden by the filter.
  */
-export function noPreDateSolutionNotice(date: string): FilterNotice {
+export function noPreDateSolutionNotice(date: string, encounterBody: string): FilterNotice {
   return {
-    text: `No cell before ${date} has a solution — `,
+    text: `No cell arriving before the ${date} ${encounterBody} encounter has a solution — `,
     control: 'turn off the filter',
   };
 }
