@@ -193,6 +193,11 @@ interface PageData {
   readonly ephemerisSpan: { readonly firstJd: number; readonly lastJd: number };
   readonly totalComputeMs: number;
   readonly timingAvailable: boolean;
+  /**
+   * The filter setting `results` were computed with. Rows render this one, so they never
+   * pair a newly flipped setting with the previous result while a recompute is pending.
+   */
+  readonly hideUnsupported: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -1355,6 +1360,7 @@ function ComparePage() {
           totalComputeMs,
           timingAvailable:
             successfulResults.length > 0 && successfulResults.every((result) => result.grid.computeMs > 0),
+          hideUnsupported,
         });
       } catch (computeError) {
         if (!cancelled) {
@@ -1552,7 +1558,7 @@ function ComparePage() {
                 hideNearZeroC3,
                 nearZeroC3HiddenCount,
                 data.vehicle,
-                { hideUnsupported, onToggle: toggleHideUnsupported },
+                { hideUnsupported: data.hideUnsupported, onToggle: toggleHideUnsupported },
               ),
         ];
         if (isExpanded && result.ok) {
