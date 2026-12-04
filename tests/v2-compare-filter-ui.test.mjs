@@ -112,12 +112,14 @@ test('filter on, no supported window: C-2 stands in place of the best window, ne
   const row = render(m, okResult({ best: false, support: { hiddenWindowCount: 2, noSupportedWindow: true, supportedLiveMin: null } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
   const text = textOf(row);
-  assert.ok(text.includes(`No window in this grid arrives before 2028-09-12; 2 unsupported windows are hidden ${DASH} show them`));
+  // G-3 ruling (S20_FRONT_C_FIX_ROUND2_2026-12-03): the hidden-count clause is generic
+  // ("N windows are affected by the filter"), no claim about why.
+  assert.ok(text.includes(`No window in this grid arrives before 2028-09-12; 2 windows are affected by the filter ${DASH} show them`));
   assert.doesNotMatch(text, /NaN|Infinity|undefined|null/);
   assert.doesNotMatch(text, /global minimum/, 'no supported cell, so there is no floor to quote');
   const single = render(m, okResult({ best: false, support: { hiddenWindowCount: 1, noSupportedWindow: true, supportedLiveMin: null } }),
     APOPHIS_TIER, { hideUnsupported: true, onToggle: () => {} });
-  assert.ok(textOf(single).includes(`1 unsupported window is hidden ${DASH} show it`));
+  assert.ok(textOf(single).includes(`1 window is affected by the filter ${DASH} show it`));
 });
 
 // B-1 fix (S20-FRONT-C-FIX-2026-12-03-A): a body with zero supported converged cells AND
@@ -143,8 +145,11 @@ test('filter on, every converged cell unsupported with zero unfiltered practical
     { hideUnsupported: true, onToggle: toggle },
   );
   const text = textOf(row);
+  // G-4 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): "at or after" (N-2), encounterBody
+  // read from the boundary (Apophis's real encounter is Earth, so the text is
+  // unchanged here beyond the wording/dash fixes), em-dash-and-space ending.
   assert.ok(
-    text.includes("Every solvable cell in this grid arrives after the 2028-09-12 Earth encounter, so no supported window can be shown."),
+    text.includes(`Every solvable cell in this grid arrives at or after the 2028-09-12 Earth encounter, so no supported window can be shown ${DASH}`),
   );
   assert.doesNotMatch(text, /NaN|Infinity|undefined/);
   const names = buttonsIn(row).map((b) => textOf(b));
@@ -212,6 +217,38 @@ test('the control is a real button whose accessible name is its visible text and
   assert.ok(hide, 'a button named "hide them"');
   hide.props.onClick();
   assert.equal(toggles, 2);
+});
+
+// Mutants killed (G-5, S20_FRONT_C_FIX_ROUND2_2026-12-03): the persistent toggle
+// missing entirely; rendered only when a specific notice also renders (the exact
+// one-way bug the audit found — hiddenWindowCount 0, noSupportedWindow false,
+// allUnsupportedNoWindow false is okResult()'s own default, so this is the real
+// "nothing else renders" case); the label not reflecting current state; the button
+// rendered for a body with no support boundary at all.
+test('G-5 fix: a persistent filter toggle always exists for a body with a support boundary, even when no other notice renders', async () => {
+  const m = await loadRenderers();
+  let toggles = 0;
+  const onToggle = () => { toggles += 1; };
+  // The exact audit scenario: hiddenWindowCount 0, no other special state — every
+  // conditional notice (hiddenNotice/shownNotice/noSupportedNotice/allUnsupportedNotice)
+  // is null here, in EITHER filter state.
+  const on = render(m, okResult({}), APOPHIS_TIER, { hideUnsupported: true, onToggle });
+  const onText = textOf(on);
+  assert.doesNotMatch(onText, /hidden:|Showing |No window in this grid|arrives at or after/, 'no other notice renders in this scenario');
+  const showControl = buttonsIn(on).find((b) => textOf(b) === 'show unsupported windows');
+  assert.ok(showControl, 'filter on: the persistent control reads "show unsupported windows"');
+  showControl.props.onClick();
+  assert.equal(toggles, 1, 'the SAME control flips the filter back off');
+
+  const off = render(m, okResult({ support: { filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle });
+  const hideControl = buttonsIn(off).find((b) => textOf(b) === 'hide unsupported windows');
+  assert.ok(hideControl, 'filter off: the SAME control now reads "hide unsupported windows" — reversible both ways');
+  hideControl.props.onClick();
+  assert.equal(toggles, 2, 'and flips it back on');
+
+  // No support boundary (L2): nothing to toggle, so no button.
+  const l2 = render(m, okResult({}), FK3_TIER, { hideUnsupported: true, onToggle: () => {} }, '2020 FK3');
+  assert.equal(buttonsIn(l2).find((b) => /unsupported windows/.test(textOf(b))), undefined, 'no boundary, no toggle');
 });
 
 // Mutant killed: the default view changing when no filter view is supplied (existing callers keep the pre-Front-C row).

@@ -331,8 +331,27 @@ export interface ReadoutFilterResult<C extends FilterableCell> {
   readonly cells: readonly C[];
   /** Solvable cells (status 'ok' with a selected branch) that arrive at or after the encounter. Reported with the filter off too. */
   readonly hiddenSolvableCellCount: number;
-  /** Filter on AND at least one solvable cell hidden AND no supported solvable cell remains. */
-  readonly noSupportedCell: boolean;
+  /**
+   * G-2 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): literally true C-6 — filter on AND
+   * NO cell in the grid arrives before the encounter, regardless of status or
+   * solvability. Replaces the old single `noSupportedCell` boolean, which keyed off
+   * `hiddenSolvableCellCount` (a SOLVABLE-cell-only count) and so could be false even
+   * when every cell in the grid — solvable or not — arrived at/after the encounter,
+   * as long as nothing in the grid was solvable at all (re-derived case: body 1620,
+   * M=1, production porkchop grid: 4 cells arrive before the encounter, but all 4 are
+   * Lambert-non-convergent; `noSupportedCell` under the old definition would have been
+   * driven entirely by the OTHER 19,996 post-encounter cells, not by whether a
+   * pre-encounter cell exists).
+   */
+  readonly noPreDateCell: boolean;
+  /**
+   * G-2 fix: filter on AND at least one cell arrives before the encounter (so
+   * `noPreDateCell` is false) AND none of those pre-date cells (or any other cell)
+   * is a solved, supported cell. Distinct from `noPreDateCell`: this is "cells arrive
+   * before the date, but nothing before it solved" — a different claim, with its own
+   * copy string (C-13), from "no cell arrives before the date" (C-6).
+   */
+  readonly noPreDateSolution: boolean;
 }
 
 function isSolvable(cell: FilterableCell): boolean {
@@ -345,22 +364,28 @@ export function filterCellsForReadouts<C extends FilterableCell>(
   hideUnsupported: boolean,
 ): ReadoutFilterResult<C> {
   if (boundary === undefined) {
-    return { cells, hiddenSolvableCellCount: 0, noSupportedCell: false };
+    return { cells, hiddenSolvableCellCount: 0, noPreDateCell: false, noPreDateSolution: false };
   }
   let hidden = 0;
   let supportedSolvable = 0;
+  // G-2 fix: over EVERY cell, not just solvable ones — isArrivalAfterEncounter is a
+  // pure arrival-epoch predicate; whether a cell solved is a separate question (see
+  // noPreDateSolution below).
+  let anyPreDateCell = false;
   for (const cell of cells) {
+    if (!isArrivalAfterEncounter(cell, boundary)) anyPreDateCell = true;
     if (!isSolvable(cell)) continue;
     if (isArrivalAfterEncounter(cell, boundary)) hidden += 1;
     else supportedSolvable += 1;
   }
   if (!hideUnsupported) {
-    return { cells, hiddenSolvableCellCount: hidden, noSupportedCell: false };
+    return { cells, hiddenSolvableCellCount: hidden, noPreDateCell: false, noPreDateSolution: false };
   }
   return {
     cells: cells.filter((cell) => !isArrivalAfterEncounter(cell, boundary)),
     hiddenSolvableCellCount: hidden,
-    noSupportedCell: hidden >= 1 && supportedSolvable === 0,
+    noPreDateCell: !anyPreDateCell,
+    noPreDateSolution: anyPreDateCell && supportedSolvable === 0,
   };
 }
 

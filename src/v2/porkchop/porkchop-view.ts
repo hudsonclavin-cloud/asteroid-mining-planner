@@ -25,6 +25,7 @@ import { assessPropagation } from './propagation-guard.js';
 import {
   hiddenCellsNotice,
   noSupportedCellNotice,
+  noPreDateSolutionNotice,
   shownUnsupportedCellsNotice,
   THROUGH_SUN_REFUSAL_COPY,
   THROUGH_SUN_STATUS_TOKEN,
@@ -1119,8 +1120,15 @@ export function PorkchopView(props: PorkchopViewProps) {
     }
     const hidden = readoutFilter.hiddenSolvableCellCount;
     if (props.hideUnsupported === true) {
-      if (readoutFilter.noSupportedCell) {
+      // G-2 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): noSupportedCell used to conflate
+      // two different claims under one boolean. noPreDateCell is the literal C-6 case
+      // ("no cell in this grid arrives before {date}"); noPreDateSolution is cells DO
+      // arrive before the date, none of them solved — a different sentence (C-13).
+      if (readoutFilter.noPreDateCell) {
         return noSupportedCellNotice(hidden, boundary.encounterDateLabel);
+      }
+      if (readoutFilter.noPreDateSolution) {
+        return noPreDateSolutionNotice(boundary.encounterDateLabel);
       }
       return hidden >= 1 ? hiddenCellsNotice(hidden) : null;
     }
@@ -1475,8 +1483,8 @@ export function PorkchopView(props: PorkchopViewProps) {
           extremes === null
             ? h('div', { style: 'font-size:13px;opacity:0.75;' }, 'Computing…')
             : extremes.kind === 'no-solvable-cells'
-              ? readoutFilter?.noSupportedCell === true
-                ? null // C-6 above already says why; "No solvable cells" would contradict it
+              ? readoutFilter?.noPreDateCell === true || readoutFilter?.noPreDateSolution === true
+                ? null // C-6 or C-13 above already says why; "No solvable cells" would contradict it
                 : h('div', { style: 'font-size:13px;opacity:0.75;' }, 'No solvable cells in this grid.')
               : h(
                   'div',

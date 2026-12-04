@@ -1,4 +1,6 @@
-src/v2/porkchop/segment-windows.ts
 src/v2/porkchop/supported-filter.ts
-tests/v2-segment-windows.test.mjs
-tests/v2-supported-filter.test.mjs
+src/v2/porkchop/supported-filter-copy.ts
+src/v2/porkchop/porkchop-view.ts
+src/v2/app/compare/main.ts
+src/v2/porkchop/supported-filter.test.mjs
+tests/v2-compare-filter-ui.test.mjs

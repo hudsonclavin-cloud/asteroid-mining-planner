@@ -12,12 +12,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..', '..', '..');
 const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-supported-filter');
+const neaFixturePath = path.join(repoRoot, 'tests', 'fixtures', 'v2', 'nea-catalog-slice9.json');
+const horizonsFixturePath = path.join(repoRoot, 'src', 'v2', 'data', 'horizons-inner-solar-system-2026-2040.json');
+const tierArtifactPath = path.join(repoRoot, 'docs', 'tier-sizing-per-body.json');
 
 let modulesPromise = null;
 function loadModules() {
   if (!modulesPromise) {
     fs.rmSync(tempOutDir, { recursive: true, force: true });
     fs.mkdirSync(tempOutDir, { recursive: true });
+    const src = (p) => path.join(repoRoot, 'src', 'v2', p);
     const result = spawnSync(
       process.execPath,
       [
@@ -29,8 +33,17 @@ function loadModules() {
         '--target', 'ES2020',
         '--moduleResolution', 'NodeNext',
         '--isolatedModules', 'true',
-        path.join(repoRoot, 'src', 'v2', 'porkchop', 'supported-filter.ts'),
-        path.join(repoRoot, 'src', 'v2', 'porkchop', 'supported-filter-copy.ts'),
+        '--skipLibCheck', 'true',
+        src('porkchop/supported-filter.ts'),
+        src('porkchop/supported-filter-copy.ts'),
+        src('porkchop/grid-compute.ts'),
+        src('porkchop/support-boundary.ts'),
+        src('porkchop/propagation-guard.ts'),
+        src('porkchop/earth-index.ts'),
+        src('core/propagators/keplerian.ts'),
+        src('boundary/horizons.ts'),
+        src('boundary/slice9-nea-catalog.ts'),
+        src('app/solar-system/slice9-runtime-asteroids.ts'),
       ],
       { cwd: repoRoot, encoding: 'utf8' },
     );
@@ -41,7 +54,17 @@ function loadModules() {
       load('porkchop/supported-filter-copy.js'),
       load('porkchop/segment-windows.js'),
       load('porkchop/segment-grid.js'),
-    ]).then(([filter, copy, seg, grid]) => ({ ...filter, ...copy, ...seg, ...grid }));
+      load('porkchop/grid-compute.js'),
+      load('porkchop/support-boundary.js'),
+      load('porkchop/propagation-guard.js'),
+      load('porkchop/earth-index.js'),
+      load('core/propagators/keplerian.js'),
+      load('boundary/horizons.js'),
+      load('boundary/slice9-nea-catalog.js'),
+      load('app/solar-system/slice9-runtime-asteroids.js'),
+    ]).then(([filter, copy, seg, grid, gridCompute, boundaryMod, guard, earthIdx, kep, horizons, slice9, runtime]) => ({
+      ...filter, ...copy, ...seg, ...grid, ...gridCompute, ...boundaryMod, ...guard, ...earthIdx, ...kep, ...horizons, ...slice9, ...runtime,
+    }));
   }
   return modulesPromise;
 }
@@ -219,20 +242,129 @@ test('readout filter: >= edge, hidden count from solvable cells, count kept with
   const on = m.filterCellsForReadouts(cells, boundary, true);
   assert.deepEqual(on.cells, [cells[0]], 'every cell arriving at or after the encounter leaves the ranked readouts');
   assert.equal(on.hiddenSolvableCellCount, 2, 'only solvable cells count');
-  assert.equal(on.noSupportedCell, false);
+  assert.equal(on.noPreDateCell, false);
+  assert.equal(on.noPreDateSolution, false, 'cell 0 (arrival 999) is pre-date AND solved');
   const off = m.filterCellsForReadouts(cells, boundary, false);
   assert.equal(off.cells, cells);
   assert.equal(off.hiddenSolvableCellCount, 2);
-  assert.equal(off.noSupportedCell, false);
+  assert.equal(off.noPreDateCell, false);
+  assert.equal(off.noPreDateSolution, false);
+  // Literal C-6: every cell in the grid (both of them) arrives at/after the encounter.
   const none = m.filterCellsForReadouts([readoutCell(1000), readoutCell(1100)], boundary, true);
-  assert.equal(none.noSupportedCell, true);
+  assert.equal(none.noPreDateCell, true);
+  assert.equal(none.noPreDateSolution, false, 'anyPreDateCell is false, so noPreDateSolution does not also fire');
   assert.equal(none.hiddenSolvableCellCount, 2);
   const l2 = m.filterCellsForReadouts(cells, undefined, true);
   assert.equal(l2.cells, cells);
   assert.equal(l2.hiddenSolvableCellCount, 0);
-  assert.equal(l2.noSupportedCell, false);
+  assert.equal(l2.noPreDateCell, false);
+  assert.equal(l2.noPreDateSolution, false);
+  // G-2 fix regression (synthetic): the grid's only cell is post-date and
+  // unsolvable. anyPreDateCell is computed over EVERY cell regardless of
+  // solvability, so this is still, literally, "no cell arrives before the
+  // date" — noPreDateCell must be true. The OLD `noSupportedCell` definition
+  // (keyed on hiddenSolvableCellCount, a SOLVABLE-only count) returned false
+  // here, because there was no solvable-and-hidden cell to count — even
+  // though the grid plainly has zero pre-date cells.
   const noSolvable = m.filterCellsForReadouts([readoutCell(1100, 'no_solution')], boundary, true);
-  assert.equal(noSolvable.noSupportedCell, false, 'nothing solvable was hidden, so this is not a no-supported state');
+  assert.equal(noSolvable.noPreDateCell, true, 'G-2: literally no cell in this one-cell grid arrives before the date');
+  assert.equal(noSolvable.noPreDateSolution, false);
+  assert.equal(noSolvable.hiddenSolvableCellCount, 0);
+});
+
+// Mutant killed: G-2's actual bug — noPreDateSolution computed from a global
+// solvable-count (which would stay 0 >= 1 false, or conflate with noPreDateCell)
+// instead of restricting "no solution" to the PRE-DATE cells specifically.
+test('G-2 fix: cells arrive before the date but none of them solved — noPreDateSolution fires, noPreDateCell does not', async () => {
+  const m = await loadModules();
+  const boundary = boundaryAt(1000);
+  // cell 0: arrival 999, pre-date, UNSOLVABLE (Lambert non-convergence, 'no_solution').
+  // cells 1,2: arrival 1000/1500, post-date, solvable (so hiddenSolvableCellCount > 0,
+  // which is exactly what made the OLD `hidden >= 1 && supportedSolvable === 0` guard
+  // ALSO fire here — but under the OLD single-notice wiring this would still render
+  // C-6's "No cell in this grid arrives before {date}", which is FALSE: cell 0 does
+  // arrive before the date; it simply never solved).
+  const cells = [readoutCell(999, 'no_solution'), readoutCell(1000), readoutCell(1500)];
+  const result = m.filterCellsForReadouts(cells, boundary, true);
+  assert.equal(result.hiddenSolvableCellCount, 2, 'cells 1 and 2 are solvable and after the date');
+  assert.equal(result.noPreDateCell, false, 'cell 0 does arrive before the date (G-2: must not claim otherwise)');
+  assert.equal(result.noPreDateSolution, true, 'no pre-date cell solved');
+});
+
+// Mutant killed: re-derived from the real production pipeline (not copied from the
+// audit) — S20_FRONT_C_FIX_ROUND2_2026-12-03 Step 2 STOP gate (c). Body 1620, M=1,
+// the full porkchop-page grid (731-day departure span read from grid-span.ts, 20000
+// cells read from app/porkchop/main.ts's own GRID_PARAMS, boundary read from the
+// committed tier artifact): 4 cells arrive before the 2026-08-12 Earth encounter and
+// ALL FOUR are Lambert non-convergent (0 solved); 15930 of the 19996 post-date cells
+// ARE solvable. Verified independently of the audit's own number and of Nova's
+// check-f2.mjs script (which checked solvableCount === 0 over the WHOLE grid — 15930,
+// nonzero — and so would have called this "not a genuine case"; the real condition is
+// about the 4 PRE-DATE cells specifically, not the grid's solvable count overall).
+test('G-2 fix, re-derived on real data: body 1620, M=1 — 4 pre-date cells, 0 solved, 15930 solved post-date', async () => {
+  const m = await loadModules();
+  const tierArtifact = JSON.parse(fs.readFileSync(tierArtifactPath, 'utf8'));
+  const record = tierArtifact.records['1620'];
+  assert.equal(record.tier, 'L1');
+  const boundary = m.supportBoundaryFor(record);
+  assert.ok(boundary, '1620 has a support boundary in the tier artifact');
+
+  const catalog = m.ingestSlice9Fixture(JSON.parse(fs.readFileSync(neaFixturePath, 'utf8')));
+  const body1620 = Object.values(catalog.asteroids).map((b) => m.normalizeSlice9BodyForRuntime(b)).find((b) => b.designation === '1620');
+  assert.ok(body1620, '1620 is in the catalog fixture');
+  const earthSeries = m.ingestSlice2Fixture(JSON.parse(fs.readFileSync(horizonsFixturePath, 'utf8'))).earth.map((s) => s.state);
+  const J2000 = 2451545;
+  const jdTdb = (utc) => J2000 + (Date.parse(`${utc}T00:00:00Z`) / 1000 - 946_728_000 + 69.184) / 86400;
+
+  // Grid params read from the porkchop page's own production source, not retyped.
+  const porkchopMainSource = fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'app', 'porkchop', 'main.ts'), 'utf8');
+  const grab = (re, label) => {
+    const match = re.exec(porkchopMainSource);
+    assert.ok(match, `could not read ${label} from app/porkchop/main.ts`);
+    return match[1];
+  };
+  const nDep = Number(grab(/nDep:\s*(\d+),/, 'nDep'));
+  const nTof = Number(grab(/nTof:\s*(\d+),/, 'nTof'));
+  const tofMinDays = Number(grab(/tofMinDays:\s*([\d.]+),/, 'tofMinDays'));
+  const tofMaxDays = Number(grab(/tofMaxDays:\s*([\d.]+),/, 'tofMaxDays'));
+  const gridSpanSource = fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'porkchop', 'grid-span.ts'), 'utf8');
+  const depStartUtc = /PORKCHOP_DEPARTURE_START_UTC = '([^']+)'/.exec(gridSpanSource)[1];
+  const depEndUtc = /PORKCHOP_DEPARTURE_END_UTC = '([^']+)'/.exec(gridSpanSource)[1];
+  const depStartJdTdb = jdTdb(depStartUtc);
+  const depEndJdTdb = jdTdb(depEndUtc);
+  const depCellDays = (depEndJdTdb - depStartJdTdb) / (nDep - 1);
+  const tofCellDays = (tofMaxDays - tofMinDays) / (nTof - 1);
+  const geometry = { nDep, nTof, depStartJd: depStartJdTdb, depCellDays, tofMinDays, tofCellDays };
+  const gridParams = { depStartJD: depStartJdTdb, depEndJD: depEndJdTdb, tofMinDays, tofMaxDays, nDep, nTof };
+  void geometry; // computePorkchopGrid takes gridParams directly; geometry kept for clarity/parity with other tests.
+
+  const deps = {
+    getEarthStateAtTdbSeconds: (s) => m.interpolateIndexedBodyStateSeries('earth', earthSeries, s),
+    propagateTargetStateAtTdbSeconds: (el, s) => m.propagateKeplerianStateVectors(el, s),
+  };
+  const gridM1 = m.computePorkchopGrid(body1620.elements, gridParams, 1, deps);
+  assert.equal(gridM1.cells.length, 20000);
+
+  // Independent re-derivation of the pre-date/solved breakdown, from the cells
+  // themselves — not from filterCellsForReadouts, so this is a cross-check, not
+  // a tautology.
+  let preDate = 0;
+  let preDateSolved = 0;
+  let postDateSolved = 0;
+  for (const cell of gridM1.cells) {
+    const isPreDate = !m.isArrivalAfterEncounter(cell, boundary);
+    const solved = cell.status === 'ok' && cell.selectedBranch !== null;
+    if (isPreDate) { preDate += 1; if (solved) preDateSolved += 1; }
+    else if (solved) postDateSolved += 1;
+  }
+  assert.equal(preDate, 4, 'cross-check: 4 cells arrive before the 2026-08-12 encounter');
+  assert.equal(preDateSolved, 0, 'cross-check: none of the 4 pre-date cells solved (Lambert non-convergence)');
+  assert.equal(postDateSolved, 15930, 'cross-check: 15930 of the post-date cells solved');
+
+  const result = m.filterCellsForReadouts(gridM1.cells, boundary, true);
+  assert.equal(result.hiddenSolvableCellCount, 15930);
+  assert.equal(result.noPreDateCell, false, 'G-2: 4 cells DO arrive before the date — the old code would have hidden this');
+  assert.equal(result.noPreDateSolution, true, 'G-2: but none of them solved, so C-13 (not C-6) is the true sentence here');
 });
 
 // ---- paired return ----
@@ -313,17 +445,26 @@ test('approved copy: C-1..C-7 verbatim with the U+2014 dash, singular and plural
   const dash = String.fromCharCode(0x2014);
   assert.deepEqual(m.hiddenWindowsNotice(3), { text: `3 windows hidden: they arrive after the date Aster can vouch for this orbit ${dash} `, control: 'show them' });
   assert.deepEqual(m.hiddenWindowsNotice(1), { text: `1 window hidden: it arrives after the date Aster can vouch for this orbit ${dash} `, control: 'show it' });
-  assert.deepEqual(m.noSupportedWindowNotice(2, '2028-09-12'), { text: `No window in this grid arrives before 2028-09-12; 2 unsupported windows are hidden ${dash} `, control: 'show them' });
-  assert.deepEqual(m.noSupportedWindowNotice(1, '2028-09-12'), { text: `No window in this grid arrives before 2028-09-12; 1 unsupported window is hidden ${dash} `, control: 'show it' });
+  // C-2 (S20_FRONT_C_FIX_ROUND2_2026-12-03, Hudson's G-3 ruling): the hidden-count
+  // clause is now generic ("N window(s) is/are affected by the filter") — no claim
+  // about WHY, since G-1's fix means a hidden window is not always one whose own
+  // argmin "arrives after the date" (it can be a supported argmin whose component
+  // shrank below B_min after masking). The lead clause is unchanged.
+  assert.deepEqual(m.noSupportedWindowNotice(2, '2028-09-12'), { text: `No window in this grid arrives before 2028-09-12; 2 windows are affected by the filter ${dash} `, control: 'show them' });
+  assert.deepEqual(m.noSupportedWindowNotice(1, '2028-09-12'), { text: `No window in this grid arrives before 2028-09-12; 1 window is affected by the filter ${dash} `, control: 'show it' });
   assert.deepEqual(m.shownUnsupportedWindowsNotice(4), { text: `Showing 4 windows that arrive after the date Aster can vouch for this orbit ${dash} `, control: 'hide them' });
   assert.deepEqual(m.shownUnsupportedWindowsNotice(1), { text: `Showing 1 window that arrives after the date Aster can vouch for this orbit ${dash} `, control: 'hide it' });
   assert.equal(m.lowestSupportedC3Line('12.34', '200 x 100', '2028-09-12'), 'lowest supported C3 12.34 (200 x 100); cells arriving on or after 2028-09-12 are excluded');
   assert.deepEqual(m.hiddenCellsNotice(5), { text: `5 cells hidden from these extremes: they arrive after the date Aster can vouch for this orbit ${dash} `, control: 'show them' });
   assert.deepEqual(m.hiddenCellsNotice(1), { text: `1 cell hidden from these extremes: it arrives after the date Aster can vouch for this orbit ${dash} `, control: 'show it' });
+  // C-6's own wording is unchanged (it is only ever shown now when literally true —
+  // G-2 fix moved the correctness into the GATING condition, not this text).
   assert.deepEqual(m.noSupportedCellNotice(6, '2028-09-12'), { text: `No cell in this grid arrives before 2028-09-12; 6 unsupported cells are hidden ${dash} `, control: 'show them' });
   assert.deepEqual(m.noSupportedCellNotice(1, '2028-09-12'), { text: `No cell in this grid arrives before 2028-09-12; 1 unsupported cell is hidden ${dash} `, control: 'show it' });
   assert.deepEqual(m.shownUnsupportedCellsNotice(7), { text: `Showing 7 cells that arrive after the date Aster can vouch for this orbit ${dash} `, control: 'hide them' });
   assert.deepEqual(m.shownUnsupportedCellsNotice(1), { text: `Showing 1 cell that arrives after the date Aster can vouch for this orbit ${dash} `, control: 'hide it' });
   assert.equal(m.THROUGH_SUN_STATUS_TOKEN, 'through-sun');
   assert.equal(m.THROUGH_SUN_REFUSAL_COPY, 'Refused: every solution for this cell flies through the Sun (perihelion below one solar radius).');
+  // C-13 (G-2 fix addendum): no count in the sentence (see the function's own doc comment).
+  assert.deepEqual(m.noPreDateSolutionNotice('2028-09-12'), { text: `No cell before 2028-09-12 has a solution ${dash} `, control: 'turn off the filter' });
 });

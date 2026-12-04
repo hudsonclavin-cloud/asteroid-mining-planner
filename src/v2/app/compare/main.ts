@@ -839,7 +839,7 @@ function renderOkRow(
   const allUnsupportedNotice =
     filterView !== undefined && allUnsupportedNoWindow && supportBoundary !== undefined
       ? renderFilterNotice(
-          allUnsupportedNoWindowNotice(supportBoundary.encounterDateLabel),
+          allUnsupportedNoWindowNotice(supportBoundary.encounterDateLabel, supportBoundary.encounterBody),
           filterView.onToggle,
         )
       : null;
@@ -907,6 +907,29 @@ function renderOkRow(
           NearZeroC3Badge({ flagged: echo.liveMinNearZeroC3Degenerate }),
         );
 
+  // G-5 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): a PERSISTENT per-row toggle, in the
+  // same idiom as the "show/hide porkchop" button above (always rendered, labeled by
+  // current state, never a one-shot control that disappears). The notices below
+  // (hiddenNotice/shownNotice/noSupportedNotice/allUnsupportedNotice) each carry their
+  // own "show it"/"hide it"/"turn off the filter" control, but EVERY one of them is
+  // conditional on this body's own hiddenWindowCount or noSupportedWindow/
+  // allUnsupportedNoWindow state — a body with hiddenWindowCount === 0 renders NONE of
+  // them in EITHER filter state (audit G-5), leaving no UI path back to "on" once a
+  // user has turned the filter off. This control always exists whenever the body has a
+  // support boundary at all, independent of what any notice above does.
+  const persistentFilterToggle =
+    filterView === undefined
+      ? null
+      : h(
+          'button',
+          {
+            type: 'button',
+            onClick: filterView.onToggle,
+            style: 'display:block;margin-top:6px;font-size:11px;padding:4px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#cbd5e1;cursor:pointer;',
+          },
+          filterView.hideUnsupported ? 'show unsupported windows' : 'hide unsupported windows',
+        );
+
   return h('tr', { key: result.bodyId }, [
     h('td', { style: CELL_STYLE }, [
       h('strong', null, label),
@@ -919,6 +942,7 @@ function renderOkRow(
         },
         expanded ? 'hide porkchop' : 'show porkchop',
       ),
+      persistentFilterToggle,
     ]),
     renderTierCell(tier),
 
@@ -1427,6 +1451,27 @@ function ComparePage() {
         onInput: () => setHideNearZeroC3((current) => !current),
       }),
       'Hide near-zero-C3 windows',
+    ),
+    // G-5 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): a PERSISTENT, always-visible
+    // toggle for the supported-windows filter (DEC-20-6), reusing the checkbox
+    // idiom already established on this page (the near-zero-C3 control above) —
+    // not a one-shot button that disappears once clicked. Per-row controls
+    // (hiddenNotice/shownNotice/noSupportedNotice/allUnsupportedNotice in
+    // renderOkRow) render conditionally on each body's own hiddenWindowCount and
+    // can all be absent at once (a body with hiddenWindowCount === 0 renders none
+    // of them in either filter state) — this control is the one UI path back to
+    // "on" that always exists, regardless of what any individual row shows.
+    h(
+      'label',
+      { style: 'display:flex;align-items:center;gap:8px;margin:-6px 0 16px;font-size:12px;color:#cbd5e1;cursor:pointer;' },
+      h('input', {
+        type: 'checkbox',
+        id: 'compare-hide-unsupported',
+        name: 'compare-hide-unsupported',
+        checked: hideUnsupported,
+        onInput: toggleHideUnsupported,
+      }),
+      'Hide unsupported windows',
     ),
 
     h('table', { style: 'width:100%;border-collapse:collapse;' + (busy ? 'opacity:0.45;pointer-events:none;' : '') }, [
