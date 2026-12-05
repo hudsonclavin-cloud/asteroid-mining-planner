@@ -68,6 +68,7 @@ import {
   hiddenWindowsNotice,
   lowestSupportedC3Line,
   NO_THRESHOLD_TOKEN,
+  NO_WINDOW_WITH_FILTER_MASS_NOTE,
   noSupportedWindowNotice,
   SHOW_UNSUPPORTED_WINDOWS_LABEL,
   shownUnsupportedWindowsNotice,
@@ -404,10 +405,22 @@ interface MassCell {
  * is a genuinely different state: the window is real and good, and only the
  * mass could not be produced. Those must not look alike, or a reviewer reads a
  * vehicle limitation as a bad window.
+ *
+ * `noSupportedWindow` is the row's C-2 state, the same value that raises the C-2
+ * notice: the window is missing only because the filter is on, so the note says that
+ * instead of denying the body has one.
  */
-function describeMass(mass: DeliveredMassResult | null, vehicleName: string): MassCell {
+function describeMass(
+  mass: DeliveredMassResult | null,
+  vehicleName: string,
+  noSupportedWindow: boolean,
+): MassCell {
   if (mass === null) {
-    return { text: '—', tone: 'negative', note: 'no practical window' };
+    return {
+      text: '—',
+      tone: 'negative',
+      note: noSupportedWindow ? NO_WINDOW_WITH_FILTER_MASS_NOTE : 'no practical window',
+    };
   }
   if (isBeyondCurve(mass)) {
     return {
@@ -849,6 +862,7 @@ function renderOkRow(
   // Filter notices exist only for a body with a support boundary (L1 with an encounter).
   const filterView = filter !== undefined && supportBoundary !== undefined ? filter : undefined;
   const hiddenWindows = filterView === undefined ? 0 : result.support.hiddenWindowCount;
+  // The C-2 state, decided once: the C-2 notice and the mass note (C-17) both read it.
   const noSupportedWindow = filterView?.hideUnsupported === true && result.support.noSupportedWindow;
   const hiddenNotice =
     filterView !== undefined && supportBoundary !== undefined && filterView.hideUnsupported && !noSupportedWindow && hiddenWindows >= 1
@@ -891,7 +905,7 @@ function renderOkRow(
       { depJD: best.argmin.depJd, tofDays: best.argmin.tofDays },
       supportBoundary,
     );
-  const mass = describeMass(result.deliveredMass, vehicleName);
+  const mass = describeMass(result.deliveredMass, vehicleName, noSupportedWindow);
   const massColor =
     mass.tone === 'value' ? '#eef2ff' : mass.tone === 'error' ? '#fca5a5' : '#cbd5e1';
   const hasMassDetails =

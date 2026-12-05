@@ -653,3 +653,67 @@ test('mounted compare page: filter on with nothing hidden leaves the floor wordi
   assert.doesNotMatch(page.text(), /lowest supported C3 of |where the filter excludes arrivals/);
   render(null, page.document.app);
 });
+
+// S20 Front C round 7 (audit NOTE 1, ruled false): in the C-2 state the body has a window
+// without the filter, so the mass note may not say "no practical window". The rows are
+// 391508's (Venus encounter), with the synthetic grid moved onto that encounter.
+const VENUS_TIER = tierArtifact.records['391508'];
+assert.equal(VENUS_TIER.encounter.body, 'Venus');
+const VENUS_ENC = VENUS_TIER.encounter.jd;
+const VENUS_BOUNDARY = { encounterJd: VENUS_ENC, encounterDateLabel: '2026-06-01', encounterBody: 'Venus' };
+const FILTER_ON_NOTE = 'no window qualifies with the filter on';
+
+function venusMassRow(m, solved, computedWithFilter, viewFilter = computedWithFilter) {
+  const shift = VENUS_ENC - ENC;
+  const cells = gridOf(solved).map((cell) => ({ ...cell, depJD: cell.depJD + shift }));
+  const geometry = { ...GEOMETRY, depStartJd: GEOMETRY.depStartJd + shift };
+  const outcome = m.segmentWithSupportFilter(cells, geometry, RELATIVE, VENUS_BOUNDARY, computedWithFilter);
+  const row = m.renderOkRow(resultFrom(cells, outcome), '391508', 'vehicle', false, () => {}, undefined, undefined,
+    VENUS_TIER, false, 0, undefined, { hideUnsupported: viewFilter, onToggle: () => {} });
+  const [, , windowCell, , , massCell] = row.props.children;
+  return { outcome, windowText: textOf(windowCell), massCell, massText: textOf(massCell) };
+}
+
+// One window, whose only other member arrives late: it qualifies only without the filter.
+const ONLY_WITHOUT_FILTER = { '0,3': 1, '1,3': 2 };
+
+// Mutants killed: the note reverted to "no practical window"; the value or tone changed.
+test('C-2 row: the mass note says no window qualifies with the filter on, never "no practical window"', async () => {
+  const m = await loadModules();
+  const { outcome, windowText, massCell, massText } = venusMassRow(m, ONLY_WITHOUT_FILTER, true);
+  assert.equal(outcome.noSupportedWindow, true, 'setup: the C-2 state');
+  assert.equal(outcome.unfiltered.practical.length, 1, 'setup: a window qualifies without the filter');
+  assert.ok(windowText.includes('No window qualifies once arrivals at or after the 2026-06-01 Venus encounter are excluded; 1 window qualifies without the filter'), windowText);
+  assert.equal(massText, `${DASH}${FILTER_ON_NOTE}`);
+  assert.doesNotMatch(massText, /no practical window/);
+  const [value] = massCell.props.children;
+  assert.equal(value.props.style, 'color:#cbd5e1;', 'the negative tone is unchanged');
+});
+
+// Mutants killed: the predicate ignoring the without-filter count; the new note used for
+// any no-window row.
+test('no window even without the filter: the mass note stays "no practical window"', async () => {
+  const m = await loadModules();
+  // A single early cell; and a single early cell beside a hidden late one.
+  for (const solved of [{ '0,0': 10 }, { '0,0': 10, '1,3': 2 }]) {
+    for (const hideUnsupported of [true, false]) {
+      const { outcome, massText } = venusMassRow(m, solved, hideUnsupported);
+      assert.equal(outcome.unfiltered.practical.length, 0, 'setup: nothing qualifies without the filter');
+      assert.equal(massText, `${DASH}no practical window`);
+    }
+  }
+  // Every cell late (C-11): nothing qualified without the filter either.
+  const allLate = m.renderOkRow(allLateCompareResult(m), 'Apophis', 'vehicle', false, () => {}, undefined, undefined,
+    APOPHIS_TIER, false, 0, undefined, { hideUnsupported: true, onToggle: () => {} });
+  assert.equal(textOf(allLate.props.children[5]), `${DASH}no practical window`);
+});
+
+// Mutant killed: the predicate ignoring the filter setting. Production data never pairs a
+// C-2 result with a filter-off view; this holds the view's own half of the predicate.
+test('the C-2 wording needs the filter on: a filter-off view shows neither the notice nor the note', async () => {
+  const m = await loadModules();
+  const { outcome, windowText, massText } = venusMassRow(m, ONLY_WITHOUT_FILTER, true, false);
+  assert.equal(outcome.noSupportedWindow, true, 'setup: the result says C-2');
+  assert.doesNotMatch(windowText, /No window qualifies once/);
+  assert.equal(massText, `${DASH}no practical window`);
+});

@@ -25,6 +25,7 @@
 //   C-14  added in Round 7
 //   C-15  added in Round 7
 //   C-16  added in Round 7
+//   C-17  added in Round 7
 //
 // Strings with no id: the arrives-after note under a best window (reworded in Round 5) and
 // the three persistent toggle labels (added in round 2, G-5; moved here in Round 5, text
@@ -193,3 +194,10 @@ export function highestSupportedExtremeLabel(date: string, encounterBody: string
 export function supportedExtremesFactsSentence(date: string, encounterBody: string): string {
   return `Facts about the ${earlyArrivalCells(date, encounterBody)}.`;
 }
+
+/**
+ * C-17: the compare mass note in the C-2 state only (filter on, no window qualifies, at
+ * least one qualifies without the filter), where "no practical window" would be false of
+ * the body. Every other no-window row keeps "no practical window".
+ */
+export const NO_WINDOW_WITH_FILTER_MASS_NOTE = 'no window qualifies with the filter on';
