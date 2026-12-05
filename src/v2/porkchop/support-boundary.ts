@@ -55,10 +55,10 @@ export function boundaryTofDaysAtDeparture(depJD: number, boundary: SupportBound
   return boundary.encounterJd - depJD;
 }
 
-/** Verbatim per the close-out dispatch. */
+/** Verbatim per the close-out dispatch, except "at or after" for "after" (S20 Front C round 6). */
 export function unsupportedCellMessage(boundary: SupportBoundary): string {
   return (
-    `Arrival is after this object's ${boundary.encounterDateLabel} encounter. ` +
+    `Arrival is at or after this object's ${boundary.encounterDateLabel} encounter. ` +
     'This cell is computed from an orbit that encounter invalidates.'
   );
 }

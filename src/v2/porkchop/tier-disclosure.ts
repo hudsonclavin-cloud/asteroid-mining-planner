@@ -1,6 +1,7 @@
 // Front C full disclosure strings (Slice 18 close-out, Item 5; DEC-18-8).
 //
-// The sentences are VERBATIM from the close-out dispatch. Every bracketed
+// The sentences are VERBATIM from the close-out dispatch, except "at or after" for
+// "after" in the two L1 arrival sentences (S20 Front C round 6). Every bracketed
 // value is filled from the committed tier artifact
 // (tools/slice18-research/tier-sizing-per-body.json, served as
 // tier-sizing-per-body.json) and from nothing else. Where a value is absent
@@ -118,7 +119,7 @@ export function fullTierDisclosure(tier: TierAssignment): string | null {
       }
       const boundarySentence =
         `Screening for this object is supported through ${date}. A close approach to ${encounter.body} on that ` +
-        `date changes its orbit by an estimated ${dv} m/s. Arrivals after it are computed from an orbit the ` +
+        `date changes its orbit by an estimated ${dv} m/s. Arrivals at or after it are computed from an orbit the ` +
         'encounter invalidates.';
       // Ratified 2026-09-21: the boundary is the EARLIEST material encounter. When the
       // largest perturbation in the window is a different close approach, name it
@@ -204,7 +205,7 @@ export const TIER_LEGEND: readonly TierLegendEntry[] = [
     key: 'L1',
     line: 'supported only until a dated close approach',
     title:
-      'L1 — a dated close approach changes the orbit enough that arrivals after it are computed from an ' +
+      'L1 — a dated close approach changes the orbit enough that arrivals at or after it are computed from an ' +
       `orbit the encounter invalidates. ${L1_CRITERION}`,
   },
   {

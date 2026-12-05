@@ -1,5 +1,11 @@
-# S20_FRONT_C_FIX_ROUND6_2026-12-05 commit 1 (C-1 and C-3 copy)
-src/v2/porkchop/supported-filter-copy.ts
-src/v2/porkchop/supported-filter.test.mjs
-tests/v2-compare-filter-ui.test.mjs
+# S20_FRONT_C_FIX_ROUND6_2026-12-05 commit 2 (at or after)
+src/v2/app/compare/main.ts
+src/v2/porkchop/porkchop-view.ts
+src/v2/porkchop/support-boundary.test.mjs
+src/v2/porkchop/support-boundary.ts
+src/v2/porkchop/tier-disclosure.ts
 tests/v2-compare-filter-truth.test.mjs
+tests/v2-compare-filter-ui.test.mjs
+tests/v2-compare-honesty.test.mjs
+tests/v2-porkchop-filter-ui.test.mjs
+tests/v2-tier-disclosure.test.mjs

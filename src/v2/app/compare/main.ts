@@ -1028,7 +1028,7 @@ function renderOkRow(
                     style:
                       'display:block;width:fit-content;margin-top:6px;padding:2px 7px;border:1px solid rgba(251,191,36,0.55);border-radius:4px;color:#fbbf24;font-size:10px;font-weight:700;letter-spacing:0.04em;',
                   },
-                  'ARRIVES AFTER SUPPORTED DATE',
+                  'ARRIVES AT OR AFTER SUPPORTED DATE',
                 ),
                 h(
                   'span',

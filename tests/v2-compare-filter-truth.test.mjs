@@ -134,7 +134,7 @@ test('a counted window whose best cell arrives before the encounter is never sai
     const [counted] = outcome.unfiltered.practical;
     assert.ok(counted.argmin.depJd + counted.argmin.tofDays < ENC, 'setup: the counted window\'s best cell arrives early');
     assert.ok(cells.some((c) => c.status === 'ok' && c.depJD + c.tofDays >= ENC), 'setup: a late solved cell exists');
-    assert.doesNotMatch(text, /windows? that arrives?|it arrives|they arrive|ARRIVES AFTER/i, text);
+    assert.doesNotMatch(text, /windows? that arrives?|it arrives|they arrive|ARRIVES AT OR AFTER/i, text);
     assert.match(text, /1 window qualifies without the filter, but its best transfer \(departure date and flight time\) is in no window that qualifies|1 of these windows would have its best transfer \(departure date and flight time\) in no qualifying window/);
   }
 });

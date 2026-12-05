@@ -1438,7 +1438,7 @@ export function PorkchopView(props: PorkchopViewProps) {
                     'div',
                     { style: 'font-size:12px;line-height:1.5;color:#fbbf24;' },
                     `Dashed curve: arrival on the ${props.supportBoundary.encounterDateLabel} ${props.supportBoundary.encounterBody} encounter. ` +
-                      'Darkened cells arrive after it — computed from an orbit that encounter invalidates. Colour is still C3.',
+                      'Darkened cells arrive at or after it — computed from an orbit that encounter invalidates. Colour is still C3.',
                   )
                 : null,
               h(
@@ -1529,7 +1529,7 @@ export function PorkchopView(props: PorkchopViewProps) {
                           ? nearZeroC3HiddenNotice(nearZeroC3HiddenCount)
                           : `${formatNumber(entry.c3, 6)} km²/s² (${formatJdC3GridLabel(props.gridParams)}) · ${c3FamilyLabel} · Departure ${formatJdTdb(entry.cell.depJD)} · TOF ${formatNumber(entry.cell.tofDays, 3)} d` +
                             (props.supportBoundary !== undefined && isArrivalAfterEncounter(entry.cell, props.supportBoundary)
-                              ? ` · arrives after the ${props.supportBoundary.encounterDateLabel} encounter (unsupported region)`
+                              ? ` · arrives at or after the ${props.supportBoundary.encounterDateLabel} encounter (unsupported region)`
                               : ''),
                         NearZeroC3Badge({ flagged: isNearZeroC3Degenerate(entry.c3) && !hideNearZeroC3 }),
                       ),

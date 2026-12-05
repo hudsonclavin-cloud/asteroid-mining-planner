@@ -47,7 +47,7 @@ const VERBATIM = {
   // by the appended sentence (ratified 2026-09-21).
   '99942':
     'Screening for this object is supported through 2028-09-12. A close approach to Earth on that date changes ' +
-    'its orbit by an estimated 2.6 m/s. Arrivals after it are computed from an orbit the encounter invalidates. ' +
+    'its orbit by an estimated 2.6 m/s. Arrivals at or after it are computed from an orbit the encounter invalidates. ' +
     'The largest perturbation in the window is a close approach to Earth on 2029-04-13, changing its orbit by an ' +
     'estimated 2,776 m/s.',
   '3552':

@@ -401,7 +401,7 @@ test('filter off: C-7, the unfiltered extremes, and the unchanged unsupported-re
     assert.doesNotMatch(text, /hidden from these extremes/);
     assert.match(text, /1\.500000/);
     assert.match(text, /9\.000000/);
-    assert.match(text, /arrives after the 2028-09-12 encounter \(unsupported region\)/);
+    assert.match(text, /arrives at or after the 2028-09-12 encounter \(unsupported region\)/);
     assert.equal(readouts.minimum.c3, 1.5);
     render(null, mount);
     await flushEffects();
