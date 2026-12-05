@@ -293,3 +293,21 @@ test('without a filter view the row renders exactly as before, with no notice', 
   assert.match(text, /ARRIVES AT OR AFTER SUPPORTED DATE/);
   assert.doesNotMatch(text, /hidden:|Showing /);
 });
+
+// S20 Front C round 6 (audit F2). Mutants killed: the threshold note reverted to "own floor"
+// while the filter hides solved cells; "lowest supported C3" shown with the filter off or
+// with nothing hidden.
+test('threshold note: "lowest supported C3" only while the filter is on and hides a solved cell', async () => {
+  const m = await loadRenderers();
+  const cell = (arrival) => ({ depJD: arrival - 300, tofDays: 300, status: 'ok', selectedBranch: 0, branches: [{ c3: 2 }] });
+  const withHidden = [cell(APOPHIS_ENCOUNTER_JD - 10), cell(APOPHIS_ENCOUNTER_JD + 10)];
+  const row = (cells, hideUnsupported) => textOf(render(m, okResult({ bestC3: 4, cells, support: { filterApplied: hideUnsupported } }),
+    APOPHIS_TIER, { hideUnsupported, onToggle: () => {} }));
+  const hidden = row(withHidden, true);
+  assert.ok(hidden.includes("5 km²/s² above this body's lowest supported C3 of 4.00 km²/s²"), hidden);
+  assert.doesNotMatch(hidden, /own floor/);
+  for (const text of [row(withHidden, false), row([cell(APOPHIS_ENCOUNTER_JD - 10)], true)]) {
+    assert.ok(text.includes("5 km²/s² above this body's own floor of 4.00 km²/s²"), text);
+    assert.doesNotMatch(text, /lowest supported C3 of/);
+  }
+});

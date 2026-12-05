@@ -824,6 +824,11 @@ function renderFilterNotice(notice: FilterNotice, onToggle: () => void) {
   ]);
 }
 
+/** True when the filter, turned on, removes at least one solved cell of this grid. */
+function filterRemovesSolvedCells(cells: CompareBodyOk['grid']['cells'], boundary: SupportBoundary): boolean {
+  return filterCellsForReadouts(cells, boundary, true).hiddenSolvableCellCount >= 1;
+}
+
 function renderOkRow(
   result: CompareBodyOk,
   label: string,
@@ -916,7 +921,7 @@ function renderOkRow(
     filterView !== undefined &&
     filterView.hideUnsupported &&
     supportBoundary !== undefined &&
-    filterCellsForReadouts(result.grid.cells, supportBoundary, true).hiddenSolvableCellCount >= 1;
+    filterRemovesSolvedCells(result.grid.cells, supportBoundary);
   const supportedLiveMin = filterView === undefined ? null : result.support.supportedLiveMin;
   // With no supported cell there is no floor to quote (liveMin is null): no line, never a non-finite number.
   // B-1 fix (2026-12-03 addendum): gate on allUnsupportedNoWindow too, same reasoning as
@@ -1087,7 +1092,7 @@ function renderOkRow(
             Number.isFinite(segmentation.threshold.valueKm2S2) ? segmentation.threshold.valueKm2S2 : null,
           )),
           h('span', { style: NOTE_STYLE }, segmentation.threshold.mode === 'relative'
-            ? `${echo.deltaKm2S2} ${C3_UNITS} above this body's own floor of ${formatC3WithUnits(echo.liveMin)}`
+            ? `${echo.deltaKm2S2} ${C3_UNITS} above this body's ${filterHidesCells ? 'lowest supported C3' : 'own floor'} of ${formatC3WithUnits(echo.liveMin)}`
             : `disclosed screening boundary, ${formatC3WithUnits(echo.absoluteKm2S2)}`),
         ]),
 
@@ -1114,6 +1119,10 @@ function MethodBadge(props: {
   readonly totalComputeMs: number;
   readonly timingAvailable: boolean;
   readonly thresholdMode: 'relative' | 'absolute';
+  /** The filter setting the rows were computed with. */
+  readonly hideUnsupported?: boolean;
+  /** At least one compared body has a solved cell that filter removes. */
+  readonly filterRemovesCells?: boolean;
 }) {
   const { echo } = props;
   const lines: string[] = [
@@ -1137,7 +1146,10 @@ function MethodBadge(props: {
       // mode, so it also discloses that switching recomputes.
       `Segmentation mode — ${
         props.thresholdMode === 'relative'
-          ? `relative: each body's window threshold is its own energy floor plus ${echo.deltaKm2S2} km²/s²`
+          ? `relative: each body's window threshold is its own energy floor plus ${echo.deltaKm2S2} km²/s²` +
+            (props.hideUnsupported === true && props.filterRemovesCells === true
+              ? '; where the filter excludes arrivals, the floor counts only the cells that remain'
+              : '')
           : `absolute: one shared boundary at ${formatC3WithUnits(echo.absoluteKm2S2)} for every body`
       }. Switching modes recomputes every grid live in this browser.`,
     );
@@ -1419,6 +1431,14 @@ function ComparePage() {
     return 0;
   });
 
+  // From data, not the checkbox: this describes the rows on screen.
+  const filterRemovesCells = data.results.some((result) => {
+    if (isRefusal(result)) {
+      return false;
+    }
+    const boundary = supportBoundaryFor(data.tiers.get(result.bodyId));
+    return boundary !== undefined && filterRemovesSolvedCells(result.grid.cells, boundary);
+  });
   const firstOk = data.results.find((result) => result.ok);
   const echo = firstOk && firstOk.ok ? firstOk.echo : null;
   // DEC-17-3 dominance verdicts, N<=5 — cheap enough to recompute per render.
@@ -1580,6 +1600,8 @@ function ComparePage() {
       totalComputeMs: data.totalComputeMs,
       timingAvailable: data.timingAvailable,
       thresholdMode,
+      hideUnsupported: data.hideUnsupported,
+      filterRemovesCells,
     }),
   ]);
 }

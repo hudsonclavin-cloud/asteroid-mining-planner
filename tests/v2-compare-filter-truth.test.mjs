@@ -584,3 +584,72 @@ test('mounted compare page: the checkbox flips the URL and the rows', async () =
   assert.match(text(), /lowest supported C3/);
   render(null, document.app);
 });
+
+// S20 Front C round 6 (audit F2), on the mounted page. Each mount imports a fresh copy of
+// main.js so the page runs again with its own address.
+const FLOOR_CLAUSE = /; where the filter excludes arrivals, the floor counts only the cells that remain\. Switching modes/;
+const PLAIN_METHOD = /relative: each body's window threshold is its own energy floor plus 5 km²\/s²\. Switching modes/;
+
+async function mountComparePage(m, search, tag) {
+  const files = {
+    'horizons-inner-solar-system-2026-2040': readJson('src/v2/data/horizons-inner-solar-system-2026-2040.json'),
+    'nea-catalog-slice9': readJson('tests/fixtures/v2/nea-catalog-slice9.json'),
+    'tier-sizing-per-body': tierArtifact,
+    'lambert-screen-cache': readJson('tests/fixtures/v2/lambert-screen-cache.json'),
+  };
+  const document = new FakeDocument();
+  const window = new FakeWindow(document);
+  const location = { search, pathname: '/v2/compare/', hash: '', assign() {} };
+  const history = {
+    state: null,
+    replaceState(_state, _title, url) { location.search = url.includes('?') ? url.slice(url.indexOf('?')) : ''; },
+  };
+  Object.assign(window, { location, history, setTimeout, clearTimeout });
+  Object.assign(globalThis, {
+    document, window, location, Node: FakeNode, Element: FakeElement, HTMLElement: FakeElement,
+    HTMLCanvasElement: FakeElement, sessionStorage: storage(), localStorage: storage(),
+    requestAnimationFrame: (callback) => setTimeout(() => callback(Date.now()), 0),
+    cancelAnimationFrame: clearTimeout,
+    fetch: async (url) => {
+      const key = Object.keys(files).find((name) => String(url).includes(name));
+      if (!key) throw new Error(`unexpected fetch ${url}`);
+      return jsonResponse(files[key]);
+    },
+  });
+  await import(`${m.page}?${tag}`);
+  const text = () => document.app.textContent;
+  const settled = () => /Segmentation mode/.test(text()) && !/Recomputing every grid/.test(text());
+  await waitFor(settled, `the rows for ${search}`);
+  const checkbox = () => findElements(document.app, 'input').find((input) => (input.id || input.getAttribute('id')) === 'compare-hide-unsupported');
+  return { document, text, settled, flip: () => checkbox().dispatchEvent({ type: 'input' }) };
+}
+
+// Mutants killed: the threshold note or method line reverted; the method line following the
+// checkbox in place of the filter value that produced the rows.
+test('mounted compare page: the relative floor wording follows the rows, filter on and off', async () => {
+  const m = await loadModules();
+  const page = await mountComparePage(m, '?bodies=99942', 'floor');
+  assert.match(page.text(), /above this body's lowest supported C3 of /);
+  assert.match(page.text(), FLOOR_CLAUSE);
+
+  page.flip();
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.match(page.text(), FLOOR_CLAUSE, 'before the recompute the method line still describes the filtered rows');
+
+  await waitFor(() => /above this body's own floor of /.test(page.text()) && page.settled(), 'the filter-off rows');
+  assert.doesNotMatch(page.text(), /lowest supported C3 of /);
+  assert.match(page.text(), PLAIN_METHOD);
+  assert.doesNotMatch(page.text(), /where the filter excludes arrivals/);
+  render(null, page.document.app);
+});
+
+// Mutant killed: the method-line clause keyed on the filter setting alone.
+test('mounted compare page: filter on with nothing hidden leaves the floor wording unchanged', async () => {
+  const m = await loadModules();
+  const page = await mountComparePage(m, '?bodies=433', 'nothing-hidden');
+  assert.match(page.text(), /above this body's own floor of /);
+  assert.match(page.text(), PLAIN_METHOD);
+  assert.doesNotMatch(page.text(), /lowest supported C3 of |where the filter excludes arrivals/);
+  render(null, page.document.app);
+});
