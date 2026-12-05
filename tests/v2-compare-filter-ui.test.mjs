@@ -100,14 +100,14 @@ test('filter on, one window hidden: C-1s with its "show it" control; three hidde
   const m = await loadRenderers();
   const toggle = () => {};
   const one = render(m, okResult({ support: { hiddenWindowCount: 1 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  // C-1, Round 5 wording (S20_FRONT_C_FIX_ROUND5_2026-12-04).
-  assert.ok(textOf(one).includes(`The best departure of 1 window found without the filter is in no qualifying window once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(one));
+  // C-1, Round 6 wording (S20_FRONT_C_FIX_ROUND6_2026-12-05).
+  assert.ok(textOf(one).includes(`1 window qualifies without the filter, but its best transfer (departure date and flight time) is in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(one));
   assert.doesNotMatch(textOf(one), /ARRIVES AFTER SUPPORTED DATE/, 'the filter-on best window is supported, so no badge');
   assert.doesNotMatch(textOf(one), /With the filter on/);
   const three = render(m, okResult({ support: { hiddenWindowCount: 3 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.ok(textOf(three).includes(`The best departure of 3 windows found without the filter is in no qualifying window once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(three));
+  assert.ok(textOf(three).includes(`3 windows qualify without the filter, but each one's best transfer (departure date and flight time) is in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(three));
   const none = render(m, okResult({ support: { hiddenWindowCount: 0 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.doesNotMatch(textOf(none), /The best departure of/, 'nothing hidden, no notice');
+  assert.doesNotMatch(textOf(none), /without the filter, but (each one's|its) best transfer/, 'nothing hidden, no notice');
 });
 
 // Mutant killed: an empty cell, or the usual no-practical-window copy, when no window is supported.
@@ -198,9 +198,9 @@ test('filter off: C-3 beside the unchanged badge and sentence', async () => {
   assert.doesNotMatch(text, /hidden:/, 'C-1 belongs to the filter-on state only');
   assert.match(text, /ARRIVES AFTER SUPPORTED DATE/);
   assert.match(text, /, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; ranking unchanged\./);
-  assert.ok(text.includes(`With the filter on, the best departure of 2 of these windows would be in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), text);
+  assert.ok(text.includes(`With the filter on, 2 of these windows would have their best transfer (departure date and flight time) in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), text);
   const one = textOf(render(m, okResult({ support: { hiddenWindowCount: 1, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
-  assert.ok(one.includes(`With the filter on, the best departure of 1 of these windows would be in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), one);
+  assert.ok(one.includes(`With the filter on, 1 of these windows would have its best transfer (departure date and flight time) in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), one);
   const nothing = textOf(render(m, okResult({ support: { hiddenWindowCount: 0, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
   assert.doesNotMatch(nothing, /With the filter on/);
 });

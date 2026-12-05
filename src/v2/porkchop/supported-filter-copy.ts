@@ -4,11 +4,12 @@
 // Source list: S20-FRONT-CD-COPY-2026-12-01-A section C (C-1 .. C-10). Rulings since are
 // recorded in SLICE_20_FOUNDING.md SS9.11. "Round 5" is S20_FRONT_C_FIX_ROUND5_2026-12-04,
 // worded under Hudson's ruling of 2026-12-04 ("do round 5 keep the most truthful wording"),
-// reviewed by Nova the same day.
+// reviewed by Nova the same day. "Round 6" is S20_FRONT_C_FIX_ROUND6_2026-12-05, wording
+// table final (Nova, 2026-12-05).
 //
-//   C-1   reworded: Hudson 2026-12-03 ("fix it the same way as C-2"); again in Round 5
+//   C-1   reworded: Hudson 2026-12-03 ("fix it the same way as C-2"); again in Rounds 5 and 6
 //   C-2   reworded: Hudson 2026-12-03 (G-3) and 2026-12-04 (H-2); again in Round 5
-//   C-3   reworded in Round 5
+//   C-3   reworded in Rounds 5 and 6
 //   C-4   reworded in Round 5
 //   C-5   reworded in Round 5
 //   C-6   reworded in Round 5
@@ -26,8 +27,8 @@
 // unchanged).
 //
 // A "counted window" (C-1, C-2, C-3) is a window that qualifies without the filter and
-// whose best departure is in no qualifying window once late arrivals are excluded
-// (supported-filter.ts, hiddenWindowCount).
+// whose best transfer (departure date and flight time) is in no qualifying window once
+// late arrivals are excluded (supported-filter.ts, hiddenWindowCount).
 
 /** C-8: the status token a through-sun cell reports. */
 export const THROUGH_SUN_STATUS_TOKEN = 'through-sun';
@@ -49,8 +50,11 @@ function lateArrivals(date: string, encounterBody: string): string {
 
 /** C-1 / C-1s: compare, filter on, at least one window counted and at least one window still qualifies. */
 export function hiddenWindowsNotice(n: number, date: string, encounterBody: string): FilterNotice {
+  const lead = n === 1
+    ? '1 window qualifies without the filter, but its'
+    : `${n} windows qualify without the filter, but each one's`;
   return {
-    text: `The best departure of ${n} window${n === 1 ? '' : 's'} found without the filter is in no qualifying window once ${lateArrivals(date, encounterBody)} are excluded — `,
+    text: `${lead} best transfer (departure date and flight time) is in no window that qualifies once ${lateArrivals(date, encounterBody)} are excluded — `,
     control: 'turn off the filter',
   };
 }
@@ -69,7 +73,7 @@ export function noSupportedWindowNotice(n: number, date: string, encounterBody: 
 /** C-3 / C-3s: compare, filter off, at least one window counted. */
 export function shownUnsupportedWindowsNotice(n: number, date: string, encounterBody: string): FilterNotice {
   return {
-    text: `With the filter on, the best departure of ${n} of these windows would be in no qualifying window, because ${lateArrivals(date, encounterBody)} are excluded — `,
+    text: `With the filter on, ${n} of these windows would have ${n === 1 ? 'its' : 'their'} best transfer (departure date and flight time) in no qualifying window, because ${lateArrivals(date, encounterBody)} are excluded — `,
     control: 'turn on the filter',
   };
 }

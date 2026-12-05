@@ -1,2 +1,5 @@
-# S20_FRONT_C_FIX_ROUND5_2026-12-04 commit 6 (comment and indentation)
-src/v2/app/compare/main.ts
+# S20_FRONT_C_FIX_ROUND6_2026-12-05 commit 1 (C-1 and C-3 copy)
+src/v2/porkchop/supported-filter-copy.ts
+src/v2/porkchop/supported-filter.test.mjs
+tests/v2-compare-filter-ui.test.mjs
+tests/v2-compare-filter-truth.test.mjs

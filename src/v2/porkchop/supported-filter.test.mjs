@@ -467,7 +467,7 @@ test('C-1 breadth-collapse: hidden window with a SUPPORTED argmin, alongside a s
   assert.equal(out.noSupportedWindow, false, 'window A survives, so this is the C-1 path, not C-2');
   const notice = m.hiddenWindowsNotice(out.hiddenWindowCount, '2028-09-12', 'Earth');
   const dash = String.fromCharCode(0x2014);
-  assert.deepEqual(notice, { text: `The best departure of 1 window found without the filter is in no qualifying window once arrivals at or after the 2028-09-12 Earth encounter are excluded ${dash} `, control: 'turn off the filter' },
+  assert.deepEqual(notice, { text: `1 window qualifies without the filter, but its best transfer (departure date and flight time) is in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${dash} `, control: 'turn off the filter' },
     'one clause for both reasons: no "arrives after" claim about a window whose argmin was never itself unsupported');
 });
 
@@ -475,16 +475,16 @@ test('C-1 breadth-collapse: hidden window with a SUPPORTED argmin, alongside a s
 test('approved copy: C-1..C-7 verbatim with the U+2014 dash, singular and plural', async () => {
   const m = await loadModules();
   const dash = String.fromCharCode(0x2014);
-  // Round 5 wording (S20_FRONT_C_FIX_ROUND5_2026-12-04). A Venus boundary on some
-  // strings so a hard-coded body name cannot pass.
+  // Round 5 wording (S20_FRONT_C_FIX_ROUND5_2026-12-04); C-1 and C-3 as reworded in
+  // Round 6. A Venus boundary on some strings so a hard-coded body name cannot pass.
   const X = 'arrivals at or after the 2028-09-12 Earth encounter';
   const V = 'arrivals at or after the 2026-06-01 Venus encounter';
-  assert.deepEqual(m.hiddenWindowsNotice(3, '2028-09-12', 'Earth'), { text: `The best departure of 3 windows found without the filter is in no qualifying window once ${X} are excluded ${dash} `, control: 'turn off the filter' });
-  assert.deepEqual(m.hiddenWindowsNotice(1, '2026-06-01', 'Venus'), { text: `The best departure of 1 window found without the filter is in no qualifying window once ${V} are excluded ${dash} `, control: 'turn off the filter' });
+  assert.deepEqual(m.hiddenWindowsNotice(3, '2028-09-12', 'Earth'), { text: `3 windows qualify without the filter, but each one's best transfer (departure date and flight time) is in no window that qualifies once ${X} are excluded ${dash} `, control: 'turn off the filter' });
+  assert.deepEqual(m.hiddenWindowsNotice(1, '2026-06-01', 'Venus'), { text: `1 window qualifies without the filter, but its best transfer (departure date and flight time) is in no window that qualifies once ${V} are excluded ${dash} `, control: 'turn off the filter' });
   assert.deepEqual(m.noSupportedWindowNotice(2, '2028-09-12', 'Earth'), { text: `No window qualifies once ${X} are excluded; 2 windows qualify without the filter ${dash} `, control: 'turn off the filter' });
   assert.deepEqual(m.noSupportedWindowNotice(1, '2026-06-01', 'Venus'), { text: `No window qualifies once ${V} are excluded; 1 window qualifies without the filter ${dash} `, control: 'turn off the filter' });
-  assert.deepEqual(m.shownUnsupportedWindowsNotice(4, '2028-09-12', 'Earth'), { text: `With the filter on, the best departure of 4 of these windows would be in no qualifying window, because ${X} are excluded ${dash} `, control: 'turn on the filter' });
-  assert.deepEqual(m.shownUnsupportedWindowsNotice(1, '2026-06-01', 'Venus'), { text: `With the filter on, the best departure of 1 of these windows would be in no qualifying window, because ${V} are excluded ${dash} `, control: 'turn on the filter' });
+  assert.deepEqual(m.shownUnsupportedWindowsNotice(4, '2028-09-12', 'Earth'), { text: `With the filter on, 4 of these windows would have their best transfer (departure date and flight time) in no qualifying window, because ${X} are excluded ${dash} `, control: 'turn on the filter' });
+  assert.deepEqual(m.shownUnsupportedWindowsNotice(1, '2026-06-01', 'Venus'), { text: `With the filter on, 1 of these windows would have its best transfer (departure date and flight time) in no qualifying window, because ${V} are excluded ${dash} `, control: 'turn on the filter' });
   assert.equal(m.lowestSupportedC3Line('12.34', '200 x 100', '2028-09-12', 'Earth'), 'lowest supported C3 12.34 (200 x 100); cells arriving at or after the 2028-09-12 Earth encounter are excluded');
   assert.deepEqual(m.hiddenCellsNotice(5, '2028-09-12', 'Earth'), { text: `5 solved cells hidden from these extremes: they arrive at or after the 2028-09-12 Earth encounter ${dash} `, control: 'show them' });
   assert.deepEqual(m.hiddenCellsNotice(1, '2026-06-01', 'Venus'), { text: `1 solved cell hidden from these extremes: it arrives at or after the 2026-06-01 Venus encounter ${dash} `, control: 'show it' });
