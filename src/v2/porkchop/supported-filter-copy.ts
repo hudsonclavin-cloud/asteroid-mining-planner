@@ -5,7 +5,8 @@
 // recorded in SLICE_20_FOUNDING.md SS9.11. "Round 5" is S20_FRONT_C_FIX_ROUND5_2026-12-04,
 // worded under Hudson's ruling of 2026-12-04 ("do round 5 keep the most truthful wording"),
 // reviewed by Nova the same day. "Round 6" is S20_FRONT_C_FIX_ROUND6_2026-12-05, wording
-// table final (Nova, 2026-12-05).
+// table final (Nova, 2026-12-05). "Round 7" is S20_FRONT_C_FIX_ROUND7_2026-12-05, wording
+// final (Nova, 2026-12-05).
 //
 //   C-1   reworded: Hudson 2026-12-03 ("fix it the same way as C-2"); again in Rounds 5 and 6
 //   C-2   reworded: Hudson 2026-12-03 (G-3) and 2026-12-04 (H-2); again in Round 5
@@ -21,6 +22,9 @@
 //   C-11  added by S20-FRONT-C-FIX-2026-12-03-A; reworded in round 2 (G-4)
 //   C-12  added by S20-FRONT-C-FIX-2026-12-03-A
 //   C-13  added in round 2 (G-2); reworded in Round 5
+//   C-14  added in Round 7
+//   C-15  added in Round 7
+//   C-16  added in Round 7
 //
 // Strings with no id: the arrives-after note under a best window (reworded in Round 5) and
 // the three persistent toggle labels (added in round 2, G-5; moved here in Round 5, text
@@ -164,4 +168,28 @@ export function noPreDateSolutionNotice(date: string, encounterBody: string): Fi
     text: `No cell arriving before the ${date} ${encounterBody} encounter has a solution — `,
     control: 'turn off the filter',
   };
+}
+
+// C-14, C-15 and C-16 replace the porkchop grid-extremes wording only while the filter is
+// on and hides at least one solved cell. When no hidden cell is solved, "in this grid" is
+// true and the view keeps it.
+
+/** The cells the extremes are then taken over, named by the same boundary. */
+function earlyArrivalCells(date: string, encounterBody: string): string {
+  return `cells arriving before the ${date} ${encounterBody} encounter`;
+}
+
+/** C-14: the lowest-extreme label. */
+export function lowestSupportedExtremeLabel(date: string, encounterBody: string): string {
+  return `Lowest departure C3 among ${earlyArrivalCells(date, encounterBody)}`;
+}
+
+/** C-15: the highest-extreme label. */
+export function highestSupportedExtremeLabel(date: string, encounterBody: string): string {
+  return `Highest departure C3 among ${earlyArrivalCells(date, encounterBody)}`;
+}
+
+/** C-16: the first sentence under the "Grid extremes" heading. */
+export function supportedExtremesFactsSentence(date: string, encounterBody: string): string {
+  return `Facts about the ${earlyArrivalCells(date, encounterBody)}.`;
 }

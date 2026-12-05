@@ -24,9 +24,12 @@ import { compositeGrids, gridExtremes } from './composite-grid.js';
 import { assessPropagation } from './propagation-guard.js';
 import {
   hiddenCellsNotice,
+  highestSupportedExtremeLabel,
+  lowestSupportedExtremeLabel,
   noSupportedCellNotice,
   noPreDateSolutionNotice,
   shownUnsupportedCellsNotice,
+  supportedExtremesFactsSentence,
   THROUGH_SUN_REFUSAL_COPY,
   THROUGH_SUN_STATUS_TOKEN,
   type FilterNotice,
@@ -1174,6 +1177,23 @@ export function PorkchopView(props: PorkchopViewProps) {
                 ),
           ),
         );
+  // "In this grid" stops being true once the filter takes a solved cell out of the extremes
+  // (they are still drawn on the heatmap, darkened). With no hidden cell solved it holds.
+  const extremesBoundary =
+    props.hideUnsupported === true && readoutFilter !== null && readoutFilter.hiddenSolvableCellCount >= 1
+      ? props.supportBoundary
+      : undefined;
+  const extremesWording = extremesBoundary === undefined
+    ? {
+        facts: 'Facts about the displayed grid.',
+        lowest: 'Lowest departure C3 in this grid',
+        highest: 'Highest departure C3 in this grid',
+      }
+    : {
+        facts: supportedExtremesFactsSentence(extremesBoundary.encounterDateLabel, extremesBoundary.encounterBody),
+        lowest: lowestSupportedExtremeLabel(extremesBoundary.encounterDateLabel, extremesBoundary.encounterBody),
+        highest: highestSupportedExtremeLabel(extremesBoundary.encounterDateLabel, extremesBoundary.encounterBody),
+      };
   const depEndLabel = formatJdTdb(props.gridParams.depEndJD);
   const depStartLabel = formatJdTdb(props.gridParams.depStartJD);
   const tofMinLabel = `${formatNumber(props.gridParams.tofMinDays, 1)} d`;
@@ -1498,7 +1518,7 @@ export function PorkchopView(props: PorkchopViewProps) {
           h(
             'div',
             { style: 'font-size:12px;opacity:0.8;line-height:1.5;margin-bottom:10px;' },
-            'Facts about the displayed grid. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.',
+            `${extremesWording.facts} Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.`,
           ),
           readoutNoticeNode,
           extremes === null
@@ -1511,8 +1531,8 @@ export function PorkchopView(props: PorkchopViewProps) {
                   'div',
                   { style: 'display:flex;flex-direction:column;gap:8px;' },
                   ...([
-                    ['Lowest departure C3 in this grid', extremes.minimum],
-                    ['Highest departure C3 in this grid', extremes.maximum],
+                    [extremesWording.lowest, extremes.minimum],
+                    [extremesWording.highest, extremes.maximum],
                   ] as const).map(([label, entry]) =>
                     h(
                       'button',

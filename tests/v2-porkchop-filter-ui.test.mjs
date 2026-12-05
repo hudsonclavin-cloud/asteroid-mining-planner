@@ -373,7 +373,7 @@ test('filter on: extremes and the global-minimum readout come from supported cel
     const { mount, readouts } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: true, onHideUnsupportedChange: () => {} });
     const text = mount.textContent;
     assert.ok(text.includes(`3 solved cells hidden from these extremes: they arrive at or after the 2028-09-12 Earth encounter ${DASH} show them`), text);
-    assert.match(text, /Lowest departure C3 in this grid.*5\.000000/);
+    assert.match(text, /Lowest departure C3 among cells arriving before the 2028-09-12 Earth encounter.*5\.000000/);
     assert.doesNotMatch(text, /1\.500000|9\.000000/);
     assert.equal(readouts.minimum.c3, 5, 'the global-minimum readout is the lowest SUPPORTED c3');
     render(null, mount);
@@ -435,7 +435,7 @@ test('filter on, no supported cell: C-6 and a refusal state, never an empty pane
     const text = mount.textContent;
     assert.ok(text.includes(`No cell in this grid arrives before the 2028-09-12 Earth encounter; the filter hides all 4 cells, 4 of them solved ${DASH} turn off the filter`), text);
     assert.doesNotMatch(text, /No solvable cells in this grid/);
-    assert.doesNotMatch(text, /Lowest departure C3 in this grid/);
+    assert.doesNotMatch(text, /Lowest departure C3 (in this grid|among cells arriving)/);
     assert.equal(readouts.minimum, null, 'no supported cell, so no global-minimum readout');
     const single = await mountView(PorkchopView, document, {
       supportBoundary: boundaryAt(A00), hideUnsupported: true, onHideUnsupportedChange: () => {},
@@ -603,4 +603,81 @@ test('encounter body at the C-13 call site, and at the C-5 call site beside it',
   const text = await venusViewText(A10, true, cells);
   assert.ok(text.includes(`No cell arriving before the 2026-06-01 Venus encounter has a solution ${DASH}`), text);
   assert.ok(text.includes(`3 solved cells hidden from these extremes: they arrive at or after the 2026-06-01 Venus encounter ${DASH}`), text);
+});
+
+// S20 Front C round 7 (audit BLOCKER 1): with a solved cell hidden, the extremes are not
+// the grid's, so the heading text and both labels name the cells they are taken over.
+const extremesStrings = (date, body) => [
+  `Facts about the cells arriving before the ${date} ${body} encounter. Lowest departure C3 is not the best mission`,
+  `Lowest departure C3 among cells arriving before the ${date} ${body} encounter`,
+  `Highest departure C3 among cells arriving before the ${date} ${body} encounter`,
+];
+const GRID_EXTREMES_STRINGS = [
+  'Facts about the displayed grid. Lowest departure C3 is not the best mission',
+  'Lowest departure C3 in this grid',
+  'Highest departure C3 in this grid',
+];
+
+// Mutants killed: either label or the sentence reverted to the whole-grid wording.
+test('filter on with hidden solved cells: the extremes wording names the cells before the encounter', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const { mount } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A10), hideUnsupported: true, onHideUnsupportedChange: () => {} });
+    const text = mount.textContent;
+    for (const wanted of extremesStrings('2028-09-12', 'Earth')) assert.ok(text.includes(wanted), `${wanted} :: ${text}`);
+    assert.doesNotMatch(text, /in this grid|displayed grid/);
+    render(null, mount);
+    await flushEffects();
+  });
+});
+
+// Mutants killed: the condition ignoring the filter setting, or ignoring the hidden count.
+test('nothing hidden, filter off, or no boundary: the whole-grid extremes wording stands', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    // Cells 1-3 arrive at or after A10 but never solved: the filter removes them and hides no solved cell.
+    const lateUnsolved = [gridCells()[0], ...gridCells().slice(1).map((cell) => ({ ...cell, status: 'no_solution', selectedBranch: null, branches: [] }))];
+    const states = {
+      'filter on, nothing late': { supportBoundary: boundaryAt(A11 + 1), hideUnsupported: true },
+      'filter on, late cells unsolved': {
+        supportBoundary: boundaryAt(A10), hideUnsupported: true,
+        client: { computeGrid: async () => ({ cells: lateUnsolved, compute_ms: 1 }) },
+      },
+      'filter off': { supportBoundary: boundaryAt(A10), hideUnsupported: false },
+      'no boundary': { hideUnsupported: true },
+    };
+    for (const [name, extra] of Object.entries(states)) {
+      const { mount } = await mountView(PorkchopView, document, { onHideUnsupportedChange: () => {}, ...extra });
+      const text = mount.textContent;
+      for (const wanted of GRID_EXTREMES_STRINGS) assert.ok(text.includes(wanted), `${name}: ${wanted} :: ${text}`);
+      assert.doesNotMatch(text, /among cells arriving|Facts about the cells/, name);
+      render(null, mount);
+    }
+    await flushEffects();
+  });
+});
+
+// Mutant killed: the encounter body hard-coded as "Earth" at any of the three call sites.
+test('encounter body at the C-14, C-15 and C-16 call sites', async () => {
+  const text = await venusViewText(A10, true);
+  for (const wanted of extremesStrings('2026-06-01', 'Venus')) assert.ok(text.includes(wanted), `${wanted} :: ${text}`);
+});
+
+// C-6 state: the first sentence describes an empty set, which holds only while no extreme is
+// printed under it. Mutant killed: a lowest or highest entry rendered with no cell left.
+test('filter on, no cell arrives before the encounter: no extreme label and no number from the extremes', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const { mount, props } = await mountView(PorkchopView, document, { supportBoundary: boundaryAt(A11 + 1), hideUnsupported: true, onHideUnsupportedChange: () => {} });
+    assert.match(mount.textContent, /Highest departure C3 in this grid.*9\.000000/, 'setup: extremes on screen first');
+    // The same mounted view, moved to a boundary no cell arrives before: nothing may stay behind.
+    render(h(PorkchopView, { ...props, supportBoundary: boundaryAt(A00) }), mount);
+    await flushEffects();
+    const text = mount.textContent;
+    assert.ok(text.includes('Facts about the cells arriving before the 2028-09-12 Earth encounter.'), text);
+    assert.doesNotMatch(text, /(Lowest|Highest) departure C3 (in this grid|among cells arriving)/);
+    assert.doesNotMatch(text, /1\.500000|2\.000000|5\.000000|9\.000000/);
+    render(null, mount);
+    await flushEffects();
+  });
 });
