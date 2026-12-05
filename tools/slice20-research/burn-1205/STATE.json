@@ -27,13 +27,15 @@
     },
     "porcelainAfterCi": "empty"
   },
-  "currentWorkstream": "W2",
-  "step": "W1 complete; committing",
+  "currentWorkstream": "W4",
+  "step": "W2 done, W3 skipped (resolved in SLICE_20 9.2); starting W4",
   "completed": [
     "phase0",
     "W0",
     "W1.control",
-    "W1"
+    "W1",
+    "W2",
+    "W3-skipped"
   ],
   "partials": {
     "w1": [
@@ -43,12 +45,15 @@
       "w1/dec-obliquity-of-date.json"
     ]
   },
-  "updatedUtc": "2026-12-05T08:45:08.610Z",
+  "updatedUtc": "2026-12-05T08:47:21.246Z",
   "w1Headline": {
     "controlPassed": true,
     "bodies": 100,
     "trajectories": 200,
     "declinationConvention": "mean obliquity of date, 396/400",
     "outlierBody": "2018 DU"
-  }
+  },
+  "commits": [
+    "45f6315 W0+W1"
+  ]
 }

@@ -1,0 +1,59 @@
+{
+ "generatedUtc": "2026-12-05T08:47:04.674Z",
+ "node": "v26.7.0",
+ "commit": "1c51e93e45232affc0f7ad6ec76a2088c5fdc6cd",
+ "host": "hudso laptop win32",
+ "gmEarth": {
+  "source": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/gm_de440.tpc",
+  "retrievedUtc": "2026-12-05T08:45:43.986Z",
+  "sha256": "924ddf4fb9ead9fe8a1aa55780bcabde40b09d00065d58226e24b68d8092f140",
+  "line": 116,
+  "lineText": "BODY399_GM     = ( 3.9860043550702266D+05 )",
+  "units": "km^3/s^2 (file line 20: \"All units are km^3/s^2\")",
+  "valueKm3S2": 398600.43550702266,
+  "sha256MatchesLockRecord": true,
+  "repoValues": [
+   {
+    "path": "src/v2/core/constants/physical.ts:10",
+    "value": "3.9860043550702266e14 m^3/s^2",
+    "differenceFromSource": 0
+   },
+   {
+    "path": "src/v2/porkchop/delta-v.ts:4",
+    "value": "GM_EARTH_M3_S2 / 1e9 (imports core)",
+    "differenceFromSource": 0
+   },
+   {
+    "path": "src/physics/constants/index.ts:11, src/physics/orbital/patched-conic/index.ts:11, legacy/physics.worker.js",
+    "value": "398600.4418 km^3/s^2 (frozen V1, LEGACY.md)",
+    "differenceKm3S2": 0.00629297731211409,
+    "relative": 1.578768298160381e-8
+   },
+   {
+    "path": "tests/v2-lambert/*.test.mjs (MU_EARTH = 398600.0), tests/v2-lr3-survivors-core-guards.test.mjs (398600.4418)",
+    "value": "test-local constants, not product code"
+   }
+  ]
+ },
+ "dec208": {
+  "citedBy": "SLICE_20_FOUNDING.md DEC-20-8 -> S20_03 #11 (tools/slice20-research/literature/S20_03_verify_return_leg_results.md:22)",
+  "citedSource": {
+   "url": "https://cneos.jpl.nasa.gov/nhats/caveats.html",
+   "retrievedUtc": "2026-12-05T08:45:44.949Z",
+   "sha256": "b239b92f497f384cedb8adb1d82bc9e3567b7eb9e2d5d77430892a34bb4db137",
+   "quote": "Earth atmospheric entry speed less than or equal to 12 km/s at an altitude of 125 km",
+   "framesStated": "none (0 occurrences of inertial / relative / atmosphere-relative / frame)"
+  },
+  "deeperPrimary": {
+   "citation": "Barbee, Mink, Adamo, Alberding, \"Methodology and Results of the Near-Earth Object (NEO) Human Space Flight (HSF) Accessible Targets Study (NHATS)\", AAS 11-444 (preprint), 2011, NTRS 20110022660",
+   "url": "https://ntrs.nasa.gov/api/citations/20110022660/downloads/20110022660.pdf",
+   "retrievedUtc": "2026-12-05T08:46:20.757Z",
+   "sha256": "cbae3e2530e7a8291bb2861c2b0eaf089610a3e4f8a3ec9f0619084f2399b1e5",
+   "bytes": 1269110,
+   "quote": "Thus the key consideration for this mission phase is the magnitude of the spacecraft’s inertial velocity with respect to Earth at the effective atmospheric entry interface altitude.",
+   "location": "p. 5, section \"Earth Return\" (continued from p. 4); Eq. (2) with r_EI = 6503.136 km (125 km altitude); Eq. (3) Delta-v_RET = v_inf - v_inf,max (Phase II); Table 3 p. 10 (Phase II: 12.0 km/s, 125.0 km)",
+   "verdict": "INERTIAL (Earth-centred inertial speed at r_EI), documented for NHATS Phase II (2011). The live caveats page states the same 12 km/s and 125 km but no frame; that the current pipeline still uses Phase II convention is consistent with N4 (PR #17) and with this run W1 (114 of 114 uncontrolled entry speeds within rounding).",
+   "alsoDocuments": "model-B control Delta-v (Eq. 3), which SLICE_20 9.5 item 4 adopted from a post-hoc fit"
+  }
+ }
+}
