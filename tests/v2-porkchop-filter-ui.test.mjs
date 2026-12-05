@@ -561,3 +561,46 @@ test('a pinned through-sun cell shows the token (C-8) and the C-9 sentence', asy
     await flushEffects();
   });
 });
+
+// S20 Front C round 6 (audit F3): every call site names the boundary's own encounter body.
+// The boundary here is a Venus one, so a call site that passes 'Earth' cannot pass. Mutant
+// killed, one per site: that site's encounterBody argument replaced with 'Earth'.
+const venusAt = (encounterJd) => ({ encounterJd, encounterDateLabel: '2026-06-01', encounterBody: 'Venus' });
+const unsolvedCell = (depJD, tofDays) => ({ depJD, tofDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null });
+
+/** The view's text for a Venus boundary at `encounterJd`, optionally with its own cells. */
+async function venusViewText(encounterJd, hideUnsupported, cells = gridCells()) {
+  const { PorkchopView } = await loadPorkchopView();
+  return withFakeDom(async (document) => {
+    const { mount } = await mountView(PorkchopView, document, {
+      supportBoundary: venusAt(encounterJd), hideUnsupported, onHideUnsupportedChange: () => {},
+      client: { computeGrid: async () => ({ cells, compute_ms: 1 }) },
+    });
+    const text = mount.textContent;
+    render(null, mount);
+    await flushEffects();
+    return text;
+  });
+}
+
+test('encounter body at the C-5 call site', async () => {
+  const text = await venusViewText(A10, true);
+  assert.ok(text.includes(`3 solved cells hidden from these extremes: they arrive at or after the 2026-06-01 Venus encounter ${DASH}`), text);
+});
+
+test('encounter body at the C-6 call site', async () => {
+  const text = await venusViewText(A00, true);
+  assert.ok(text.includes(`No cell in this grid arrives before the 2026-06-01 Venus encounter; the filter hides all 4 cells, 4 of them solved ${DASH}`), text);
+});
+
+test('encounter body at the C-7 call site', async () => {
+  const text = await venusViewText(A10, false);
+  assert.ok(text.includes(`Showing 3 solved cells that arrive at or after the 2026-06-01 Venus encounter ${DASH}`), text);
+});
+
+test('encounter body at the C-13 call site, and at the C-5 call site beside it', async () => {
+  const cells = [unsolvedCell(gridParams.depStartJD, gridParams.tofMinDays), ...gridCells().slice(1)];
+  const text = await venusViewText(A10, true, cells);
+  assert.ok(text.includes(`No cell arriving before the 2026-06-01 Venus encounter has a solution ${DASH}`), text);
+  assert.ok(text.includes(`3 solved cells hidden from these extremes: they arrive at or after the 2026-06-01 Venus encounter ${DASH}`), text);
+});

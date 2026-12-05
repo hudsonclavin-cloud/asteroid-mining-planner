@@ -311,3 +311,50 @@ test('threshold note: "lowest supported C3" only while the filter is on and hide
     assert.doesNotMatch(text, /lowest supported C3 of/);
   }
 });
+
+// S20 Front C round 6 (audit F3): every call site names the boundary's own encounter body.
+// 391508's encounter is Venus, so a call site that passes 'Earth' cannot pass. Mutant
+// killed, one per site: that site's encounterBody argument replaced with 'Earth'.
+const VENUS_ENCOUNTER_JD = VENUS_TIER.encounter.jd;
+const VENUS_X = 'arrivals at or after the 2026-06-01 Venus encounter';
+
+const venusCell = (arrival) => ({ depJD: arrival - 300, tofDays: 300, status: 'ok', selectedBranch: 0, branches: [{ c3: 2 }] });
+const venusCells = () => [venusCell(VENUS_ENCOUNTER_JD - 10), venusCell(VENUS_ENCOUNTER_JD + 10)];
+const venusRowText = (m, result, hideUnsupported) =>
+  textOf(render(m, result, VENUS_TIER, { hideUnsupported, onToggle: () => {} }, '391508'));
+
+test('encounter body at the C-1 call site', async () => {
+  const m = await loadRenderers();
+  const text = venusRowText(m, okResult({ depJd: VENUS_ENCOUNTER_JD - 400, support: { hiddenWindowCount: 3 } }), true);
+  assert.ok(text.includes(`3 windows qualify without the filter, but each one's best transfer (departure date and flight time) is in no window that qualifies once ${VENUS_X} are excluded ${DASH}`), text);
+});
+
+test('encounter body at the C-2 call site', async () => {
+  const m = await loadRenderers();
+  const text = venusRowText(m, okResult({ best: false, support: { hiddenWindowCount: 2, noSupportedWindow: true, supportedLiveMin: null } }), true);
+  assert.ok(text.includes(`No window qualifies once ${VENUS_X} are excluded; 2 windows qualify without the filter ${DASH}`), text);
+});
+
+test('encounter body at the C-3 call site', async () => {
+  const m = await loadRenderers();
+  const text = venusRowText(m, okResult({ depJd: VENUS_ENCOUNTER_JD - 400, support: { hiddenWindowCount: 2, filterApplied: false } }), false);
+  assert.ok(text.includes(`With the filter on, 2 of these windows would have their best transfer (departure date and flight time) in no qualifying window, because ${VENUS_X} are excluded ${DASH}`), text);
+});
+
+test('encounter body at the C-4 call site', async () => {
+  const m = await loadRenderers();
+  const text = venusRowText(m, okResult({ depJd: VENUS_ENCOUNTER_JD - 400, cells: venusCells(), support: { supportedLiveMin: 3.5 } }), true);
+  assert.match(text, /lowest supported C3 3\.50 km²\/s² \(.+\); cells arriving at or after the 2026-06-01 Venus encounter are excluded/);
+});
+
+test('encounter body at the arrives-after note call site', async () => {
+  const m = await loadRenderers();
+  const text = venusRowText(m, okResult({ depJd: VENUS_ENCOUNTER_JD + 1, support: { filterApplied: false } }), false);
+  assert.ok(text.includes(", at or after the 2026-06-01 Venus encounter. Aster's orbit for 391508 is not supported from then on."), text);
+});
+
+test('encounter body at the qualified no-window call site', async () => {
+  const m = await loadRenderers();
+  const text = venusRowText(m, okResult({ best: false, cells: venusCells(), support: { supportedLiveMin: 60 } }), true);
+  assert.ok(text.includes('among cells arriving before the 2026-06-01 Venus encounter'), text);
+});
