@@ -1,3 +1,3 @@
-# S20_FRONT_C_FIX_ROUND6_2026-12-05 commit 4 (encounter body call sites)
+# S20_FRONT_C_FIX_ROUND6_2026-12-05 commit 5 (filter-state negatives)
+src/v2/app/compare/main.ts
 tests/v2-compare-filter-ui.test.mjs
-tests/v2-porkchop-filter-ui.test.mjs

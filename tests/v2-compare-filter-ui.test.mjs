@@ -96,7 +96,7 @@ const render = (m, result, tier, view, label = 'Apophis') =>
   m.renderOkRow(result, label, 'vehicle', false, () => {}, undefined, undefined, tier, false, 0, undefined, view);
 
 // Mutants killed: C-1 shown with the filter off; singular/plural swapped; control missing.
-test('filter on, one window hidden: C-1s with its "show it" control; three hidden: C-1 with "show them"', async () => {
+test('filter on, one window hidden: C-1s; three hidden: C-1; each ends in the "turn off the filter" control', async () => {
   const m = await loadRenderers();
   const toggle = () => {};
   const one = render(m, okResult({ support: { hiddenWindowCount: 1 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
@@ -195,7 +195,7 @@ test('filter off: C-3 beside the unchanged badge and sentence', async () => {
   const m = await loadRenderers();
   const unsupportedBest = okResult({ bestC3: 1, depJd: APOPHIS_ENCOUNTER_JD + 1, support: { hiddenWindowCount: 2, filterApplied: false } });
   const text = textOf(render(m, unsupportedBest, APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
-  assert.doesNotMatch(text, /hidden:/, 'C-1 belongs to the filter-on state only');
+  assert.doesNotMatch(text, /windows? qualif(?:y|ies) without the filter, but|No window qualifies once/, 'C-1 and C-2 belong to the filter-on state only');
   assert.match(text, /ARRIVES AT OR AFTER SUPPORTED DATE/);
   assert.match(text, /, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; ranking unchanged\./);
   assert.ok(text.includes(`With the filter on, 2 of these windows would have their best transfer (departure date and flight time) in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), text);
@@ -210,7 +210,7 @@ test('an L2 body renders no filter notice in either state', async () => {
   const m = await loadRenderers();
   for (const hideUnsupported of [true, false]) {
     const text = textOf(render(m, okResult({ support: { hiddenWindowCount: 0, filterApplied: false } }), FK3_TIER, { hideUnsupported, onToggle: () => {} }, '2020 FK3'));
-    assert.doesNotMatch(text, /hidden:|Showing |No window in this grid|lowest supported/);
+    assert.doesNotMatch(text, /windows? qualif(?:y|ies) without the filter, but|No window qualifies once|With the filter on|lowest supported/);
     assert.match(text, /global minimum/);
   }
 });
@@ -268,7 +268,7 @@ test('G-5 fix: a persistent filter toggle always exists for a body with a suppor
   // is null here, in EITHER filter state.
   const on = render(m, okResult({}), APOPHIS_TIER, { hideUnsupported: true, onToggle });
   const onText = textOf(on);
-  assert.doesNotMatch(onText, /hidden:|Showing |No window in this grid|arrives at or after/, 'no other notice renders in this scenario');
+  assert.doesNotMatch(onText, /windows? qualif(?:y|ies) without the filter, but|No window qualifies once|With the filter on|arrives at or after/, 'no other notice renders in this scenario');
   const showControl = buttonsIn(on).find((b) => textOf(b) === 'show unsupported windows');
   assert.ok(showControl, 'filter on: the persistent control reads "show unsupported windows"');
   showControl.props.onClick();
@@ -291,7 +291,7 @@ test('without a filter view the row renders exactly as before, with no notice', 
   const unsupportedBest = okResult({ bestC3: 1, depJd: APOPHIS_ENCOUNTER_JD + 1, support: { hiddenWindowCount: 4 } });
   const text = textOf(render(m, unsupportedBest, APOPHIS_TIER, undefined));
   assert.match(text, /ARRIVES AT OR AFTER SUPPORTED DATE/);
-  assert.doesNotMatch(text, /hidden:|Showing /);
+  assert.doesNotMatch(text, /windows? qualif(?:y|ies) without the filter, but|No window qualifies once|With the filter on/);
 });
 
 // S20 Front C round 6 (audit F2). Mutants killed: the threshold note reverted to "own floor"

@@ -957,7 +957,7 @@ function renderOkRow(
   // same idiom as the "show/hide porkchop" button above (always rendered, labeled by
   // current state, never a one-shot control that disappears). The notices below
   // (hiddenNotice/shownNotice/noSupportedNotice/allUnsupportedNotice) each carry their
-  // own "show it"/"hide it"/"turn off the filter" control, but EVERY one of them is
+  // own "turn off the filter"/"turn on the filter" control, but EVERY one of them is
   // conditional on this body's own hiddenWindowCount or noSupportedWindow/
   // allUnsupportedNoWindow state — a body with hiddenWindowCount === 0 renders NONE of
   // them in EITHER filter state (audit G-5), leaving no UI path back to "on" once a
