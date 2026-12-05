@@ -1,0 +1,49 @@
+{
+ "generatedUtc": "2026-12-05T08:44:22.820Z",
+ "node": "v26.7.0",
+ "model": "mean obliquity of date, IAU1980 polynomial, at Earth departure (dec_dep) / Earth arrival (dec_arr)",
+ "j2000": {
+  "within": 39,
+  "n": 400,
+  "maxAbs": 0.006181852402086463
+ },
+ "ofDate": {
+  "within": 396,
+  "n": 400,
+  "maxAbs": 0.0016547745751225307,
+  "misses": [
+   {
+    "des": "2018 DU",
+    "kind": "min_dur_traj",
+    "key": "dec_arr",
+    "launch": "2032-01-06",
+    "absErrDeg": 0.0016547745751225307,
+    "halfUnits": 3.3095491502450614
+   },
+   {
+    "des": "2018 DU",
+    "kind": "min_dv_traj",
+    "key": "dec_arr",
+    "launch": "2032-02-23",
+    "absErrDeg": 0.0010026224681780604,
+    "halfUnits": 2.005244936356121
+   },
+   {
+    "des": "2018 DU",
+    "kind": "min_dur_traj",
+    "key": "dec_dep",
+    "launch": "2032-01-06",
+    "absErrDeg": 0.0009080394820131232,
+    "halfUnits": 1.8160789640262465
+   },
+   {
+    "des": "2018 DU",
+    "kind": "min_dv_traj",
+    "key": "dec_dep",
+    "launch": "2032-02-23",
+    "absErrDeg": 0.0005133881146051067,
+    "halfUnits": 1.0267762292102134
+   }
+  ]
+ }
+}

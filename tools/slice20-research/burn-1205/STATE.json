@@ -1,0 +1,54 @@
+{
+  "run": "S20-RESEARCH-BURN-2026-12-05-A",
+  "startUtc": "2026-12-05T08:15:39Z",
+  "hardStopNewWorkUtc": "2026-12-05T16:30:39Z",
+  "endUtc": "2026-12-05T17:15:39Z",
+  "worktree": "C:/Users/hudso/aster-burn-1205",
+  "branch": "research/s20-burn-1205",
+  "baseHead": "1c51e93e45232affc0f7ad6ec76a2088c5fdc6cd",
+  "host": {
+    "node": "v26.7.0",
+    "chrome": "157.0.8103.80 (158.0.8127.108 staged)",
+    "python": "3.13.12 (python), 3.14.2 (py)",
+    "cpu": "Intel Core Ultra 7 255H, 16 logical",
+    "os": "Windows 11 Home 10.0.26200"
+  },
+  "phase0": {
+    "status": "done",
+    "verify": {
+      "filesDiscovered": 119,
+      "filesPassed": 119,
+      "filesFailed": 0,
+      "loadTimeout": 0,
+      "testsPassed": 405,
+      "testsFailed": 0,
+      "skippedSum": 1,
+      "wallClockS": 382.9
+    },
+    "porcelainAfterCi": "empty"
+  },
+  "currentWorkstream": "W2",
+  "step": "W1 complete; committing",
+  "completed": [
+    "phase0",
+    "W0",
+    "W1.control",
+    "W1"
+  ],
+  "partials": {
+    "w1": [
+      "w1/results.json",
+      "w1/w1-summary.json",
+      "w1/w1-trajectories.csv",
+      "w1/dec-obliquity-of-date.json"
+    ]
+  },
+  "updatedUtc": "2026-12-05T08:45:08.610Z",
+  "w1Headline": {
+    "controlPassed": true,
+    "bodies": 100,
+    "trajectories": 200,
+    "declinationConvention": "mean obliquity of date, 396/400",
+    "outlierBody": "2018 DU"
+  }
+}
