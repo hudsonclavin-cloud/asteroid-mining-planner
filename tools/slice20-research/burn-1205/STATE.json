@@ -27,15 +27,16 @@
     },
     "porcelainAfterCi": "empty"
   },
-  "currentWorkstream": "W4",
-  "step": "W2 done, W3 skipped (resolved in SLICE_20 9.2); starting W4",
+  "currentWorkstream": "W5",
+  "step": "W4 complete; starting W5 mutation",
   "completed": [
     "phase0",
     "W0",
     "W1.control",
     "W1",
     "W2",
-    "W3-skipped"
+    "W3-skipped",
+    "W4"
   ],
   "partials": {
     "w1": [
@@ -43,9 +44,13 @@
       "w1/w1-summary.json",
       "w1/w1-trajectories.csv",
       "w1/dec-obliquity-of-date.json"
+    ],
+    "w4": [
+      "w4/w4-summary.json",
+      "w4/w4-per-body.csv"
     ]
   },
-  "updatedUtc": "2026-12-05T08:47:21.246Z",
+  "updatedUtc": "2026-12-05T08:51:10.787Z",
   "w1Headline": {
     "controlPassed": true,
     "bodies": 100,
@@ -54,6 +59,22 @@
     "outlierBody": "2018 DU"
   },
   "commits": [
-    "45f6315 W0+W1"
-  ]
+    "45f6315 W0+W1",
+    "cb81004 W2+W3skip"
+  ],
+  "w4Headline": {
+    "n": 240,
+    "fraction": 0.4667,
+    "ci95": [
+      0.4042,
+      0.5292
+    ],
+    "medianGain": 0.3371,
+    "ci95Gain": [
+      0.1891,
+      0.4351
+    ],
+    "m1WinsDisagree": 0,
+    "maxAbsDiff": 1.73e-14
+  }
 }

@@ -22,6 +22,11 @@ export const ENTRIES = [
   'porkchop/propagation-guard.ts',
   'porkchop/entry-speed.ts',
   'porkchop/delta-v.ts',
+  'porkchop/compare-data.ts',
+  'porkchop/grid-compute.ts',
+  'porkchop/launch-vehicles.ts',
+  'core/interpolators/hermite.ts',
+  'boundary/horizons.ts',
 ];
 export const DATA = {
   catalog: 'tests/fixtures/v2/nea-catalog-slice9.json',
