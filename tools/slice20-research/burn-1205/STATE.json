@@ -28,7 +28,7 @@
     "porcelainAfterCi": "empty"
   },
   "currentWorkstream": "W5",
-  "step": "W4 complete; starting W5 mutation",
+  "step": "W5: LR3-operator pass relaunched 09:12Z after W5 coverage fix (query strings); text-blank pass (74) running in copy4/copy5 since 09:15Z",
   "completed": [
     "phase0",
     "W0",
@@ -50,7 +50,7 @@
       "w4/w4-per-body.csv"
     ]
   },
-  "updatedUtc": "2026-12-05T08:51:10.787Z",
+  "updatedUtc": "2026-12-05T09:35:11.249Z",
   "w1Headline": {
     "controlPassed": true,
     "bodies": 100,
@@ -60,7 +60,8 @@
   },
   "commits": [
     "45f6315 W0+W1",
-    "cb81004 W2+W3skip"
+    "cb81004 W2+W3skip",
+    "8817c27 W4"
   ],
   "w4Headline": {
     "n": 240,
@@ -76,5 +77,30 @@
     ],
     "m1WinsDisagree": 0,
     "maxAbsDiff": 1.73e-14
+  },
+  "w5": {
+    "clones": "%TEMP%/burn1205-mut/copy{,1,2,3} (remotes removed, detached 1c51e93)",
+    "runner": "w5/mutate-win.mjs (LR3 copy + Windows fixes)",
+    "baselinePass": "119/119",
+    "importersOfView": 13,
+    "executingView": 1,
+    "startedUtc": "2026-12-05T09:07:30Z",
+    "fixes": [
+      "W1 pathToFileURL prefix",
+      "W2 taskkill",
+      "W3 no detached",
+      "W4 shebang",
+      "W5 strip ?query from coverage URLs (LR3 defect: honesty test never tried)"
+    ],
+    "prepatchResults": "scratch lr3/v1-prepatch (kills kept, non-kills re-run)",
+    "progress": {
+      "records": 348,
+      "outcomes": {
+        "survived": 249,
+        "killed": 98,
+        "timeout": 1
+      },
+      "atUtc": "2026-12-05T09:35:11.248Z"
+    }
   }
 }
