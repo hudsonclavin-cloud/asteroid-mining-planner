@@ -717,3 +717,16 @@ test('the C-2 wording needs the filter on: a filter-off view shows neither the n
   assert.doesNotMatch(windowText, /No window qualifies once/);
   assert.equal(massText, `${DASH}no practical window`);
 });
+
+// S20 Front C round 7 (audit FIX 3): the method line is about the rows on screen, so it
+// carries the floor clause when ANY compared body has a solved cell the filter removes.
+// 99942 has such cells; 433 has none. Mutant killed: `some` changed to `every` in the
+// page's filterRemovesCells (the clause then vanishes for the mixed pair).
+test('mounted compare page: one body the filter trims and one it does not: the method line still carries the floor clause', async () => {
+  const m = await loadModules();
+  const page = await mountComparePage(m, '?bodies=99942,433', 'mixed');
+  assert.match(page.text(), /above this body's lowest supported C3 of /, 'setup: the filter trims 99942');
+  assert.match(page.text(), /above this body's own floor of /, 'setup: the filter trims nothing for 433');
+  assert.match(page.text(), FLOOR_CLAUSE);
+  render(null, page.document.app);
+});
