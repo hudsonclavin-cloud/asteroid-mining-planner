@@ -681,3 +681,81 @@ test('filter on, no cell arrives before the encounter: no extreme label and no n
     await flushEffects();
   });
 });
+
+// S20 Front C round 7 (audit FIX 1 and part of FIX 2): the caption under the heatmap says
+// what the canvas shows. The curve is drawn only when the boundary is inside the TOF range
+// in two or more consecutive departure columns (the grid here has two columns, 1 day apart,
+// and TOF 200..300 d). The boundary is a Venus one, so a hard-coded "Earth" cannot pass.
+const CAPTION_TAIL = 'computed from an orbit that encounter invalidates. Colour is still C3.';
+const CURVE_CAPTION = `Dashed curve: arrival on the 2026-06-01 Venus encounter. Darkened cells arrive at or after it ${DASH} ${CAPTION_TAIL}`;
+const DARKENED_CAPTION = `Darkened cells arrive at or after the 2026-06-01 Venus encounter ${DASH} ${CAPTION_TAIL}`;
+const NO_CELL_CAPTION = 'No cell in this grid arrives at or after the 2026-06-01 Venus encounter.';
+const CURVE_AT = A10 + 50; // flight time 251 d and 250 d: inside the range in both columns
+const ONE_COLUMN_AT = A11; // 301 d (outside) and 300 d (inside): one column, no stroke
+const NO_LATE_CELL_AT = A11 + 1; // outside in both columns, and no cell arrives that late
+
+/** Mounts the view with a recording 2D context; returns the text and the strokes of the dashed curve. */
+async function captionAndCurve(encounterJd) {
+  const { PorkchopView } = await loadPorkchopView();
+  return withFakeDom(async (document) => {
+    const original = FakeElement.prototype.getContext;
+    const curve = { moveTo: 0, lineTo: 0 };
+    FakeElement.prototype.getContext = function recordingContext(kind) {
+      const context = original.call(this, kind);
+      if (context === null) return null;
+      let dash = '';
+      const saved = [];
+      context.save = () => { saved.push(dash); };
+      context.restore = () => { dash = saved.pop() ?? ''; };
+      context.setLineDash = (pattern) => { dash = pattern.join(','); };
+      context.moveTo = () => { if (dash === '5,4') curve.moveTo += 1; };
+      context.lineTo = () => { if (dash === '5,4') curve.lineTo += 1; };
+      return context;
+    };
+    try {
+      const { mount } = await mountView(PorkchopView, document, { supportBoundary: venusAt(encounterJd) });
+      const text = mount.textContent;
+      render(null, mount);
+      await flushEffects();
+      return { text, curve };
+    } finally {
+      FakeElement.prototype.getContext = original;
+    }
+  });
+}
+
+// Mutants killed: the caption's "after" reverted to "at or after" wording; the body hard-coded.
+test('caption, curve drawn: the dashed-curve sentence, naming the encounter body from the boundary', async () => {
+  const { text, curve } = await captionAndCurve(CURVE_AT);
+  assert.ok(text.includes(CURVE_CAPTION), text);
+  assert.deepEqual(curve, { moveTo: 1, lineTo: 1 }, 'the canvas draws one two-point stroke');
+});
+
+// Mutants killed: "Dashed curve" shown with no curve; the caption's curve test disagreeing
+// with the canvas (one in-range column counted as a curve); "after" for "at or after"; "Earth".
+test('caption, no curve but darkened cells: says so, and does not name a curve', async () => {
+  for (const encounterJd of [ONE_COLUMN_AT, A00]) {
+    const { text, curve } = await captionAndCurve(encounterJd);
+    assert.ok(text.includes(DARKENED_CAPTION), text);
+    assert.doesNotMatch(text, /Dashed curve/);
+    assert.deepEqual(curve, { moveTo: 0, lineTo: 0 }, 'the canvas draws no stroke');
+  }
+});
+
+// Mutants killed: "Dashed curve" or "Darkened cells" shown when nothing is darkened; "Earth".
+test('caption, no curve and nothing darkened: no cell arrives at or after the encounter', async () => {
+  const { text, curve } = await captionAndCurve(NO_LATE_CELL_AT);
+  assert.ok(text.includes(NO_CELL_CAPTION), text);
+  assert.doesNotMatch(text, /Dashed curve|Darkened cells/);
+  assert.deepEqual(curve, { moveTo: 0, lineTo: 0 });
+});
+
+test('no boundary: no caption at all', async () => {
+  const { PorkchopView } = await loadPorkchopView();
+  await withFakeDom(async (document) => {
+    const { mount } = await mountView(PorkchopView, document, {});
+    assert.doesNotMatch(mount.textContent, /Dashed curve|Darkened cells|No cell in this grid arrives/);
+    render(null, mount);
+    await flushEffects();
+  });
+});

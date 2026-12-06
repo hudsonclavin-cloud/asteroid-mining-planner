@@ -36,7 +36,8 @@ import {
 } from './supported-filter-copy.js';
 import { filterCellsForReadouts } from './supported-filter.js';
 import {
-  boundaryTofDaysAtDeparture,
+  boundaryCaptionKind,
+  boundaryCurveRuns,
   isArrivalAfterEncounter,
   unsupportedCellMessage,
   type SupportBoundary,
@@ -725,6 +726,22 @@ export function PorkchopView(props: PorkchopViewProps) {
           : { kind: 'no-solvable-cells' as const, okCount: 0 as const },
     [readoutCells, propagation],
   );
+  // The caption under the heatmap says what the canvas shows: a dashed curve, darkened
+  // cells only, or neither. The curve test is the canvas's own (boundaryCurveRuns).
+  const boundaryCaption = useMemo(() => {
+    const boundary = props.supportBoundary;
+    if (boundary === undefined || cells === null) {
+      return null;
+    }
+    const kind = boundaryCaptionKind(cells, props.gridParams, boundary);
+    const encounter = `${boundary.encounterDateLabel} ${boundary.encounterBody} encounter`;
+    return kind === 'curve'
+      ? `Dashed curve: arrival on the ${encounter}. ` +
+          'Darkened cells arrive at or after it — computed from an orbit that encounter invalidates. Colour is still C3.'
+      : kind === 'darkened'
+        ? `Darkened cells arrive at or after the ${encounter} — computed from an orbit that encounter invalidates. Colour is still C3.`
+        : `No cell in this grid arrives at or after the ${encounter}.`;
+  }, [cells, props.gridParams, props.supportBoundary]);
   const contourSegments = useMemo(
     () => (cells === null ? [] : buildContourSegments(cells, props.gridParams, C3_CONTOUR_LEVELS, getSelectedBranchC3)),
     [cells, props.gridParams],
@@ -886,31 +903,21 @@ export function PorkchopView(props: PorkchopViewProps) {
       }
       context.restore();
 
-      const tofCellDays =
-        props.gridParams.nTof > 1
-          ? (props.gridParams.tofMaxDays - props.gridParams.tofMinDays) / (props.gridParams.nTof - 1)
-          : 1;
       context.save();
       context.lineWidth = 1.5;
       context.lineCap = 'round';
       context.setLineDash([5, 4]);
       context.strokeStyle = 'rgba(255,255,255,0.95)';
       context.beginPath();
-      let started = false;
-      for (let depIndex = 0; depIndex < props.gridParams.nDep; depIndex += 1) {
-        const column = cells[depIndex * props.gridParams.nTof];
-        const tofIndex = (boundaryTofDaysAtDeparture(column.depJD, boundary) - props.gridParams.tofMinDays) / tofCellDays;
-        if (tofIndex < 0 || tofIndex > props.gridParams.nTof - 1) {
-          started = false;
-          continue;
-        }
-        const { x, y } = getDisplayCoordinatesForGridPoint(depIndex, tofIndex, props.gridParams);
-        if (started) {
-          context.lineTo(x, y);
-        } else {
-          context.moveTo(x, y);
-          started = true;
-        }
+      for (const run of boundaryCurveRuns(cells, props.gridParams, boundary)) {
+        run.forEach((point, index) => {
+          const { x, y } = getDisplayCoordinatesForGridPoint(point.depIndex, point.tofIndex, props.gridParams);
+          if (index === 0) {
+            context.moveTo(x, y);
+          } else {
+            context.lineTo(x, y);
+          }
+        });
       }
       context.stroke();
       context.restore();
@@ -1453,13 +1460,8 @@ export function PorkchopView(props: PorkchopViewProps) {
                     )
                   : null,
               ),
-              props.supportBoundary !== undefined
-                ? h(
-                    'div',
-                    { style: 'font-size:12px;line-height:1.5;color:#fbbf24;' },
-                    `Dashed curve: arrival on the ${props.supportBoundary.encounterDateLabel} ${props.supportBoundary.encounterBody} encounter. ` +
-                      'Darkened cells arrive at or after it — computed from an orbit that encounter invalidates. Colour is still C3.',
-                  )
+              boundaryCaption !== null
+                ? h('div', { style: 'font-size:12px;line-height:1.5;color:#fbbf24;' }, boundaryCaption)
                 : null,
               h(
                 'div',

@@ -63,6 +63,68 @@ export function unsupportedCellMessage(boundary: SupportBoundary): string {
   );
 }
 
+export interface BoundaryCurvePoint {
+  readonly depIndex: number;
+  /** Fractional TOF index, 0 at the grid's shortest flight time. */
+  readonly tofIndex: number;
+}
+
+/** The grid facts the curve and the caption read. */
+export interface BoundaryGridParams {
+  readonly nDep: number;
+  readonly nTof: number;
+  readonly tofMinDays: number;
+  readonly tofMaxDays: number;
+}
+
+/**
+ * The stretches of the dashed boundary curve that leave a stroke: runs of two or more
+ * consecutive departure columns in which the boundary's flight time is inside the grid's
+ * TOF range. A single in-range column draws nothing, so it is not a run. `cells` are in
+ * grid-compute layout (departure-major, nTof cells per column). The canvas draws these
+ * runs and the caption asks whether there are any, so the two cannot disagree.
+ */
+export function boundaryCurveRuns(
+  cells: readonly ArrivalCell[],
+  grid: BoundaryGridParams,
+  boundary: SupportBoundary,
+): readonly (readonly BoundaryCurvePoint[])[] {
+  const tofCellDays = grid.nTof > 1 ? (grid.tofMaxDays - grid.tofMinDays) / (grid.nTof - 1) : 1;
+  const runs: BoundaryCurvePoint[][] = [];
+  let run: BoundaryCurvePoint[] = [];
+  const close = (): void => {
+    if (run.length >= 2) {
+      runs.push(run);
+    }
+    run = [];
+  };
+  for (let depIndex = 0; depIndex < grid.nDep; depIndex += 1) {
+    const column = cells[depIndex * grid.nTof];
+    const tofIndex = (boundaryTofDaysAtDeparture(column.depJD, boundary) - grid.tofMinDays) / tofCellDays;
+    if (tofIndex < 0 || tofIndex > grid.nTof - 1) {
+      close();
+      continue;
+    }
+    run.push({ depIndex, tofIndex });
+  }
+  close();
+  return runs;
+}
+
+export type BoundaryCaptionKind = 'curve' | 'darkened' | 'none';
+
+/** What the heatmap shows for this boundary: a drawn curve, darkened cells only, or neither. */
+export function boundaryCaptionKind(
+  cells: readonly ArrivalCell[],
+  grid: BoundaryGridParams,
+  boundary: SupportBoundary,
+): BoundaryCaptionKind {
+  if (boundaryCurveRuns(cells, grid, boundary).length > 0) {
+    return 'curve';
+  }
+  return cells.some((cell) => isArrivalAfterEncounter(cell, boundary)) ? 'darkened' : 'none';
+}
+
 export interface SupportPartition {
   readonly supported: number;
   readonly unsupported: number;
