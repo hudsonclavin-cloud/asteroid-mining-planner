@@ -155,6 +155,6 @@ test('the unsupported-cell sentence is verbatim', async () => {
   const { boundary } = await loadModules();
   assert.equal(
     boundary.unsupportedCellMessage({ encounterJd: 0, encounterDateLabel: '2029-04-13', encounterBody: 'Earth' }),
-    "Arrival is after this object's 2029-04-13 encounter. This cell is computed from an orbit that encounter invalidates.",
+    "Arrival is at or after this object's 2029-04-13 encounter. This cell is computed from an orbit that encounter invalidates.",
   );
 });

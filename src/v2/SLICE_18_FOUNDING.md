@@ -381,3 +381,7 @@ The tier-count text above predates `b25acdc` (2026-10-14), which corrected seven
 ### D2 — GM_SUN provenance correction (2026-11-13; audit A4-F09/B2-F04)
 
 The historical OQ-18-5 wording says the numeric value is a DE430 value. The value `1.32712440018e20` is the DE405-era figure; the numeric constant is unchanged, and the core comment carries the additive correction. The old OQ wording remains as history.
+
+### D4 — DEC-18-7 and a default-on filter (2026-12-01; ruled by Hudson 2026-11-04 as OQ-20-10, SLICE_20 §9.1)
+
+DEC-18-7 says that unsupported cells are "de-emphasized, never suppressed". Slice 20's DEC-20-6 adds a supported-windows filter that is on by default on compare and on the porkchop page's ranked readouts. Hudson ruled that a one-click, user-reversible filter which always shows how many windows or cells it hides satisfies "never suppressed". The porkchop heatmap keeps this DEC's darkened region and dashed boundary unchanged (SLICE_20 §9.11 item 5). This entry is additive and amends no text above it.

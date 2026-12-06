@@ -30,12 +30,12 @@ export function selectReturnBranch(
   return selectedIndex;
 }
 
-/** Return support is a flag at asteroid departure, never a refusal (DEC-20-5/6). */
-export function isReturnDepartureUnsupported(
+/** True when the asteroid departure is at or after the encounter (same edge as outbound isArrivalAfterEncounter); null when there is no boundary. A flag, never a refusal (DEC-20-5/6). */
+export function isReturnDepartureAfterSupport(
   departureJd: number,
   boundary: SupportBoundary | undefined,
 ): boolean | null {
-  return boundary === undefined ? null : departureJd > boundary.encounterJd;
+  return boundary === undefined ? null : departureJd >= boundary.encounterJd;
 }
 
 /** Paired return window for one outbound arrival. S_max is a screening choice, not a sourced value. */

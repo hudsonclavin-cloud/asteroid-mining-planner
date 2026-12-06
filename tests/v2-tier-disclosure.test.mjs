@@ -47,7 +47,7 @@ const VERBATIM = {
   // by the appended sentence (ratified 2026-09-21).
   '99942':
     'Screening for this object is supported through 2028-09-12. A close approach to Earth on that date changes ' +
-    'its orbit by an estimated 2.6 m/s. Arrivals after it are computed from an orbit the encounter invalidates. ' +
+    'its orbit by an estimated 2.6 m/s. Arrivals at or after it are computed from an orbit the encounter invalidates. ' +
     'The largest perturbation in the window is a close approach to Earth on 2029-04-13, changing its orbit by an ' +
     'estimated 2,776 m/s.',
   '3552':
@@ -295,4 +295,12 @@ test('short labels never expose a slug', async () => {
   }
   assert.equal(disclosure.shortTierLabel(records['99942']), 'supported through 2028-09-12');
   assert.equal(records['99942'].maxDriftEncounter.cd, '2029-Apr-13 21:46', 'the 2029 flyby is still traceable in the record');
+});
+
+// S20 Front C round 7 (audit FIX 2, rest): the legend states the boundary rule the filter
+// applies. Mutant killed: the L1 title reverted to "arrivals after it are computed".
+test('legend L1 title: arrivals at or after the encounter are computed from an orbit it invalidates', async () => {
+  const { disclosure } = await loadModules();
+  const title = disclosure.TIER_LEGEND.find((entry) => entry.key === 'L1').title;
+  assert.ok(title.includes('arrivals at or after it are computed'), title);
 });

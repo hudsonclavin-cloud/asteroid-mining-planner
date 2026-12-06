@@ -23,7 +23,21 @@ import { computeDualFamilyGrids, type DualFamilyGrids } from './dual-m-compute.j
 import { compositeGrids, gridExtremes } from './composite-grid.js';
 import { assessPropagation } from './propagation-guard.js';
 import {
-  boundaryTofDaysAtDeparture,
+  hiddenCellsNotice,
+  highestSupportedExtremeLabel,
+  lowestSupportedExtremeLabel,
+  noSupportedCellNotice,
+  noPreDateSolutionNotice,
+  shownUnsupportedCellsNotice,
+  supportedExtremesFactsSentence,
+  THROUGH_SUN_REFUSAL_COPY,
+  THROUGH_SUN_STATUS_TOKEN,
+  type FilterNotice,
+} from './supported-filter-copy.js';
+import { filterCellsForReadouts } from './supported-filter.js';
+import {
+  boundaryCaptionKind,
+  boundaryCurveRuns,
   isArrivalAfterEncounter,
   unsupportedCellMessage,
   type SupportBoundary,
@@ -169,6 +183,17 @@ export interface PorkchopViewProps {
    * boundary is drawn. Undefined (every other surface) changes nothing.
    */
   readonly supportBoundary?: SupportBoundary | undefined;
+  /**
+   * DEC-20-6 / SLICE_20 SS9.11 item 5: with a support boundary, true removes the
+   * cells that arrive at or after the encounter from the RANKED readouts (the grid
+   * extremes, the global-minimum readout). The heatmap keeps DEC-18-7's darkened
+   * region and dashed boundary either way. The page owns this state (default ON,
+   * `unsupported=show` turns it off); undefined behaves as false, so every other
+   * surface is unchanged.
+   */
+  readonly hideUnsupported?: boolean | undefined;
+  /** Called by the notice's control with the NEW state; the page owns the URL and the state. */
+  readonly onHideUnsupportedChange?: ((hideUnsupported: boolean) => void) | undefined;
   /**
    * S18 Item 7 — DEC-5's OVERLAY ruling: M=0 heatmap by default with a small
    * toggle that adds the M=1 family as a contour layer (not a second heatmap).
@@ -686,15 +711,37 @@ export function PorkchopView(props: PorkchopViewProps) {
   // for good. The readout must still reach a terminal state — reuse the existing
   // "no solvable cells" variant rather than sitting on "Computing…" forever.
   const propagation = useMemo(() => assessPropagation(props.bodyElements), [props.bodyElements]);
+  // DEC-20-6: the ranked readouts are computed from the cells the filter leaves.
+  const readoutFilter = useMemo(
+    () => (cells === null ? null : filterCellsForReadouts(cells, props.supportBoundary, props.hideUnsupported === true)),
+    [cells, props.supportBoundary, props.hideUnsupported],
+  );
+  const readoutCells = readoutFilter === null ? null : readoutFilter.cells;
   const extremes = useMemo(
     () =>
-      cells !== null
-        ? gridExtremes(cells)
+      readoutCells !== null
+        ? gridExtremes(readoutCells)
         : propagation.propagatable
           ? null
           : { kind: 'no-solvable-cells' as const, okCount: 0 as const },
-    [cells, propagation],
+    [readoutCells, propagation],
   );
+  // The caption under the heatmap says what the canvas shows: a dashed curve, darkened
+  // cells only, or neither. The curve test is the canvas's own (boundaryCurveRuns).
+  const boundaryCaption = useMemo(() => {
+    const boundary = props.supportBoundary;
+    if (boundary === undefined || cells === null) {
+      return null;
+    }
+    const kind = boundaryCaptionKind(cells, props.gridParams, boundary);
+    const encounter = `${boundary.encounterDateLabel} ${boundary.encounterBody} encounter`;
+    return kind === 'curve'
+      ? `Dashed curve: arrival on the ${encounter}. ` +
+          'Darkened cells arrive at or after it — computed from an orbit that encounter invalidates. Colour is still C3.'
+      : kind === 'darkened'
+        ? `Darkened cells arrive at or after the ${encounter} — computed from an orbit that encounter invalidates. Colour is still C3.`
+        : `No cell in this grid arrives at or after the ${encounter}.`;
+  }, [cells, props.gridParams, props.supportBoundary]);
   const contourSegments = useMemo(
     () => (cells === null ? [] : buildContourSegments(cells, props.gridParams, C3_CONTOUR_LEVELS, getSelectedBranchC3)),
     [cells, props.gridParams],
@@ -856,31 +903,21 @@ export function PorkchopView(props: PorkchopViewProps) {
       }
       context.restore();
 
-      const tofCellDays =
-        props.gridParams.nTof > 1
-          ? (props.gridParams.tofMaxDays - props.gridParams.tofMinDays) / (props.gridParams.nTof - 1)
-          : 1;
       context.save();
       context.lineWidth = 1.5;
       context.lineCap = 'round';
       context.setLineDash([5, 4]);
       context.strokeStyle = 'rgba(255,255,255,0.95)';
       context.beginPath();
-      let started = false;
-      for (let depIndex = 0; depIndex < props.gridParams.nDep; depIndex += 1) {
-        const column = cells[depIndex * props.gridParams.nTof];
-        const tofIndex = (boundaryTofDaysAtDeparture(column.depJD, boundary) - props.gridParams.tofMinDays) / tofCellDays;
-        if (tofIndex < 0 || tofIndex > props.gridParams.nTof - 1) {
-          started = false;
-          continue;
-        }
-        const { x, y } = getDisplayCoordinatesForGridPoint(depIndex, tofIndex, props.gridParams);
-        if (started) {
-          context.lineTo(x, y);
-        } else {
-          context.moveTo(x, y);
-          started = true;
-        }
+      for (const run of boundaryCurveRuns(cells, props.gridParams, boundary)) {
+        run.forEach((point, index) => {
+          const { x, y } = getDisplayCoordinatesForGridPoint(point.depIndex, point.tofIndex, props.gridParams);
+          if (index === 0) {
+            context.moveTo(x, y);
+          } else {
+            context.lineTo(x, y);
+          }
+        });
       }
       context.stroke();
       context.restore();
@@ -1078,13 +1115,92 @@ export function PorkchopView(props: PorkchopViewProps) {
     [hoverCell, launchSite],
   );
   const globalMinimumCell = useMemo(
-    () => (cells === null ? null : findGlobalMinimumCell(cells)),
-    [cells],
+    () => (readoutCells === null ? null : findGlobalMinimumCell(readoutCells)),
+    [readoutCells],
   );
   const globalMinimumReadout = useMemo(
     () => (globalMinimumCell === null ? null : buildPinnedReadout(globalMinimumCell, launchSite)),
     [globalMinimumCell, launchSite],
   );
+  // C-5..C-7, C-13: the notices under the Grid extremes heading, for a body with a
+  // support boundary. H-1 fix (S20_FRONT_C_FIX_ROUND3_2026-12-04): noPreDateSolution
+  // (C-13) and the hidden-solvable-cell count (C-5) are two INDEPENDENT populations —
+  // cells that never solved before the boundary vs. cells the filter masked — that
+  // happen to share this one computed block. The old single-FilterNotice return let
+  // the C-13 branch short-circuit before the `hidden >= 1` check below it, silently
+  // dropping the hidden-count disclosure whenever both conditions held simultaneously
+  // (re-derived case: body 1620, M=1 — 4 pre-date cells, 0 solved, AND 15,930 solvable
+  // cells arriving at/after the boundary). Both notices render together when both
+  // conditions hold, same array-of-notices composition app/compare/main.ts already
+  // uses for its own multiple independent notices (hiddenNotice/shownNotice/
+  // noSupportedNotice/allUnsupportedNotice).
+  const readoutNotices: readonly FilterNotice[] = (() => {
+    const boundary = props.supportBoundary;
+    if (readoutFilter === null || boundary === undefined) {
+      return [];
+    }
+    const hidden = readoutFilter.hiddenSolvableCellCount;
+    if (props.hideUnsupported === true) {
+      // G-2 fix (S20_FRONT_C_FIX_ROUND2_2026-12-03): noSupportedCell used to conflate
+      // two different claims under one boolean. noPreDateCell is the literal C-6 case
+      // ("no cell in this grid arrives before {date}"); noPreDateSolution is cells DO
+      // arrive before the date, none of them solved — a different sentence (C-13).
+      if (readoutFilter.noPreDateCell) {
+        // C-6's own sentence already carries both counts (every cell removed, and how
+        // many of those solved), so a separate C-5 line would just repeat it.
+        const removed = (cells?.length ?? 0) - readoutFilter.cells.length;
+        return [noSupportedCellNotice(removed, hidden, boundary.encounterDateLabel, boundary.encounterBody)];
+      }
+      if (readoutFilter.noPreDateSolution) {
+        // H-1 fix: C-13 (no pre-date cell solved) and C-5 (cells the filter masked)
+        // are independent — a body can have both at once. Render both.
+        const noSolution = noPreDateSolutionNotice(boundary.encounterDateLabel, boundary.encounterBody);
+        return hidden >= 1
+          ? [noSolution, hiddenCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody)]
+          : [noSolution];
+      }
+      return hidden >= 1 ? [hiddenCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody)] : [];
+    }
+    return hidden >= 1 ? [shownUnsupportedCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody)] : [];
+  })();
+  const readoutNoticeNode =
+    readoutNotices.length === 0
+      ? null
+      : readoutNotices.map((notice, index) =>
+          h(
+            'div',
+            { key: index, style: 'font-size:12px;line-height:1.5;margin-bottom:10px;color:#cbd5e1;' },
+            notice.text,
+            props.onHideUnsupportedChange === undefined
+              ? notice.control
+              : h(
+                  'button',
+                  {
+                    type: 'button',
+                    style: 'display:inline;margin:0 0 0 2px;padding:0;border:0;background:transparent;color:#7dd3fc;font:inherit;text-decoration:underline;cursor:pointer;',
+                    onClick: () => props.onHideUnsupportedChange?.(props.hideUnsupported !== true),
+                  },
+                  notice.control,
+                ),
+          ),
+        );
+  // "In this grid" stops being true once the filter takes a solved cell out of the extremes
+  // (they are still drawn on the heatmap, darkened). With no hidden cell solved it holds.
+  const extremesBoundary =
+    props.hideUnsupported === true && readoutFilter !== null && readoutFilter.hiddenSolvableCellCount >= 1
+      ? props.supportBoundary
+      : undefined;
+  const extremesWording = extremesBoundary === undefined
+    ? {
+        facts: 'Facts about the displayed grid.',
+        lowest: 'Lowest departure C3 in this grid',
+        highest: 'Highest departure C3 in this grid',
+      }
+    : {
+        facts: supportedExtremesFactsSentence(extremesBoundary.encounterDateLabel, extremesBoundary.encounterBody),
+        lowest: lowestSupportedExtremeLabel(extremesBoundary.encounterDateLabel, extremesBoundary.encounterBody),
+        highest: highestSupportedExtremeLabel(extremesBoundary.encounterDateLabel, extremesBoundary.encounterBody),
+      };
   const depEndLabel = formatJdTdb(props.gridParams.depEndJD);
   const depStartLabel = formatJdTdb(props.gridParams.depStartJD);
   const tofMinLabel = `${formatNumber(props.gridParams.tofMinDays, 1)} d`;
@@ -1344,13 +1460,8 @@ export function PorkchopView(props: PorkchopViewProps) {
                     )
                   : null,
               ),
-              props.supportBoundary !== undefined
-                ? h(
-                    'div',
-                    { style: 'font-size:12px;line-height:1.5;color:#fbbf24;' },
-                    `Dashed curve: arrival on the ${props.supportBoundary.encounterDateLabel} ${props.supportBoundary.encounterBody} encounter. ` +
-                      'Darkened cells arrive after it — computed from an orbit that encounter invalidates. Colour is still C3.',
-                  )
+              boundaryCaption !== null
+                ? h('div', { style: 'font-size:12px;line-height:1.5;color:#fbbf24;' }, boundaryCaption)
                 : null,
               h(
                 'div',
@@ -1409,18 +1520,21 @@ export function PorkchopView(props: PorkchopViewProps) {
           h(
             'div',
             { style: 'font-size:12px;opacity:0.8;line-height:1.5;margin-bottom:10px;' },
-            'Facts about the displayed grid. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.',
+            `${extremesWording.facts} Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.`,
           ),
+          readoutNoticeNode,
           extremes === null
             ? h('div', { style: 'font-size:13px;opacity:0.75;' }, 'Computing…')
             : extremes.kind === 'no-solvable-cells'
-              ? h('div', { style: 'font-size:13px;opacity:0.75;' }, 'No solvable cells in this grid.')
+              ? readoutFilter?.noPreDateCell === true || readoutFilter?.noPreDateSolution === true
+                ? null // C-6 or C-13 above already says why; "No solvable cells" would contradict it
+                : h('div', { style: 'font-size:13px;opacity:0.75;' }, 'No solvable cells in this grid.')
               : h(
                   'div',
                   { style: 'display:flex;flex-direction:column;gap:8px;' },
                   ...([
-                    ['Lowest departure C3 in this grid', extremes.minimum],
-                    ['Highest departure C3 in this grid', extremes.maximum],
+                    [extremesWording.lowest, extremes.minimum],
+                    [extremesWording.highest, extremes.maximum],
                   ] as const).map(([label, entry]) =>
                     h(
                       'button',
@@ -1437,7 +1551,7 @@ export function PorkchopView(props: PorkchopViewProps) {
                           ? nearZeroC3HiddenNotice(nearZeroC3HiddenCount)
                           : `${formatNumber(entry.c3, 6)} km²/s² (${formatJdC3GridLabel(props.gridParams)}) · ${c3FamilyLabel} · Departure ${formatJdTdb(entry.cell.depJD)} · TOF ${formatNumber(entry.cell.tofDays, 3)} d` +
                             (props.supportBoundary !== undefined && isArrivalAfterEncounter(entry.cell, props.supportBoundary)
-                              ? ` · arrives after the ${props.supportBoundary.encounterDateLabel} encounter (unsupported region)`
+                              ? ` · arrives at or after the ${props.supportBoundary.encounterDateLabel} encounter (unsupported region)`
                               : ''),
                         NearZeroC3Badge({ flagged: isNearZeroC3Degenerate(entry.c3) && !hideNearZeroC3 }),
                       ),
@@ -1457,6 +1571,9 @@ export function PorkchopView(props: PorkchopViewProps) {
             { style: 'display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:13px;line-height:1.5;' },
             h('span', null, 'Solver status'),
             h('span', null, pinnedReadout.status),
+            ...(pinnedReadout.status === THROUGH_SUN_STATUS_TOKEN
+              ? [h('span', null, ''), h('span', null, THROUGH_SUN_REFUSAL_COPY)]
+              : []),
             h('span', null, 'Departure'),
             h('span', null, formatJdTdb(pinnedReadout.depJD)),
             h('span', null, 'Arrival'),
