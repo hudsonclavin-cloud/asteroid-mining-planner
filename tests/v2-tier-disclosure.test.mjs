@@ -296,3 +296,11 @@ test('short labels never expose a slug', async () => {
   assert.equal(disclosure.shortTierLabel(records['99942']), 'supported through 2028-09-12');
   assert.equal(records['99942'].maxDriftEncounter.cd, '2029-Apr-13 21:46', 'the 2029 flyby is still traceable in the record');
 });
+
+// S20 Front C round 7 (audit FIX 2, rest): the legend states the boundary rule the filter
+// applies. Mutant killed: the L1 title reverted to "arrivals after it are computed".
+test('legend L1 title: arrivals at or after the encounter are computed from an orbit it invalidates', async () => {
+  const { disclosure } = await loadModules();
+  const title = disclosure.TIER_LEGEND.find((entry) => entry.key === 'L1').title;
+  assert.ok(title.includes('arrivals at or after it are computed'), title);
+});
