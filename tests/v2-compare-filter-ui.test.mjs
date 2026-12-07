@@ -85,7 +85,7 @@ function okResult({ bestC3 = 4, depJd = 2461300.5, best = true, support = {}, ce
       deltaKm2S2: 5, absoluteKm2S2: 25, dvBudgetMps: 1200, nDep: 731, nTof: 100, depCellDays: 7,
     },
     support: {
-      boundary: undefined, filterApplied: true, hiddenWindowCount: 0, noSupportedWindow: false,
+      boundary: undefined, filterApplied: true, hiddenWindowCount: 0, unfilteredPracticalWindowCount: 0, noSupportedWindow: false,
       allUnsupportedNoWindow: false,
       supportedLiveMin: best ? bestC3 : null, unfilteredLiveMin: 1, ...support,
     },
@@ -99,15 +99,15 @@ const render = (m, result, tier, view, label = 'Apophis') =>
 test('filter on, one window hidden: C-1s; three hidden: C-1; each ends in the "turn off the filter" control', async () => {
   const m = await loadRenderers();
   const toggle = () => {};
-  const one = render(m, okResult({ support: { hiddenWindowCount: 1 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  // C-1, Round 6 wording (S20_FRONT_C_FIX_ROUND6_2026-12-05).
-  assert.ok(textOf(one).includes(`1 window qualifies without the filter, but its best transfer (departure date and flight time) is in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(one));
+  const one = render(m, okResult({ support: { hiddenWindowCount: 1, unfilteredPracticalWindowCount: 3 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
+  // C-1, names its total (S20-FRONT-C-TAIL-2026-12-06-A).
+  assert.ok(textOf(one).includes(`1 of the 3 windows that qualify without the filter has its best transfer (departure date and flight time) in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(one));
   assert.doesNotMatch(textOf(one), /ARRIVES AT OR AFTER SUPPORTED DATE/, 'the filter-on best window is supported, so no badge');
   assert.doesNotMatch(textOf(one), /With the filter on/);
-  const three = render(m, okResult({ support: { hiddenWindowCount: 3 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.ok(textOf(three).includes(`3 windows qualify without the filter, but each one's best transfer (departure date and flight time) is in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(three));
+  const three = render(m, okResult({ support: { hiddenWindowCount: 3, unfilteredPracticalWindowCount: 5 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
+  assert.ok(textOf(three).includes(`3 of the 5 windows that qualify without the filter have their best transfer (departure date and flight time) in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn off the filter`), textOf(three));
   const none = render(m, okResult({ support: { hiddenWindowCount: 0 } }), APOPHIS_TIER, { hideUnsupported: true, onToggle: toggle });
-  assert.doesNotMatch(textOf(none), /without the filter, but (each one's|its) best transfer/, 'nothing hidden, no notice');
+  assert.doesNotMatch(textOf(none), /windows? that qualif(y|ies) without the filter (has|have) (its|their) best transfer/, 'nothing hidden, no notice');
 });
 
 // Mutant killed: an empty cell, or the usual no-practical-window copy, when no window is supported.
@@ -195,7 +195,7 @@ test('filter off: C-3 beside the unchanged badge and sentence', async () => {
   const m = await loadRenderers();
   const unsupportedBest = okResult({ bestC3: 1, depJd: APOPHIS_ENCOUNTER_JD + 1, support: { hiddenWindowCount: 2, filterApplied: false } });
   const text = textOf(render(m, unsupportedBest, APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
-  assert.doesNotMatch(text, /windows? qualif(?:y|ies) without the filter, but|No window qualifies once/, 'C-1 and C-2 belong to the filter-on state only');
+  assert.doesNotMatch(text, /windows? that qualif(?:y|ies) without the filter (?:has|have) (?:its|their) best transfer|No window qualifies once/, 'C-1 and C-2 belong to the filter-on state only');
   assert.match(text, /ARRIVES AT OR AFTER SUPPORTED DATE/);
   assert.match(text, /, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; ranking unchanged\./);
   assert.ok(text.includes(`With the filter on, 2 of these windows would have their best transfer (departure date and flight time) in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), text);
@@ -325,8 +325,8 @@ const venusRowText = (m, result, hideUnsupported) =>
 
 test('encounter body at the C-1 call site', async () => {
   const m = await loadRenderers();
-  const text = venusRowText(m, okResult({ depJd: VENUS_ENCOUNTER_JD - 400, support: { hiddenWindowCount: 3 } }), true);
-  assert.ok(text.includes(`3 windows qualify without the filter, but each one's best transfer (departure date and flight time) is in no window that qualifies once ${VENUS_X} are excluded ${DASH}`), text);
+  const text = venusRowText(m, okResult({ depJd: VENUS_ENCOUNTER_JD - 400, support: { hiddenWindowCount: 3, unfilteredPracticalWindowCount: 4 } }), true);
+  assert.ok(text.includes(`3 of the 4 windows that qualify without the filter have their best transfer (departure date and flight time) in no window that qualifies once ${VENUS_X} are excluded ${DASH}`), text);
 });
 
 test('encounter body at the C-2 call site', async () => {
@@ -357,4 +357,42 @@ test('encounter body at the qualified no-window call site', async () => {
   const m = await loadRenderers();
   const text = venusRowText(m, okResult({ best: false, cells: venusCells(), support: { supportedLiveMin: 60 } }), true);
   assert.ok(text.includes('among cells arriving before the 2026-06-01 Venus encounter'), text);
+});
+
+// S20-FRONT-C-TAIL-2026-12-06-A, Step 1: C-1 names its total T (every window that qualifies
+// without the filter). One test per case of the dispatch's table, rendered through the real
+// row renderer. Mutants killed: T replaced by n at the call site (the first two cases lose
+// "of the {T}"); the all-case and singular branches swapped or collapsed; the control missing.
+const C1_REST = (x) => `best transfer (departure date and flight time) in no window that qualifies once ${x} are excluded ${DASH} turn off the filter`;
+const APOPHIS_X = 'arrivals at or after the 2028-09-12 Earth encounter';
+const c1Text = (m, n, total) =>
+  textOf(render(m, okResult({ support: { hiddenWindowCount: n, unfilteredPracticalWindowCount: total } }), APOPHIS_TIER,
+    { hideUnsupported: true, onToggle: () => {} }));
+
+test('C-1 case n >= 2, T > n: "{n} of the {T} windows ... have their best transfer"', async () => {
+  const m = await loadRenderers();
+  const text = c1Text(m, 2, 16);
+  assert.ok(text.includes(`2 of the 16 windows that qualify without the filter have their ${C1_REST(APOPHIS_X)}`), text);
+  assert.doesNotMatch(text, /All \d+ windows|The 1 window that qualifies/);
+});
+
+test('C-1 case n = 1, T >= 2: "1 of the {T} windows ... has its best transfer"', async () => {
+  const m = await loadRenderers();
+  const text = c1Text(m, 1, 4);
+  assert.ok(text.includes(`1 of the 4 windows that qualify without the filter has its ${C1_REST(APOPHIS_X)}`), text);
+  assert.doesNotMatch(text, /All \d+ windows|The 1 window that qualifies/);
+});
+
+test('C-1 case n = T >= 2: "All {T} windows ... have their best transfer"', async () => {
+  const m = await loadRenderers();
+  const text = c1Text(m, 3, 3);
+  assert.ok(text.includes(`All 3 windows that qualify without the filter have their ${C1_REST(APOPHIS_X)}`), text);
+  assert.doesNotMatch(text, /\d+ of the \d+ windows/);
+});
+
+test('C-1 case n = T = 1: "The 1 window that qualifies ... has its best transfer"', async () => {
+  const m = await loadRenderers();
+  const text = c1Text(m, 1, 1);
+  assert.ok(text.includes(`The 1 window that qualifies without the filter has its ${C1_REST(APOPHIS_X)}`), text);
+  assert.doesNotMatch(text, /\d+ of the \d+ windows|All \d+ windows/);
 });

@@ -495,6 +495,15 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.ok(replay, 'expected the Replay tour control');
     const replayTitle = replay.title ?? replay.attributes.get('title');
     assert.equal(typeof replayTitle, 'string', 'Replay tour control should carry a tooltip');
+    // S20-FRONT-C-TAIL-2026-12-06-A, Step 2: the sidebar's "About this tool" link and "Replay tour"
+    // button are separate controls with a separator between them, not text run together.
+    // Mutant killed: the separating element removed (the text reads "About this tool →Replay tour →").
+    const aboutLink = findElements(document.app, 'a').find((link) => link.textContent.includes('About this tool'));
+    assert.ok(aboutLink, 'expected the About this tool link');
+    assert.equal(aboutLink.textContent, 'About this tool →', 'the link text is its own, without the button text');
+    assert.equal(replay.textContent, 'Replay tour →', 'the button text is its own, without the link text');
+    assert.doesNotMatch(document.app.textContent, /About this tool →Replay tour →/, 'the two controls must not run together');
+    assert.match(document.app.textContent, /About this tool → · Replay tour →/, 'a separator sits between the two controls');
     const everyElement = (node) => [node, ...(node.childNodes ?? []).flatMap(everyElement)];
     for (const element of everyElement(document.app)) {
       if (element.nodeType !== 1) continue;

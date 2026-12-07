@@ -314,3 +314,44 @@ test('CK-12 catalog C3 uses the shared three-significant-figure rule across its 
     assert.ok(texts.includes(expected), `${value} must render as ${modules.formatC3(value)}: ${JSON.stringify(texts)}`);
   }
 });
+
+// S20-FRONT-C-TAIL-2026-12-06-A, Step 2: the class tag and the C3 text are two sibling spans with no
+// text between them. On a non-L0 row they were laid out with space-between and no gap, so they sat flush
+// ("APOC3") when the C3 text filled the row. The L0 branch already carries gap: 8px; so must this one.
+// Mutant killed: the gap removed from the non-L0 row's tag/C3 line.
+function findNode(node, predicate) {
+  if (node === null || node === undefined || typeof node !== 'object') return null;
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const found = findNode(child, predicate);
+      if (found !== null) return found;
+    }
+    return null;
+  }
+  if (predicate(node)) return node;
+  return node.props ? findNode(node.props.children, predicate) : null;
+}
+
+test('non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them', async () => {
+  const modules = await loadModules();
+  for (const [designation, orbitClass, tier] of [['433', 'AMO', 'L2'], ['99942', 'ATE', 'L1'], ['2018 LA', 'APO', 'L0']]) {
+    const data = committedRow(modules, designation, orbitClass);
+    assert.equal(data.tier.tier, tier);
+    const line = findNode(modules.renderRow(data, 0), (node) => {
+      const kids = node.props?.children;
+      return Array.isArray(kids) && kids.length === 2 && textOfNode(kids[0]) === orbitClass && /^C3 /.test(textOfNode(kids[1]));
+    });
+    assert.ok(line, `${designation}: found the tag/C3 line`);
+    const [tag, c3] = line.props.children;
+    assert.equal(tag.type, 'span');
+    assert.equal(c3.type, 'span');
+    assert.notEqual(tag, c3, 'two separate elements');
+    assert.equal(textOfNode(tag), orbitClass, 'the tag text is only the class');
+    assert.doesNotMatch(textOfNode(tag), /C3/, 'the tag does not carry C3 text');
+    assert.match(String(line.props.style.gap), /^\d+(\.\d+)?px$/, `${designation}: the tag and the C3 text are separated by a gap`);
+  }
+});
+
+function textOfNode(node) {
+  return collectTexts(node).join('');
+}

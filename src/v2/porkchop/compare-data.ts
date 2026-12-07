@@ -157,6 +157,8 @@ export interface CompareSupport {
   readonly boundary: SupportBoundary | undefined;
   readonly filterApplied: boolean;
   readonly hiddenWindowCount: number;
+  /** T of C-1: windows that qualify without the filter (unfiltered `practical` length). See supported-filter.ts. */
+  readonly unfilteredPracticalWindowCount: number;
   readonly noSupportedWindow: boolean;
   /** B-1 fix (2026-12-03 addendum): zero supported converged cells at all. See supported-filter.ts. */
   readonly allUnsupportedNoWindow: boolean;
@@ -412,6 +414,7 @@ export function computeCompareData(
         boundary: body.supportBoundary,
         filterApplied: outcome.filterApplied,
         hiddenWindowCount: outcome.hiddenWindowCount,
+        unfilteredPracticalWindowCount: outcome.unfilteredPracticalWindowCount,
         noSupportedWindow: outcome.noSupportedWindow,
         allUnsupportedNoWindow: outcome.allUnsupportedNoWindow,
         supportedLiveMin: outcome.supportedLiveMin,

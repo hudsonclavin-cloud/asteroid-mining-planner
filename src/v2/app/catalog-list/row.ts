@@ -208,6 +208,10 @@ export function renderRow(
               style: {
                 display: 'flex',
                 justifyContent: 'space-between',
+                // The class tag and the C3 text are sibling spans with no text between them; with
+                // space-between alone they sit flush when the C3 text fills the row ("APOC3").
+                // Same gap the L0 branch above already uses.
+                gap: '8px',
                 marginTop: '4px',
                 color: '#aaa',
                 fontSize: '11px',

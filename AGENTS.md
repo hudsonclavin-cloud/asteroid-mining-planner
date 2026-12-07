@@ -168,6 +168,21 @@ Facts not already stated above; included only where absent upstream.
 (Origin: the 2026-11-06 scaffold session inherited an uncapped swarm prompt, spawned 83 agents for a review the
 dispatch did not ask for, and executed a dispatch written without the timeline.)
 
+§2.1 amendment (2026-12-06, Hudson): the coordinator session.
+1. Hudson may run one coordinator Claude Code session (Opus) that starts worker sessions (usually Sonnet) to execute
+   dispatches and audits that carry "Reviewed by Nova: <date>", and that advises Hudson on their results. This is
+   the standing parallelism §2.1 item 7 requires to be named; no other session may start sessions.
+2. The coordinator does read-only checks (git, bundle, diff, scope) and relays. It never executes a dispatch itself,
+   never edits tracked files, never pushes or merges, and never sets an override. Each worker runs one dispatch under
+   every §2, §2.1 and §3-amendment rule and starts no sessions.
+3. Severity and wording rulings stay with Nova and Hudson. An auditor puts severity questions in its report; it does
+   not ask the coordinator to rule. The coordinator may relay a question and recommend an answer.
+4. An audit worker is a fresh session that has not written the fix or seen its reasoning. The coordinator passes it
+   the signed dispatch and nothing of its own conclusions.
+(Origin: Front C Rounds 6 to 8, 2026-12-05 and 2026-12-06: the coordinator started fix and audit sessions, and one
+auditor asked it for a severity ruling. Hudson, 2026-12-06, verbatim: "yes the coordinator sesh can start other
+sessions, saves tokens by making the coodination opus and the new sesh sonnet where codination acts as advisor".)
+
 ## §3. Claude Code role
 
 Claude Code operates directly in the canonical repo (path in STATUS.md §Identity).

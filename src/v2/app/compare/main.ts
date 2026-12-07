@@ -867,7 +867,12 @@ function renderOkRow(
   const hiddenNotice =
     filterView !== undefined && supportBoundary !== undefined && filterView.hideUnsupported && !noSupportedWindow && hiddenWindows >= 1
       ? renderFilterNotice(
-          hiddenWindowsNotice(hiddenWindows, supportBoundary.encounterDateLabel, supportBoundary.encounterBody),
+          hiddenWindowsNotice(
+            hiddenWindows,
+            result.support.unfilteredPracticalWindowCount,
+            supportBoundary.encounterDateLabel,
+            supportBoundary.encounterBody,
+          ),
           filterView.onToggle,
         )
       : null;

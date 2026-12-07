@@ -665,6 +665,17 @@ function PorkchopDedicatedPage() {
         },
         'About this tool →',
       ),
+      // The link above and the button below are adjacent inline-blocks with no text between
+      // them, so they rendered run together ("About this tool →Replay tour →"). A separating
+      // element, in the " · " form the catalog footer already uses; hidden from assistive tech.
+      h(
+        'span',
+        {
+          'aria-hidden': 'true',
+          style: 'display:inline-block;font-size:12px;color:#64748b;margin:0 8px 10px;',
+        },
+        ' · ',
+      ),
       h(
         'button',
         {

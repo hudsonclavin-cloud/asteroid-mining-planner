@@ -65,6 +65,13 @@ export interface SupportFilteredSegmentation {
    * encounter or because too little of its window is left. 0 with no boundary.
    */
   readonly hiddenWindowCount: number;
+  /**
+   * T of C-1 (S20-FRONT-C-TAIL-2026-12-06-A): how many windows qualify without the filter,
+   * the length of the UNFILTERED segmentation's `practical` list. `hiddenWindowCount` is a
+   * count over that same list, so it never exceeds this. Reported only; it feeds no
+   * selection or threshold.
+   */
+  readonly unfilteredPracticalWindowCount: number;
   /** True when a boundary exists AND the filter is on. */
   readonly filterApplied: boolean;
   /** Filter on AND no supported practical window AND at least one window hidden. */
@@ -141,6 +148,7 @@ export function segmentWithSupportFilter(
       filtered: unfiltered,
       unfiltered,
       hiddenWindowCount: 0,
+      unfilteredPracticalWindowCount: unfiltered.practical.length,
       filterApplied: false,
       noSupportedWindow: false,
       allUnsupportedNoWindow: false,
@@ -217,6 +225,7 @@ export function segmentWithSupportFilter(
     filtered,
     unfiltered,
     hiddenWindowCount,
+    unfilteredPracticalWindowCount: unfiltered.practical.length,
     filterApplied,
     noSupportedWindow: filterApplied && filtered.bestPractical === null && hiddenWindowCount >= 1,
     // B-1 fix (2026-12-03 addendum): zero supported converged cells at all — distinct
