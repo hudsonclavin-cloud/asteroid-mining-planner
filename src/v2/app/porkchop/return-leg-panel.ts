@@ -13,6 +13,7 @@ import type {
 } from '../../porkchop/paired-return-controller.js';
 import type { PairedReturnDerivation } from '../../porkchop/paired-return-view.js';
 import { buildReturnGridExport } from '../../porkchop/return-grid-export.js';
+import { countRefusedThroughSunTransfers } from '../../porkchop/return-cell-counts.js';
 import {
   ANCHOR_SOURCE_SBDB,
   ANCHOR_SOURCE_STALE_UNANCHORED,
@@ -149,15 +150,9 @@ export function returnGridDownloadFilename(bodyId: string, pinnedArrivalJd: numb
   return `aster-return-${safeBodyId}-${formatJdTdbIsoDate(pinnedArrivalJd)}.json`;
 }
 
-/** Through-sun cells over both families, by selectPairedReturn's own rule (status 'through-sun'). */
-export function throughSunCellCount(state: ComputedPairedReturnState): number {
-  let count = 0;
-  for (const grid of [state.grids.m0, state.grids.m1]) {
-    for (const cell of grid.cells) {
-      if (cell.status === 'through-sun') count += 1;
-    }
-  }
-  return count;
+/** D-21's n (SS9.17 item 1): refused return transfers over both families, per DEC-20-14 (per branch, not per cell). */
+export function throughSunTransferCount(state: ComputedPairedReturnState): number {
+  return countRefusedThroughSunTransfers([state.grids.m0, state.grids.m1]);
 }
 
 /** Hand a JSON text to the browser as a download and keep nothing: the URL is revoked, the anchor removed. */
@@ -364,7 +359,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
     // The counts (D-18, D-19 or D-20, D-21), each only when non-zero, in every computed state.
     const earthSpan = 'earthSpanRefusedCount' in selection ? selection.earthSpanRefusedCount : 0;
     const hidden = 'hiddenCount' in selection ? selection.hiddenCount : 0;
-    const throughSun = throughSunCellCount(state);
+    const throughSun = throughSunTransferCount(state);
     if (Number.isFinite(earthSpan) && earthSpan > 0) {
       body.push(h('div', { key: 'earth-span-count', style: NOTE_STYLE }, earthSpanRefusedText(earthSpan)));
     }

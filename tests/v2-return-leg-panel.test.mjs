@@ -723,13 +723,17 @@ test('field mapping: every number the panel renders is the kernel\'s selected br
     titled.map(titleOf).join(' | '),
   );
   // Each count shows exactly when it is non-zero (here: no hidden or earth-span cell; the kernel
-  // refuses some transfers through the Sun, so D-21 shows with the selection's own count).
-  const { hiddenCount, earthSpanRefusedCount, throughSunCount } = derivation.selection;
+  // refuses some transfers through the Sun, so D-21 shows with the number of refused branches,
+  // SS9.17 item 1).
+  const { hiddenCount, earthSpanRefusedCount } = derivation.selection;
   assert.equal(hiddenCount, 0);
   assert.equal(earthSpanRefusedCount, 0);
   assert.doesNotMatch(text, /return cells? (refused|hidden)|Showing \d+ return cell/, text);
-  assert.ok(throughSunCount >= 2, `expected through-sun cells for this pin, got ${throughSunCount}`);
-  assert.ok(text.includes(modules.copy.throughSunRefusedText(throughSunCount)), text);
+  const refusedTransfers = [derivation.m0, derivation.m1]
+    .flatMap((grid) => grid.cells.flatMap((cell) => cell.branches))
+    .filter((branch) => branch.converged && branch.refusalReason === 'through-sun').length;
+  assert.ok(refusedTransfers >= 2, `expected through-sun transfers for this pin, got ${refusedTransfers}`);
+  assert.ok(text.includes(modules.copy.throughSunRefusedText(refusedTransfers)), text);
 });
 
 test('details block: collapsed by default, holds all four vectors (6 decimals, km/s, ICRF equatorial) and mu', async () => {
@@ -855,12 +859,29 @@ test('counts, plural forms of D-21, and the panel\'s through-sun count equals th
   assert.equal(selection.throughSunCount, 4);
   const text = panelText();
   assert.ok(text.includes(`${selection.throughSunCount} return transfers refused: their arc passes within one solar radius of the Sun.`), text);
-  // The panel's own count (used in every computed state) equals selectPairedReturn's for a selected state.
+  // The panel's own count (used in every computed state) is the refused branches (SS9.17 item 1):
+  // here each through-sun cell holds one branch, so it also equals the selection's cell count.
   const state = {
     kind: 'computed', pin: {}, arrivalJD: 0, gridMeta: {},
     grids: { m0: harness.returnResults[0], m1: harness.returnResults[1] },
   };
-  assert.equal(modules.panel.throughSunCellCount(state), selection.throughSunCount);
+  assert.equal(modules.panel.throughSunTransferCount(state), 4);
+  assert.equal(modules.panel.throughSunTransferCount(state), selection.throughSunCount);
+});
+
+test('D-21 counts refused transfers, not cells (SS9.17 item 1): one cell with a through-sun branch and a selectable branch shows 1', async () => {
+  // The cell is 'ok' (its other branch is selectable), so a count of through-sun CELLS finds nothing.
+  const cells = (gp, M) => {
+    if (M === 1) return [returnCell(gp, 0, 1, 'ok', { vInfAsteroidDepartureKmps: 3 })];
+    const base = returnCell(gp, 0, 0, 'ok');
+    const refused = returnBranch(base.depJD, base.tofDays, 0, { branch: 'right', refusalReason: 'through-sun' });
+    return [{ ...base, branches: [base.branches[0], refused] }];
+  };
+  await mount('?body=99942', syntheticReturn(cells));
+  await pin(PIN_EARLY);
+  const text = panelText();
+  assert.equal(harness.returnResults[0].cells[0].status, 'ok');
+  assert.ok(text.includes('1 return transfer refused: its arc passes within one solar radius of the Sun.'), text);
 });
 
 // ---------------------------------------------------------------- step 3: D-14 on the outbound pinned readout
