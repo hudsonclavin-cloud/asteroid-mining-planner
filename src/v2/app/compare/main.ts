@@ -53,7 +53,20 @@ import {
   type CompareBodyRefusal,
   type CompareBodyResult,
   type CompareEcho,
+  type ComparePairedReturn,
+  type ComparePairedReturnGrid,
 } from '../../porkchop/compare-data.js';
+import {
+  RETURN_BURN_ALL_EARTH_SPAN,
+  RETURN_BURN_HEADER,
+  RETURN_BURN_HEADER_NOTE,
+  RETURN_BURN_NONE_CONVERGED,
+  RETURN_BURN_NOT_PROPAGATABLE,
+  RETURN_BURN_NO_SUPPORTED,
+  returnBurnCellText,
+} from '../../porkchop/return-leg-copy.js';
+import { formatJdTdb } from '../../porkchop/format-jd.js';
+import { VInfValue, formatVInfKmps } from '../design/components/VInfValue.js';
 import {
   COMPARE_BODIES_CAP,
   parseCompareBodies,
@@ -748,7 +761,94 @@ function renderRefusalRow(
       h('span', { style: NOTE_STYLE }, copy.body),
     ]),
     ...renderFactCells(facts),
+    // S20 Front D2: a refused body has no outbound window, so no paired return.
+    renderReturnBurnCell(undefined, undefined),
   ]);
+}
+
+// ---------------------------------------------------------------------------
+// Return burn column (S20 Front D2, SS9.14 item 9: D-26 .. D-32)
+// ---------------------------------------------------------------------------
+
+const RETURN_BURN_ABSENT = '\u2014';
+
+/** The return grid's descriptor (span and steps), on COMPARE_C3_GRID_DESCRIPTOR's pattern. */
+function returnBurnGridDescriptor(grid: ComparePairedReturnGrid): GridDescriptor {
+  const isoDate = (jd: number) => new Date((jd - 2_440_587.5) * 86_400_000).toISOString().slice(0, 10);
+  return {
+    spanStartUtc: isoDate(grid.depStartJD),
+    spanEndUtc: isoDate(grid.depEndJD),
+    nDep: grid.nDep,
+    nTof: grid.nTof,
+    departureStepLabel: `${(grid.depEndJD - grid.depStartJD) / (grid.nDep - 1)} d`,
+    tofStepLabel: `${(grid.tofMaxDays - grid.tofMinDays) / (grid.nTof - 1)} d`,
+  };
+}
+
+/**
+ * The body's paired return (M = 0, DEC-20-2) as one cell: D-27 when a return is selected,
+ * D-29 .. D-32 for each refusal kind, a dash when there is no outbound window to pair with.
+ * The number is the asteroid-departure v-infinity at three significant figures (SS9.14 item 5);
+ * VInfValue's full string (epoch and grid) is the cell's title.
+ */
+function renderReturnBurnCell(pairedReturn: ComparePairedReturn | undefined, filter: CompareFilterView | undefined) {
+  const dash = () => h('td', { style: CELL_STYLE }, h('span', { style: 'color:#94a3b8;' }, RETURN_BURN_ABSENT));
+  if (pairedReturn === undefined || pairedReturn.kind === 'no-outbound-window') {
+    return dash();
+  }
+  const { selection } = pairedReturn;
+  switch (selection.kind) {
+    case 'selected': {
+      const { cell, branch } = pairedReturn;
+      if (cell === null || branch === null) {
+        return dash();
+      }
+      const departure = formatJdTdb(tdbSecondsToJd(cell.asteroidDepartureTdbSeconds));
+      const value = branch.vInfAsteroidDepartureKmps;
+      const full = VInfValue({
+        value,
+        unit: 'km/s',
+        epochLabel: departure,
+        grid: returnBurnGridDescriptor(pairedReturn.grid),
+        refusal: 'Asteroid-departure v\u221E not computed',
+        precision: 'sig3',
+      });
+      const formatted = formatVInfKmps(value, 'sig3');
+      return h('td', { style: CELL_STYLE, title: full },
+        h('span', null, formatted === null ? full : returnBurnCellText(formatted, departure)));
+    }
+    case 'no-supported':
+      return h('td', { style: CELL_STYLE },
+        filter === undefined
+          ? h('span', { style: 'color:#cbd5e1;' }, `${RETURN_BURN_NO_SUPPORTED.text}${RETURN_BURN_NO_SUPPORTED.control}`)
+          : renderFilterNotice(RETURN_BURN_NO_SUPPORTED, filter.onToggle));
+    case 'all-earth-span':
+      return h('td', { style: CELL_STYLE }, h('span', { style: 'color:#cbd5e1;' }, RETURN_BURN_ALL_EARTH_SPAN));
+    case 'none-converged':
+      return h('td', { style: CELL_STYLE }, h('span', { style: 'color:#cbd5e1;' }, RETURN_BURN_NONE_CONVERGED));
+    case 'not-propagatable':
+      return h('td', { style: CELL_STYLE }, h('span', { style: 'color:#cbd5e1;' }, RETURN_BURN_NOT_PROPAGATABLE));
+  }
+}
+
+/** The table's column headers. Return burn is appended last (existing tests index cells by position); its D-28 note appears once, here. */
+function compareTableHeaders(vehicleName: string) {
+  return [
+    'Target',
+    'Fidelity tier',
+    'Best practical window',
+    'Distinct windows',
+    'Widest window',
+    `Delivered mass \u2014 ${vehicleName}`,
+    'Threshold',
+    // A4c (DEC-17-4 context/quality): estimated size + orbit quality.
+    'Size (from brightness)',
+    'Orbit quality',
+    [
+      RETURN_BURN_HEADER,
+      h('span', { style: 'display:block;margin-top:4px;font-size:10px;text-transform:none;letter-spacing:0;font-weight:400;color:#94a3b8;line-height:1.45;' }, RETURN_BURN_HEADER_NOTE),
+    ],
+  ];
 }
 
 /** A4c size + orbit-quality cells, shared by ok and refusal rows — they are
@@ -1117,6 +1217,9 @@ function renderOkRow(
 
     // A4c — size + orbit quality (catalog facts).
     ...renderFactCells(facts),
+
+    // S20 Front D2: the paired return's burn (D-26 .. D-32), last.
+    renderReturnBurnCell(result.pairedReturn, filter),
   ]);
 }
 
@@ -1472,18 +1575,7 @@ function ComparePage() {
     0,
   );
 
-  const headers = [
-    'Target',
-    'Fidelity tier',
-    'Best practical window',
-    'Distinct windows',
-    'Widest window',
-    `Delivered mass — ${data.vehicleName}`,
-    'Threshold',
-    // A4c (DEC-17-4 context/quality): estimated size + orbit quality.
-    'Size (from brightness)',
-    'Orbit quality',
-  ];
+  const headers = compareTableHeaders(data.vehicleName);
 
   // S-S17-FRONTB-BATCH-2026-08-11-A (D2): DEC-17-8 mode toggle, both options
   // labeled with their values. Δ is the injected segmentation parameter; the
@@ -1602,7 +1694,7 @@ function ComparePage() {
         ];
         if (isExpanded && result.ok) {
           rows.push(h('tr', { key: `${result.bodyId}-grid` },
-            h('td', { colSpan: 9, style: 'padding:4px 12px 18px;border-bottom:1px solid rgba(255,255,255,0.08);' }, [
+            h('td', { colSpan: 10, style: 'padding:4px 12px 18px;border-bottom:1px solid rgba(255,255,255,0.08);' }, [
               h(PorkchopThumbnail, { cells: result.grid.cells }),
               h('span', { style: NOTE_STYLE },
                 `Departure date left to right, transfer time bottom to top. Colour is departure energy on one scale shared by every target on this page, so panels are directly comparable.`),
