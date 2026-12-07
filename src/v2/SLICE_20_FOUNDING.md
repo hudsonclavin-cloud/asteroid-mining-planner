@@ -693,3 +693,23 @@ Charter: `S20_FRONT_D_CHARTER_2026-12-06` (Nova, from `origin/main` `da62f8a`; p
    - D-28 `Compare searches single-revolution (M=0) returns only; for about half of bodies an M=1 return is cheaper, so this burn is an upper bound there.`
    - D-29 to D-32 `no supported return — turn off the filter` · `arrives after 2040-12-31` · `no Lambert solution` · `cannot be propagated`
    - D-33 `Sample-return totals here still assume the return burn equals the arrival v∞; the Return leg panel shows the computed return for the pinned cell.`
+
+### §9.15 Front D1 review — Nova, 2026-12-07; three copy additions approved by Hudson
+1. **D1 reviewed by Nova** (bundle `s20-front-d1.bundle`, sha256 `c42599fa83f6abcd15a0ca0d315a0817b0e4e40e1a74f2763ea9fb9f5e17e416`): five commits `5abcac2..b161bb0` on `37ed1b3`. Nothing under `src/v2/core/`; the founding doc untouched by D1. The 51 removed non-test lines are the `compare-data.ts` refactor and the date formatter moved unchanged from `porkchop-view.ts` to `porkchop/format-jd.ts`. The pin race guard was read: a generation counter, superseded work never starts, and an error clears the pin key so the same cell can be retried. Worker report: `npm run verify` 134 files, 539 passed, 0 failed; compare output identical for 53 bodies, filter on and off; the page's paired return equals a direct kernel call for 99942, both families; six mutants killed.
+2. **Rulings on D1's report.**
+   1. Export size, 15.4 MB (99942) and 13.8 MB (2020 FK3): accepted. §9.11 item 7's "compact" is relative to the 38 MB selected-branch raw form; full precision is locked; the file is built only on click. A gzip download is a Slice 21 note.
+   2. The export's build id stays `null`, labelled as not exposed by this build. A build-commit stamp goes to Slice 21 (Dossier provenance needs it).
+   3. D-13's provenance comes from the catalog's per-body `anchorSource`, with the labels in item 3.
+   4. The panel gets a computing state and an error state (D-34, D-35): both return families take 1.0–1.2 s per pin on the laptop, and pinning during the outbound compute can raise an error.
+   5. The epoch is read from `bodyElements.epochTdbSeconds`, not `epochTdbJd`.
+   6. Accepted beyond the plan: `formatGridDescriptor` exported; `dual-m-compute.ts` forwards body metadata; the date formatter moved unchanged.
+   7. Panel numbers that §9.14 item 5 did not cover: vector components to 6 decimals in km/s; μ as stored in code, with its unit.
+   8. Nova correction to §9.14 item 5's stated reason (the ruling stands): the ΔV stack shows its burns to 3 decimals but the pinned arrival v∞ to 6 (`app/porkchop/main.ts:1118`), so "matching the ΔV stack" holds for burns only. The panel's Earth-arrival v∞ at 3 decimals therefore differs from the stack's v∞ line at 6. Logged with the Slice 21 six-decimal readout precision ruling; not changed here.
+3. **Copy additions, approved by Hudson (this commit is the approval).**
+   - D-13a, `anchorSource` `sbdb`: `JPL SBDB osculating elements`
+   - D-13b, `horizons-reanchor`: `JPL SBDB elements re-anchored to a JPL Horizons state`
+   - D-13c, `stale-unanchored`: `JPL SBDB elements, not re-anchored`
+   - D-13d, source absent: `not supplied`
+   - D-34 `Computing the paired return (M=0 and M=1)…`
+   - D-35 `The paired return could not be computed: {message} — pin the cell again to retry.`
+   D-13a to D-13c state what each anchor source means; D2 checks them against the catalog's build documentation and stops if any is untrue.
