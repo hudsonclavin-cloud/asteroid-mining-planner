@@ -138,20 +138,33 @@ test('selected: D-27 with three significant figures and the departure date; VInf
   assert.equal(cells.length, 10);
   const dep = formatJdTdb(DEPARTURE_JD);
   assert.equal(dep, '2027 Mar 05');
-  assert.equal(textOf(cell), copy.returnBurnCellText('1.23', dep));
-  assert.equal(textOf(cell), `1.23 km/s asteroid-departure v\u221E \u00B7 departs 2027 Mar 05`);
+  // SS9.17 item 5.4: D-27's {dep} is compare's ISO date (YYYY-MM-DD), like the outbound "departs".
+  const depIso = '2027-03-05';
+  assert.equal(textOf(cell), copy.returnBurnCellText('1.23', depIso));
+  assert.equal(textOf(cell), `1.23 km/s asteroid-departure v\u221E \u00B7 departs 2027-03-05`);
   assert.equal(cell.props.title, '1.23 km/s (2027 Mar 05; requested grid)');
   // The asteroid-departure v-infinity, never the Earth-arrival one (9.88).
   assert.doesNotMatch(textOf(cell), /9\.88/);
   // sig3 across magnitudes.
-  assert.equal(textOf(returnCell(computed(SELECTED, 12.3456)).cell), copy.returnBurnCellText('12.3', dep));
-  assert.equal(textOf(returnCell(computed(SELECTED, 0.0123456)).cell), copy.returnBurnCellText('0.0123', dep));
+  assert.equal(textOf(returnCell(computed(SELECTED, 12.3456)).cell), copy.returnBurnCellText('12.3', depIso));
+  assert.equal(textOf(returnCell(computed(SELECTED, 0.0123456)).cell), copy.returnBurnCellText('0.0123', depIso));
 });
 
-test('selected with a non-finite v-infinity: VInfValue\'s refusal, never NaN', () => {
+test('selected with a non-finite v-infinity: the refusal names the return grid (SS9.17 item 5.3), never NaN', () => {
   const { cell } = returnCell(computed(SELECTED, Number.NaN));
-  assert.equal(textOf(cell), 'Asteroid-departure v\u221E not computed (requested grid)');
+  const expected = 'Asteroid-departure v\u221E not computed (200\u00D7100 grid \u00B7 3.6 d \u00D7 14.8 d steps)';
+  assert.equal(textOf(cell), expected);
+  assert.equal(cell.props.title, expected);
+  assert.doesNotMatch(textOf(cell), /requested grid/);
   assert.doesNotMatch(textOf(cell), /NaN|Infinity/);
+});
+
+test('D-27 verbatim (SS9.17 item 5.4): the departure in the same ISO format as the outbound "departs" in the row', () => {
+  const { row, cell } = returnCell(computed(SELECTED, 1.23456));
+  assert.equal(textOf(cell), '1.23 km/s asteroid-departure v\u221E \u00B7 departs 2027-03-05');
+  // The row's outbound window states its departure as YYYY-MM-DD.
+  assert.match(textOf(row), /departs 2026-10-01 \u00B7/);
+  assert.doesNotMatch(textOf(cell), /\d{4} [A-Z][a-z]{2} \d{2}/);
 });
 
 test('no-supported: D-29 with a working "turn off the filter" control', () => {

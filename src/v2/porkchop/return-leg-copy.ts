@@ -4,16 +4,15 @@
 // \u00B2 superscript two, \u00B0 degree, \u0394 Delta, \u2026 ellipsis.
 //
 // Source: SLICE_20_FOUNDING.md SS9.14 item 9 (D-1 .. D-33, approved by Hudson 2026-12-06),
-// SS9.15 item 3 (D-13a, D-13c, D-34, D-35; approved 2026-12-07) and SS9.16 (D-13b corrected,
-// D-13d withdrawn; approved 2026-12-07). Dispatch S20-FRONT-D2-2026-12-07-A and its addendum.
+// SS9.15 item 3 (D-13a, D-13c, D-34, D-35; approved 2026-12-07), SS9.16 (D-13b corrected,
+// D-13d withdrawn; approved 2026-12-07) and SS9.17 (Front D audit 1 rulings; approved
+// 2026-12-07): D-7 with its grid suffix (item 3); the singular forms of D-18 to D-21 (item
+// 5.1); the D-16 row labels (item 5.2); VInfValue's refusal text (item 5.3); D-27's {dep} in
+// compare's ISO date format (item 5.4).
 //
-// Derived (not verbatim; for Nova to ratify at the audit, coordinator ruling 2026-12-07):
-//   - the singular forms of D-18, D-19, D-20 and D-21 (number agreement only, Front C's
-//     has/have pattern: "{n} ... have their" / "1 ... has its");
-//   - the row labels inside D-16 (the nouns D-16 itself uses).
-//
-// Placeholders, per SS9.14 item 9: {dep} {arr} {epoch} are dates in the pinned readout's date
-// format (formatJdTdb); {D} {B} the support boundary's encounter date label and body; numbers
+// Placeholders, per SS9.14 item 9 as corrected by SS9.17 item 5.4: {dep} {arr} {epoch} are
+// dates in the pinned readout's date format (formatJdTdb) on the panel, and compare's ISO date
+// (YYYY-MM-DD) in D-27; {D} {B} the support boundary's encounter date label and body; numbers
 // arrive already formatted by the caller (SS9.14 item 5, SS9.15 item 2.7).
 
 /** A notice sentence plus the control that follows it (the sentence ends with an em dash and a space). */
@@ -59,9 +58,14 @@ export function asteroidDepartureVInfText(x: string): string {
   return `Asteroid-departure v\u221E ${x} km/s \u2014 the spacecraft's departure burn in this model`;
 }
 
-/** D-7 */
-export function earthArrivalText(x: string, c3: string): string {
-  return `Earth-arrival v\u221E ${x} km/s \u00B7 arrival C3 ${c3} km\u00B2/s\u00B2`;
+/** D-7 with its approved grid suffix (SS9.17 item 3). gridLabel is the RETURN grid's label. */
+export function earthArrivalText(x: string, c3: string, gridLabel: string): string {
+  return `Earth-arrival v\u221E ${x} km/s \u00B7 arrival C3 ${c3} km\u00B2/s\u00B2 (${gridLabel})`;
+}
+
+/** VInfValue's refusal on the Return leg panel and compare (SS9.17 item 5.3). gridLabel is the return grid's label. */
+export function vInfNotComputedText(quantity: string, gridLabel: string): string {
+  return `${quantity} not computed (${gridLabel})`;
 }
 
 /** D-8 */
@@ -117,13 +121,13 @@ export const RETURN_LEG_NOT_EVALUATED =
 /** D-16 (the details block's summary). */
 export const RETURN_LEG_VECTORS_SUMMARY = 'Vectors and constants';
 
-/** D-16 row labels: derived from D-16's own nouns, for Nova to ratify. */
+/** D-16 row labels (SS9.17 item 5.2). */
 export const RETURN_LEG_VECTOR_LABELS = {
-  vInfE: 'v\u221E,E',
+  vInfE: 'Earth-arrival v\u221E',
   vInfAsteroidDeparture: 'Asteroid-departure v\u221E',
   v1: 'Lambert endpoint velocity at asteroid departure',
   v2: 'Lambert endpoint velocity at Earth arrival',
-  mu: '\u03BC',
+  mu: '\u03BC (Sun)',
 } as const;
 
 /** D-16: the unit and frame a vector row states (the kernel's vectorFrame is FRAME_HELIO_J2000_ICRF). */
@@ -132,28 +136,28 @@ export const RETURN_LEG_VECTOR_UNIT_FRAME = 'km/s, ICRF equatorial';
 /** D-17 */
 export const RETURN_LEG_DOWNLOAD = 'Download this return grid (JSON)';
 
-/** D-18; singular derived. */
+/** D-18; singular ratified in SS9.17 item 5.1. */
 export function earthSpanRefusedText(n: number): string {
   return n === 1
     ? "1 return cell refused: it arrives at Earth after 2040-12-31, beyond Aster's Earth positions."
     : `${n} return cells refused: they arrive at Earth after 2040-12-31, beyond Aster's Earth positions.`;
 }
 
-/** D-19 (filter on); singular derived. */
+/** D-19 (filter on); singular ratified in SS9.17 item 5.1. */
 export function hiddenReturnCellsNotice(n: number, date: string, body: string): ReturnLegNotice {
   return n === 1
     ? { text: `1 return cell hidden: it departs the asteroid at or after the ${date} ${body} encounter \u2014 `, control: 'show it' }
     : { text: `${n} return cells hidden: they depart the asteroid at or after the ${date} ${body} encounter \u2014 `, control: 'show them' };
 }
 
-/** D-20 (filter off); singular derived. */
+/** D-20 (filter off); singular ratified in SS9.17 item 5.1. */
 export function shownReturnCellsNotice(n: number, date: string, body: string): ReturnLegNotice {
   return n === 1
     ? { text: `Showing 1 return cell that departs the asteroid at or after the ${date} ${body} encounter \u2014 `, control: 'hide it' }
     : { text: `Showing ${n} return cells that depart the asteroid at or after the ${date} ${body} encounter \u2014 `, control: 'hide them' };
 }
 
-/** D-21; singular derived. */
+/** D-21; singular ratified in SS9.17 item 5.1. */
 export function throughSunRefusedText(n: number): string {
   return n === 1
     ? '1 return transfer refused: its arc passes within one solar radius of the Sun.'
@@ -183,7 +187,7 @@ export function returnNotPropagatableText(message: string): string {
 /** D-26: compare's column header. */
 export const RETURN_BURN_HEADER = 'Return burn';
 
-/** D-27: compare cell, selected. */
+/** D-27: compare cell, selected. {dep} is compare's ISO date, YYYY-MM-DD (SS9.17 item 5.4). */
 export function returnBurnCellText(x: string, dep: string): string {
   return `${x} km/s asteroid-departure v\u221E \u00B7 departs ${dep}`;
 }

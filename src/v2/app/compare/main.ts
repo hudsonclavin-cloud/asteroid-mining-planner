@@ -33,6 +33,7 @@ import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
 import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
 import {
   C3_GRID_SAMPLING_DISCLOSURE,
+  formatJdC3GridLabel,
   formatRequestedC3GridLabel,
   requestedC3GridFromArgs,
 } from '../../boundary/c3-grid.js';
@@ -64,8 +65,9 @@ import {
   RETURN_BURN_NOT_PROPAGATABLE,
   RETURN_BURN_NO_SUPPORTED,
   returnBurnCellText,
+  vInfNotComputedText,
 } from '../../porkchop/return-leg-copy.js';
-import { formatJdTdb } from '../../porkchop/format-jd.js';
+import { formatJdTdb, formatJdTdbIsoDate } from '../../porkchop/format-jd.js';
 import { VInfValue, formatVInfKmps } from '../design/components/VInfValue.js';
 import {
   COMPARE_BODIES_CAP,
@@ -789,7 +791,10 @@ function returnBurnGridDescriptor(grid: ComparePairedReturnGrid): GridDescriptor
  * The body's paired return (M = 0, DEC-20-2) as one cell: D-27 when a return is selected,
  * D-29 .. D-32 for each refusal kind, a dash when there is no outbound window to pair with.
  * The number is the asteroid-departure v-infinity at three significant figures (SS9.14 item 5);
- * VInfValue's full string (epoch and grid) is the cell's title.
+ * VInfValue's full string (epoch and grid) is the cell's title. D-27's {dep} is compare's ISO
+ * date, YYYY-MM-DD, like the outbound "departs" in the same row (SS9.17 item 5.4). A null or
+ * non-finite value shows "{quantity} not computed ({return grid label})" as text and title
+ * (SS9.17 item 5.3): VInfValue's own grid text reads "requested grid" for any known grid.
  */
 function renderReturnBurnCell(pairedReturn: ComparePairedReturn | undefined, filter: CompareFilterView | undefined) {
   const dash = () => h('td', { style: CELL_STYLE }, h('span', { style: 'color:#94a3b8;' }, RETURN_BURN_ABSENT));
@@ -803,19 +808,24 @@ function renderReturnBurnCell(pairedReturn: ComparePairedReturn | undefined, fil
       if (cell === null || branch === null) {
         return dash();
       }
-      const departure = formatJdTdb(tdbSecondsToJd(cell.asteroidDepartureTdbSeconds));
+      const departureJd = tdbSecondsToJd(cell.asteroidDepartureTdbSeconds);
+      const departure = formatJdTdb(departureJd);
       const value = branch.vInfAsteroidDepartureKmps;
+      const refusal = vInfNotComputedText('Asteroid-departure v\u221E', formatJdC3GridLabel(pairedReturn.grid));
+      const formatted = formatVInfKmps(value, 'sig3');
+      if (formatted === null) {
+        return h('td', { style: CELL_STYLE, title: refusal }, h('span', null, refusal));
+      }
       const full = VInfValue({
         value,
         unit: 'km/s',
         epochLabel: departure,
         grid: returnBurnGridDescriptor(pairedReturn.grid),
-        refusal: 'Asteroid-departure v\u221E not computed',
+        refusal,
         precision: 'sig3',
       });
-      const formatted = formatVInfKmps(value, 'sig3');
       return h('td', { style: CELL_STYLE, title: full },
-        h('span', null, formatted === null ? full : returnBurnCellText(formatted, departure)));
+        h('span', null, returnBurnCellText(formatted, formatJdTdbIsoDate(departureJd))));
     }
     case 'no-supported':
       return h('td', { style: CELL_STYLE },

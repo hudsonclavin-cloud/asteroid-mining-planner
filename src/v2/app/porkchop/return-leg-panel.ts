@@ -47,6 +47,7 @@ import {
   revolutionsText,
   shownReturnCellsNotice,
   throughSunRefusedText,
+  vInfNotComputedText,
   type ReturnLegNotice,
 } from '../../porkchop/return-leg-copy.js';
 import type { SupportBoundary } from '../../porkchop/support-boundary.js';
@@ -56,10 +57,14 @@ import type { SupportBoundary } from '../../porkchop/support-boundary.js';
 // from return-leg-copy.ts; numbers follow SS9.14 item 5 and SS9.15 item 2.7:
 //   v-infinity, entry speed, control delta-v: VInfValue's 'readout-3dp' (3 decimals, km/s).
 //     The number in the sentence is formatVInfKmps (VInfValue's own formatter); the full
-//     VInfValue string (epoch and grid) is the line's title. A null or non-finite value shows
-//     VInfValue's refusal in place of the sentence (coordinator ruling 2026-12-07, point 1).
-//   arrival C3: the pinned readout's 6-decimal path, "{c3} km^2/s^2 ({grid label})", the label
-//     built from the RETURN grid (gridMeta), never the outbound GRID_PARAMS.
+//     VInfValue string (epoch and grid) is the line's title (SS9.17 item 4). A null or
+//     non-finite value shows the refusal "{quantity} not computed ({grid label})" as both line
+//     and title (SS9.17 item 5.3), with the RETURN grid's label: VInfValue's own grid text
+//     (formatGridDescriptor) reads "requested grid" for any grid whose counts are known, so the
+//     panel builds the refusal from the copy module instead.
+//   arrival C3: D-7 with its grid suffix (SS9.17 item 3), the pinned readout's 6-decimal path,
+//     "{c3} km^2/s^2 ({grid label})", the label built from the RETURN grid (gridMeta), never the
+//     outbound GRID_PARAMS.
 //   declination 0.1 degree; durations whole days; vectors 6 decimals; mu as stored.
 
 const PANEL_STYLE =
@@ -77,7 +82,6 @@ const DETAILS_STYLE =
 
 /** The absent-value token (U+2014), as compare and the pinned readout use it. */
 const ABSENT = '\u2014';
-const V_INF_REFUSAL_SUFFIX = ' not computed';
 
 export interface ReturnLegPanelProps {
   readonly state: PairedReturnState;
@@ -193,25 +197,34 @@ function vectorText(vector: readonly number[] | undefined): string {
   return `[${vector.map((component) => component.toFixed(6)).join(', ')}] ${RETURN_LEG_VECTOR_UNIT_FRAME}`;
 }
 
-/** One v-infinity line: the approved sentence with VInfValue's number, or VInfValue's refusal. */
+/**
+ * One v-infinity line: the approved sentence with VInfValue's number and VInfValue's full string
+ * as its title; or, for a null or non-finite value, the SS9.17 item 5.3 refusal with the return
+ * grid's label as both line and title.
+ */
 function vInfLine(
   key: string,
   value: number,
   epochLabel: string,
   grid: GridDescriptor,
+  gridLabel: string,
   noun: string,
   sentence: (formatted: string) => string,
 ) {
+  const formatted = formatVInfKmps(value, 'readout-3dp');
+  if (formatted === null) {
+    const refusal = vInfNotComputedText(noun, gridLabel);
+    return h('div', { key, style: LINE_STYLE, title: refusal }, refusal);
+  }
   const full = VInfValue({
     value,
     unit: 'km/s',
     epochLabel,
     grid,
-    refusal: `${noun}${V_INF_REFUSAL_SUFFIX}`,
+    refusal: vInfNotComputedText(noun, gridLabel),
     precision: 'readout-3dp',
   });
-  const formatted = formatVInfKmps(value, 'readout-3dp');
-  return h('div', { key, style: LINE_STYLE, title: full }, formatted === null ? full : sentence(formatted));
+  return h('div', { key, style: LINE_STYLE, title: full }, sentence(formatted));
 }
 
 export function ReturnLegPanel(props: ReturnLegPanelProps) {
@@ -238,6 +251,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
       const branch = derivation.branch;
       const entry = derivation.entry;
       const grid = returnGridDescriptor(meta);
+      const gridLabel = returnGridLabel(meta);
       const departureLabel = formatDate(tdbSecondsToJd(cell.asteroidDepartureTdbSeconds));
       const arrivalLabel = formatDate(tdbSecondsToJd(cell.earthArrivalTdbSeconds));
       const age = returnEpochAge(props.elementsEpochTdbSeconds, cell.asteroidDepartureTdbSeconds);
@@ -250,11 +264,9 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
           { key: 'dates', style: `${LINE_STYLE}margin-top:8px;` },
           returnDatesText(departureLabel, arrivalLabel, wholeDays(cell.tofDays), wholeDays(cell.depJD - state.arrivalJD)),
         ),
-        vInfLine('vinf-dep', branch.vInfAsteroidDepartureKmps, departureLabel, grid, 'Asteroid-departure v\u221E', asteroidDepartureVInfText),
-        vInfLine('vinf-arr', branch.vInfEKmps, arrivalLabel, grid, 'Earth-arrival v\u221E', (formatted) =>
-          Number.isFinite(branch.arrivalC3)
-            ? `${earthArrivalText(formatted, branch.arrivalC3.toFixed(6))} (${returnGridLabel(meta)})`
-            : `${earthArrivalText(formatted, ABSENT)} (${returnGridLabel(meta)})`,
+        vInfLine('vinf-dep', branch.vInfAsteroidDepartureKmps, departureLabel, grid, gridLabel, 'Asteroid-departure v\u221E', asteroidDepartureVInfText),
+        vInfLine('vinf-arr', branch.vInfEKmps, arrivalLabel, grid, gridLabel, 'Earth-arrival v\u221E', (formatted) =>
+          earthArrivalText(formatted, Number.isFinite(branch.arrivalC3) ? branch.arrivalC3.toFixed(6) : ABSENT, gridLabel),
         ),
         h(
           'div',
@@ -266,11 +278,12 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
           entry.screen.naturalEntrySpeedKmps,
           arrivalLabel,
           grid,
+          gridLabel,
           'Natural entry speed',
           entry.screen.exceedsLimit ? entrySpeedAboveText : entrySpeedWithinText,
         ),
         entry.screen.exceedsLimit
-          ? vInfLine('entry-control', entry.controlDvModelBKmps, arrivalLabel, grid, 'Entry-control \u0394v', entryControlDvText)
+          ? vInfLine('entry-control', entry.controlDvModelBKmps, arrivalLabel, grid, gridLabel, 'Entry-control \u0394v', entryControlDvText)
           : null,
         h('div', { key: 'revolutions', style: LINE_STYLE }, revolutionsText(String(branch.M), branch.branch)),
         h(

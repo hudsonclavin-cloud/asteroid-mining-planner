@@ -678,7 +678,7 @@ function expectedSelectedLines(derivation, target, anchor) {
     c.returnSearchWindowText('8', '730.5'),
     c.returnDatesText(dep, arr, String(Math.round(cell.tofDays)), String(Math.round(cell.depJD - arrivalJD))),
     c.asteroidDepartureVInfText(branch.vInfAsteroidDepartureKmps.toFixed(3)),
-    `${c.earthArrivalText(branch.vInfEKmps.toFixed(3), branch.arrivalC3.toFixed(6))} (${modules.c3Grid.formatJdC3GridLabel(meta)})`,
+    c.earthArrivalText(branch.vInfEKmps.toFixed(3), branch.arrivalC3.toFixed(6), modules.c3Grid.formatJdC3GridLabel(meta)),
     c.arrivalDeclinationText(branch.arrivalDeclinationDeg.toFixed(1)),
     entry.screen.exceedsLimit
       ? c.entrySpeedAboveText(entry.screen.naturalEntrySpeedKmps.toFixed(3))
@@ -790,9 +790,48 @@ test('a non-finite v-infinity in the selected state shows VInfValue\'s refusal, 
   await mount('?body=99942', syntheticReturn((gp, M) => [returnCell(gp, 0, M, 'ok', { vInfEKmps: Number.NaN })]));
   await pin(PIN_EARLY);
   const text = panelText();
-  assert.ok(text.includes('Earth-arrival v\u221E not computed (requested grid)'), text);
+  assert.ok(text.includes(`Earth-arrival v\u221E not computed (${modules.c3Grid.formatJdC3GridLabel(expectedGridMeta(PIN_EARLY))})`), text);
   assert.doesNotMatch(text, /NaN|Infinity/, text);
   assert.doesNotMatch(text, /Earth-arrival v\u221E \d/, text);
+});
+
+// ---------------------------------------------------------------- SS9.17 copy, verbatim
+
+const RETURN_GRID_LABEL_EARLY = '200\u00D7100 grid \u00B7 3.6 d \u00D7 16.6 d steps';
+
+test('SS9.17 item 3 and 5.2, verbatim: D-7 carries the return grid label; the D-16 row labels', async () => {
+  await mount('?body=99942', syntheticReturn((gp, M) => [returnCell(gp, 0, M)]));
+  await pin(PIN_EARLY);
+  assert.equal(modules.c3Grid.formatJdC3GridLabel(expectedGridMeta(PIN_EARLY)), RETURN_GRID_LABEL_EARLY);
+  const text = panelText();
+  assert.ok(text.includes(`Earth-arrival v\u221E 3.000 km/s \u00B7 arrival C3 9.000000 km\u00B2/s\u00B2 (${RETURN_GRID_LABEL_EARLY})`), text);
+  assert.equal(modules.copy.earthArrivalText('3.000', '9.000000', RETURN_GRID_LABEL_EARLY),
+    `Earth-arrival v\u221E 3.000 km/s \u00B7 arrival C3 9.000000 km\u00B2/s\u00B2 (${RETURN_GRID_LABEL_EARLY})`);
+  const details = findElements(panel(), 'details')[0].textContent;
+  assert.ok(details.includes('Earth-arrival v\u221E[3.000000, 0.000000, 0.000000] km/s, ICRF equatorial'), details);
+  assert.ok(details.includes('Asteroid-departure v\u221E[0.600000, 0.800000, 0.000000] km/s, ICRF equatorial'), details);
+  assert.ok(details.includes('Lambert endpoint velocity at asteroid departure[10.123457, -20.500000, 30.250000] km/s, ICRF equatorial'), details);
+  assert.ok(details.includes('Lambert endpoint velocity at Earth arrival[-1.500000, 2.250000, -3.125000] km/s, ICRF equatorial'), details);
+  assert.ok(details.includes('\u03BC (Sun)132712440041.27942 km\u00B3/s\u00B2'), details);
+  assert.doesNotMatch(details, /v\u221E,E/, details);
+});
+
+test('SS9.17 item 5.3, verbatim: a non-finite value reads "{quantity} not computed ({return grid label})" as line and title, never "requested grid"', async () => {
+  await mount('?body=99942', syntheticReturn((gp, M) => [returnCell(gp, 0, M, 'ok', { vInfEKmps: Number.NaN, vInfAsteroidDepartureKmps: Number.NaN })]));
+  await pin(PIN_EARLY);
+  const expected = [
+    `Asteroid-departure v\u221E not computed (${RETURN_GRID_LABEL_EARLY})`,
+    `Earth-arrival v\u221E not computed (${RETURN_GRID_LABEL_EARLY})`,
+    `Natural entry speed not computed (${RETURN_GRID_LABEL_EARLY})`,
+  ];
+  assert.equal(modules.copy.vInfNotComputedText('Earth-arrival v\u221E', RETURN_GRID_LABEL_EARLY), expected[1]);
+  const divs = findElements(panel(), 'div');
+  for (const line of expected) {
+    const div = divs.find((element) => element.textContent === line);
+    assert.ok(div, `missing line ${line}\n${panelText()}`);
+    assert.equal(div.title ?? div.getAttribute('title'), line);
+  }
+  assert.doesNotMatch(panelText(), /requested grid/);
 });
 
 // ---------------------------------------------------------------- counts
