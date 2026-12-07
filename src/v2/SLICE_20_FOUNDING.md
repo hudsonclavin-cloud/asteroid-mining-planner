@@ -651,3 +651,45 @@ Asked by Nova in the charter session from `1c51e93`; answers verbatim in the ses
 3. **Front C tail, Nova's rulings on its two open questions (2026-12-06).** Nova re-checked the tail independently: bundle sha256 `7da035e5…6692` verified; 3 commits on `addbe45`; `npm run verify` on Linux, Node v22.23.5: 129/129 files, 511 passed, 0 failed, 1 skipped; mutant "C-1's total taken from the filtered segmentation" fails 3 tests and passes restored.
    1. The sidebar separator stays the aria-hidden " · " element: it follows the catalog footer's existing pattern, and the two controls keep their own accessible names.
    2. The catalog class tag keeps the layout-only gap. Visually fixed; copy-paste and other raw-text readers may still join "APO" and "C3". Logged for Slice 21 accessibility, not fixed here.
+
+### §9.14 Front D charter rulings — Hudson, 2026-12-06, "all as recommended"
+Charter: `S20_FRONT_D_CHARTER_2026-12-06` (Nova, from `origin/main` `da62f8a`; project doc `claude/S20_FRONT_D_CHARTER_2026-12-06.md`). The 2026-12-01 copy document `S20-FRONT-CD-COPY-2026-12-01-A` §D named in §9.11 item 14 was never committed and is in neither the repository nor the vault; item 9 below replaces it.
+1. **Run shape.** One branch `s20-front-d` from `da62f8a`. Two dispatches: D1, data and components (the porkchop page's paired return for the pinned cell, `VInfValue`, the JSON export, the epoch-age data); D2, surfaces and copy (the Return-leg panel, compare's column, the symmetric-return sentence). One cold-read end audit, then Clome, then one merge and one deploy.
+2. **End audit includes a truth sweep.** Front D is the first time Front B's numbers reach a user, so the audit checks every rendered panel and column value against the kernel output for a seeded body sample (both families on porkchop, filter on and off), with a mutation check, as Front C's audits did. A Clome read alone is not enough.
+3. **Compare's paired-return column is in the minimal scope** (not cuttable). It is already computed on every compare load (`app/compare/main.ts:1361`).
+4. **No pinned cell:** the panel shows an empty state, like the ΔV stack.
+5. **Precision.** Panel: v∞, entry speed and control Δv to 3 decimals in km/s; arrival C3 to 6 decimals (readout rule S-S17-B0A); declination to 0.1°; durations in whole days; epoch age to 0.1 year, as a magnitude. Compare's column: 3 significant figures.
+6. **Return heatmap view: CUT to Slice 21** (Front D polish, §5 cut rule 4).
+7. **Vectors and constants:** in a collapsed details block in the panel, and in the export.
+8. **Fronts E and F:** decided after Front D merges, with the timeline reread and the hours known.
+9. **Copy §D, approved verbatim.** Placeholders: `{dep}`, `{arr}` dates in the pinned-cell readout's date format; `{D}` `{B}` the support encounter date and body; `{n}` counts, with singular and plural forms; numbers per item 5.
+   - D-1 `Return leg — asteroid to Earth`
+   - D-2 `Pin a cell to see its paired return.`
+   - D-3 `The pinned cell has no converged outbound transfer, so no return is paired with it.`
+   - D-4 `Return departures searched {smin}–{smax} d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.`
+   - D-5 `Departs the asteroid {dep} · arrives at Earth {arr} · {tof} d flight · {stay} d at the asteroid`
+   - D-6 `Asteroid-departure v∞ {x} km/s — the spacecraft's departure burn in this model`
+   - D-7 `Earth-arrival v∞ {x} km/s · arrival C3 {c3} km²/s²`
+   - D-8 `Arrival declination {d}° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)`
+   - D-9 `Natural entry speed {v} km/s (inertial, at 125 km altitude) — within the NHATS 12 km/s entry profile`
+   - D-10 `Natural entry speed {v} km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile`
+   - D-11 `Entry-control Δv {x} km/s — a burn on approach that lowers the entry speed to 12 km/s`
+   - D-12 `Revolutions: M={m}, {branch} branch`
+   - D-13 `Orbit elements: {provenance} · tier {tier}`
+   - D-14 `Asteroid position propagated {y} years from its orbit epoch ({epoch})` (both legs; also on the outbound pinned readout)
+   - D-15 `Not evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.`
+   - D-16 `Vectors and constants` (the v∞,E and asteroid-departure v∞ vectors and both Lambert endpoint velocities in km/s, ICRF equatorial; μ in km³/s²)
+   - D-17 `Download this return grid (JSON)`
+   - D-18 `{n} return cells refused: they arrive at Earth after 2040-12-31, beyond Aster's Earth positions.`
+   - D-19 `{n} return cells hidden: they depart the asteroid at or after the {D} {B} encounter — show them`
+   - D-20 `Showing {n} return cells that depart the asteroid at or after the {D} {B} encounter — hide them`
+   - D-21 `{n} return transfers refused: their arc passes within one solar radius of the Sun.`
+   - D-22 `No return departs the asteroid before the {D} {B} encounter within the search window — turn off the filter`
+   - D-23 `Every return in the search window arrives at Earth after 2040-12-31, beyond Aster's Earth positions.`
+   - D-24 `No return in the search window has a Lambert solution.`
+   - D-25 `This orbit cannot be propagated, so no return is computed: {message}`
+   - D-26 `Return burn`
+   - D-27 `{x} km/s asteroid-departure v∞ · departs {dep}`
+   - D-28 `Compare searches single-revolution (M=0) returns only; for about half of bodies an M=1 return is cheaper, so this burn is an upper bound there.`
+   - D-29 to D-32 `no supported return — turn off the filter` · `arrives after 2040-12-31` · `no Lambert solution` · `cannot be propagated`
+   - D-33 `Sample-return totals here still assume the return burn equals the arrival v∞; the Return leg panel shows the computed return for the pinned cell.`
