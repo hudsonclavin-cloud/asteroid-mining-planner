@@ -28,6 +28,31 @@ export const RETURN_GRID_NOT_EVALUATED = [
   'catchFeasibility',
 ] as const;
 
+const JULIAN_DATE_UNIT = 'days, Julian date, TDB';
+const DURATION_UNIT = 'days';
+
+/**
+ * SS9.17 item 6: the unit of every Julian-date field and every duration field of the export, by
+ * field path ("[]" marks an array of objects). The export's units block is the kernel's units
+ * (RETURN_GRID_METADATA.units, unchanged) plus these. A test walks the export and fails when a
+ * ...JD, ...Jd or ...Days field has no entry here.
+ */
+export const RETURN_GRID_EXPORT_FIELD_UNITS = {
+  'pinnedOutbound.depJD': JULIAN_DATE_UNIT,
+  'supportBoundary.encounterJd': JULIAN_DATE_UNIT,
+  'grid.depStartJD': JULIAN_DATE_UNIT,
+  'grid.depEndJD': JULIAN_DATE_UNIT,
+  'familyGrids[].columns.depJD': JULIAN_DATE_UNIT,
+  'pinnedOutbound.tofDays': DURATION_UNIT,
+  'grid.tofMinDays': DURATION_UNIT,
+  'grid.tofMaxDays': DURATION_UNIT,
+  'grid.stayMinDays': DURATION_UNIT,
+  'grid.stayMaxDays': DURATION_UNIT,
+  'stayWindow.minDays': DURATION_UNIT,
+  'stayWindow.maxDays': DURATION_UNIT,
+  'familyGrids[].columns.tofDays': DURATION_UNIT,
+} as const;
+
 export interface ReturnGridExportFamily {
   readonly M: number;
   readonly cells: readonly PorkchopReturnCell[];
@@ -109,7 +134,7 @@ export interface ReturnGridExport {
   readonly grid: ReturnGridExportInput['grid'] & { readonly cellOrder: string };
   readonly stayWindow: { readonly minDays: number; readonly maxDays: number; readonly maxDaysNote: string };
   readonly families: readonly number[];
-  readonly units: typeof RETURN_GRID_METADATA.units;
+  readonly units: typeof RETURN_GRID_METADATA.units & typeof RETURN_GRID_EXPORT_FIELD_UNITS;
   readonly frame: typeof RETURN_GRID_METADATA.vectorFrame;
   readonly epochScale: string;
   /** Heliocentric gravitational parameter the Lambert solves used, km^3/s^2; null when no cell had a branch. */
@@ -230,7 +255,7 @@ export function buildReturnGridExport(input: ReturnGridExportInput): ReturnGridE
       maxDaysNote: 'a screening choice, not a sourced value (DEC-20-2, OQ-20-2)',
     },
     families: input.families.map((family) => family.M),
-    units: RETURN_GRID_METADATA.units,
+    units: { ...RETURN_GRID_METADATA.units, ...RETURN_GRID_EXPORT_FIELD_UNITS },
     frame: RETURN_GRID_METADATA.vectorFrame,
     epochScale: 'TDB seconds since J2000',
     muKm3S2: firstMu(input.families),

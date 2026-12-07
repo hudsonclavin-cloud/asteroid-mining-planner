@@ -166,7 +166,10 @@ test('metadata: provenance, tier, support boundary, window, families, units, fra
   assert.equal(exported.grid.nDep, 8);
   assert.deepEqual(exported.stayWindow, { minDays: 8, maxDays: 730.5, maxDaysNote: 'a screening choice, not a sourced value (DEC-20-2, OQ-20-2)' });
   assert.deepEqual(exported.families, [0, 1]);
-  assert.deepEqual(exported.units, m.grid.RETURN_GRID_METADATA.units);
+  // Ruled by coordinator 2026-12-07 under SS9.17 item 6: the kernel units plus the export's field units;
+  // no field unit may share a key with (and so override) a kernel unit.
+  assert.deepEqual(exported.units, { ...m.grid.RETURN_GRID_METADATA.units, ...m.exp.RETURN_GRID_EXPORT_FIELD_UNITS });
+  for (const key of Object.keys(m.exp.RETURN_GRID_EXPORT_FIELD_UNITS)) assert.ok(!(key in m.grid.RETURN_GRID_METADATA.units), key);
   assert.equal(exported.frame, m.grid.RETURN_GRID_METADATA.vectorFrame);
   assert.equal(exported.epochScale, 'TDB seconds since J2000');
   const anyBranch = results.flatMap((r) => r.cells.flatMap((c) => c.branches))[0];
@@ -174,6 +177,40 @@ test('metadata: provenance, tier, support boundary, window, families, units, fra
   assert.deepEqual(exported.selection, { ...selection, hideUnsupported: true });
   assert.deepEqual([...exported.notEvaluated].sort(), Object.keys(anyBranch.notEvaluated).sort());
   assert.match(exported.arrivalDeclinationConvention, /\+Z north/);
+});
+
+/** Every key path in the export whose name marks a Julian date (...JD, ...Jd) or a duration (...Days). */
+function datedFieldPaths(value, prefix = '', found = new Set()) {
+  if (Array.isArray(value)) {
+    for (const item of value) if (item !== null && typeof item === 'object') datedFieldPaths(item, `${prefix}[]`, found);
+    return found;
+  }
+  if (value === null || typeof value !== 'object') return found;
+  for (const [key, child] of Object.entries(value)) {
+    // The units block names fields; it is not one.
+    if (prefix === '' && key === 'units') continue;
+    const childPath = prefix === '' ? key : `${prefix}.${key}`;
+    if (/(JD|Jd|Days)$/.test(key)) found.add(childPath);
+    datedFieldPaths(child, childPath, found);
+  }
+  return found;
+}
+
+test('SS9.17 item 6: the units block names every Julian-date field (days, Julian date, TDB) and every duration field (days)', async () => {
+  const { m, input } = await smallGrid();
+  const exported = JSON.parse(JSON.stringify(m.exp.buildReturnGridExport(input)));
+  assert.ok(exported.supportBoundary !== null, 'the fixture must carry a support boundary so its epoch is walked');
+  const paths = datedFieldPaths(exported);
+  // The walk reaches nested columns, not only top-level fields.
+  assert.ok(paths.has('familyGrids[].columns.depJD') && paths.has('familyGrids[].columns.tofDays'), [...paths].join(', '));
+  for (const fieldPath of paths) {
+    const expected = /Days$/.test(fieldPath) ? 'days' : 'days, Julian date, TDB';
+    assert.equal(exported.units[fieldPath], expected, `${fieldPath} has no unit, or the wrong one, in the export's units block`);
+  }
+  // And nothing stale: every field unit names a field the export has.
+  for (const fieldPath of Object.keys(m.exp.RETURN_GRID_EXPORT_FIELD_UNITS)) assert.ok(paths.has(fieldPath), `stale unit entry ${fieldPath}`);
+  assert.equal(exported.units['grid.stayMaxDays'], 'days');
+  assert.equal(exported.units['pinnedOutbound.depJD'], 'days, Julian date, TDB');
 });
 
 test('a window with no selection exports the refusal kind, and an empty grid exports empty columns and a null mu', async () => {
