@@ -55,6 +55,12 @@ import { displayBodyLabel } from '../../boundary/display-body-label.js';
 import { loadTierAssignments, type TierAssignment } from '../../boundary/tier-assignments.js';
 import { fullTierDisclosure, L1_CRITERION, legendLineFor } from '../../porkchop/tier-disclosure.js';
 import { supportBoundaryFor } from '../../porkchop/support-boundary.js';
+import {
+  createPairedReturnController,
+  resolvePairedReturn,
+  type PairedReturnController,
+  type PairedReturnState,
+} from '../../porkchop/paired-return-controller.js';
 import { parseHideUnsupported, withHideUnsupported } from '../../porkchop/compare-url.js';
 import { PORKCHOP_DEPARTURE_END_UTC, PORKCHOP_DEPARTURE_START_UTC } from '../../porkchop/grid-span.js';
 import {
@@ -121,6 +127,8 @@ interface PageState {
   readonly bodyLabel: string;
   readonly bodyElements: AsteroidOrbitalElements;
   readonly client: PorkchopClient;
+  /** The Earth series' last sample, TDB seconds since J2000: the paired return's Earth-span limit (DEC-20-3). */
+  readonly earthMaxTdbSeconds: number;
   /** S18 Item 5: the body's fidelity tier from the committed artifact; null if absent. */
   readonly tier: TierAssignment | null;
   readonly symmetricReturnError: SymmetricReturnErrorArtifact;
@@ -413,6 +421,7 @@ function PorkchopDedicatedPage() {
         bodyLabel: displayBodyLabel(body.name, body.designation),
         bodyElements: body.elements,
         client,
+        earthMaxTdbSeconds: earthStateSeries[earthStateSeries.length - 1].tdbSeconds,
         tier: tierAssignments.get(body.designation) ?? null,
         symmetricReturnError,
       });
@@ -437,6 +446,43 @@ function PorkchopDedicatedPage() {
       }
     };
   }, [requestedBodyId]);
+
+  // S20 Front D step 2: the paired return for the pinned cell, M = 0 and M = 1. Held in page
+  // state for the Return leg panel and the JSON export (Front D, dispatch 2); nothing renders it yet.
+  const [pairedReturnState, setPairedReturnState] = useState<PairedReturnState>({ kind: 'empty' });
+  const pairedReturnController = useRef<PairedReturnController | null>(null);
+  useEffect(() => {
+    setPairedReturnState({ kind: 'empty' });
+    if (pageState === null) {
+      pairedReturnController.current = null;
+      return undefined;
+    }
+    const controller = createPairedReturnController({
+      client: pageState.client,
+      bodyId: pageState.bodyId,
+      bodyElements: pageState.bodyElements,
+      supportBoundary: supportBoundaryFor(pageState.tier),
+      ...(pageState.tier === null ? {} : { bodyMetadata: { tier: pageState.tier.tier } }),
+      earthMaxTdbSeconds: pageState.earthMaxTdbSeconds,
+      onState: setPairedReturnState,
+    });
+    pairedReturnController.current = controller;
+    return () => {
+      controller.dispose();
+      if (pairedReturnController.current === controller) {
+        pairedReturnController.current = null;
+      }
+    };
+  }, [pageState]);
+  useEffect(() => {
+    pairedReturnController.current?.pin(pinnedReadout);
+  }, [pageState, pinnedReadout]);
+  // The filter toggle re-runs the selection only; the kernel is not called again.
+  const pairedReturn = useMemo(
+    () => (pairedReturnState.kind === 'computed' ? resolvePairedReturn(pairedReturnState, hideUnsupported) : null),
+    [pairedReturnState, hideUnsupported],
+  );
+  void pairedReturn;
 
   const isDefaultTourState =
     requestedBodyId === DEFAULT_BODY_ID &&

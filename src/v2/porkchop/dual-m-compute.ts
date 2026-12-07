@@ -1,5 +1,5 @@
 import type { AsteroidOrbitalElements } from '../core/constants/asteroids.js';
-import type { PorkchopGridParams, PorkchopReturnGridParams } from './grid-compute.js';
+import type { PorkchopGridParams, PorkchopReturnBodyMetadata, PorkchopReturnGridParams } from './grid-compute.js';
 import type { PorkchopClient } from './porkchop-client.js';
 import type {
   PorkchopWorkerOutboundGridResultMessage,
@@ -73,6 +73,8 @@ export interface DualReturnFamilyGridRequest {
   readonly bodyId: string;
   readonly bodyElements: AsteroidOrbitalElements;
   readonly gridParams: PorkchopReturnGridParams;
+  /** Provenance echoed onto every return branch; absent fields are reported as not supplied. */
+  readonly bodyMetadata?: PorkchopReturnBodyMetadata;
 }
 
 export interface DualReturnFamilyGrids {
@@ -82,15 +84,17 @@ export interface DualReturnFamilyGrids {
 
 /** Issue the M=0 and M=1 return kernels sequentially behind the client guard. */
 export async function computeDualReturnFamilyGrids(
-  client: PorkchopClient,
+  client: Pick<PorkchopClient, 'computeReturnGrid'>,
   request: DualReturnFamilyGridRequest,
 ): Promise<DualReturnFamilyGrids> {
+  const metadata = request.bodyMetadata === undefined ? {} : { bodyMetadata: request.bodyMetadata };
   const m0 = await client.computeReturnGrid({
     direction: 'return',
     bodyId: request.bodyId,
     bodyElements: request.bodyElements,
     gridParams: request.gridParams,
     M: M_ZERO_REV,
+    ...metadata,
   });
   const m1 = await client.computeReturnGrid({
     direction: 'return',
@@ -98,6 +102,7 @@ export async function computeDualReturnFamilyGrids(
     bodyElements: request.bodyElements,
     gridParams: request.gridParams,
     M: M_ONE_REV,
+    ...metadata,
   });
   return { m0, m1 };
 }
