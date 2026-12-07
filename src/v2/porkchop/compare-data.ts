@@ -33,7 +33,8 @@ import {
   RETURN_STAY_MIN_DAYS,
   pairedReturnGridParams,
 } from './return-selection.js';
-import { entryControlDvModelBKmps, screenEntrySpeed, type EntrySpeedScreen } from './entry-speed.js';
+import type { EntrySpeedScreen } from './entry-speed.js';
+import { derivePairedReturn } from './paired-return-view.js';
 import { selectPairedReturn, segmentWithSupportFilter, type PairedReturnSelection } from './supported-filter.js';
 import type { SupportBoundary } from './support-boundary.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../core/units.js';
@@ -488,25 +489,5 @@ function computePairedReturn(
     earthMaxTdbSeconds,
     computeMs: returnGrid.compute_ms,
   };
-  if (selection.kind !== 'selected') {
-    return { kind: 'computed', selection, cell: null, branch: null, entry: null, grid };
-  }
-  const cell = returnGrid.cells[selection.cellIndex];
-  const branch = cell.branches[selection.branchIndex];
-  return {
-    kind: 'computed',
-    selection,
-    cell: {
-      depJD: cell.depJD,
-      tofDays: cell.tofDays,
-      asteroidDepartureTdbSeconds: cell.asteroidDepartureTdbSeconds,
-      earthArrivalTdbSeconds: cell.earthArrivalTdbSeconds,
-    },
-    branch,
-    entry: {
-      screen: screenEntrySpeed(branch.vInfEKmps),
-      controlDvModelBKmps: entryControlDvModelBKmps(branch.vInfEKmps),
-    },
-    grid,
-  };
+  return { kind: 'computed', ...derivePairedReturn(selection, [returnGrid], grid) };
 }
