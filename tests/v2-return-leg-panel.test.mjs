@@ -864,6 +864,31 @@ test('counts, plural forms of D-21, and the panel\'s through-sun count equals th
   assert.equal(modules.panel.throughSunCellCount(state), selection.throughSunCount);
 });
 
+// ---------------------------------------------------------------- step 3: D-14 on the outbound pinned readout
+
+test('pinned readout: D-14 states the outbound epoch age, at the pinned arrival, before any return', async () => {
+  const held = [];
+  await mount('?body=99942', (message, worker) => held.push({ message, worker }));
+  // No pin: no epoch-age line anywhere.
+  assert.doesNotMatch(document.app.textContent, /Asteroid position propagated/);
+  await pin(PIN_EARLY);
+  const { arrivalJD } = pinnedArrival(PIN_EARLY);
+  const age = modules.epochAge.outboundEpochAge(APOPHIS().elementsEpochTdbSeconds, arrivalJD);
+  const line = modules.copy.epochAgeText(age.yearsText, age.epochLabel);
+  const pageText = document.app.textContent;
+  // The return is still computing, so the only D-14 on the page is the outbound one.
+  assert.ok(panelText().includes(modules.copy.RETURN_LEG_COMPUTING));
+  assert.equal(pageText.split('Asteroid position propagated').length - 1, 1, pageText);
+  assert.ok(pageText.includes(line), `missing ${line}`);
+  // It sits in the pinned readout, right after the arrival date.
+  assert.ok(pageText.includes(`Arrival${modules.formatJd.formatJdTdb(arrivalJD)}${line}`), pageText);
+  // Pin a later cell: the age follows the new arrival.
+  await pin(PIN_LATE);
+  const late = modules.epochAge.outboundEpochAge(APOPHIS().elementsEpochTdbSeconds, pinnedArrival(PIN_LATE).arrivalJD);
+  assert.notEqual(late.yearsText, age.yearsText);
+  assert.ok(document.app.textContent.includes(modules.copy.epochAgeText(late.yearsText, late.epochLabel)));
+});
+
 // ---------------------------------------------------------------- export
 
 test('export: clicking D-17 downloads the JSON D1\'s builder makes for the same state, named by body and arrival, keeping nothing', async () => {

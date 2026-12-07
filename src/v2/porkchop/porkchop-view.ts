@@ -16,6 +16,8 @@ import {
 import type { PorkchopGridParams } from './grid-compute.js';
 import type { PorkchopClient } from './porkchop-client.js';
 import { formatJdTdb } from './format-jd.js';
+import { outboundEpochAge } from './epoch-age.js';
+import { epochAgeText } from './return-leg-copy.js';
 import type { PorkchopWorkerCell } from './porkchop.worker.js';
 import { C3_COLOR_MAX, C3_COLOR_MIN, colorForPorkchopCell } from './colormap.js';
 import { NearZeroC3Badge } from '../app/design/components/NearZeroC3Badge.js';
@@ -1553,6 +1555,12 @@ export function PorkchopView(props: PorkchopViewProps) {
             h('span', null, formatJdTdb(pinnedReadout.depJD)),
             h('span', null, 'Arrival'),
             h('span', null, formatJdTdb(pinnedReadout.arrivalJD)),
+            // D-14 (SS9.14 item 5): the asteroid's position at this arrival is propagated from its orbit epoch.
+            h('span', null, ''),
+            h('span', { style: 'font-size:11px;line-height:1.45;color:#93a4bf;' }, (() => {
+              const age = outboundEpochAge(props.bodyElements.epochTdbSeconds, pinnedReadout.arrivalJD);
+              return epochAgeText(age.yearsText, age.epochLabel);
+            })()),
             h('span', null, 'TOF'),
             h('span', null, `${formatNumber(pinnedReadout.tofDays, 3)} d`),
             h('span', null, 'M'),
