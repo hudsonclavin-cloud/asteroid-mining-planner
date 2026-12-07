@@ -8,7 +8,9 @@
 // table final (Nova, 2026-12-05). "Round 7" is S20_FRONT_C_FIX_ROUND7_2026-12-05, wording
 // final (Nova, 2026-12-05).
 //
-//   C-1   reworded: Hudson 2026-12-03 ("fix it the same way as C-2"); again in Rounds 5 and 6
+//   C-1   reworded: Hudson 2026-12-03 ("fix it the same way as C-2"); again in Rounds 5 and 6;
+//         names its total ("{n} of the {T} windows that qualify without the filter"), Nova
+//         2026-12-06, from the Clome re-gate in SLICE_20_FOUNDING.md SS9.12 (S20-FRONT-C-TAIL-2026-12-06-A)
 //   C-2   reworded: Hudson 2026-12-03 (G-3) and 2026-12-04 (H-2); again in Round 5
 //   C-3   reworded in Rounds 5 and 6
 //   C-4   reworded in Round 5
@@ -53,13 +55,22 @@ function lateArrivals(date: string, encounterBody: string): string {
   return `arrivals at or after the ${date} ${encounterBody} encounter`;
 }
 
-/** C-1 / C-1s: compare, filter on, at least one window counted and at least one window still qualifies. */
-export function hiddenWindowsNotice(n: number, date: string, encounterBody: string): FilterNotice {
-  const lead = n === 1
-    ? '1 window qualifies without the filter, but its'
-    : `${n} windows qualify without the filter, but each one's`;
+/**
+ * C-1 / C-1s: compare, filter on, at least one window counted and at least one window still qualifies.
+ * `n` is the counted windows (hiddenWindowCount); `total` is T, every window that qualifies without
+ * the filter (the unfiltered `practical` length), so n <= total. A total at or below n is read as
+ * "all of them" (n = T); the table has no other case for it.
+ */
+export function hiddenWindowsNotice(n: number, total: number, date: string, encounterBody: string): FilterNotice {
+  const lead = total <= n
+    ? n === 1
+      ? 'The 1 window that qualifies without the filter has its'
+      : `All ${n} windows that qualify without the filter have their`
+    : n === 1
+      ? `1 of the ${total} windows that qualify without the filter has its`
+      : `${n} of the ${total} windows that qualify without the filter have their`;
   return {
-    text: `${lead} best transfer (departure date and flight time) is in no window that qualifies once ${lateArrivals(date, encounterBody)} are excluded — `,
+    text: `${lead} best transfer (departure date and flight time) in no window that qualifies once ${lateArrivals(date, encounterBody)} are excluded — `,
     control: 'turn off the filter',
   };
 }

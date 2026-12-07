@@ -465,9 +465,9 @@ test('C-1 breadth-collapse: hidden window with a SUPPORTED argmin, alongside a s
   assert.equal(out.filtered.practical.length, 1, 'window B\'s remnant (depIdx 5 alone) is below bMinCells');
   assert.equal(out.hiddenWindowCount, 1, 'window B is hidden by breadth-collapse, not by its own argmin arriving after the boundary');
   assert.equal(out.noSupportedWindow, false, 'window A survives, so this is the C-1 path, not C-2');
-  const notice = m.hiddenWindowsNotice(out.hiddenWindowCount, '2028-09-12', 'Earth');
+  const notice = m.hiddenWindowsNotice(out.hiddenWindowCount, out.unfilteredPracticalWindowCount, '2028-09-12', 'Earth');
   const dash = String.fromCharCode(0x2014);
-  assert.deepEqual(notice, { text: `1 window qualifies without the filter, but its best transfer (departure date and flight time) is in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${dash} `, control: 'turn off the filter' },
+  assert.deepEqual(notice, { text: `1 of the 2 windows that qualify without the filter has its best transfer (departure date and flight time) in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded ${dash} `, control: 'turn off the filter' },
     'one clause for both reasons: no "arrives after" claim about a window whose argmin was never itself unsupported');
 });
 
@@ -479,8 +479,8 @@ test('approved copy: C-1..C-7 verbatim with the U+2014 dash, singular and plural
   // Round 6. A Venus boundary on some strings so a hard-coded body name cannot pass.
   const X = 'arrivals at or after the 2028-09-12 Earth encounter';
   const V = 'arrivals at or after the 2026-06-01 Venus encounter';
-  assert.deepEqual(m.hiddenWindowsNotice(3, '2028-09-12', 'Earth'), { text: `3 windows qualify without the filter, but each one's best transfer (departure date and flight time) is in no window that qualifies once ${X} are excluded ${dash} `, control: 'turn off the filter' });
-  assert.deepEqual(m.hiddenWindowsNotice(1, '2026-06-01', 'Venus'), { text: `1 window qualifies without the filter, but its best transfer (departure date and flight time) is in no window that qualifies once ${V} are excluded ${dash} `, control: 'turn off the filter' });
+  assert.deepEqual(m.hiddenWindowsNotice(3, 5, '2028-09-12', 'Earth'), { text: `3 of the 5 windows that qualify without the filter have their best transfer (departure date and flight time) in no window that qualifies once ${X} are excluded ${dash} `, control: 'turn off the filter' });
+  assert.deepEqual(m.hiddenWindowsNotice(1, 2, '2026-06-01', 'Venus'), { text: `1 of the 2 windows that qualify without the filter has its best transfer (departure date and flight time) in no window that qualifies once ${V} are excluded ${dash} `, control: 'turn off the filter' });
   assert.deepEqual(m.noSupportedWindowNotice(2, '2028-09-12', 'Earth'), { text: `No window qualifies once ${X} are excluded; 2 windows qualify without the filter ${dash} `, control: 'turn off the filter' });
   assert.deepEqual(m.noSupportedWindowNotice(1, '2026-06-01', 'Venus'), { text: `No window qualifies once ${V} are excluded; 1 window qualifies without the filter ${dash} `, control: 'turn off the filter' });
   assert.deepEqual(m.shownUnsupportedWindowsNotice(4, '2028-09-12', 'Earth'), { text: `With the filter on, 4 of these windows would have their best transfer (departure date and flight time) in no qualifying window, because ${X} are excluded ${dash} `, control: 'turn on the filter' });
@@ -496,4 +496,59 @@ test('approved copy: C-1..C-7 verbatim with the U+2014 dash, singular and plural
   assert.equal(m.THROUGH_SUN_REFUSAL_COPY, 'Refused: every solution for this cell flies through the Sun (perihelion below one solar radius).');
   // C-13 (G-2 fix addendum): no count in the sentence (see the function's own doc comment).
   assert.deepEqual(m.noPreDateSolutionNotice('2028-09-12', 'Earth'), { text: `No cell arriving before the 2028-09-12 Earth encounter has a solution ${dash} `, control: 'turn off the filter' });
+});
+
+// S20-FRONT-C-TAIL-2026-12-06-A, Step 1: T (unfilteredPracticalWindowCount), the total C-1 names.
+// Mutant killed: T taken from the FILTERED segmentation (here 1, not 2); T replaced by the
+// hidden count n (here 1, not 2).
+test('T is the UNFILTERED practical window count, not the filtered one and not n', async () => {
+  const m = await loadModules();
+  // The breadth-collapse grid of the C-1 test above: two unfiltered windows, one survives masking.
+  const cells = row([3, 3, 3, 3, 1000, 5, 6, 1000]);
+  const boundary = boundaryAt(BASE_ARRIVAL + 6);
+  for (const hide of [true, false]) {
+    const out = m.segmentWithSupportFilter(cells, geometryFor(8, 1), PARAMS, boundary, hide);
+    assert.equal(out.unfilteredPracticalWindowCount, 2, `filter ${hide ? 'on' : 'off'}: both windows qualify without the filter`);
+    assert.equal(out.unfilteredPracticalWindowCount, out.unfiltered.practical.length);
+    assert.equal(out.hiddenWindowCount, 1);
+  }
+  const on = m.segmentWithSupportFilter(cells, geometryFor(8, 1), PARAMS, boundary, true);
+  assert.equal(on.filtered.practical.length, 1, 'setup: the filtered pass has fewer windows than the unfiltered one');
+  assert.ok(on.unfilteredPracticalWindowCount > on.hiddenWindowCount, 'setup: T > n, the first row of the C-1 table');
+});
+
+// Mutant killed: T computed from anything but the same unfiltered list the hidden count loops over
+// (T < n would be possible), or reported as 0 with no boundary.
+test('T >= n always; T = n in the C-2 state; T is reported with no boundary', async () => {
+  const m = await loadModules();
+  // C-2 state: two unfiltered windows, every cell arrives at or after the encounter.
+  const two = row([3, 3, 3, 3, 1000, 5, 5, 1000]);
+  const c2 = m.segmentWithSupportFilter(two, geometryFor(8, 1), PARAMS, boundaryAt(BASE_ARRIVAL), true);
+  assert.equal(c2.noSupportedWindow, true, 'setup: the C-2 state');
+  assert.equal(c2.hiddenWindowCount, 2);
+  assert.equal(c2.unfilteredPracticalWindowCount, c2.hiddenWindowCount, 'C-2 says "N windows qualify without the filter": T equals N');
+  // Whatever the grid, n never exceeds T.
+  for (const [values, at] of [[[10, 9, 8, 7, 2, 1], 4], [[1, 1, 1, 1, 1, 1], 3], [[20, 20, 20, 1, 1, 1], 3], [[3, 3, 3, 3, 1000, 5, 6, 1000], 6]]) {
+    const out = m.segmentWithSupportFilter(row(values), geometryFor(values.length, 1), PARAMS, boundaryAt(BASE_ARRIVAL + at), true);
+    assert.ok(out.hiddenWindowCount <= out.unfilteredPracticalWindowCount, JSON.stringify(values));
+  }
+  // No boundary (L2): nothing is hidden, T still reports the windows that qualify.
+  const l2 = m.segmentWithSupportFilter(row([20, 20, 20, 1, 1, 1]), geometryFor(6, 1), PARAMS, undefined, true);
+  assert.equal(l2.hiddenWindowCount, 0);
+  assert.equal(l2.unfilteredPracticalWindowCount, l2.unfiltered.practical.length);
+});
+
+// Mutant killed: the table collapsed to the old two-way singular/plural split, or the all-case
+// keyed on n === 1 alone.
+test('hiddenWindowsNotice: the four cases of the C-1 table, verbatim', async () => {
+  const m = await loadModules();
+  const dash = String.fromCharCode(0x2014);
+  const X = 'arrivals at or after the 2028-09-12 Earth encounter';
+  const tail = `best transfer (departure date and flight time) in no window that qualifies once ${X} are excluded ${dash} `;
+  const text = (n, t) => m.hiddenWindowsNotice(n, t, '2028-09-12', 'Earth').text;
+  assert.equal(text(11, 16), `11 of the 16 windows that qualify without the filter have their ${tail}`);
+  assert.equal(text(1, 16), `1 of the 16 windows that qualify without the filter has its ${tail}`);
+  assert.equal(text(5, 5), `All 5 windows that qualify without the filter have their ${tail}`);
+  assert.equal(text(1, 1), `The 1 window that qualifies without the filter has its ${tail}`);
+  assert.equal(m.hiddenWindowsNotice(2, 3, '2028-09-12', 'Earth').control, 'turn off the filter');
 });
