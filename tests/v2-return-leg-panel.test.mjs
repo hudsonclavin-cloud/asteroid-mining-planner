@@ -450,7 +450,6 @@ before(async () => {
     catalog: JSON.parse(fs.readFileSync(path.join(repoRoot, 'tests', 'fixtures', 'v2', 'nea-catalog-slice9.json'), 'utf8')),
     tiers: JSON.parse(fs.readFileSync(path.join(repoRoot, 'tools', 'slice18-research', 'tier-sizing-per-body.json'), 'utf8')),
     provenance: JSON.parse(fs.readFileSync(path.join(srcRoot, 'data', 'validation-provenance.json'), 'utf8')),
-    symmetricReturnError: JSON.parse(fs.readFileSync(path.join(srcRoot, 'data', 'symmetric-return-error.json'), 'utf8')),
   };
 
   previous = {};
@@ -490,7 +489,7 @@ before(async () => {
     if (url.includes('nea-catalog-slice9')) return jsonResponse(fixtures.catalog);
     if (url.includes('tier-sizing-per-body')) return jsonResponse(fixtures.tiers);
     if (url.includes('validation-provenance')) return jsonResponse(fixtures.provenance);
-    if (url.includes('symmetric-return-error')) return jsonResponse(fixtures.symmetricReturnError);
+    // S20 Front D2 step 5: the page no longer fetches symmetric-return-error.json; a fetch of it falls through to the throw below.
     throw new Error(`Unexpected test fetch: ${url}`);
   };
   URL.createObjectURL = (blob) => {

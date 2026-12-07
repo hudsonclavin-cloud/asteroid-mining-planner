@@ -566,7 +566,7 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.ok(sampleReturnText.includes(sampleReturnStackMarginSentence), sampleReturnText);
     assert.match(sampleReturnText, /This stack counts launch injection as \u0394V \(a vehicle-agnostic total\); the cost card above does not/);
     assert.match(sampleReturnText, /departure = arrival v∞ under the symmetric-return assumption/);
-    assert.match(sampleReturnText, /off by 0\.08-5\.1 km\/s, sometimes too high and sometimes too low, so treat sample-return totals as rough/);
+    assert.ok(sampleReturnText.includes('Sample-return totals here still assume the return burn equals the arrival v\u221E; the Return leg panel shows the computed return for the pinned cell.'), sampleReturnText);
   } finally {
     render(null, document.app);
     await flushEffects(10);
