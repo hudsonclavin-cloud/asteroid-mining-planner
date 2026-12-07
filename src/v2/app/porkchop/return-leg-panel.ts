@@ -13,7 +13,7 @@ import type {
 } from '../../porkchop/paired-return-controller.js';
 import type { PairedReturnDerivation } from '../../porkchop/paired-return-view.js';
 import { buildReturnGridExport } from '../../porkchop/return-grid-export.js';
-import { countRefusedThroughSunTransfers } from '../../porkchop/return-cell-counts.js';
+import { countReturnCells, type ReturnCellCounts } from '../../porkchop/return-cell-counts.js';
 import {
   ANCHOR_SOURCE_SBDB,
   ANCHOR_SOURCE_STALE_UNANCHORED,
@@ -150,9 +150,14 @@ export function returnGridDownloadFilename(bodyId: string, pinnedArrivalJd: numb
   return `aster-return-${safeBodyId}-${formatJdTdbIsoDate(pinnedArrivalJd)}.json`;
 }
 
+/** D-18, D-19/D-20 and D-21's n over both families (SS9.17 items 1 and 2): distinct cells, refused transfers. */
+export function returnLegCounts(state: ComputedPairedReturnState, boundary: SupportBoundary | undefined): ReturnCellCounts {
+  return countReturnCells([state.grids.m0, state.grids.m1], boundary);
+}
+
 /** D-21's n (SS9.17 item 1): refused return transfers over both families, per DEC-20-14 (per branch, not per cell). */
 export function throughSunTransferCount(state: ComputedPairedReturnState): number {
-  return countRefusedThroughSunTransfers([state.grids.m0, state.grids.m1]);
+  return returnLegCounts(state, undefined).refusedThroughSunTransfers;
 }
 
 /** Hand a JSON text to the browser as a download and keep nothing: the URL is revoked, the anchor removed. */
@@ -357,9 +362,12 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
     }
 
     // The counts (D-18, D-19 or D-20, D-21), each only when non-zero, in every computed state.
-    const earthSpan = 'earthSpanRefusedCount' in selection ? selection.earthSpanRefusedCount : 0;
-    const hidden = 'hiddenCount' in selection ? selection.hiddenCount : 0;
-    const throughSun = throughSunTransferCount(state);
+    // Distinct cells over both families and refused transfers (SS9.17 items 1 and 2), never the
+    // selection's counts, which sum over the families. The hidden count does not depend on the filter.
+    const counts = returnLegCounts(state, boundary);
+    const earthSpan = counts.earthSpanCells;
+    const hidden = counts.hiddenCells;
+    const throughSun = counts.refusedThroughSunTransfers;
     if (Number.isFinite(earthSpan) && earthSpan > 0) {
       body.push(h('div', { key: 'earth-span-count', style: NOTE_STYLE }, earthSpanRefusedText(earthSpan)));
     }

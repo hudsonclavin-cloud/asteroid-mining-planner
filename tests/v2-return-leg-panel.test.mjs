@@ -606,9 +606,9 @@ test('refusal no-supported (filter on, Earth boundary): D-22 with its control an
   const text = panelText();
   const notice = modules.copy.noSupportedReturnNotice('2028-09-12', 'Earth');
   assert.ok(text.includes(notice.text + notice.control), text);
-  const hidden = modules.copy.hiddenReturnCellsNotice(selection.hiddenCount, '2028-09-12', 'Earth');
-  assert.ok(selection.hiddenCount >= 2);
-  assert.ok(text.includes(`${selection.hiddenCount} return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter \u2014 show them`), text);
+  const hidden = modules.copy.hiddenReturnCellsNotice(ownCounts().hidden, '2028-09-12', 'Earth');
+  assert.ok(ownCounts().hidden >= 2);
+  assert.ok(text.includes(`${ownCounts().hidden} return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter \u2014 show them`), text);
   assert.ok(text.includes(hidden.text + hidden.control), text);
   assert.doesNotMatch(text, /Asteroid-departure v\u221E/);
 });
@@ -624,7 +624,7 @@ test('refusal no-supported with a non-Earth boundary (1999 AO10, Venus): D-22 an
     text,
   );
   assert.ok(
-    text.includes(`${selection.hiddenCount} return cells hidden: they depart the asteroid at or after the 2029-02-14 Venus encounter \u2014 show them`),
+    text.includes(`${ownCounts().hidden} return cells hidden: they depart the asteroid at or after the 2029-02-14 Venus encounter \u2014 show them`),
     text,
   );
   assert.doesNotMatch(text, /Earth encounter/);
@@ -637,9 +637,9 @@ test('refusal all-earth-span: D-23 and the D-18 count', async () => {
   assert.equal(selection.kind, 'all-earth-span');
   const text = panelText();
   assert.ok(text.includes(modules.copy.RETURN_ALL_EARTH_SPAN), text);
-  assert.ok(selection.earthSpanRefusedCount >= 2);
+  assert.ok(ownCounts().earthSpan >= 2);
   assert.ok(
-    text.includes(`${selection.earthSpanRefusedCount} return cells refused: they arrive at Earth after 2040-12-31, beyond Aster's Earth positions.`),
+    text.includes(`${ownCounts().earthSpan} return cells refused: they arrive at Earth after 2040-12-31, beyond Aster's Earth positions.`),
     text,
   );
 });
@@ -830,8 +830,8 @@ test('one filter state: the panel\'s D-20 control and Front C\'s grid-extremes c
   await pin(PIN_LATE);
   const { selection } = kernelDerivation(false);
   assert.equal(selection.kind, 'selected');
-  assert.ok(selection.hiddenCount >= 2);
-  const shown = `Showing ${selection.hiddenCount} return cells that depart the asteroid at or after the 2028-09-12 Earth encounter \u2014 hide them`;
+  assert.ok(ownCounts().hidden >= 2);
+  const shown = `Showing ${ownCounts().hidden} return cells that depart the asteroid at or after the 2028-09-12 Earth encounter \u2014 hide them`;
   assert.ok(panelText().includes(shown), panelText());
   // Front C's own notice on the outbound grid says the filter is off (C-7).
   assert.match(document.app.textContent, /Showing \d+ solved cells that arrive at or after the 2028-09-12 Earth encounter/);
@@ -840,7 +840,7 @@ test('one filter state: the panel\'s D-20 control and Front C\'s grid-extremes c
   assert.doesNotMatch(historyUrls.at(-1), /unsupported=show/);
   // Both surfaces now read the filter as on: the panel refuses (D-22) and Front C offers to turn it off.
   const text = panelText();
-  assert.ok(text.includes(`${selection.hiddenCount} return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter \u2014 show them`), text);
+  assert.ok(text.includes(`${ownCounts().hidden} return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter \u2014 show them`), text);
   assert.ok(text.includes('No return departs the asteroid before the 2028-09-12 Earth encounter within the search window'), text);
   assert.doesNotMatch(document.app.textContent, /Showing \d+ solved cells that arrive/);
   assert.match(document.app.textContent, /\d+ solved cells hidden from these extremes: they arrive at or after the 2028-09-12 Earth encounter/);
@@ -882,6 +882,86 @@ test('D-21 counts refused transfers, not cells (SS9.17 item 1): one cell with a 
   const text = panelText();
   assert.equal(harness.returnResults[0].cells[0].status, 'ok');
   assert.ok(text.includes('1 return transfer refused: its arc passes within one solar radius of the Sun.'), text);
+});
+
+test('distinct cells (SS9.17 item 2): an earth-span cell and a hidden cell in both families each count once (D-18, D-19, D-20)', async () => {
+  const cells = (gp, M) => [
+    returnCell(gp, 0, M, 'ok', { vInfAsteroidDepartureKmps: 2 + M }),
+    returnCell(gp, 1, M, 'ok', { vInfAsteroidDepartureKmps: 1, departureAfterSupport: true }),
+    returnCell(gp, 2, M, 'earth-span'),
+  ];
+  const earthSpan = (list) => list.filter((cell) => cell.status === 'earth-span').length;
+  await mount('?body=99942', syntheticReturn(cells, earthSpan));
+  await pin(PIN_EARLY);
+  let text = panelText();
+  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31, beyond Aster's Earth positions."), text);
+  assert.ok(text.includes('1 return cell hidden: it departs the asteroid at or after the 2028-09-12 Earth encounter — show it'), text);
+  panelButton('show it').dispatchEvent({ type: 'click' });
+  await flushEffects();
+  text = panelText();
+  assert.ok(text.includes('Showing 1 return cell that departs the asteroid at or after the 2028-09-12 Earth encounter — hide it'), text);
+});
+
+/** Every count line the panel shows, as numbers. */
+function renderedCounts(text) {
+  const found = {};
+  const patterns = {
+    earthSpan: /(\d+) return cells? refused: (?:it arrives|they arrive)/,
+    hidden: /(\d+) return cells? hidden:/,
+    shown: /Showing (\d+) return cells? that/,
+    throughSun: /(\d+) return transfers? refused:/,
+  };
+  for (const [key, pattern] of Object.entries(patterns)) {
+    const match = text.match(pattern);
+    if (match) found[key] = Number(match[1]);
+  }
+  return found;
+}
+
+/** An independent count over the two families the page received: distinct points, refused branches. */
+function ownCounts() {
+  const [m0, m1] = harness.returnResults;
+  const earthSpan = new Set();
+  const hidden = new Set();
+  let throughSun = 0;
+  for (const grid of [m0, m1]) {
+    for (const cell of grid.cells) {
+      const key = `${cell.depJD}|${cell.tofDays}`;
+      if (cell.status === 'earth-span') earthSpan.add(key);
+      const selectable = cell.branches.filter((b) => b.converged && b.refusalReason === undefined);
+      if (selectable.length > 0 && selectable.every((b) => b.departureAfterSupport === true)) hidden.add(key);
+      throughSun += cell.branches.filter((b) => b.converged && b.refusalReason === 'through-sun').length;
+    }
+  }
+  return { earthSpan: earthSpan.size, hidden: hidden.size, throughSun };
+}
+
+test('real kernel, 99942 and 2022 SL6 pinned: no rendered count exceeds nDep x nTof; each equals an independent count; D-19 and D-20 agree', async () => {
+  const limit = 200 * 100;
+  let sawHidden = false;
+  let sawEarthSpan = false;
+  for (const body of ['99942', '2022%20SL6']) {
+    for (const target of [PIN_EARLY, PIN_LATE, PIN_2040]) {
+      const perFilter = [];
+      for (const search of [`?body=${body}`, `?body=${body}&unsupported=show`]) {
+        await mount(search);
+        await pin(target);
+        const text = panelText();
+        const rendered = renderedCounts(text);
+        const own = ownCounts();
+        const where = `${search} pin ${JSON.stringify(target)}`;
+        for (const [key, value] of Object.entries(rendered)) assert.ok(value <= limit, `${where}: ${key} ${value} > ${limit}`);
+        assert.equal(rendered.earthSpan ?? 0, own.earthSpan, `${where}\n${text}`);
+        assert.equal(rendered.throughSun ?? 0, own.throughSun, `${where}\n${text}`);
+        assert.equal(rendered.hidden ?? rendered.shown ?? 0, own.hidden, `${where}\n${text}`);
+        perFilter.push(rendered.hidden ?? rendered.shown ?? 0);
+        sawHidden ||= own.hidden > 0;
+        sawEarthSpan ||= own.earthSpan > 0;
+      }
+      assert.equal(perFilter[0], perFilter[1], `${body}: D-19 (filter on) and D-20 (filter off) must show the same n`);
+    }
+  }
+  assert.ok(sawHidden && sawEarthSpan, 'the sample must reach both D-18 and D-19/D-20 for this test to mean anything');
 });
 
 // ---------------------------------------------------------------- step 3: D-14 on the outbound pinned readout
