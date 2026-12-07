@@ -51,6 +51,7 @@ import {
 } from '../../porkchop/porkchop-view.js';
 import { loadSlice9NeaCatalogFixture } from '../solar-system/loader.js';
 import { resolveSlice9CatalogBody } from '../../boundary/resolve-catalog-body.js';
+import type { Slice9AnchorSource } from '../../boundary/slice9-nea-catalog.js';
 import { displayBodyLabel } from '../../boundary/display-body-label.js';
 import { loadTierAssignments, type TierAssignment } from '../../boundary/tier-assignments.js';
 import { fullTierDisclosure, L1_CRITERION, legendLineFor } from '../../porkchop/tier-disclosure.js';
@@ -72,6 +73,7 @@ import {
   type TourAnchorRect,
 } from './fk3-guided-tour.js';
 import { ValidationCard } from './validation-card.js';
+import { ReturnLegPanel } from './return-leg-panel.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 
 installGlobalFocusStyle();
@@ -126,6 +128,9 @@ interface PageState {
   readonly bodyId: string;
   readonly bodyLabel: string;
   readonly bodyElements: AsteroidOrbitalElements;
+  /** D-13's provenance (SS9.15 item 2.3, SS9.16): the catalog's per-body anchor source and re-anchor epoch. */
+  readonly anchorSource: Slice9AnchorSource;
+  readonly reanchorEpochTdbJd: number | null;
   readonly client: PorkchopClient;
   /** The Earth series' last sample, TDB seconds since J2000: the paired return's Earth-span limit (DEC-20-3). */
   readonly earthMaxTdbSeconds: number;
@@ -420,6 +425,8 @@ function PorkchopDedicatedPage() {
         bodyId: body.bodyId,
         bodyLabel: displayBodyLabel(body.name, body.designation),
         bodyElements: body.elements,
+        anchorSource: body.anchorSource,
+        reanchorEpochTdbJd: body.reanchorEpochTdbJd,
         client,
         earthMaxTdbSeconds: earthStateSeries[earthStateSeries.length - 1].tdbSeconds,
         tier: tierAssignments.get(body.designation) ?? null,
@@ -448,7 +455,7 @@ function PorkchopDedicatedPage() {
   }, [requestedBodyId]);
 
   // S20 Front D step 2: the paired return for the pinned cell, M = 0 and M = 1. Held in page
-  // state for the Return leg panel and the JSON export (Front D, dispatch 2); nothing renders it yet.
+  // state; the Return leg panel renders it and builds the JSON export from it on click.
   const [pairedReturnState, setPairedReturnState] = useState<PairedReturnState>({ kind: 'empty' });
   const pairedReturnController = useRef<PairedReturnController | null>(null);
   useEffect(() => {
@@ -482,7 +489,6 @@ function PorkchopDedicatedPage() {
     () => (pairedReturnState.kind === 'computed' ? resolvePairedReturn(pairedReturnState, hideUnsupported) : null),
     [pairedReturnState, hideUnsupported],
   );
-  void pairedReturn;
 
   const isDefaultTourState =
     requestedBodyId === DEFAULT_BODY_ID &&
@@ -1137,6 +1143,20 @@ function PorkchopDedicatedPage() {
                 ),
               ],
       ),
+      h(ReturnLegPanel, {
+        state: pairedReturnState,
+        derivation: pairedReturn,
+        hideUnsupported,
+        // The same setter Front C's controls use: one filter state for the page.
+        onHideUnsupportedChange: handleHideUnsupportedChange,
+        supportBoundary: supportBoundaryFor(pageState.tier),
+        bodyId: pageState.bodyId,
+        bodyLabel: pageState.bodyLabel,
+        elementsEpochTdbSeconds: pageState.bodyElements.epochTdbSeconds,
+        anchorSource: pageState.anchorSource,
+        reanchorEpochTdbJd: pageState.reanchorEpochTdbJd,
+        tier: pageState.tier?.tier ?? null,
+      }),
       h(ValidationCard, null),
     ),
     h(

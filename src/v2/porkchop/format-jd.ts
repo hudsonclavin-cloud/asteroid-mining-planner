@@ -28,3 +28,9 @@ export function formatJdTdb(jdTdb: number): string {
   const { year, monthIndex, day } = jdTdbToDateParts(jdTdb);
   return `${year} ${MONTH_LABELS[monthIndex]} ${String(day).padStart(2, '0')}`;
 }
+
+/** The same calendar date as formatJdTdb, as YYYY-MM-DD (S20 Front D2: the return-grid download's file name). */
+export function formatJdTdbIsoDate(jdTdb: number): string {
+  const { year, monthIndex, day } = jdTdbToDateParts(jdTdb);
+  return `${String(year).padStart(4, '0')}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}

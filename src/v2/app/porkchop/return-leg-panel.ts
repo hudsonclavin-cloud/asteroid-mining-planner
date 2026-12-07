@@ -1,0 +1,388 @@
+import { h, type ComponentChildren } from 'preact';
+import { formatJdC3GridLabel } from '../../boundary/c3-grid.js';
+import type { Slice9AnchorSource } from '../../boundary/slice9-nea-catalog.js';
+import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+import type { GridDescriptor } from '../design/components/C3Value.js';
+import { formatVInfKmps, VInfValue } from '../design/components/VInfValue.js';
+import { returnEpochAge } from '../../porkchop/epoch-age.js';
+import { formatJdTdb, formatJdTdbIsoDate } from '../../porkchop/format-jd.js';
+import type {
+  ComputedPairedReturnState,
+  PairedReturnGridMeta,
+  PairedReturnState,
+} from '../../porkchop/paired-return-controller.js';
+import type { PairedReturnDerivation } from '../../porkchop/paired-return-view.js';
+import { buildReturnGridExport } from '../../porkchop/return-grid-export.js';
+import {
+  ANCHOR_SOURCE_SBDB,
+  ANCHOR_SOURCE_STALE_UNANCHORED,
+  anchorSourceReanchoredText,
+  arrivalDeclinationText,
+  asteroidDepartureVInfText,
+  earthArrivalText,
+  earthSpanRefusedText,
+  entryControlDvText,
+  entrySpeedAboveText,
+  entrySpeedWithinText,
+  epochAgeText,
+  hiddenReturnCellsNotice,
+  noSupportedReturnNotice,
+  orbitElementsText,
+  RETURN_ALL_EARTH_SPAN,
+  RETURN_LEG_COMPUTING,
+  RETURN_LEG_DOWNLOAD,
+  RETURN_LEG_EMPTY,
+  RETURN_LEG_NO_OUTBOUND,
+  RETURN_LEG_NOT_EVALUATED,
+  RETURN_LEG_TITLE,
+  RETURN_LEG_VECTOR_LABELS,
+  RETURN_LEG_VECTOR_UNIT_FRAME,
+  RETURN_LEG_VECTORS_SUMMARY,
+  RETURN_NONE_CONVERGED,
+  returnDatesText,
+  returnLegErrorText,
+  returnNotPropagatableText,
+  returnSearchWindowText,
+  revolutionsText,
+  shownReturnCellsNotice,
+  throughSunRefusedText,
+  type ReturnLegNotice,
+} from '../../porkchop/return-leg-copy.js';
+import type { SupportBoundary } from '../../porkchop/support-boundary.js';
+
+// The Return leg panel (S20 Front D, dispatch 2, step 2): renders the porkchop page's paired
+// return for the pinned cell (D1's pairedReturnState and its memoised derivation). Copy comes
+// from return-leg-copy.ts; numbers follow SS9.14 item 5 and SS9.15 item 2.7:
+//   v-infinity, entry speed, control delta-v: VInfValue's 'readout-3dp' (3 decimals, km/s).
+//     The number in the sentence is formatVInfKmps (VInfValue's own formatter); the full
+//     VInfValue string (epoch and grid) is the line's title. A null or non-finite value shows
+//     VInfValue's refusal in place of the sentence (coordinator ruling 2026-12-07, point 1).
+//   arrival C3: the pinned readout's 6-decimal path, "{c3} km^2/s^2 ({grid label})", the label
+//     built from the RETURN grid (gridMeta), never the outbound GRID_PARAMS.
+//   declination 0.1 degree; durations whole days; vectors 6 decimals; mu as stored.
+
+const PANEL_STYLE =
+  'border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:14px;background:rgba(255,255,255,0.03);margin-top:16px;';
+const TITLE_STYLE = 'font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;';
+const MUTED_STYLE = 'font-size:12px;color:#93a4bf;line-height:1.6;';
+const LINE_STYLE = 'font-size:12px;color:#d8e1f1;line-height:1.6;margin-bottom:4px;';
+const NOTE_STYLE = 'font-size:11px;color:#9fb0c8;line-height:1.55;margin-top:6px;';
+const CONTROL_STYLE =
+  'display:inline;margin:0 0 0 2px;padding:0;border:0;background:transparent;color:#7dd3fc;font:inherit;text-decoration:underline;cursor:pointer;';
+const LINK_BUTTON_STYLE =
+  'display:inline-block;margin-top:10px;padding:0;border:0;background:transparent;color:#7dd3fc;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;';
+const DETAILS_STYLE =
+  'margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;line-height:1.55;color:#9fb0c8;';
+
+/** The absent-value token (U+2014), as compare and the pinned readout use it. */
+const ABSENT = '\u2014';
+const V_INF_REFUSAL_SUFFIX = ' not computed';
+
+export interface ReturnLegPanelProps {
+  readonly state: PairedReturnState;
+  /** resolvePairedReturn(state, hideUnsupported) when the state is computed, else null. */
+  readonly derivation: PairedReturnDerivation<PairedReturnGridMeta> | null;
+  readonly hideUnsupported: boolean;
+  /** The page's one filter setter (Front C's): the panel's controls flip the same state. */
+  readonly onHideUnsupportedChange: (hideUnsupported: boolean) => void;
+  readonly supportBoundary: SupportBoundary | undefined;
+  readonly bodyId: string;
+  readonly bodyLabel: string;
+  /** TDB seconds since J2000: the epoch of the body's osculating elements (SS9.15 item 2.5). */
+  readonly elementsEpochTdbSeconds: number;
+  readonly anchorSource: Slice9AnchorSource;
+  readonly reanchorEpochTdbJd: number | null;
+  /** The tier letter, or null when the body is not in the tier artifact. */
+  readonly tier: string | null;
+}
+
+function tdbSecondsToJd(tdbSeconds: number): number {
+  return J2000_TDB_JULIAN_DATE + tdbSeconds / SECONDS_PER_DAY;
+}
+
+/** A date in the pinned readout's format, or the absent token when the epoch is not finite. */
+function formatDate(jdTdb: number): string {
+  return Number.isFinite(jdTdb) ? formatJdTdb(jdTdb) : ABSENT;
+}
+
+function wholeDays(days: number): string {
+  return Number.isFinite(days) ? String(Math.round(days)) : ABSENT;
+}
+
+function isoDateFromJd(jd: number): string {
+  return new Date((jd - 2_440_587.5) * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** The return grid's descriptor, from gridMeta (span and steps), on PORKCHOP_C3_GRID_DESCRIPTOR's pattern. */
+export function returnGridDescriptor(meta: PairedReturnGridMeta): GridDescriptor {
+  return {
+    spanStartUtc: isoDateFromJd(meta.depStartJD),
+    spanEndUtc: isoDateFromJd(meta.depEndJD),
+    nDep: meta.nDep,
+    nTof: meta.nTof,
+    departureStepLabel: `${(meta.depEndJD - meta.depStartJD) / (meta.nDep - 1)} d`,
+    tofStepLabel: `${(meta.tofMaxDays - meta.tofMinDays) / (meta.nTof - 1)} d`,
+  };
+}
+
+/** The return grid's dimensions and steps, as the pinned readout labels its C3. */
+export function returnGridLabel(meta: PairedReturnGridMeta): string {
+  return formatJdC3GridLabel(meta);
+}
+
+/** D-13's provenance (D-13a, D-13b, D-13c), from the catalog's per-body anchorSource. */
+export function anchorProvenanceText(anchorSource: Slice9AnchorSource, reanchorEpochTdbJd: number | null): string {
+  switch (anchorSource) {
+    case 'sbdb':
+      return ANCHOR_SOURCE_SBDB;
+    case 'horizons-reanchor':
+      // The catalog parser refuses a horizons-reanchor record without reanchorEpochTdbJd.
+      return anchorSourceReanchoredText(reanchorEpochTdbJd === null ? ABSENT : formatJdTdb(reanchorEpochTdbJd));
+    case 'stale-unanchored':
+      return ANCHOR_SOURCE_STALE_UNANCHORED;
+  }
+}
+
+/** File-system-safe: anything outside [A-Za-z0-9._-] becomes "_". */
+export function returnGridDownloadFilename(bodyId: string, pinnedArrivalJd: number): string {
+  const safeBodyId = bodyId.replace(/[^A-Za-z0-9._-]/g, '_');
+  return `aster-return-${safeBodyId}-${formatJdTdbIsoDate(pinnedArrivalJd)}.json`;
+}
+
+/** Through-sun cells over both families, by selectPairedReturn's own rule (status 'through-sun'). */
+export function throughSunCellCount(state: ComputedPairedReturnState): number {
+  let count = 0;
+  for (const grid of [state.grids.m0, state.grids.m1]) {
+    for (const cell of grid.cells) {
+      if (cell.status === 'through-sun') count += 1;
+    }
+  }
+  return count;
+}
+
+/** Hand a JSON text to the browser as a download and keep nothing: the URL is revoked, the anchor removed. */
+function downloadJson(filename: string, json: string): void {
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  try {
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function renderNotice(notice: ReturnLegNotice, onClick: () => void, key: string) {
+  return h(
+    'div',
+    { key, style: NOTE_STYLE },
+    notice.text,
+    h('button', { type: 'button', style: CONTROL_STYLE, onClick }, notice.control),
+  );
+}
+
+function vectorText(vector: readonly number[] | undefined): string {
+  if (!Array.isArray(vector) || vector.length !== 3 || !vector.every((component) => Number.isFinite(component))) {
+    return ABSENT;
+  }
+  return `[${vector.map((component) => component.toFixed(6)).join(', ')}] ${RETURN_LEG_VECTOR_UNIT_FRAME}`;
+}
+
+/** One v-infinity line: the approved sentence with VInfValue's number, or VInfValue's refusal. */
+function vInfLine(
+  key: string,
+  value: number,
+  epochLabel: string,
+  grid: GridDescriptor,
+  noun: string,
+  sentence: (formatted: string) => string,
+) {
+  const full = VInfValue({
+    value,
+    unit: 'km/s',
+    epochLabel,
+    grid,
+    refusal: `${noun}${V_INF_REFUSAL_SUFFIX}`,
+    precision: 'readout-3dp',
+  });
+  const formatted = formatVInfKmps(value, 'readout-3dp');
+  return h('div', { key, style: LINE_STYLE, title: full }, formatted === null ? full : sentence(formatted));
+}
+
+export function ReturnLegPanel(props: ReturnLegPanelProps) {
+  const { state } = props;
+  const toggleFilter = () => props.onHideUnsupportedChange(props.hideUnsupported !== true);
+  const body: ComponentChildren[] = [];
+
+  if (state.kind === 'empty') {
+    body.push(h('div', { key: 'empty', style: MUTED_STYLE }, RETURN_LEG_EMPTY));
+  } else if (state.kind === 'no-outbound') {
+    body.push(h('div', { key: 'no-outbound', style: MUTED_STYLE }, RETURN_LEG_NO_OUTBOUND));
+  } else if (state.kind === 'computing') {
+    body.push(h('div', { key: 'computing', style: MUTED_STYLE }, RETURN_LEG_COMPUTING));
+  } else if (state.kind === 'error') {
+    body.push(h('div', { key: 'error', style: 'font-size:12px;color:#fca5a5;line-height:1.6;' }, returnLegErrorText(state.message)));
+  } else if (props.derivation !== null) {
+    const derivation = props.derivation;
+    const selection = derivation.selection;
+    const meta = derivation.grid;
+    const boundary = props.supportBoundary;
+
+    if (selection.kind === 'selected' && derivation.cell !== null && derivation.branch !== null && derivation.entry !== null) {
+      const cell = derivation.cell;
+      const branch = derivation.branch;
+      const entry = derivation.entry;
+      const grid = returnGridDescriptor(meta);
+      const departureLabel = formatDate(tdbSecondsToJd(cell.asteroidDepartureTdbSeconds));
+      const arrivalLabel = formatDate(tdbSecondsToJd(cell.earthArrivalTdbSeconds));
+      const age = returnEpochAge(props.elementsEpochTdbSeconds, cell.asteroidDepartureTdbSeconds);
+      const declination = branch.arrivalDeclinationDeg;
+
+      body.push(
+        h('div', { key: 'window', style: NOTE_STYLE }, returnSearchWindowText(String(meta.stayMinDays), String(meta.stayMaxDays))),
+        h(
+          'div',
+          { key: 'dates', style: `${LINE_STYLE}margin-top:8px;` },
+          returnDatesText(departureLabel, arrivalLabel, wholeDays(cell.tofDays), wholeDays(cell.depJD - state.arrivalJD)),
+        ),
+        vInfLine('vinf-dep', branch.vInfAsteroidDepartureKmps, departureLabel, grid, 'Asteroid-departure v\u221E', asteroidDepartureVInfText),
+        vInfLine('vinf-arr', branch.vInfEKmps, arrivalLabel, grid, 'Earth-arrival v\u221E', (formatted) =>
+          Number.isFinite(branch.arrivalC3)
+            ? `${earthArrivalText(formatted, branch.arrivalC3.toFixed(6))} (${returnGridLabel(meta)})`
+            : `${earthArrivalText(formatted, ABSENT)} (${returnGridLabel(meta)})`,
+        ),
+        h(
+          'div',
+          { key: 'declination', style: LINE_STYLE },
+          arrivalDeclinationText(declination === null || !Number.isFinite(declination) ? ABSENT : declination.toFixed(1)),
+        ),
+        vInfLine(
+          'entry-speed',
+          entry.screen.naturalEntrySpeedKmps,
+          arrivalLabel,
+          grid,
+          'Natural entry speed',
+          entry.screen.exceedsLimit ? entrySpeedAboveText : entrySpeedWithinText,
+        ),
+        entry.screen.exceedsLimit
+          ? vInfLine('entry-control', entry.controlDvModelBKmps, arrivalLabel, grid, 'Entry-control \u0394v', entryControlDvText)
+          : null,
+        h('div', { key: 'revolutions', style: LINE_STYLE }, revolutionsText(String(branch.M), branch.branch)),
+        h(
+          'div',
+          { key: 'elements', style: LINE_STYLE },
+          orbitElementsText(anchorProvenanceText(props.anchorSource, props.reanchorEpochTdbJd), props.tier ?? ABSENT),
+        ),
+        h('div', { key: 'epoch-age', style: LINE_STYLE }, epochAgeText(age.yearsText, age.epochLabel)),
+        h('div', { key: 'not-evaluated', style: NOTE_STYLE }, RETURN_LEG_NOT_EVALUATED),
+        h(
+          'details',
+          { key: 'vectors', style: DETAILS_STYLE },
+          h('summary', { style: 'cursor:pointer;color:#a5b4cf;' }, RETURN_LEG_VECTORS_SUMMARY),
+          h(
+            'div',
+            { style: 'margin-top:6px;display:grid;grid-template-columns:max-content 1fr;gap:4px 10px;word-break:break-all;' },
+            h('span', null, RETURN_LEG_VECTOR_LABELS.vInfE),
+            h('span', null, vectorText(branch.vInfE)),
+            h('span', null, RETURN_LEG_VECTOR_LABELS.vInfAsteroidDeparture),
+            h('span', null, vectorText(branch.vInfAsteroidDeparture)),
+            h('span', null, RETURN_LEG_VECTOR_LABELS.v1),
+            h('span', null, vectorText(branch.v1)),
+            h('span', null, RETURN_LEG_VECTOR_LABELS.v2),
+            h('span', null, vectorText(branch.v2)),
+            h('span', null, RETURN_LEG_VECTOR_LABELS.mu),
+            h('span', null, Number.isFinite(branch.muKm3S2) ? `${branch.muKm3S2} km\u00B3/s\u00B2` : ABSENT),
+          ),
+        ),
+        h(
+          'button',
+          {
+            key: 'download',
+            type: 'button',
+            style: LINK_BUTTON_STYLE,
+            onClick: () => {
+              // Built on click from the stored grids (D1's builder); nothing is kept afterwards.
+              const exported = buildReturnGridExport({
+                body: {
+                  bodyId: props.bodyId,
+                  label: props.bodyLabel,
+                  elementProvenance: anchorProvenanceText(props.anchorSource, props.reanchorEpochTdbJd),
+                  tier: props.tier,
+                },
+                supportBoundary: props.supportBoundary,
+                pinnedOutbound: {
+                  depJD: state.pin.depJD,
+                  tofDays: state.pin.tofDays,
+                  M: state.pin.M,
+                  branch: state.pin.selectedBranchLabel,
+                },
+                grid: {
+                  nDep: meta.nDep,
+                  nTof: meta.nTof,
+                  depStartJD: meta.depStartJD,
+                  depEndJD: meta.depEndJD,
+                  tofMinDays: meta.tofMinDays,
+                  tofMaxDays: meta.tofMaxDays,
+                  stayMinDays: meta.stayMinDays,
+                  stayMaxDays: meta.stayMaxDays,
+                  earthMaxTdbSeconds: meta.earthMaxTdbSeconds,
+                },
+                families: [
+                  { M: 0, cells: state.grids.m0.cells, earthSpanRefusedCount: state.grids.m0.earthSpanRefusedCount },
+                  { M: 1, cells: state.grids.m1.cells, earthSpanRefusedCount: state.grids.m1.earthSpanRefusedCount },
+                ],
+                selection,
+                hideUnsupported: props.hideUnsupported,
+                generatedAtUtc: new Date().toISOString(),
+                buildId: null,
+              });
+              downloadJson(returnGridDownloadFilename(props.bodyId, state.arrivalJD), JSON.stringify(exported));
+            },
+          },
+          RETURN_LEG_DOWNLOAD,
+        ),
+      );
+    } else if (selection.kind === 'no-supported') {
+      body.push(
+        boundary === undefined
+          ? null
+          : renderNotice(noSupportedReturnNotice(boundary.encounterDateLabel, boundary.encounterBody), toggleFilter, 'no-supported'),
+      );
+    } else if (selection.kind === 'all-earth-span') {
+      body.push(h('div', { key: 'all-earth-span', style: MUTED_STYLE }, RETURN_ALL_EARTH_SPAN));
+    } else if (selection.kind === 'none-converged') {
+      body.push(h('div', { key: 'none-converged', style: MUTED_STYLE }, RETURN_NONE_CONVERGED));
+    } else if (selection.kind === 'not-propagatable') {
+      body.push(h('div', { key: 'not-propagatable', style: MUTED_STYLE }, returnNotPropagatableText(selection.message)));
+    }
+
+    // The counts (D-18, D-19 or D-20, D-21), each only when non-zero, in every computed state.
+    const earthSpan = 'earthSpanRefusedCount' in selection ? selection.earthSpanRefusedCount : 0;
+    const hidden = 'hiddenCount' in selection ? selection.hiddenCount : 0;
+    const throughSun = throughSunCellCount(state);
+    if (Number.isFinite(earthSpan) && earthSpan > 0) {
+      body.push(h('div', { key: 'earth-span-count', style: NOTE_STYLE }, earthSpanRefusedText(earthSpan)));
+    }
+    if (boundary !== undefined && hidden > 0) {
+      const notice = props.hideUnsupported
+        ? hiddenReturnCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody)
+        : shownReturnCellsNotice(hidden, boundary.encounterDateLabel, boundary.encounterBody);
+      body.push(renderNotice(notice, toggleFilter, 'hidden-count'));
+    }
+    if (throughSun > 0) {
+      body.push(h('div', { key: 'through-sun-count', style: NOTE_STYLE }, throughSunRefusedText(throughSun)));
+    }
+  }
+
+  return h(
+    'section',
+    { class: 'porkchop-return-leg', style: PANEL_STYLE },
+    h('div', { style: TITLE_STYLE }, RETURN_LEG_TITLE),
+    body,
+  );
+}
