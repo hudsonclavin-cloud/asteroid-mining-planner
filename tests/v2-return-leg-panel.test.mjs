@@ -636,10 +636,10 @@ test('refusal all-earth-span: D-23 and the D-18 count', async () => {
   const { selection } = kernelDerivation(false);
   assert.equal(selection.kind, 'all-earth-span');
   const text = panelText();
-  assert.ok(text.includes(modules.copy.RETURN_ALL_EARTH_SPAN), text);
+  assert.ok(text.includes("Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
   assert.ok(ownCounts().earthSpan >= 2);
   assert.ok(
-    text.includes(`${ownCounts().earthSpan} return cells refused: they arrive at Earth after 2040-12-31, beyond Aster's Earth positions.`),
+    text.includes(`${ownCounts().earthSpan} return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.`),
     text,
   );
 });
@@ -850,7 +850,7 @@ test('counts, singular forms: one earth-span cell (D-18), one hidden cell (D-19,
   await mount('?body=99942', syntheticReturn(cells, earthSpan));
   await pin(PIN_EARLY);
   let text = panelText();
-  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31, beyond Aster's Earth positions."), text);
+  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
   assert.ok(text.includes('1 return cell hidden: it departs the asteroid at or after the 2028-09-12 Earth encounter \u2014 show it'), text);
   assert.ok(text.includes('1 return transfer refused: its arc passes within one solar radius of the Sun.'), text);
 
@@ -933,7 +933,7 @@ test('distinct cells (SS9.17 item 2): an earth-span cell and a hidden cell in bo
   await mount('?body=99942', syntheticReturn(cells, earthSpan));
   await pin(PIN_EARLY);
   let text = panelText();
-  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31, beyond Aster's Earth positions."), text);
+  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
   assert.ok(text.includes('1 return cell hidden: it departs the asteroid at or after the 2028-09-12 Earth encounter — show it'), text);
   panelButton('show it').dispatchEvent({ type: 'click' });
   await flushEffects();
@@ -1120,4 +1120,90 @@ test('D-13: each anchor source renders its own label; D-13b names the record\'s 
   // D-13d is withdrawn (SS9.16 item 4): no state renders "not supplied".
   assert.doesNotMatch(reanchored, /not supplied/);
   render(null, host);
+});
+
+// ---------------------------------------------------------------- SS9.19 item 1: {earthEnd} (direct render)
+
+/** The Return leg panel for a computed state, rendered on its own; returns its text. */
+function drawComputed(grids, gridParams, earthMaxTdbSeconds) {
+  const state = {
+    kind: 'computed',
+    pin: { status: 'ok', depJD: J2000, tofDays: 100, M: 0, selectedBranchIndex: 0, selectedBranchLabel: 'single' },
+    arrivalJD: J2000 - 8,
+    grids,
+    gridMeta: { ...gridParams, families: [0, 1], stayMinDays: 8, stayMaxDays: 730.5, earthMaxTdbSeconds, computeMs: 0 },
+  };
+  const derivation = modules.controller.resolvePairedReturn(state, false);
+  const host = document.createElement('div');
+  render(h(modules.panel.ReturnLegPanel, {
+    state, derivation, hideUnsupported: false, onHideUnsupportedChange() {},
+    supportBoundary: undefined, bodyId: 'asteroid-x', bodyLabel: 'x',
+    elementsEpochTdbSeconds: 0, anchorSource: 'sbdb', reanchorEpochTdbJd: null, tier: 'L2',
+  }), host);
+  const text = host.textContent;
+  render(null, host);
+  return { text, derivation };
+}
+
+async function realEarthMaxTdbSeconds() {
+  const horizons = await load('boundary/horizons.js');
+  return horizons.ingestSlice2Fixture(fixtures.earth).earth.at(-1).state.tdbSeconds;
+}
+
+test('SS9.19 item 1: D-18 and D-23 state the cutoff read from the data (real series 2040-12-31 00:00 TDB; a synthetic series elsewhere)', async () => {
+  const realMax = await realEarthMaxTdbSeconds();
+  assert.equal(modules.formatJd.formatTdbSecondsIsoMinute(realMax), '2040-12-31 00:00 TDB');
+  const days = (Date.UTC(2035, 5, 15) - Date.UTC(2000, 0, 1)) / 86_400_000;
+  const syntheticMax = (days - 0.5) * DAY + 6 * 3_600 + 30 * 60;
+  assert.equal(modules.formatJd.formatTdbSecondsIsoMinute(syntheticMax), '2035-06-15 06:30 TDB');
+  const gp = modules.returnSelection.pairedReturnGridParams(0, { nDep: 200, nTof: 100 });
+  const allEarthSpan = (M) => ({ cells: [returnCell(gp, 0, M, 'earth-span'), returnCell(gp, 1, M, 'earth-span')], earthSpanRefusedCount: 2 });
+  const oneEarthSpan = (M) => ({ cells: [returnCell(gp, 0, M), returnCell(gp, 1, M, 'earth-span')], earthSpanRefusedCount: 1 });
+  for (const [max, end] of [[realMax, '2040-12-31 00:00 TDB'], [syntheticMax, '2035-06-15 06:30 TDB']]) {
+    const plural = drawComputed({ m0: allEarthSpan(0), m1: allEarthSpan(1) }, gp, max);
+    assert.equal(plural.derivation.selection.kind, 'all-earth-span');
+    assert.ok(plural.text.includes(`Every return in the search window arrives at Earth after ${end}, beyond Aster's Earth positions.`), plural.text);
+    assert.ok(plural.text.includes(`2 return cells refused: they arrive at Earth after ${end}, beyond Aster's Earth positions.`), plural.text);
+    const singular = drawComputed({ m0: oneEarthSpan(0), m1: oneEarthSpan(1) }, gp, max);
+    assert.ok(singular.text.includes(`1 return cell refused: it arrives at Earth after ${end}, beyond Aster's Earth positions.`), singular.text);
+    if (max === syntheticMax) {
+      assert.doesNotMatch(plural.text, /2040-12-31/);
+      assert.doesNotMatch(singular.text, /2040-12-31/);
+    }
+  }
+});
+
+test('SS9.19 item 1: a return cell arriving 2040-12-31 12:00 TDB is refused by the kernel and counted in D-18', async () => {
+  const realMax = await realEarthMaxTdbSeconds();
+  const [grid, herm, kep, horizons, catalog] = await Promise.all([
+    load('porkchop/grid-compute.js'), load('core/interpolators/hermite.js'), load('core/propagators/keplerian.js'),
+    load('boundary/horizons.js'), load('boundary/slice9-nea-catalog.js'),
+  ]);
+  const earth = horizons.ingestSlice2Fixture(fixtures.earth).earth.map((sample) => sample.state);
+  const body = Object.values(catalog.ingestSlice9Fixture(fixtures.catalog).asteroids).find((b) => b.designation === '99942');
+  const deps = {
+    getEarthStateAtTdbSeconds: (t) => herm.interpolateBodyStateSeries('earth', earth, t),
+    propagateTargetStateAtTdbSeconds: (elements, t) => kep.propagateKeplerianStateVectors(elements, t),
+    nowMs: () => 0,
+  };
+  // One departure, 200 d before the last Earth sample; flights of 199.5, 200 and 200.5 d arrive
+  // 2040-12-30 12:00, 2040-12-31 00:00 (the last sample itself) and 2040-12-31 12:00 TDB.
+  const lastSampleJd = J2000 + realMax / DAY;
+  const gp = { depStartJD: lastSampleJd - 200, depEndJD: lastSampleJd - 200, nDep: 1, tofMinDays: 199.5, tofMaxDays: 200.5, nTof: 3 };
+  const saved = console.log;
+  console.log = () => {};
+  let results;
+  try {
+    results = [0, 1].map((M) => grid.computeReturnPorkchopGrid(body.elements, gp, M, deps, realMax, { tier: 'L1' }));
+  } finally {
+    console.log = saved;
+  }
+  for (const result of results) {
+    const arrivals = result.cells.map((cell) => modules.formatJd.formatTdbSecondsIsoMinute((cell.depJD - J2000 + cell.tofDays) * DAY));
+    assert.deepEqual(arrivals, ['2040-12-30 12:00 TDB', '2040-12-31 00:00 TDB', '2040-12-31 12:00 TDB']);
+    assert.deepEqual(result.cells.map((cell) => cell.status === 'earth-span'), [false, false, true]);
+    assert.equal(result.earthSpanRefusedCount, 1);
+  }
+  const { text } = drawComputed({ m0: results[0], m1: results[1] }, gp, realMax);
+  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
 });

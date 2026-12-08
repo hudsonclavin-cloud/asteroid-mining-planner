@@ -8,12 +8,15 @@
 // D-13d withdrawn; approved 2026-12-07) and SS9.17 (Front D audit 1 rulings; approved
 // 2026-12-07): D-7 with its grid suffix (item 3); the singular forms of D-18 to D-21 (item
 // 5.1); the D-16 row labels (item 5.2); VInfValue's refusal text (item 5.3); D-27's {dep} in
-// compare's ISO date format (item 5.4).
+// compare's ISO date format (item 5.4); and SS9.19 item 1 (approved 2026-12-07): D-18, D-23 and
+// D-30 state the exact Earth-span cutoff, {earthEnd}.
 //
 // Placeholders, per SS9.14 item 9 as corrected by SS9.17 item 5.4: {dep} {arr} {epoch} are
 // dates in the pinned readout's date format (formatJdTdb) on the panel, and compare's ISO date
 // (YYYY-MM-DD) in D-27; {D} {B} the support boundary's encounter date label and body; numbers
-// arrive already formatted by the caller (SS9.14 item 5, SS9.15 item 2.7).
+// arrive already formatted by the caller (SS9.14 item 5, SS9.15 item 2.7). {earthEnd} (SS9.19
+// item 1) is the last Earth sample's epoch, read from the data (earthMaxTdbSeconds) and formatted
+// "YYYY-MM-DD HH:MM TDB" by formatTdbSecondsIsoMinute (format-jd.ts); it is never typed here.
 
 /** A notice sentence plus the control that follows it (the sentence ends with an em dash and a space). */
 export interface ReturnLegNotice {
@@ -136,11 +139,11 @@ export const RETURN_LEG_VECTOR_UNIT_FRAME = 'km/s, ICRF equatorial';
 /** D-17 */
 export const RETURN_LEG_DOWNLOAD = 'Download this return grid (JSON)';
 
-/** D-18; singular ratified in SS9.17 item 5.1. */
-export function earthSpanRefusedText(n: number): string {
+/** D-18; singular ratified in SS9.17 item 5.1; {earthEnd} per SS9.19 item 1. */
+export function earthSpanRefusedText(n: number, earthEnd: string): string {
   return n === 1
-    ? "1 return cell refused: it arrives at Earth after 2040-12-31, beyond Aster's Earth positions."
-    : `${n} return cells refused: they arrive at Earth after 2040-12-31, beyond Aster's Earth positions.`;
+    ? `1 return cell refused: it arrives at Earth after ${earthEnd}, beyond Aster's Earth positions.`
+    : `${n} return cells refused: they arrive at Earth after ${earthEnd}, beyond Aster's Earth positions.`;
 }
 
 /** D-19 (filter on); singular ratified in SS9.17 item 5.1. */
@@ -172,9 +175,10 @@ export function noSupportedReturnNotice(date: string, body: string): ReturnLegNo
   };
 }
 
-/** D-23 (selection kind 'all-earth-span'). */
-export const RETURN_ALL_EARTH_SPAN =
-  "Every return in the search window arrives at Earth after 2040-12-31, beyond Aster's Earth positions.";
+/** D-23 (selection kind 'all-earth-span'); {earthEnd} per SS9.19 item 1. */
+export function returnAllEarthSpanText(earthEnd: string): string {
+  return `Every return in the search window arrives at Earth after ${earthEnd}, beyond Aster's Earth positions.`;
+}
 
 /** D-24 (selection kind 'none-converged'). */
 export const RETURN_NONE_CONVERGED = 'No return in the search window has a Lambert solution.';
@@ -202,8 +206,10 @@ export const RETURN_BURN_NO_SUPPORTED: ReturnLegNotice = {
   control: 'turn off the filter',
 };
 
-/** D-30: compare cell, 'all-earth-span'. */
-export const RETURN_BURN_ALL_EARTH_SPAN = 'arrives after 2040-12-31';
+/** D-30: compare cell, 'all-earth-span'; {earthEnd} per SS9.19 item 1. */
+export function returnBurnAllEarthSpanText(earthEnd: string): string {
+  return `arrives after ${earthEnd}`;
+}
 
 /** D-31: compare cell, 'none-converged'. */
 export const RETURN_BURN_NONE_CONVERGED = 'no Lambert solution';

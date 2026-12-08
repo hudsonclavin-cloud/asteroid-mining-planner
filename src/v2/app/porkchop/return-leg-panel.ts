@@ -5,7 +5,7 @@ import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
 import type { GridDescriptor } from '../design/components/C3Value.js';
 import { formatVInfKmps, VInfValue } from '../design/components/VInfValue.js';
 import { returnEpochAge } from '../../porkchop/epoch-age.js';
-import { formatJdTdb, formatJdTdbIsoDate } from '../../porkchop/format-jd.js';
+import { formatJdTdb, formatJdTdbIsoDate, formatTdbSecondsIsoMinute } from '../../porkchop/format-jd.js';
 import type {
   ComputedPairedReturnState,
   PairedReturnGridMeta,
@@ -29,7 +29,6 @@ import {
   hiddenReturnCellsNotice,
   noSupportedReturnNotice,
   orbitElementsText,
-  RETURN_ALL_EARTH_SPAN,
   RETURN_LEG_COMPUTING,
   RETURN_LEG_DOWNLOAD,
   RETURN_LEG_EMPTY,
@@ -40,6 +39,7 @@ import {
   RETURN_LEG_VECTOR_UNIT_FRAME,
   RETURN_LEG_VECTORS_SUMMARY,
   RETURN_NONE_CONVERGED,
+  returnAllEarthSpanText,
   returnDatesText,
   returnLegErrorText,
   returnNotPropagatableText,
@@ -245,6 +245,8 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
     const selection = derivation.selection;
     const meta = derivation.grid;
     const boundary = props.supportBoundary;
+    // SS9.19 item 1: {earthEnd}, the last Earth sample the return kernel was given (D1's gridMeta).
+    const earthEnd = formatTdbSecondsIsoMinute(meta.earthMaxTdbSeconds);
 
     if (selection.kind === 'selected' && derivation.cell !== null && derivation.branch !== null && derivation.entry !== null) {
       const cell = derivation.cell;
@@ -367,7 +369,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
           : renderNotice(noSupportedReturnNotice(boundary.encounterDateLabel, boundary.encounterBody), toggleFilter, 'no-supported'),
       );
     } else if (selection.kind === 'all-earth-span') {
-      body.push(h('div', { key: 'all-earth-span', style: MUTED_STYLE }, RETURN_ALL_EARTH_SPAN));
+      body.push(h('div', { key: 'all-earth-span', style: MUTED_STYLE }, returnAllEarthSpanText(earthEnd)));
     } else if (selection.kind === 'none-converged') {
       body.push(h('div', { key: 'none-converged', style: MUTED_STYLE }, RETURN_NONE_CONVERGED));
     } else if (selection.kind === 'not-propagatable') {
@@ -382,7 +384,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
     const hidden = counts.hiddenCells;
     const throughSun = counts.refusedThroughSunTransfers;
     if (Number.isFinite(earthSpan) && earthSpan > 0) {
-      body.push(h('div', { key: 'earth-span-count', style: NOTE_STYLE }, earthSpanRefusedText(earthSpan)));
+      body.push(h('div', { key: 'earth-span-count', style: NOTE_STYLE }, earthSpanRefusedText(earthSpan, earthEnd)));
     }
     if (boundary !== undefined && hidden > 0) {
       const notice = props.hideUnsupported

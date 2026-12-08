@@ -29,6 +29,25 @@ export function formatJdTdb(jdTdb: number): string {
   return `${year} ${MONTH_LABELS[monthIndex]} ${String(day).padStart(2, '0')}`;
 }
 
+const SECONDS_PER_DAY = 86_400;
+/** J2000 (JD 2451545.0 TDB) is 2000-01-01 12:00 TDB; this is that calendar day's 00:00 TDB as a Julian date. */
+const J2000_MIDNIGHT_JD_TDB = 2_451_544.5;
+
+/**
+ * A TDB epoch (seconds since J2000 TDB) as "YYYY-MM-DD HH:MM TDB", the time truncated to the minute
+ * after rounding to the nearest second (SLICE_20 SS9.19 item 1: {earthEnd}, the last Earth sample).
+ * The epoch is TDB and is printed as TDB: no conversion to UTC.
+ */
+export function formatTdbSecondsIsoMinute(tdbSeconds: number): string {
+  const secondsFromJ2000Midnight = Math.round(tdbSeconds) + SECONDS_PER_DAY / 2;
+  const days = Math.floor(secondsFromJ2000Midnight / SECONDS_PER_DAY);
+  const secondOfDay = secondsFromJ2000Midnight - days * SECONDS_PER_DAY;
+  const date = formatJdTdbIsoDate(J2000_MIDNIGHT_JD_TDB + days);
+  const hours = Math.floor(secondOfDay / 3_600);
+  const minutes = Math.floor((secondOfDay - hours * 3_600) / 60);
+  return `${date} ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')} TDB`;
+}
+
 /** The same calendar date as formatJdTdb, as YYYY-MM-DD (S20 Front D2: the return-grid download's file name). */
 export function formatJdTdbIsoDate(jdTdb: number): string {
   const { year, monthIndex, day } = jdTdbToDateParts(jdTdb);

@@ -42,6 +42,24 @@ before(async () => {
   ({ formatJdTdb } = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'format-jd.js')).href));
 });
 
+// SS9.19 item 1: the real Earth series' last sample, through the ingest compare itself uses.
+let realEarthMax;
+before(async () => {
+  const horizons = await import(pathToFileURL(path.join(tempOutDir, 'boundary', 'horizons.js')).href);
+  const fixture = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'data', 'horizons-inner-solar-system-2026-2040.json'), 'utf8'));
+  realEarthMax = horizons.ingestSlice2Fixture(fixture).earth.at(-1).state.tdbSeconds;
+});
+
+function realEarthMaxTdbSeconds() {
+  assert.ok(Number.isFinite(realEarthMax), 'the real Earth series must be loaded');
+  return realEarthMax;
+}
+
+/** The same paired return with the return grid's Earth maximum replaced. */
+function withEarthMax(pairedReturn, earthMaxTdbSeconds) {
+  return { ...pairedReturn, grid: { ...pairedReturn.grid, earthMaxTdbSeconds } };
+}
+
 function textOf(value) {
   if (value === null || value === undefined || typeof value === 'boolean') return '';
   if (typeof value === 'string' || typeof value === 'number') return String(value);
@@ -179,7 +197,7 @@ test('no-supported: D-29 with a working "turn off the filter" control', () => {
 });
 
 test('all-earth-span, none-converged, not-propagatable: D-30, D-31, D-32', () => {
-  assert.equal(textOf(returnCell(computed({ kind: 'all-earth-span' })).cell), 'arrives after 2040-12-31');
+  assert.equal(textOf(returnCell(withEarthMax(computed({ kind: 'all-earth-span' }), realEarthMaxTdbSeconds())).cell), 'arrives after 2040-12-31 00:00 TDB');
   assert.equal(textOf(returnCell(computed({ kind: 'none-converged', earthSpanRefusedCount: 0 })).cell), 'no Lambert solution');
   assert.equal(textOf(returnCell(computed({ kind: 'not-propagatable', message: 'Orbit is not elliptical.' })).cell), 'cannot be propagated');
 });
@@ -220,4 +238,19 @@ test('the D-28 note appears once: in the header, never in a row', () => {
   ];
   const page = textOf(m.compareTableHeaders('Falcon 9')) + rows.map(textOf).join('');
   assert.equal(page.split(copy.RETURN_BURN_HEADER_NOTE).length - 1, 1);
+});
+
+// ---------------------------------------------------------------- SS9.19 item 1: {earthEnd}
+
+test('SS9.19 item 1: D-30 states the last Earth sample, read from the grid, in TDB to the minute', () => {
+  const allEarthSpan = computed({ kind: 'all-earth-span' });
+  // The real series ends 2040-12-31 00:00 TDB.
+  assert.equal(textOf(returnCell(withEarthMax(allEarthSpan, realEarthMaxTdbSeconds())).cell), 'arrives after 2040-12-31 00:00 TDB');
+  assert.equal(copy.returnBurnAllEarthSpanText('2040-12-31 00:00 TDB'), 'arrives after 2040-12-31 00:00 TDB');
+  // A synthetic series ending 2035-06-15 06:30 TDB: the cell follows the data, never a typed date.
+  const days = (Date.UTC(2035, 5, 15) - Date.UTC(2000, 0, 1)) / 86_400_000;
+  const synthetic = (days - 0.5) * DAY + 6 * 3_600 + 30 * 60;
+  const text = textOf(returnCell(withEarthMax(allEarthSpan, synthetic)).cell);
+  assert.equal(text, 'arrives after 2035-06-15 06:30 TDB');
+  assert.doesNotMatch(text, /2040-12-31/);
 });

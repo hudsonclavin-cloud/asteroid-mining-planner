@@ -58,16 +58,16 @@ import {
   type ComparePairedReturnGrid,
 } from '../../porkchop/compare-data.js';
 import {
-  RETURN_BURN_ALL_EARTH_SPAN,
   RETURN_BURN_HEADER,
   RETURN_BURN_HEADER_NOTE,
   RETURN_BURN_NONE_CONVERGED,
   RETURN_BURN_NOT_PROPAGATABLE,
   RETURN_BURN_NO_SUPPORTED,
+  returnBurnAllEarthSpanText,
   returnBurnCellText,
   vInfNotComputedText,
 } from '../../porkchop/return-leg-copy.js';
-import { formatJdTdb, formatJdTdbIsoDate } from '../../porkchop/format-jd.js';
+import { formatJdTdb, formatJdTdbIsoDate, formatTdbSecondsIsoMinute } from '../../porkchop/format-jd.js';
 import { VInfValue, formatVInfKmps } from '../design/components/VInfValue.js';
 import {
   COMPARE_BODIES_CAP,
@@ -833,7 +833,9 @@ function renderReturnBurnCell(pairedReturn: ComparePairedReturn | undefined, fil
           ? h('span', { style: 'color:#cbd5e1;' }, `${RETURN_BURN_NO_SUPPORTED.text}${RETURN_BURN_NO_SUPPORTED.control}`)
           : renderFilterNotice(RETURN_BURN_NO_SUPPORTED, filter.onToggle));
     case 'all-earth-span':
-      return h('td', { style: CELL_STYLE }, h('span', { style: 'color:#cbd5e1;' }, RETURN_BURN_ALL_EARTH_SPAN));
+      // SS9.19 item 1: {earthEnd} is the last Earth sample the return kernel was given.
+      return h('td', { style: CELL_STYLE }, h('span', { style: 'color:#cbd5e1;' },
+        returnBurnAllEarthSpanText(formatTdbSecondsIsoMinute(pairedReturn.grid.earthMaxTdbSeconds))));
     case 'none-converged':
       return h('td', { style: CELL_STYLE }, h('span', { style: 'color:#cbd5e1;' }, RETURN_BURN_NONE_CONVERGED));
     case 'not-propagatable':
