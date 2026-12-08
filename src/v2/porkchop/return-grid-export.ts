@@ -7,16 +7,25 @@
 //
 // Every number is the kernel's own double, copied, never recomputed: tests compare the
 // export with the kernel bit for bit.
+//
+// SS9.19 item 2: selection's counts sum over both families (selectPairedReturn, unchanged);
+// cellCounts are the panel's own distinct counts (countReturnCells, the helper the Return leg
+// panel renders D-18, D-19/D-20 and D-21 from), labelled by countsNote.
 
 import {
   RETURN_GRID_METADATA,
   type PorkchopReturnBranch,
   type PorkchopReturnCell,
 } from './grid-compute.js';
+import { countReturnCells, type ReturnCellCounts } from './return-cell-counts.js';
 import type { PairedReturnSelection } from './supported-filter.js';
 import type { SupportBoundary } from './support-boundary.js';
 
 export const RETURN_GRID_EXPORT_FORMAT = 'aster-return-grid-columnar-v1';
+
+/** SS9.19 item 2, verbatim: what selection's counts and cellCounts each count. */
+export const RETURN_GRID_EXPORT_COUNTS_NOTE =
+  "selection's earthSpanRefusedCount, hiddenCount and throughSunCount sum over both families and count a cell once per family; cellCounts counts each grid cell once, as the panel does.";
 
 /** DEC-20-1: not evaluated by the return kernel. Equal to the keys of every branch's `notEvaluated` (tested). */
 export const RETURN_GRID_NOT_EVALUATED = [
@@ -141,6 +150,9 @@ export interface ReturnGridExport {
   readonly muKm3S2: number | null;
   readonly arrivalDeclinationConvention: string;
   readonly selection: PairedReturnSelection & { readonly hideUnsupported: boolean };
+  /** SS9.19 item 2: the panel's distinct counts over both families (countReturnCells). */
+  readonly cellCounts: ReturnCellCounts;
+  readonly countsNote: typeof RETURN_GRID_EXPORT_COUNTS_NOTE;
   readonly notEvaluated: readonly string[];
   readonly columnNotes: string;
   readonly familyGrids: readonly {
@@ -262,6 +274,8 @@ export function buildReturnGridExport(input: ReturnGridExportInput): ReturnGridE
     arrivalDeclinationConvention:
       'declination of the v-infinity velocity vector (spacecraft relative to Earth, inbound), ICRF equatorial, +Z north; the incoming radiant has the opposite sign (OQ-20-6)',
     selection: { ...input.selection, hideUnsupported: input.hideUnsupported },
+    cellCounts: countReturnCells(input.families, input.supportBoundary),
+    countsNote: RETURN_GRID_EXPORT_COUNTS_NOTE,
     notEvaluated: RETURN_GRID_NOT_EVALUATED,
     columnNotes:
       'One selected branch per cell (the kernel\u2019s own per-cell selection, not the paired-return selection). Branch fields are null where a cell has no selected branch; depJD, tofDays, status, M and the two epochs are cell fields and never null. refusalReason is the cell\u2019s (earth-span) or its first refused branch\u2019s (through-sun). Values are full-precision doubles, unrounded.',

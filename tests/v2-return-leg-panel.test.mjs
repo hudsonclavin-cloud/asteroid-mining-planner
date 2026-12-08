@@ -1207,3 +1207,31 @@ test('SS9.19 item 1: a return cell arriving 2040-12-31 12:00 TDB is refused by t
   const { text } = drawComputed({ m0: results[0], m1: results[1] }, gp, realMax);
   assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
 });
+
+// ---------------------------------------------------------------- SS9.19 item 2: the export's distinct counts
+
+test('SS9.19 item 2: the downloaded export\'s cellCounts equal the counts the panel renders for the same state', async () => {
+  await mount('?body=99942&unsupported=show');
+  await pin(PIN_LATE);
+  const { selection } = kernelDerivation(false);
+  assert.equal(selection.kind, 'selected');
+  const rendered = renderedCounts(panelText());
+  const own = ownCounts();
+  assert.ok(own.hidden >= 2, 'the state must show a hidden count for this test to mean anything');
+  downloads.length = 0;
+  panelButton(modules.copy.RETURN_LEG_DOWNLOAD).dispatchEvent({ type: 'click' });
+  await flushEffects(5);
+  const blobEntry = downloads.find((entry) => entry.blob);
+  assert.ok(blobEntry, JSON.stringify(downloads));
+  const exported = JSON.parse(await blobEntry.blob.text());
+  assert.deepEqual(exported.cellCounts, { earthSpanCells: own.earthSpan, hiddenCells: own.hidden, refusedThroughSunTransfers: own.throughSun });
+  assert.equal(exported.cellCounts.earthSpanCells, rendered.earthSpan ?? 0);
+  assert.equal(exported.cellCounts.hiddenCells, rendered.shown ?? rendered.hidden ?? 0);
+  assert.equal(exported.cellCounts.refusedThroughSunTransfers, rendered.throughSun ?? 0);
+  assert.equal(
+    exported.countsNote,
+    "selection's earthSpanRefusedCount, hiddenCount and throughSunCount sum over both families and count a cell once per family; cellCounts counts each grid cell once, as the panel does.",
+  );
+  // selection keeps the summed counts.
+  assert.deepEqual(exported.selection, JSON.parse(JSON.stringify({ ...selection, hideUnsupported: false })));
+});

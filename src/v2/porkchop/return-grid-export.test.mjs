@@ -239,3 +239,52 @@ test('the export survives JSON: parse(stringify(x)) returns the same numbers', a
     }
   }
 });
+
+// ---------------------------------------------------------------- SS9.19 item 2: the panel's distinct counts
+
+/** An independent count over the families: distinct (depJD, tofDays) points, refused branches. */
+function independentCounts(results) {
+  const earthSpan = new Set();
+  const hidden = new Set();
+  let throughSun = 0;
+  for (const result of results) {
+    for (const cell of result.cells) {
+      const key = `${cell.depJD}|${cell.tofDays}`;
+      if (cell.status === 'earth-span') earthSpan.add(key);
+      const selectable = cell.branches.filter((b) => b.converged && b.refusalReason === undefined);
+      if (selectable.length > 0 && selectable.every((b) => b.departureAfterSupport === true)) hidden.add(key);
+      throughSun += cell.branches.filter((b) => b.converged && b.refusalReason === 'through-sun').length;
+    }
+  }
+  return { earthSpanCells: earthSpan.size, hiddenCells: hidden.size, refusedThroughSunTransfers: throughSun };
+}
+
+const COUNTS_NOTE =
+  "selection's earthSpanRefusedCount, hiddenCount and throughSunCount sum over both families and count a cell once per family; cellCounts counts each grid cell once, as the panel does.";
+
+test('SS9.19 item 2: cellCounts are the panel’s distinct counts (countReturnCells), labelled by countsNote; selection is unchanged', async () => {
+  const { m, results, input, selection } = await smallGrid();
+  const counts = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'return-cell-counts.js')).href);
+  const exported = m.exp.buildReturnGridExport(input);
+  // The panel's own helper, on the panel's inputs (both families, the support boundary).
+  assert.deepEqual(exported.cellCounts, counts.countReturnCells(input.families, input.supportBoundary));
+  assert.deepEqual(exported.cellCounts, independentCounts(results));
+  assert.equal(exported.countsNote, COUNTS_NOTE);
+  assert.equal(m.exp.RETURN_GRID_EXPORT_COUNTS_NOTE, COUNTS_NOTE);
+  // The fixture separates the two: the selection's counts sum over both families.
+  assert.ok(exported.cellCounts.earthSpanCells > 0);
+  assert.notEqual(exported.cellCounts.earthSpanCells, selection.earthSpanRefusedCount);
+  assert.notEqual(exported.cellCounts.hiddenCells, selection.hiddenCount);
+  // selection exactly as before SS9.19 (recorded at a498f1f from this fixture).
+  assert.deepEqual(exported.selection, {
+    kind: 'selected', gridIndex: 1, cellIndex: 13, branchIndex: 1,
+    hiddenCount: 20, earthSpanRefusedCount: 68, throughSunCount: 0, hideUnsupported: false,
+  });
+  // The export's key list: the keys before SS9.19, with cellCounts and countsNote after selection.
+  assert.deepEqual(Object.keys(exported), [
+    'format', 'generatedAtUtc', 'buildId', 'body', 'supportBoundary', 'pinnedOutbound', 'grid', 'stayWindow',
+    'families', 'units', 'frame', 'epochScale', 'muKm3S2', 'arrivalDeclinationConvention', 'selection',
+    'cellCounts', 'countsNote', 'notEvaluated', 'columnNotes', 'familyGrids',
+  ]);
+  assert.deepEqual(JSON.parse(JSON.stringify(exported)).cellCounts, exported.cellCounts);
+});
