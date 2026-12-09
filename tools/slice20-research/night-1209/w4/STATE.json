@@ -240,8 +240,8 @@
     "rederive": "done 100/100",
     "compare": "done",
     "poliastro_crosscheck": "done",
-    "report": "pending",
-    "commits": "pending"
+    "report": "done",
+    "commits": "final commit pending"
   },
   "node": "v26.7.0"
 }
