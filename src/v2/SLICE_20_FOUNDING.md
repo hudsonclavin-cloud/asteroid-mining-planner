@@ -762,3 +762,24 @@ Re-audit `S20_FRONT_D_AUDIT2_2026-12-07` at `a538ec0`: PASS, 0 BLOCKER, 0 FIX, 5
    2. Compare's table scrolls sideways inside its own container at narrow widths instead of widening the page (Clome: a 914 px page in a 382 px window).
    3. Panel durations (D-5): §9.14 item 5's "whole days" becomes 3 decimals in days, matching the pinned readout's TOF. Nova correction: whole days beside day-truncated dates did not add up for a reader (99942: "92 d at the asteroid" between dates 91 calendar days apart).
 6. **Night run 2026-12-09 recorded:** bundle sha256 `148025ee12b5251965f675d1857095571f8ec649bdd4891d2fd3fc224b580f22`, branch `research/s20-night-1209` at `7b1a991`, 12 commits under `tools/slice20-research/night-1209/`. W2 is Front E's pre-research. W3 ran 166 of 1,044 mutants in a value-tiered order, so its survival rates are not unbiased; its top 15 are accepted as the input of §9.13 item 1.4's tests-only dispatch, and the remaining mutants go to a later background run.
+
+### §9.21 Fronts E and F charter rulings — Hudson, 2026-12-09; copy approved with this commit
+Charter: `S20_FRONT_EF_CHARTER_2026-12-09` (project doc `claude/S20_FRONT_EF_CHARTER_2026-12-09.md`). Hudson: E-R1 amended as below; "for everything else besides E-R1 all as recommended".
+1. **E-R1, amended by Hudson.** When the paired return is refused, the departure row, Total ΔV and Delivered mass show "—" with the reason (E-4), never a fallback number by default. Beside the reason, the total offers what can honestly be offered:
+   1. Where an estimate exists (`no-supported`: a return exists, but it departs at or after the encounter), a control shows it: the total and the mass computed from the filter-off paired return of the same grids, labelled as an estimate (E-8). Showing it changes nothing else: the filter, the panel and the selection stay as they are.
+   2. Where none exists, a line says what would find the answer (E-10 to E-12).
+   3. The symmetric value is not offered as an estimate. Night run W2 measured its error from −28.7 to +20.3 km/s with the sign changing by cell; it is the number this front removes, not an educated guess.
+2. **E-R2 to E-R8, F-R1, F-R2 and R-9 as recommended:** the total follows the filter, with E-6; the entry-control Δv is in the total as its own line, inside the margins; only the pinned cell's total changes; compare stays out of scope; the total uses M=0 and M=1; D-33 and the old clause retire, `SLICE_11_FOUNDING.md` gets a one-line additive amendment, and the symmetric data file and its script stay unfetched; Front E gets one cold-read Opus audit with a truth sweep; T19 asserts the `not_found` refusal for an unknown `siteId`; Nova audits Front F; the tests-only and Front F dispatches run tonight and Front E's build runs as a day session.
+3. **Copy approved** (placeholders as §9.14 item 9; `{reason}` is D-29 to D-32, D-30 with `{earthEnd}`):
+   - E-1 `Departure burn (paired return)`
+   - E-2 `departure = the asteroid-departure v∞ of the paired return in the Return leg panel ({dep}, M={m}); that return is chosen for the lowest departure burn, not the lowest total or the shortest mission`
+   - E-3 `Entry-control Δv (to meet the NHATS 12 km/s entry profile)` (0.000 km/s when the natural entry speed is within the profile)
+   - E-4 `Sample-return total not computed: {reason}`
+   - E-5 D-34 and D-35, verbatim, while computing and on error
+   - E-6 `With the filter on, returns departing at or after the {D} {B} encounter are excluded, so this total can change when the filter is turned off.`
+   - E-7 `This total does not depend on how long the mission takes: the paired return is chosen by departure burn alone.`
+   - E-8 `Estimate, not certified: {total} with a return that departs the asteroid at or after the {D} {B} encounter, where Aster's orbit for this body is not supported.` (for the mass: `Estimate, not certified: {mass}, on the same return.`)
+   - E-9 the control: `show the estimate` / `hide the estimate`
+   - E-10 `No estimate: Aster has no Earth positions after {earthEnd}. Earth positions from JPL Horizons beyond that date would let it be computed.`
+   - E-11 `No estimate: no Lambert solution exists in this search window. A longer stay or flight-time range might contain one.`
+   - E-12 `No estimate: this orbit cannot be propagated by Aster's two-body model ({message}).`
