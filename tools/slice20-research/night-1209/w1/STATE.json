@@ -1,0 +1,1182 @@
+{
+ "copyVersion": "S20-NIGHT-W1-2026-12-09-A",
+ "startedUtc": "2026-12-09T06:52:36.151Z",
+ "done": {
+  "controls": true,
+  "compare": true,
+  "pk-99942-default": true,
+  "pk-99942-show": true,
+  "pk-2020FK3-default": true,
+  "pk-2020FK3-show": true,
+  "pk-1999AO10-default": true,
+  "pk-1999AO10-show": true,
+  "pk-2022SL6-default": true,
+  "pk-2022SL6-show": true
+ },
+ "records": {
+  "controls": {
+   "positive": {
+    "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/compare/?bodies=99942",
+    "retrievedUtc": "2026-12-09T06:52:36.515Z",
+    "httpStatus": 200,
+    "tableRows": 1,
+    "passed": true,
+    "js": [
+     "global-style-CBLOWN73.js",
+     "modulepreload-polyfill-B5Qt9EMX.js",
+     "grid-compute-vN7489OC.js",
+     "grid-span-UlbJ7q6s.js",
+     "compareV2-DuLB70uR.js",
+     "store-C4r6yexM.js"
+    ],
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "bad": []
+   },
+   "positiveShot": "shots/ctl-positive-compare-99942.jpg",
+   "negative": {
+    "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/w1-nonexistent-path-2026-12-09/",
+    "retrievedUtc": "2026-12-09T06:52:40.747Z",
+    "httpStatus": 404,
+    "bodyTextHead": "404\n\nFile not found\n\nThe site configured at this address does not contain the requested file.\n\nIf this is your site, make sure that the filename case matches the URL as well as any file permissions.\nFor root URLs (like http://example.com/) you must provide an index.html file.\n\nRead the full document",
+    "tableRows": 0,
+    "passed": true
+   },
+   "negativeShot": "shots/ctl-negative-nonexistent.jpg",
+   "passed": true
+  },
+  "compare": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/compare/?bodies=99942,433,391508,2022%20SL6",
+   "retrievedUtc": "2026-12-09T06:52:41.231Z",
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "compareV2-DuLB70uR.js",
+     "status": 200,
+     "sha256": "b16ff9ba5e2af6dc282fab5725c066e0a6092dae5279741f6c03feea255caf43"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "store-C4r6yexM.js",
+     "status": 200,
+     "sha256": "4d2f5518496da18d4f883c6682d72ea64336cf5ffeb990936829875a03a69d7d"
+    }
+   ],
+   "bad": [],
+   "headers": [
+    {
+     "text": "TARGET",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "FIDELITY TIER",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "BEST PRACTICAL WINDOW",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "DISTINCT WINDOWS",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "WIDEST WINDOW",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "DELIVERED MASS — FALCON HEAVY — EXPENDABLE",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "THRESHOLD",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "SIZE (FROM BRIGHTNESS)",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "ORBIT QUALITY",
+     "title": null,
+     "aria": null
+    },
+    {
+     "text": "RETURN BURN\nCompare searches single-revolution (M=0) returns only; for about half of bodies an M=1 return is cheaper, so this burn is an upper bound there.",
+     "title": null,
+     "aria": null
+    }
+   ],
+   "rows": [
+    [
+     {
+      "text": "99942 Apophis (2004 MN4)nondominated\nshow porkchop\nshow unsupported windows",
+      "title": null
+     },
+     {
+      "text": "L1\nsupported through 2028-09-12",
+      "title": "Screening for this object is supported through 2028-09-12. A close approach to Earth on that date changes its orbit by an estimated 2.6 m/s. Arrivals at or after it are computed from an orbit the encounter invalidates. The largest perturbation in the window is a close approach to Earth on 2029-04-13, changing its orbit by an estimated 2,776 m/s."
+     },
+     {
+      "text": "1.06 km²/s² (731×100 grid · 7.0 d × 16.6 d steps) · single-revolution (M=0)\ndeparts 2027-06-03 · 349 d transfer\n11 of the 13 windows that qualify without the filter have their best transfer (departure date and flight time) in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded — turn off the filter\nlowest supported C3 1.06 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2028-09-12 Earth encounter are excluded",
+      "title": null
+     },
+     {
+      "text": "3\n2 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)",
+      "title": null
+     },
+     {
+      "text": "196 d window — 29 departures in this window, 7.00 d sampling",
+      "title": null
+     },
+     {
+      "text": "10,047 kg delivered after 1.20 km/s ΔV budget\nlaunch payload at C3 1.06 km²/s²: 14,727 kg, interpolated between C3 0.00 km²/s² at 15,010 kg and C3 10.0 km²/s² at 12,345 kg (official-published curve)",
+      "title": null
+     },
+     {
+      "text": "6.06 km²/s²\n5 km²/s² above this body's lowest supported C3 of 1.06 km²/s²",
+      "title": null
+     },
+     {
+      "text": "496 m – 878 m\nestimated from brightness (H 19.09) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 540 m; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×",
+      "title": null
+     },
+     {
+      "text": "U = 0\ntightly determined orbit — our banding, not an official tier\n< 1.0 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"",
+      "title": null
+     },
+     {
+      "text": "0.0160 km/s asteroid-departure v∞ · departs 2028-06-19",
+      "title": "0.0160 km/s (2028 Jun 19; requested grid)"
+     }
+    ],
+    [
+     {
+      "text": "433 Eros (A898 PA)dominated\nshow porkchop",
+      "title": null
+     },
+     {
+      "text": "L2\nerror exceeds certified bound",
+      "title": "Aster measured the screening error for this object, but it exceeds the bound Aster can certify."
+     },
+     {
+      "text": "1.64 km²/s² (731×100 grid · 7.0 d × 16.6 d steps) · single-revolution (M=0)\ndeparts 2032-06-11 · 266 d transfer\nglobal minimum 1.64 km²/s² (731×100 grid · 7.0 d × 16.6 d steps)",
+      "title": null
+     },
+     {
+      "text": "2\n2 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)",
+      "title": null
+     },
+     {
+      "text": "91.1 d window — 14 departures in this window, 7.00 d sampling",
+      "title": null
+     },
+     {
+      "text": "9,942 kg delivered after 1.20 km/s ΔV budget\nlaunch payload at C3 1.64 km²/s²: 14,573 kg, interpolated between C3 0.00 km²/s² at 15,010 kg and C3 10.0 km²/s² at 12,345 kg (official-published curve)",
+      "title": null
+     },
+     {
+      "text": "6.64 km²/s²\n5 km²/s² above this body's own floor of 1.64 km²/s²",
+      "title": null
+     },
+     {
+      "text": "27.3 km – 48.2 km\nestimated from brightness (H 10.39) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 29.7 km; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×",
+      "title": null
+     },
+     {
+      "text": "U = 0\ntightly determined orbit — our banding, not an official tier\n< 1.0 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"",
+      "title": null
+     },
+     {
+      "text": "3.03 km/s asteroid-departure v∞ · departs 2033-08-29",
+      "title": "3.03 km/s (2033 Aug 29; requested grid)"
+     }
+    ],
+    [
+     {
+      "text": "(2022 SL6)dominated\nshow porkchop\nshow unsupported windows",
+      "title": null
+     },
+     {
+      "text": "L1\nsupported through 2033-09-26",
+      "title": "Screening for this object is supported through 2033-09-26. A close approach to Earth on that date changes its orbit by an estimated 7.1 m/s. Arrivals at or after it are computed from an orbit the encounter invalidates."
+     },
+     {
+      "text": "2.30 km²/s² (731×100 grid · 7.0 d × 16.6 d steps) · single-revolution (M=0)\ndeparts 2031-01-10 · 332 d transfer\n2 of the 4 windows that qualify without the filter have their best transfer (departure date and flight time) in no window that qualifies once arrivals at or after the 2033-09-26 Earth encounter are excluded — turn off the filter\nlowest supported C3 2.30 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2033-09-26 Earth encounter are excluded",
+      "title": null
+     },
+     {
+      "text": "6\n3 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)",
+      "title": null
+     },
+     {
+      "text": "91.1 d window — 14 departures in this window, 7.00 d sampling",
+      "title": null
+     },
+     {
+      "text": "9,822 kg delivered after 1.20 km/s ΔV budget\nlaunch payload at C3 2.30 km²/s²: 14,397 kg, interpolated between C3 0.00 km²/s² at 15,010 kg and C3 10.0 km²/s² at 12,345 kg (official-published curve)",
+      "title": null
+     },
+     {
+      "text": "7.30 km²/s²\n5 km²/s² above this body's lowest supported C3 of 2.30 km²/s²",
+      "title": null
+     },
+     {
+      "text": "44.8 m – 79.3 m\nestimated from brightness (H 24.31) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 48.8 m; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×",
+      "title": null
+     },
+     {
+      "text": "U = 7\norbit solution is highly uncertain — JPL’s published threshold (code ≥ 7)\n< 33121 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"",
+      "title": null
+     },
+     {
+      "text": "1.09 km/s asteroid-departure v∞ · departs 2032-10-19",
+      "title": "1.09 km/s (2032 Oct 19; requested grid)"
+     }
+    ],
+    [
+     {
+      "text": "391508 (2007 RV17)insufficient data\nshow porkchop\nshow unsupported windows",
+      "title": null
+     },
+     {
+      "text": "L1\nsupported through 2026-06-01",
+      "title": "Screening for this object is supported through 2026-06-01. A close approach to Venus on that date changes its orbit by an estimated 2.2 m/s. Arrivals at or after it are computed from an orbit the encounter invalidates."
+     },
+     {
+      "text": "No window qualifies once arrivals at or after the 2026-06-01 Venus encounter are excluded; 7 windows qualify without the filter — turn off the filter",
+      "title": null
+     },
+     {
+      "text": "0\n0 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)",
+      "title": null
+     },
+     {
+      "text": "—",
+      "title": null
+     },
+     {
+      "text": "—\nno window qualifies with the filter on",
+      "title": null
+     },
+     {
+      "text": "—",
+      "title": null
+     },
+     {
+      "text": "491 m – 870 m\nestimated from brightness (H 19.11) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 535 m; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×",
+      "title": null
+     },
+     {
+      "text": "U = 0\ntightly determined orbit — our banding, not an official tier\n< 1.0 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"",
+      "title": null
+     },
+     {
+      "text": "—",
+      "title": null
+     }
+    ]
+   ],
+   "mainText": null,
+   "bodyText": "Compare departure targets\n\nEvery ΔV and C3 figure below is computed live from the grids shown. Two inputs are published constants, labelled where they appear: the screening threshold and the launch-vehicle performance curve. A target with no practical window is a real answer, not a missing one.\n\nWINDOW THRESHOLD\nRelative — Δ = 5 km²/s² above each body's own floor\nAbsolute — 25.0 km²/s² shared screening boundary\nHide near-zero-C3 windows\nHide unsupported windows\nTARGET\tFIDELITY TIER\tBEST PRACTICAL WINDOW\tDISTINCT WINDOWS\tWIDEST WINDOW\tDELIVERED MASS — FALCON HEAVY — EXPENDABLE\tTHRESHOLD\tSIZE (FROM BRIGHTNESS)\tORBIT QUALITY\tRETURN BURN\nCompare searches single-revolution (M=0) returns only; for about half of bodies an M=1 return is cheaper, so this burn is an upper bound there.\n\n99942 Apophis (2004 MN4)nondominated\nshow porkchop\nshow unsupported windows\n\tL1\nsupported through 2028-09-12\n\t1.06 km²/s² (731×100 grid · 7.0 d × 16.6 d steps) · single-revolution (M=0)\ndeparts 2027-06-03 · 349 d transfer\n11 of the 13 windows that qualify without the filter have their best transfer (departure date and flight time) in no window that qualifies once arrivals at or after the 2028-09-12 Earth encounter are excluded — turn off the filter\nlowest supported C3 1.06 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2028-09-12 Earth encounter are excluded\n\t3\n2 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)\n\t196 d window — 29 departures in this window, 7.00 d sampling\t10,047 kg delivered after 1.20 km/s ΔV budget\nlaunch payload at C3 1.06 km²/s²: 14,727 kg, interpolated between C3 0.00 km²/s² at 15,010 kg and C3 10.0 km²/s² at 12,345 kg (official-published curve)\n\t6.06 km²/s²\n5 km²/s² above this body's lowest supported C3 of 1.06 km²/s²\n\t496 m – 878 m\nestimated from brightness (H 19.09) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 540 m; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×\n\tU = 0\ntightly determined orbit — our banding, not an official tier\n< 1.0 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"\n\t0.0160 km/s asteroid-departure v∞ · departs 2028-06-19\n433 Eros (A898 PA)dominated\nshow porkchop\n\tL2\nerror exceeds certified bound\n\t1.64 km²/s² (731×100 grid · 7.0 d × 16.6 d steps) · single-revolution (M=0)\ndeparts 2032-06-11 · 266 d transfer\nglobal minimum 1.64 km²/s² (731×100 grid · 7.0 d × 16.6 d steps)\n\t2\n2 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)\n\t91.1 d window — 14 departures in this window, 7.00 d sampling\t9,942 kg delivered after 1.20 km/s ΔV budget\nlaunch payload at C3 1.64 km²/s²: 14,573 kg, interpolated between C3 0.00 km²/s² at 15,010 kg and C3 10.0 km²/s² at 12,345 kg (official-published curve)\n\t6.64 km²/s²\n5 km²/s² above this body's own floor of 1.64 km²/s²\n\t27.3 km – 48.2 km\nestimated from brightness (H 10.39) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 29.7 km; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×\n\tU = 0\ntightly determined orbit — our banding, not an official tier\n< 1.0 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"\n\t3.03 km/s asteroid-departure v∞ · departs 2033-08-29\n(2022 SL6)dominated\nshow porkchop\nshow unsupported windows\n\tL1\nsupported through 2033-09-26\n\t2.30 km²/s² (731×100 grid · 7.0 d × 16.6 d steps) · single-revolution (M=0)\ndeparts 2031-01-10 · 332 d transfer\n2 of the 4 windows that qualify without the filter have their best transfer (departure date and flight time) in no window that qualifies once arrivals at or after the 2033-09-26 Earth encounter are excluded — turn off the filter\nlowest supported C3 2.30 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2033-09-26 Earth encounter are excluded\n\t6\n3 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)\n\t91.1 d window — 14 departures in this window, 7.00 d sampling\t9,822 kg delivered after 1.20 km/s ΔV budget\nlaunch payload at C3 2.30 km²/s²: 14,397 kg, interpolated between C3 0.00 km²/s² at 15,010 kg and C3 10.0 km²/s² at 12,345 kg (official-published curve)\n\t7.30 km²/s²\n5 km²/s² above this body's lowest supported C3 of 2.30 km²/s²\n\t44.8 m – 79.3 m\nestimated from brightness (H 24.31) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 48.8 m; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×\n\tU = 7\norbit solution is highly uncertain — JPL’s published threshold (code ≥ 7)\n< 33121 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"\n\t1.09 km/s asteroid-departure v∞ · departs 2032-10-19\n391508 (2007 RV17)insufficient data\nshow porkchop\nshow unsupported windows\n\tL1\nsupported through 2026-06-01\n\t\nNo window qualifies once arrivals at or after the 2026-06-01 Venus encounter are excluded; 7 windows qualify without the filter — turn off the filter\n\t0\n0 meet the breadth qualifier (a window at least 2 departure cells wide: 14.0 days; one cell is 7.00 days)\n\t—\t—\nno window qualifies with the filter on\n\t—\t491 m – 870 m\nestimated from brightness (H 19.11) across dark-to-bright surface reflectivities (0.053–0.166) — an assumption, not a measurement\nat the survey-average reflectivity 0.14 assumed elsewhere in this tool: ≈ 535 m; a high-reflectivity surface (0.6) could shrink this ≈2.1×; a low-reflectivity surface (0.07) could enlarge it ≈1.4×\n\tU = 0\ntightly determined orbit — our banding, not an official tier\n< 1.0 arcsec of in-orbit drift per decade (MPC uncertainty scale 0–9)\nMPC: \"The U value should not be used as a predictor for the uncertainty in the future motion of NEAs.\"\n\t—\nMethod — single-revolution (M=0) Lambert patched-conic screen, the same solver the porkchop view uses.\nGrid — 731 departures × 100 transfer times, sampled every 7.00 d.\nEach C3 value is the lowest sampled point on its own grid; grids sample different points, so minima differ; the true minimum is at or below each of them.\nDeparture window — 2026-01-01 to 2040-01-01 (UTC).\nEphemeris — Horizons inner-solar-system series, covering JD 2461041.5 to 2466519.5 (TDB).\nStatus — screening-grade. These are first-cut transfer energies, not refined mission designs.\nFeasibility boundary — 25.0 km²/s², a constant read from the screening cache (the grids themselves are recomputed live in this browser; see the segmentation-mode line that follows).\nSegmentation mode — relative: each body's window threshold is its own energy floor plus 5 km²/s²; where the filter excludes arrivals, the floor counts only the cells that remain. Switching modes recomputes every grid live in this browser.\nDelivered mass — interpolated from the published performance curve for Falcon Heavy — Expendable, against a fixed reference rendezvous budget of 1000 m/s plus 150 m/s stationkeeping and a 5% margin on the rendezvous budget (1.20 km/s in all). Rendezvous ΔV varies by target; a single reference budget is used here so the mass column is comparable across bodies, which means it is not a per-target mission estimate.\nNASA Launch Services contract context — these official-published curves reflect performance available through NASA's launch-services contract; terms, performance, and services may differ from provider advertising or commercial or other contracts. Mission-unique analysis can change usable performance.\nNew Glenn caveat — interior values on its steep final published-anchor segment are linearly interpolated and optimistic versus the held-out NASA LSP checks.\nSize column — diameters are estimated from brightness (absolute magnitude H) via D = (1329/√reflectivity) × 10^(−H/5); the range spans the dark-to-bright taxonomy median reflectivities 0.053–0.166 (Mainzer et al. 2011), and the survey-average 0.14 (Stuart & Binzel 2004) quoted beneath it is the same assumption behind this tool's 3D marker sizes. These are estimates, not measurements.\nDominance badge — each compared body is checked on three measurements: best practical window energy (lower is better), widest window in departure columns (higher), and delivered mass (higher). A body is \"dominated\" when another selected body is at least as good on all three and better on at least one; \"nondominated\" otherwise. There is no combined score. Rows missing any of the three measurements read \"insufficient data\" and are not compared.\nComputed live in this browser — 340.1 ms of solver time for this selection.",
+   "returnBurnColumnIndex": 9,
+   "shot": "shots/compare__bodies-99942-433-391508-2022SL6.jpg",
+   "consoleErrors": []
+  },
+  "pk-99942-default": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=99942",
+   "retrievedUtc": "2026-12-09T06:52:47.775Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-99942-default__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-99942-default__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-99942-default__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-99942-default__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "show them",
+    "Lowest departure C3 among cells arriving before the 2028-09-12 Earth encounter 0.331176 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Dep",
+    "Highest departure C3 among cells arriving before the 2028-09-12 Earth encounter 2137.023849 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 ·"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 among cells arriving before the 2028-09-12 Earth encounter 0.331176 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2026 May 09 · TOF 747.020 d",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 2,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 701,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 701,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2028 Aug 24 · arrives at Earth 2029 Apr 14 · 232 d flight · 92 d at the asteroid\nAsteroid-departure v∞ 0.026 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 5.854 km/s · arrival C3 34.267978 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 30.8° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 12.524 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 1.226 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 2.3 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\n17096 return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter — show them\n1319 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "0.026 km/s (2028 Aug 24; requested grid)",
+    "5.854 km/s (2029 Apr 14; requested grid)",
+    "12.524 km/s (2029 Apr 14; requested grid)",
+    "1.226 km/s (2029 Apr 14; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[4.151172, 2.834942, 2.999809] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.017168, 0.009558, 0.016901] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[22.384258, 28.103483, 11.020437] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[15.895312, -22.201550, -7.852494] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2028 Aug 24 · arrives at Earth 2029 Apr 14 · 232 d flight · 92 d at the asteroid\nAsteroid-departure v∞ 0.026 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 5.854 km/s · arrival C3 34.267978 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 30.8° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 12.524 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 1.226 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 2.3 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[4.151172, 2.834942, 2.999809] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.017168, 0.009558, 0.016901] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[22.384258, 28.103483, 11.020437] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[15.895312, -22.201550, -7.852494] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\n17096 return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter — show them\n1319 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-99942-2028-05-25.json",
+   "downloadBytes": 15588717,
+   "consoleErrors": []
+  },
+  "pk-99942-show": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=99942&unsupported=show",
+   "retrievedUtc": "2026-12-09T06:52:55.997Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-99942-show__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-99942-show__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-99942-show__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-99942-show__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "hide them",
+    "Lowest departure C3 in this grid 0.001175 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2028 Aug 08 · TOF 248.914 d · arrives a",
+    "Highest departure C3 in this grid 2777.482214 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2037 Sep 30 · TOF 1743.232 d · arri"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 in this grid 0.001175 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2028 Aug 08 · TOF 248.914 d · arrives at or after the 2028-09-12 encounter (unsupported region)near-zero C3",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 2,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 800,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 800,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2029 Jun 12 · arrives at Earth 2030 Apr 23 · 315 d flight · 59 d at the asteroid\nAsteroid-departure v∞ 1.107 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 7.850 km/s · arrival C3 61.621922 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 27.5° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 13.572 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 3.223 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 3.1 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\nShowing 19996 return cells that depart the asteroid at or after the 2028-09-12 Earth encounter — hide them\n1246 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "1.107 km/s (2029 Jun 12; requested grid)",
+    "7.850 km/s (2030 Apr 23; requested grid)",
+    "13.572 km/s (2030 Apr 23; requested grid)",
+    "3.223 km/s (2030 Apr 23; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[5.834839, 3.798263, 3.626262] km/s, ICRF equatorial\nAsteroid-departure v∞\n[0.998583, 0.073607, 0.470978] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[35.540154, 5.617962, 3.401324] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[21.644982, -19.180812, -6.335693] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2029 Jun 12 · arrives at Earth 2030 Apr 23 · 315 d flight · 59 d at the asteroid\nAsteroid-departure v∞ 1.107 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 7.850 km/s · arrival C3 61.621922 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 27.5° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 13.572 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 3.223 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 3.1 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[5.834839, 3.798263, 3.626262] km/s, ICRF equatorial\nAsteroid-departure v∞\n[0.998583, 0.073607, 0.470978] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[35.540154, 5.617962, 3.401324] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[21.644982, -19.180812, -6.335693] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\nShowing 19996 return cells that depart the asteroid at or after the 2028-09-12 Earth encounter — hide them\n1246 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-99942-2029-04-14.json",
+   "downloadBytes": 15549766,
+   "consoleErrors": []
+  },
+  "pk-2020FK3-default": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=2020%20FK3",
+   "retrievedUtc": "2026-12-09T06:53:04.405Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-2020FK3-default__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-2020FK3-default__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-2020FK3-default__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-2020FK3-default__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "Lowest departure C3 in this grid 0.663623 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2027 Jun 24 · TOF 282.121 d",
+    "Highest departure C3 in this grid 2943.639377 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2036 Apr 09 · TOF 1278.333 d"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 in this grid 0.663623 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2027 Jun 24 · TOF 282.121 d",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 2,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 866,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 866,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2028 Jul 23 · arrives at Earth 2033 Mar 29 · 1710 d flight · 113 d at the asteroid\nAsteroid-departure v∞ 0.701 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 9.674 km/s · arrival C3 93.587963 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination -4.2° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.703 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 5.047 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=1, left branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L2\nAsteroid position propagated 2.2 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\n1138 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "0.701 km/s (2028 Jul 23; requested grid)",
+    "9.674 km/s (2033 Mar 29; requested grid)",
+    "14.703 km/s (2033 Mar 29; requested grid)",
+    "5.047 km/s (2033 Mar 29; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[8.749690, -4.066459, -0.703426] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.283118, -0.436006, 0.470333] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[26.950387, 8.388027, 3.494426] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[12.998568, -31.166391, -12.449053] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2028 Jul 23 · arrives at Earth 2033 Mar 29 · 1710 d flight · 113 d at the asteroid\nAsteroid-departure v∞ 0.701 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 9.674 km/s · arrival C3 93.587963 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination -4.2° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.703 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 5.047 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=1, left branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L2\nAsteroid position propagated 2.2 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[8.749690, -4.066459, -0.703426] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.283118, -0.436006, 0.470333] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[26.950387, 8.388027, 3.494426] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[12.998568, -31.166391, -12.449053] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\n1138 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-2020_FK3-2028-04-01.json",
+   "downloadBytes": 13951437,
+   "consoleErrors": []
+  },
+  "pk-2020FK3-show": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=2020%20FK3&unsupported=show",
+   "retrievedUtc": "2026-12-09T06:53:14.651Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-2020FK3-show__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-2020FK3-show__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-2020FK3-show__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-2020FK3-show__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "Lowest departure C3 in this grid 0.663623 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2027 Jun 24 · TOF 282.121 d",
+    "Highest departure C3 in this grid 2943.639377 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2036 Apr 09 · TOF 1278.333 d"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 in this grid 0.663623 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2027 Jun 24 · TOF 282.121 d",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 2,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 1266,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 1266,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2028 Jul 23 · arrives at Earth 2033 Mar 29 · 1710 d flight · 113 d at the asteroid\nAsteroid-departure v∞ 0.701 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 9.674 km/s · arrival C3 93.587963 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination -4.2° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.703 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 5.047 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=1, left branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L2\nAsteroid position propagated 2.2 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\n1138 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "0.701 km/s (2028 Jul 23; requested grid)",
+    "9.674 km/s (2033 Mar 29; requested grid)",
+    "14.703 km/s (2033 Mar 29; requested grid)",
+    "5.047 km/s (2033 Mar 29; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[8.749690, -4.066459, -0.703426] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.283118, -0.436006, 0.470333] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[26.950387, 8.388027, 3.494426] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[12.998568, -31.166391, -12.449053] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2028 Jul 23 · arrives at Earth 2033 Mar 29 · 1710 d flight · 113 d at the asteroid\nAsteroid-departure v∞ 0.701 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 9.674 km/s · arrival C3 93.587963 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination -4.2° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.703 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 5.047 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=1, left branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L2\nAsteroid position propagated 2.2 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[8.749690, -4.066459, -0.703426] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.283118, -0.436006, 0.470333] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[26.950387, 8.388027, 3.494426] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[12.998568, -31.166391, -12.449053] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\n1138 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-2020_FK3-2028-04-01.json",
+   "downloadBytes": 13951438,
+   "consoleErrors": []
+  },
+  "pk-1999AO10-default": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=1999%20AO10",
+   "retrievedUtc": "2026-12-09T06:53:23.483Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-1999AO10-default__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-1999AO10-default__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-1999AO10-default__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-1999AO10-default__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "show them",
+    "Lowest departure C3 among cells arriving before the 2029-02-14 Venus encounter 3.618181 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Dep",
+    "Highest departure C3 among cells arriving before the 2029-02-14 Venus encounter 1667.751337 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 ·"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 among cells arriving before the 2029-02-14 Venus encounter 3.618181 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2026 Jan 26 · TOF 414.949 d",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 1,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 615,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 615,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2027 Aug 21 · arrives at Earth 2029 Jul 18 · 697 d flight · 157 d at the asteroid\nAsteroid-departure v∞ 2.296 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 5.070 km/s · arrival C3 25.699885 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 40.1° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 12.177 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 0.442 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=1, left branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 1.3 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\n896 return cells hidden: they depart the asteroid at or after the 2029-02-14 Venus encounter — show them\n1364 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "2.296 km/s (2027 Aug 21; requested grid)",
+    "5.070 km/s (2029 Jul 18; requested grid)",
+    "12.177 km/s (2029 Jul 18; requested grid)",
+    "0.442 km/s (2029 Jul 18; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[-1.638564, 3.514926, 3.265010] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-1.907058, 1.276333, -0.059628] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[-28.077943, 16.024140, 5.907224] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[24.658052, 15.379541, 8.407338] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2027 Aug 21 · arrives at Earth 2029 Jul 18 · 697 d flight · 157 d at the asteroid\nAsteroid-departure v∞ 2.296 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 5.070 km/s · arrival C3 25.699885 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 40.1° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 12.177 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 0.442 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=1, left branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 1.3 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[-1.638564, 3.514926, 3.265010] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-1.907058, 1.276333, -0.059628] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[-28.077943, 16.024140, 5.907224] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[24.658052, 15.379541, 8.407338] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\n896 return cells hidden: they depart the asteroid at or after the 2029-02-14 Venus encounter — show them\n1364 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-1999_AO10-2027-03-17.json",
+   "downloadBytes": 15484573,
+   "consoleErrors": []
+  },
+  "pk-1999AO10-show": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=1999%20AO10&unsupported=show",
+   "retrievedUtc": "2026-12-09T06:53:31.474Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-1999AO10-show__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-1999AO10-show__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-1999AO10-show__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-1999AO10-show__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "hide them",
+    "Lowest departure C3 in this grid 0.136600 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2037 May 25 · TOF 647.399 d · arrives a",
+    "Highest departure C3 in this grid 2808.278751 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2032 Mar 11 · TOF 1776.439 d · arri"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 in this grid 0.136600 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2037 May 25 · TOF 647.399 d · arrives at or after the 2029-02-14 encounter (unsupported region)",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 3,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 418,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 418,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2039 Jul 02 · arrives at Earth 2040 Mar 23 · 266 d flight · 121 d at the asteroid\nAsteroid-departure v∞ 1.388 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 4.211 km/s · arrival C3 17.731388 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination -5.2° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 11.846 km/s (inertial, at 125 km altitude) — within the NHATS 12 km/s entry profile\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 13.2 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\n18026 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.\nShowing 1973 return cells that depart the asteroid at or after the 2029-02-14 Venus encounter — hide them\n96 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "1.388 km/s (2039 Jul 02; requested grid)",
+    "4.211 km/s (2040 Mar 23; requested grid)",
+    "11.846 km/s (2040 Mar 23; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[3.907905, 1.520503, -0.384364] km/s, ICRF equatorial\nAsteroid-departure v∞\n[0.580000, 0.108473, -1.256068] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[34.111002, -0.217651, -0.173683] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[5.105294, -25.864139, -12.254632] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2039 Jul 02 · arrives at Earth 2040 Mar 23 · 266 d flight · 121 d at the asteroid\nAsteroid-departure v∞ 1.388 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 4.211 km/s · arrival C3 17.731388 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination -5.2° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 11.846 km/s (inertial, at 125 km altitude) — within the NHATS 12 km/s entry profile\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 13.2 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[3.907905, 1.520503, -0.384364] km/s, ICRF equatorial\nAsteroid-departure v∞\n[0.580000, 0.108473, -1.256068] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[34.111002, -0.217651, -0.173683] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[5.105294, -25.864139, -12.254632] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\n18026 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.\nShowing 1973 return cells that depart the asteroid at or after the 2029-02-14 Venus encounter — hide them\n96 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-1999_AO10-2039-03-03.json",
+   "downloadBytes": 8287080,
+   "consoleErrors": []
+  },
+  "pk-2022SL6-default": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=2022%20SL6",
+   "retrievedUtc": "2026-12-09T06:53:39.284Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-2022SL6-default__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-2022SL6-default__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-2022SL6-default__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-2022SL6-default__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "show them",
+    "Lowest departure C3 among cells arriving before the 2033-09-26 Earth encounter 1.083438 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Dep",
+    "Highest departure C3 among cells arriving before the 2033-09-26 Earth encounter 2743.124530 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 ·"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 among cells arriving before the 2033-09-26 Earth encounter 1.083438 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2030 Feb 24 · TOF 647.399 d",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 2,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 849,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 849,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2032 Oct 19 · arrives at Earth 2033 Oct 03 · 349 d flight · 320 d at the asteroid\nAsteroid-departure v∞ 1.090 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 8.590 km/s · arrival C3 73.796073 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 73.1° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.014 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 3.963 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 6.5 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\n1900 return cells hidden: they depart the asteroid at or after the 2033-09-26 Earth encounter — show them\n675 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "1.090 km/s (2032 Oct 19; requested grid)",
+    "8.590 km/s (2033 Oct 03; requested grid)",
+    "14.014 km/s (2033 Oct 03; requested grid)",
+    "3.963 km/s (2033 Oct 03; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[2.393920, 0.716617, 8.218983] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.823110, 0.655442, 0.285598] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[-4.302084, -14.118338, -9.911240] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[-3.130273, 27.546624, 19.849224] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2032 Oct 19 · arrives at Earth 2033 Oct 03 · 349 d flight · 320 d at the asteroid\nAsteroid-departure v∞ 1.090 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 8.590 km/s · arrival C3 73.796073 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 73.1° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.014 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 3.963 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 6.5 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[2.393920, 0.716617, 8.218983] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.823110, 0.655442, 0.285598] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[-4.302084, -14.118338, -9.911240] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[-3.130273, 27.546624, 19.849224] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\n1900 return cells hidden: they depart the asteroid at or after the 2033-09-26 Earth encounter — show them\n675 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-2022_SL6-2031-12-04.json",
+   "downloadBytes": 14972764,
+   "consoleErrors": []
+  },
+  "pk-2022SL6-show": {
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/porkchop/?body=2022%20SL6&unsupported=show",
+   "retrievedUtc": "2026-12-09T06:53:47.557Z",
+   "shots": [
+    {
+     "state": "before-pin (D-2?)",
+     "file": "shots/pk-2022SL6-show__1-before-pin.jpg"
+    },
+    {
+     "state": "computing (D-34)",
+     "file": "shots/pk-2022SL6-show__2-computing-d34.jpg"
+    },
+    {
+     "state": "after-pin settled",
+     "file": "shots/pk-2022SL6-show__3-after-pin.jpg"
+    },
+    {
+     "state": "details open",
+     "file": "shots/pk-2022SL6-show__4-details-open.jpg"
+    }
+   ],
+   "httpStatus": 200,
+   "js": [
+    {
+     "name": "porkchopV2-Bk5qRnX9.js",
+     "status": 200,
+     "sha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+    },
+    {
+     "name": "global-style-CBLOWN73.js",
+     "status": 200,
+     "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+    },
+    {
+     "name": "grid-span-UlbJ7q6s.js",
+     "status": 200,
+     "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+    },
+    {
+     "name": "grid-compute-vN7489OC.js",
+     "status": 200,
+     "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+    },
+    {
+     "name": "display-body-label-Qo2w4F-G.js",
+     "status": 200,
+     "sha256": "214e3c92cca87ded5f0f1c6b4230efa2e9f2a5b96e6d4904bf813fbe14f5b877"
+    },
+    {
+     "name": "modulepreload-polyfill-B5Qt9EMX.js",
+     "status": 200,
+     "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+    },
+    {
+     "name": "porkchop.worker-DJn6-iOJ.js",
+     "status": 200,
+     "sha256": "d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75"
+    }
+   ],
+   "bad": [],
+   "before": "Return leg — asteroid to Earth\nPin a cell to see its paired return.",
+   "beforeIsD2": true,
+   "buttons": [
+    "Replay tour →",
+    "hide them",
+    "Lowest departure C3 in this grid 1.083438 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2030 Feb 24 · TOF 647.399 d",
+    "Highest departure C3 in this grid 2899.238124 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2035 Sep 16 · TOF 1627.008 d · arri"
+   ],
+   "pageTitle": "Aster V2 — Porkchop",
+   "pinButtonText": "Lowest departure C3 in this grid 1.083438 km²/s² (200×100 grid · 25.7 d × 16.6 d steps) · families M=0 + M=1 · Departure 2030 Feb 24 · TOF 647.399 d",
+   "pinButtonDisabled": false,
+   "transitions": [
+    {
+     "ms": 2,
+     "head": "Return leg — asteroid to Earth\nComputing the paired return (M=0 and M=1)…"
+    },
+    {
+     "ms": 856,
+     "head": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a "
+    }
+   ],
+   "sawD34": true,
+   "msToSettle": 857,
+   "settled": true,
+   "afterPin": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2032 Oct 19 · arrives at Earth 2033 Oct 03 · 349 d flight · 320 d at the asteroid\nAsteroid-departure v∞ 1.090 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 8.590 km/s · arrival C3 73.796073 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 73.1° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.014 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 3.963 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 6.5 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nDownload this return grid (JSON)\nShowing 1900 return cells that depart the asteroid at or after the 2033-09-26 Earth encounter — hide them\n675 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "afterPinTitles": [
+    "1.090 km/s (2032 Oct 19; requested grid)",
+    "8.590 km/s (2033 Oct 03; requested grid)",
+    "14.014 km/s (2033 Oct 03; requested grid)",
+    "3.963 km/s (2033 Oct 03; requested grid)"
+   ],
+   "detailsText": {
+    "open": true,
+    "text": "Vectors and constants\nEarth-arrival v∞\n[2.393920, 0.716617, 8.218983] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.823110, 0.655442, 0.285598] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[-4.302084, -14.118338, -9.911240] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[-3.130273, 27.546624, 19.849224] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²"
+   },
+   "afterPinDetailsOpen": "Return leg — asteroid to Earth\nReturn departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.\nDeparts the asteroid 2032 Oct 19 · arrives at Earth 2033 Oct 03 · 349 d flight · 320 d at the asteroid\nAsteroid-departure v∞ 1.090 km/s — the spacecraft's departure burn in this model\nEarth-arrival v∞ 8.590 km/s · arrival C3 73.796073 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)\nArrival declination 73.1° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)\nNatural entry speed 14.014 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile\nEntry-control Δv 3.963 km/s — a burn on approach that lowers the entry speed to 12 km/s\nRevolutions: M=0, single branch\nOrbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1\nAsteroid position propagated 6.5 years from its orbit epoch (2026 May 01)\nNot evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.\nVectors and constants\nEarth-arrival v∞\n[2.393920, 0.716617, 8.218983] km/s, ICRF equatorial\nAsteroid-departure v∞\n[-0.823110, 0.655442, 0.285598] km/s, ICRF equatorial\nLambert endpoint velocity at asteroid departure\n[-4.302084, -14.118338, -9.911240] km/s, ICRF equatorial\nLambert endpoint velocity at Earth arrival\n[-3.130273, 27.546624, 19.849224] km/s, ICRF equatorial\nμ (Sun)\n132712440018 km³/s²\nDownload this return grid (JSON)\nShowing 1900 return cells that depart the asteroid at or after the 2033-09-26 Earth encounter — hide them\n675 return transfers refused: their arc passes within one solar radius of the Sun.",
+   "downloadFilename": "aster-return-asteroid-2022_SL6-2031-12-04.json",
+   "downloadBytes": 14972765,
+   "consoleErrors": []
+  }
+ },
+ "stop": null,
+ "chromeVersion": "157.0.8103.80",
+ "playwrightCore": "1.65.2",
+ "node": "v26.7.0",
+ "lastCheckpointUtc": "2026-12-09T06:53:55.805Z",
+ "lastNote": "all done",
+ "compareLoad99942": [
+  {
+   "status": 200,
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/assets/global-style-CBLOWN73.js",
+   "name": "global-style-CBLOWN73.js",
+   "sha256": "a09981c4654fa00ceee5a1f88c256ac692033cc5df6c837d06c94d8095f62e4d"
+  },
+  {
+   "status": 200,
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/assets/modulepreload-polyfill-B5Qt9EMX.js",
+   "name": "modulepreload-polyfill-B5Qt9EMX.js",
+   "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0"
+  },
+  {
+   "status": 200,
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/assets/grid-compute-vN7489OC.js",
+   "name": "grid-compute-vN7489OC.js",
+   "sha256": "4cc63440bcaf3de72f7681e17d4746a2ffa094b0e554adba419876035c547c5f"
+  },
+  {
+   "status": 200,
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/assets/grid-span-UlbJ7q6s.js",
+   "name": "grid-span-UlbJ7q6s.js",
+   "sha256": "f6cf41f33ba10342646e435cce80ae27d9feb7170515bd2e5f0ee7096984fcce"
+  },
+  {
+   "status": 200,
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/assets/compareV2-DuLB70uR.js",
+   "name": "compareV2-DuLB70uR.js",
+   "sha256": "b16ff9ba5e2af6dc282fab5725c066e0a6092dae5279741f6c03feea255caf43"
+  },
+  {
+   "status": 200,
+   "url": "https://hudsonclavin-cloud.github.io/asteroid-mining-planner/assets/store-C4r6yexM.js",
+   "name": "store-C4r6yexM.js",
+   "sha256": "4d2f5518496da18d4f883c6682d72ea64336cf5ffeb990936829875a03a69d7d"
+  }
+ ],
+ "bundleCheck": {
+  "seen": [
+   "compareV2-DuLB70uR.js",
+   "display-body-label-Qo2w4F-G.js",
+   "global-style-CBLOWN73.js",
+   "grid-compute-vN7489OC.js",
+   "grid-span-UlbJ7q6s.js",
+   "modulepreload-polyfill-B5Qt9EMX.js",
+   "porkchop.worker-DJn6-iOJ.js",
+   "porkchopV2-Bk5qRnX9.js",
+   "store-C4r6yexM.js"
+  ],
+  "expectedPresent": [
+   {
+    "name": "porkchopV2-Bk5qRnX9.js",
+    "seen": true,
+    "localDocsSha256": "4367557add73830033a2652ec612f9da31cb9c72d6c502048ab1db15912e76ec"
+   },
+   {
+    "name": "compareV2-DuLB70uR.js",
+    "seen": true,
+    "localDocsSha256": "b16ff9ba5e2af6dc282fab5725c066e0a6092dae5279741f6c03feea255caf43"
+   }
+  ]
+ },
+ "finishedUtc": "2026-12-09T06:53:55.805Z"
+}
