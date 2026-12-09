@@ -834,6 +834,20 @@ test('SS9.17 item 5.3, verbatim: a non-finite value reads "{quantity} not comput
   assert.doesNotMatch(panelText(), /requested grid/);
 });
 
+// S20-TESTS-ONLY-2026-12-09-A, night-1209 W3 survivor 14: an entry speed above the limit whose entry-control
+// delta-v cannot be computed names the quantity in its refusal. An infinite Earth-arrival v-infinity is above
+// the limit (the screen) and has no finite control delta-v.
+test('above the entry limit with no computable control delta-v: the entry-control line is the named refusal, as line and title', async () => {
+  await mount('?body=99942', syntheticReturn((gp, M) => [returnCell(gp, 0, M, 'ok', { vInfE: [Number.POSITIVE_INFINITY, 0, 0], vInfEKmps: Number.POSITIVE_INFINITY })]));
+  await pin(PIN_EARLY);
+  const line = `Entry-control \u0394v not computed (${RETURN_GRID_LABEL_EARLY})`;
+  assert.equal(modules.copy.vInfNotComputedText('Entry-control \u0394v', RETURN_GRID_LABEL_EARLY), line);
+  const div = findElements(panel(), 'div').find((element) => element.textContent === line);
+  assert.ok(div, `missing line ${line}\n${panelText()}`);
+  assert.equal(div.title ?? div.getAttribute('title'), line);
+  assert.doesNotMatch(panelText(), /Infinity|NaN/);
+});
+
 // ---------------------------------------------------------------- counts
 
 test('counts, singular forms: one earth-span cell (D-18), one hidden cell (D-19, then D-20), one through-sun transfer (D-21)', async () => {
