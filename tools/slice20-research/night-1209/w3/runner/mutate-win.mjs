@@ -1,6 +1,6 @@
 // night-1209 W3: COPY of burn-1205 W5 mutate-win.mjs (research/s20-burn-1205 @ 7ce1d6d) with two further changes:
 //   (W3a) `enumerate --files a.ts,b.ts` restricts enumeration to named files (return-leg-panel.ts is outside SCOPE_DIRS);
-//   (W3b) a mutant whose function is '*' (module-scope text) is run against every importing test, not only tests that executed a named function.
+//   (W3b) a mutant whose function is '*' (module-scope text) is run against every importing test that executed at least one function of the module (a non-exported constant cannot be read by a test that only imports the module).
 // burn-1205 W5: COPY of tools/slice20-research/longrun/lr3-mutation/mutate.mjs (the repo's existing mutation
 // setup) with three Windows fixes and nothing else changed:
 //   (W1) coverage URL prefix built with pathToFileURL (the original `file://${path.join(...)}` never matches V8's
@@ -359,7 +359,7 @@ async function run() {
   const bareName = (fnName) => fnName.split('.').pop();
   const selectTests = (m) => {
     const importing = importers.get(m.file) ?? [];
-    const executing = m.function === '*' ? importing : importing.filter((t) => (t.executed[m.file] ?? []).includes(bareName(m.function))); // (W3) '*' = module-scope text: runs on import, so every importer
+    const executing = m.function === '*' ? importing.filter((t) => (t.executed[m.file] ?? []).length > 0) : importing.filter((t) => (t.executed[m.file] ?? []).includes(bareName(m.function))); // (W3) '*' = module-scope text: runs on import, so every importer
     const base2 = path.basename(m.file, '.ts');
     const chosen = (allImporters ? importing : executing).slice();
     // most specific first: tests that name the module in their own text, then fastest
