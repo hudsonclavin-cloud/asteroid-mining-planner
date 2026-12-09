@@ -1,0 +1,89 @@
+{
+  "copyVersion": "S20-NIGHT-W2-2026-12-09-A",
+  "startedUtc": "2026-12-09T07:00:24.524Z",
+  "stages": {
+    "controls": {
+      "complete": true,
+      "passed": true
+    },
+    "primary": {
+      "rows": 52,
+      "of": 52,
+      "last": "449107|false",
+      "complete": true
+    },
+    "extended": {
+      "rows": 200,
+      "of": 200,
+      "last": "2022 YV2|true",
+      "complete": true
+    },
+    "summary": {
+      "complete": true
+    },
+    "report": {
+      "complete": true,
+      "file": "FRONT_E_RECON.md"
+    },
+    "commit": {
+      "pending": "one commit, this directory only"
+    }
+  },
+  "build": {
+    "node": "v26.7.0",
+    "gitHead": "50101640366d93091b6499ab1a8b40bfe2147058",
+    "entries": 20
+  },
+  "indexedLookupGate": {
+    "epochs": 2002,
+    "maxAbsDiff": 0
+  },
+  "sets": {
+    "dispatchFive": [
+      "99942",
+      "2020 FK3",
+      "1999 AO10",
+      "433",
+      "2022 SL6"
+    ],
+    "r3Bodies": [
+      "433",
+      "99942",
+      "2000 SG344"
+    ],
+    "namedUnion": [
+      "99942",
+      "2020 FK3",
+      "1999 AO10",
+      "433",
+      "2022 SL6",
+      "2000 SG344"
+    ],
+    "seededL1": [
+      "2019 LN1",
+      "2023 HQ7",
+      "2021 GN9",
+      "2017 BO6",
+      "422699",
+      "2019 NF1",
+      "2025 SL29",
+      "2009 HK73",
+      "2021 BO",
+      "2024 RR3",
+      "2026 FH13",
+      "2012 YO3",
+      "2020 DW3",
+      "2023 ST4",
+      "515082",
+      "2019 EO1",
+      "2022 AM",
+      "161989",
+      "2025 WH9",
+      "449107"
+    ],
+    "extendedCount": 200,
+    "seed": 20261209,
+    "primaryCount": 26
+  },
+  "updatedUtc": "2026-12-09T07:10:55.298Z"
+}
