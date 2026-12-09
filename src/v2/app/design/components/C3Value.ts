@@ -28,7 +28,7 @@ export function formatC3ValueText(value: number | null, unit: string): string {
   return `${formatC3(value)} ${unit}`;
 }
 
-function formatGridDescriptor(grid: GridDescriptor): string {
+export function formatGridDescriptor(grid: GridDescriptor): string {
   const steps = `${grid.departureStepLabel} \u00D7 ${grid.tofStepLabel} steps`;
   if (grid.nDep === null || grid.nTof === null) {
     return `cached screen: ${steps}`;

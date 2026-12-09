@@ -651,3 +651,103 @@ Asked by Nova in the charter session from `1c51e93`; answers verbatim in the ses
 3. **Front C tail, Nova's rulings on its two open questions (2026-12-06).** Nova re-checked the tail independently: bundle sha256 `7da035e5…6692` verified; 3 commits on `addbe45`; `npm run verify` on Linux, Node v22.23.5: 129/129 files, 511 passed, 0 failed, 1 skipped; mutant "C-1's total taken from the filtered segmentation" fails 3 tests and passes restored.
    1. The sidebar separator stays the aria-hidden " · " element: it follows the catalog footer's existing pattern, and the two controls keep their own accessible names.
    2. The catalog class tag keeps the layout-only gap. Visually fixed; copy-paste and other raw-text readers may still join "APO" and "C3". Logged for Slice 21 accessibility, not fixed here.
+
+### §9.14 Front D charter rulings — Hudson, 2026-12-06, "all as recommended"
+Charter: `S20_FRONT_D_CHARTER_2026-12-06` (Nova, from `origin/main` `da62f8a`; project doc `claude/S20_FRONT_D_CHARTER_2026-12-06.md`). The 2026-12-01 copy document `S20-FRONT-CD-COPY-2026-12-01-A` §D named in §9.11 item 14 was never committed and is in neither the repository nor the vault; item 9 below replaces it.
+1. **Run shape.** One branch `s20-front-d` from `da62f8a`. Two dispatches: D1, data and components (the porkchop page's paired return for the pinned cell, `VInfValue`, the JSON export, the epoch-age data); D2, surfaces and copy (the Return-leg panel, compare's column, the symmetric-return sentence). One cold-read end audit, then Clome, then one merge and one deploy.
+2. **End audit includes a truth sweep.** Front D is the first time Front B's numbers reach a user, so the audit checks every rendered panel and column value against the kernel output for a seeded body sample (both families on porkchop, filter on and off), with a mutation check, as Front C's audits did. A Clome read alone is not enough.
+3. **Compare's paired-return column is in the minimal scope** (not cuttable). It is already computed on every compare load (`app/compare/main.ts:1361`).
+4. **No pinned cell:** the panel shows an empty state, like the ΔV stack.
+5. **Precision.** Panel: v∞, entry speed and control Δv to 3 decimals in km/s; arrival C3 to 6 decimals (readout rule S-S17-B0A); declination to 0.1°; durations in whole days; epoch age to 0.1 year, as a magnitude. Compare's column: 3 significant figures.
+6. **Return heatmap view: CUT to Slice 21** (Front D polish, §5 cut rule 4).
+7. **Vectors and constants:** in a collapsed details block in the panel, and in the export.
+8. **Fronts E and F:** decided after Front D merges, with the timeline reread and the hours known.
+9. **Copy §D, approved verbatim.** Placeholders: `{dep}`, `{arr}` dates in the pinned-cell readout's date format; `{D}` `{B}` the support encounter date and body; `{n}` counts, with singular and plural forms; numbers per item 5.
+   - D-1 `Return leg — asteroid to Earth`
+   - D-2 `Pin a cell to see its paired return.`
+   - D-3 `The pinned cell has no converged outbound transfer, so no return is paired with it.`
+   - D-4 `Return departures searched {smin}–{smax} d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.`
+   - D-5 `Departs the asteroid {dep} · arrives at Earth {arr} · {tof} d flight · {stay} d at the asteroid`
+   - D-6 `Asteroid-departure v∞ {x} km/s — the spacecraft's departure burn in this model`
+   - D-7 `Earth-arrival v∞ {x} km/s · arrival C3 {c3} km²/s²`
+   - D-8 `Arrival declination {d}° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)`
+   - D-9 `Natural entry speed {v} km/s (inertial, at 125 km altitude) — within the NHATS 12 km/s entry profile`
+   - D-10 `Natural entry speed {v} km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile`
+   - D-11 `Entry-control Δv {x} km/s — a burn on approach that lowers the entry speed to 12 km/s`
+   - D-12 `Revolutions: M={m}, {branch} branch`
+   - D-13 `Orbit elements: {provenance} · tier {tier}`
+   - D-14 `Asteroid position propagated {y} years from its orbit epoch ({epoch})` (both legs; also on the outbound pinned readout)
+   - D-15 `Not evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.`
+   - D-16 `Vectors and constants` (the v∞,E and asteroid-departure v∞ vectors and both Lambert endpoint velocities in km/s, ICRF equatorial; μ in km³/s²)
+   - D-17 `Download this return grid (JSON)`
+   - D-18 `{n} return cells refused: they arrive at Earth after 2040-12-31, beyond Aster's Earth positions.`
+   - D-19 `{n} return cells hidden: they depart the asteroid at or after the {D} {B} encounter — show them`
+   - D-20 `Showing {n} return cells that depart the asteroid at or after the {D} {B} encounter — hide them`
+   - D-21 `{n} return transfers refused: their arc passes within one solar radius of the Sun.`
+   - D-22 `No return departs the asteroid before the {D} {B} encounter within the search window — turn off the filter`
+   - D-23 `Every return in the search window arrives at Earth after 2040-12-31, beyond Aster's Earth positions.`
+   - D-24 `No return in the search window has a Lambert solution.`
+   - D-25 `This orbit cannot be propagated, so no return is computed: {message}`
+   - D-26 `Return burn`
+   - D-27 `{x} km/s asteroid-departure v∞ · departs {dep}`
+   - D-28 `Compare searches single-revolution (M=0) returns only; for about half of bodies an M=1 return is cheaper, so this burn is an upper bound there.`
+   - D-29 to D-32 `no supported return — turn off the filter` · `arrives after 2040-12-31` · `no Lambert solution` · `cannot be propagated`
+   - D-33 `Sample-return totals here still assume the return burn equals the arrival v∞; the Return leg panel shows the computed return for the pinned cell.`
+
+### §9.15 Front D1 review — Nova, 2026-12-07; three copy additions approved by Hudson
+1. **D1 reviewed by Nova** (bundle `s20-front-d1.bundle`, sha256 `c42599fa83f6abcd15a0ca0d315a0817b0e4e40e1a74f2763ea9fb9f5e17e416`): five commits `5abcac2..b161bb0` on `37ed1b3`. Nothing under `src/v2/core/`; the founding doc untouched by D1. The 51 removed non-test lines are the `compare-data.ts` refactor and the date formatter moved unchanged from `porkchop-view.ts` to `porkchop/format-jd.ts`. The pin race guard was read: a generation counter, superseded work never starts, and an error clears the pin key so the same cell can be retried. Worker report: `npm run verify` 134 files, 539 passed, 0 failed; compare output identical for 53 bodies, filter on and off; the page's paired return equals a direct kernel call for 99942, both families; six mutants killed.
+2. **Rulings on D1's report.**
+   1. Export size, 15.4 MB (99942) and 13.8 MB (2020 FK3): accepted. §9.11 item 7's "compact" is relative to the 38 MB selected-branch raw form; full precision is locked; the file is built only on click. A gzip download is a Slice 21 note.
+   2. The export's build id stays `null`, labelled as not exposed by this build. A build-commit stamp goes to Slice 21 (Dossier provenance needs it).
+   3. D-13's provenance comes from the catalog's per-body `anchorSource`, with the labels in item 3.
+   4. The panel gets a computing state and an error state (D-34, D-35): both return families take 1.0–1.2 s per pin on the laptop, and pinning during the outbound compute can raise an error.
+   5. The epoch is read from `bodyElements.epochTdbSeconds`, not `epochTdbJd`.
+   6. Accepted beyond the plan: `formatGridDescriptor` exported; `dual-m-compute.ts` forwards body metadata; the date formatter moved unchanged.
+   7. Panel numbers that §9.14 item 5 did not cover: vector components to 6 decimals in km/s; μ as stored in code, with its unit.
+   8. Nova correction to §9.14 item 5's stated reason (the ruling stands): the ΔV stack shows its burns to 3 decimals but the pinned arrival v∞ to 6 (`app/porkchop/main.ts:1118`), so "matching the ΔV stack" holds for burns only. The panel's Earth-arrival v∞ at 3 decimals therefore differs from the stack's v∞ line at 6. Logged with the Slice 21 six-decimal readout precision ruling; not changed here.
+3. **Copy additions, approved by Hudson (this commit is the approval).**
+   - D-13a, `anchorSource` `sbdb`: `JPL SBDB osculating elements`
+   - D-13b, `horizons-reanchor`: `JPL SBDB elements re-anchored to a JPL Horizons state`
+   - D-13c, `stale-unanchored`: `JPL SBDB elements, not re-anchored`
+   - D-13d, source absent: `not supplied`
+   - D-34 `Computing the paired return (M=0 and M=1)…`
+   - D-35 `The paired return could not be computed: {message} — pin the cell again to retry.`
+   D-13a to D-13c state what each anchor source means; D2 checks them against the catalog's build documentation and stops if any is untrue.
+
+### §9.16 D-13b corrected — Nova, 2026-12-07; approved by Hudson
+1. **D2 stopped at Step 1, correctly.** D-13b (§9.15 item 3) said re-anchored bodies carry "JPL SBDB elements re-anchored to a JPL Horizons state". That is untrue: `tools/slice9-ingestion/reanchor-stale-subset.mjs` `applyReanchor` rebuilds the elements from the Horizons state with `cartesianToElements` and replaces the SBDB elements before tagging the record `horizons-reanchor`; `SLICE_9_FOUNDING.md` §4 says the same ("re-anchored elements replace SBDB elements"). The worker reports 41,539 of 41,906 catalog records are `horizons-reanchor`, including 99942, 2020 FK3, 1999 AO10, 433 and 391508. Nova verified the code and the Slice 9 text at `da62f8a`. Nova miss: the label was written from the field's name, not its code path.
+2. **D-13b, replaced (approved by Hudson; this commit is the approval):** `computed from a JPL Horizons state vector at {epoch} (replacing JPL SBDB's elements)`, where `{epoch}` is the record's `reanchorEpochTdbJd` in the pinned readout's date format. Rendered through D-13, it reads "Orbit elements: computed from a JPL Horizons state vector at {epoch} (replacing JPL SBDB's elements) · tier {tier}". A `horizons-reanchor` record without `reanchorEpochTdbJd` is a data error: D2 adds a test that no catalog record has one.
+3. **D-13a and D-13c stand** (the worker quoted their source lines).
+4. **D-13d is withdrawn.** No state can show it: the catalog parser defaults an absent `anchorSource` to `sbdb` (`boundary/slice9-nea-catalog.ts:321`), and no record lacks the field. That default would silently label an unsourced record as SBDB: D2 adds a test that every catalog record carries `anchorSource`, and the default itself goes to the Slice 21 silent-fallback item (Round-2 N-5 class).
+
+### §9.17 Front D audit 1 rulings — Nova, 2026-12-07; approved by Hudson
+Audit: `S20_FRONT_D_AUDIT_2026-12-07` at `aa7d89a`, FAIL at STOP gate b (2 BLOCKER, 1 FIX, 4 NOTE; Steps 3–6 not run). Nova read `app/porkchop/return-leg-panel.ts` and `porkchop/supported-filter.ts` at `aa7d89a` and confirmed both BLOCKERs.
+1. **R1, D-21: count refused transfers.** D-21's words stand. Its `{n}` is the number of converged return branches with refusal reason `through-sun`, over both families (DEC-20-14 refuses per branch). The panel counted cells whose every branch was refused (99942: 10 shown, 1,319 refused). Coordinator ruling 4 of 2026-12-07 checked the panel's count against the selection's `throughSunCount`, which uses the same per-cell rule, so the check could not catch it; this replaces that ruling.
+2. **R2, D-18 to D-20: a return cell is one (departure date, flight time) point of the 200 × 100 grid**, whatever the family. `selectPairedReturn` sums its counts over the grids it is given; compare gives it one grid, so its counts are right, and it stays unchanged. The panel's counts come from one pure helper beside it that counts distinct cells over both families: a cell is Earth-span refused when its epochs are past the Earth data; hidden when it has a selectable branch in either family and its departure is at or after the encounter. The helper equals `selectPairedReturn`'s counts when given one grid (a test). No count may exceed 20,000.
+3. **R3, D-7 is approved with its grid suffix:** `Earth-arrival v∞ {x} km/s · arrival C3 {c3} km²/s² ({return grid label})`. A C3 value carries its grid (DESIGN_RECOMMENDATIONS §3), as the outbound pinned readout's C3 already does.
+4. **Coordinator rulings of 2026-12-07 during D2, ratified (recorded here so the next audit can check against them):** the number sits inside the approved sentence and `VInfValue`'s epoch and grid text goes in its hover title; compare's Return burn column is the last column; the download filename uses the pinned cell's arrival date, with characters a filename cannot hold replaced by `_`; a missing tier shows `—`.
+5. **Copy ratified or set by Nova (approved by Hudson with this commit):**
+   1. The singular forms of D-18 to D-21, number agreement only: `1 return cell refused: it arrives …`; `1 return cell hidden: it departs … — show it`; `Showing 1 return cell that departs … — hide it`; `1 return transfer refused: its arc passes …`.
+   2. D-16 row labels: `Earth-arrival v∞` (replaces `v∞,E`, to match D-7), `Asteroid-departure v∞`, `Lambert endpoint velocity at asteroid departure`, `Lambert endpoint velocity at Earth arrival`, `μ (Sun)` (replaces the bare `μ`), and the unit-and-frame text `km/s, ICRF equatorial` (the kernel's `vectorFrame` is `FRAME_HELIO_J2000_ICRF`).
+   3. `VInfValue`'s refusal text: `{quantity} not computed ({grid label})`, where the grid label is the return grid's. It must never read "requested grid" when the return grid is known.
+   4. D-27's `{dep}` on compare uses compare's ISO date format (`YYYY-MM-DD`), like the outbound "departs" in the same row. Nova correction: §9.14 item 9 defined the date placeholders by the porkchop readout's format, which fits the panel, not compare.
+6. **Export units (audit NOTE 3):** the export states the unit of every Julian-date field (`days, Julian date, TDB`) and every duration field (`days`), in its `units` block.
+7. **Accepted as they are:** D-22 and D-19 shown together (both true, NOTE 4); the D-24, D-25 and D-29 states, reached only by synthetic tests; commit `1ada651` without a clean test run of its own (a lid-closed sleep voided its first run; `0ecae73`'s run and the audit's two runs cover it).
+
+### §9.18 Front D fix 1 review — Nova, 2026-12-07; approved by Hudson
+1. **Fix reviewed by Nova** (bundle `s20-front-d-fix.bundle`, sha256 `fb0bcbec34a49b1c…`): four commits `8c992ce..7e04cd4` on `a064b96`; nothing under `src/v2/core/` or in `porkchop/supported-filter.ts`; ten files, all in the return panel, the new `porkchop/return-cell-counts.ts`, compare's column, the export and their tests. Worker report: `npm run verify` twice, 138 files, 580 passed, 0 failed, 1 skipped, no sleep in either window; ten mutants killed.
+2. **The hover text's "(…; requested grid)" stays for now (NOTE, pre-existing).** The shared `formatGridDescriptor` (`app/design/components/C3Value.ts`, on `origin/main`) returns "requested grid" for every grid that has dimensions, instead of the grid's own label. It is vague, not false, and every visible Front D line carries the real return-grid label. Changing the shared helper reaches every `C3Value` site on the site, so it is a Slice 21 design-system item, not a Front D change.
+3. **The widened assertion at `porkchop/return-grid-export.test.mjs` (old line 169) is confirmed.** It still requires exact equality of the `units` block (the kernel's units plus §9.17 item 6's field units) and adds a check that no field unit overrides a kernel unit. It follows from §9.17 item 6 and does not weaken the test.
+4. **μ (Sun) shows the kernel's constant, 1.32712440018e11 km³/s²** (`core/propagators/keplerian.ts:11`, `GM_SUN_M3_S2`), which is what the computation used, so D-16 is true. The synthetic tests use 1.3271244004127942e11 (the DE440 value). The relative difference is 1.7e-10, far below screening precision. Which value the kernel should carry, and its source, is a verify-before-lock item for Slice 21 (GM_EARTH is already DE440-locked; GM_SUN is not); the test fixtures follow that ruling.
+5. **Test runner undercount (pre-existing, `tools/run-tests.mjs`).** The runner parses a test file's output on the child's `exit` event (line 142), which can fire before its output is flushed, so a printed total can be low (one run printed 568 passed where the files held 579). A file's pass or fail comes from its exit code (line 58), so a failing test still fails the run [Likely, from the code; the Front D re-audit checks it]. Fix (listen for `close`) is a Slice 21 tools item, unless the re-audit shows a failure can be missed.
+
+### §9.19 Front D re-audit rulings — Nova, 2026-12-07; approved by Hudson
+Re-audit `S20_FRONT_D_AUDIT2_2026-12-07` at `a538ec0`: PASS, 0 BLOCKER, 0 FIX, 5 NOTE. `npm run verify` twice, 138 files, 580 passed, 0 failed, 1 skipped; a deliberately failing test failed all three runs it was put through (§9.18 item 5 holds: the runner's printed total can be low, its verdict is not); 624 panel renders and all 10,150 compare rows true; export bit for bit; every mutant killed.
+1. **NOTE 1 is ruled false, so it is fixed before merge.** D-18, D-23 and D-30 say a refused cell arrives "after 2040-12-31", but the kernel refuses any arrival after the last Earth sample, 2040-12-31 00:00 TDB (`grid-compute.ts` `earthArrivalTdbSeconds > earthMaxTdbSeconds`), so arrivals later on 31 December are refused too; the audit counted 1,024 such cells in its sample. Same rule as §9.17: Front D made the words untrue, so Front D fixes them. DEC-20-3's own phrase is the decision's shorthand; the screen states the exact cutoff.
+   - `{earthEnd}`: the last Earth sample's epoch, read from the data (`earthMaxTdbSeconds`), formatted `YYYY-MM-DD HH:MM TDB` (today `2040-12-31 00:00 TDB`). Never typed into a string, so it stays true when Slice 21 extends the Earth span.
+   - D-18 `{n} return cells refused: they arrive at Earth after {earthEnd}, beyond Aster's Earth positions.` (singular `1 return cell refused: it arrives at Earth after {earthEnd}, beyond Aster's Earth positions.`)
+   - D-23 `Every return in the search window arrives at Earth after {earthEnd}, beyond Aster's Earth positions.`
+   - D-30 `arrives after {earthEnd}`
+2. **NOTE 2 is a FIX, in the same dispatch.** The export's `selection` block repeats `selectPairedReturn`'s counts, which sum both families (99942: 37,747 hidden against the panel's 19,996), with no label. The export adds the panel's distinct counts as `cellCounts` (`earthSpanCells`, `hiddenCells`, `refusedThroughSunTransfers`, from `return-cell-counts.ts`) and a `countsNote`: `selection's earthSpanRefusedCount, hiddenCount and throughSunCount sum over both families and count a cell once per family; cellCounts counts each grid cell once, as the panel does.` The `selection` block itself is unchanged.
+3. **NOTEs 3 to 5 stand as recorded:** the runner's printed total, and its taking the first "pass N" in a file's output, go to Slice 21 tools; the hover's "requested grid" is §9.18 item 2; the laptop runs Node v26.7.0 against CI's Node 24 (CI is the reference).
+4. **The fix is audited by Nova**, not by a fourth session, because it is text and one labelled export field: Nova reads the diff, runs `npm run verify` on Linux, and checks that a mutant (the cutoff typed in, or `cellCounts` taken from `selection`) turns a test red.

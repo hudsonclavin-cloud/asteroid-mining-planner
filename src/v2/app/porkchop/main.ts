@@ -51,10 +51,17 @@ import {
 } from '../../porkchop/porkchop-view.js';
 import { loadSlice9NeaCatalogFixture } from '../solar-system/loader.js';
 import { resolveSlice9CatalogBody } from '../../boundary/resolve-catalog-body.js';
+import type { Slice9AnchorSource } from '../../boundary/slice9-nea-catalog.js';
 import { displayBodyLabel } from '../../boundary/display-body-label.js';
 import { loadTierAssignments, type TierAssignment } from '../../boundary/tier-assignments.js';
 import { fullTierDisclosure, L1_CRITERION, legendLineFor } from '../../porkchop/tier-disclosure.js';
 import { supportBoundaryFor } from '../../porkchop/support-boundary.js';
+import {
+  createPairedReturnController,
+  resolvePairedReturn,
+  type PairedReturnController,
+  type PairedReturnState,
+} from '../../porkchop/paired-return-controller.js';
 import { parseHideUnsupported, withHideUnsupported } from '../../porkchop/compare-url.js';
 import { PORKCHOP_DEPARTURE_END_UTC, PORKCHOP_DEPARTURE_START_UTC } from '../../porkchop/grid-span.js';
 import {
@@ -66,6 +73,8 @@ import {
   type TourAnchorRect,
 } from './fk3-guided-tour.js';
 import { ValidationCard } from './validation-card.js';
+import { ReturnLegPanel } from './return-leg-panel.js';
+import { SAMPLE_RETURN_SENTENCE } from '../../porkchop/return-leg-copy.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 
 installGlobalFocusStyle();
@@ -86,7 +95,6 @@ const HORIZONS_FIXTURE_URL = new URL(
   '../../data/horizons-inner-solar-system-2026-2040.json',
   import.meta.url,
 );
-const SYMMETRIC_RETURN_ERROR_URL = new URL('../../data/symmetric-return-error.json', import.meta.url);
 const ABOUT_ROUTE = '../about/';
 const FK3_TOUR_REPLAY_SESSION_KEY = 'aster.fk3TourReplay';
 
@@ -120,17 +128,14 @@ interface PageState {
   readonly bodyId: string;
   readonly bodyLabel: string;
   readonly bodyElements: AsteroidOrbitalElements;
+  /** D-13's provenance (SS9.15 item 2.3, SS9.16): the catalog's per-body anchor source and re-anchor epoch. */
+  readonly anchorSource: Slice9AnchorSource;
+  readonly reanchorEpochTdbJd: number | null;
   readonly client: PorkchopClient;
+  /** The Earth series' last sample, TDB seconds since J2000: the paired return's Earth-span limit (DEC-20-3). */
+  readonly earthMaxTdbSeconds: number;
   /** S18 Item 5: the body's fidelity tier from the committed artifact; null if absent. */
   readonly tier: TierAssignment | null;
-  readonly symmetricReturnError: SymmetricReturnErrorArtifact;
-}
-
-interface SymmetricReturnErrorArtifact {
-  readonly derived: {
-    readonly minAbsErrorKmS: number;
-    readonly maxAbsErrorKmS: number;
-  };
 }
 
 interface StackState {
@@ -335,16 +340,6 @@ async function loadLongWindowEarthSeries() {
   return horizonsStates.earth.map((sample) => sample.state);
 }
 
-async function loadSymmetricReturnError(): Promise<SymmetricReturnErrorArtifact> {
-  const response = await fetch(SYMMETRIC_RETURN_ERROR_URL);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to load symmetric-return error artifact: ${response.status} ${response.statusText}`,
-    );
-  }
-  return (await response.json()) as SymmetricReturnErrorArtifact;
-}
-
 function PorkchopDedicatedPage() {
   const costCardRef = useRef<HTMLElement | null>(null);
   const requestedBodyId = useMemo(() => resolveRequestedBodyId(), []);
@@ -392,8 +387,7 @@ function PorkchopDedicatedPage() {
       loadLongWindowEarthSeries(),
       loadSlice9NeaCatalogFixture(),
       loadTierAssignments(),
-      loadSymmetricReturnError(),
-    ]).then(async ([earthStateSeries, catalog, tierAssignments, symmetricReturnError]) => {
+    ]).then(async ([earthStateSeries, catalog, tierAssignments]) => {
       // S18 Item 2: accept the same forms the compare page does (canonical
       // bodyId or bare designation) through the same shared resolver.
       const body = resolveSlice9CatalogBody(catalog, requestedBodyId);
@@ -412,9 +406,11 @@ function PorkchopDedicatedPage() {
         bodyId: body.bodyId,
         bodyLabel: displayBodyLabel(body.name, body.designation),
         bodyElements: body.elements,
+        anchorSource: body.anchorSource,
+        reanchorEpochTdbJd: body.reanchorEpochTdbJd,
         client,
+        earthMaxTdbSeconds: earthStateSeries[earthStateSeries.length - 1].tdbSeconds,
         tier: tierAssignments.get(body.designation) ?? null,
-        symmetricReturnError,
       });
       setLoading(false);
     }).catch((nextError: Error) => {
@@ -437,6 +433,42 @@ function PorkchopDedicatedPage() {
       }
     };
   }, [requestedBodyId]);
+
+  // S20 Front D step 2: the paired return for the pinned cell, M = 0 and M = 1. Held in page
+  // state; the Return leg panel renders it and builds the JSON export from it on click.
+  const [pairedReturnState, setPairedReturnState] = useState<PairedReturnState>({ kind: 'empty' });
+  const pairedReturnController = useRef<PairedReturnController | null>(null);
+  useEffect(() => {
+    setPairedReturnState({ kind: 'empty' });
+    if (pageState === null) {
+      pairedReturnController.current = null;
+      return undefined;
+    }
+    const controller = createPairedReturnController({
+      client: pageState.client,
+      bodyId: pageState.bodyId,
+      bodyElements: pageState.bodyElements,
+      supportBoundary: supportBoundaryFor(pageState.tier),
+      ...(pageState.tier === null ? {} : { bodyMetadata: { tier: pageState.tier.tier } }),
+      earthMaxTdbSeconds: pageState.earthMaxTdbSeconds,
+      onState: setPairedReturnState,
+    });
+    pairedReturnController.current = controller;
+    return () => {
+      controller.dispose();
+      if (pairedReturnController.current === controller) {
+        pairedReturnController.current = null;
+      }
+    };
+  }, [pageState]);
+  useEffect(() => {
+    pairedReturnController.current?.pin(pinnedReadout);
+  }, [pageState, pinnedReadout]);
+  // The filter toggle re-runs the selection only; the kernel is not called again.
+  const pairedReturn = useMemo(
+    () => (pairedReturnState.kind === 'computed' ? resolvePairedReturn(pairedReturnState, hideUnsupported) : null),
+    [pairedReturnState, hideUnsupported],
+  );
 
   const isDefaultTourState =
     requestedBodyId === DEFAULT_BODY_ID &&
@@ -1077,7 +1109,7 @@ function PorkchopDedicatedPage() {
                     key: 'stack-assumptions',
                     style: 'margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;line-height:1.55;color:#9fb0c8;',
                   },
-                  `Assumptions: ${MISSION_MODE_LABELS[selectedMode]}; impulsive, patched-conic, no gravity assists, no SEP; 200 km circular LEO (r = ${LEO_PARKING_RADIUS_KM.toFixed(3)} km); rendezvous = arrival v∞; ${selectedMode === 'sample-return' ? 'departure = arrival v∞ under the symmetric-return assumption; ' : 'no departure burn in one-way mode; '}stationkeeping ${STATIONKEEPING_DV_KMPS.toFixed(3)} km/s (${(STATIONKEEPING_DV_KMPS * 1000).toFixed(0)} m/s); ${(DV_MARGIN_FRACTION * 100).toFixed(0)}% margin.${selectedMode === 'sample-return' ? ` An exploratory check of six windows (Aster pre-research, unvalidated) found this assumption off by ${pageState.symmetricReturnError.derived.minAbsErrorKmS}-${pageState.symmetricReturnError.derived.maxAbsErrorKmS} km/s, sometimes too high and sometimes too low, so treat sample-return totals as rough.` : ''}`,
+                  `Assumptions: ${MISSION_MODE_LABELS[selectedMode]}; impulsive, patched-conic, no gravity assists, no SEP; 200 km circular LEO (r = ${LEO_PARKING_RADIUS_KM.toFixed(3)} km); rendezvous = arrival v∞; ${selectedMode === 'sample-return' ? 'departure = arrival v∞ under the symmetric-return assumption; ' : 'no departure burn in one-way mode; '}stationkeeping ${STATIONKEEPING_DV_KMPS.toFixed(3)} km/s (${(STATIONKEEPING_DV_KMPS * 1000).toFixed(0)} m/s); ${(DV_MARGIN_FRACTION * 100).toFixed(0)}% margin.${selectedMode === 'sample-return' ? ` ${SAMPLE_RETURN_SENTENCE}` : ''}`,
                 ),
                 h(
                   'div',
@@ -1091,6 +1123,20 @@ function PorkchopDedicatedPage() {
                 ),
               ],
       ),
+      h(ReturnLegPanel, {
+        state: pairedReturnState,
+        derivation: pairedReturn,
+        hideUnsupported,
+        // The same setter Front C's controls use: one filter state for the page.
+        onHideUnsupportedChange: handleHideUnsupportedChange,
+        supportBoundary: supportBoundaryFor(pageState.tier),
+        bodyId: pageState.bodyId,
+        bodyLabel: pageState.bodyLabel,
+        elementsEpochTdbSeconds: pageState.bodyElements.epochTdbSeconds,
+        anchorSource: pageState.anchorSource,
+        reanchorEpochTdbJd: pageState.reanchorEpochTdbJd,
+        tier: pageState.tier?.tier ?? null,
+      }),
       h(ValidationCard, null),
     ),
     h(

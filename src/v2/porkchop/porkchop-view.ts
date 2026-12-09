@@ -15,6 +15,9 @@ import {
 } from '../core/lambert/feasibility.js';
 import type { PorkchopGridParams } from './grid-compute.js';
 import type { PorkchopClient } from './porkchop-client.js';
+import { formatJdTdb } from './format-jd.js';
+import { outboundEpochAge } from './epoch-age.js';
+import { epochAgeText } from './return-leg-copy.js';
 import type { PorkchopWorkerCell } from './porkchop.worker.js';
 import { C3_COLOR_MAX, C3_COLOR_MIN, colorForPorkchopCell } from './colormap.js';
 import { NearZeroC3Badge } from '../app/design/components/NearZeroC3Badge.js';
@@ -59,7 +62,6 @@ const HEATMAP_PIXEL_WIDTH = 200;
 const HEATMAP_PIXEL_HEIGHT = 100;
 const DISPLAY_WIDTH = 1000;
 const DISPLAY_HEIGHT = 500;
-const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const FRAME_STYLE = [
   'display:flex',
@@ -285,31 +287,6 @@ export function buildDlaContourLevels(site: LaunchSite): readonly ContourLevel[]
     { value: site.dlaCeilingDeg, strokeStyle: '#ef4444' },
     { value: -site.dlaCeilingDeg, strokeStyle: '#ef4444' },
   ];
-}
-
-function jdTdbToDateParts(jdTdb: number): { year: number; monthIndex: number; day: number } {
-  const shiftedJulianDay = jdTdb + 0.5;
-  const z = Math.floor(shiftedJulianDay);
-  const fractionalDay = shiftedJulianDay - z;
-  let a = z;
-  if (z >= 2_299_161) {
-    const alpha = Math.floor((z - 1_867_216.25) / 36_524.25);
-    a = z + 1 + alpha - Math.floor(alpha / 4);
-  }
-  const b = a + 1_524;
-  const c = Math.floor((b - 122.1) / 365.25);
-  const d = Math.floor(365.25 * c);
-  const e = Math.floor((b - d) / 30.6001);
-  const exactDay = b - d - Math.floor(30.6001 * e) + fractionalDay;
-  const day = Math.floor(exactDay);
-  const month = e < 14 ? e - 1 : e - 13;
-  const year = month > 2 ? c - 4_716 : c - 4_715;
-  return { year, monthIndex: month - 1, day };
-}
-
-function formatJdTdb(jdTdb: number): string {
-  const { year, monthIndex, day } = jdTdbToDateParts(jdTdb);
-  return `${year} ${MONTH_LABELS[monthIndex]} ${String(day).padStart(2, '0')}`;
 }
 
 function formatNumber(value: number, digits: number): string {
@@ -1578,6 +1555,12 @@ export function PorkchopView(props: PorkchopViewProps) {
             h('span', null, formatJdTdb(pinnedReadout.depJD)),
             h('span', null, 'Arrival'),
             h('span', null, formatJdTdb(pinnedReadout.arrivalJD)),
+            // D-14 (SS9.14 item 5): the asteroid's position at this arrival is propagated from its orbit epoch.
+            h('span', null, ''),
+            h('span', { style: 'font-size:11px;line-height:1.45;color:#93a4bf;' }, (() => {
+              const age = outboundEpochAge(props.bodyElements.epochTdbSeconds, pinnedReadout.arrivalJD);
+              return epochAgeText(age.yearsText, age.epochLabel);
+            })()),
             h('span', null, 'TOF'),
             h('span', null, `${formatNumber(pinnedReadout.tofDays, 3)} d`),
             h('span', null, 'M'),
