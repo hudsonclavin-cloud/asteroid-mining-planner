@@ -288,3 +288,58 @@ test('SS9.19 item 2: cellCounts are the panel’s distinct counts (countReturnCe
   ]);
   assert.deepEqual(JSON.parse(JSON.stringify(exported)).cellCounts, exported.cellCounts);
 });
+
+// S20-TESTS-ONLY-2026-12-09-A: night-1209 W3 survivors 9 (the branch-level refusal fallback, the two
+// disclosure strings). A synthetic family, because the real kernel grid above has no through-sun branch.
+
+function syntheticExportInput() {
+  const branch = (o = {}) => ({
+    branch: 'single', converged: true, asteroidDepartureTdbSeconds: 1, earthArrivalTdbSeconds: 2,
+    vInfE: [1, 0, 0], vInfEKmps: 1, arrivalC3: 1, vInfAsteroidDeparture: [1, 0, 0], vInfAsteroidDepartureKmps: 1,
+    v1: [0, 0, 0], v2: [0, 0, 0], M: 0, muKm3S2: 132712440041.27942, arrivalDeclinationDeg: 0,
+    elementProvenance: null, tier: null, notSupplied: [], departureAfterSupport: false, notEvaluated: {}, ...o,
+  });
+  const cell = (index, o = {}) => ({
+    depJD: 2461041.5 + index, tofDays: 300, status: 'ok', M: 0,
+    asteroidDepartureTdbSeconds: 1, earthArrivalTdbSeconds: 2, selectedBranch: null, branches: [], ...o,
+  });
+  return {
+    body: { bodyId: 'asteroid-x', label: 'X', elementProvenance: null, tier: null },
+    supportBoundary: undefined,
+    pinnedOutbound: { depJD: 2461000.5, tofDays: 300, M: 0, branch: 'single' },
+    grid: { nDep: 4, nTof: 1, depStartJD: 2461041.5, depEndJD: 2461044.5, tofMinDays: 300, tofMaxDays: 300, stayMinDays: 8, stayMaxDays: 730.5, earthMaxTdbSeconds: 1e12 },
+    families: [{
+      M: 0,
+      earthSpanRefusedCount: 1,
+      cells: [
+        // 0: no cell-level reason, one refused branch.
+        cell(0, { branches: [branch({ refusalReason: 'through-sun' })] }),
+        // 1: a cell-level reason wins over a refused branch.
+        cell(1, { status: 'earth-span', refusalReason: 'earth-span', branches: [branch({ refusalReason: 'through-sun' })] }),
+        // 2: an unrefused branch first, then a refused one: the refused one's reason.
+        cell(2, { branches: [branch(), branch({ branch: 'left', refusalReason: 'through-sun' })] }),
+        // 3: nothing refused: null.
+        cell(3, { branches: [branch()] }),
+      ],
+    }],
+    selection: { kind: 'none-converged', earthSpanRefusedCount: 1 },
+    hideUnsupported: false,
+    generatedAtUtc: '2026-12-09T12:00:00.000Z',
+  };
+}
+
+test('refusalReason falls back to the first refused branch when the cell has none, and a cell-level reason wins', async () => {
+  const m = await load();
+  const exported = m.exp.buildReturnGridExport(syntheticExportInput());
+  assert.deepEqual(exported.familyGrids[0].columns.refusalReason, ['through-sun', 'earth-span', 'through-sun', null]);
+});
+
+test('the export states its cell order and its one-selected-branch-per-cell rule, word for word', async () => {
+  const m = await load();
+  const exported = m.exp.buildReturnGridExport(syntheticExportInput());
+  assert.equal(exported.grid.cellOrder, 'departure-major, TOF-minor (the kernel order); every column has one entry per cell in this order');
+  assert.equal(
+    exported.columnNotes,
+    'One selected branch per cell (the kernel’s own per-cell selection, not the paired-return selection). Branch fields are null where a cell has no selected branch; depJD, tofDays, status, M and the two epochs are cell fields and never null. refusalReason is the cell’s (earth-span) or its first refused branch’s (through-sun). Values are full-precision doubles, unrounded.',
+  );
+});
