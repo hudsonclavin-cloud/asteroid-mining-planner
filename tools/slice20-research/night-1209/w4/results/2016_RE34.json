@@ -1,0 +1,182 @@
+{
+ "selectionByFilter": {
+  "on": {
+   "kind": "none",
+   "restrictedToAsterConverged": null
+  },
+  "off": {
+   "kind": "selected",
+   "depIdx": 13,
+   "tofIdx": 75,
+   "cellIndex": 1375,
+   "M": 1,
+   "branch": "left",
+   "vInfDepKmps": 0.6982744319589688,
+   "vInfEKmps": 5.170748316165325,
+   "arrivalC3": 26.73663814912654,
+   "depJd": 2464977.482261073,
+   "tofDays": 1427.7651515151515,
+   "restrictedToAsterConverged": {
+    "cellIndex": 1375,
+    "M": 1,
+    "branch": "left",
+    "vInfDepKmps": 0.6982744319589688
+   }
+  }
+ },
+ "negativeControlSelections": {
+  "noThroughSunRule": null,
+  "minimiseEarthArrivalVinf": null,
+  "m0Only": null
+ },
+ "negativeControlThroughSunCounts": {
+  "rule_as_written": 701,
+  "threshold_1p5_solar_radii": 875,
+  "ignore_passes_perihelion": 1056
+ },
+ "marginToRunnerUpKmps": null,
+ "asterNonConvergedBranches": 0,
+ "asterNonConvergedWhereMineSolved": 0,
+ "selectableBranches": 27565,
+ "selectedFamilyCounts": {},
+ "counts": {
+  "earthSpanCells": 7306,
+  "hiddenCells": 12643,
+  "refusedThroughSunTransfers": 701
+ },
+ "onlyMineConvergedBest": null,
+ "des": "2016 RE34",
+ "tier": "L1",
+ "encounterJd": 2464922.649292277,
+ "outbound": {
+  "depJd": 2464689.97316255,
+  "tofDays": 232.31060606060606,
+  "M": 0,
+  "c3": 0.3285927087905136,
+  "vInfArrKmps": 5.3938627145734594,
+  "arrivalJd": 2464922.2837686106,
+  "branch": "single"
+ },
+ "aster": {
+  "filterOn": {
+   "kind": "no-supported",
+   "hiddenCount": 20335,
+   "earthSpanRefusedCount": 14612
+  },
+  "filterOff": {
+   "kind": "selected",
+   "hiddenCount": 20335,
+   "earthSpanRefusedCount": 14612,
+   "throughSunCount": 145,
+   "gridIndex": 1,
+   "cellIndex": 1375,
+   "branchIndex": 0,
+   "depIdx": 13,
+   "tofIdx": 75,
+   "M": 1,
+   "branch": "left",
+   "vInfDepKmps": 0.6982744319589748,
+   "vInfEKmps": 5.170748316165329,
+   "arrivalC3": 26.736638149126588,
+   "depJd": 2464977.482261073,
+   "tofDays": 1427.7651515151515,
+   "departureAfterSupport": true
+  },
+  "counts": {
+   "earthSpanCells": 7306,
+   "hiddenCells": 12643,
+   "refusedThroughSunTransfers": 701
+  },
+  "earthSpanRefusedCountByFamily": [
+   7306,
+   7306
+  ],
+  "statusCounts": [
+   {
+    "ok": 12643,
+    "earth-span": 7306,
+    "through-sun": 51
+   },
+   {
+    "no_solution": 4908,
+    "ok": 7692,
+    "earth-span": 7306,
+    "through-sun": 94
+   }
+  ]
+ },
+ "inputChecks": {
+  "depJd_max_abs_diff_days": 0.0,
+  "tofDays_max_abs_diff_days": 2.2737367544323206e-13,
+  "arrTdb_max_abs_diff_s": 2.384185791015625e-07,
+  "earthMax_mine_vs_aster_s": [
+   1293796800.0,
+   1293796800
+  ],
+  "earthSpan_mask_equals_aster_nan_mask": true,
+  "encounterJd_mine_vs_aster": [
+   2464922.649292277,
+   2464922.649292277
+  ]
+ },
+ "branchComparison": {
+  "vInfDep": {
+   "n": 28266,
+   "max": 4.3520742565306136e-13,
+   "median": 1.7763568394002505e-15,
+   "p99": 1.5987211554602254e-14
+  },
+  "vInfE": {
+   "n": 28266,
+   "max": 3.197442310920451e-13,
+   "median": 1.7763568394002505e-15,
+   "p99": 1.8074430840896256e-14
+  },
+  "arrivalC3": {
+   "n": 28266,
+   "max": 2.114575181622058e-11,
+   "median": 5.684341886080802e-14,
+   "p99": 9.094947017729282e-13
+  },
+  "throughSunFlag": {
+   "n": 28266,
+   "mismatches": 0,
+   "mine_refused": 701,
+   "aster_refused": 701
+  },
+  "convergence": {
+   "both": 28266,
+   "only_mine_converged": 0,
+   "only_aster_converged": 0,
+   "only_mine_by_slot": [
+    0,
+    0,
+    0
+   ],
+   "only_aster_by_slot": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "controls": {
+  "closure": {
+   "n": 200,
+   "max_position_miss_km": 0.0004081094812961852,
+   "max_velocity_miss_kmps": 7.825983631414251e-11
+  },
+  "gooding": {
+   "cells": 93,
+   "branches_compared": 191,
+   "max_v1_diff_kmps": 5.15989811810998e-14,
+   "existence_disagreements": 0
+  }
+ },
+ "hyperbolicBranches": 0,
+ "solveFailures": {
+  "noSolutionException": 9816,
+  "otherException": 0
+ },
+ "seconds": 0.6
+}
