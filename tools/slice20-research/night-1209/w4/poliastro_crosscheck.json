@@ -1,0 +1,10 @@
+{
+ "poliastro": "0.17.0",
+ "numpy": "1.26.4",
+ "per_body_cells": 400,
+ "branches_compared": 98672,
+ "max_abs_diff_vInfDep_kmps": 3.348432642269472e-13,
+ "max_abs_diff_vInfE_kmps": 2.5934809855243657e-13,
+ "existence_disagreements": 0,
+ "worst_body": "515082"
+}
