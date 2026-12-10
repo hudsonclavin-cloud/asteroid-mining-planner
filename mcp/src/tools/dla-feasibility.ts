@@ -7,7 +7,6 @@ import { evidenceEnvelopeOutputSchema } from './envelope-schema.js';
 import { CLOSED_WORLD_TOOL_ANNOTATIONS, toolResult } from './common.js';
 import {
   LAUNCH_SITES,
-  SITE_ID_VALUES,
   baseComputeProvenance,
   computeGridForBody,
   earthSpanLabel,
@@ -16,6 +15,7 @@ import {
   loadComputeContext,
   resolveBodyByDesignation,
   siteVerdictRows,
+  unknownSiteIdReason,
   utcDateSchemaPattern,
   utcMidnightToJdTdb,
   withinEarthSpan
@@ -26,7 +26,7 @@ export const dlaFeasibilityInputSchema = z.object({
   departureDate: z.string().regex(utcDateSchemaPattern()),
   tofDays: z.number().positive(),
   M: z.union([z.literal(0), z.literal(1), z.literal(2)]).default(0),
-  siteId: z.enum(SITE_ID_VALUES).optional()
+  siteId: z.string().trim().min(1).optional()
 });
 
 export function registerDlaFeasibilityTool(server: McpServer): void {
@@ -34,7 +34,7 @@ export function registerDlaFeasibilityTool(server: McpServer): void {
     'dla_feasibility',
     {
       title: 'Assess DLA launch-site feasibility',
-      description: 'Return DLA and launch-site screening verdicts for one Lambert cell. Unknown bodies return not_found; departure dates outside the committed Earth ephemeris span return out_of_envelope.',
+      description: 'Return DLA and launch-site screening verdicts for one Lambert cell. Unknown bodies and unknown siteIds return not_found; departure dates outside the committed Earth ephemeris span return out_of_envelope.',
       inputSchema: dlaFeasibilityInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS
@@ -58,6 +58,20 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
       {
         provenance: baseComputeProvenance(),
         validity_envelope: 'Closed-world Slice 9 NEA fixture.'
+      }
+    );
+  }
+
+  const requestedSite = args.siteId === undefined ? undefined : findSiteById(args.siteId);
+  if (args.siteId !== undefined && !requestedSite) {
+    return refuse(
+      'dla_feasibility',
+      'not_found',
+      unknownSiteIdReason(args.siteId),
+      'choose a siteId from the dla-site-bands reference resource',
+      {
+        provenance: baseComputeProvenance(),
+        validity_envelope: 'Closed-world launch-site reference set.'
       }
     );
   }
@@ -121,7 +135,7 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
     z: selectedBranch.v1[2] - earthState.velocityMps.z / 1000
   };
   const dlaDeg = dlaDegFromVInf(vInfComponents.x, vInfComponents.y, vInfComponents.z);
-  const requestedSites = args.siteId ? [findSiteById(args.siteId)!] : LAUNCH_SITES;
+  const requestedSites = requestedSite ? [requestedSite] : LAUNCH_SITES;
 
   return makeEnvelope({
     tool: 'dla_feasibility',

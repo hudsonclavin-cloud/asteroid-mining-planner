@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ZodError } from 'zod';
 
 import { validateLeafRefs } from '../src/envelope/index.js';
 import { dlaFeasibilityInputSchema, runDlaFeasibility } from '../src/tools/dla-feasibility.js';
@@ -18,6 +17,7 @@ import {
   utcMidnightToJdTdb,
   withinEarthSpan,
 } from '../src/tools/compute-shared.js';
+import { CAPE_CANAVERAL, dlaBandMargin } from '../../src/v2/core/lambert/feasibility.js';
 import {
   NEAR_ZERO_C3_DEGENERACY_THRESHOLD_KM2_S2,
   isNearZeroC3Degenerate,
@@ -368,17 +368,19 @@ test('T18 dla_feasibility returns a DLA quantity and RED sites as values, not re
   assert(cape.marginDeg.value < 0);
 });
 
-test('T19 dla_feasibility unknown siteId is a Zod error and dates beyond 2040 refuse out_of_envelope', async () => {
-  assert.throws(
-    () =>
-      dlaFeasibilityInputSchema.parse({
-        designation: '99942',
-        departureDate: '2032-06-10',
-        tofDays: 272,
-        siteId: 'ksc'
-      }),
-    ZodError
-  );
+test('T19 dla_feasibility unknown siteId refuses not_found naming the valid ids and dates beyond 2040 refuse out_of_envelope', async () => {
+  const unknownSite = dlaFeasibilityInputSchema.parse({
+    designation: '99942',
+    departureDate: '2032-06-10',
+    tofDays: 272,
+    siteId: 'ksc'
+  });
+  const siteRefusal = await runDlaFeasibility(unknownSite);
+  assert.equal(siteRefusal.refusal?.code, 'not_found');
+  assert.equal(siteRefusal.value, null);
+  assert.match(siteRefusal.refusal?.reason ?? '', /ksc is not a known siteId/);
+  assert.match(siteRefusal.refusal?.reason ?? '', /cape-canaveral/);
+  assert.match(siteRefusal.refusal?.reason ?? '', /vandenberg-sfb/);
 
   const envelope = await runDlaFeasibility({
     designation: '99942',
@@ -388,6 +390,39 @@ test('T19 dla_feasibility unknown siteId is a Zod error and dates beyond 2040 re
   });
   assert.equal(envelope.refusal?.code, 'out_of_envelope');
   assert.match(envelope.refusal?.reason ?? '', /through 2040-/);
+});
+
+test('T19b dla_feasibility margin comes from core: P9 anchor gives -17.868682593370664 exactly', async () => {
+  const envelope = await runDlaFeasibility({
+    designation: '2020 FK3',
+    departureDate: '2027-06-12',
+    tofDays: 300,
+    M: 0,
+    siteId: 'cape-canaveral'
+  });
+
+  assert.equal(envelope.refusal, undefined);
+  const value = envelope.value as {
+    dla: { value: number };
+    sites: Array<{
+      siteId: string;
+      verdict: string | null;
+      feasible: boolean;
+      inclinationBand: { value: number };
+      marginDeg: { value: number };
+    }>;
+  };
+  assert.equal(value.sites.length, 1);
+  const cape = value.sites[0];
+  assert.equal(cape.siteId, 'cape-canaveral');
+  assert.equal(cape.verdict, 'RED');
+  assert.equal(cape.feasible, false);
+  assert.equal(cape.marginDeg.value, -17.868682593370664);
+  assert.equal(cape.inclinationBand.value, 57);
+  // The adapter row is the core function's output, bit for bit.
+  const core = dlaBandMargin(value.dla.value, CAPE_CANAVERAL);
+  assert.equal(cape.marginDeg.value, core.marginDeg);
+  assert.equal(cape.inclinationBand.value, core.activeBandDeg);
 });
 
 test('T20 estimate_mission_cost happy path keeps measured payload leaves and assumed top-level confidence', async () => {
