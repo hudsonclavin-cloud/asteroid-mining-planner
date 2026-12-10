@@ -1,0 +1,7234 @@
+{
+ "generatedUtc": "2026-12-05T08:49:35.225Z",
+ "node": "v26.7.0",
+ "commit": "1c51e93e45232affc0f7ad6ec76a2088c5fdc6cd",
+ "seed": 20261205,
+ "population": {
+  "xr3RowsOk": 39993
+ },
+ "compare": {
+  "departureStartUtc": "2026-01-01",
+  "departureEndUtc": "2040-01-01",
+  "nDep": 731,
+  "nTof": 100,
+  "tofMinDays": 182.5,
+  "tofMaxDays": 1826.25,
+  "M": 0,
+  "thresholdMode": "relative",
+  "deltaKm2S2": 5,
+  "bMinCells": 2,
+  "referenceRendezvousMps": 1000
+ },
+ "returnGrid": {
+  "stayMinDays": 8,
+  "stayMaxDays": 730.5,
+  "nDep": 723,
+  "nTof": 100,
+  "tofMinDays": 182.5,
+  "tofMaxDays": 1826.25
+ },
+ "absoluteKm2S2": 25,
+ "earthLookupGate": "pass (2,002 epochs, exact)",
+ "bodies": [
+  {
+   "k": 0,
+   "des": "2025 FS16",
+   "xr3": {
+    "computedM0KmS": 0.409985,
+    "minM1KmS": 1.111197,
+    "bestKmS": 0.409985,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.409985,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463315.3844523253,
+   "bin": "0000.bin",
+   "aster": {
+    "minM0": 0.4099851229255598,
+    "minM1": 1.1111973209760275,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 29099,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 1,
+   "des": "2017 KA3",
+   "xr3": {
+    "computedM0KmS": 0.891457,
+    "minM1KmS": 0.783016,
+    "bestKmS": 0.783016,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.783016,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462198.353872555,
+   "bin": "0001.bin",
+   "aster": {
+    "minM0": 0.8914571263056399,
+    "minM1": 0.7830163463919194,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 25900,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 2,
+   "des": "2021 AB7",
+   "xr3": {
+    "computedM0KmS": 0.421286,
+    "minM1KmS": 0.329239,
+    "bestKmS": 0.329239,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.329239,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461412.8619602816,
+   "bin": "0002.bin",
+   "aster": {
+    "minM0": 0.4212862374795892,
+    "minM1": 0.32923896086295995,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 51807,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 3,
+   "des": "2007 PF2",
+   "xr3": {
+    "computedM0KmS": 4.010991,
+    "minM1KmS": 13.099103,
+    "bestKmS": 4.010991,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 4.010991,
+    "m1WinsUnflagged": 0,
+    "retRefused": 69325
+   },
+   "status": "ok",
+   "arrivalJd": 2466023.3795471084,
+   "bin": "0003.bin",
+   "aster": {
+    "minM0": 4.010990966224134,
+    "minM1": 13.099103165645642,
+    "refused": 69325,
+    "convergedM0Cells": 2975,
+    "cellsWithConvergedM1": 709,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 4,
+   "des": "2024 OZ1",
+   "xr3": {
+    "computedM0KmS": 1.084486,
+    "minM1KmS": 0.124587,
+    "bestKmS": 0.124587,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.124587,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462354.007961388,
+   "bin": "0004.bin",
+   "aster": {
+    "minM0": 1.0844864695543497,
+    "minM1": 0.12458748685782267,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 54395,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 5,
+   "des": "285638",
+   "xr3": {
+    "computedM0KmS": 3.620814,
+    "minM1KmS": 9.937307,
+    "bestKmS": 3.620814,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.620814,
+    "m1WinsUnflagged": 0,
+    "retRefused": 65339
+   },
+   "status": "ok",
+   "arrivalJd": 2465856.844594846,
+   "bin": "0005.bin",
+   "aster": {
+    "minM0": 3.62081446976133,
+    "minM1": 9.937306794679719,
+    "refused": 65339,
+    "convergedM0Cells": 6961,
+    "cellsWithConvergedM1": 333,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 6,
+   "des": "2025 UU7",
+   "xr3": {
+    "computedM0KmS": 1.488781,
+    "minM1KmS": 1.095264,
+    "bestKmS": 1.095264,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.095264,
+    "m1WinsUnflagged": 1,
+    "retRefused": 45579
+   },
+   "status": "ok",
+   "arrivalJd": 2465362.3979295637,
+   "bin": "0006.bin",
+   "aster": {
+    "minM0": 1.4887813681764757,
+    "minM1": 1.0952637568924732,
+    "refused": 45579,
+    "convergedM0Cells": 26721,
+    "cellsWithConvergedM1": 9357,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 7,
+   "des": "2025 XL5",
+   "xr3": {
+    "computedM0KmS": 1.90464,
+    "minM1KmS": 3.628938,
+    "bestKmS": 1.90464,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.90464,
+    "m1WinsUnflagged": 0,
+    "retRefused": 53003
+   },
+   "status": "ok",
+   "arrivalJd": 2465532.8420765125,
+   "bin": "0007.bin",
+   "aster": {
+    "minM0": 1.9046403690769893,
+    "minM1": 3.628938373867874,
+    "refused": 53003,
+    "convergedM0Cells": 19297,
+    "cellsWithConvergedM1": 4498,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 8,
+   "des": "354030",
+   "xr3": {
+    "computedM0KmS": 1.167484,
+    "minM1KmS": 1.155399,
+    "bestKmS": 1.155399,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.155399,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461397.040263865,
+   "bin": "0008.bin",
+   "aster": {
+    "minM0": 1.1674839973787376,
+    "minM1": 1.1553991415483316,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 27816,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 9,
+   "des": "2025 SO12",
+   "xr3": {
+    "computedM0KmS": 3.256932,
+    "minM1KmS": 11.966625,
+    "bestKmS": 3.256932,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.256932,
+    "m1WinsUnflagged": 0,
+    "retRefused": 62878
+   },
+   "status": "ok",
+   "arrivalJd": 2465778.235711492,
+   "bin": "0009.bin",
+   "aster": {
+    "minM0": 3.2569315470931155,
+    "minM1": 11.9666249592933,
+    "refused": 62878,
+    "convergedM0Cells": 9422,
+    "cellsWithConvergedM1": 691,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 10,
+   "des": "2020 HV",
+   "xr3": {
+    "computedM0KmS": 0.879622,
+    "minM1KmS": 0.827055,
+    "bestKmS": 0.827055,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.827055,
+    "m1WinsUnflagged": 1,
+    "retRefused": 37231
+   },
+   "status": "ok",
+   "arrivalJd": 2465170.691654484,
+   "bin": "0010.bin",
+   "aster": {
+    "minM0": 0.8796221420578119,
+    "minM1": 0.8270547437819931,
+    "refused": 37231,
+    "convergedM0Cells": 35069,
+    "cellsWithConvergedM1": 18691,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 11,
+   "des": "523586",
+   "xr3": {
+    "computedM0KmS": 2.63057,
+    "minM1KmS": 2.656746,
+    "bestKmS": 2.63057,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.63057,
+    "m1WinsUnflagged": 0,
+    "retRefused": 38258
+   },
+   "status": "ok",
+   "arrivalJd": 2465194.2992994264,
+   "bin": "0011.bin",
+   "aster": {
+    "minM0": 2.6305701757390763,
+    "minM1": 2.6567463717866606,
+    "refused": 38258,
+    "convergedM0Cells": 34042,
+    "cellsWithConvergedM1": 25036,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 12,
+   "des": "22753",
+   "xr3": {
+    "computedM0KmS": 6.300906,
+    "minM1KmS": null,
+    "bestKmS": 6.300906,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 6.300906,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71860
+   },
+   "status": "ok",
+   "arrivalJd": 2466216.8992994265,
+   "bin": "0012.bin",
+   "aster": {
+    "minM0": 6.3009058650391845,
+    "minM1": null,
+    "refused": 71860,
+    "convergedM0Cells": 440,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 13,
+   "des": "2002 VO85",
+   "xr3": {
+    "computedM0KmS": 1.249724,
+    "minM1KmS": 1.516004,
+    "bestKmS": 1.249724,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.249724,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463216.5450791414,
+   "bin": "0013.bin",
+   "aster": {
+    "minM0": 1.2497240831746501,
+    "minM1": 1.5160035122027402,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 58364,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 14,
+   "des": "2006 GC1",
+   "xr3": {
+    "computedM0KmS": 0.666469,
+    "minM1KmS": 0.779116,
+    "bestKmS": 0.666469,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.666469,
+    "m1WinsUnflagged": 0,
+    "retRefused": 5738
+   },
+   "status": "ok",
+   "arrivalJd": 2464390.6401739246,
+   "bin": "0014.bin",
+   "aster": {
+    "minM0": 0.6664689498608398,
+    "minM1": 0.779116398695467,
+    "refused": 5738,
+    "convergedM0Cells": 66562,
+    "cellsWithConvergedM1": 30206,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 15,
+   "des": "2020 SX1",
+   "xr3": {
+    "computedM0KmS": 0.989518,
+    "minM1KmS": 4.336538,
+    "bestKmS": 0.989518,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.989518,
+    "m1WinsUnflagged": 0,
+    "retRefused": 42225
+   },
+   "status": "ok",
+   "arrivalJd": 2465285.352724084,
+   "bin": "0015.bin",
+   "aster": {
+    "minM0": 0.9895180937129554,
+    "minM1": 4.336538093899195,
+    "refused": 42225,
+    "convergedM0Cells": 30075,
+    "cellsWithConvergedM1": 6650,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 16,
+   "des": "2021 CC5",
+   "xr3": {
+    "computedM0KmS": 6.988586,
+    "minM1KmS": null,
+    "bestKmS": 6.988586,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 6.988586,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71928
+   },
+   "status": "ok",
+   "arrivalJd": 2466226.4987251908,
+   "bin": "0016.bin",
+   "aster": {
+    "minM0": 6.988586222589769,
+    "minM1": null,
+    "refused": 71928,
+    "convergedM0Cells": 372,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 17,
+   "des": "2025 XB3",
+   "xr3": {
+    "computedM0KmS": 0.932923,
+    "minM1KmS": 0.381939,
+    "bestKmS": 0.381939,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.381939,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462870.4985937397,
+   "bin": "0017.bin",
+   "aster": {
+    "minM0": 0.9329234069090473,
+    "minM1": 0.3819385924701892,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 54861,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 18,
+   "des": "2024 WH12",
+   "xr3": {
+    "computedM0KmS": 0.486264,
+    "minM1KmS": 9.867509,
+    "bestKmS": 0.486264,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.486264,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70982
+   },
+   "status": "ok",
+   "arrivalJd": 2466128.441190944,
+   "bin": "0018.bin",
+   "aster": {
+    "minM0": 0.48626400936903896,
+    "minM1": 9.867509403268881,
+    "refused": 70982,
+    "convergedM0Cells": 1318,
+    "cellsWithConvergedM1": 107,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 19,
+   "des": "2021 TE4",
+   "xr3": {
+    "computedM0KmS": 1.356744,
+    "minM1KmS": 0.914853,
+    "bestKmS": 0.914853,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.914853,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463522.9124238207,
+   "bin": "0019.bin",
+   "aster": {
+    "minM0": 1.3567441380080343,
+    "minM1": 0.9148534846704556,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 60050,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 20,
+   "des": "2021 PO19",
+   "xr3": {
+    "computedM0KmS": 1.292588,
+    "minM1KmS": 1.514619,
+    "bestKmS": 1.292588,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.292588,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463529.91653341,
+   "bin": "0020.bin",
+   "aster": {
+    "minM0": 1.2925881143820843,
+    "minM1": 1.5146193208913996,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 25182,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 21,
+   "des": "2022 KB1",
+   "xr3": {
+    "computedM0KmS": 0.146922,
+    "minM1KmS": 1.510147,
+    "bestKmS": 0.146922,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.146922,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462673.601686309,
+   "bin": "0021.bin",
+   "aster": {
+    "minM0": 0.14692185858240578,
+    "minM1": 1.510147142361905,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 25871,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 22,
+   "des": "2018 BJ3",
+   "xr3": {
+    "computedM0KmS": 1.296074,
+    "minM1KmS": 1.199472,
+    "bestKmS": 1.199472,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.199472,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462182.532176139,
+   "bin": "0022.bin",
+   "aster": {
+    "minM0": 1.2960743370747758,
+    "minM1": 1.1994723946005137,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59994,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 23,
+   "des": "2019 VN4",
+   "xr3": {
+    "computedM0KmS": 0.509425,
+    "minM1KmS": 0.385219,
+    "bestKmS": 0.385219,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.385219,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462474.109462703,
+   "bin": "0023.bin",
+   "aster": {
+    "minM0": 0.5094252453549845,
+    "minM1": 0.38521933165752703,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 55293,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 24,
+   "des": "2016 LM49",
+   "xr3": {
+    "computedM0KmS": 3.268617,
+    "minM1KmS": 2.232915,
+    "bestKmS": 2.232915,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.232915,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462736.6386726103,
+   "bin": "0024.bin",
+   "aster": {
+    "minM0": 3.26861690061691,
+    "minM1": 2.232914985184386,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59722,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 25,
+   "des": "2019 VY1",
+   "xr3": {
+    "computedM0KmS": 1.132132,
+    "minM1KmS": 1.253222,
+    "bestKmS": 1.132132,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.132132,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461708.8480402594,
+   "bin": "0025.bin",
+   "aster": {
+    "minM0": 1.132131609629308,
+    "minM1": 1.2532218556022285,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 34057,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 26,
+   "des": "1994 GL",
+   "xr3": {
+    "computedM0KmS": 3.471259,
+    "minM1KmS": 1.578367,
+    "bestKmS": 1.578367,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.578367,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463706.8327503745,
+   "bin": "0026.bin",
+   "aster": {
+    "minM0": 3.4712588786310565,
+    "minM1": 1.5783672150947339,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 64978,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 27,
+   "des": "2014 CR13",
+   "xr3": {
+    "computedM0KmS": 0.394436,
+    "minM1KmS": 0.555937,
+    "bestKmS": 0.394436,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.394436,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463309.1621816736,
+   "bin": "0027.bin",
+   "aster": {
+    "minM0": 0.3944364707826627,
+    "minM1": 0.5559367146763339,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 53094,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 28,
+   "des": "122P",
+   "xr3": {
+    "computedM0KmS": 30.29678,
+    "minM1KmS": null,
+    "bestKmS": 30.29678,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 30.29678,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462916.7795678643,
+   "bin": "0028.bin",
+   "aster": {
+    "minM0": 30.296780455457892,
+    "minM1": null,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 29,
+   "des": "2000 SE8",
+   "xr3": {
+    "computedM0KmS": 10.962581,
+    "minM1KmS": 11.879998,
+    "bestKmS": 10.962581,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 10.962581,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70787
+   },
+   "status": "ok",
+   "arrivalJd": 2466113.4013334657,
+   "bin": "0029.bin",
+   "aster": {
+    "minM0": 10.962581170823023,
+    "minM1": 11.879997703653643,
+    "refused": 70787,
+    "convergedM0Cells": 1513,
+    "cellsWithConvergedM1": 179,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 30,
+   "des": "2022 HB2",
+   "xr3": {
+    "computedM0KmS": 0.401314,
+    "minM1KmS": 0.475733,
+    "bestKmS": 0.401314,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.401314,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462655.9665126544,
+   "bin": "0030.bin",
+   "aster": {
+    "minM0": 0.4013135845165651,
+    "minM1": 0.4757332695505168,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 37495,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 31,
+   "des": "2017 YM1",
+   "xr3": {
+    "computedM0KmS": 0.655544,
+    "minM1KmS": 0.568208,
+    "bestKmS": 0.568208,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.568208,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461391.8496315144,
+   "bin": "0031.bin",
+   "aster": {
+    "minM0": 0.6555435881715616,
+    "minM1": 0.5682075007509835,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 45741,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 32,
+   "des": "2007 DA",
+   "xr3": {
+    "computedM0KmS": 30.652907,
+    "minM1KmS": 38.256975,
+    "bestKmS": 30.652907,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 30.652907,
+    "m1WinsUnflagged": 0,
+    "retRefused": 72152
+   },
+   "status": "ok",
+   "arrivalJd": 2466267.7415437875,
+   "bin": "0032.bin",
+   "aster": {
+    "minM0": 30.652907229301995,
+    "minM1": 38.256975178987176,
+    "refused": 72152,
+    "convergedM0Cells": 148,
+    "cellsWithConvergedM1": 8,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 33,
+   "des": "2021 TH1",
+   "xr3": {
+    "computedM0KmS": 1.701575,
+    "minM1KmS": 0.861524,
+    "bestKmS": 0.861524,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.861524,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463485.2965597007,
+   "bin": "0033.bin",
+   "aster": {
+    "minM0": 1.7015746566135823,
+    "minM1": 0.8615243783454124,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 58769,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 34,
+   "des": "2024 SN",
+   "xr3": {
+    "computedM0KmS": 1.183542,
+    "minM1KmS": 0.384689,
+    "bestKmS": 0.384689,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.384689,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463498.522939941,
+   "bin": "0034.bin",
+   "aster": {
+    "minM0": 1.1835423022107439,
+    "minM1": 0.3846894042165492,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 39355,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 35,
+   "des": "2019 TA",
+   "xr3": {
+    "computedM0KmS": 0.806097,
+    "minM1KmS": 0.45279,
+    "bestKmS": 0.45279,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.45279,
+    "m1WinsUnflagged": 1,
+    "retRefused": 45340
+   },
+   "status": "ok",
+   "arrivalJd": 2465356.957497849,
+   "bin": "0035.bin",
+   "aster": {
+    "minM0": 0.8060972384830942,
+    "minM1": 0.4527895757284382,
+    "refused": 45340,
+    "convergedM0Cells": 26960,
+    "cellsWithConvergedM1": 13442,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 36,
+   "des": "2018 DJ",
+   "xr3": {
+    "computedM0KmS": 8.433451,
+    "minM1KmS": null,
+    "bestKmS": 8.433451,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 8.433451,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71731
+   },
+   "status": "ok",
+   "arrivalJd": 2466200.295764073,
+   "bin": "0036.bin",
+   "aster": {
+    "minM0": 8.433450864892004,
+    "minM1": null,
+    "refused": 71731,
+    "convergedM0Cells": 569,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 37,
+   "des": "2011 QC46",
+   "xr3": {
+    "computedM0KmS": 1.895176,
+    "minM1KmS": 1.944069,
+    "bestKmS": 1.895176,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.895176,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462533.7692938917,
+   "bin": "0037.bin",
+   "aster": {
+    "minM0": 1.8951761947716805,
+    "minM1": 1.9440691269009593,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 28180,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 38,
+   "des": "2025 EC2",
+   "xr3": {
+    "computedM0KmS": 1.083727,
+    "minM1KmS": 0.128989,
+    "bestKmS": 0.128989,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.128989,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462578.1394682378,
+   "bin": "0038.bin",
+   "aster": {
+    "minM0": 1.0837273690800786,
+    "minM1": 0.12898946125379446,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 56254,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 39,
+   "des": "2025 DE4",
+   "xr3": {
+    "computedM0KmS": 0.478697,
+    "minM1KmS": 0.421173,
+    "bestKmS": 0.421173,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.421173,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461482.121217235,
+   "bin": "0039.bin",
+   "aster": {
+    "minM0": 0.47869732943171894,
+    "minM1": 0.421172546777924,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 49120,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 40,
+   "des": "2017 WC15",
+   "xr3": {
+    "computedM0KmS": 0.870115,
+    "minM1KmS": 4.792825,
+    "bestKmS": 0.870115,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.870115,
+    "m1WinsUnflagged": 0,
+    "retRefused": 53814
+   },
+   "status": "ok",
+   "arrivalJd": 2465551.5088884677,
+   "bin": "0040.bin",
+   "aster": {
+    "minM0": 0.8701152423656737,
+    "minM1": 4.792825491553637,
+    "refused": 53814,
+    "convergedM0Cells": 18486,
+    "cellsWithConvergedM1": 5266,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 41,
+   "des": "2014 RD17",
+   "xr3": {
+    "computedM0KmS": 0.789224,
+    "minM1KmS": 1.066952,
+    "bestKmS": 0.789224,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.789224,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463445.8672183417,
+   "bin": "0041.bin",
+   "aster": {
+    "minM0": 0.7892238279255098,
+    "minM1": 1.0669524215606774,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 26312,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 42,
+   "des": "2023 XS13",
+   "xr3": {
+    "computedM0KmS": 1.074634,
+    "minM1KmS": 1.101916,
+    "bestKmS": 1.074634,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.074634,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463536.920642999,
+   "bin": "0042.bin",
+   "aster": {
+    "minM0": 1.0746338308229182,
+    "minM1": 1.1019159133963494,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 63438,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 43,
+   "des": "496001",
+   "xr3": {
+    "computedM0KmS": 1.307308,
+    "minM1KmS": 3.507378,
+    "bestKmS": 1.307308,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.307308,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462659.843266494,
+   "bin": "0043.bin",
+   "aster": {
+    "minM0": 1.3073083986265732,
+    "minM1": 3.507378076513329,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 17665,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 44,
+   "des": "2009 VZ",
+   "xr3": {
+    "computedM0KmS": 1.324452,
+    "minM1KmS": 0.377788,
+    "bestKmS": 0.377788,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.377788,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462506.2848951095,
+   "bin": "0044.bin",
+   "aster": {
+    "minM0": 1.3244523748346726,
+    "minM1": 0.3777875579968341,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 56178,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 45,
+   "des": "2022 PY16",
+   "xr3": {
+    "computedM0KmS": 10.963616,
+    "minM1KmS": null,
+    "bestKmS": 10.963616,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 10.963616,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71507
+   },
+   "status": "ok",
+   "arrivalJd": 2466175.406681466,
+   "bin": "0045.bin",
+   "aster": {
+    "minM0": 10.963615826173465,
+    "minM1": null,
+    "refused": 71507,
+    "convergedM0Cells": 793,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 46,
+   "des": "878285",
+   "xr3": {
+    "computedM0KmS": 3.340516,
+    "minM1KmS": 1.393345,
+    "bestKmS": 1.393345,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.393345,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463620.9699580674,
+   "bin": "0046.bin",
+   "aster": {
+    "minM0": 3.3405163969097194,
+    "minM1": 1.393344583978352,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59066,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 47,
+   "des": "2017 XK60",
+   "xr3": {
+    "computedM0KmS": 1.477685,
+    "minM1KmS": 4.397406,
+    "bestKmS": 1.477685,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.477685,
+    "m1WinsUnflagged": 0,
+    "retRefused": 45
+   },
+   "status": "ok",
+   "arrivalJd": 2463993.2194045875,
+   "bin": "0047.bin",
+   "aster": {
+    "minM0": 1.477685370565856,
+    "minM1": 4.397406484375123,
+    "refused": 45,
+    "convergedM0Cells": 72255,
+    "cellsWithConvergedM1": 16003,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 48,
+   "des": "2005 UV6",
+   "xr3": {
+    "computedM0KmS": 0.228132,
+    "minM1KmS": 0.569055,
+    "bestKmS": 0.228132,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.228132,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463904.761296105,
+   "bin": "0048.bin",
+   "aster": {
+    "minM0": 0.2281321122832066,
+    "minM1": 0.5690552544064638,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 33281,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 49,
+   "des": "2020 TA8",
+   "xr3": {
+    "computedM0KmS": 1.446842,
+    "minM1KmS": 2.692386,
+    "bestKmS": 1.446842,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.446842,
+    "m1WinsUnflagged": 0,
+    "retRefused": 36926
+   },
+   "status": "ok",
+   "arrivalJd": 2465163.687544895,
+   "bin": "0049.bin",
+   "aster": {
+    "minM0": 1.4468415460613755,
+    "minM1": 2.6923864908367983,
+    "refused": 36926,
+    "convergedM0Cells": 35374,
+    "cellsWithConvergedM1": 9958,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 50,
+   "des": "307918",
+   "xr3": {
+    "computedM0KmS": 5.697919,
+    "minM1KmS": 6.308051,
+    "bestKmS": 5.697919,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 5.697919,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463335.6149421553,
+   "bin": "0050.bin",
+   "aster": {
+    "minM0": 5.697919097243882,
+    "minM1": 6.308050891006128,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 61420,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 51,
+   "des": "2002 CY9",
+   "xr3": {
+    "computedM0KmS": 14.078276,
+    "minM1KmS": null,
+    "bestKmS": 14.078276,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 14.078276,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71717
+   },
+   "status": "ok",
+   "arrivalJd": 2466198.4822868346,
+   "bin": "0051.bin",
+   "aster": {
+    "minM0": 14.078276084700853,
+    "minM1": null,
+    "refused": 71717,
+    "convergedM0Cells": 583,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 52,
+   "des": "2025 HM1",
+   "xr3": {
+    "computedM0KmS": 3.153406,
+    "minM1KmS": 5.989423,
+    "bestKmS": 3.153406,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.153406,
+    "m1WinsUnflagged": 0,
+    "retRefused": 56514
+   },
+   "status": "ok",
+   "arrivalJd": 2465613.514236468,
+   "bin": "0052.bin",
+   "aster": {
+    "minM0": 3.1534062804574248,
+    "minM1": 5.989422599903027,
+    "refused": 56514,
+    "convergedM0Cells": 15786,
+    "cellsWithConvergedM1": 4812,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 53,
+   "des": "507422",
+   "xr3": {
+    "computedM0KmS": 2.889812,
+    "minM1KmS": 1.139266,
+    "bestKmS": 1.139266,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.139266,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461807.687413443,
+   "bin": "0053.bin",
+   "aster": {
+    "minM0": 2.889812076574738,
+    "minM1": 1.1392662874410338,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 42964,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 54,
+   "des": "2011 AY22",
+   "xr3": {
+    "computedM0KmS": 0.630309,
+    "minM1KmS": 0.755259,
+    "bestKmS": 0.630309,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.630309,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462390.5921872086,
+   "bin": "0054.bin",
+   "aster": {
+    "minM0": 0.6303085655003139,
+    "minM1": 0.755259048178777,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 28377,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 55,
+   "des": "2022 WY10",
+   "xr3": {
+    "computedM0KmS": 2.095223,
+    "minM1KmS": 1.935673,
+    "bestKmS": 1.935673,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.935673,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463955.603540467,
+   "bin": "0055.bin",
+   "aster": {
+    "minM0": 2.0952230052768,
+    "minM1": 1.9356729651967344,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 58130,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 56,
+   "des": "138095",
+   "xr3": {
+    "computedM0KmS": 6.871907,
+    "minM1KmS": 18.969848,
+    "bestKmS": 6.871907,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 6.871907,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70958
+   },
+   "status": "ok",
+   "arrivalJd": 2466126.6277137063,
+   "bin": "0056.bin",
+   "aster": {
+    "minM0": 6.871907498668393,
+    "minM1": 18.969848431785746,
+    "refused": 70958,
+    "convergedM0Cells": 1342,
+    "cellsWithConvergedM1": 137,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 57,
+   "des": "2020 GY1",
+   "xr3": {
+    "computedM0KmS": 0.54541,
+    "minM1KmS": 0.293052,
+    "bestKmS": 0.293052,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.293052,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463692.824531196,
+   "bin": "0057.bin",
+   "aster": {
+    "minM0": 0.5454098721071613,
+    "minM1": 0.2930522100785828,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 55585,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 58,
+   "des": "2014 HB177",
+   "xr3": {
+    "computedM0KmS": 1.236742,
+    "minM1KmS": 1.060952,
+    "bestKmS": 1.060952,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.060952,
+    "m1WinsUnflagged": 1,
+    "retRefused": 553
+   },
+   "status": "ok",
+   "arrivalJd": 2464089.463461596,
+   "bin": "0058.bin",
+   "aster": {
+    "minM0": 1.2367419089164347,
+    "minM1": 1.060952398417327,
+    "refused": 553,
+    "convergedM0Cells": 71747,
+    "cellsWithConvergedM1": 60156,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 59,
+   "des": "2012 AC3",
+   "xr3": {
+    "computedM0KmS": 0.789551,
+    "minM1KmS": 0.784221,
+    "bestKmS": 0.784221,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.784221,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463241.966201322,
+   "bin": "0059.bin",
+   "aster": {
+    "minM0": 0.7895509962447244,
+    "minM1": 0.7842208368978597,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 47350,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 60,
+   "des": "2020 LO",
+   "xr3": {
+    "computedM0KmS": 0.636187,
+    "minM1KmS": 0.654248,
+    "bestKmS": 0.636187,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.636187,
+    "m1WinsUnflagged": 0,
+    "retRefused": 23237
+   },
+   "status": "ok",
+   "arrivalJd": 2464849.284452325,
+   "bin": "0060.bin",
+   "aster": {
+    "minM0": 0.6361874224700651,
+    "minM1": 0.6542480232668924,
+    "refused": 23237,
+    "convergedM0Cells": 49063,
+    "cellsWithConvergedM1": 40949,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 61,
+   "des": "2025 OY55",
+   "xr3": {
+    "computedM0KmS": 1.747958,
+    "minM1KmS": 3.466951,
+    "bestKmS": 1.747958,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.747958,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462583.862140163,
+   "bin": "0061.bin",
+   "aster": {
+    "minM0": 1.7479577936003239,
+    "minM1": 3.466950541718399,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 28320,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 62,
+   "des": "2017 KM27",
+   "xr3": {
+    "computedM0KmS": 0.85395,
+    "minM1KmS": 0.687222,
+    "bestKmS": 0.687222,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.687222,
+    "m1WinsUnflagged": 1,
+    "retRefused": 46188
+   },
+   "status": "ok",
+   "arrivalJd": 2465376.4061487415,
+   "bin": "0062.bin",
+   "aster": {
+    "minM0": 0.8539498282313275,
+    "minM1": 0.6872216752149265,
+    "refused": 46188,
+    "convergedM0Cells": 26112,
+    "cellsWithConvergedM1": 11109,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 63,
+   "des": "2025 AB2",
+   "xr3": {
+    "computedM0KmS": 1.277692,
+    "minM1KmS": 2.280461,
+    "bestKmS": 1.277692,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.277692,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461448.1323075905,
+   "bin": "0063.bin",
+   "aster": {
+    "minM0": 1.2776915308489007,
+    "minM1": 2.2804614826705625,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 51872,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 64,
+   "des": "2024 RT5",
+   "xr3": {
+    "computedM0KmS": 4.44977,
+    "minM1KmS": 1.147495,
+    "bestKmS": 1.147495,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.147495,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463858.3278451576,
+   "bin": "0064.bin",
+   "aster": {
+    "minM0": 4.449769615684498,
+    "minM1": 1.1474954805006121,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 62610,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 65,
+   "des": "2025 TS5",
+   "xr3": {
+    "computedM0KmS": 0.938801,
+    "minM1KmS": 0.708351,
+    "bestKmS": 0.708351,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.708351,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463517.7217914704,
+   "bin": "0065.bin",
+   "aster": {
+    "minM0": 0.9388008836039664,
+    "minM1": 0.7083512977914249,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 43626,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 66,
+   "des": "419022",
+   "xr3": {
+    "computedM0KmS": 1.727335,
+    "minM1KmS": 2.8292,
+    "bestKmS": 1.727335,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.727335,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462655.1846737172,
+   "bin": "0066.bin",
+   "aster": {
+    "minM0": 1.7273348111608073,
+    "minM1": 2.8292002183817604,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 54513,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 67,
+   "des": "2022 JW",
+   "xr3": {
+    "computedM0KmS": 1.449737,
+    "minM1KmS": 0.409858,
+    "bestKmS": 0.409858,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.409858,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461573.1746418923,
+   "bin": "0067.bin",
+   "aster": {
+    "minM0": 1.4497370743782818,
+    "minM1": 0.40985817486336185,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 41798,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 68,
+   "des": "2025 VC9",
+   "xr3": {
+    "computedM0KmS": 3.521883,
+    "minM1KmS": 12.202027,
+    "bestKmS": 3.521883,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.521883,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70789
+   },
+   "status": "ok",
+   "arrivalJd": 2466113.651132829,
+   "bin": "0068.bin",
+   "aster": {
+    "minM0": 3.5218827757861497,
+    "minM1": 12.202026997129282,
+    "refused": 70789,
+    "convergedM0Cells": 1511,
+    "cellsWithConvergedM1": 166,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 69,
+   "des": "2020 DD4",
+   "xr3": {
+    "computedM0KmS": 1.110492,
+    "minM1KmS": 0.254339,
+    "bestKmS": 0.254339,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.254339,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461965.4047788787,
+   "bin": "0069.bin",
+   "aster": {
+    "minM0": 1.1104918373575143,
+    "minM1": 0.254338737280722,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 54842,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 70,
+   "des": "2020 HN4",
+   "xr3": {
+    "computedM0KmS": 3.031327,
+    "minM1KmS": 10.145359,
+    "bestKmS": 3.031327,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.031327,
+    "m1WinsUnflagged": 0,
+    "retRefused": 66827
+   },
+   "status": "ok",
+   "arrivalJd": 2465911.313793684,
+   "bin": "0070.bin",
+   "aster": {
+    "minM0": 3.031326852220594,
+    "minM1": 10.145359141540341,
+    "refused": 66827,
+    "convergedM0Cells": 5473,
+    "cellsWithConvergedM1": 225,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 71,
+   "des": "2025 RW3",
+   "xr3": {
+    "computedM0KmS": 0.356421,
+    "minM1KmS": 0.434348,
+    "bestKmS": 0.356421,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.356421,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461996.01653341,
+   "bin": "0071.bin",
+   "aster": {
+    "minM0": 0.3564213882857619,
+    "minM1": 0.43434839175466095,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 34774,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 72,
+   "des": "2014 HA198",
+   "xr3": {
+    "computedM0KmS": 2.173981,
+    "minM1KmS": 0.586636,
+    "bestKmS": 0.586636,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.586636,
+    "m1WinsUnflagged": 1,
+    "retRefused": 22094
+   },
+   "status": "ok",
+   "arrivalJd": 2464823.0814912072,
+   "bin": "0072.bin",
+   "aster": {
+    "minM0": 2.1739805766280886,
+    "minM1": 0.5866356350706278,
+    "refused": 22094,
+    "convergedM0Cells": 50206,
+    "cellsWithConvergedM1": 36368,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 73,
+   "des": "2019 AL7",
+   "xr3": {
+    "computedM0KmS": 6.608737,
+    "minM1KmS": 6.499145,
+    "bestKmS": 6.499145,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 6.499145,
+    "m1WinsUnflagged": 1,
+    "retRefused": 68036
+   },
+   "status": "ok",
+   "arrivalJd": 2465961.374199108,
+   "bin": "0073.bin",
+   "aster": {
+    "minM0": 6.608737207134239,
+    "minM1": 6.499144509630883,
+    "refused": 68036,
+    "convergedM0Cells": 4264,
+    "cellsWithConvergedM1": 545,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 74,
+   "des": "2008 EC85",
+   "xr3": {
+    "computedM0KmS": 2.204635,
+    "minM1KmS": 9.853516,
+    "bestKmS": 2.204635,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.204635,
+    "m1WinsUnflagged": 0,
+    "retRefused": 47386
+   },
+   "status": "ok",
+   "arrivalJd": 2465403.9229883705,
+   "bin": "0074.bin",
+   "aster": {
+    "minM0": 2.2046345511159386,
+    "minM1": 9.853515827187914,
+    "refused": 47386,
+    "convergedM0Cells": 24914,
+    "cellsWithConvergedM1": 1642,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 75,
+   "des": "2014 SQ1",
+   "xr3": {
+    "computedM0KmS": 1.20801,
+    "minM1KmS": 5.084172,
+    "bestKmS": 1.20801,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.20801,
+    "m1WinsUnflagged": 0,
+    "retRefused": 42722
+   },
+   "status": "ok",
+   "arrivalJd": 2465296.7656270866,
+   "bin": "0075.bin",
+   "aster": {
+    "minM0": 1.2080098864471371,
+    "minM1": 5.0841717476132535,
+    "refused": 42722,
+    "convergedM0Cells": 29578,
+    "cellsWithConvergedM1": 5737,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 76,
+   "des": "2021 PO26",
+   "xr3": {
+    "computedM0KmS": 3.966573,
+    "minM1KmS": 7.530364,
+    "bestKmS": 3.966573,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.966573,
+    "m1WinsUnflagged": 0,
+    "retRefused": 58664
+   },
+   "status": "ok",
+   "arrivalJd": 2465664.6062801927,
+   "bin": "0076.bin",
+   "aster": {
+    "minM0": 3.9665728982000292,
+    "minM1": 7.5303639090022925,
+    "refused": 58664,
+    "convergedM0Cells": 13636,
+    "cellsWithConvergedM1": 2212,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 77,
+   "des": "2017 QQ35",
+   "xr3": {
+    "computedM0KmS": 6.346037,
+    "minM1KmS": 2.656542,
+    "bestKmS": 2.656542,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.656542,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463884.530806276,
+   "bin": "0077.bin",
+   "aster": {
+    "minM0": 6.346036835476604,
+    "minM1": 2.656541991520955,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 63878,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 78,
+   "des": "2024 BC6",
+   "xr3": {
+    "computedM0KmS": 9.790114,
+    "minM1KmS": null,
+    "bestKmS": 9.790114,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 9.790114,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71702
+   },
+   "status": "ok",
+   "arrivalJd": 2466196.668809597,
+   "bin": "0078.bin",
+   "aster": {
+    "minM0": 9.790114011507454,
+    "minM1": null,
+    "refused": 71702,
+    "convergedM0Cells": 598,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 79,
+   "des": "2006 SY217",
+   "xr3": {
+    "computedM0KmS": 2.240895,
+    "minM1KmS": 4.789493,
+    "bestKmS": 2.240895,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.240895,
+    "m1WinsUnflagged": 0,
+    "retRefused": 62311
+   },
+   "status": "ok",
+   "arrivalJd": 2465761.632176139,
+   "bin": "0079.bin",
+   "aster": {
+    "minM0": 2.240895242792088,
+    "minM1": 4.789492948241672,
+    "refused": 62311,
+    "convergedM0Cells": 9989,
+    "cellsWithConvergedM1": 1679,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 80,
+   "des": "2018 PL9",
+   "xr3": {
+    "computedM0KmS": 1.95066,
+    "minM1KmS": 4.362769,
+    "bestKmS": 1.95066,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.95066,
+    "m1WinsUnflagged": 0,
+    "retRefused": 22795
+   },
+   "status": "ok",
+   "arrivalJd": 2464839.185427834,
+   "bin": "0080.bin",
+   "aster": {
+    "minM0": 1.9506595736782655,
+    "minM1": 4.362769389494252,
+    "refused": 22795,
+    "convergedM0Cells": 49505,
+    "cellsWithConvergedM1": 16178,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 81,
+   "des": "2024 WV",
+   "xr3": {
+    "computedM0KmS": 1.616057,
+    "minM1KmS": 1.669788,
+    "bestKmS": 1.616057,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.616057,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462826.910258331,
+   "bin": "0081.bin",
+   "aster": {
+    "minM0": 1.6160566993055412,
+    "minM1": 1.6697875054057212,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59606,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 82,
+   "des": "2018 LQ2",
+   "xr3": {
+    "computedM0KmS": 2.357754,
+    "minM1KmS": 1.820818,
+    "bestKmS": 1.820818,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.820818,
+    "m1WinsUnflagged": 1,
+    "retRefused": 13768
+   },
+   "status": "ok",
+   "arrivalJd": 2464630.343577827,
+   "bin": "0082.bin",
+   "aster": {
+    "minM0": 2.357754458522568,
+    "minM1": 1.8208184218846166,
+    "refused": 13768,
+    "convergedM0Cells": 58532,
+    "cellsWithConvergedM1": 46224,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 83,
+   "des": "2019 QW2",
+   "xr3": {
+    "computedM0KmS": 1.157793,
+    "minM1KmS": 10.138796,
+    "bestKmS": 1.157793,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.157793,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71350
+   },
+   "status": "ok",
+   "arrivalJd": 2466160.0845837765,
+   "bin": "0083.bin",
+   "aster": {
+    "minM0": 1.1577927694486245,
+    "minM1": 10.13879636330889,
+    "refused": 71350,
+    "convergedM0Cells": 950,
+    "cellsWithConvergedM1": 23,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 84,
+   "des": "2024 RH3",
+   "xr3": {
+    "computedM0KmS": 0.625689,
+    "minM1KmS": 1.021831,
+    "bestKmS": 0.625689,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.625689,
+    "m1WinsUnflagged": 0,
+    "retRefused": 42337
+   },
+   "status": "ok",
+   "arrivalJd": 2465287.948040259,
+   "bin": "0084.bin",
+   "aster": {
+    "minM0": 0.6256892291973452,
+    "minM1": 1.0218306241697555,
+    "refused": 42337,
+    "convergedM0Cells": 29963,
+    "cellsWithConvergedM1": 11576,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 85,
+   "des": "2017 HC49",
+   "xr3": {
+    "computedM0KmS": 5.541203,
+    "minM1KmS": 1.781139,
+    "bestKmS": 1.781139,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.781139,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461575.7699580677,
+   "bin": "0085.bin",
+   "aster": {
+    "minM0": 5.541203128370428,
+    "minM1": 1.7811387241589764,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 63630,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 86,
+   "des": "2019 LS1",
+   "xr3": {
+    "computedM0KmS": 0.837599,
+    "minM1KmS": 0.75916,
+    "bestKmS": 0.75916,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.75916,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461748.2773816185,
+   "bin": "0086.bin",
+   "aster": {
+    "minM0": 0.8375989724202897,
+    "minM1": 0.759159621058426,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 33470,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 87,
+   "des": "2009 UB19",
+   "xr3": {
+    "computedM0KmS": 1.098452,
+    "minM1KmS": 0.828898,
+    "bestKmS": 0.828898,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.828898,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463953.540263865,
+   "bin": "0087.bin",
+   "aster": {
+    "minM0": 1.0984518054739607,
+    "minM1": 0.8288975943448792,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 38429,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 88,
+   "des": "585185",
+   "xr3": {
+    "computedM0KmS": 1.450645,
+    "minM1KmS": 1.343704,
+    "bestKmS": 1.343704,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.343704,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461511.951132829,
+   "bin": "0088.bin",
+   "aster": {
+    "minM0": 1.450644523295882,
+    "minM1": 1.3437042380153958,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 54669,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 89,
+   "des": "2024 UE8",
+   "xr3": {
+    "computedM0KmS": 4.800504,
+    "minM1KmS": 1.410244,
+    "bestKmS": 1.410244,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.410244,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462316.392097268,
+   "bin": "0089.bin",
+   "aster": {
+    "minM0": 4.80050367761608,
+    "minM1": 1.4102438368616217,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59261,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 90,
+   "des": "2013 CZ",
+   "xr3": {
+    "computedM0KmS": 5.277398,
+    "minM1KmS": 7.539693,
+    "bestKmS": 5.277398,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 5.277398,
+    "m1WinsUnflagged": 0,
+    "retRefused": 65294
+   },
+   "status": "ok",
+   "arrivalJd": 2465855.2809169716,
+   "bin": "0090.bin",
+   "aster": {
+    "minM0": 5.277397806298742,
+    "minM1": 7.539692644402056,
+    "refused": 65294,
+    "convergedM0Cells": 7006,
+    "cellsWithConvergedM1": 909,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 91,
+   "des": "2019 SW2",
+   "xr3": {
+    "computedM0KmS": 1.00312,
+    "minM1KmS": 2.35805,
+    "bestKmS": 1.00312,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.00312,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463556.119494528,
+   "bin": "0091.bin",
+   "aster": {
+    "minM0": 1.0031203756493405,
+    "minM1": 2.358050320979467,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 52575,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 92,
+   "des": "523694",
+   "xr3": {
+    "computedM0KmS": 1.291988,
+    "minM1KmS": 2.473981,
+    "bestKmS": 1.291988,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.291988,
+    "m1WinsUnflagged": 0,
+    "retRefused": 10437
+   },
+   "status": "ok",
+   "arrivalJd": 2464542.917107646,
+   "bin": "0092.bin",
+   "aster": {
+    "minM0": 1.2919880202860605,
+    "minM1": 2.4739810452352984,
+    "refused": 10437,
+    "convergedM0Cells": 61863,
+    "cellsWithConvergedM1": 42812,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 93,
+   "des": "2012 GB18",
+   "xr3": {
+    "computedM0KmS": 0.735404,
+    "minM1KmS": 2.70223,
+    "bestKmS": 0.735404,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.735404,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461767.476233147,
+   "bin": "0093.bin",
+   "aster": {
+    "minM0": 0.7354042289832412,
+    "minM1": 2.702229808173829,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 14877,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 94,
+   "des": "2017 VU",
+   "xr3": {
+    "computedM0KmS": 1.553189,
+    "minM1KmS": 0.866035,
+    "bestKmS": 0.866035,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.866035,
+    "m1WinsUnflagged": 1,
+    "retRefused": 31436
+   },
+   "status": "ok",
+   "arrivalJd": 2465037.613572292,
+   "bin": "0094.bin",
+   "aster": {
+    "minM0": 1.5531886336473644,
+    "minM1": 0.8660348953450218,
+    "refused": 31436,
+    "convergedM0Cells": 40864,
+    "cellsWithConvergedM1": 25653,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 95,
+   "des": "2016 TD18",
+   "xr3": {
+    "computedM0KmS": 1.255939,
+    "minM1KmS": 0.687606,
+    "bestKmS": 0.687606,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.687606,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462911.7414123365,
+   "bin": "0095.bin",
+   "aster": {
+    "minM0": 1.2559385441604098,
+    "minM1": 0.68760641802556,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 44197,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 96,
+   "des": "2024 BV1",
+   "xr3": {
+    "computedM0KmS": 0.506811,
+    "minM1KmS": 1.716039,
+    "bestKmS": 0.506811,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.506811,
+    "m1WinsUnflagged": 0,
+    "retRefused": 32270
+   },
+   "status": "ok",
+   "arrivalJd": 2465056.812423821,
+   "bin": "0096.bin",
+   "aster": {
+    "minM0": 0.5068108673110857,
+    "minM1": 1.7160387536157709,
+    "refused": 32270,
+    "convergedM0Cells": 40030,
+    "cellsWithConvergedM1": 14805,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 97,
+   "des": "2024 FH1",
+   "xr3": {
+    "computedM0KmS": 1.118705,
+    "minM1KmS": 1.023344,
+    "bestKmS": 1.023344,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.023344,
+    "m1WinsUnflagged": 1,
+    "retRefused": 50378
+   },
+   "status": "ok",
+   "arrivalJd": 2465472.65020575,
+   "bin": "0097.bin",
+   "aster": {
+    "minM0": 1.1187045648456748,
+    "minM1": 1.023344157482188,
+    "refused": 50378,
+    "convergedM0Cells": 21922,
+    "cellsWithConvergedM1": 13834,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 98,
+   "des": "2014 HW177",
+   "xr3": {
+    "computedM0KmS": 0.836504,
+    "minM1KmS": 3.640188,
+    "bestKmS": 0.836504,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.836504,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463361.0360643356,
+   "bin": "0098.bin",
+   "aster": {
+    "minM0": 0.8365041718884071,
+    "minM1": 3.640187839278858,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 21271,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 99,
+   "des": "2023 KL5",
+   "xr3": {
+    "computedM0KmS": 0.425395,
+    "minM1KmS": 0.379257,
+    "bestKmS": 0.379257,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.379257,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461759.690284621,
+   "bin": "0099.bin",
+   "aster": {
+    "minM0": 0.4253953932004764,
+    "minM1": 0.37925677477610514,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 22499,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 100,
+   "des": "320P",
+   "xr3": {
+    "computedM0KmS": 2.482156,
+    "minM1KmS": 4.15256,
+    "bestKmS": 2.482156,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.482156,
+    "m1WinsUnflagged": 0,
+    "retRefused": 38258
+   },
+   "status": "ok",
+   "arrivalJd": 2465194.2992994264,
+   "bin": "0100.bin",
+   "aster": {
+    "minM0": 2.4821555562844355,
+    "minM1": 4.152559821515357,
+    "refused": 38258,
+    "convergedM0Cells": 34042,
+    "cellsWithConvergedM1": 7257,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 101,
+   "des": "2022 DD2",
+   "xr3": {
+    "computedM0KmS": 1.595244,
+    "minM1KmS": 1.597919,
+    "bestKmS": 1.595244,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.595244,
+    "m1WinsUnflagged": 0,
+    "retRefused": 20116
+   },
+   "status": "ok",
+   "arrivalJd": 2464777.6796785602,
+   "bin": "0101.bin",
+   "aster": {
+    "minM0": 1.5952436298233401,
+    "minM1": 1.5979189360846595,
+    "refused": 20116,
+    "convergedM0Cells": 52184,
+    "cellsWithConvergedM1": 39755,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 102,
+   "des": "2024 MW1",
+   "xr3": {
+    "computedM0KmS": 0.754964,
+    "minM1KmS": 1.442255,
+    "bestKmS": 0.754964,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.754964,
+    "m1WinsUnflagged": 0,
+    "retRefused": 1566
+   },
+   "status": "ok",
+   "arrivalJd": 2464182.0805641282,
+   "bin": "0102.bin",
+   "aster": {
+    "minM0": 0.7549644243292533,
+    "minM1": 1.4422553446930555,
+    "refused": 1566,
+    "convergedM0Cells": 70734,
+    "cellsWithConvergedM1": 29624,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 103,
+   "des": "2017 TF4",
+   "xr3": {
+    "computedM0KmS": 1.700995,
+    "minM1KmS": 1.400412,
+    "bestKmS": 1.400412,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.400412,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461351.638451218,
+   "bin": "0103.bin",
+   "aster": {
+    "minM0": 1.7009945770900101,
+    "minM1": 1.4004124224405867,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 60232,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 104,
+   "des": "2022 GX4",
+   "xr3": {
+    "computedM0KmS": 0.301192,
+    "minM1KmS": 0.3341,
+    "bestKmS": 0.301192,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.301192,
+    "m1WinsUnflagged": 0,
+    "retRefused": 6717
+   },
+   "status": "ok",
+   "arrivalJd": 2464426.4425608073,
+   "bin": "0104.bin",
+   "aster": {
+    "minM0": 0.3011916667394475,
+    "minM1": 0.33410032550951946,
+    "refused": 6717,
+    "convergedM0Cells": 65583,
+    "cellsWithConvergedM1": 38025,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 105,
+   "des": "2022 EZ",
+   "xr3": {
+    "computedM0KmS": 4.892701,
+    "minM1KmS": 7.762713,
+    "bestKmS": 4.892701,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 4.892701,
+    "m1WinsUnflagged": 0,
+    "retRefused": 65091
+   },
+   "status": "ok",
+   "arrivalJd": 2465848.2768073827,
+   "bin": "0105.bin",
+   "aster": {
+    "minM0": 4.892701356350736,
+    "minM1": 7.762713047706219,
+    "refused": 65091,
+    "convergedM0Cells": 7209,
+    "cellsWithConvergedM1": 793,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 106,
+   "des": "2021 LQ",
+   "xr3": {
+    "computedM0KmS": 0.773249,
+    "minM1KmS": 0.695708,
+    "bestKmS": 0.695708,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.695708,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463363.6313805114,
+   "bin": "0106.bin",
+   "aster": {
+    "minM0": 0.7732489847676091,
+    "minM1": 0.6957084423272427,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 26906,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 107,
+   "des": "2022 QA1",
+   "xr3": {
+    "computedM0KmS": 6.408918,
+    "minM1KmS": 7.471629,
+    "bestKmS": 6.408918,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 6.408918,
+    "m1WinsUnflagged": 0,
+    "retRefused": 69845
+   },
+   "status": "ok",
+   "arrivalJd": 2466052.177824402,
+   "bin": "0107.bin",
+   "aster": {
+    "minM0": 6.40891824511893,
+    "minM1": 7.471628606792515,
+    "refused": 69845,
+    "convergedM0Cells": 2455,
+    "cellsWithConvergedM1": 652,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 108,
+   "des": "2014 OB112",
+   "xr3": {
+    "computedM0KmS": 1.035677,
+    "minM1KmS": 0.974408,
+    "bestKmS": 0.974408,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.974408,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463828.4979295637,
+   "bin": "0108.bin",
+   "aster": {
+    "minM0": 1.0356773576342828,
+    "minM1": 0.9744075629649641,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 43627,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 109,
+   "des": "2015 DL155",
+   "xr3": {
+    "computedM0KmS": 2.783315,
+    "minM1KmS": 1.643468,
+    "bestKmS": 1.643468,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.643468,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462581.766422714,
+   "bin": "0109.bin",
+   "aster": {
+    "minM0": 2.783315337327686,
+    "minM1": 1.6434679728954733,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 55565,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 110,
+   "des": "2023 KS",
+   "xr3": {
+    "computedM0KmS": 0.497433,
+    "minM1KmS": 2.294153,
+    "bestKmS": 0.497433,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.497433,
+    "m1WinsUnflagged": 0,
+    "retRefused": 24797
+   },
+   "status": "ok",
+   "arrivalJd": 2464885.086839208,
+   "bin": "0110.bin",
+   "aster": {
+    "minM0": 0.4974325815629891,
+    "minM1": 2.2941534867864655,
+    "refused": 24797,
+    "convergedM0Cells": 47503,
+    "cellsWithConvergedM1": 15467,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 111,
+   "des": "2021 VR12",
+   "xr3": {
+    "computedM0KmS": 3.691266,
+    "minM1KmS": 9.643424,
+    "bestKmS": 3.691266,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.691266,
+    "m1WinsUnflagged": 0,
+    "retRefused": 63963
+   },
+   "status": "ok",
+   "arrivalJd": 2465811.4427821995,
+   "bin": "0111.bin",
+   "aster": {
+    "minM0": 3.6912658403474934,
+    "minM1": 9.643424487685154,
+    "refused": 63963,
+    "convergedM0Cells": 8337,
+    "cellsWithConvergedM1": 580,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 112,
+   "des": "3552",
+   "xr3": {
+    "computedM0KmS": 3.441947,
+    "minM1KmS": 6.87891,
+    "bestKmS": 3.441947,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.441947,
+    "m1WinsUnflagged": 0,
+    "retRefused": 18423
+   },
+   "status": "ok",
+   "arrivalJd": 2464738.782376775,
+   "bin": "0112.bin",
+   "aster": {
+    "minM0": 3.441947100232339,
+    "minM1": 6.878909861867793,
+    "refused": 18423,
+    "convergedM0Cells": 53877,
+    "cellsWithConvergedM1": 10125,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 113,
+   "des": "2019 JR5",
+   "xr3": {
+    "computedM0KmS": 0.983969,
+    "minM1KmS": 0.345595,
+    "bestKmS": 0.345595,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.345595,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463718.245653377,
+   "bin": "0113.bin",
+   "aster": {
+    "minM0": 0.9839689005183506,
+    "minM1": 0.3455949929987498,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 49717,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 114,
+   "des": "2003 FJ8",
+   "xr3": {
+    "computedM0KmS": 0.988397,
+    "minM1KmS": 0.153129,
+    "bestKmS": 0.153129,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.153129,
+    "m1WinsUnflagged": 1,
+    "retRefused": 6085
+   },
+   "status": "ok",
+   "arrivalJd": 2464403.6167548024,
+   "bin": "0114.bin",
+   "aster": {
+    "minM0": 0.9883972313841259,
+    "minM1": 0.15312930979650963,
+    "refused": 6085,
+    "convergedM0Cells": 66215,
+    "cellsWithConvergedM1": 34230,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 115,
+   "des": "2022 LC1",
+   "xr3": {
+    "computedM0KmS": 9.000788,
+    "minM1KmS": 20.059006,
+    "bestKmS": 9.000788,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 9.000788,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70461
+   },
+   "status": "ok",
+   "arrivalJd": 2466090.57552746,
+   "bin": "0115.bin",
+   "aster": {
+    "minM0": 9.000788163630563,
+    "minM1": 20.059005662698993,
+    "refused": 70461,
+    "convergedM0Cells": 1839,
+    "cellsWithConvergedM1": 30,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 116,
+   "des": "2009 ED",
+   "xr3": {
+    "computedM0KmS": 2.830983,
+    "minM1KmS": 3.485036,
+    "bestKmS": 2.830983,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.830983,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461604.568235361,
+   "bin": "0116.bin",
+   "aster": {
+    "minM0": 2.8309825350965063,
+    "minM1": 3.485036445356974,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 58833,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 117,
+   "des": "2011 QE14",
+   "xr3": {
+    "computedM0KmS": 1.021977,
+    "minM1KmS": 1.853834,
+    "bestKmS": 1.021977,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.021977,
+    "m1WinsUnflagged": 0,
+    "retRefused": 11755
+   },
+   "status": "ok",
+   "arrivalJd": 2464578.9692938915,
+   "bin": "0117.bin",
+   "aster": {
+    "minM0": 1.0219766774722348,
+    "minM1": 1.8538343745159953,
+    "refused": 11755,
+    "convergedM0Cells": 60545,
+    "cellsWithConvergedM1": 21600,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 118,
+   "des": "2022 AU2",
+   "xr3": {
+    "computedM0KmS": 1.48949,
+    "minM1KmS": 3.558538,
+    "bestKmS": 1.48949,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.48949,
+    "m1WinsUnflagged": 0,
+    "retRefused": 34905
+   },
+   "status": "ok",
+   "arrivalJd": 2465117.2540939474,
+   "bin": "0118.bin",
+   "aster": {
+    "minM0": 1.4894903060393778,
+    "minM1": 3.5585384143581864,
+    "refused": 34905,
+    "convergedM0Cells": 37395,
+    "cellsWithConvergedM1": 9745,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 119,
+   "des": "2025 FP4",
+   "xr3": {
+    "computedM0KmS": 3.883537,
+    "minM1KmS": null,
+    "bestKmS": 3.883537,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.883537,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71569
+   },
+   "status": "ok",
+   "arrivalJd": 2466181.8787514814,
+   "bin": "0119.bin",
+   "aster": {
+    "minM0": 3.8835370417963544,
+    "minM1": null,
+    "refused": 71569,
+    "convergedM0Cells": 731,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 120,
+   "des": "2022 YZ3",
+   "xr3": {
+    "computedM0KmS": 1.732753,
+    "minM1KmS": 1.28966,
+    "bestKmS": 1.28966,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.28966,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461370.05546381,
+   "bin": "0120.bin",
+   "aster": {
+    "minM0": 1.7327530949652241,
+    "minM1": 1.2896598071026222,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 51220,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 121,
+   "des": "2022 QC8",
+   "xr3": {
+    "computedM0KmS": 1.142448,
+    "minM1KmS": 0.707299,
+    "bestKmS": 0.707299,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.707299,
+    "m1WinsUnflagged": 1,
+    "retRefused": 14669
+   },
+   "status": "ok",
+   "arrivalJd": 2464652.1377455313,
+   "bin": "0121.bin",
+   "aster": {
+    "minM0": 1.1424480242065715,
+    "minM1": 0.7072992255290342,
+    "refused": 14669,
+    "convergedM0Cells": 57631,
+    "cellsWithConvergedM1": 25167,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 122,
+   "des": "2021 TN22",
+   "xr3": {
+    "computedM0KmS": 8.52719,
+    "minM1KmS": 13.902417,
+    "bestKmS": 8.52719,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 8.52719,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70779
+   },
+   "status": "ok",
+   "arrivalJd": 2466112.8692938914,
+   "bin": "0122.bin",
+   "aster": {
+    "minM0": 8.527189842282212,
+    "minM1": 13.90241662492968,
+    "refused": 70779,
+    "convergedM0Cells": 1521,
+    "cellsWithConvergedM1": 125,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 123,
+   "des": "2025 QR12",
+   "xr3": {
+    "computedM0KmS": 1.131711,
+    "minM1KmS": 1.633889,
+    "bestKmS": 1.131711,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.131711,
+    "m1WinsUnflagged": 0,
+    "retRefused": 44168
+   },
+   "status": "ok",
+   "arrivalJd": 2465329.9726977935,
+   "bin": "0123.bin",
+   "aster": {
+    "minM0": 1.1317109880759464,
+    "minM1": 1.6338889031647854,
+    "refused": 44168,
+    "convergedM0Cells": 28132,
+    "cellsWithConvergedM1": 20166,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 124,
+   "des": "2023 VD8",
+   "xr3": {
+    "computedM0KmS": 0.726742,
+    "minM1KmS": 4.308583,
+    "bestKmS": 0.726742,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.726742,
+    "m1WinsUnflagged": 0,
+    "retRefused": 28353
+   },
+   "status": "ok",
+   "arrivalJd": 2464966.7906374643,
+   "bin": "0124.bin",
+   "aster": {
+    "minM0": 0.7267422368644656,
+    "minM1": 4.308583266535871,
+    "refused": 28353,
+    "convergedM0Cells": 43947,
+    "cellsWithConvergedM1": 8407,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 125,
+   "des": "2020 QB2",
+   "xr3": {
+    "computedM0KmS": 0.543816,
+    "minM1KmS": 0.222847,
+    "bestKmS": 0.222847,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.222847,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461638.0251054317,
+   "bin": "0125.bin",
+   "aster": {
+    "minM0": 0.5438158655318396,
+    "minM1": 0.22284726682556932,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 22611,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 126,
+   "des": "2025 EH1",
+   "xr3": {
+    "computedM0KmS": 0.727824,
+    "minM1KmS": 0.584075,
+    "bestKmS": 0.584075,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.584075,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462599.151797005,
+   "bin": "0126.bin",
+   "aster": {
+    "minM0": 0.7278241414312131,
+    "minM1": 0.5840751801685344,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 56012,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 127,
+   "des": "2017 CH36",
+   "xr3": {
+    "computedM0KmS": 8.639522,
+    "minM1KmS": null,
+    "bestKmS": 8.639522,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 8.639522,
+    "m1WinsUnflagged": 0,
+    "retRefused": 72188
+   },
+   "status": "ok",
+   "arrivalJd": 2466276.559130615,
+   "bin": "0127.bin",
+   "aster": {
+    "minM0": 8.63952174654937,
+    "minM1": null,
+    "refused": 72188,
+    "convergedM0Cells": 112,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 128,
+   "des": "2019 TO4",
+   "xr3": {
+    "computedM0KmS": 11.816556,
+    "minM1KmS": 17.787009,
+    "bestKmS": 11.816556,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 11.816556,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71152
+   },
+   "status": "ok",
+   "arrivalJd": 2466142.4494101224,
+   "bin": "0128.bin",
+   "aster": {
+    "minM0": 11.816556151821347,
+    "minM1": 17.787009220337946,
+    "refused": 71152,
+    "convergedM0Cells": 1148,
+    "cellsWithConvergedM1": 63,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 129,
+   "des": "2018 TD4",
+   "xr3": {
+    "computedM0KmS": 1.553549,
+    "minM1KmS": 1.436529,
+    "bestKmS": 1.436529,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.436529,
+    "m1WinsUnflagged": 1,
+    "retRefused": 15767
+   },
+   "status": "ok",
+   "arrivalJd": 2464677.8086670754,
+   "bin": "0129.bin",
+   "aster": {
+    "minM0": 1.5535487944035893,
+    "minM1": 1.4365290403078725,
+    "refused": 15767,
+    "convergedM0Cells": 56533,
+    "cellsWithConvergedM1": 39629,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 130,
+   "des": "2020 FT1",
+   "xr3": {
+    "computedM0KmS": 1.724241,
+    "minM1KmS": 1.758114,
+    "bestKmS": 1.724241,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.724241,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461672.2638144395,
+   "bin": "0130.bin",
+   "aster": {
+    "minM0": 1.7242409710645947,
+    "minM1": 1.7581139601212412,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59608,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 131,
+   "des": "878706",
+   "xr3": {
+    "computedM0KmS": 3.074158,
+    "minM1KmS": 1.82089,
+    "bestKmS": 1.82089,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.82089,
+    "m1WinsUnflagged": 1,
+    "retRefused": 17555
+   },
+   "status": "ok",
+   "arrivalJd": 2464718.8016863093,
+   "bin": "0131.bin",
+   "aster": {
+    "minM0": 3.0741579091036955,
+    "minM1": 1.8208900096190714,
+    "refused": 17555,
+    "convergedM0Cells": 54745,
+    "cellsWithConvergedM1": 38894,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 132,
+   "des": "450779",
+   "xr3": {
+    "computedM0KmS": 2.729166,
+    "minM1KmS": 1.437805,
+    "bestKmS": 1.437805,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.437805,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461424.274863284,
+   "bin": "0132.bin",
+   "aster": {
+    "minM0": 2.729165744119192,
+    "minM1": 1.4378050217594813,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 40592,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 133,
+   "des": "2020 VP",
+   "xr3": {
+    "computedM0KmS": 0.519174,
+    "minM1KmS": 1.941327,
+    "bestKmS": 0.519174,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.519174,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462038.041190944,
+   "bin": "0133.bin",
+   "aster": {
+    "minM0": 0.5191738463303265,
+    "minM1": 1.9413269773849462,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 25001,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 134,
+   "des": "2008 EL68",
+   "xr3": {
+    "computedM0KmS": 4.698732,
+    "minM1KmS": null,
+    "bestKmS": 4.698732,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 4.698732,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71593
+   },
+   "status": "ok",
+   "arrivalJd": 2466184.4740676563,
+   "bin": "0134.bin",
+   "aster": {
+    "minM0": 4.698732149407714,
+    "minM1": null,
+    "refused": 71593,
+    "convergedM0Cells": 707,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 135,
+   "des": "2023 MH6",
+   "xr3": {
+    "computedM0KmS": 0.441373,
+    "minM1KmS": 0.478647,
+    "bestKmS": 0.441373,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.441373,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463077.244726298,
+   "bin": "0135.bin",
+   "aster": {
+    "minM0": 0.4413734099047515,
+    "minM1": 0.4786471184889485,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 35838,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 136,
+   "des": "2023 CW3",
+   "xr3": {
+    "computedM0KmS": 0.907991,
+    "minM1KmS": 0.751065,
+    "bestKmS": 0.751065,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.751065,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462220.1480402593,
+   "bin": "0136.bin",
+   "aster": {
+    "minM0": 0.9079910050222725,
+    "minM1": 0.7510647955886743,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 35296,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 137,
+   "des": "2016 NG38",
+   "xr3": {
+    "computedM0KmS": 0.824482,
+    "minM1KmS": 0.783751,
+    "bestKmS": 0.783751,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.783751,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462155.047777356,
+   "bin": "0137.bin",
+   "aster": {
+    "minM0": 0.8244816034693081,
+    "minM1": 0.78375095423382,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 31550,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 138,
+   "des": "2017 FU90",
+   "xr3": {
+    "computedM0KmS": 0.740617,
+    "minM1KmS": 0.288601,
+    "bestKmS": 0.288601,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.288601,
+    "m1WinsUnflagged": 1,
+    "retRefused": 220
+   },
+   "status": "ok",
+   "arrivalJd": 2464039.403056172,
+   "bin": "0138.bin",
+   "aster": {
+    "minM0": 0.7406168542639512,
+    "minM1": 0.28860096965143656,
+    "refused": 220,
+    "convergedM0Cells": 72080,
+    "cellsWithConvergedM1": 62748,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 139,
+   "des": "2021 CT1",
+   "xr3": {
+    "computedM0KmS": 1.176537,
+    "minM1KmS": 1.004487,
+    "bestKmS": 1.004487,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.004487,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461590.8098155465,
+   "bin": "0139.bin",
+   "aster": {
+    "minM0": 1.1765370968108269,
+    "minM1": 1.0044874255496967,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 64262,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 140,
+   "des": "2019 SF7",
+   "xr3": {
+    "computedM0KmS": 1.16512,
+    "minM1KmS": 1.020744,
+    "bestKmS": 1.020744,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.020744,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462115.868235361,
+   "bin": "0140.bin",
+   "aster": {
+    "minM0": 1.1651203194109108,
+    "minM1": 1.0207436895186195,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 31886,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 141,
+   "des": "2021 JN7",
+   "xr3": {
+    "computedM0KmS": 2.792043,
+    "minM1KmS": 4.4948,
+    "bestKmS": 2.792043,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.792043,
+    "m1WinsUnflagged": 0,
+    "retRefused": 56061
+   },
+   "status": "ok",
+   "arrivalJd": 2465603.132971766,
+   "bin": "0141.bin",
+   "aster": {
+    "minM0": 2.792043072561945,
+    "minM1": 4.494799526364432,
+    "refused": 56061,
+    "convergedM0Cells": 16239,
+    "cellsWithConvergedM1": 4498,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 142,
+   "des": "2018 WM2",
+   "xr3": {
+    "computedM0KmS": 0.788198,
+    "minM1KmS": 0.649023,
+    "bestKmS": 0.649023,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.649023,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461750.8726977934,
+   "bin": "0142.bin",
+   "aster": {
+    "minM0": 0.7881975067460455,
+    "minM1": 0.6490230284867701,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 60606,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 143,
+   "des": "2019 QH2",
+   "xr3": {
+    "computedM0KmS": 0.307615,
+    "minM1KmS": 0.211439,
+    "bestKmS": 0.211439,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.211439,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461667.605221662,
+   "bin": "0143.bin",
+   "aster": {
+    "minM0": 0.3076152108409579,
+    "minM1": 0.2114393152415933,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 48755,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 144,
+   "des": "2022 UP1",
+   "xr3": {
+    "computedM0KmS": 1.665347,
+    "minM1KmS": 1.702002,
+    "bestKmS": 1.665347,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.665347,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463933.5595733994,
+   "bin": "0144.bin",
+   "aster": {
+    "minM0": 1.6653466142867348,
+    "minM1": 1.7020016335764225,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 53142,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 145,
+   "des": "2022 SO11",
+   "xr3": {
+    "computedM0KmS": 0.385963,
+    "minM1KmS": 0.280718,
+    "bestKmS": 0.280718,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.280718,
+    "m1WinsUnflagged": 1,
+    "retRefused": 14055
+   },
+   "status": "ok",
+   "arrivalJd": 2464637.347687416,
+   "bin": "0145.bin",
+   "aster": {
+    "minM0": 0.38596258036843667,
+    "minM1": 0.2807178672011555,
+    "refused": 14055,
+    "convergedM0Cells": 58245,
+    "cellsWithConvergedM1": 25766,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 146,
+   "des": "2022 DW",
+   "xr3": {
+    "computedM0KmS": 0.662819,
+    "minM1KmS": 0.297124,
+    "bestKmS": 0.297124,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.297124,
+    "m1WinsUnflagged": 1,
+    "retRefused": 10502
+   },
+   "status": "ok",
+   "arrivalJd": 2464544.7305848836,
+   "bin": "0146.bin",
+   "aster": {
+    "minM0": 0.662819247950208,
+    "minM1": 0.297123820581297,
+    "refused": 10502,
+    "convergedM0Cells": 61798,
+    "cellsWithConvergedM1": 21517,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 147,
+   "des": "2020 BF5",
+   "xr3": {
+    "computedM0KmS": 5.836278,
+    "minM1KmS": null,
+    "bestKmS": 5.836278,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 5.836278,
+    "m1WinsUnflagged": 0,
+    "retRefused": 72290
+   },
+   "status": "ok",
+   "arrivalJd": 2466319.8976666606,
+   "bin": "0147.bin",
+   "aster": {
+    "minM0": 5.836278412042109,
+    "minM1": null,
+    "refused": 72290,
+    "convergedM0Cells": 10,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 148,
+   "des": "2015 XS1",
+   "xr3": {
+    "computedM0KmS": 1.951319,
+    "minM1KmS": 1.961417,
+    "bestKmS": 1.951319,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.951319,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462129.876454539,
+   "bin": "0148.bin",
+   "aster": {
+    "minM0": 1.951318545544324,
+    "minM1": 1.9614172543590551,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 44111,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 149,
+   "des": "608017",
+   "xr3": {
+    "computedM0KmS": 2.80267,
+    "minM1KmS": 2.023338,
+    "bestKmS": 2.023338,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.023338,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462492.5264752945,
+   "bin": "0149.bin",
+   "aster": {
+    "minM0": 2.802669868948793,
+    "minM1": 2.023338154304045,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 53972,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 150,
+   "des": "2025 VE2",
+   "xr3": {
+    "computedM0KmS": 3.208222,
+    "minM1KmS": 2.456202,
+    "bestKmS": 2.456202,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.456202,
+    "m1WinsUnflagged": 1,
+    "retRefused": 63540
+   },
+   "status": "ok",
+   "arrivalJd": 2465798.216401959,
+   "bin": "0150.bin",
+   "aster": {
+    "minM0": 3.2082215322400374,
+    "minM1": 2.456202129541529,
+    "refused": 63540,
+    "convergedM0Cells": 8760,
+    "cellsWithConvergedM1": 2456,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 151,
+   "des": "2023 TC8",
+   "xr3": {
+    "computedM0KmS": 3.039144,
+    "minM1KmS": 1.494488,
+    "bestKmS": 1.494488,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.494488,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462108.0822868347,
+   "bin": "0151.bin",
+   "aster": {
+    "minM0": 3.039144361514095,
+    "minM1": 1.4944882415079954,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 56192,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 152,
+   "des": "2025 RL6",
+   "xr3": {
+    "computedM0KmS": 1.353244,
+    "minM1KmS": 3.081921,
+    "bestKmS": 1.353244,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.353244,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462515.8843208733,
+   "bin": "0152.bin",
+   "aster": {
+    "minM0": 1.3532435959035087,
+    "minM1": 3.081920555350076,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 27426,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 153,
+   "des": "2023 CZ2",
+   "xr3": {
+    "computedM0KmS": 0.846416,
+    "minM1KmS": 0.905248,
+    "bestKmS": 0.846416,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.846416,
+    "m1WinsUnflagged": 0,
+    "retRefused": 43
+   },
+   "status": "ok",
+   "arrivalJd": 2463992.1877662865,
+   "bin": "0153.bin",
+   "aster": {
+    "minM0": 0.8464161293240408,
+    "minM1": 0.9052483059656696,
+    "refused": 43,
+    "convergedM0Cells": 72257,
+    "cellsWithConvergedM1": 60688,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 154,
+   "des": "2019 UR4",
+   "xr3": {
+    "computedM0KmS": 0.583548,
+    "minM1KmS": 0.816384,
+    "bestKmS": 0.583548,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.583548,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463669.2168862536,
+   "bin": "0154.bin",
+   "aster": {
+    "minM0": 0.583548214751389,
+    "minM1": 0.8163844571992808,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 61353,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 155,
+   "des": "2025 HS1",
+   "xr3": {
+    "computedM0KmS": 1.436158,
+    "minM1KmS": 1.031914,
+    "bestKmS": 1.031914,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.031914,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461869.9425608073,
+   "bin": "0155.bin",
+   "aster": {
+    "minM0": 1.436158361653747,
+    "minM1": 1.0319138600017521,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 58221,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 156,
+   "des": "2012 TC4",
+   "xr3": {
+    "computedM0KmS": 1.116679,
+    "minM1KmS": 0.555889,
+    "bestKmS": 0.555889,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.555889,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461862.6886518546,
+   "bin": "0156.bin",
+   "aster": {
+    "minM0": 1.1166786238908,
+    "minM1": 0.5558891386441376,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 49517,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 157,
+   "des": "2025 LW",
+   "xr3": {
+    "computedM0KmS": 0.471813,
+    "minM1KmS": 0.705742,
+    "bestKmS": 0.471813,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.471813,
+    "m1WinsUnflagged": 0,
+    "retRefused": 55757
+   },
+   "status": "ok",
+   "arrivalJd": 2465596.128862177,
+   "bin": "0157.bin",
+   "aster": {
+    "minM0": 0.4718125320980764,
+    "minM1": 0.7057417159939141,
+    "refused": 55757,
+    "convergedM0Cells": 16543,
+    "cellsWithConvergedM1": 8516,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 158,
+   "des": "2024 CA2",
+   "xr3": {
+    "computedM0KmS": 0.570267,
+    "minM1KmS": 0.398611,
+    "bestKmS": 0.398611,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.398611,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461437.501243525,
+   "bin": "0158.bin",
+   "aster": {
+    "minM0": 0.5702668820241579,
+    "minM1": 0.39861079738048666,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 62704,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 159,
+   "des": "2024 OJ",
+   "xr3": {
+    "computedM0KmS": 0.814272,
+    "minM1KmS": 1.851875,
+    "bestKmS": 0.814272,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.814272,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461930.3842309336,
+   "bin": "0159.bin",
+   "aster": {
+    "minM0": 0.8142721343365099,
+    "minM1": 1.8518750607190007,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 25625,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 160,
+   "des": "2012 VH6",
+   "xr3": {
+    "computedM0KmS": 1.545845,
+    "minM1KmS": 1.414324,
+    "bestKmS": 1.414324,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.414324,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463458.311759645,
+   "bin": "0160.bin",
+   "aster": {
+    "minM0": 1.5458445490317878,
+    "minM1": 1.4143235471230753,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 35574,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 161,
+   "des": "2024 UU6",
+   "xr3": {
+    "computedM0KmS": 3.459954,
+    "minM1KmS": 5.994168,
+    "bestKmS": 3.459954,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.459954,
+    "m1WinsUnflagged": 0,
+    "retRefused": 63198
+   },
+   "status": "ok",
+   "arrivalJd": 2465787.835137257,
+   "bin": "0161.bin",
+   "aster": {
+    "minM0": 3.45995371426621,
+    "minM1": 5.9941678054342304,
+    "refused": 63198,
+    "convergedM0Cells": 9102,
+    "cellsWithConvergedM1": 1204,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 162,
+   "des": "2019 VB3",
+   "xr3": {
+    "computedM0KmS": 1.182985,
+    "minM1KmS": 0.924901,
+    "bestKmS": 0.924901,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.924901,
+    "m1WinsUnflagged": 1,
+    "retRefused": 31391
+   },
+   "status": "ok",
+   "arrivalJd": 2465036.581933991,
+   "bin": "0162.bin",
+   "aster": {
+    "minM0": 1.1829847189311444,
+    "minM1": 0.924901068705826,
+    "refused": 31391,
+    "convergedM0Cells": 40909,
+    "cellsWithConvergedM1": 27130,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 163,
+   "des": "2011 SQ26",
+   "xr3": {
+    "computedM0KmS": 1.899717,
+    "minM1KmS": 1.778878,
+    "bestKmS": 1.778878,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.778878,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462094.0740676564,
+   "bin": "0163.bin",
+   "aster": {
+    "minM0": 1.8997173899576716,
+    "minM1": 1.7788780301826124,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 37005,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 164,
+   "des": "2020 P4-B",
+   "xr3": {
+    "computedM0KmS": 4.378789,
+    "minM1KmS": 2.793725,
+    "bestKmS": 2.793725,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.793725,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461614.167661126,
+   "bin": "0164.bin",
+   "aster": {
+    "minM0": 4.378789171010478,
+    "minM1": 2.7937245977951273,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 54933,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 165,
+   "des": "2024 TW9",
+   "xr3": {
+    "computedM0KmS": 1.409002,
+    "minM1KmS": 1.207884,
+    "bestKmS": 1.207884,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.207884,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462871.53023204,
+   "bin": "0165.bin",
+   "aster": {
+    "minM0": 1.4090024751572845,
+    "minM1": 1.207884372619594,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 63011,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 166,
+   "des": "2020 XA3",
+   "xr3": {
+    "computedM0KmS": 0.404438,
+    "minM1KmS": 1.391701,
+    "bestKmS": 0.404438,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.404438,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463250.5339887855,
+   "bin": "0166.bin",
+   "aster": {
+    "minM0": 0.4044384742578159,
+    "minM1": 1.3917014171681792,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 27850,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 167,
+   "des": "2016 UH101",
+   "xr3": {
+    "computedM0KmS": 0.594031,
+    "minM1KmS": 0.675984,
+    "bestKmS": 0.594031,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.594031,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462107.050648534,
+   "bin": "0167.bin",
+   "aster": {
+    "minM0": 0.5940306529846523,
+    "minM1": 0.675984018015133,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 31915,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 168,
+   "des": "2023 SN3",
+   "xr3": {
+    "computedM0KmS": 2.6331,
+    "minM1KmS": 2.532612,
+    "bestKmS": 2.532612,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.532612,
+    "m1WinsUnflagged": 1,
+    "retRefused": 44133
+   },
+   "status": "ok",
+   "arrivalJd": 2465329.1908588563,
+   "bin": "0168.bin",
+   "aster": {
+    "minM0": 2.6330998823050056,
+    "minM1": 2.5326123003526493,
+    "refused": 44133,
+    "convergedM0Cells": 28167,
+    "cellsWithConvergedM1": 14517,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 169,
+   "des": "2017 WX",
+   "xr3": {
+    "computedM0KmS": 1.208086,
+    "minM1KmS": 1.030993,
+    "bestKmS": 1.030993,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.030993,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461412.8619602816,
+   "bin": "0169.bin",
+   "aster": {
+    "minM0": 1.2080855012663185,
+    "minM1": 1.0309930057085954,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 45663,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 170,
+   "des": "2013 UQ1",
+   "xr3": {
+    "computedM0KmS": 1.767718,
+    "minM1KmS": 0.97822,
+    "bestKmS": 0.97822,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.97822,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461859.0616973788,
+   "bin": "0170.bin",
+   "aster": {
+    "minM0": 1.7677182298470153,
+    "minM1": 0.9782197353339326,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 50193,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 171,
+   "des": "2025 DM36",
+   "xr3": {
+    "computedM0KmS": 1.257558,
+    "minM1KmS": 4.000618,
+    "bestKmS": 1.257558,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.257558,
+    "m1WinsUnflagged": 0,
+    "retRefused": 19202
+   },
+   "status": "ok",
+   "arrivalJd": 2464756.667349793,
+   "bin": "0171.bin",
+   "aster": {
+    "minM0": 1.2575579710228588,
+    "minM1": 4.000618295470265,
+    "refused": 19202,
+    "convergedM0Cells": 53098,
+    "cellsWithConvergedM1": 19262,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 172,
+   "des": "2025 SB16",
+   "xr3": {
+    "computedM0KmS": 1.769401,
+    "minM1KmS": 1.660952,
+    "bestKmS": 1.660952,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.660952,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461636.2116281935,
+   "bin": "0172.bin",
+   "aster": {
+    "minM0": 1.7694009055278648,
+    "minM1": 1.6609520446491228,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 52590,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 173,
+   "des": "2016 GU2",
+   "xr3": {
+    "computedM0KmS": 12.174748,
+    "minM1KmS": null,
+    "bestKmS": 12.174748,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 12.174748,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70035
+   },
+   "status": "ok",
+   "arrivalJd": 2466063.3409280414,
+   "bin": "0173.bin",
+   "aster": {
+    "minM0": 12.174748436657337,
+    "minM1": null,
+    "refused": 70035,
+    "convergedM0Cells": 2265,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 174,
+   "des": "2026 AT3",
+   "xr3": {
+    "computedM0KmS": 1.22672,
+    "minM1KmS": 0.563971,
+    "bestKmS": 0.563971,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.563971,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462847.9225870976,
+   "bin": "0174.bin",
+   "aster": {
+    "minM0": 1.2267203580716082,
+    "minM1": 0.5639714767239583,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 52046,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 175,
+   "des": "2020 DM1",
+   "xr3": {
+    "computedM0KmS": 0.555661,
+    "minM1KmS": 0.505368,
+    "bestKmS": 0.505368,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.505368,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463150.130937727,
+   "bin": "0175.bin",
+   "aster": {
+    "minM0": 0.5556610301594865,
+    "minM1": 0.5053677681014783,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 58020,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 176,
+   "des": "2024 WN15",
+   "xr3": {
+    "computedM0KmS": 1.368173,
+    "minM1KmS": 1.111541,
+    "bestKmS": 1.111541,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.111541,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461433.874289049,
+   "bin": "0176.bin",
+   "aster": {
+    "minM0": 1.3681726837425505,
+    "minM1": 1.1115406050773768,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 49136,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 177,
+   "des": "2021 BP",
+   "xr3": {
+    "computedM0KmS": 0.674277,
+    "minM1KmS": 0.59173,
+    "bestKmS": 0.59173,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.59173,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461449.695985465,
+   "bin": "0177.bin",
+   "aster": {
+    "minM0": 0.674276523404841,
+    "minM1": 0.5917304309951436,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 22780,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 178,
+   "des": "2020 BS1",
+   "xr3": {
+    "computedM0KmS": 2.517721,
+    "minM1KmS": 5.190777,
+    "bestKmS": 2.517721,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.517721,
+    "m1WinsUnflagged": 0,
+    "retRefused": 64457
+   },
+   "status": "ok",
+   "arrivalJd": 2465827.2644786155,
+   "bin": "0178.bin",
+   "aster": {
+    "minM0": 2.5177214216708763,
+    "minM1": 5.190777354115657,
+    "refused": 64457,
+    "convergedM0Cells": 7843,
+    "cellsWithConvergedM1": 983,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 179,
+   "des": "2023 BO6",
+   "xr3": {
+    "computedM0KmS": 7.754761,
+    "minM1KmS": null,
+    "bestKmS": 7.754761,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 7.754761,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71946
+   },
+   "status": "ok",
+   "arrivalJd": 2466229.094041366,
+   "bin": "0179.bin",
+   "aster": {
+    "minM0": 7.75476057706642,
+    "minM1": null,
+    "refused": 71946,
+    "convergedM0Cells": 354,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 180,
+   "des": "2014 WT202",
+   "xr3": {
+    "computedM0KmS": 0.901452,
+    "minM1KmS": 0.917131,
+    "bestKmS": 0.901452,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.901452,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463564.155242418,
+   "bin": "0180.bin",
+   "aster": {
+    "minM0": 0.9014520383911147,
+    "minM1": 0.9171308274031615,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 65280,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 181,
+   "des": "2014 WN201",
+   "xr3": {
+    "computedM0KmS": 3.096321,
+    "minM1KmS": 6.92403,
+    "bestKmS": 3.096321,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.096321,
+    "m1WinsUnflagged": 0,
+    "retRefused": 62640
+   },
+   "status": "ok",
+   "arrivalJd": 2465771.231601903,
+   "bin": "0181.bin",
+   "aster": {
+    "minM0": 3.096320903046598,
+    "minM1": 6.924030301396093,
+    "refused": 62640,
+    "convergedM0Cells": 9660,
+    "cellsWithConvergedM1": 1239,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 182,
+   "des": "2014 BQ8",
+   "xr3": {
+    "computedM0KmS": 1.333676,
+    "minM1KmS": 1.212416,
+    "bestKmS": 1.212416,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.212416,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463286.586175032,
+   "bin": "0182.bin",
+   "aster": {
+    "minM0": 1.3336756454120213,
+    "minM1": 1.2124155053095211,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 47147,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 183,
+   "des": "2025 GJ",
+   "xr3": {
+    "computedM0KmS": 1.046308,
+    "minM1KmS": 0.976641,
+    "bestKmS": 0.976641,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.976641,
+    "m1WinsUnflagged": 1,
+    "retRefused": 19576
+   },
+   "status": "ok",
+   "arrivalJd": 2464765.235137257,
+   "bin": "0183.bin",
+   "aster": {
+    "minM0": 1.0463078524825282,
+    "minM1": 0.976640792502865,
+    "refused": 19576,
+    "convergedM0Cells": 52724,
+    "cellsWithConvergedM1": 34871,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 184,
+   "des": "2020 BK10",
+   "xr3": {
+    "computedM0KmS": 0.500532,
+    "minM1KmS": 0.338828,
+    "bestKmS": 0.338828,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.338828,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461808.7190517443,
+   "bin": "0184.bin",
+   "aster": {
+    "minM0": 0.5005324984996674,
+    "minM1": 0.33882791876360285,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 38478,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 185,
+   "des": "2015 XC130",
+   "xr3": {
+    "computedM0KmS": 2.282042,
+    "minM1KmS": 4.294487,
+    "bestKmS": 2.282042,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.282042,
+    "m1WinsUnflagged": 0,
+    "retRefused": 48402
+   },
+   "status": "ok",
+   "arrivalJd": 2465427.248393103,
+   "bin": "0185.bin",
+   "aster": {
+    "minM0": 2.282042000775348,
+    "minM1": 4.294486620557688,
+    "refused": 48402,
+    "convergedM0Cells": 23898,
+    "cellsWithConvergedM1": 6223,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 186,
+   "des": "2015 BP4",
+   "xr3": {
+    "computedM0KmS": 0.82814,
+    "minM1KmS": 0.458514,
+    "bestKmS": 0.458514,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.458514,
+    "m1WinsUnflagged": 1,
+    "retRefused": 10283
+   },
+   "status": "ok",
+   "arrivalJd": 2464538.508314232,
+   "bin": "0186.bin",
+   "aster": {
+    "minM0": 0.8281404795535271,
+    "minM1": 0.45851428240690045,
+    "refused": 10283,
+    "convergedM0Cells": 62017,
+    "cellsWithConvergedM1": 44652,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 187,
+   "des": "2014 AD33",
+   "xr3": {
+    "computedM0KmS": 0.921928,
+    "minM1KmS": 0.833589,
+    "bestKmS": 0.833589,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.833589,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463279.5820654426,
+   "bin": "0187.bin",
+   "aster": {
+    "minM0": 0.921928345008435,
+    "minM1": 0.8335894999036619,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 31213,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 188,
+   "des": "2011 EM11",
+   "xr3": {
+    "computedM0KmS": 1.074385,
+    "minM1KmS": 0.668742,
+    "bestKmS": 0.668742,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.668742,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461556.321307175,
+   "bin": "0188.bin",
+   "aster": {
+    "minM0": 1.0743853666135754,
+    "minM1": 0.6687419655090187,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 50787,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 189,
+   "des": "2024 WE2",
+   "xr3": {
+    "computedM0KmS": 2.989696,
+    "minM1KmS": 5.847568,
+    "bestKmS": 2.989696,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.989696,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71005
+   },
+   "status": "ok",
+   "arrivalJd": 2466130.2546681827,
+   "bin": "0189.bin",
+   "aster": {
+    "minM0": 2.9896957048464885,
+    "minM1": 5.847568177200817,
+    "refused": 71005,
+    "convergedM0Cells": 1295,
+    "cellsWithConvergedM1": 195,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 190,
+   "des": "2019 LV",
+   "xr3": {
+    "computedM0KmS": 0.918054,
+    "minM1KmS": 1.200637,
+    "bestKmS": 0.918054,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.918054,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463924.741986572,
+   "bin": "0190.bin",
+   "aster": {
+    "minM0": 0.918053614675464,
+    "minM1": 1.2006366349490025,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 61196,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 191,
+   "des": "2007 VK8",
+   "xr3": {
+    "computedM0KmS": 1.592478,
+    "minM1KmS": 1.337914,
+    "bestKmS": 1.337914,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.337914,
+    "m1WinsUnflagged": 1,
+    "retRefused": 23122
+   },
+   "status": "ok",
+   "arrivalJd": 2464846.68913615,
+   "bin": "0191.bin",
+   "aster": {
+    "minM0": 1.5924780616794352,
+    "minM1": 1.337914122797391,
+    "refused": 23122,
+    "convergedM0Cells": 49178,
+    "cellsWithConvergedM1": 29745,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 192,
+   "des": "2017 CR1",
+   "xr3": {
+    "computedM0KmS": 1.952957,
+    "minM1KmS": 1.575307,
+    "bestKmS": 1.575307,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.575307,
+    "m1WinsUnflagged": 1,
+    "retRefused": 5711
+   },
+   "status": "ok",
+   "arrivalJd": 2464389.608535624,
+   "bin": "0192.bin",
+   "aster": {
+    "minM0": 1.9529567890548505,
+    "minM1": 1.5753066060027927,
+    "refused": 5711,
+    "convergedM0Cells": 66589,
+    "cellsWithConvergedM1": 54314,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 193,
+   "des": "2024 BR",
+   "xr3": {
+    "computedM0KmS": 1.782461,
+    "minM1KmS": 8.630477,
+    "bestKmS": 1.782461,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.782461,
+    "m1WinsUnflagged": 0,
+    "retRefused": 65444
+   },
+   "status": "ok",
+   "arrivalJd": 2465860.471549323,
+   "bin": "0193.bin",
+   "aster": {
+    "minM0": 1.7824613266495273,
+    "minM1": 8.630477029754953,
+    "refused": 65444,
+    "convergedM0Cells": 6856,
+    "cellsWithConvergedM1": 286,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 194,
+   "des": "2012 CU",
+   "xr3": {
+    "computedM0KmS": 0.903793,
+    "minM1KmS": 0.34137,
+    "bestKmS": 0.34137,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.34137,
+    "m1WinsUnflagged": 1,
+    "retRefused": 5284
+   },
+   "status": "ok",
+   "arrivalJd": 2464373.0050002704,
+   "bin": "0194.bin",
+   "aster": {
+    "minM0": 0.9037928990355885,
+    "minM1": 0.34136964611760673,
+    "refused": 5284,
+    "convergedM0Cells": 67016,
+    "cellsWithConvergedM1": 38177,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 195,
+   "des": "2007 XT23",
+   "xr3": {
+    "computedM0KmS": 0.812181,
+    "minM1KmS": 3.709163,
+    "bestKmS": 0.812181,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.812181,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462959.738541159,
+   "bin": "0195.bin",
+   "aster": {
+    "minM0": 0.8121814701092684,
+    "minM1": 3.7091631133164564,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 20370,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 196,
+   "des": "2025 BR2",
+   "xr3": {
+    "computedM0KmS": 0.520668,
+    "minM1KmS": 0.487083,
+    "bestKmS": 0.487083,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.487083,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461412.0801213444,
+   "bin": "0196.bin",
+   "aster": {
+    "minM0": 0.5206680782936773,
+    "minM1": 0.4870834038620128,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 50421,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 197,
+   "des": "2024 OB1",
+   "xr3": {
+    "computedM0KmS": 1.274843,
+    "minM1KmS": 0.893069,
+    "bestKmS": 0.893069,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.893069,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463821.4938199744,
+   "bin": "0197.bin",
+   "aster": {
+    "minM0": 1.274843043289985,
+    "minM1": 0.8930691695462754,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 54627,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 198,
+   "des": "2024 SL3",
+   "xr3": {
+    "computedM0KmS": 0.409641,
+    "minM1KmS": 0.35226,
+    "bestKmS": 0.35226,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.35226,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462199.135711492,
+   "bin": "0198.bin",
+   "aster": {
+    "minM0": 0.40964079322473934,
+    "minM1": 0.3522597199155886,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 47813,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 199,
+   "des": "2019 TS2",
+   "xr3": {
+    "computedM0KmS": 0.887351,
+    "minM1KmS": 0.809007,
+    "bestKmS": 0.809007,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.809007,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462786.699078034,
+   "bin": "0199.bin",
+   "aster": {
+    "minM0": 0.8873511016047597,
+    "minM1": 0.8090068456219831,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 47658,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 200,
+   "des": "2006 AN4",
+   "xr3": {
+    "computedM0KmS": 8.133527,
+    "minM1KmS": null,
+    "bestKmS": 8.133527,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 8.133527,
+    "m1WinsUnflagged": 0,
+    "retRefused": 71781
+   },
+   "status": "ok",
+   "arrivalJd": 2466206.5180347245,
+   "bin": "0200.bin",
+   "aster": {
+    "minM0": 8.133527437412118,
+    "minM1": null,
+    "refused": 71781,
+    "convergedM0Cells": 519,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 201,
+   "des": "2021 VD8",
+   "xr3": {
+    "computedM0KmS": 1.506036,
+    "minM1KmS": 0.209092,
+    "bestKmS": 0.209092,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.209092,
+    "m1WinsUnflagged": 1,
+    "retRefused": 22895
+   },
+   "status": "ok",
+   "arrivalJd": 2464841.498503799,
+   "bin": "0201.bin",
+   "aster": {
+    "minM0": 1.5060360082418578,
+    "minM1": 0.2090915776033963,
+    "refused": 22895,
+    "convergedM0Cells": 49405,
+    "cellsWithConvergedM1": 36225,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 202,
+   "des": "2022 YC4",
+   "xr3": {
+    "computedM0KmS": 0.169879,
+    "minM1KmS": 1.882662,
+    "bestKmS": 0.169879,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.169879,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461377.0595733994,
+   "bin": "0202.bin",
+   "aster": {
+    "minM0": 0.169878969733071,
+    "minM1": 1.8826616519345527,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 18816,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 203,
+   "des": "2023 VX1",
+   "xr3": {
+    "computedM0KmS": 0.679235,
+    "minM1KmS": 0.671343,
+    "bestKmS": 0.671343,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.671343,
+    "m1WinsUnflagged": 1,
+    "retRefused": 37535
+   },
+   "status": "ok",
+   "arrivalJd": 2465177.6957640727,
+   "bin": "0203.bin",
+   "aster": {
+    "minM0": 0.6792353022578983,
+    "minM1": 0.6713431316073984,
+    "refused": 37535,
+    "convergedM0Cells": 34765,
+    "cellsWithConvergedM1": 15531,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 204,
+   "des": "2022 KK",
+   "xr3": {
+    "computedM0KmS": 0.590207,
+    "minM1KmS": 1.376772,
+    "bestKmS": 0.590207,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.590207,
+    "m1WinsUnflagged": 0,
+    "retRefused": 12722
+   },
+   "status": "ok",
+   "arrivalJd": 2464604.140616709,
+   "bin": "0204.bin",
+   "aster": {
+    "minM0": 0.5902069155807215,
+    "minM1": 1.376771515233673,
+    "refused": 12722,
+    "convergedM0Cells": 59578,
+    "cellsWithConvergedM1": 16658,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 205,
+   "des": "2025 TC12",
+   "xr3": {
+    "computedM0KmS": 0.494605,
+    "minM1KmS": 0.500236,
+    "bestKmS": 0.494605,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.494605,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461538.1540939473,
+   "bin": "0205.bin",
+   "aster": {
+    "minM0": 0.4946048363880899,
+    "minM1": 0.5002355855558023,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 52212,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 206,
+   "des": "2025 VG8",
+   "xr3": {
+    "computedM0KmS": 1.219552,
+    "minM1KmS": 0.570913,
+    "bestKmS": 0.570913,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.570913,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463908.138451218,
+   "bin": "0206.bin",
+   "aster": {
+    "minM0": 1.2195517736204982,
+    "minM1": 0.5709131636999873,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 38545,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 207,
+   "des": "2018 VH10",
+   "xr3": {
+    "computedM0KmS": 0.419428,
+    "minM1KmS": 0.558396,
+    "bestKmS": 0.419428,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.419428,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461372.6507799854,
+   "bin": "0207.bin",
+   "aster": {
+    "minM0": 0.4194281102251816,
+    "minM1": 0.5583959540552947,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 37991,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 208,
+   "des": "2024 EJ4",
+   "xr3": {
+    "computedM0KmS": 1.03912,
+    "minM1KmS": 0.665155,
+    "bestKmS": 0.665155,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.665155,
+    "m1WinsUnflagged": 1,
+    "retRefused": 18853
+   },
+   "status": "ok",
+   "arrivalJd": 2464748.631601903,
+   "bin": "0208.bin",
+   "aster": {
+    "minM0": 1.0391195494328562,
+    "minM1": 0.665154690841456,
+    "refused": 18853,
+    "convergedM0Cells": 53447,
+    "cellsWithConvergedM1": 36861,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 209,
+   "des": "2018 FK2",
+   "xr3": {
+    "computedM0KmS": 1.279855,
+    "minM1KmS": 1.11914,
+    "bestKmS": 1.11914,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.11914,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463709.42806655,
+   "bin": "0209.bin",
+   "aster": {
+    "minM0": 1.2798554402946265,
+    "minM1": 1.1191400306830743,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 49460,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 210,
+   "des": "2004 YY23",
+   "xr3": {
+    "computedM0KmS": 2.104321,
+    "minM1KmS": 5.086899,
+    "bestKmS": 2.104321,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.104321,
+    "m1WinsUnflagged": 0,
+    "retRefused": 22194
+   },
+   "status": "ok",
+   "arrivalJd": 2464825.4270080193,
+   "bin": "0210.bin",
+   "aster": {
+    "minM0": 2.1043210023464303,
+    "minM1": 5.086898738982568,
+    "refused": 22194,
+    "convergedM0Cells": 50106,
+    "cellsWithConvergedM1": 11588,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 211,
+   "des": "2024 TA",
+   "xr3": {
+    "computedM0KmS": 2.384746,
+    "minM1KmS": 1.000424,
+    "bestKmS": 1.000424,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.000424,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462797.8621816733,
+   "bin": "0211.bin",
+   "aster": {
+    "minM0": 2.384745694465663,
+    "minM1": 1.0004239091490148,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59034,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 212,
+   "des": "2023 XD3",
+   "xr3": {
+    "computedM0KmS": 0.982052,
+    "minM1KmS": 1.068982,
+    "bestKmS": 0.982052,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.982052,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462460.8830824625,
+   "bin": "0212.bin",
+   "aster": {
+    "minM0": 0.9820522983251591,
+    "minM1": 1.068981726712022,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 60616,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 213,
+   "des": "2013 DS9",
+   "xr3": {
+    "computedM0KmS": 4.108598,
+    "minM1KmS": 10.637127,
+    "bestKmS": 4.108598,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 4.108598,
+    "m1WinsUnflagged": 0,
+    "retRefused": 69350
+   },
+   "status": "ok",
+   "arrivalJd": 2466024.69342562,
+   "bin": "0213.bin",
+   "aster": {
+    "minM0": 4.108598196950281,
+    "minM1": 10.637127077571254,
+    "refused": 69350,
+    "convergedM0Cells": 2950,
+    "cellsWithConvergedM1": 68,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 214,
+   "des": "2016 SJ",
+   "xr3": {
+    "computedM0KmS": 0.748567,
+    "minM1KmS": 0.255577,
+    "bestKmS": 0.255577,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.255577,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462992.4135722923,
+   "bin": "0214.bin",
+   "aster": {
+    "minM0": 0.7485665715785741,
+    "minM1": 0.2555767172306946,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 40810,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 215,
+   "des": "2024 XA2",
+   "xr3": {
+    "computedM0KmS": 2.605501,
+    "minM1KmS": 2.18286,
+    "bestKmS": 2.18286,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.18286,
+    "m1WinsUnflagged": 1,
+    "retRefused": 63258
+   },
+   "status": "ok",
+   "arrivalJd": 2465789.648614495,
+   "bin": "0215.bin",
+   "aster": {
+    "minM0": 2.6055005791272334,
+    "minM1": 2.1828602438793063,
+    "refused": 63258,
+    "convergedM0Cells": 9042,
+    "cellsWithConvergedM1": 2567,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 216,
+   "des": "2022 CX6",
+   "xr3": {
+    "computedM0KmS": 3.553899,
+    "minM1KmS": 3.866373,
+    "bestKmS": 3.553899,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.553899,
+    "m1WinsUnflagged": 0,
+    "retRefused": 65964
+   },
+   "status": "ok",
+   "arrivalJd": 2465878.888561914,
+   "bin": "0216.bin",
+   "aster": {
+    "minM0": 3.5538989943597477,
+    "minM1": 3.866373209108404,
+    "refused": 65964,
+    "convergedM0Cells": 6336,
+    "cellsWithConvergedM1": 1160,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 217,
+   "des": "2025 DY5",
+   "xr3": {
+    "computedM0KmS": 1.776185,
+    "minM1KmS": 2.101004,
+    "bestKmS": 1.776185,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.776185,
+    "m1WinsUnflagged": 0,
+    "retRefused": 51294
+   },
+   "status": "ok",
+   "arrivalJd": 2465493.6625345172,
+   "bin": "0217.bin",
+   "aster": {
+    "minM0": 1.7761846281262734,
+    "minM1": 2.101004441919982,
+    "refused": 51294,
+    "convergedM0Cells": 21006,
+    "cellsWithConvergedM1": 8518,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 218,
+   "des": "2008 EJ",
+   "xr3": {
+    "computedM0KmS": 3.554764,
+    "minM1KmS": 3.988898,
+    "bestKmS": 3.554764,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.554764,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462664.0022605443,
+   "bin": "0218.bin",
+   "aster": {
+    "minM0": 3.5547637176443567,
+    "minM1": 3.9888975836242766,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 58059,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 219,
+   "des": "2020 HS8",
+   "xr3": {
+    "computedM0KmS": 8.602653,
+    "minM1KmS": 10.631839,
+    "bestKmS": 8.602653,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 8.602653,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70689
+   },
+   "status": "ok",
+   "arrivalJd": 2466106.3972238763,
+   "bin": "0219.bin",
+   "aster": {
+    "minM0": 8.602653281815217,
+    "minM1": 10.631839375968967,
+    "refused": 70689,
+    "convergedM0Cells": 1611,
+    "cellsWithConvergedM1": 170,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 220,
+   "des": "2020 UZ5",
+   "xr3": {
+    "computedM0KmS": 1.050701,
+    "minM1KmS": 1.24457,
+    "bestKmS": 1.050701,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.050701,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462860.1173290377,
+   "bin": "0220.bin",
+   "aster": {
+    "minM0": 1.0507008929593002,
+    "minM1": 1.2445695054686998,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59014,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 221,
+   "des": "2020 CM2",
+   "xr3": {
+    "computedM0KmS": 1.036684,
+    "minM1KmS": 1.038469,
+    "bestKmS": 1.036684,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.036684,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461448.9141465276,
+   "bin": "0221.bin",
+   "aster": {
+    "minM0": 1.0366838337491282,
+    "minM1": 1.038469267892564,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 45473,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 222,
+   "des": "2005 BN1",
+   "xr3": {
+    "computedM0KmS": 1.174511,
+    "minM1KmS": 0.590121,
+    "bestKmS": 0.590121,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.590121,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462133.5034090155,
+   "bin": "0222.bin",
+   "aster": {
+    "minM0": 1.1745106993238323,
+    "minM1": 0.5901212476718536,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 40225,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 223,
+   "des": "2022 FB1",
+   "xr3": {
+    "computedM0KmS": 0.562571,
+    "minM1KmS": 0.341301,
+    "bestKmS": 0.341301,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.341301,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461669.4186989004,
+   "bin": "0223.bin",
+   "aster": {
+    "minM0": 0.562570603090037,
+    "minM1": 0.34130093898649205,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 57782,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 224,
+   "des": "2009 QW1",
+   "xr3": {
+    "computedM0KmS": 1.124829,
+    "minM1KmS": 3.406502,
+    "bestKmS": 1.124829,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.124829,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463125.491654484,
+   "bin": "0224.bin",
+   "aster": {
+    "minM0": 1.1248288218422815,
+    "minM1": 3.4065022404585408,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 24111,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 225,
+   "des": "2020 QS4",
+   "xr3": {
+    "computedM0KmS": 3.416088,
+    "minM1KmS": 1.696293,
+    "bestKmS": 1.696293,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.696293,
+    "m1WinsUnflagged": 1,
+    "retRefused": 44247
+   },
+   "status": "ok",
+   "arrivalJd": 2465331.7861750317,
+   "bin": "0225.bin",
+   "aster": {
+    "minM0": 3.4160882453674586,
+    "minM1": 1.6962934540112322,
+    "refused": 44247,
+    "convergedM0Cells": 28053,
+    "cellsWithConvergedM1": 12774,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 226,
+   "des": "2025 QW19",
+   "xr3": {
+    "computedM0KmS": 1.018789,
+    "minM1KmS": 0.19224,
+    "bestKmS": 0.19224,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 0.19224,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462762.8416337282,
+   "bin": "0226.bin",
+   "aster": {
+    "minM0": 1.0187889863074002,
+    "minM1": 0.19224016604201616,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 56293,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 227,
+   "des": "2024 WL15",
+   "xr3": {
+    "computedM0KmS": 0.712401,
+    "minM1KmS": 1.112513,
+    "bestKmS": 0.712401,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.712401,
+    "m1WinsUnflagged": 0,
+    "retRefused": 14789
+   },
+   "status": "ok",
+   "arrivalJd": 2464654.9828610704,
+   "bin": "0227.bin",
+   "aster": {
+    "minM0": 0.7124012200388093,
+    "minM1": 1.1125129640551223,
+    "refused": 14789,
+    "convergedM0Cells": 57511,
+    "cellsWithConvergedM1": 15732,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 228,
+   "des": "2014 TB",
+   "xr3": {
+    "computedM0KmS": 2.429049,
+    "minM1KmS": 3.965012,
+    "bestKmS": 2.429049,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.429049,
+    "m1WinsUnflagged": 0,
+    "retRefused": 70012
+   },
+   "status": "ok",
+   "arrivalJd": 2466062.02704953,
+   "bin": "0228.bin",
+   "aster": {
+    "minM0": 2.429048994899539,
+    "minM1": 3.9650124531400155,
+    "refused": 70012,
+    "convergedM0Cells": 2288,
+    "cellsWithConvergedM1": 479,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 229,
+   "des": "2020 FZ46",
+   "xr3": {
+    "computedM0KmS": 0.307761,
+    "minM1KmS": 2.400281,
+    "bestKmS": 0.307761,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.307761,
+    "m1WinsUnflagged": 0,
+    "retRefused": 25143
+   },
+   "status": "ok",
+   "arrivalJd": 2464893.122587098,
+   "bin": "0229.bin",
+   "aster": {
+    "minM0": 0.3077605889609388,
+    "minM1": 2.4002812496462806,
+    "refused": 25143,
+    "convergedM0Cells": 47157,
+    "cellsWithConvergedM1": 10973,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 230,
+   "des": "2023 HU",
+   "xr3": {
+    "computedM0KmS": 21.299348,
+    "minM1KmS": null,
+    "bestKmS": 21.299348,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 21.299348,
+    "m1WinsUnflagged": 0,
+    "retRefused": 72291
+   },
+   "status": "ok",
+   "arrivalJd": 2466320.929304961,
+   "bin": "0230.bin",
+   "aster": {
+    "minM0": 21.29934760883162,
+    "minM1": null,
+    "refused": 72291,
+    "convergedM0Cells": 9,
+    "cellsWithConvergedM1": 0,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 231,
+   "des": "2022 FT4",
+   "xr3": {
+    "computedM0KmS": 0.572651,
+    "minM1KmS": 0.728425,
+    "bestKmS": 0.572651,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.572651,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463312.7891361495,
+   "bin": "0231.bin",
+   "aster": {
+    "minM0": 0.5726512072761626,
+    "minM1": 0.7284246697795161,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 21130,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 232,
+   "des": "2013 VD17",
+   "xr3": {
+    "computedM0KmS": 0.7363,
+    "minM1KmS": 4.564532,
+    "bestKmS": 0.7363,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.7363,
+    "m1WinsUnflagged": 0,
+    "retRefused": 47976
+   },
+   "status": "ok",
+   "arrivalJd": 2465417.399167975,
+   "bin": "0232.bin",
+   "aster": {
+    "minM0": 0.7363000321749247,
+    "minM1": 4.564531903879825,
+    "refused": 47976,
+    "convergedM0Cells": 24324,
+    "cellsWithConvergedM1": 3316,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 233,
+   "des": "2017 WZ12",
+   "xr3": {
+    "computedM0KmS": 2.768572,
+    "minM1KmS": 2.750389,
+    "bestKmS": 2.750389,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 2.750389,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2462488.8995208186,
+   "bin": "0233.bin",
+   "aster": {
+    "minM0": 2.768572361857207,
+    "minM1": 2.7503894649295537,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 64204,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 234,
+   "des": "876453",
+   "xr3": {
+    "computedM0KmS": 2.149906,
+    "minM1KmS": 1.358797,
+    "bestKmS": 1.358797,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.358797,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461963.5913016405,
+   "bin": "0234.bin",
+   "aster": {
+    "minM0": 2.1499055196592924,
+    "minM1": 1.3587971834291592,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 38280,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 235,
+   "des": "2026 JQ3",
+   "xr3": {
+    "computedM0KmS": 1.901184,
+    "minM1KmS": 1.375479,
+    "bestKmS": 1.375479,
+    "m1Wins": 1,
+    "bestUnflaggedKmS": 1.375479,
+    "m1WinsUnflagged": 1,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2463374.0126452134,
+   "bin": "0235.bin",
+   "aster": {
+    "minM0": 1.9011838738580376,
+    "minM1": 1.3754788309599089,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 59876,
+    "m1Wins": 1
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 236,
+   "des": "2004 FH29",
+   "xr3": {
+    "computedM0KmS": 0.568705,
+    "minM1KmS": 5.73251,
+    "bestKmS": 0.568705,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 0.568705,
+    "m1WinsUnflagged": 0,
+    "retRefused": 53542
+   },
+   "status": "ok",
+   "arrivalJd": 2465545.286617816,
+   "bin": "0236.bin",
+   "aster": {
+    "minM0": 0.5687049040707362,
+    "minM1": 5.732510449763365,
+    "refused": 53542,
+    "convergedM0Cells": 18758,
+    "cellsWithConvergedM1": 4811,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 237,
+   "des": "2025 MO2",
+   "xr3": {
+    "computedM0KmS": 3.350944,
+    "minM1KmS": 5.782897,
+    "bestKmS": 3.350944,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 3.350944,
+    "m1WinsUnflagged": 0,
+    "retRefused": 65768
+   },
+   "status": "ok",
+   "arrivalJd": 2465871.8844523253,
+   "bin": "0237.bin",
+   "aster": {
+    "minM0": 3.3509437894112466,
+    "minM1": 5.7828965186100865,
+    "refused": 65768,
+    "convergedM0Cells": 6532,
+    "cellsWithConvergedM1": 1468,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 238,
+   "des": "2006 XY2",
+   "xr3": {
+    "computedM0KmS": 1.598688,
+    "minM1KmS": 2.275638,
+    "bestKmS": 1.598688,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 1.598688,
+    "m1WinsUnflagged": 0,
+    "retRefused": 33989
+   },
+   "status": "ok",
+   "arrivalJd": 2465096.24176518,
+   "bin": "0238.bin",
+   "aster": {
+    "minM0": 1.5986880784155222,
+    "minM1": 2.2756379987072646,
+    "refused": 33989,
+    "convergedM0Cells": 38311,
+    "cellsWithConvergedM1": 19620,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  },
+  {
+   "k": 239,
+   "des": "2006 WF129",
+   "xr3": {
+    "computedM0KmS": 2.109141,
+    "minM1KmS": 3.64842,
+    "bestKmS": 2.109141,
+    "m1Wins": 0,
+    "bestUnflaggedKmS": 2.109141,
+    "m1WinsUnflagged": 0,
+    "retRefused": 0
+   },
+   "status": "ok",
+   "arrivalJd": 2461925.7256381563,
+   "bin": "0239.bin",
+   "aster": {
+    "minM0": 2.1091411145292196,
+    "minM1": 3.648420091627938,
+    "refused": 0,
+    "convergedM0Cells": 72300,
+    "cellsWithConvergedM1": 20335,
+    "m1Wins": 0
+   },
+   "control": {
+    "m0Equal6dp": true,
+    "m1Equal6dp": true,
+    "refusedEqual": true,
+    "m1WinsEqual": true
+   }
+  }
+ ]
+}

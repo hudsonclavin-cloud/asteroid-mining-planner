@@ -1,0 +1,120 @@
+{
+  "run": "S20-RESEARCH-BURN-2026-12-05-A",
+  "startUtc": "2026-12-05T08:15:39Z",
+  "hardStopNewWorkUtc": "2026-12-05T16:30:39Z",
+  "endUtc": "2026-12-05T17:15:39Z",
+  "worktree": "C:/Users/hudso/aster-burn-1205",
+  "branch": "research/s20-burn-1205",
+  "baseHead": "1c51e93e45232affc0f7ad6ec76a2088c5fdc6cd",
+  "host": {
+    "node": "v26.7.0",
+    "chrome": "157.0.8103.80 (158.0.8127.108 staged)",
+    "python": "3.13.12 (python), 3.14.2 (py)",
+    "cpu": "Intel Core Ultra 7 255H, 16 logical",
+    "os": "Windows 11 Home 10.0.26200"
+  },
+  "phase0": {
+    "status": "done",
+    "verify": {
+      "filesDiscovered": 119,
+      "filesPassed": 119,
+      "filesFailed": 0,
+      "loadTimeout": 0,
+      "testsPassed": 405,
+      "testsFailed": 0,
+      "skippedSum": 1,
+      "wallClockS": 382.9
+    },
+    "porcelainAfterCi": "empty"
+  },
+  "currentWorkstream": "FINAL",
+  "step": "final commit + bundle",
+  "completed": [
+    "phase0",
+    "W0",
+    "W1.control",
+    "W1",
+    "W2",
+    "W3-skipped",
+    "W4",
+    "W5",
+    "REPORT"
+  ],
+  "partials": {
+    "w1": [
+      "w1/results.json",
+      "w1/w1-summary.json",
+      "w1/w1-trajectories.csv",
+      "w1/dec-obliquity-of-date.json"
+    ],
+    "w4": [
+      "w4/w4-summary.json",
+      "w4/w4-per-body.csv"
+    ]
+  },
+  "updatedUtc": "2026-12-05T15:07:47.619Z",
+  "w1Headline": {
+    "controlPassed": true,
+    "bodies": 100,
+    "trajectories": 200,
+    "declinationConvention": "mean obliquity of date, 396/400",
+    "outlierBody": "2018 DU"
+  },
+  "commits": [
+    "45f6315 W0+W1",
+    "cb81004 W2+W3skip",
+    "8817c27 W4",
+    "a1edd97 W5 interim"
+  ],
+  "w4Headline": {
+    "n": 240,
+    "fraction": 0.4667,
+    "ci95": [
+      0.4042,
+      0.5292
+    ],
+    "medianGain": 0.3371,
+    "ci95Gain": [
+      0.1891,
+      0.4351
+    ],
+    "m1WinsDisagree": 0,
+    "maxAbsDiff": 1.73e-14
+  },
+  "w5": {
+    "clones": "%TEMP%/burn1205-mut/copy{,1,2,3} (remotes removed, detached 1c51e93)",
+    "runner": "w5/mutate-win.mjs (LR3 copy + Windows fixes)",
+    "baselinePass": "119/119",
+    "importersOfView": 13,
+    "executingView": 1,
+    "startedUtc": "2026-12-05T09:07:30Z",
+    "fixes": [
+      "W1 pathToFileURL prefix",
+      "W2 taskkill",
+      "W3 no detached",
+      "W4 shebang",
+      "W5 strip ?query from coverage URLs (LR3 defect: honesty test never tried)"
+    ],
+    "prepatchResults": "scratch lr3/v1-prepatch (kills kept, non-kills re-run)",
+    "progress": {
+      "records": 863,
+      "outcomes": {
+        "survived": 611,
+        "killed": 250,
+        "timeout": 2
+      },
+      "atUtc": "2026-12-05T10:13:15.175Z"
+    }
+  },
+  "pause": {
+    "from": "2026-12-05T10:15Z",
+    "to": "2026-12-05T15:00Z",
+    "cause": "usage limit"
+  },
+  "finalVerify": {
+    "files": "119/119",
+    "tests": "405/0",
+    "wallS": 330.2,
+    "exit": 0
+  }
+}

@@ -1,0 +1,2596 @@
+{
+ "generatedUtc": "2026-12-05T08:44:04.806Z",
+ "node": "v26.7.0",
+ "asterEpsDeg": 23.439291111111114,
+ "fitQuantiles": {
+  "n": 322,
+  "p05": 23.433578969165193,
+  "p25": 23.434472634132554,
+  "median": 23.435130502279737,
+  "p75": 23.435821522960453,
+  "p95": 23.43658818077505
+ },
+ "bestGlobalEps": {
+  "eps": 23.435059999999808,
+  "within": 242,
+  "n": 400
+ },
+ "fits": [
+  {
+   "des": "98943",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43658273342762,
+   "slope": -0.3342556066659372,
+   "launch": "2024-10-22"
+  },
+  {
+   "des": "341050",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434816045361476,
+   "slope": -0.9191638644313551,
+   "launch": "2032-04-03"
+  },
+  {
+   "des": "341050",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435466834949278,
+   "slope": -0.7663616968423644,
+   "launch": "2032-04-11"
+  },
+  {
+   "des": "2026 GX",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435930294065592,
+   "slope": -0.544541753119536,
+   "launch": "2025-04-24"
+  },
+  {
+   "des": "2026 GX",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43631079522488,
+   "slope": -0.5785520602630833,
+   "launch": "2025-04-24"
+  },
+  {
+   "des": "2026 GX",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435803940063916,
+   "slope": -0.9845354035765898,
+   "launch": "2025-07-21"
+  },
+  {
+   "des": "2026 GX",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43678718948447,
+   "slope": -0.5013788494829561,
+   "launch": "2025-07-21"
+  },
+  {
+   "des": "2022 UD72",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43461751942246,
+   "slope": -0.8657846842685131,
+   "launch": "2037-05-27"
+  },
+  {
+   "des": "2022 UD72",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434974073748577,
+   "slope": -0.6049223196835395,
+   "launch": "2037-05-27"
+  },
+  {
+   "des": "2022 UD72",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43309406947375,
+   "slope": -0.9975487665679325,
+   "launch": "2045-01-17"
+  },
+  {
+   "des": "2022 UD72",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43330480017048,
+   "slope": 0.9096721309859213,
+   "launch": "2045-01-17"
+  },
+  {
+   "des": "2015 VO142",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43598538337878,
+   "slope": -0.5807209150670171,
+   "launch": "2025-05-02"
+  },
+  {
+   "des": "2015 VO142",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433516835323726,
+   "slope": 0.9972545508040154,
+   "launch": "2041-11-22"
+  },
+  {
+   "des": "2023 VW3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43488514692588,
+   "slope": 0.9984937720770384,
+   "launch": "2034-05-11"
+  },
+  {
+   "des": "2023 VW3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435225413719134,
+   "slope": 0.4492501302338704,
+   "launch": "2034-05-11"
+  },
+  {
+   "des": "2023 VW3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436573807913394,
+   "slope": 0.9050457163959832,
+   "launch": "2023-05-29"
+  },
+  {
+   "des": "2023 VW3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436136425227026,
+   "slope": -0.8424815858572522,
+   "launch": "2023-05-29"
+  },
+  {
+   "des": "2019 SF2",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434507857354966,
+   "slope": -0.9240395811654007,
+   "launch": "2038-12-08"
+  },
+  {
+   "des": "2019 SF2",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434026085080394,
+   "slope": 0.4182128971493553,
+   "launch": "2038-12-08"
+  },
+  {
+   "des": "2019 SF2",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434297314168642,
+   "slope": -0.778922126718713,
+   "launch": "2039-07-28"
+  },
+  {
+   "des": "2019 SF2",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433608963362133,
+   "slope": 0.43081141640989856,
+   "launch": "2039-07-28"
+  },
+  {
+   "des": "2017 DB",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434516462308853,
+   "slope": -0.7349594768594916,
+   "launch": "2031-08-23"
+  },
+  {
+   "des": "2017 DB",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434451573632888,
+   "slope": -0.7426529272829,
+   "launch": "2031-08-23"
+  },
+  {
+   "des": "2017 DB",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435908547012783,
+   "slope": -0.7581095375066064,
+   "launch": "2026-09-02"
+  },
+  {
+   "des": "2017 DB",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435720908724768,
+   "slope": -0.9529562387465053,
+   "launch": "2026-09-02"
+  },
+  {
+   "des": "2017 UO2",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43513712713905,
+   "slope": -0.5133479725373168,
+   "launch": "2032-09-18"
+  },
+  {
+   "des": "2017 UO2",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434946378716884,
+   "slope": -0.768113483042938,
+   "launch": "2033-11-08"
+  },
+  {
+   "des": "2017 UO2",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43414188322684,
+   "slope": -0.3950468358977551,
+   "launch": "2033-11-08"
+  },
+  {
+   "des": "2005 ML13",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.4356627794506,
+   "slope": 0.6480302720178153,
+   "launch": "2032-02-07"
+  },
+  {
+   "des": "2005 ML13",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436419936635204,
+   "slope": -0.3249711477118328,
+   "launch": "2032-02-07"
+  },
+  {
+   "des": "2005 ML13",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434212183665984,
+   "slope": 0.4896328309366375,
+   "launch": "2032-02-23"
+  },
+  {
+   "des": "2005 ML13",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.4345521242208,
+   "slope": 0.9454191947093924,
+   "launch": "2032-02-23"
+  },
+  {
+   "des": "2018 AF3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435199748440617,
+   "slope": -0.7570240288731559,
+   "launch": "2034-02-12"
+  },
+  {
+   "des": "2018 AF3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43469629763408,
+   "slope": -0.8897031127967303,
+   "launch": "2038-05-06"
+  },
+  {
+   "des": "2019 TM2",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43549157567057,
+   "slope": -0.6426511287925821,
+   "launch": "2032-10-28"
+  },
+  {
+   "des": "2019 TM2",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434603512499134,
+   "slope": 0.6440478730930004,
+   "launch": "2032-10-28"
+  },
+  {
+   "des": "2019 TM2",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435037290090097,
+   "slope": -0.9894668045497503,
+   "launch": "2033-07-11"
+  },
+  {
+   "des": "2019 TM2",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434552916441024,
+   "slope": 0.6827530106459593,
+   "launch": "2033-07-11"
+  },
+  {
+   "des": "2010 CE55",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43572812288441,
+   "slope": 0.737307031055757,
+   "launch": "2031-10-02"
+  },
+  {
+   "des": "2010 CE55",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434503355465818,
+   "slope": 0.727293687000459,
+   "launch": "2032-03-02"
+  },
+  {
+   "des": "2026 DA17",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435089355894483,
+   "slope": -0.7249158888608802,
+   "launch": "2036-08-12"
+  },
+  {
+   "des": "2026 DA17",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433963910601094,
+   "slope": -0.9613758465021647,
+   "launch": "2036-08-12"
+  },
+  {
+   "des": "2026 DA17",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434615184334376,
+   "slope": 0.9956748517063012,
+   "launch": "2037-02-28"
+  },
+  {
+   "des": "2026 DA17",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434590189788093,
+   "slope": -0.9984939858756265,
+   "launch": "2037-02-28"
+  },
+  {
+   "des": "2024 CJ3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43466317476153,
+   "slope": 0.8821247493379148,
+   "launch": "2039-02-10"
+  },
+  {
+   "des": "2024 CJ3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43446821010869,
+   "slope": 0.953865952645755,
+   "launch": "2039-02-10"
+  },
+  {
+   "des": "2024 CJ3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436709824362378,
+   "slope": 0.8355591457861269,
+   "launch": "2023-02-14"
+  },
+  {
+   "des": "2024 CJ3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435720341527524,
+   "slope": 0.9228421505832455,
+   "launch": "2023-02-14"
+  },
+  {
+   "des": "2020 CP",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.4351197211472,
+   "slope": 0.8409384910132018,
+   "launch": "2030-02-09"
+  },
+  {
+   "des": "2020 CP",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435341609893847,
+   "slope": -0.7836556483556549,
+   "launch": "2030-09-05"
+  },
+  {
+   "des": "2016 SE1",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434681067235203,
+   "slope": 0.34057003469527064,
+   "launch": "2032-11-05"
+  },
+  {
+   "des": "2016 SE1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434681067235203,
+   "slope": 0.34057003469527064,
+   "launch": "2032-11-21"
+  },
+  {
+   "des": "2012 YL7",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43397407414845,
+   "slope": -0.6458312900676578,
+   "launch": "2037-02-12"
+  },
+  {
+   "des": "2012 YL7",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434023260945537,
+   "slope": -0.9666154855673452,
+   "launch": "2037-02-12"
+  },
+  {
+   "des": "2012 YL7",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43441477810531,
+   "slope": -0.9923567141513455,
+   "launch": "2037-03-24"
+  },
+  {
+   "des": "2016 TR55",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434655610826187,
+   "slope": -0.622828992124622,
+   "launch": "2032-10-04"
+  },
+  {
+   "des": "2016 TR55",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43532127712069,
+   "slope": -0.7342823882021622,
+   "launch": "2032-10-04"
+  },
+  {
+   "des": "2016 TR55",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43482269610904,
+   "slope": -0.8229774338352985,
+   "launch": "2032-10-28"
+  },
+  {
+   "des": "2016 TR55",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435582953302298,
+   "slope": -0.5139261616757786,
+   "launch": "2032-10-28"
+  },
+  {
+   "des": "2019 CG4",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435683113139103,
+   "slope": -0.7960385394782948,
+   "launch": "2026-08-09"
+  },
+  {
+   "des": "2019 CG4",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435137070471992,
+   "slope": -0.8491985060286731,
+   "launch": "2026-08-09"
+  },
+  {
+   "des": "2019 CG4",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435993240904644,
+   "slope": -0.868967921738968,
+   "launch": "2026-10-20"
+  },
+  {
+   "des": "2026 BJ",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435410738325984,
+   "slope": 0.8896510288904954,
+   "launch": "2026-01-05"
+  },
+  {
+   "des": "2026 BJ",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435767862307475,
+   "slope": 0.9823625172152166,
+   "launch": "2026-01-05"
+  },
+  {
+   "des": "2026 BJ",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435960132525604,
+   "slope": 0.8956285889537742,
+   "launch": "2026-01-13"
+  },
+  {
+   "des": "2026 BJ",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43597510896828,
+   "slope": 0.996579684039057,
+   "launch": "2026-01-13"
+  },
+  {
+   "des": "2025 XN6",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436363418245946,
+   "slope": 0.8457681491648461,
+   "launch": "2025-11-02"
+  },
+  {
+   "des": "2025 XN6",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43545763364864,
+   "slope": 0.7920888204154326,
+   "launch": "2025-11-02"
+  },
+  {
+   "des": "2025 XN6",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43556244727587,
+   "slope": 0.8789216755028463,
+   "launch": "2025-11-18"
+  },
+  {
+   "des": "2025 XN6",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435407823239565,
+   "slope": 0.8394341166366459,
+   "launch": "2025-11-18"
+  },
+  {
+   "des": "2018 TS6",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436418257562615,
+   "slope": -0.304066426933902,
+   "launch": "2030-03-21"
+  },
+  {
+   "des": "2018 TS6",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434458328375733,
+   "slope": -0.45639040291530464,
+   "launch": "2030-03-21"
+  },
+  {
+   "des": "2018 TS6",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436491626952836,
+   "slope": -0.5220546997287816,
+   "launch": "2024-03-28"
+  },
+  {
+   "des": "2018 TS6",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435950339135186,
+   "slope": -0.972134815737768,
+   "launch": "2024-03-28"
+  },
+  {
+   "des": "2026 FM7",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435567448447436,
+   "slope": 0.6361530380100312,
+   "launch": "2026-03-26"
+  },
+  {
+   "des": "2026 FM7",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436128947716934,
+   "slope": 0.9046820072976266,
+   "launch": "2026-03-26"
+  },
+  {
+   "des": "2026 FM7",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435567448447436,
+   "slope": 0.6361530380100312,
+   "launch": "2026-03-26"
+  },
+  {
+   "des": "2026 FM7",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436292992509927,
+   "slope": 0.6793355201414805,
+   "launch": "2026-03-26"
+  },
+  {
+   "des": "2019 SK8",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434849101249124,
+   "slope": 0.6026291255454874,
+   "launch": "2030-03-29"
+  },
+  {
+   "des": "2019 SK8",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43475096224886,
+   "slope": 0.6705580917783415,
+   "launch": "2030-03-29"
+  },
+  {
+   "des": "2019 SK8",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434849101249124,
+   "slope": 0.6026291255454874,
+   "launch": "2030-03-29"
+  },
+  {
+   "des": "2019 SK8",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435062369945513,
+   "slope": 0.584931754078335,
+   "launch": "2030-03-29"
+  },
+  {
+   "des": "2013 DA1",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435034142173713,
+   "slope": -0.8057787146281171,
+   "launch": "2036-12-26"
+  },
+  {
+   "des": "2013 DA1",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433747316586874,
+   "slope": -0.46356307950725567,
+   "launch": "2036-12-18"
+  },
+  {
+   "des": "2013 DA1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435148521895393,
+   "slope": 0.7002095423440654,
+   "launch": "2036-12-18"
+  },
+  {
+   "des": "2025 YD3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436125861103044,
+   "slope": -0.9403702939572218,
+   "launch": "2025-12-20"
+  },
+  {
+   "des": "2025 YD3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436155558818054,
+   "slope": -0.9790842496788321,
+   "launch": "2025-12-20"
+  },
+  {
+   "des": "2025 YD3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436125861103044,
+   "slope": -0.9403702939572218,
+   "launch": "2025-12-20"
+  },
+  {
+   "des": "2025 TT2",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43625749444451,
+   "slope": -0.6445760929501403,
+   "launch": "2025-10-25"
+  },
+  {
+   "des": "2025 TT2",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43603290420498,
+   "slope": -0.7657902044114188,
+   "launch": "2025-10-25"
+  },
+  {
+   "des": "2025 TT2",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436516646152818,
+   "slope": -0.6576351978951821,
+   "launch": "2025-10-25"
+  },
+  {
+   "des": "2025 TT2",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436159485233674,
+   "slope": 0.9431104057532268,
+   "launch": "2025-10-25"
+  },
+  {
+   "des": "2016 JY5",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43564078628808,
+   "slope": -0.806109717431322,
+   "launch": "2032-05-13"
+  },
+  {
+   "des": "2016 JY5",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435088664435522,
+   "slope": -0.9402400836413264,
+   "launch": "2032-05-13"
+  },
+  {
+   "des": "2016 JY5",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433385953211967,
+   "slope": -0.6418226710604059,
+   "launch": "2040-09-08"
+  },
+  {
+   "des": "2025 XY",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43567703051546,
+   "slope": 0.6416512328483527,
+   "launch": "2025-12-04"
+  },
+  {
+   "des": "2025 XY",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435853047570355,
+   "slope": 0.791401687031083,
+   "launch": "2025-12-04"
+  },
+  {
+   "des": "2025 XY",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43567703051546,
+   "slope": 0.6416512328483527,
+   "launch": "2025-12-04"
+  },
+  {
+   "des": "2012 XF55",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43635527553557,
+   "slope": -0.9963810627014449,
+   "launch": "2026-02-14"
+  },
+  {
+   "des": "2012 XF55",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435385742330617,
+   "slope": 0.6119389196400336,
+   "launch": "2025-12-12"
+  },
+  {
+   "des": "2012 XF55",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436086620355855,
+   "slope": -0.6469323798390265,
+   "launch": "2025-12-12"
+  },
+  {
+   "des": "2018 CC",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43504609139992,
+   "slope": -0.9038194538836957,
+   "launch": "2030-08-04"
+  },
+  {
+   "des": "2018 CC",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434802427035038,
+   "slope": -0.9934393640580176,
+   "launch": "2030-08-04"
+  },
+  {
+   "des": "2018 CC",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435028053892854,
+   "slope": -0.9000825689677668,
+   "launch": "2030-08-04"
+  },
+  {
+   "des": "2018 CC",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434802427035038,
+   "slope": -0.9934393640580176,
+   "launch": "2030-08-04"
+  },
+  {
+   "des": "2018 EM4",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43549199717969,
+   "slope": -0.34994486970122674,
+   "launch": "2030-09-13"
+  },
+  {
+   "des": "2018 EM4",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434442271805505,
+   "slope": -0.5468525922796834,
+   "launch": "2030-09-13"
+  },
+  {
+   "des": "2018 EM4",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43527414039823,
+   "slope": 0.8360559123861879,
+   "launch": "2030-12-10"
+  },
+  {
+   "des": "2018 EM4",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434473076991747,
+   "slope": -0.5600550717833156,
+   "launch": "2030-12-10"
+  },
+  {
+   "des": "2019 FV",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434229023639226,
+   "slope": -0.6593458038090029,
+   "launch": "2035-10-13"
+  },
+  {
+   "des": "2019 FV",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43397083367216,
+   "slope": -0.5167728171427662,
+   "launch": "2035-10-13"
+  },
+  {
+   "des": "2019 FV",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434229023639226,
+   "slope": -0.6593458038090029,
+   "launch": "2035-10-13"
+  },
+  {
+   "des": "2007 VB188",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43603364092607,
+   "slope": 0.9462582036468177,
+   "launch": "2026-05-13"
+  },
+  {
+   "des": "2007 VB188",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434768816056412,
+   "slope": -0.41307977333290435,
+   "launch": "2026-05-13"
+  },
+  {
+   "des": "2007 VB188",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435145065838704,
+   "slope": 0.7824398328931124,
+   "launch": "2031-05-19"
+  },
+  {
+   "des": "2007 VB188",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435612130340512,
+   "slope": -0.9911408752115726,
+   "launch": "2031-05-19"
+  },
+  {
+   "des": "2025 RF3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434890089823426,
+   "slope": -0.4532561554218318,
+   "launch": "2034-04-01"
+  },
+  {
+   "des": "2025 RF3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434553499160472,
+   "slope": -0.7435145063878938,
+   "launch": "2034-04-01"
+  },
+  {
+   "des": "2025 RF3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43615484172689,
+   "slope": 0.9263152356653663,
+   "launch": "2025-11-02"
+  },
+  {
+   "des": "2026 CY2",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43643818763207,
+   "slope": -0.6213510537799435,
+   "launch": "2026-01-21"
+  },
+  {
+   "des": "2026 CY2",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435631080845873,
+   "slope": 0.38664537613420547,
+   "launch": "2026-01-21"
+  },
+  {
+   "des": "2007 YT56",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43563335251205,
+   "slope": 0.9436045227048488,
+   "launch": "2032-01-22"
+  },
+  {
+   "des": "2007 YT56",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434972605067248,
+   "slope": 0.8788277340588061,
+   "launch": "2032-01-22"
+  },
+  {
+   "des": "2007 YT56",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434561385198784,
+   "slope": 0.6509897956534769,
+   "launch": "2035-08-18"
+  },
+  {
+   "des": "2007 YT56",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435175653855726,
+   "slope": 0.47444448594851485,
+   "launch": "2035-08-18"
+  },
+  {
+   "des": "2012 DM32",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434846484396854,
+   "slope": 0.650088654942746,
+   "launch": "2037-08-23"
+  },
+  {
+   "des": "2012 DM32",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43476792189386,
+   "slope": 0.776402085054914,
+   "launch": "2037-08-23"
+  },
+  {
+   "des": "2012 DM32",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435631873488372,
+   "slope": 0.6697748748164136,
+   "launch": "2024-09-04"
+  },
+  {
+   "des": "2012 DM32",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435488465067003,
+   "slope": 0.9145709068091907,
+   "launch": "2024-09-04"
+  },
+  {
+   "des": "2020 CH1",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434900984785035,
+   "slope": 0.40655354079963957,
+   "launch": "2032-08-01"
+  },
+  {
+   "des": "2020 CH1",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.4348856564297,
+   "slope": -0.7088193511879762,
+   "launch": "2032-08-01"
+  },
+  {
+   "des": "2020 CH1",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43679269269279,
+   "slope": 0.9599725501400123,
+   "launch": "2020-01-29"
+  },
+  {
+   "des": "2020 CH1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436317595007132,
+   "slope": 0.99074080826196,
+   "launch": "2020-01-29"
+  },
+  {
+   "des": "2015 KG158",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435488167101155,
+   "slope": -0.8950243751697734,
+   "launch": "2031-06-04"
+  },
+  {
+   "des": "2015 KG158",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435139684539855,
+   "slope": -0.9466997486386413,
+   "launch": "2031-06-04"
+  },
+  {
+   "des": "2015 KG158",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433639557949334,
+   "slope": -0.78364663006086,
+   "launch": "2042-08-21"
+  },
+  {
+   "des": "2015 KG158",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.432972256844817,
+   "slope": -0.47984544067566254,
+   "launch": "2042-08-21"
+  },
+  {
+   "des": "2018 AF4",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433926498946423,
+   "slope": 0.39102693435673824,
+   "launch": "2033-03-13"
+  },
+  {
+   "des": "2018 AF4",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43547543988375,
+   "slope": -0.7330921527981873,
+   "launch": "2033-03-13"
+  },
+  {
+   "des": "2018 AF4",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434673169071175,
+   "slope": -0.8901554261407448,
+   "launch": "2033-10-07"
+  },
+  {
+   "des": "2018 AF4",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434879717280072,
+   "slope": -0.9990908987602775,
+   "launch": "2033-10-07"
+  },
+  {
+   "des": "2015 WA13",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433195050403683,
+   "slope": -0.3628963020995188,
+   "launch": "2036-06-01"
+  },
+  {
+   "des": "2015 WA13",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434077298927093,
+   "slope": -0.8700166656535514,
+   "launch": "2036-06-01"
+  },
+  {
+   "des": "2015 WA13",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434581280263643,
+   "slope": -0.9857176814938455,
+   "launch": "2036-06-25"
+  },
+  {
+   "des": "2007 SG11",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434321991071673,
+   "slope": -0.5874866529108408,
+   "launch": "2036-04-14"
+  },
+  {
+   "des": "2007 SG11",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435194168353146,
+   "slope": -0.6615677141928301,
+   "launch": "2036-04-14"
+  },
+  {
+   "des": "2007 SG11",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43419372082043,
+   "slope": 0.33797727094228497,
+   "launch": "2036-06-09"
+  },
+  {
+   "des": "2007 SG11",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435194168353146,
+   "slope": -0.6615677141928301,
+   "launch": "2036-06-09"
+  },
+  {
+   "des": "2018 LF3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435534735317525,
+   "slope": -0.5096892241536178,
+   "launch": "2026-12-07"
+  },
+  {
+   "des": "2018 LF3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436064199520697,
+   "slope": 0.9837316900391712,
+   "launch": "2026-12-07"
+  },
+  {
+   "des": "2018 LF3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435343978099226,
+   "slope": -0.541574062949819,
+   "launch": "2026-12-07"
+  },
+  {
+   "des": "2018 LF3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435175430184362,
+   "slope": 0.6465129773555888,
+   "launch": "2026-12-07"
+  },
+  {
+   "des": "2026 CS1",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43558795497317,
+   "slope": -0.8782629830265982,
+   "launch": "2026-01-21"
+  },
+  {
+   "des": "2026 CS1",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435576180389628,
+   "slope": -0.9598618188721045,
+   "launch": "2026-01-21"
+  },
+  {
+   "des": "2026 CS1",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436073979606487,
+   "slope": -0.8496416331719031,
+   "launch": "2026-01-29"
+  },
+  {
+   "des": "2026 CS1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435908312900033,
+   "slope": -0.9886154731899446,
+   "launch": "2026-01-29"
+  },
+  {
+   "des": "2007 EC",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435168360113003,
+   "slope": 0.996218105344343,
+   "launch": "2032-01-14"
+  },
+  {
+   "des": "2007 EC",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435021512476716,
+   "slope": 0.9961930524441578,
+   "launch": "2032-01-14"
+  },
+  {
+   "des": "2007 EC",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434079045167955,
+   "slope": 0.9384609317175272,
+   "launch": "2041-02-15"
+  },
+  {
+   "des": "2007 EC",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433718419976532,
+   "slope": -0.6547863087662051,
+   "launch": "2041-02-15"
+  },
+  {
+   "des": "2020 BF1",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433788497253634,
+   "slope": -0.3856885225373331,
+   "launch": "2036-02-18"
+  },
+  {
+   "des": "2020 BF1",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434062462585366,
+   "slope": -0.40927036009826084,
+   "launch": "2036-02-18"
+  },
+  {
+   "des": "2020 BF1",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43521232888076,
+   "slope": 0.9094123615779331,
+   "launch": "2035-07-09"
+  },
+  {
+   "des": "2020 BF1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43426275337776,
+   "slope": -0.9822809822589386,
+   "launch": "2035-07-09"
+  },
+  {
+   "des": "2020 SK4",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43522694920448,
+   "slope": 0.5989958529563406,
+   "launch": "2036-01-01"
+  },
+  {
+   "des": "2017 BF30",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434739690991336,
+   "slope": 0.9127868998344489,
+   "launch": "2033-01-08"
+  },
+  {
+   "des": "2017 BF30",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435556301404322,
+   "slope": 0.5951873232840467,
+   "launch": "2033-01-08"
+  },
+  {
+   "des": "2019 AQ2",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43505021636056,
+   "slope": 0.9707435561028122,
+   "launch": "2034-06-04"
+  },
+  {
+   "des": "2019 AQ2",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435079219358233,
+   "slope": 0.9634219766845767,
+   "launch": "2034-06-04"
+  },
+  {
+   "des": "2019 AQ2",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435882804186047,
+   "slope": 0.6005965886872284,
+   "launch": "2020-03-09"
+  },
+  {
+   "des": "2019 AQ2",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436564644291735,
+   "slope": -0.4462020874720437,
+   "launch": "2020-03-09"
+  },
+  {
+   "des": "2018 DU",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434352650113784,
+   "slope": -0.6768650605900985,
+   "launch": "2032-02-23"
+  },
+  {
+   "des": "2018 DU",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43698193694402,
+   "slope": 0.48980177907023553,
+   "launch": "2032-01-06"
+  },
+  {
+   "des": "2018 DU",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.438654583959742,
+   "slope": -0.4668728406669839,
+   "launch": "2032-01-06"
+  },
+  {
+   "des": "2018 VN5",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433503650344026,
+   "slope": -0.7971818174296516,
+   "launch": "2040-05-03"
+  },
+  {
+   "des": "2018 VN5",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434135465578954,
+   "slope": -0.8707303110481494,
+   "launch": "2040-05-03"
+  },
+  {
+   "des": "2018 VN5",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43378309039757,
+   "slope": -0.8300741263284271,
+   "launch": "2040-05-11"
+  },
+  {
+   "des": "2018 VN5",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434174829467032,
+   "slope": 0.9157063195473272,
+   "launch": "2040-05-11"
+  },
+  {
+   "des": "2025 UN9",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434631180880405,
+   "slope": 0.7841966583970952,
+   "launch": "2032-10-12"
+  },
+  {
+   "des": "2025 UN9",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435511532189565,
+   "slope": 0.7599275831945841,
+   "launch": "2032-10-12"
+  },
+  {
+   "des": "2025 UN9",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435161189668477,
+   "slope": -0.5528042259816821,
+   "launch": "2025-10-09"
+  },
+  {
+   "des": "2018 FU1",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43368908201331,
+   "slope": -0.32305409111021854,
+   "launch": "2035-03-19"
+  },
+  {
+   "des": "2018 FU1",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43478812896426,
+   "slope": 0.9814827507517038,
+   "launch": "2036-01-09"
+  },
+  {
+   "des": "2014 JR24",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434194464801035,
+   "slope": 0.832458941501365,
+   "launch": "2036-07-11"
+  },
+  {
+   "des": "2014 JR24",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434679245228114,
+   "slope": 0.9994537548345108,
+   "launch": "2036-08-12"
+  },
+  {
+   "des": "2014 JR24",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434332311011385,
+   "slope": -0.9994012212257642,
+   "launch": "2036-08-12"
+  },
+  {
+   "des": "2017 DV35",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434413059499548,
+   "slope": 0.5297325752846843,
+   "launch": "2033-10-07"
+  },
+  {
+   "des": "2017 DV35",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435000151701818,
+   "slope": -0.5846543192829748,
+   "launch": "2033-10-07"
+  },
+  {
+   "des": "2019 KJ2",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433562636063247,
+   "slope": 0.9368933956582295,
+   "launch": "2044-05-22"
+  },
+  {
+   "des": "2019 KJ2",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43350097510134,
+   "slope": 0.9135999379170184,
+   "launch": "2044-05-22"
+  },
+  {
+   "des": "2019 KJ2",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433112391047228,
+   "slope": -0.9938393024060432,
+   "launch": "2044-05-14"
+  },
+  {
+   "des": "2019 KJ2",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433227445699504,
+   "slope": 0.9945994901969081,
+   "launch": "2044-05-14"
+  },
+  {
+   "des": "2026 JF3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433343903574848,
+   "slope": -0.5809645177084645,
+   "launch": "2039-05-25"
+  },
+  {
+   "des": "2026 JF3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434696066366065,
+   "slope": 0.42959927771881184,
+   "launch": "2039-05-25"
+  },
+  {
+   "des": "2026 JF3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43543046302907,
+   "slope": -0.9998074354893488,
+   "launch": "2025-12-20"
+  },
+  {
+   "des": "2026 JF3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436002782801545,
+   "slope": 0.9969988060668642,
+   "launch": "2025-12-20"
+  },
+  {
+   "des": "2023 AS",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434175557723556,
+   "slope": 0.9407944967708208,
+   "launch": "2035-07-17"
+  },
+  {
+   "des": "2023 AS",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43489809396146,
+   "slope": 0.927222405459078,
+   "launch": "2035-07-17"
+  },
+  {
+   "des": "2020 FG6",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433939490453714,
+   "slope": -0.42298213192443845,
+   "launch": "2032-10-04"
+  },
+  {
+   "des": "2020 FG6",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434630947809797,
+   "slope": -0.783478960378332,
+   "launch": "2032-10-04"
+  },
+  {
+   "des": "2020 FG6",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.433479055033633,
+   "slope": 0.6805761755523971,
+   "launch": "2045-04-07"
+  },
+  {
+   "des": "2020 FG6",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43366371822366,
+   "slope": -0.9206773228257746,
+   "launch": "2045-04-07"
+  },
+  {
+   "des": "2019 AU9",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434817820342957,
+   "slope": -0.8377554220416741,
+   "launch": "2031-07-14"
+  },
+  {
+   "des": "2019 AU9",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43547263612156,
+   "slope": -0.7799578568029926,
+   "launch": "2031-07-14"
+  },
+  {
+   "des": "2019 AU9",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435186591020116,
+   "slope": -0.5731106297366129,
+   "launch": "2038-01-06"
+  },
+  {
+   "des": "2019 AU9",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433778025510808,
+   "slope": 0.8948187559898299,
+   "launch": "2038-01-06"
+  },
+  {
+   "des": "2023 HL",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43475930608355,
+   "slope": 0.5842576598413701,
+   "launch": "2035-06-07"
+  },
+  {
+   "des": "2023 HL",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435984398689993,
+   "slope": -0.31480338895941395,
+   "launch": "2035-06-07"
+  },
+  {
+   "des": "2018 TS4",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434504366039103,
+   "slope": -0.9356174634802749,
+   "launch": "2040-06-20"
+  },
+  {
+   "des": "2018 TS4",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434047919227915,
+   "slope": 0.9808120453897781,
+   "launch": "2040-06-20"
+  },
+  {
+   "des": "2016 WF7",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434465919475095,
+   "slope": 0.3250026207179983,
+   "launch": "2043-04-10"
+  },
+  {
+   "des": "2016 WF7",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435302412402642,
+   "slope": 0.7852850418712763,
+   "launch": "2034-12-21"
+  },
+  {
+   "des": "2016 WF7",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43517267674731,
+   "slope": -0.999999958637679,
+   "launch": "2034-12-21"
+  },
+  {
+   "des": "2024 YB26",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434838952874912,
+   "slope": -0.9706466977000913,
+   "launch": "2037-07-22"
+  },
+  {
+   "des": "2024 YB26",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434103231687185,
+   "slope": -0.9254926320181821,
+   "launch": "2037-07-22"
+  },
+  {
+   "des": "2024 YB26",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434130756340362,
+   "slope": 0.6251421999001417,
+   "launch": "2044-08-26"
+  },
+  {
+   "des": "2014 FR37",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43475145710072,
+   "slope": -0.411140168110998,
+   "launch": "2035-10-05"
+  },
+  {
+   "des": "2014 FR37",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434443732101506,
+   "slope": -0.4074766833258919,
+   "launch": "2044-10-21"
+  },
+  {
+   "des": "2014 FR37",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433021236029465,
+   "slope": 0.9596354918138458,
+   "launch": "2044-10-21"
+  },
+  {
+   "des": "2019 UJ3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434503255773613,
+   "slope": -0.7533855838060297,
+   "launch": "2041-04-28"
+  },
+  {
+   "des": "2019 UJ3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43354992686381,
+   "slope": -0.9999161594191786,
+   "launch": "2041-04-28"
+  },
+  {
+   "des": "2019 UJ3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436811536835194,
+   "slope": -0.9759678414391004,
+   "launch": "2021-06-24"
+  },
+  {
+   "des": "2019 UJ3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43658846747755,
+   "slope": -0.5460315251277069,
+   "launch": "2021-06-24"
+  },
+  {
+   "des": "2011 SH189",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43468325050838,
+   "slope": 0.8045003775473938,
+   "launch": "2034-09-08"
+  },
+  {
+   "des": "2011 SH189",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43477856911565,
+   "slope": 0.7052214206587656,
+   "launch": "2034-08-23"
+  },
+  {
+   "des": "2011 SH189",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435254754002592,
+   "slope": -0.624369010761667,
+   "launch": "2034-08-23"
+  },
+  {
+   "des": "2014 CS13",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433750779191126,
+   "slope": 0.3102655420157671,
+   "launch": "2037-09-24"
+  },
+  {
+   "des": "2014 CS13",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43463160894146,
+   "slope": 0.9985538901875979,
+   "launch": "2037-09-24"
+  },
+  {
+   "des": "2019 KK3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434347248220913,
+   "slope": -0.9706725578577517,
+   "launch": "2039-12-11"
+  },
+  {
+   "des": "2019 KK3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434158386074472,
+   "slope": -0.9805013645109244,
+   "launch": "2039-12-11"
+  },
+  {
+   "des": "2019 KK3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43466526621802,
+   "slope": 0.6352580897075366,
+   "launch": "2035-12-08"
+  },
+  {
+   "des": "2019 KK3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434494306636786,
+   "slope": -0.9237704349717425,
+   "launch": "2035-12-08"
+  },
+  {
+   "des": "2025 OP4",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435123934087482,
+   "slope": 0.9249474117629272,
+   "launch": "2032-01-14"
+  },
+  {
+   "des": "2025 OP4",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434670984280622,
+   "slope": 0.9036851896414975,
+   "launch": "2032-01-14"
+  },
+  {
+   "des": "2025 OP4",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435013274869387,
+   "slope": 0.7710921550456505,
+   "launch": "2032-02-15"
+  },
+  {
+   "des": "2025 OP4",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.4352295382179,
+   "slope": 0.9997000608530737,
+   "launch": "2032-02-15"
+  },
+  {
+   "des": "2019 NQ5",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434567182117664,
+   "slope": 0.7027999053661607,
+   "launch": "2032-08-01"
+  },
+  {
+   "des": "2019 NQ5",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434481620232916,
+   "slope": 0.6625405730911842,
+   "launch": "2032-08-01"
+  },
+  {
+   "des": "2019 NQ5",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434576810928835,
+   "slope": 0.7090468826459815,
+   "launch": "2031-03-08"
+  },
+  {
+   "des": "2017 KA5",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433577390523247,
+   "slope": 0.9313252550546686,
+   "launch": "2045-11-17"
+  },
+  {
+   "des": "2017 KA5",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43364727354907,
+   "slope": -0.8815941118143452,
+   "launch": "2045-12-27"
+  },
+  {
+   "des": "2017 KA5",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433000808504627,
+   "slope": 0.9186157087239656,
+   "launch": "2045-12-27"
+  },
+  {
+   "des": "2010 AF30",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433905473551636,
+   "slope": -0.8388145350753938,
+   "launch": "2038-11-22"
+  },
+  {
+   "des": "2010 AF30",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43453365742823,
+   "slope": -0.9036592060752987,
+   "launch": "2038-11-30"
+  },
+  {
+   "des": "2013 PZ38",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435554750496244,
+   "slope": 0.8564559632710642,
+   "launch": "2032-02-15"
+  },
+  {
+   "des": "2013 PZ38",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434463304016532,
+   "slope": 0.8273310480305072,
+   "launch": "2032-02-15"
+  },
+  {
+   "des": "2013 PZ38",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435500091528343,
+   "slope": -0.45357870698983976,
+   "launch": "2032-03-26"
+  },
+  {
+   "des": "2013 PZ38",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434463304016532,
+   "slope": 0.8273310480305072,
+   "launch": "2032-03-26"
+  },
+  {
+   "des": "2025 WG",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435855737896166,
+   "slope": -0.8763215782970715,
+   "launch": "2025-11-26"
+  },
+  {
+   "des": "2025 WG",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436016471052667,
+   "slope": -0.9270890269184553,
+   "launch": "2025-11-26"
+  },
+  {
+   "des": "2025 WG",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435492173683173,
+   "slope": -0.8792189190660294,
+   "launch": "2025-12-04"
+  },
+  {
+   "des": "2025 WG",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435599078922085,
+   "slope": 0.8534577512989275,
+   "launch": "2025-12-04"
+  },
+  {
+   "des": "2024 MU",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435659099301922,
+   "slope": -0.7884934061672892,
+   "launch": "2023-07-08"
+  },
+  {
+   "des": "2024 MU",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435679189552683,
+   "slope": -0.9977791687742362,
+   "launch": "2023-07-08"
+  },
+  {
+   "des": "2024 MU",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43414659221093,
+   "slope": -0.840625170298446,
+   "launch": "2037-03-08"
+  },
+  {
+   "des": "2024 MU",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43460990563874,
+   "slope": 0.6151834637122386,
+   "launch": "2037-03-08"
+  },
+  {
+   "des": "2022 RS1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436839391687364,
+   "slope": 0.7715905633311578,
+   "launch": "2022-08-06"
+  },
+  {
+   "des": "2020 CO8",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436451783170135,
+   "slope": 0.5399172874032491,
+   "launch": "2024-08-11"
+  },
+  {
+   "des": "2020 CO8",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435056817936065,
+   "slope": 0.4886407061533167,
+   "launch": "2024-08-11"
+  },
+  {
+   "des": "2020 CO8",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43486296670566,
+   "slope": -0.9311306947896143,
+   "launch": "2035-07-01"
+  },
+  {
+   "des": "2020 CO8",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434727040945948,
+   "slope": 0.7840290303829694,
+   "launch": "2035-07-01"
+  },
+  {
+   "des": "2014 KD45",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43376826427389,
+   "slope": -0.9070339057581195,
+   "launch": "2040-05-11"
+  },
+  {
+   "des": "2014 KD45",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433912685793615,
+   "slope": -0.9999544080982031,
+   "launch": "2040-05-11"
+  },
+  {
+   "des": "2014 KD45",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43419450417685,
+   "slope": -0.7659649088921826,
+   "launch": "2040-04-25"
+  },
+  {
+   "des": "2014 KD45",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434056129163128,
+   "slope": 0.8481171431454767,
+   "launch": "2040-04-25"
+  },
+  {
+   "des": "2024 UF6",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435864271811425,
+   "slope": -0.9963208462484955,
+   "launch": "2023-11-05"
+  },
+  {
+   "des": "2024 UF6",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435629593701513,
+   "slope": 0.9510629262902419,
+   "launch": "2023-11-05"
+  },
+  {
+   "des": "2024 UF6",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43565317413616,
+   "slope": -0.9837322001670669,
+   "launch": "2024-08-27"
+  },
+  {
+   "des": "2024 UF6",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435892781447087,
+   "slope": 0.8924165759442697,
+   "launch": "2024-08-27"
+  },
+  {
+   "des": "1999 RA32",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43708789197517,
+   "slope": 0.419645844021124,
+   "launch": "2024-09-12"
+  },
+  {
+   "des": "1999 RA32",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436399374055103,
+   "slope": 0.8304674541580426,
+   "launch": "2024-09-12"
+  },
+  {
+   "des": "1999 RA32",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435434788065667,
+   "slope": -0.7110892363504036,
+   "launch": "2025-03-15"
+  },
+  {
+   "des": "1999 RA32",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435200631322527,
+   "slope": 0.615735721525021,
+   "launch": "2025-03-15"
+  },
+  {
+   "des": "2021 JU1",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436568706501163,
+   "slope": 0.962871138263755,
+   "launch": "2024-08-11"
+  },
+  {
+   "des": "2021 JU1",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436414276576233,
+   "slope": 0.3614187620074163,
+   "launch": "2024-08-11"
+  },
+  {
+   "des": "2021 JU1",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436630428592245,
+   "slope": -0.9973451255209813,
+   "launch": "2021-04-29"
+  },
+  {
+   "des": "2021 JU1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436614045551696,
+   "slope": 0.9505816280924385,
+   "launch": "2021-04-29"
+  },
+  {
+   "des": "2023 RF1",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.437749386055806,
+   "slope": -0.30551452647057015,
+   "launch": "2022-09-15"
+  },
+  {
+   "des": "2023 RF1",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43450197733313,
+   "slope": 0.7862128473521762,
+   "launch": "2040-12-13"
+  },
+  {
+   "des": "2023 RF1",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.433609148608227,
+   "slope": -0.9884702127524836,
+   "launch": "2040-12-13"
+  },
+  {
+   "des": "2010 VL65",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.437609075338298,
+   "slope": -0.3667065461289369,
+   "launch": "2021-11-07"
+  },
+  {
+   "des": "2010 VL65",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436038223106042,
+   "slope": -0.39384890216344115,
+   "launch": "2021-11-07"
+  },
+  {
+   "des": "2010 VL65",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436338672307055,
+   "slope": -0.7390334518644428,
+   "launch": "2021-11-07"
+  },
+  {
+   "des": "2010 VL65",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43718552125235,
+   "slope": 0.323230984825278,
+   "launch": "2021-11-07"
+  },
+  {
+   "des": "2020 DN4",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434294152585583,
+   "slope": 0.4552552941255308,
+   "launch": "2029-09-18"
+  },
+  {
+   "des": "2020 DN4",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435634416605634,
+   "slope": -0.9969834139636677,
+   "launch": "2024-08-03"
+  },
+  {
+   "des": "2020 DN4",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43543155909972,
+   "slope": 0.615432018708409,
+   "launch": "2024-08-03"
+  },
+  {
+   "des": "2015 TG144",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43529153574515,
+   "slope": -0.42755165249644683,
+   "launch": "2029-04-03"
+  },
+  {
+   "des": "2015 TG144",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43520708331954,
+   "slope": -0.47715361048217386,
+   "launch": "2029-04-03"
+  },
+  {
+   "des": "2015 TG144",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43531252920076,
+   "slope": -0.9781078837364541,
+   "launch": "2029-06-30"
+  },
+  {
+   "des": "2015 TG144",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43530804220766,
+   "slope": -0.3034400454668556,
+   "launch": "2029-06-30"
+  },
+  {
+   "des": "2005 FJ",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434105929991183,
+   "slope": 0.9997306256802889,
+   "launch": "2037-09-16"
+  },
+  {
+   "des": "2005 FJ",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43427388041867,
+   "slope": 0.8823097699725944,
+   "launch": "2037-09-16"
+  },
+  {
+   "des": "2005 FJ",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.434600964384014,
+   "slope": 0.9988202228650043,
+   "launch": "2037-10-18"
+  },
+  {
+   "des": "2005 FJ",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434472486512824,
+   "slope": -0.9813547204931343,
+   "launch": "2037-10-18"
+  },
+  {
+   "des": "2021 EM5",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435454391786916,
+   "slope": -0.7454790627979269,
+   "launch": "2024-05-23"
+  },
+  {
+   "des": "2020 UC",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436227819992308,
+   "slope": 0.9872427787814299,
+   "launch": "2020-10-19"
+  },
+  {
+   "des": "2019 YQ3",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436342368967825,
+   "slope": 0.42414461325815844,
+   "launch": "2020-01-05"
+  },
+  {
+   "des": "2019 YQ3",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436304467925012,
+   "slope": 0.930938137925222,
+   "launch": "2020-01-05"
+  },
+  {
+   "des": "2019 YQ3",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436483143287766,
+   "slope": 0.701160919429337,
+   "launch": "2020-01-05"
+  },
+  {
+   "des": "2019 YQ3",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436227321101377,
+   "slope": -0.8646658099564337,
+   "launch": "2020-01-05"
+  },
+  {
+   "des": "2010 VZ201",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.434173086552622,
+   "slope": -0.9999221809683634,
+   "launch": "2034-07-14"
+  },
+  {
+   "des": "2010 VZ201",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43386302410791,
+   "slope": 0.3152635248483909,
+   "launch": "2034-07-14"
+  },
+  {
+   "des": "2006 SF281",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435226834852777,
+   "slope": -0.393674458528736,
+   "launch": "2025-10-09"
+  },
+  {
+   "des": "2006 SF281",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435213825939464,
+   "slope": 0.8514595816336088,
+   "launch": "2025-10-09"
+  },
+  {
+   "des": "2006 SF281",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43595531507106,
+   "slope": -0.918546369650199,
+   "launch": "2026-08-25"
+  },
+  {
+   "des": "2006 SF281",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43573826218391,
+   "slope": 0.8983588453820464,
+   "launch": "2026-08-25"
+  },
+  {
+   "des": "2004 XD51",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436286917776545,
+   "slope": -0.9876332160206505,
+   "launch": "2022-12-20"
+  },
+  {
+   "des": "2004 XD51",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.435827383925965,
+   "slope": -0.9987099364630972,
+   "launch": "2022-12-20"
+  },
+  {
+   "des": "2004 XD51",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436679535363318,
+   "slope": -0.9906050547154148,
+   "launch": "2022-12-28"
+  },
+  {
+   "des": "2004 XD51",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43605137014376,
+   "slope": 0.9986181721930784,
+   "launch": "2022-12-28"
+  },
+  {
+   "des": "2021 PN5",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436568167213633,
+   "slope": 0.9887487637277695,
+   "launch": "2021-08-19"
+  },
+  {
+   "des": "2021 PN5",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.437424779241308,
+   "slope": 0.4410511829360358,
+   "launch": "2021-08-19"
+  },
+  {
+   "des": "2021 PN5",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43688367075727,
+   "slope": 0.9333271763023471,
+   "launch": "2021-08-19"
+  },
+  {
+   "des": "2021 PN5",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436355573771223,
+   "slope": -0.9729763429162489,
+   "launch": "2021-08-19"
+  },
+  {
+   "des": "2022 YX6",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.435782153669294,
+   "slope": -0.9073855796096859,
+   "launch": "2027-01-08"
+  },
+  {
+   "des": "2022 YX6",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.43439598461174,
+   "slope": 0.3459060003252326,
+   "launch": "2027-01-08"
+  },
+  {
+   "des": "2022 YX6",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.43608318776352,
+   "slope": -0.6550793093761146,
+   "launch": "2027-09-05"
+  },
+  {
+   "des": "2019 AQ5",
+   "kind": "min_dv_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436492472094486,
+   "slope": 0.9679804833429503,
+   "launch": "2021-07-18"
+  },
+  {
+   "des": "2019 AQ5",
+   "kind": "min_dv_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436345735919026,
+   "slope": 0.9778134863049686,
+   "launch": "2021-07-18"
+  },
+  {
+   "des": "2019 AQ5",
+   "kind": "min_dur_traj",
+   "key": "dec_dep",
+   "epsDeg": 23.436272894955316,
+   "slope": 0.5080495958521775,
+   "launch": "2021-09-28"
+  },
+  {
+   "des": "2019 AQ5",
+   "kind": "min_dur_traj",
+   "key": "dec_arr",
+   "epsDeg": 23.436345735919026,
+   "slope": 0.9778134863049686,
+   "launch": "2021-09-28"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "generatedUtc": "2026-12-05T08:50:58.906Z",
+ "node": "v26.7.0",
+ "pythonMeta": {
+  "python": "3.12.10",
+  "poliastro": "0.17.0",
+  "numba": "0.68.1",
+  "numpy": "1.26.4",
+  "numiter": 35,
+  "rtol": 1e-8,
+  "workers": 8
+ },
+ "claimSource": "tools/slice20-research/longrun2/xr3-m1-returns/REPORT.md (PRIMARY: 20,455 of 39,993 bodies, 51.1%; median gain 0.402 km/s); SLICE_20_FOUNDING.md 9.4 item 5",
+ "definition": "Per body: compare-path best practical window (731x100, M=0, 2026-01-01..2040-01-01); return grid t_d in [t_a+8, t_a+730.5] d (723), TOF 182.5-1826.25 d (100); Earth arrivals after the fixture end refused; minimum asteroid-departure |v_inf| over converged cells at M=0 and at M=1 (both branches); M=1 wins if strictly lower; gain = min M0 - min M1 over winners.",
+ "sample": {
+  "n": 240,
+  "seed": 20261205,
+  "from": "39993 XR3 rows with status ok"
+ },
+ "original": {
+  "global": {
+   "fraction": 0.5114645062886005,
+   "medianGainKmS": 0.402
+  },
+  "sameBodiesFromXr3Rows": {
+   "n": 240,
+   "m1Wins": 112,
+   "fraction": 0.4666666666666667,
+   "medianGainKmS": 0.33713799999999994
+  }
+ },
+ "independent": {
+  "allConverged": {
+   "n": 240,
+   "m1Wins": 112,
+   "fraction": 0.4666666666666667,
+   "medianGainKmS": 0.33713813073046445,
+   "bootstrap": {
+    "B": 10000,
+    "seed": 20261205,
+    "fraction95": [
+     0.4041666666666667,
+     0.5291666666666667
+    ],
+    "medianGain95": [
+     0.18910529904771,
+     0.43514879867752976
+    ]
+   }
+  },
+  "unflaggedOnly": {
+   "n": 240,
+   "m1Wins": 112,
+   "fraction": 0.4666666666666667,
+   "medianGainKmS": 0.33713813073046445,
+   "xr3SameBodies": 112
+  }
+ },
+ "asterReconstructionControl": {
+  "m0Equal6dp": 240,
+  "m1Equal6dp": 240,
+  "refusedEqual": 240
+ },
+ "perBody": {
+  "absDiffMinM0KmS": {
+   "n": 240,
+   "median": 8.881784197001252e-16,
+   "max": 1.3100631690576847e-14
+  },
+  "absDiffMinM1KmS": {
+   "n": 225,
+   "median": 1.3322676295501878e-15,
+   "max": 1.7319479184152442e-14
+  },
+  "existenceMismatch": [],
+  "m1WinsDisagreeWithAster": [],
+  "m1WinsDisagreeWithXr3": [],
+  "unflaggedWinsDisagreeWithXr3": [],
+  "largeDiffs": [],
+  "pythonFailures": {
+   "m0Failed": 0,
+   "m1Failed": 0
+  }
+ }
+}
