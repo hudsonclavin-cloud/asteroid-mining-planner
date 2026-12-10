@@ -1,0 +1,67 @@
+{
+ "fetched": 695,
+ "missing": [],
+ "modelSig": {
+  "comet | EST A1+A2 | SET (none)": 27,
+  "comet | EST A1+A2+A3+DT | SET (none)": 7,
+  "comet | EST A2 | SET (none)": 15,
+  "comet | EST A1+A2+A3 | SET (none)": 8,
+  "comet | EST A1+A2+S0 | SET (none)": 1,
+  "comet | EST A1+A2+DT | SET (none)": 2,
+  "comet | EST  | SET A1=0.39E-8;A2=-0.0254E-8": 1,
+  "comet | EST  | SET A1=1.27E-8;A2=0.1343E-8": 1,
+  "comet | EST A1 | SET (none)": 1,
+  "asteroid | EST A2 | SET ALN=1.;NK=0.;NM=2.;R0=1.": 602,
+  "asteroid | EST A2 | SET ALN=1.;NK=0.;NM=2.;NN=0.;R0=1.": 3,
+  "asteroid | EST A1+A2 | SET (none)": 1,
+  "asteroid | EST A1+A2 | SET ALN=1.;NK=0.;NM=2.;R0=1.": 7,
+  "asteroid | EST A2 | SET (none)": 6,
+  "asteroid | EST A2+A3 | SET ALN=1.;NK=0.;NM=2.;R0=1.": 1,
+  "asteroid | EST A1+A2+A3 | SET ALN=1.;NK=0.;NM=2.;NN=0.;R0=1.": 5,
+  "asteroid | EST A1+A2+A3 | SET ALN=1.;NK=0.;NM=2.;R0=1.": 3,
+  "asteroid | EST A1 | SET ALN=1.;NK=0.;NM=2.;NN=0.;R0=1.": 1,
+  "asteroid | EST A1 | SET ALN=1.;NK=0.;NM=2.;R0=1.": 3
+ },
+ "nameSets": {
+  "A1": 66,
+  "A2": 688,
+  "A3": 24,
+  "DT": 9,
+  "S0": 1
+ },
+ "mismatch": [
+  {
+   "id": "1000504",
+   "bad": [
+    "A1: csv=0.39E-8/ single=null/null",
+    "A2: csv=-0.0254E-8/ single=null/null"
+   ],
+   "extra": []
+  },
+  {
+   "id": "1000505",
+   "bad": [
+    "A1: csv=1.27E-8/ single=null/null",
+    "A2: csv=0.1343E-8/ single=null/null"
+   ],
+   "extra": []
+  }
+ ],
+ "soln": {
+  "2002": 3,
+  "2007": 1,
+  "2009": 1,
+  "2012": 1,
+  "2014": 1,
+  "2016": 1,
+  "2019": 1,
+  "2021": 14,
+  "2022": 61,
+  "2023": 64,
+  "2024": 85,
+  "2025": 115,
+  "2026": 345,
+  "": 2
+ },
+ "orbitSource": {}
+}

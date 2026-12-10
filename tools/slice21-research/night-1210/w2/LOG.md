@@ -1,0 +1,19 @@
+# W2 LOG
+- 2026-12-10T04:00:00Z Phase 0 ok; fetched sbdb_query doc
+- 2026-12-10T04:00:36Z fetched neo_all, comets_all, info_count
+- 2026-12-10T04:01:56Z fetched single-body x6, cdata pull; analysis.json + csv done
+- 2026-12-10T04:03:33.218Z scan progress 50/695, failures 0
+- 2026-12-10T04:04:34.369Z scan progress 100/695, failures 0
+- 2026-12-10T04:05:35.466Z scan progress 150/695, failures 0
+- 2026-12-10T04:06:36.567Z scan progress 200/695, failures 0
+- 2026-12-10T04:07:37.846Z scan progress 250/695, failures 0
+- 2026-12-10T04:08:38.978Z scan progress 300/695, failures 0
+- 2026-12-10T04:09:40.364Z scan progress 350/695, failures 0
+- 2026-12-10T04:10:41.419Z scan progress 400/695, failures 0
+- 2026-12-10T04:11:42.586Z scan progress 450/695, failures 0
+- 2026-12-10T04:12:43.924Z scan progress 500/695, failures 0
+- 2026-12-10T04:13:45.374Z scan progress 550/695, failures 0
+- 2026-12-10T04:14:46.649Z scan progress 600/695, failures 0
+- 2026-12-10T04:15:47.837Z scan progress 650/695, failures 0
+- 2026-12-10T04:16:43.052Z scan complete, failed ids 0
+- 2026-12-10T04:18:44Z COUNTS.md, MANIFEST.md written; committing

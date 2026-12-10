@@ -1,0 +1,286 @@
+[
+ {
+  "id": 99942,
+  "name": "99942 Apophis (2004 MN4)",
+  "orbit_id": "220",
+  "soln_date": "2024-06-25 10:48:08",
+  "fields": {
+   "A1": {
+    "query": "5.E-13",
+    "single": "5.E-13",
+    "qsig": "4.892E-13",
+    "ssig": "4.892E-13",
+    "same": true
+   },
+   "A2": {
+    "query": "-2.901766637153165E-14",
+    "single": "-2.901766637153165E-14",
+    "qsig": "1.859E-16",
+    "ssig": "1.859E-16",
+    "same": true
+   },
+   "A3": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "DT": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "S0": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   }
+  },
+  "mismatches": 0,
+  "otherModelPars": [
+   "ALN=1.(SET)",
+   "NK=0.(SET)",
+   "NM=2.(SET)",
+   "R0=1.(SET)"
+  ]
+ },
+ {
+  "id": 101955,
+  "name": "101955 Bennu (1999 RQ36)",
+  "orbit_id": "118",
+  "soln_date": "2021-01-07 11:18:06",
+  "fields": {
+   "A1": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "A2": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "A3": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "DT": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "S0": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   }
+  },
+  "mismatches": 0,
+  "otherModelPars": [
+   "AMRAT=2.635943157E-6(EST)",
+   "RHO=1191.534909615045(EST)"
+  ]
+ },
+ {
+  "id": 3200,
+  "name": "3200 Phaethon (1983 TB)",
+  "orbit_id": "1064",
+  "soln_date": "2026-12-09 05:20:49",
+  "fields": {
+   "A1": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "A2": {
+    "query": "-6.310166802788969E-15",
+    "single": "-6.310166802788969E-15",
+    "qsig": "1.22E-16",
+    "ssig": "1.22E-16",
+    "same": true
+   },
+   "A3": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "DT": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "S0": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   }
+  },
+  "mismatches": 0,
+  "otherModelPars": [
+   "ALN=1.(SET)",
+   "NK=0.(SET)",
+   "NM=2.(SET)",
+   "NN=0.(SET)",
+   "R0=1.(SET)"
+  ]
+ },
+ {
+  "id": 4179,
+  "name": "4179 Toutatis (1989 AC)",
+  "orbit_id": "726",
+  "soln_date": "2026-06-16 11:32:22",
+  "fields": {
+   "A1": {
+    "query": "-3.148561365334624E-13",
+    "single": "-3.148561365334624E-13",
+    "qsig": "9.279E-14",
+    "ssig": "9.279E-14",
+    "same": true
+   },
+   "A2": {
+    "query": "-7.654593431691022E-15",
+    "single": "-7.654593431691022E-15",
+    "qsig": "9.761E-16",
+    "ssig": "9.761E-16",
+    "same": true
+   },
+   "A3": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "DT": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "S0": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   }
+  },
+  "mismatches": 0,
+  "otherModelPars": []
+ },
+ {
+  "id": 1000012,
+  "name": "67P/Churyumov-Gerasimenko",
+  "orbit_id": "K284/1",
+  "soln_date": "2026-09-04 10:25:07",
+  "fields": {
+   "A1": {
+    "query": "1.042562555200506E-9",
+    "single": "1.042562555200506E-9",
+    "qsig": "1.321E-11",
+    "ssig": "1.321E-11",
+    "same": true
+   },
+   "A2": {
+    "query": "-6.733588284934391E-11",
+    "single": "-6.733588284934391E-11",
+    "qsig": "2.921E-12",
+    "ssig": "2.921E-12",
+    "same": true
+   },
+   "A3": {
+    "query": "2.960397918052828E-10",
+    "single": "2.960397918052828E-10",
+    "qsig": "1.147E-11",
+    "ssig": "1.147E-11",
+    "same": true
+   },
+   "DT": {
+    "query": "45.66665437504378",
+    "single": "45.66665437504378",
+    "qsig": "1.18",
+    "ssig": "1.18",
+    "same": true
+   },
+   "S0": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   }
+  },
+  "mismatches": 0,
+  "otherModelPars": []
+ },
+ {
+  "id": 1000004,
+  "name": "85D/Boethin",
+  "orbit_id": "23",
+  "soln_date": "2007-09-25 13:47:46",
+  "fields": {
+   "A1": {
+    "query": "0",
+    "single": "0",
+    "qsig": "3.862E-9",
+    "ssig": "3.862E-9",
+    "same": true
+   },
+   "A2": {
+    "query": "0",
+    "single": "0",
+    "qsig": "5.669E-9",
+    "ssig": "5.669E-9",
+    "same": true
+   },
+   "A3": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "DT": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   },
+   "S0": {
+    "query": null,
+    "single": null,
+    "qsig": null,
+    "ssig": null,
+    "same": true
+   }
+  },
+  "mismatches": 0,
+  "otherModelPars": []
+ }
+]

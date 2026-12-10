@@ -1,0 +1,10 @@
+import fs from 'node:fs'; import crypto from 'node:crypto';
+const [,, url, out, manifestLabel] = process.argv;
+const t0=new Date().toISOString();
+const r = await fetch(url,{headers:{'User-Agent':'Mozilla/5.0 (research)'}});
+const buf = Buffer.from(await r.arrayBuffer());
+fs.writeFileSync(out, buf);
+const sha=crypto.createHash('sha256').update(buf).digest('hex');
+const line=`| ${url} | ${t0} | ${r.status} | ${buf.length} | ${sha} | ${out.replace(/\\/g,'/')} |\n`;
+fs.appendFileSync('manifest-rows.txt', line);
+console.log(line);
