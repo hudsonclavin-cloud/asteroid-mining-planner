@@ -83,3 +83,24 @@ export function classifyFeasibility(dlaDeg: number | null, site: LaunchSite): Fe
   }
   return 'RED';
 }
+
+/**
+ * The active band edge and the signed margin to it for one DLA at one launch site
+ * (DEC-20-12; moved here from the MCP adapter, formula unchanged).
+ *
+ * activeBandDeg: iMinDeg when classifyFeasibility gives GREEN, otherwise dlaCeilingDeg
+ *   (AMBER, RED and null all use the ceiling).
+ * marginDeg: activeBandDeg - |dlaDeg|. Positive means inside the band, negative means
+ *   beyond it. NaN when dlaDeg is null (no DLA to measure).
+ *
+ * Screening feasibility only (INV-016d); not day-specific launch geometry.
+ */
+export function dlaBandMargin(
+  dlaDeg: number | null,
+  site: LaunchSite
+): { activeBandDeg: number; marginDeg: number } {
+  const verdict = classifyFeasibility(dlaDeg, site);
+  const activeBandDeg = verdict === 'GREEN' ? site.iMinDeg : site.dlaCeilingDeg;
+  const absDla = dlaDeg === null ? Number.NaN : Math.abs(dlaDeg);
+  return { activeBandDeg, marginDeg: activeBandDeg - absDla };
+}
