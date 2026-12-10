@@ -125,3 +125,15 @@ Free memory is now in each watch row.
 | 14:52 | 57 | 50 | 57 | 57 | 221 | survived 94, killed 126, timeout 1 | 0 | alive w0,w1,w2,w3; free 16495 MB; sleep events since 12:51: 0 |
 | 14:57 | 59 | 51 | 58 | 58 | 226 | survived 97, killed 128, timeout 1 | 0 | alive w0,w1,w2,w3; free 16163 MB; sleep events since 12:51: 0 |
 | 15:01 | 59 | 52 | 61 | 62 | 234 | survived 101, killed 132, timeout 1 | 0 | alive w0,w1,w2,w3; free 16283 MB; sleep events since 12:51: 0 |
+| 15:07 | 62 | 53 | 62 | 62 | 239 | survived 104, killed 134, timeout 1 | 0 | alive w0,w1,w2,w3; free 16668 MB; sleep events since 12:51: 0 |
+| 15:11 | 63 | 58 | 64 | 63 | 248 | survived 109, killed 138, timeout 1 | 0 | alive w0,w1,w2,w3; free 16071 MB; sleep events since 12:51: 0 |
+| 15:16 | 65 | 60 | 65 | 65 | 255 | survived 113, killed 141, timeout 1 | 0 | alive w0,w1,w2,w3; free 16862 MB; sleep events since 12:51: 0 |
+| 15:21 | 68 | 61 | 66 | 69 | 264 | survived 116, killed 147, timeout 1 | 0 | alive w0,w1,w2,w3; free 16029 MB; sleep events since 12:51: 0 |
+| 15:26 | 69 | 62 | 67 | 70 | 268 | survived 120, killed 147, timeout 1 | 0 | alive w0,w1,w2,w3; free 16421 MB; sleep events since 12:51: 0 |
+| 15:31 | 70 | 63 | 68 | 72 | 273 | survived 124, killed 148, timeout 1 | 0 | alive w0,w1,w2,w3; free 16892 MB; sleep events since 12:51: 0 |
+| 15:36 | 71 | 66 | 68 | 73 | 278 | survived 127, killed 150, timeout 1 | 0 | alive w0,w1,w2,w3; free 15792 MB; sleep events since 12:51: 0 |
+| 15:41 | 73 | 68 | 70 | 74 | 285 | survived 131, killed 153, timeout 1 | 0 | alive w0,w1,w2,w3; free 15773 MB; sleep events since 12:51: 0 |
+| 15:46 | 75 | 70 | 71 | 75 | 291 | survived 135, killed 155, timeout 1 | 0 | alive w0,w1,w2,w3; free 16194 MB; sleep events since 12:51: 0 |
+| 15:51 | 76 | 71 | 73 | 75 | 295 | survived 137, killed 157, timeout 1 | 0 | alive w0,w1,w2,w3; free 16191 MB; sleep events since 12:51: 0 |
+| 15:56 | 77 | 71 | 74 | 76 | 298 | survived 139, killed 158, timeout 1 | 0 | alive w0,w1,w2,w3; free 15454 MB; sleep events since 12:51: 0 |
+| 16:01 | 79 | 72 | 79 | 77 | 307 | survived 143, killed 163, timeout 1 | 0 | alive w0,w1,w2,w3; free 15855 MB; sleep events since 12:51: 0 |
