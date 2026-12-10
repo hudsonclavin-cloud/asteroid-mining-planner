@@ -16,6 +16,7 @@ import {
   earthSpanLabel,
   earthSpanHelp,
   findSiteById,
+  unknownSiteIdReason,
   findVehicleById,
   loadComputeContext,
   makeSiteId,
@@ -102,7 +103,7 @@ export async function runEstimateMissionCost(args: z.output<typeof estimateMissi
     return refuse(
       'estimate_mission_cost',
       'not_found',
-      `${args.siteId} is not a known siteId`,
+      unknownSiteIdReason(args.siteId),
       'choose a siteId from the dla-site-bands reference resource',
       {
         provenance: baseComputeProvenance({ includeVehicle: true, includeDeltaV: true }),

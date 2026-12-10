@@ -18,6 +18,7 @@ import {
   earthSpanLabel,
   earthSpanHelp,
   findSiteById,
+  unknownSiteIdReason,
   findVehicleById,
   jdTdbToUtcDateString,
   loadComputeContext,
@@ -105,7 +106,7 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
     return refuse(
       'explain_cell',
       'not_found',
-      `${args.siteId} is not a known siteId`,
+      unknownSiteIdReason(args.siteId),
       'choose a siteId from the dla-site-bands reference resource',
       {
         provenance: baseComputeProvenance(),

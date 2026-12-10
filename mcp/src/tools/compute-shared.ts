@@ -4,7 +4,7 @@ import {
   type HorizonsFixture
 } from '../../../src/v2/boundary/horizons.js';
 import { type Slice9NeaBody } from '../../../src/v2/boundary/slice9-nea-catalog.js';
-import { type LaunchSite, LAUNCH_SITES, classifyFeasibility } from '../../../src/v2/core/lambert/feasibility.js';
+import { type LaunchSite, LAUNCH_SITES, classifyFeasibility, dlaBandMargin } from '../../../src/v2/core/lambert/feasibility.js';
 import { interpolateBodyStateSeries } from '../../../src/v2/core/interpolators/hermite.js';
 import { propagateKeplerianStateVectors } from '../../../src/v2/core/propagators/keplerian.js';
 import { type CanonicalState } from '../../../src/v2/core/types.js';
@@ -198,6 +198,11 @@ export function findSiteById(siteId: string): LaunchSite | undefined {
 }
 
 export const SITE_ID_VALUES = LAUNCH_SITES.map((site) => makeSiteId(site)) as [string, ...string[]];
+
+/** Reason text for a siteId that names no committed site (DEC-15-8); lists the valid ids. */
+export function unknownSiteIdReason(siteId: string): string {
+  return `${siteId} is not a known siteId; valid siteIds: ${SITE_ID_VALUES.join(', ')}`;
+}
 export const VEHICLE_ID_VALUES = LAUNCH_VEHICLES.map((vehicle) => makeVehicleId(vehicle)) as [string, ...string[]];
 
 export function vehicleCurveDomain(vehicle: LaunchVehicle): { minC3: number; maxC3: number } {
@@ -282,10 +287,9 @@ export function siteVerdictRows(
   inclinationBand: ReturnType<typeof quantity>;
   marginDeg: ReturnType<typeof quantity>;
 }> {
-  const absDla = dlaDeg === null ? Number.NaN : Math.abs(dlaDeg);
   return sites.map((site) => {
     const verdict = classifyFeasibility(dlaDeg, site);
-    const activeBandDeg = verdict === 'GREEN' ? site.iMinDeg : site.dlaCeilingDeg;
+    const { activeBandDeg, marginDeg } = dlaBandMargin(dlaDeg, site);
     return {
       siteId: makeSiteId(site),
       name: site.name,
@@ -295,7 +299,7 @@ export function siteVerdictRows(
         confidence: 'derived',
         sourceIds: ['dla-feasibility']
       }),
-      marginDeg: quantity(activeBandDeg - absDla, 'deg', {
+      marginDeg: quantity(marginDeg, 'deg', {
         confidence: 'derived',
         sourceIds: ['dla-feasibility']
       })
