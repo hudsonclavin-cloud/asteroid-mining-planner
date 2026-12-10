@@ -52,3 +52,49 @@ w2 34368, w3 9292. The time-box ends about 09:24 (the runner checks it between m
 
 | time | w0 | w1 | w2 | w3 | done / 878 | outcomes | src mismatch | notes |
 |---|---|---|---|---|---|---|---|---|
+| 01:54 | 9 | 2 | 1 | 1 | 13 | killed 13 | 0 | alive w0,w1,w2,w3; sleep events since 01:15: 0 |
+
+**Interruption, about 01:55.** Claude Code stopped all four worker shells, the keep-awake (PID 37660) and the watch cycle,
+reporting that the system was critically low on memory. No worker node process survived; 16 mutants had been recorded
+(killed 15, survived 1; source mismatch 0). Each clone was left with the in-flight mutant written into its file (the kill
+skipped the runner's restore): c0 `porkchop-view.ts`, c1–c3 `paired-return-controller.ts`. Restored with
+`git checkout -- src/v2` in each clone; afterwards each shows only the marker. The in-flight mutants had no result line,
+so a resumed worker reruns them. At 01:55:33 free memory was 21.8 GB of 32 GB. The run is paused, waiting for Hudson.
+
+**Resumed 12:51 (2026-12-10).** Hudson answered the pause question at about 12:50 and chose "restart 4 workers". Keep-awake
+restarted (PID 39068). The four workers were restarted with the same arguments (new PIDs: w0 41332, w1 41012, w2 39356,
+w3 40024). They resume and skip the 16 recorded mutants. `--max-seconds 27000` counts from the restart, so the time-box
+now ends about 20:21 (daytime, not overnight). Kernel-Power events 42/506/507/107 between 01:15 and the restart: 12:49:37 507;04:37:52 506;.
+Free memory is now in each watch row.
+
+| time | w0 | w1 | w2 | w3 | done / 878 | outcomes | src mismatch | notes |
+|---|---|---|---|---|---|---|---|---|
+| 12:56 | 13 | 11 | 8 | 9 | 41 | killed 34, survived 6, timeout 1 | 0 | alive w0,w1,w2,w3; free 18755 MB; sleep events since 12:51: 0 |
+| 13:01 | 16 | 12 | 10 | 11 | 49 | killed 38, survived 10, timeout 1 | 0 | alive w0,w1,w2,w3; free 16864 MB; sleep events since 12:51: 0 |
+
+**Quarantine, 13:02–13:04 (Hudson's instruction, about 13:02).** Hudson asked that the results written while memory was short
+(while "the other training job" was running) be moved out of the results files, so that the runner redoes them.
+- The window could not be placed from this log: LOG.md records no training job, the result lines carry no wall-clock time,
+  and at 13:02 no training process was visible on the Windows side (the python processes are idle uv-launched MCP servers,
+  each under 10 MB). A WSL VM (`vmmemWSL`, PID 2788) was running; this session did not start it and did not inspect or stop it.
+  Hudson's fallback was applied: **every line written before the 12:51 restart** was quarantined, i.e. the window is the
+  first run, 01:54:02 to its interruption about 01:55 (the 01:55:33 status, taken with no worker alive, gave 12 / 2 / 1 / 1).
+- The four workers (PIDs 41332, 41012, 39356, 40024) were stopped with `taskkill /T /F` at 13:02:28 so the files could be
+  rewritten safely and the runner would re-read them; each clone was restored with `git checkout -- src/v2` (marker only after).
+  Their in-flight mutants had no result line and are rerun.
+- Moved, as the first lines of each file, to `quarantine-w<k>.ndjson` (same folder, kept):
+
+| worker | lines before | quarantined | killed | survived | kept in results |
+|---|---|---|---|---|---|
+| w0 | 16 | 12 | 11 | 1 | 4 |
+| w1 | 14 | 2 | 2 | 0 | 12 |
+| w2 | 12 | 1 | 1 | 0 | 11 |
+| w3 | 11 | 1 | 1 | 0 | 10 |
+| total | 53 | 16 | 15 | 1 | 37 |
+
+- Kept in the results files after the quarantine: 37 (killed 25, survived 11, timeout 1); 841 of 878 remain to run, including
+  the 16 quarantined ids. The workers were restarted with the same arguments (`--max-seconds 27000` again counts from this restart).
+
+| time | w0 | w1 | w2 | w3 | done / 878 | outcomes | src mismatch | notes |
+|---|---|---|---|---|---|---|---|---|
+| 13:03 | 4 | 12 | 11 | 10 | 37 | killed 25, survived 11, timeout 1 | 0 | restarted after the quarantine at 13:02:59; PIDs w0 18696, w1 7944, w2 38264, w3 41688; the time-box now ends about 20:33 |
