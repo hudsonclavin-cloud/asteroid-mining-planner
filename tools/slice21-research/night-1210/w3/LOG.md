@@ -1,0 +1,18 @@
+# W3 LOG
+- W3 started; Phase 0 passed (worktree on research/s21-night-1210 at 56b95cb, origin/main 47ba67d is ancestor, status clean, one stash entry, node v26.7.0)
+- 2026-12-10T04:21:07.659Z earth single-request done
+- earth single request 2026-01-01..2060-12-31: HTTP 200, 2,767,877 B, 12,784 rows. Starting chunked fetch (background, resumable: node fetch.mjs)
+- analyze.mjs written (parser = repo parseSamples regexes); waiting on fetch
+- 2026-12-10T04:23:37.481Z sun all years attempted
+- 2026-12-10T04:26:08.184Z mercury all years attempted
+- 2026-12-10T04:28:38.783Z venus all years attempted
+- 2026-12-10T04:31:09.277Z earth all years attempted
+- 2026-12-10T04:33:40.071Z moon all years attempted
+- 2026-12-10T04:36:10.399Z mars all years attempted
+- 2026-12-10T04:38:41.066Z jupiter all years attempted
+- 2026-12-10T04:41:11.659Z saturn all years attempted
+- 2026-12-10T04:43:42.150Z uranus all years attempted
+- 2026-12-10T04:46:08.463Z neptune all years attempted
+- 2026-12-10T04:46:08.464Z ALL CHUNKS ATTEMPTED
+- 351/351 requests ok (0 failures). Running analyze.mjs
+- analysis done; HORIZONS_2060.md, MANIFEST.md written; committing
