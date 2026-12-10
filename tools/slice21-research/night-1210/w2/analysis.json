@@ -1,0 +1,292 @@
+{
+ "neoAll": {
+  "rows": 43549,
+  "A1": 69,
+  "A2": 697,
+  "A3": 24,
+  "DT": 9,
+  "S0": 1,
+  "A1_sigma": 67,
+  "A2_sigma": 695,
+  "A3_sigma": 24,
+  "DT_sigma": 9,
+  "S0_sigma": 1,
+  "anyA": 703,
+  "anyAorDT": 703,
+  "anyCoef": 703
+ },
+ "neoAsteroids": {
+  "rows": 43340,
+  "A1": 21,
+  "A2": 635,
+  "A3": 9,
+  "DT": 0,
+  "S0": 0,
+  "A1_sigma": 21,
+  "A2_sigma": 635,
+  "A3_sigma": 9,
+  "DT_sigma": 0,
+  "S0_sigma": 0,
+  "anyA": 640,
+  "anyAorDT": 640,
+  "anyCoef": 640
+ },
+ "neoComets": {
+  "rows": 209,
+  "A1": 48,
+  "A2": 62,
+  "A3": 15,
+  "DT": 9,
+  "S0": 1,
+  "A1_sigma": 46,
+  "A2_sigma": 60,
+  "A3_sigma": 15,
+  "DT_sigma": 9,
+  "S0_sigma": 1,
+  "anyA": 63,
+  "anyAorDT": 63,
+  "anyCoef": 63
+ },
+ "cometsAll": {
+  "rows": 4095,
+  "A1": 279,
+  "A2": 360,
+  "A3": 114,
+  "DT": 45,
+  "S0": 1,
+  "A1_sigma": 276,
+  "A2_sigma": 357,
+  "A3_sigma": 113,
+  "DT_sigma": 44,
+  "S0_sigma": 1,
+  "anyA": 366,
+  "anyAorDT": 366,
+  "anyCoef": 366
+ },
+ "cometsNumbered": {
+  "rows": 610,
+  "A1": 181,
+  "A2": 258,
+  "A3": 67,
+  "DT": 30,
+  "S0": 1,
+  "A1_sigma": 179,
+  "A2_sigma": 256,
+  "A3_sigma": 66,
+  "DT_sigma": 29,
+  "S0_sigma": 1,
+  "anyA": 259,
+  "anyAorDT": 259,
+  "anyCoef": 259
+ },
+ "cometsUnnumbered": {
+  "rows": 3485,
+  "A1": 98,
+  "A2": 102,
+  "A3": 47,
+  "DT": 15,
+  "S0": 0,
+  "A1_sigma": 97,
+  "A2_sigma": 101,
+  "A3_sigma": 47,
+  "DT_sigma": 15,
+  "S0_sigma": 0,
+  "anyA": 107,
+  "anyAorDT": 107,
+  "anyCoef": 107
+ },
+ "cometsNeoFlagY": {
+  "rows": 209,
+  "A1": 48,
+  "A2": 62,
+  "A3": 15,
+  "DT": 9,
+  "S0": 1,
+  "A1_sigma": 46,
+  "A2_sigma": 60,
+  "A3_sigma": 15,
+  "DT_sigma": 9,
+  "S0_sigma": 1,
+  "anyA": 63,
+  "anyAorDT": 63,
+  "anyCoef": 63
+ },
+ "comboNeoAst": {
+  "none": 42700,
+  "A2": 618,
+  "A1+A2": 8,
+  "A2+A3": 1,
+  "A1+A2+A3": 8,
+  "A1": 5
+ },
+ "comboNeoCom": {
+  "A1+A2+S0": 1,
+  "A1+A2": 29,
+  "A1+A2+A3+DT": 7,
+  "none": 146,
+  "A1+A2+A3": 8,
+  "A2": 15,
+  "A1+A2+DT": 2,
+  "A1": 1
+ },
+ "comboAllComets": {
+  "A1+A2+S0": 1,
+  "A1+A2": 153,
+  "A1+A2+A3+DT": 38,
+  "A1+A2+DT": 7,
+  "none": 3729,
+  "A1+A2+A3": 74,
+  "A2": 85,
+  "A2+A3": 2,
+  "A1": 6
+ },
+ "catalog": {
+  "bodies": 41906,
+  "uniqueSpk": 41906,
+  "dupSpk": 0,
+  "notFoundInSbdbPull": 76,
+  "joined": 41830,
+  "withAnyCoef": 695,
+  "withA1A2orA3": 695,
+  "withDTonly": 0,
+  "comboAll": {
+   "none": 41135,
+   "A2": 626,
+   "A1+A2": 37,
+   "A2+A3": 1,
+   "A1+A2+A3": 16,
+   "A1": 5,
+   "A1+A2+S0": 1,
+   "A1+A2+A3+DT": 7,
+   "A1+A2+DT": 2
+  },
+  "perOrbitClass": {
+   "AMO": {
+    "bodies": 14484,
+    "anyCoef": 101,
+    "A1": 3,
+    "A2": 101,
+    "A3": 1,
+    "DT": 0,
+    "S0": 0
+   },
+   "APO": {
+    "bodies": 23718,
+    "anyCoef": 303,
+    "A1": 12,
+    "A2": 300,
+    "A3": 6,
+    "DT": 0,
+    "S0": 0
+   },
+   "ATE": {
+    "bodies": 3382,
+    "anyCoef": 228,
+    "A1": 5,
+    "A2": 227,
+    "A3": 2,
+    "DT": 0,
+    "S0": 0
+   },
+   "IEO": {
+    "bodies": 38,
+    "anyCoef": 0,
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "DT": 0,
+    "S0": 0
+   },
+   "HTC": {
+    "bodies": 36,
+    "anyCoef": 9,
+    "A1": 8,
+    "A2": 9,
+    "A3": 1,
+    "DT": 0,
+    "S0": 1
+   },
+   "ETC": {
+    "bodies": 6,
+    "anyCoef": 1,
+    "A1": 1,
+    "A2": 1,
+    "A3": 0,
+    "DT": 0,
+    "S0": 0
+   },
+   "JFC": {
+    "bodies": 166,
+    "anyCoef": 53,
+    "A1": 39,
+    "A2": 52,
+    "A3": 14,
+    "DT": 9,
+    "S0": 0
+   }
+  },
+  "classMismatch": 180,
+  "sampleKeys": [
+   "designation",
+   "spkId",
+   "name",
+   "class",
+   "orbitClass",
+   "isCuratedNea",
+   "neo",
+   "pha",
+   "H",
+   "G",
+   "estimatedRadiusM",
+   "anchor",
+   "elements",
+   "elementsFrame",
+   "eccentricityBand",
+   "conditionCode",
+   "dataArcDays",
+   "nObsUsed",
+   "sigmaA",
+   "sigmaE",
+   "inv014Tier",
+   "qualityRank",
+   "anchorSource",
+   "reanchorEpochTdbJd"
+  ],
+  "kindCounts": {
+   "an": 3809,
+   "au": 37813,
+   "cn": 162,
+   "cu": 46
+  },
+  "matchedOnlyInCometPull": 0
+ },
+ "neoNotInCatalog": {
+  "count": 1719,
+  "byClass": [
+   [
+    "AMO",
+    600
+   ],
+   [
+    "APO",
+    975
+   ],
+   [
+    "ATE",
+    142
+   ],
+   [
+    "IEO",
+    1
+   ],
+   [
+    "HTC",
+    1
+   ]
+  ],
+  "withCoef": 8
+ },
+ "nonNumeric": [],
+ "dupSpkInNeoPull": 0,
+ "neoCometOverlap": 209
+}

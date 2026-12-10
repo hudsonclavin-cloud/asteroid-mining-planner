@@ -1,0 +1,197 @@
+{
+  "package": "aster-mission-mcp@0.1.0",
+  "bakedProvenance": {
+    "commit": "84fefe88082d102e59867dad359d30f95cf409de",
+    "bakedAt": "2026-07-10T19:59:49.784Z",
+    "dirty": true
+  },
+  "files": {
+    "porkchopDir": [
+      "delta-v.js",
+      "grid-compute.js",
+      "launch-vehicles.js"
+    ],
+    "hasSupportBoundary": false,
+    "hasTierArtifact": false
+  },
+  "results": {
+    "estimate_FH_expendable_cape": {
+      "refusal": null,
+      "feasible": true,
+      "deliveredMassKg": 2013.9787470233337,
+      "payloadAtC3Kg": 15009.866544644718,
+      "c3": 0.0005007705639115184,
+      "site": {
+        "siteId": "cape-canaveral",
+        "verdict": "AMBER",
+        "siteFeasible": true,
+        "dla": {
+          "value": -50.88720668525958,
+          "units": "deg",
+          "frame": "ICRF/equatorial",
+          "confidence": "derived",
+          "sourceIds": [
+            "grid-compute"
+          ]
+        }
+      },
+      "assumptions": [
+        "Mission mode is one-way: no departure burn is included.",
+        "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.",
+        "No committed cost-per-kg source exists in the Slice 13 model, so costPerKg is omitted rather than invented.",
+        "Site verdict evaluated for siteId=cape-canaveral."
+      ],
+      "validity_envelope": "Departure dates limited to 2025-12-31 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+      "keys": [
+        "feasible",
+        "bodyId",
+        "designation",
+        "vehicleId",
+        "departureDate",
+        "tofDays",
+        "M",
+        "c3",
+        "payloadAtC3",
+        "publishedC3Domain",
+        "dvBudget",
+        "deliveredMass",
+        "site"
+      ]
+    },
+    "estimate_FH_expendable_nosite": {
+      "refusal": null,
+      "feasible": true,
+      "deliveredMassKg": 2013.9787470233337,
+      "payloadAtC3Kg": 15009.866544644718,
+      "c3": 0.0005007705639115184,
+      "site": null,
+      "assumptions": [
+        "Mission mode is one-way: no departure burn is included.",
+        "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.",
+        "No committed cost-per-kg source exists in the Slice 13 model, so costPerKg is omitted rather than invented.",
+        "No launch site selected; site-band feasibility omitted."
+      ],
+      "validity_envelope": "Departure dates limited to 2025-12-31 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+      "keys": [
+        "feasible",
+        "bodyId",
+        "designation",
+        "vehicleId",
+        "departureDate",
+        "tofDays",
+        "M",
+        "c3",
+        "payloadAtC3",
+        "publishedC3Domain",
+        "dvBudget",
+        "deliveredMass"
+      ]
+    },
+    "estimate_vulcan_vc6_vandenberg": {
+      "refusal": null,
+      "feasible": true,
+      "deliveredMassKg": 1455.8088088998038,
+      "payloadAtC3Kg": 10849.913867463007,
+      "c3": 0.0005007705639115184,
+      "site": {
+        "siteId": "vandenberg-sfb",
+        "verdict": "GREEN",
+        "siteFeasible": true,
+        "dla": {
+          "value": -50.88720668525958,
+          "units": "deg",
+          "frame": "ICRF/equatorial",
+          "confidence": "derived",
+          "sourceIds": [
+            "grid-compute"
+          ]
+        }
+      },
+      "assumptions": [
+        "Mission mode is one-way: no departure burn is included.",
+        "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.",
+        "No committed cost-per-kg source exists in the Slice 13 model, so costPerKg is omitted rather than invented.",
+        "Site verdict evaluated for siteId=vandenberg-sfb."
+      ],
+      "validity_envelope": "Departure dates limited to 2025-12-31 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+      "keys": [
+        "feasible",
+        "bodyId",
+        "designation",
+        "vehicleId",
+        "departureDate",
+        "tofDays",
+        "M",
+        "c3",
+        "payloadAtC3",
+        "publishedC3Domain",
+        "dvBudget",
+        "deliveredMass",
+        "site"
+      ]
+    },
+    "explain_cell": {
+      "refusal": null,
+      "feasible": true,
+      "deliveredMassKg": null,
+      "payloadAtC3Kg": null,
+      "c3": null,
+      "site": null,
+      "assumptions": [
+        "Selected Lambert branch is the lowest departure C3 among converged branches for the requested M.",
+        "Site verdict evaluated for siteId=cape-canaveral.",
+        "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined."
+      ],
+      "validity_envelope": "Departure dates limited to 2025-12-31 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+      "keys": [
+        "feasible",
+        "bodyId",
+        "designation",
+        "departureDate",
+        "tofDays",
+        "M",
+        "stages"
+      ]
+    },
+    "dla_feasibility": {
+      "refusal": null,
+      "feasible": true,
+      "deliveredMassKg": null,
+      "payloadAtC3Kg": null,
+      "c3": null,
+      "site": null,
+      "assumptions": [
+        "DLA is computed from departure v-infinity components in the ICRF/equatorial frame.",
+        "Only siteId=cape-canaveral was evaluated.",
+        "feasible:false site rows are known-negative values, not refusals."
+      ],
+      "validity_envelope": "Departure dates limited to 2025-12-31 through 2040-12-30; site verdicts are screening-level only, not day-specific launch geometry.",
+      "keys": [
+        "feasible",
+        "bodyId",
+        "designation",
+        "departureDate",
+        "tofDays",
+        "M",
+        "dla",
+        "vInfDep",
+        "sites"
+      ]
+    },
+    "explain_cell_stages": [
+      "geometry",
+      "lambert",
+      "dla",
+      "vehicle",
+      "screening-dv-and-delivered-mass"
+    ],
+    "explain_cell_deliveredMassKg": 2013.9787470233337,
+    "explain_cell_geometry_arrivalDate": "2029-04-14",
+    "L0_2015D1_estimate": {
+      "threw": "RangeError: aM must be > 0 for elliptical Kepler propagation"
+    },
+    "L0_2015D1_dla": {
+      "threw": "RangeError: aM must be > 0 for elliptical Kepler propagation"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "requests": [
+    {
+      "url": "https://registry.npmjs.org/aster-mission-mcp/0.1.0",
+      "utc": "2026-12-10T03:54:07.458Z",
+      "status": 200,
+      "bytes": 2028,
+      "sha256": "45fb13dd0894a06ef8c4d886a49147691b434eb242e41447424b4add31a03840",
+      "sha1": "24bb348628336983f614618010d9f5296a375809"
+    },
+    {
+      "url": "https://registry.npmjs.org/aster-mission-mcp/-/aster-mission-mcp-0.1.0.tgz",
+      "utc": "2026-12-10T03:54:08.845Z",
+      "status": 200,
+      "bytes": 18130578,
+      "sha256": "7cb75ca59be9870fe7c62ff310c85d0a6071b3480ed6d8e9acc9c0b9a0c12d2c",
+      "sha1": "c912f2bf1b02a237d2a350eb6eacf73904ec6f18",
+      "storedAt": "C:\\Users\\hudso\\s21-night-store\\W1\\aster-mission-mcp-0.1.0.tgz"
+    }
+  ],
+  "metadata": {
+    "name": "aster-mission-mcp",
+    "version": "0.1.0",
+    "dist": {
+      "shasum": "c912f2bf1b02a237d2a350eb6eacf73904ec6f18",
+      "tarball": "https://registry.npmjs.org/aster-mission-mcp/-/aster-mission-mcp-0.1.0.tgz",
+      "fileCount": 67,
+      "integrity": "sha512-H3w2vim+k2BdysTbhQm3I/n16FBcS3eYeqArFt1+xeq8Gd/JjvKmNA5ff7n72vkfbVFnIGhbLVY6J+vvpQoe7A==",
+      "signatures": [
+        {
+          "sig": "MEYCIQD9cZQ7ksYYkoebPVzOWUQjCfIilSGkStcULAGuXLfHWwIhAJDI7d7m8hoef0+670qUnfX3LYctLph/o3q0Ct+K7RTW",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 97196500
+    },
+    "gitHead": "c6438df8f5f0770d5d415f1559633663effab533"
+  }
+}

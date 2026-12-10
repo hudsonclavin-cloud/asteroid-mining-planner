@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-10T03:52:51.790Z",
+  "node": "v26.7.0",
+  "body": "asteroid-99942",
+  "boundaryJd": 2462026.674559462,
+  "boundaryLabel": "2028-09-12",
+  "grid": {
+    "depStartJD": 2461041.500800741,
+    "depEndJD": 2466154.500800741,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nDep": 200,
+    "nTof": 100
+  },
+  "targets": [
+    {
+      "i": 2208,
+      "depIndex": 22,
+      "tofIndex": 8,
+      "dep": "2027-07-20",
+      "tofDays": 315.3282828282828,
+      "arrival": "2028-05-30",
+      "c3": 5.075464654665061,
+      "label": "control: arrives before the boundary, C3 5..20"
+    },
+    {
+      "i": 14601,
+      "depIndex": 146,
+      "tofIndex": 1,
+      "dep": "2036-04-09",
+      "tofDays": 199.10353535353536,
+      "arrival": "2036-10-25",
+      "c3": 5.0575521144615445,
+      "label": "after the boundary, C3 5..20"
+    },
+    {
+      "i": 6205,
+      "depIndex": 62,
+      "tofIndex": 5,
+      "dep": "2030-05-12",
+      "tofDays": 265.5176767676768,
+      "arrival": "2031-02-02",
+      "c3": 20.040236962300064,
+      "label": "after the boundary, C3 20..40"
+    },
+    {
+      "i": 3704,
+      "depIndex": 37,
+      "tofIndex": 4,
+      "dep": "2028-08-08",
+      "tofDays": 248.9141414141414,
+      "arrival": "2029-04-14",
+      "c3": 0.0011748949214500095,
+      "label": "arrives April 2029 (review month), lowest C3"
+    }
+  ],
+  "pins": [
+    {
+      "target": {
+        "i": 2208,
+        "depIndex": 22,
+        "tofIndex": 8,
+        "dep": "2027-07-20",
+        "tofDays": 315.3282828282828,
+        "arrival": "2028-05-30",
+        "c3": 5.075464654665061,
+        "label": "control: arrives before the boundary, C3 5..20"
+      },
+      "pinnedCell": "Pinned cellSolver statusokDeparture2027 Jul 20Arrival2028 May 30Asteroid position propagated 2.1 years from its orbit epoch (2026 May 01)TOF315.328 dM0BranchsingleBranch index0C35.075465 km²/s² (200×100 grid · 25.7 d × 16.6 d steps)DLA-18.7°Direct· Cape CanaveralScreening estimate. Actual launch geometry may differ (see azimuth constraints).v∞ dep2.252879 km/sv∞ arr5.086185 km/s",
+      "missionCostCard": "Mission costLaunch vehicleFalcon Heavy — Expendable (KSC)Falcon Heavy — Recovery (KSC)Vulcan — VC2 (CCSFS)Vulcan — VC4 (CCSFS)Vulcan — VC6 (CCSFS)New Glenn — Standard (CCSFS)Falcon 9 FT — ASDS (CCSFS)Falcon 9 FT — RTLS (CCSFS)Mission modeOne-way rendezvousSample return2,374 kgdelivered to 99942 Apophis (2004 MN4) (99942)GREENFalcon Heavy — Expendable · One-way rendezvous · 2027-07-20 + 315 dC3 used for payload lookup: 5.08 km²/s² (pinned cell, shown to 3 significant figures)13,657 kgRendezvous burn5,086 m/sStationkeeping150 m/sDogleg penaltynone (GREEN)Margin (5% of deterministic maneuver ΔV; stationkeeping not margined)254 m/s (deterministic lines)Delivered mass2,374 kgLaunch vehicle provides injection to C3 = 5.08 km²/s² — embodied in payload-at-C3, not a spacecraft ΔV line.Margin here is 5% of rendezvous ΔV; the ",
+      "mentionsUnsupported": true,
+      "unsupportedSentence": null,
+      "costCardMentionsEncounter": false
+    },
+    {
+      "target": {
+        "i": 14601,
+        "depIndex": 146,
+        "tofIndex": 1,
+        "dep": "2036-04-09",
+        "tofDays": 199.10353535353536,
+        "arrival": "2036-10-25",
+        "c3": 5.0575521144615445,
+        "label": "after the boundary, C3 5..20"
+      },
+      "pinnedCell": "Pinned cellSolver statusokDeparture2036 Apr 09Arrival2036 Oct 25Asteroid position propagated 10.5 years from its orbit epoch (2026 May 01)TOF199.104 dM0BranchsingleBranch index0C35.057552 km²/s² (200×100 grid · 25.7 d × 16.6 d steps)DLA61.5°Dogleg req.· Cape CanaveralScreening estimate. Actual launch geometry may differ (see azimuth constraints).Arrival is at or after this object's 2028-09-12 encounter. This cell is computed from an orbit that encounter invalidates.Dogleg required — beyond direct-injection capability; not feasible at screening fidelity (no priced number: a plane change of this class consumes most vehicle payload).v∞ dep2.248900 km/sv∞ arr4.009051 km/s",
+      "missionCostCard": "Mission costLaunch vehicleFalcon Heavy — Expendable (KSC)Falcon Heavy — Recovery (KSC)Vulcan — VC2 (CCSFS)Vulcan — VC4 (CCSFS)Vulcan — VC6 (CCSFS)New Glenn — Standard (CCSFS)Falcon 9 FT — ASDS (CCSFS)Falcon 9 FT — RTLS (CCSFS)Mission modeOne-way rendezvousSample returnNot feasible at screening fidelityDLA 61.5° exceeds Cape Canaveral's direct-injection capability; a plane change of this class consumes most of the vehicle's payload (IXPE-class), so no delivered-mass number is honest at screening fidelity.Falcon Heavy — Expendable · One-way rendezvous · 2036-04-09 + 199 dC3 used for payload lookup: 5.06 km²/s² (pinned cell, shown to 3 significant figures)13,662 kgVehicle payload at this C3, before any dogleg or launch-site penalty. Not a delivered-mass estimate.Rendezvous burn4,009 m/sStationkeeping150 m/sDogleg penaltyexceeds site capabilityMargin (5% of deterministic maneuver ΔV; stationkeeping not margined)200 m/s (deterministic lines)Delivered mass—Launch vehicle provides injection to C3 = 5.06 km²/s² — embodied in payload-at-C3, not a spacecraft ΔV line.Margin here is 5% of rendezvous ΔV; the ",
+      "mentionsUnsupported": true,
+      "unsupportedSentence": "Arrival is at or after this object's 2028-09-12 encounter. This cell is computed from an orbit that encounter invalidates.",
+      "costCardMentionsEncounter": false
+    },
+    {
+      "target": {
+        "i": 6205,
+        "depIndex": 62,
+        "tofIndex": 5,
+        "dep": "2030-05-12",
+        "tofDays": 265.5176767676768,
+        "arrival": "2031-02-02",
+        "c3": 20.040236962300064,
+        "label": "after the boundary, C3 20..40"
+      },
+      "pinnedCell": "Pinned cellSolver statusokDeparture2030 May 12Arrival2031 Feb 02Asteroid position propagated 4.8 years from its orbit epoch (2026 May 01)TOF265.518 dM0BranchsingleBranch index0C320.040237 km²/s² (200×100 grid · 25.7 d × 16.6 d steps)DLA-15.6°Direct· Cape CanaveralScreening estimate. Actual launch geometry may differ (see azimuth constraints).Arrival is at or after this object's 2028-09-12 encounter. This cell is computed from an orbit that encounter invalidates.v∞ dep4.476632 km/sv∞ arr11.102842 km/s",
+      "missionCostCard": "Mission costLaunch vehicleFalcon Heavy — Expendable (KSC)Falcon Heavy — Recovery (KSC)Vulcan — VC2 (CCSFS)Vulcan — VC4 (CCSFS)Vulcan — VC6 (CCSFS)New Glenn — Standard (CCSFS)Falcon 9 FT — ASDS (CCSFS)Falcon 9 FT — RTLS (CCSFS)Mission modeOne-way rendezvousSample return235 kgdelivered to 99942 Apophis (2004 MN4) (99942)GREENFalcon Heavy — Expendable · One-way rendezvous · 2030-05-12 + 266 dC3 used for payload lookup: 20.0 km²/s² (pinned cell, shown to 3 significant figures)10,107 kgRendezvous burn11,103 m/sStationkeeping150 m/sDogleg penaltynone (GREEN)Margin (5% of deterministic maneuver ΔV; stationkeeping not margined)555 m/s (deterministic lines)Delivered mass235 kgLaunch vehicle provides injection to C3 = 20.0 km²/s² — embodied in payload-at-C3, not a spacecraft ΔV line.Margin here is 5% of rendezvous ΔV; the ",
+      "mentionsUnsupported": true,
+      "unsupportedSentence": "Arrival is at or after this object's 2028-09-12 encounter. This cell is computed from an orbit that encounter invalidates.",
+      "costCardMentionsEncounter": false
+    },
+    {
+      "target": {
+        "i": 3704,
+        "depIndex": 37,
+        "tofIndex": 4,
+        "dep": "2028-08-08",
+        "tofDays": 248.9141414141414,
+        "arrival": "2029-04-14",
+        "c3": 0.0011748949214500095,
+        "label": "arrives April 2029 (review month), lowest C3"
+      },
+      "pinnedCell": "Pinned cellSolver statusokDeparture2028 Aug 08Arrival2029 Apr 14Asteroid position propagated 3.0 years from its orbit epoch (2026 May 01)TOF248.914 dM0BranchsingleBranch index0C30.001175 km²/s² (200×100 grid · 25.7 d × 16.6 d steps)near-zero C3DLA-38.4°Raised inclination· Cape CanaveralScreening estimate. Actual launch geometry may differ (see azimuth constraints).Arrival is at or after this object's 2028-09-12 encounter. This cell is computed from an orbit that encounter invalidates.Advisory: Raised-inclination injection — plane-matching is absorbed by launch geometry: zero added ΔV in this model (below screening error bars); a payload penalty for this launch site and vehicle still applies.v∞ dep0.034277 km/sv∞ arr5.865760 km/s",
+      "missionCostCard": "Mission costLaunch vehicleFalcon Heavy — Expendable (KSC)Falcon Heavy — Recovery (KSC)Vulcan — VC2 (CCSFS)Vulcan — VC4 (CCSFS)Vulcan — VC6 (CCSFS)New Glenn — Standard (CCSFS)Falcon 9 FT — ASDS (CCSFS)Falcon 9 FT — RTLS (CCSFS)Mission modeOne-way rendezvousSample return2,010 kgdelivered to 99942 Apophis (2004 MN4) (99942)AMBERDelivered mass excludes the launch-site payload penalty for this DLA band; Aster does not model that penalty.Falcon Heavy — Expendable · One-way rendezvous · 2028-08-08 + 249 dC3 used for payload lookup: 0.00117 km²/s² (pinned cell, shown to 3 significant figures)near-zero C315,010 kgC3 is near zero here: the payload and delivered mass are mathematically valid but operationally meaningless.near-zero C3Rendezvous burn5,866 m/sStationkeeping150 m/sDogleg penalty0 m/s ΔV (plane-matching absorbed by launch geometry — AMBER); the launch-site payload penalty is not modelledMargin (5% of deterministic maneuver ΔV; stationkeeping not margined)293 m/s (deterministic lines)Delivered mass2,010 kgLaunch vehicle provides injection to C3 = 0.00117 km²/s² — embodied in payload-at-C3, not a spacecraft ΔV line.Margin here is 5% of rendezvous ΔV; the ",
+      "mentionsUnsupported": true,
+      "unsupportedSentence": "Arrival is at or after this object's 2028-09-12 encounter. This cell is computed from an orbit that encounter invalidates.",
+      "costCardMentionsEncounter": false
+    }
+  ],
+  "preClickText": "Porkchop Analysis99942 Apophis (2004 MN4) (99942)Fidelity tier L1Screening for this object is supported through 2028-09-12. A close approach to Earth on that date changes its orbit by an estimated 2.6 m/s. Arrivals at or after it are computed from an orbit the encounter invalidates. The largest perturbation in the window is a close approach to Earth on 2029-04-13, changing its orbit by an estimated 2,776 m/s.Tier L1 is assigned when the encounter's estimated deflection, carried to the end of the screening window, adds at least 10^6 km of drift. 10^6 km is the drift at which the optimal transfer window was measured to move (3 of 15 tested cells); at 10^5 km, none moved. The number of objects above this threshold depends on the close-approach data snapshot and is not fixed.About this tool → · Replay tour →Compare: 2020 FK3 →Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) and M=1 (one revolution). "
+}

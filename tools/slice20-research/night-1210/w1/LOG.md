@@ -1,0 +1,12 @@
+# W1 LOG
+
+- 2026-12-10T03:43:02Z Phase 0 passed (origin/main 47ba67d, worktree ..\aster-night-1210, branch research/s21-night-1210, node v26.7.0, stash 1 entry). Read launch-vehicles.ts, support-boundary.ts, feasibility.ts, mcp estimate-mission-cost/explain-cell/dla-feasibility/compute-shared, porkchop main.ts :440-900.
+- 2026-12-10T03:43:13Z read compare-data.ts, mcp porkchop-scan; next compare/main.ts, grid-compute status, return-grid-export, porkchop-view, tests, then reproduction.
+- 2026-12-10T03:43:33Z read compare/main.ts (vehicle fixed LAUNCH_VEHICLES[0] at :1429), porkchop main.ts cost card :495-542,:856-1035, porkchop-view.ts unsupported messages :1430,:1531,:1607. Next: tier artifact + 99942 boundary, grid-compute status, return export, tests, then reproduction scripts.
+- 2026-12-10T03:43:54Z read return-grid-export.ts (no mass/vehicle; has supportBoundary, status, departureAfterSupport), tier artifact (99942: L1, boundary jd 2462026.674559462 = 2028-Sep-12 04:11; max-drift 2029-Apr-13). Next: tests inventory, reproductions (main path + MCP), npm pack 0.1.0.
+- 2026-12-10T03:45:29Z npm ci root+mcp done (worktree), mcp built; scratch compile of support-boundary/compare-data in scratchpad/w1build; find-cell.mjs run: Apophis M0 cells arriving 2029-04 exist (lowest C3 0.0005 at dep 2028-08-12 tof 245.4614914425; near-zero C3). Next: repro.mjs.
+- 2026-12-10T03:47:13Z repro.mjs ran OK -> repro-output.json (39 KB). Next: analyse, npm pack 0.1.0 (step 4), site/vehicle table, strings, write RECON.md.
+- 2026-12-10T03:50:47Z npm pack 0.1.0 done (sha256 7CB75CA5..., sha1 matches registry), pkg-repro run: published pkg returns 2013.98 kg feasible:true for same cell. Next: strings inventory, wait for repro rerun, write RECON.md + MANIFEST.
+- 2026-12-10T03:51:38Z attempting full-page harness (copy of tests/v2-dla-render.test.mjs fake DOM) for exact planner path on Apophis; repro.mjs rerun still in background (task bft10ppeo).
+- 2026-12-10T03:53:33Z page-harness.mjs ran: REAL page for 99942 pins after-boundary cells; mass card shows 2,010 kg (AMBER) for 2029-04-14 arrival; pinned panel shows unsupported sentence but card is silent. Output page-harness-output.json. repro.mjs rerun (bft10ppeo) still pending/stale.
+- 2026-12-10T03:58:20Z RECON.md + MANIFEST.md written; next: file hygiene check (LF/no BOM, sizes), .dispatch-scope, stage, commit, restore .dispatch-scope.

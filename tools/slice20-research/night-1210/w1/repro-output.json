@@ -1,0 +1,1987 @@
+{
+  "generatedAt": "2026-12-10T03:54:55.466Z",
+  "node": "v26.7.0",
+  "cases": [
+    {
+      "label": "A1 lowest-C3 April-2029 cell (near-zero C3: Apophis is at Earth)",
+      "designation": "99942",
+      "depUtc": "2028-08-12",
+      "tofDays": 245.46149144254278,
+      "M": 0,
+      "vehicleId": "falcon-heavy-expendable",
+      "siteId": "cape-canaveral",
+      "solverStatus": "ok",
+      "tier": {
+        "tier": "L1",
+        "subReason": "materially-degraded-delta-v",
+        "encounter": {
+          "jd": 2462026.674559462,
+          "cd": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "dvKmS": 0.002631035645276928
+        }
+      },
+      "supportBoundary": {
+        "encounterJd": 2462026.674559462,
+        "encounterDateLabel": "2028-09-12",
+        "encounterBody": "Earth"
+      },
+      "arrivalUtc": "2029-04-14",
+      "arrivalJd": 2462240.9622921837,
+      "arrivalAtOrAfterBoundary": true,
+      "readout": {
+        "c3": 0.0005007705639115184,
+        "vInfArr": 5.860218875877036,
+        "vInfDep": 0.022377903474443676,
+        "dlaDeg": -50.88720668525958
+      },
+      "massCardMirror": {
+        "oneWay": {
+          "c3": 0.0005007705639115184,
+          "rendezvousMps": 5860.218875877036,
+          "marginMps": 293.0109437938518,
+          "payloadKg": 15009.866544644718,
+          "deliveredKg": 2013.9787470233337
+        },
+        "sampleReturn": {
+          "c3": 0.0005007705639115184,
+          "rendezvousMps": 5860.218875877036,
+          "marginMps": 586.0218875877036,
+          "payloadKg": 15009.866544644718,
+          "deliveredKg": 283.46005257008756
+        },
+        "bandAtCape": "AMBER",
+        "bandAtVandenberg": "GREEN"
+      },
+      "mcp": {
+        "estimate_mission_cost": {
+          "refusal": null,
+          "confidence": "assumed",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Mission mode is one-way: no departure burn is included.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.",
+            "No committed cost-per-kg source exists in the Slice 13 model, so costPerKg is omitted rather than invented.",
+            "Site verdict evaluated for siteId=cape-canaveral."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "vehicleId": "falcon-heavy-expendable",
+            "departureDate": "2028-08-12",
+            "tofDays": {
+              "value": 245.46149144254278,
+              "units": "days"
+            },
+            "M": 0,
+            "c3": {
+              "value": 0.0005007705639115184,
+              "units": "km^2/s^2"
+            },
+            "nearZeroC3": {
+              "degenerate": true,
+              "thresholdKm2S2": 0.1
+            },
+            "payloadAtC3": {
+              "value": 15009.866544644718,
+              "units": "kg"
+            },
+            "publishedC3Domain": {
+              "min": {
+                "value": 0,
+                "units": "km^2/s^2"
+              },
+              "max": {
+                "value": 55,
+                "units": "km^2/s^2"
+              }
+            },
+            "dvBudget": {
+              "missionMode": "one-way",
+              "rendezvous": {
+                "value": 5860.218875877036,
+                "units": "m/s"
+              },
+              "stationkeeping": {
+                "value": 150,
+                "units": "m/s"
+              },
+              "margin": {
+                "value": 293.0109437938518,
+                "units": "m/s"
+              }
+            },
+            "deliveredMass": {
+              "value": 2013.9787470233337,
+              "units": "kg"
+            },
+            "site": {
+              "siteId": "cape-canaveral",
+              "verdict": "AMBER",
+              "siteFeasible": true,
+              "dla": {
+                "value": -50.88720668525958,
+                "units": "deg"
+              }
+            }
+          }
+        },
+        "explain_cell": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Selected Lambert branch is the lowest departure C3 among converged branches for the requested M.",
+            "Site verdict evaluated for siteId=cape-canaveral.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2028-08-12",
+            "tofDays": {
+              "value": 245.46149144254278,
+              "units": "days"
+            },
+            "M": 0,
+            "stages": [
+              {
+                "stage": "geometry",
+                "departureDate": "2028-08-12",
+                "arrivalDate": "2029-04-14",
+                "earthDepartureState": {
+                  "position": {
+                    "x": {
+                      "value": 115133043.85677919,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": -90473693.47896387,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": -39219317.587002024,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": 18.898640525766478,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": 20.648491200163924,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": 8.950734604424913,
+                      "units": "km/s"
+                    }
+                  }
+                },
+                "targetArrivalState": {
+                  "position": {
+                    "x": {
+                      "value": -136552982.21708024,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": -56702101.1469376,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": -24509502.49428118,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": 15.970522746185646,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": -22.19415285628883,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": -7.8446292727012725,
+                      "units": "km/s"
+                    }
+                  }
+                }
+              },
+              {
+                "stage": "lambert",
+                "selectedBranch": "single",
+                "selectedBranchReason": "lowest departure C3 among converged branches",
+                "M": 0,
+                "c3": {
+                  "value": 0.0005007705639115184,
+                  "units": "km^2/s^2"
+                },
+                "nearZeroC3": {
+                  "degenerate": true,
+                  "thresholdKm2S2": 0.1
+                },
+                "vInfDep": {
+                  "value": 0.022377903474443676,
+                  "units": "km/s"
+                },
+                "vInfArr": {
+                  "value": 5.860218875877036,
+                  "units": "km/s"
+                }
+              },
+              {
+                "stage": "dla",
+                "frame": "ICRF/equatorial",
+                "vInfComponents": {
+                  "x": {
+                    "value": 0.013068063014873843,
+                    "units": "km/s"
+                  },
+                  "y": {
+                    "value": -0.005340193474701493,
+                    "units": "km/s"
+                  },
+                  "z": {
+                    "value": -0.017363139883199707,
+                    "units": "km/s"
+                  }
+                },
+                "dla": {
+                  "value": -50.88720668525958,
+                  "units": "deg"
+                },
+                "site": {
+                  "siteId": "cape-canaveral",
+                  "name": "Cape Canaveral",
+                  "verdict": "AMBER",
+                  "iMinDeg": {
+                    "value": 28.5,
+                    "units": "deg"
+                  },
+                  "dlaCeilingDeg": {
+                    "value": 57,
+                    "units": "deg"
+                  }
+                }
+              },
+              {
+                "stage": "vehicle",
+                "vehicleId": "falcon-heavy-expendable",
+                "vehicle": {
+                  "name": "Falcon Heavy",
+                  "config": "Expendable",
+                  "site": "KSC",
+                  "asOf": "2024-02-29"
+                },
+                "publishedC3Domain": {
+                  "min": {
+                    "value": 0,
+                    "units": "km^2/s^2"
+                  },
+                  "max": {
+                    "value": 55,
+                    "units": "km^2/s^2"
+                  }
+                },
+                "payloadAtC3": {
+                  "value": 15009.866544644718,
+                  "units": "kg"
+                }
+              },
+              {
+                "stage": "screening-dv-and-delivered-mass",
+                "missionMode": "one-way",
+                "budget": {
+                  "rendezvous": {
+                    "value": 5860.218875877036,
+                    "units": "m/s"
+                  },
+                  "stationkeeping": {
+                    "value": 150,
+                    "units": "m/s"
+                  },
+                  "margin": {
+                    "value": 293.0109437938518,
+                    "units": "m/s"
+                  }
+                },
+                "deliveredMass": {
+                  "value": 2013.9787470233337,
+                  "units": "kg"
+                }
+              }
+            ]
+          }
+        },
+        "dla_feasibility": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; site verdicts are screening-level only, not day-specific launch geometry.",
+          "assumptions": [
+            "DLA is computed from departure v-infinity components in the ICRF/equatorial frame.",
+            "Only siteId=cape-canaveral was evaluated.",
+            "feasible:false site rows are known-negative values, not refusals."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2028-08-12",
+            "tofDays": {
+              "value": 245.46149144254278,
+              "units": "days"
+            },
+            "M": 0,
+            "dla": {
+              "value": -50.88720668525958,
+              "units": "deg"
+            },
+            "vInfDep": {
+              "value": 0.022377903474443676,
+              "units": "km/s"
+            },
+            "sites": [
+              {
+                "siteId": "cape-canaveral",
+                "name": "Cape Canaveral",
+                "verdict": "AMBER",
+                "feasible": true,
+                "inclinationBand": {
+                  "value": 57,
+                  "units": "deg"
+                },
+                "marginDeg": {
+                  "value": 6.112793314740422,
+                  "units": "deg"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "A2 same arrival month, other vehicle: Vulcan VC6, site Vandenberg (vehicle site = CCSFS)",
+      "designation": "99942",
+      "depUtc": "2028-08-12",
+      "tofDays": 245.46149144254278,
+      "M": 0,
+      "vehicleId": "vulcan-vc6",
+      "siteId": "vandenberg-sfb",
+      "solverStatus": "ok",
+      "tier": {
+        "tier": "L1",
+        "subReason": "materially-degraded-delta-v",
+        "encounter": {
+          "jd": 2462026.674559462,
+          "cd": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "dvKmS": 0.002631035645276928
+        }
+      },
+      "supportBoundary": {
+        "encounterJd": 2462026.674559462,
+        "encounterDateLabel": "2028-09-12",
+        "encounterBody": "Earth"
+      },
+      "arrivalUtc": "2029-04-14",
+      "arrivalJd": 2462240.9622921837,
+      "arrivalAtOrAfterBoundary": true,
+      "readout": {
+        "c3": 0.0005007705639115184,
+        "vInfArr": 5.860218875877036,
+        "vInfDep": 0.022377903474443676,
+        "dlaDeg": -50.88720668525958
+      },
+      "massCardMirror": {
+        "oneWay": {
+          "c3": 0.0005007705639115184,
+          "rendezvousMps": 5860.218875877036,
+          "marginMps": 293.0109437938518,
+          "payloadKg": 10849.913867463007,
+          "deliveredKg": 1455.8088088998038
+        },
+        "sampleReturn": {
+          "c3": 0.0005007705639115184,
+          "rendezvousMps": 5860.218875877036,
+          "marginMps": 586.0218875877036,
+          "payloadKg": 10849.913867463007,
+          "deliveredKg": 204.89970021414226
+        },
+        "bandAtCape": "AMBER",
+        "bandAtVandenberg": "GREEN"
+      },
+      "mcp": {
+        "estimate_mission_cost": {
+          "refusal": null,
+          "confidence": "assumed",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Mission mode is one-way: no departure burn is included.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.",
+            "No committed cost-per-kg source exists in the Slice 13 model, so costPerKg is omitted rather than invented.",
+            "Site verdict evaluated for siteId=vandenberg-sfb."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "vehicleId": "vulcan-vc6",
+            "departureDate": "2028-08-12",
+            "tofDays": {
+              "value": 245.46149144254278,
+              "units": "days"
+            },
+            "M": 0,
+            "c3": {
+              "value": 0.0005007705639115184,
+              "units": "km^2/s^2"
+            },
+            "nearZeroC3": {
+              "degenerate": true,
+              "thresholdKm2S2": 0.1
+            },
+            "payloadAtC3": {
+              "value": 10849.913867463007,
+              "units": "kg"
+            },
+            "publishedC3Domain": {
+              "min": {
+                "value": 0,
+                "units": "km^2/s^2"
+              },
+              "max": {
+                "value": 55,
+                "units": "km^2/s^2"
+              }
+            },
+            "dvBudget": {
+              "missionMode": "one-way",
+              "rendezvous": {
+                "value": 5860.218875877036,
+                "units": "m/s"
+              },
+              "stationkeeping": {
+                "value": 150,
+                "units": "m/s"
+              },
+              "margin": {
+                "value": 293.0109437938518,
+                "units": "m/s"
+              }
+            },
+            "deliveredMass": {
+              "value": 1455.8088088998038,
+              "units": "kg"
+            },
+            "site": {
+              "siteId": "vandenberg-sfb",
+              "verdict": "GREEN",
+              "siteFeasible": true,
+              "dla": {
+                "value": -50.88720668525958,
+                "units": "deg"
+              }
+            }
+          }
+        },
+        "explain_cell": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Selected Lambert branch is the lowest departure C3 among converged branches for the requested M.",
+            "Site verdict evaluated for siteId=vandenberg-sfb.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2028-08-12",
+            "tofDays": {
+              "value": 245.46149144254278,
+              "units": "days"
+            },
+            "M": 0,
+            "stages": [
+              {
+                "stage": "geometry",
+                "departureDate": "2028-08-12",
+                "arrivalDate": "2029-04-14",
+                "earthDepartureState": {
+                  "position": {
+                    "x": {
+                      "value": 115133043.85677919,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": -90473693.47896387,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": -39219317.587002024,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": 18.898640525766478,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": 20.648491200163924,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": 8.950734604424913,
+                      "units": "km/s"
+                    }
+                  }
+                },
+                "targetArrivalState": {
+                  "position": {
+                    "x": {
+                      "value": -136552982.21708024,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": -56702101.1469376,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": -24509502.49428118,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": 15.970522746185646,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": -22.19415285628883,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": -7.8446292727012725,
+                      "units": "km/s"
+                    }
+                  }
+                }
+              },
+              {
+                "stage": "lambert",
+                "selectedBranch": "single",
+                "selectedBranchReason": "lowest departure C3 among converged branches",
+                "M": 0,
+                "c3": {
+                  "value": 0.0005007705639115184,
+                  "units": "km^2/s^2"
+                },
+                "nearZeroC3": {
+                  "degenerate": true,
+                  "thresholdKm2S2": 0.1
+                },
+                "vInfDep": {
+                  "value": 0.022377903474443676,
+                  "units": "km/s"
+                },
+                "vInfArr": {
+                  "value": 5.860218875877036,
+                  "units": "km/s"
+                }
+              },
+              {
+                "stage": "dla",
+                "frame": "ICRF/equatorial",
+                "vInfComponents": {
+                  "x": {
+                    "value": 0.013068063014873843,
+                    "units": "km/s"
+                  },
+                  "y": {
+                    "value": -0.005340193474701493,
+                    "units": "km/s"
+                  },
+                  "z": {
+                    "value": -0.017363139883199707,
+                    "units": "km/s"
+                  }
+                },
+                "dla": {
+                  "value": -50.88720668525958,
+                  "units": "deg"
+                },
+                "site": {
+                  "siteId": "vandenberg-sfb",
+                  "name": "Vandenberg SFB",
+                  "verdict": "GREEN",
+                  "iMinDeg": {
+                    "value": 70,
+                    "units": "deg"
+                  },
+                  "dlaCeilingDeg": {
+                    "value": 90,
+                    "units": "deg"
+                  }
+                }
+              },
+              {
+                "stage": "vehicle",
+                "vehicleId": "vulcan-vc6",
+                "vehicle": {
+                  "name": "Vulcan",
+                  "config": "VC6",
+                  "site": "CCSFS",
+                  "asOf": "2024-02-29"
+                },
+                "publishedC3Domain": {
+                  "min": {
+                    "value": 0,
+                    "units": "km^2/s^2"
+                  },
+                  "max": {
+                    "value": 55,
+                    "units": "km^2/s^2"
+                  }
+                },
+                "payloadAtC3": {
+                  "value": 10849.913867463007,
+                  "units": "kg"
+                }
+              },
+              {
+                "stage": "screening-dv-and-delivered-mass",
+                "missionMode": "one-way",
+                "budget": {
+                  "rendezvous": {
+                    "value": 5860.218875877036,
+                    "units": "m/s"
+                  },
+                  "stationkeeping": {
+                    "value": 150,
+                    "units": "m/s"
+                  },
+                  "margin": {
+                    "value": 293.0109437938518,
+                    "units": "m/s"
+                  }
+                },
+                "deliveredMass": {
+                  "value": 1455.8088088998038,
+                  "units": "kg"
+                }
+              }
+            ]
+          }
+        },
+        "dla_feasibility": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; site verdicts are screening-level only, not day-specific launch geometry.",
+          "assumptions": [
+            "DLA is computed from departure v-infinity components in the ICRF/equatorial frame.",
+            "Only siteId=vandenberg-sfb was evaluated.",
+            "feasible:false site rows are known-negative values, not refusals."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2028-08-12",
+            "tofDays": {
+              "value": 245.46149144254278,
+              "units": "days"
+            },
+            "M": 0,
+            "dla": {
+              "value": -50.88720668525958,
+              "units": "deg"
+            },
+            "vInfDep": {
+              "value": 0.022377903474443676,
+              "units": "km/s"
+            },
+            "sites": [
+              {
+                "siteId": "vandenberg-sfb",
+                "name": "Vandenberg SFB",
+                "verdict": "GREEN",
+                "feasible": true,
+                "inclinationBand": {
+                  "value": 70,
+                  "units": "deg"
+                },
+                "marginDeg": {
+                  "value": 19.112793314740422,
+                  "units": "deg"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "A0 control: arrival before the 2028-09-12 boundary, C3 5..20",
+      "designation": "99942",
+      "depUtc": "2027-05-17",
+      "tofDays": 322.5,
+      "M": 0,
+      "vehicleId": "falcon-heavy-expendable",
+      "siteId": "cape-canaveral",
+      "solverStatus": "ok",
+      "tier": {
+        "tier": "L1",
+        "subReason": "materially-degraded-delta-v",
+        "encounter": {
+          "jd": 2462026.674559462,
+          "cd": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "dvKmS": 0.002631035645276928
+        }
+      },
+      "supportBoundary": {
+        "encounterJd": 2462026.674559462,
+        "encounterDateLabel": "2028-09-12",
+        "encounterBody": "Earth"
+      },
+      "arrivalUtc": "2028-04-03",
+      "arrivalJd": 2461865.000800741,
+      "arrivalAtOrAfterBoundary": false,
+      "readout": {
+        "c3": 5.005375139774867,
+        "vInfArr": 2.656635335645087,
+        "vInfDep": 2.237269572442013,
+        "dlaDeg": 41.19476141092793
+      },
+      "massCardMirror": {
+        "oneWay": {
+          "c3": 5.005375139774867,
+          "rendezvousMps": 2656.635335645087,
+          "marginMps": 132.83176678225433,
+          "payloadKg": 13676.067525249999,
+          "deliveredKg": 5359.940918925775
+        },
+        "sampleReturn": {
+          "c3": 5.005375139774867,
+          "rendezvousMps": 2656.635335645087,
+          "marginMps": 265.66353356450867,
+          "payloadKg": 13676.067525249999,
+          "deliveredKg": 2203.5235506612967
+        },
+        "bandAtCape": "AMBER",
+        "bandAtVandenberg": "GREEN"
+      },
+      "mcp": {
+        "estimate_mission_cost": {
+          "refusal": null,
+          "confidence": "assumed",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Mission mode is one-way: no departure burn is included.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.",
+            "No committed cost-per-kg source exists in the Slice 13 model, so costPerKg is omitted rather than invented.",
+            "Site verdict evaluated for siteId=cape-canaveral."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "vehicleId": "falcon-heavy-expendable",
+            "departureDate": "2027-05-17",
+            "tofDays": {
+              "value": 322.5,
+              "units": "days"
+            },
+            "M": 0,
+            "c3": {
+              "value": 5.005375139774867,
+              "units": "km^2/s^2"
+            },
+            "nearZeroC3": {
+              "degenerate": false,
+              "thresholdKm2S2": 0.1
+            },
+            "payloadAtC3": {
+              "value": 13676.067525249999,
+              "units": "kg"
+            },
+            "publishedC3Domain": {
+              "min": {
+                "value": 0,
+                "units": "km^2/s^2"
+              },
+              "max": {
+                "value": 55,
+                "units": "km^2/s^2"
+              }
+            },
+            "dvBudget": {
+              "missionMode": "one-way",
+              "rendezvous": {
+                "value": 2656.635335645087,
+                "units": "m/s"
+              },
+              "stationkeeping": {
+                "value": 150,
+                "units": "m/s"
+              },
+              "margin": {
+                "value": 132.83176678225433,
+                "units": "m/s"
+              }
+            },
+            "deliveredMass": {
+              "value": 5359.940918925775,
+              "units": "kg"
+            },
+            "site": {
+              "siteId": "cape-canaveral",
+              "verdict": "AMBER",
+              "siteFeasible": true,
+              "dla": {
+                "value": 41.19476141092793,
+                "units": "deg"
+              }
+            }
+          }
+        },
+        "explain_cell": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Selected Lambert branch is the lowest departure C3 among converged branches for the requested M.",
+            "Site verdict evaluated for siteId=cape-canaveral.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2027-05-17",
+            "tofDays": {
+              "value": 322.5,
+              "units": "days"
+            },
+            "M": 0,
+            "stages": [
+              {
+                "stage": "geometry",
+                "departureDate": "2027-05-17",
+                "arrivalDate": "2028-04-03",
+                "earthDepartureState": {
+                  "position": {
+                    "x": {
+                      "value": -85638904.916123,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": -114396968.612416,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": -49587663.828071035,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": 24.066669939255153,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": -15.566394185270063,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": -6.747181708046532,
+                      "units": "km/s"
+                    }
+                  }
+                },
+                "targetArrivalState": {
+                  "position": {
+                    "x": {
+                      "value": -154516474.98404074,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": 51970635.13841673,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": 15418831.183805779,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": -7.463532040366572,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": -22.964253205260956,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": -8.721129240304123,
+                      "units": "km/s"
+                    }
+                  }
+                }
+              },
+              {
+                "stage": "lambert",
+                "selectedBranch": "single",
+                "selectedBranchReason": "lowest departure C3 among converged branches",
+                "M": 0,
+                "c3": {
+                  "value": 5.005375139774867,
+                  "units": "km^2/s^2"
+                },
+                "nearZeroC3": {
+                  "degenerate": false,
+                  "thresholdKm2S2": 0.1
+                },
+                "vInfDep": {
+                  "value": 2.237269572442013,
+                  "units": "km/s"
+                },
+                "vInfArr": {
+                  "value": 2.656635335645087,
+                  "units": "km/s"
+                }
+              },
+              {
+                "stage": "dla",
+                "frame": "ICRF/equatorial",
+                "vInfComponents": {
+                  "x": {
+                    "value": 1.665418029872523,
+                    "units": "km/s"
+                  },
+                  "y": {
+                    "value": 0.24600893985870087,
+                    "units": "km/s"
+                  },
+                  "z": {
+                    "value": 1.4735119704501862,
+                    "units": "km/s"
+                  }
+                },
+                "dla": {
+                  "value": 41.19476141092793,
+                  "units": "deg"
+                },
+                "site": {
+                  "siteId": "cape-canaveral",
+                  "name": "Cape Canaveral",
+                  "verdict": "AMBER",
+                  "iMinDeg": {
+                    "value": 28.5,
+                    "units": "deg"
+                  },
+                  "dlaCeilingDeg": {
+                    "value": 57,
+                    "units": "deg"
+                  }
+                }
+              },
+              {
+                "stage": "vehicle",
+                "vehicleId": "falcon-heavy-expendable",
+                "vehicle": {
+                  "name": "Falcon Heavy",
+                  "config": "Expendable",
+                  "site": "KSC",
+                  "asOf": "2024-02-29"
+                },
+                "publishedC3Domain": {
+                  "min": {
+                    "value": 0,
+                    "units": "km^2/s^2"
+                  },
+                  "max": {
+                    "value": 55,
+                    "units": "km^2/s^2"
+                  }
+                },
+                "payloadAtC3": {
+                  "value": 13676.067525249999,
+                  "units": "kg"
+                }
+              },
+              {
+                "stage": "screening-dv-and-delivered-mass",
+                "missionMode": "one-way",
+                "budget": {
+                  "rendezvous": {
+                    "value": 2656.635335645087,
+                    "units": "m/s"
+                  },
+                  "stationkeeping": {
+                    "value": 150,
+                    "units": "m/s"
+                  },
+                  "margin": {
+                    "value": 132.83176678225433,
+                    "units": "m/s"
+                  }
+                },
+                "deliveredMass": {
+                  "value": 5359.940918925775,
+                  "units": "kg"
+                }
+              }
+            ]
+          }
+        },
+        "dla_feasibility": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; site verdicts are screening-level only, not day-specific launch geometry.",
+          "assumptions": [
+            "DLA is computed from departure v-infinity components in the ICRF/equatorial frame.",
+            "Only siteId=cape-canaveral was evaluated.",
+            "feasible:false site rows are known-negative values, not refusals."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2027-05-17",
+            "tofDays": {
+              "value": 322.5,
+              "units": "days"
+            },
+            "M": 0,
+            "dla": {
+              "value": 41.19476141092793,
+              "units": "deg"
+            },
+            "vInfDep": {
+              "value": 2.237269572442013,
+              "units": "km/s"
+            },
+            "sites": [
+              {
+                "siteId": "cape-canaveral",
+                "name": "Cape Canaveral",
+                "verdict": "AMBER",
+                "feasible": true,
+                "inclinationBand": {
+                  "value": 57,
+                  "units": "deg"
+                },
+                "marginDeg": {
+                  "value": 15.805238589072069,
+                  "units": "deg"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "B non-degenerate April-2029 arrival (C3 5..20)",
+      "designation": "99942",
+      "depUtc": "2028-06-04",
+      "tofDays": 327.5,
+      "M": 0,
+      "vehicleId": "falcon-heavy-expendable",
+      "siteId": "cape-canaveral",
+      "solverStatus": "ok",
+      "tier": {
+        "tier": "L1",
+        "subReason": "materially-degraded-delta-v",
+        "encounter": {
+          "jd": 2462026.674559462,
+          "cd": "2028-Sep-12 04:11",
+          "body": "Earth",
+          "dvKmS": 0.002631035645276928
+        }
+      },
+      "supportBoundary": {
+        "encounterJd": 2462026.674559462,
+        "encounterDateLabel": "2028-09-12",
+        "encounterBody": "Earth"
+      },
+      "arrivalUtc": "2029-04-27",
+      "arrivalJd": 2462254.000800741,
+      "arrivalAtOrAfterBoundary": true,
+      "readout": {
+        "c3": 5.1366157796094,
+        "vInfArr": 8.349993797197644,
+        "vInfDep": 2.2664103290466624,
+        "dlaDeg": -38.134363855907175
+      },
+      "massCardMirror": {
+        "oneWay": {
+          "c3": 5.1366157796094,
+          "rendezvousMps": 8349.993797197645,
+          "marginMps": 417.49968985988227,
+          "payloadKg": 13641.091894734094,
+          "deliveredKg": 795.6678016817187
+        },
+        "sampleReturn": {
+          "c3": 5.1366157796094,
+          "rendezvousMps": 8349.993797197645,
+          "marginMps": 834.9993797197645,
+          "payloadKg": 13641.091894734094,
+          "deliveredKg": 48.682554723705294
+        },
+        "bandAtCape": "AMBER",
+        "bandAtVandenberg": "GREEN"
+      },
+      "mcp": {
+        "estimate_mission_cost": {
+          "refusal": null,
+          "confidence": "assumed",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Mission mode is one-way: no departure burn is included.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.",
+            "No committed cost-per-kg source exists in the Slice 13 model, so costPerKg is omitted rather than invented.",
+            "Site verdict evaluated for siteId=cape-canaveral."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "vehicleId": "falcon-heavy-expendable",
+            "departureDate": "2028-06-04",
+            "tofDays": {
+              "value": 327.5,
+              "units": "days"
+            },
+            "M": 0,
+            "c3": {
+              "value": 5.1366157796094,
+              "units": "km^2/s^2"
+            },
+            "nearZeroC3": {
+              "degenerate": false,
+              "thresholdKm2S2": 0.1
+            },
+            "payloadAtC3": {
+              "value": 13641.091894734094,
+              "units": "kg"
+            },
+            "publishedC3Domain": {
+              "min": {
+                "value": 0,
+                "units": "km^2/s^2"
+              },
+              "max": {
+                "value": 55,
+                "units": "km^2/s^2"
+              }
+            },
+            "dvBudget": {
+              "missionMode": "one-way",
+              "rendezvous": {
+                "value": 8349.993797197645,
+                "units": "m/s"
+              },
+              "stationkeeping": {
+                "value": 150,
+                "units": "m/s"
+              },
+              "margin": {
+                "value": 417.49968985988227,
+                "units": "m/s"
+              }
+            },
+            "deliveredMass": {
+              "value": 795.6678016817187,
+              "units": "kg"
+            },
+            "site": {
+              "siteId": "cape-canaveral",
+              "verdict": "AMBER",
+              "siteFeasible": true,
+              "dla": {
+                "value": -38.134363855907175,
+                "units": "deg"
+              }
+            }
+          }
+        },
+        "explain_cell": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; vehicle stage refuses beyond each published C3 curve domain.",
+          "assumptions": [
+            "Selected Lambert branch is the lowest departure C3 among converged branches for the requested M.",
+            "Site verdict evaluated for siteId=cape-canaveral.",
+            "Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2028-06-04",
+            "tofDays": {
+              "value": 327.5,
+              "units": "days"
+            },
+            "M": 0,
+            "stages": [
+              {
+                "stage": "geometry",
+                "departureDate": "2028-06-04",
+                "arrivalDate": "2029-04-27",
+                "earthDepartureState": {
+                  "position": {
+                    "x": {
+                      "value": -43059243.243096754,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": -133520836.66935499,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": -57877288.297236346,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": 28.072668508917577,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": -7.847313385728111,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": -3.4019368753158497,
+                      "units": "km/s"
+                    }
+                  }
+                },
+                "targetArrivalState": {
+                  "position": {
+                    "x": {
+                      "value": -115185419.81393927,
+                      "units": "km"
+                    },
+                    "y": {
+                      "value": -80016161.370228,
+                      "units": "km"
+                    },
+                    "z": {
+                      "value": -32634308.770471316,
+                      "units": "km"
+                    }
+                  },
+                  "velocity": {
+                    "x": {
+                      "value": 21.91577810016521,
+                      "units": "km/s"
+                    },
+                    "y": {
+                      "value": -18.9487829530886,
+                      "units": "km/s"
+                    },
+                    "z": {
+                      "value": -6.488936016370709,
+                      "units": "km/s"
+                    }
+                  }
+                }
+              },
+              {
+                "stage": "lambert",
+                "selectedBranch": "single",
+                "selectedBranchReason": "lowest departure C3 among converged branches",
+                "M": 0,
+                "c3": {
+                  "value": 5.1366157796094,
+                  "units": "km^2/s^2"
+                },
+                "nearZeroC3": {
+                  "degenerate": false,
+                  "thresholdKm2S2": 0.1
+                },
+                "vInfDep": {
+                  "value": 2.2664103290466624,
+                  "units": "km/s"
+                },
+                "vInfArr": {
+                  "value": 8.349993797197644,
+                  "units": "km/s"
+                }
+              },
+              {
+                "stage": "dla",
+                "frame": "ICRF/equatorial",
+                "vInfComponents": {
+                  "x": {
+                    "value": -0.7407142193729186,
+                    "units": "km/s"
+                  },
+                  "y": {
+                    "value": -1.6215071492178792,
+                    "units": "km/s"
+                  },
+                  "z": {
+                    "value": -1.3995259161099782,
+                    "units": "km/s"
+                  }
+                },
+                "dla": {
+                  "value": -38.134363855907175,
+                  "units": "deg"
+                },
+                "site": {
+                  "siteId": "cape-canaveral",
+                  "name": "Cape Canaveral",
+                  "verdict": "AMBER",
+                  "iMinDeg": {
+                    "value": 28.5,
+                    "units": "deg"
+                  },
+                  "dlaCeilingDeg": {
+                    "value": 57,
+                    "units": "deg"
+                  }
+                }
+              },
+              {
+                "stage": "vehicle",
+                "vehicleId": "falcon-heavy-expendable",
+                "vehicle": {
+                  "name": "Falcon Heavy",
+                  "config": "Expendable",
+                  "site": "KSC",
+                  "asOf": "2024-02-29"
+                },
+                "publishedC3Domain": {
+                  "min": {
+                    "value": 0,
+                    "units": "km^2/s^2"
+                  },
+                  "max": {
+                    "value": 55,
+                    "units": "km^2/s^2"
+                  }
+                },
+                "payloadAtC3": {
+                  "value": 13641.091894734094,
+                  "units": "kg"
+                }
+              },
+              {
+                "stage": "screening-dv-and-delivered-mass",
+                "missionMode": "one-way",
+                "budget": {
+                  "rendezvous": {
+                    "value": 8349.993797197645,
+                    "units": "m/s"
+                  },
+                  "stationkeeping": {
+                    "value": 150,
+                    "units": "m/s"
+                  },
+                  "margin": {
+                    "value": 417.49968985988227,
+                    "units": "m/s"
+                  }
+                },
+                "deliveredMass": {
+                  "value": 795.6678016817187,
+                  "units": "kg"
+                }
+              }
+            ]
+          }
+        },
+        "dla_feasibility": {
+          "refusal": null,
+          "confidence": "derived",
+          "validity_envelope": "Departure dates limited to 2026-01-01 through 2040-12-30; site verdicts are screening-level only, not day-specific launch geometry.",
+          "assumptions": [
+            "DLA is computed from departure v-infinity components in the ICRF/equatorial frame.",
+            "Only siteId=cape-canaveral was evaluated.",
+            "feasible:false site rows are known-negative values, not refusals."
+          ],
+          "value": {
+            "feasible": true,
+            "bodyId": "asteroid-99942",
+            "designation": "99942",
+            "departureDate": "2028-06-04",
+            "tofDays": {
+              "value": 327.5,
+              "units": "days"
+            },
+            "M": 0,
+            "dla": {
+              "value": -38.134363855907175,
+              "units": "deg"
+            },
+            "vInfDep": {
+              "value": 2.2664103290466624,
+              "units": "km/s"
+            },
+            "sites": [
+              {
+                "siteId": "cape-canaveral",
+                "name": "Cape Canaveral",
+                "verdict": "AMBER",
+                "feasible": true,
+                "inclinationBand": {
+                  "value": 57,
+                  "units": "deg"
+                },
+                "marginDeg": {
+                  "value": 18.865636144092825,
+                  "units": "deg"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caseBSearch": {
+    "dep": "2028-06-04",
+    "tof": 327.5,
+    "c3": 5.1366157796094
+  },
+  "controlSearch": {
+    "dep": "2027-05-17",
+    "tof": 322.5,
+    "c3": 5.005375139774867
+  },
+  "compare99942": {
+    "vehicle": "Falcon Heavy / Expendable (LAUNCH_VEHICLES[0], compare/main.ts:1429)",
+    "boundary": {
+      "encounterJd": 2462026.674559462,
+      "encounterDateLabel": "2028-09-12",
+      "encounterBody": "Earth"
+    },
+    "filterOn": {
+      "bestPractical": {
+        "c3": 1.0609756270535315,
+        "depUtc": "2027-06-03",
+        "tofDays": 348.5353535353535,
+        "arrivalUtc": "2028-05-16",
+        "arrivalAtOrAfterBoundary": false
+      },
+      "deliveredMass": 10047.320067986933,
+      "payloadAtC3": 14727.249995390233,
+      "support": {
+        "filterApplied": true,
+        "hiddenWindowCount": 11,
+        "noSupportedWindow": false,
+        "allUnsupportedNoWindow": false
+      },
+      "windows": 3
+    },
+    "filterOff": {
+      "bestPractical": {
+        "c3": 0.00005501593238631661,
+        "depUtc": "2028-08-24",
+        "tofDays": 232.31060606060606,
+        "arrivalUtc": "2029-04-13",
+        "arrivalAtOrAfterBoundary": true
+      },
+      "deliveredMass": 10240.20960847641,
+      "payloadAtC3": 15009.985338254019,
+      "support": {
+        "filterApplied": false,
+        "hiddenWindowCount": 11,
+        "noSupportedWindow": false,
+        "allUnsupportedNoWindow": false
+      },
+      "windows": 16
+    }
+  },
+  "probes": {
+    "curve": {
+      "cell": {
+        "dep": "2028-01-31",
+        "tof": 182.5,
+        "c3": 75.05104669325725
+      },
+      "falcon-9-ft-asds": {
+        "refusal": {
+          "code": "out_of_envelope",
+          "reason": "falcon-9-ft-asds publishes payload anchors only for C3 0 through 10 km^2/s^2; requested cell is C3=75.051 km^2/s^2."
+        },
+        "deliveredKg": null,
+        "feasible": null
+      },
+      "falcon-9-ft-rtls": {
+        "refusal": {
+          "code": "out_of_envelope",
+          "reason": "falcon-9-ft-rtls publishes payload anchors only for C3 0 through 10 km^2/s^2; requested cell is C3=75.051 km^2/s^2."
+        },
+        "deliveredKg": null,
+        "feasible": null
+      },
+      "new-glenn-standard": {
+        "refusal": {
+          "code": "out_of_envelope",
+          "reason": "new-glenn-standard publishes payload anchors only for C3 0 through 30 km^2/s^2; requested cell is C3=75.051 km^2/s^2."
+        },
+        "deliveredKg": null,
+        "feasible": null
+      },
+      "falcon-heavy-expendable": {
+        "refusal": {
+          "code": "out_of_envelope",
+          "reason": "falcon-heavy-expendable publishes payload anchors only for C3 0 through 55 km^2/s^2; requested cell is C3=75.051 km^2/s^2."
+        },
+        "deliveredKg": null,
+        "feasible": null
+      }
+    },
+    "pairing": [
+      {
+        "vehicleId": "falcon-heavy-expendable",
+        "vehicleSite": "KSC",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 2013.9787470233337,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "falcon-heavy-expendable",
+        "vehicleSite": "KSC",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 2013.9787470233337,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "falcon-heavy-recovery",
+        "vehicleSite": "KSC",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 897.6335962130602,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "falcon-heavy-recovery",
+        "vehicleSite": "KSC",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 897.6335962130602,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "vulcan-vc2",
+        "vehicleSite": "CCSFS",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 794.319932664759,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "vulcan-vc2",
+        "vehicleSite": "CCSFS",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 794.319932664759,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "vulcan-vc4",
+        "vehicleSite": "CCSFS",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 1147.2038096750186,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "vulcan-vc4",
+        "vehicleSite": "CCSFS",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 1147.2038096750186,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "vulcan-vc6",
+        "vehicleSite": "CCSFS",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 1455.8088088998038,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "vulcan-vc6",
+        "vehicleSite": "CCSFS",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 1455.8088088998038,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "new-glenn-standard",
+        "vehicleSite": "CCSFS",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 963.3756861749243,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "new-glenn-standard",
+        "vehicleSite": "CCSFS",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 963.3756861749243,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "falcon-9-ft-asds",
+        "vehicleSite": "CCSFS",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 444.1185204292755,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "falcon-9-ft-asds",
+        "vehicleSite": "CCSFS",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 444.1185204292755,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "falcon-9-ft-rtls",
+        "vehicleSite": "CCSFS",
+        "siteId": "cape-canaveral",
+        "refusal": null,
+        "deliveredKg": 237.48726260722097,
+        "siteFeasible": true
+      },
+      {
+        "vehicleId": "falcon-9-ft-rtls",
+        "vehicleSite": "CCSFS",
+        "siteId": "vandenberg-sfb",
+        "refusal": null,
+        "deliveredKg": 237.48726260722097,
+        "siteFeasible": true
+      }
+    ],
+    "l0": [
+      {
+        "designation": "2015 D1",
+        "subReason": "cannot-propagate-hyperbolic-orbit",
+        "estimate": {
+          "threw": "RangeError: aM must be > 0 for elliptical Kepler propagation"
+        },
+        "explain": {
+          "threw": "RangeError: aM must be > 0 for elliptical Kepler propagation"
+        },
+        "dla": {
+          "threw": "RangeError: aM must be > 0 for elliptical Kepler propagation"
+        }
+      },
+      {
+        "designation": "2018 LA",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2019 MO",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2022 EB5",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2022 WJ1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2023 CX1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2024 BX1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2024 RW1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2024 UQ",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "2024 XA1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      },
+      {
+        "designation": "3D",
+        "subReason": "historically-destroyed-disintegration",
+        "estimate": {
+          "refusal": "out_of_envelope"
+        },
+        "explain": {
+          "refusal": null,
+          "feasible": true
+        },
+        "dla": {
+          "refusal": null,
+          "feasible": true
+        }
+      }
+    ],
+    "solverStatusCountsApophisM1_2028": {
+      "no_solution": 4414,
+      "ok": 32165,
+      "through-sun": 21
+    },
+    "noSolution": {
+      "status": "no_solution",
+      "dep": "2028-01-01",
+      "tofDays": 182.5,
+      "mcp": {
+        "feasible": false,
+        "reason": "Lambert solver returned no converged branch for the requested cell."
+      }
+    },
+    "throughSun": {
+      "status": "through-sun",
+      "dep": "2028-09-26",
+      "tofDays": 315.3282828282828,
+      "refusalReasons": [
+        "through-sun",
+        "through-sun"
+      ],
+      "mcp": {
+        "feasible": false,
+        "reason": "Lambert solver returned no converged branch for the requested cell."
+      }
+    },
+    "l0LowC3": [
+      {
+        "designation": "2018 LA",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2018-JUN-02 17:01:09.1849 TDB",
+        "dep": "2028-12-31",
+        "arrivalUtc": "2030-01-07",
+        "c3": 3.782559206551046,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 112.78674895923031
+      },
+      {
+        "designation": "2019 MO",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2019-JUN-22 21:27:09.1844 TDB",
+        "dep": "2028-07-30",
+        "arrivalUtc": "2031-04-26",
+        "c3": 50.5935560510189,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 1979.9274766307562
+      },
+      {
+        "designation": "2022 EB5",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2022-MAR-11 21:24:00.0000 TDB",
+        "dep": "2028-04-18",
+        "arrivalUtc": "2031-01-13",
+        "c3": 137.9507997614364,
+        "refusal": "out_of_envelope",
+        "feasible": null,
+        "deliveredKg": null
+      },
+      {
+        "designation": "2022 WJ1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2022-NOV-19 08:29:09.1828 TDB",
+        "dep": "2028-12-14",
+        "arrivalUtc": "2030-09-28",
+        "c3": 22.022133648763543,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 2316.148420029706
+      },
+      {
+        "designation": "2023 CX1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2023-FEB-13 03:02:09.1851 TDB",
+        "dep": "2028-02-24",
+        "arrivalUtc": "2029-05-24",
+        "c3": 4.52692009604992,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 1154.6995212714005
+      },
+      {
+        "designation": "2024 BX1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2024-JAN-21 00:35:09.1845 TDB",
+        "dep": "2028-01-01",
+        "arrivalUtc": "2029-04-08",
+        "c3": 25.070617453037183,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 91.51165699182138
+      },
+      {
+        "designation": "2024 RW1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2024-SEP-04 16:41:09.1826 TDB",
+        "dep": "2028-01-09",
+        "arrivalUtc": "2028-08-28",
+        "c3": 0.1335767128758499,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 36.285878127624564
+      },
+      {
+        "designation": "2024 UQ",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2024-OCT-22 10:56:09.1824 TDB",
+        "dep": "2028-12-13",
+        "arrivalUtc": "2031-02-22",
+        "c3": 34.17854499482359,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 155.53711283689813
+      },
+      {
+        "designation": "2024 XA1",
+        "subReason": "verified-destroyed-ephemeris-termination",
+        "terminationTdb": "2024-DEC-03 16:18:09.1831 TDB",
+        "dep": "2028-04-29",
+        "arrivalUtc": "2029-07-28",
+        "c3": 6.263568469778357,
+        "refusal": null,
+        "feasible": true,
+        "deliveredKg": 136.2949053555974
+      },
+      {
+        "designation": "3D",
+        "subReason": "historically-destroyed-disintegration",
+        "terminationTdb": null,
+        "dep": "2028-12-31",
+        "arrivalUtc": "2031-09-27",
+        "c3": 153.88728464023214,
+        "refusal": "out_of_envelope",
+        "feasible": null,
+        "deliveredKg": null
+      }
+    ]
+  }
+}
