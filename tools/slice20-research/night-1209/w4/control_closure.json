@@ -1,0 +1,7 @@
+{
+ "curtis_position_miss_km": 0.1473527329063828,
+ "curtis_velocity_miss_kmps": 2.607564421907354e-05,
+ "negative_control_miss_km": 33.37693554887162,
+ "three_period_return_miss_km": 0.0,
+ "pass": true
+}

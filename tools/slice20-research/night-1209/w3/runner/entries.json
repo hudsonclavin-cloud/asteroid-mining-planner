@@ -1,0 +1,139 @@
+[
+ {
+  "ids": [
+   "porkchop-view.ts#457"
+  ],
+  "title": "Non-elliptical refusal guard removed",
+  "why": "Refusal state. The S18 Item 1 comment says a hyperbolic or parabolic orbit must never reach the worker; with the guard gone the view computes anyway and shows a raw error or nothing.",
+  "sketch": "Mount PorkchopView with bodyElements whose eccentricity is >= 1 and a mock client whose computeGrid and computeDualFamilyGrids record their calls. Assert the mock received zero calls, that the rendered text contains assessPropagation(elements).message, and that neither 'Loading screening data…' nor an error string is present. Also assert the same mount with e < 1 does call the client, so the test is not satisfied by a view that always refuses."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#520"
+  ],
+  "title": "De-emphasis overlay: every cell darkened, not only unsupported ones",
+  "why": "Honesty. Darkened cells are the ones that arrive at or after the encounter. v2-porkchop-filter-ui now kills the disclosure TEXT (burn entry 1) but nothing pins WHICH cells are darkened.",
+  "sketch": "Use a recording 2D-context stub (v2-dla-render already stubs getContext) and a 3x3 grid with a supportBoundary that falls inside it. Record fillRect calls made while fillStyle === 'rgba(5,7,13,0.55)'. Assert they cover exactly the cells whose depJD + tofDays >= encounterJd (count and x/y), and none for a boundary placed after the whole grid."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#text62",
+   "porkchop-view.ts#text5",
+   "porkchop-view.ts#text4",
+   "porkchop-view.ts#text3"
+  ],
+  "title": "RED 'Dogleg required' advisory and the feasibility badge labels blanked",
+  "why": "Refusal to price. The AMBER advisory is pinned by v2-dla-render (text61 killed); the RED advisory sentence, and all three badge labels 'Direct', 'Raised inclination', 'Dogleg req.', are not.",
+  "sketch": "Extend the v2-dla-render fixture with a pinned cell whose dlaDeg exceeds the site's dlaCeilingDeg. Assert the badge text equals FEASIBILITY_BADGE_LABEL.RED ('Dogleg req.'), the readout contains 'Dogleg required' and 'not feasible at screening fidelity (no priced number', and no km/s figure is attached to that advisory. Repeat for a GREEN and an AMBER cell and assert 'Direct' and 'Raised inclination'."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#669"
+  ],
+  "title": "One hidden unsupported cell produces no notice (>= 1 becomes > 1)",
+  "why": "Count, honesty. When the filter hides exactly one cell the user must still be told; the boundary value 1 is the case a test most easily skips.",
+  "sketch": "Mount with supportBoundary and the readout filter such that exactly one cell is unsupported and shown (and, separately, one hidden). Assert the notice from shownUnsupportedCellsNotice(1, date, body) is rendered with the text '1', and that with zero such cells no notice appears. Pin both 0, 1 and 2."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#561"
+  ],
+  "title": "M=1 provenance dots drawn on every cell",
+  "why": "Honesty (DEC-5 per-cell provenance). The stipple asserts 'this cell came from M=1'; removing the guard draws it on M=0 and failed cells.",
+  "sketch": "Family toggle on, mode 'both', a composite with exactly one M=1 cell (a one-cell M=1 avoids the checkerboard rule) among eight M=0 / failed cells. Count dot fillRect calls with fillStyle 'rgba(255,255,255,0.62)' and assert exactly one, at that cell's position."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#242",
+   "porkchop-view.ts#243"
+  ],
+  "title": "Pinned arrival date computed backwards for a non-ok pinned cell (depJD + tofDays becomes depJD - tofDays)",
+  "why": "Field mapping. buildPinnedReadout computes arrivalJD at two sites: line 401 (ok cell; killed by v2-return-leg-panel) and line 382 (a pinned cell whose status is not 'ok' or that has no selected branch; survives). The non-ok pinned readout still publishes onPinnedCellChange.arrivalJD and the 'Arrival' row, so a reversed date is user-visible and reaches the return-leg panel.",
+  "sketch": "Pin a NON-ok cell (status 'failed' or selectedBranch null) with depJD 2461041.5 and tofDays 100 and capture the onPinnedCellChange event (v2-porkchop-honesty K7 already captures these). Assert arrivalJD === 2461141.5 and that the Arrival row text equals formatJdTdb(2461141.5)."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#text15",
+   "porkchop-view.ts#text17",
+   "porkchop-view.ts#text14",
+   "porkchop-view.ts#text16",
+   "porkchop-view.ts#text18"
+  ],
+  "title": "Family label in the C3 readouts blanked",
+  "why": "User-visible text naming which family the C3 value came from (INV-016b). Burn entry 7.",
+  "sketch": "Mount with the family toggle, switch to m0, m1 and both, and assert the Grid-extremes line contains 'single-revolution (M=0)', 'multi-revolution (M=1)' and 'families M=0 + M=1' respectively. Without the toggle, props.M = 0 and 1 must give the first two."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#162"
+  ],
+  "title": "DLA contour level loses its sign (-iMin becomes +iMin)",
+  "why": "Math display. The +iMin level is contoured twice and DLA = -iMin is never drawn; burn entry 13. buildDlaContourLevels is exported.",
+  "sketch": "Direct unit test: for a site with iMin 28.5 and ceiling 57 assert buildDlaContourLevels returns values exactly [28.5, -28.5, 57, -57] with strokes #22c55e, #22c55e, #ef4444, #ef4444."
+ },
+ {
+  "ids": [
+   "return-grid-export.ts#957",
+   "return-grid-export.ts#text6",
+   "return-grid-export.ts#text2"
+  ],
+  "title": "Export: branch-level refusal dropped; selection and cell-order disclosures blanked",
+  "why": "Export honesty. cellRefusal falls back to a branch's refusalReason when the cell has none; without that fallback a refused cell exports as unrefused. The two strings state the selection rule and the cell order for anyone reading the JSON.",
+  "sketch": "Build an export from a cell with refusalReason undefined and one branch with refusalReason 'through-sun'; assert columns.refusalReason for that cell equals that reason (and that a cell-level refusal still takes precedence). Assert the exported metadata strings 'One selected branch per cell (the kernel’s own per-cell selection, not the paired-return selection…' and 'departure-major, TOF-minor (the kernel order)…' appear verbatim."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#text46",
+   "porkchop-view.ts#text45",
+   "porkchop-view.ts#text29",
+   "porkchop-view.ts#text53"
+  ],
+  "title": "Empty and loading states blanked",
+  "why": "Honesty states. 'No solvable cells in this grid.', 'Computing…', 'Loading screening data…', 'Click a cell to pin…'. Burn entry 10.",
+  "sketch": "A mock client returning a grid where every cell has status !== 'ok': assert 'No solvable cells in this grid.' and no km²/s² value. A never-resolving mock: assert 'Loading screening data…' and 'Computing…'. No pin: assert the click-to-pin prompt."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#text60"
+  ],
+  "title": "'Screening estimate. Actual launch geometry may differ' disclaimer blanked",
+  "why": "Honesty caveat on a pinned cell. Burn entry 8.",
+  "sketch": "In v2-dla-render after pinning, assert the pinned panel contains 'Screening estimate.' and 'azimuth constraints'. One line in an existing test."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#text59",
+   "porkchop-view.ts#text47",
+   "porkchop-view.ts#text48",
+   "porkchop-view.ts#text49"
+  ],
+  "title": "Grid label beside the C3 value blanked (pinned and extremes)",
+  "why": "Honesty: every C3 value is labelled with the grid it came from (formatJdC3GridLabel). The label and the separators survive blanking.",
+  "sketch": "Assert the pinned C3 row and each Grid-extremes line contain formatNumber(c3, 6) followed by ' km²/s² (' + formatJdC3GridLabel(gridParams) + ')' and, in extremes, the family label, 'Departure ' and ' · TOF ' parts."
+ },
+ {
+  "ids": [
+   "paired-return-controller.ts#143"
+  ],
+  "title": "pin() after dispose() is not ignored",
+  "why": "Lifecycle honesty: a disposed controller would still start a return compute and could call onState on an unmounted panel.",
+  "sketch": "Create the controller with a recording client, call dispose(), then pin(validPin). Assert client.computeReturnGrid was never called and onState received nothing after dispose. Also dispose mid-flight and assert a late resolve does not call onState."
+ },
+ {
+  "ids": [
+   "return-leg-panel.ts#text3"
+  ],
+  "title": "Entry-control refusal noun blanked",
+  "why": "Refusal text. When the natural entry speed exceeds the limit but the entry-control Δv is not computable, the line should say 'Entry-control Δv' was not computed on this grid; blanking the noun leaves a nameless refusal.",
+  "sketch": "Render ReturnLegPanel with an entry screen where exceedsLimit is true and controlDvModelBKmps is null (or NaN). Assert the entry-control line equals vInfNotComputedText('Entry-control Δv', gridLabel) and its title is the same text."
+ },
+ {
+  "ids": [
+   "porkchop-view.ts#462",
+   "porkchop-view.ts#463"
+  ],
+  "title": "Stale compute result applied after cancellation (two cancelled guards)",
+  "why": "Race. When props change or the view unmounts, a slow earlier request must not overwrite the newer state or set loading false.",
+  "sketch": "Mock client with a deferred computeGrid. Mount with grid A (pending), re-render with grid B (resolves first with a distinguishable cell), then resolve A late. Assert the view still shows B's result. Repeat with a rejecting A and assert no error text appears."
+ }
+]
