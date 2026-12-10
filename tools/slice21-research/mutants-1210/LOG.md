@@ -98,3 +98,18 @@ Free memory is now in each watch row.
 | time | w0 | w1 | w2 | w3 | done / 878 | outcomes | src mismatch | notes |
 |---|---|---|---|---|---|---|---|---|
 | 13:03 | 4 | 12 | 11 | 10 | 37 | killed 25, survived 11, timeout 1 | 0 | restarted after the quarantine at 13:02:59; PIDs w0 18696, w1 7944, w2 38264, w3 41688; the time-box now ends about 20:33 |
+| 13:03 | 12 | 14 | 12 | 11 | 49 | survived 11, killed 37, timeout 1 | 0 | alive w0,w1,w2,w3; free 18468 MB; sleep events since 12:51: 0; exit w0 rc=1 2026-12-10T13:02:26-05:00;exit w1 rc=1 2026-12-10T13:02:27-05:00;exit w2 rc=1 2026-12-10T13:02:27-05:00;exit w3 rc=1 2026-12-10T13:02:27-05:00; |
+| 13:06 | 16 | 14 | 13 | 11 | 54 | survived 12, killed 41, timeout 1 | 0 | alive w0,w1,w2,w3; free 16822 MB; sleep events since 12:51: 0; exit w0 rc=1 2026-12-10T13:02:26-05:00;exit w1 rc=1 2026-12-10T13:02:27-05:00;exit w2 rc=1 2026-12-10T13:02:27-05:00;exit w3 rc=1 2026-12-10T13:02:27-05:00; |
+| 13:08 | 17 | 15 | 16 | 12 | 60 | survived 16, killed 43, timeout 1 | 0 | alive w0,w1,w2,w3; free 17778 MB; sleep events since 12:51: 0 |
+| 13:13 | 22 | 16 | 17 | 13 | 68 | survived 20, killed 47, timeout 1 | 0 | alive w0,w1,w2,w3; free 17182 MB; sleep events since 12:51: 0 |
+| 13:13 | 22 | 16 | 17 | 13 | 68 | survived 20, killed 47, timeout 1 | 0 | alive w0,w1,w2,w3; free 17006 MB; sleep events since 12:51: 0 |
+| 13:17 | 23 | 17 | 18 | 18 | 76 | survived 24, killed 51, timeout 1 | 0 | alive w0,w1,w2,w3; free 16276 MB; sleep events since 12:51: 0 |
+| 13:22 | 24 | 19 | 21 | 24 | 88 | survived 31, killed 56, timeout 1 | 0 | alive w0,w1,w2,w3; free 16552 MB; sleep events since 12:51: 0 |
+| 13:27 | 25 | 20 | 22 | 25 | 92 | survived 35, killed 56, timeout 1 | 0 | alive w0,w1,w2,w3; free 16246 MB; sleep events since 12:51: 0 |
+| 13:32 | 28 | 21 | 23 | 26 | 98 | survived 38, killed 59, timeout 1 | 0 | alive w0,w1,w2,w3; free 17042 MB; sleep events since 12:51: 0 |
+| 13:37 | 29 | 24 | 25 | 28 | 106 | survived 43, killed 62, timeout 1 | 0 | alive w0,w1,w2,w3; free 16771 MB; sleep events since 12:51: 0 |
+| 13:42 | 31 | 26 | 30 | 29 | 116 | survived 48, killed 67, timeout 1 | 0 | alive w0,w1,w2,w3; free 16383 MB; sleep events since 12:51: 0 |
+| 13:47 | 32 | 27 | 31 | 30 | 120 | survived 51, killed 68, timeout 1 | 0 | alive w0,w1,w2,w3; free 16916 MB; sleep events since 12:51: 0 |
+| 13:52 | 32 | 28 | 33 | 34 | 127 | survived 54, killed 72, timeout 1 | 0 | alive w0,w1,w2,w3; free 15868 MB; sleep events since 12:51: 0 |
+| 13:57 | 37 | 30 | 34 | 35 | 136 | survived 58, killed 77, timeout 1 | 0 | alive w0,w1,w2,w3; free 16659 MB; sleep events since 12:51: 0 |
+| 14:02 | 39 | 32 | 35 | 35 | 141 | survived 60, killed 80, timeout 1 | 0 | alive w0,w1,w2,w3; free 16381 MB; sleep events since 12:51: 0 |
