@@ -67,7 +67,10 @@ test('T12 explain_cell lambert stage matches the pinned fixture', async () => {
   });
 
   assert.equal(envelope.refusal, undefined);
-  const lambertStage = (envelope.value as { stages: Array<Record<string, unknown>> }).stages.find(
+  // S20 Front E1: this cell arrives after the Apophis support boundary, so it is ineligible and
+  // its stages sit under diagnostics (an Apophis-type expectation the dispatch names).
+  assert.equal((envelope.value as { feasible: boolean }).feasible, false);
+  const lambertStage = (envelope.value as { diagnostics: { stages: Array<Record<string, unknown>> } }).diagnostics.stages.find(
     (stage) => stage.stage === 'lambert'
   ) as {
     c3: { value: number };
@@ -177,13 +180,17 @@ test('T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields
     gridDeparture: 2,
     gridTof: 2,
     topN: 4,
+    // S20 Front E1: these Apophis cells arrive after the support boundary; include them.
+    includeIneligible: true,
   });
+  // S20 Front E1 (Hudson, 2026-12-10, gate-b override): 433 Eros is L2 measured-but-unbounded and
+  // now ineligible, so the eligible half of this test uses a 2020 FK3 (L2 unmeasured) cell.
   const normalPorkchop = await runPorkchopScan({
-    designation: '433',
-    departureStart: '2032-06-10',
-    departureEnd: '2032-06-11',
-    tofMinDays: 272,
-    tofMaxDays: 272.02,
+    designation: '2020 FK3',
+    departureStart: '2027-07-11',
+    departureEnd: '2027-07-12',
+    tofMinDays: 266,
+    tofMaxDays: 266.02,
     M: 0,
     gridDeparture: 2,
     gridTof: 2,
@@ -213,13 +220,14 @@ test('T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields
     M: 0,
   });
   const normalExplain = await runExplainCell({
-    designation: '433',
-    departureDate: '2032-06-10',
-    tofDays: 272,
+    designation: '2020 FK3',
+    departureDate: '2027-07-11',
+    tofDays: 266,
     M: 0,
   });
   const lambert = (envelope: typeof nearExplain) =>
-    (envelope.value as { stages: Array<Record<string, unknown>> }).stages.find(
+    ((envelope.value as { stages?: Array<Record<string, unknown>>; diagnostics?: { stages: Array<Record<string, unknown>> } }).stages ??
+      (envelope.value as { diagnostics: { stages: Array<Record<string, unknown>> } }).diagnostics.stages).find(
       (stage) => stage.stage === 'lambert',
     ) as {
       c3: { value: number };
@@ -241,23 +249,25 @@ test('T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields
     vehicleId: 'falcon-heavy-expendable',
   });
   const normalEstimate = await runEstimateMissionCost({
-    designation: '433',
-    departureDate: '2032-06-10',
-    tofDays: 272,
+    designation: '2020 FK3',
+    departureDate: '2027-07-11',
+    tofDays: 266,
     M: 0,
     vehicleId: 'falcon-heavy-expendable',
   });
+  type C3Fields = { c3: { value: number }; nearZeroC3: { degenerate: boolean; thresholdKm2S2: number } };
+  const c3Fields = (envelope: typeof nearEstimate) =>
+    ((envelope.value as { diagnostics?: C3Fields }).diagnostics ?? (envelope.value as C3Fields));
   for (const envelope of [nearEstimate, normalEstimate]) {
     assert.equal(envelope.refusal, undefined);
-    const value = envelope.value as {
-      c3: { value: number };
-      nearZeroC3: { degenerate: boolean; thresholdKm2S2: number };
-    };
+    const value = c3Fields(envelope);
     assert.equal(value.nearZeroC3.thresholdKm2S2, NEAR_ZERO_C3_DEGENERACY_THRESHOLD_KM2_S2);
     assert.equal(value.nearZeroC3.degenerate, isNearZeroC3Degenerate(value.c3.value));
   }
-  const nearEstimateValue = nearEstimate.value as { c3: { value: number } };
-  const normalEstimateValue = normalEstimate.value as { c3: { value: number } };
+  assert.equal((nearEstimate.value as { feasible: boolean }).feasible, false);
+  assert.equal((normalEstimate.value as { feasible: boolean }).feasible, true);
+  const nearEstimateValue = c3Fields(nearEstimate);
+  const normalEstimateValue = c3Fields(normalEstimate);
   assert(nearEstimateValue.c3.value < NEAR_ZERO_C3_DEGENERACY_THRESHOLD_KM2_S2);
   assert(normalEstimateValue.c3.value > NEAR_ZERO_C3_DEGENERACY_THRESHOLD_KM2_S2);
 });
@@ -357,10 +367,12 @@ test('T18 dla_feasibility returns a DLA quantity and RED sites as values, not re
   });
 
   assert.equal(envelope.refusal, undefined);
-  const value = envelope.value as {
+  // S20 Front E1: the cell arrives after the Apophis support boundary (an Apophis-type expectation).
+  assert.equal((envelope.value as { feasible: boolean }).feasible, false);
+  const value = (envelope.value as { diagnostics: {
     dla: { value: number; frame: string };
     sites: Array<{ siteId: string; feasible: boolean; marginDeg: { value: number } }>;
-  };
+  } }).diagnostics;
   assert.equal(value.dla.frame, 'ICRF/equatorial');
   const cape = value.sites.find((site) => site.siteId === 'cape-canaveral');
   assert(cape);
@@ -426,10 +438,12 @@ test('T19b dla_feasibility margin comes from core: P9 anchor gives -17.868682593
 });
 
 test('T20 estimate_mission_cost happy path keeps measured payload leaves and assumed top-level confidence', async () => {
+  // S20 Front E1 (Hudson, 2026-12-10, gate-b override): 433 Eros is now ineligible (L2 measured
+  // but unbounded); the happy path uses an eligible 2020 FK3 (L2 unmeasured) cell.
   const envelope = await runEstimateMissionCost({
-    designation: '433',
-    departureDate: '2032-06-10',
-    tofDays: 272,
+    designation: '2020 FK3',
+    departureDate: '2027-07-11',
+    tofDays: 266,
     M: 0,
     vehicleId: 'falcon-heavy-expendable'
   });
@@ -518,10 +532,12 @@ test('T22 estimate_mission_cost flags RED selected sites without hiding the mass
   });
 
   assert.equal(envelope.refusal, undefined);
-  const value = envelope.value as {
+  // S20 Front E1: the cell arrives after the Apophis support boundary (an Apophis-type expectation).
+  assert.equal((envelope.value as { feasible: boolean }).feasible, false);
+  const value = (envelope.value as { diagnostics: {
     deliveredMass: { value: number };
     site: { siteFeasible: boolean };
-  };
+  } }).diagnostics;
   assert(value.deliveredMass.value > 0);
   assert.equal(value.site.siteFeasible, false);
   assert((envelope.assumptions ?? []).some((entry) => entry.includes('siteFeasible:false')));

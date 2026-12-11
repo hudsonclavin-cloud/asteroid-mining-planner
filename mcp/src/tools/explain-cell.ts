@@ -4,7 +4,16 @@ import { z } from 'zod';
 import type { Slice9NeaBody } from '../../../src/v2/boundary/slice9-nea-catalog.js';
 import { dlaDegFromVInf } from '../../../src/v2/core/lambert/dla.js';
 import { type CanonicalState } from '../../../src/v2/core/types.js';
-import { payloadAtC3 } from '../../../src/v2/porkchop/launch-vehicles.js';
+import { NON_FINITE_C3, payloadAtC3 } from '../../../src/v2/porkchop/launch-vehicles.js';
+import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
+import {
+  eligibilityFields,
+  INELIGIBLE_ASSUMPTION,
+  ineligibleReason,
+  notAValidTargetRefusal,
+  supportDataProvenance,
+  tierForDesignation
+} from './eligibility-shared.js';
 import { makeEnvelope, quantity, refuse } from '../envelope/index.js';
 import { evidenceEnvelopeOutputSchema } from './envelope-schema.js';
 import { nearZeroC3EnvelopeField } from './near-zero-c3.js';
@@ -71,6 +80,12 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
         validity_envelope: 'Closed-world Slice 9 NEA fixture.'
       }
     );
+  }
+
+  const tier = await tierForDesignation(body.designation);
+  const notAValidTarget = notAValidTargetRefusal('explain_cell', tier, baseComputeProvenance());
+  if (notAValidTarget !== null) {
+    return notAValidTarget;
   }
 
   const departureJd = utcMidnightToJdTdb(args.departureDate);
@@ -141,11 +156,18 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
   );
 
   if (cell.status !== 'ok' || cell.selectedBranch === null) {
+    const unsolved = checkEligibility({
+      tier,
+      cell,
+      ...(vehicle ? { launch: { vehicle, result: NON_FINITE_C3 } } : {}),
+      ...(vehicle && site ? { siteName: site.name } : {})
+    });
     return makeEnvelope({
       tool: 'explain_cell',
       value: {
         feasible: false,
         reason: 'Lambert solver returned no converged branch for the requested cell.',
+        ...eligibilityFields(unsolved),
         departureDate: args.departureDate,
         tofDays: quantity(args.tofDays, 'days', {
           confidence: 'derived',
@@ -160,7 +182,7 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
           }
         ]
       },
-      provenance: baseComputeProvenance(),
+      provenance: [...baseComputeProvenance(), supportDataProvenance()],
       assumptions: [
         'Known-negative cells are returned as feasible:false values, not refusals.',
         args.vehicleId ? `Vehicle stage omitted because the Lambert cell itself is infeasible for vehicleId=${args.vehicleId}.` : 'No vehicle selected; payload/cost stages omitted.'
@@ -324,21 +346,43 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
     assumptions.push('No vehicle selected; payload/cost stages omitted.');
   }
 
+  // S20 Front E1: the one eligibility check. Without a vehicle the pairing and the launch curve
+  // are 'n/a'; with one, a curve failure has already been refused above (today's meaning).
+  const missionCostForCheck = vehicle ? buildOneWayMissionCost(vehicle, selectedBranch.c3, selectedBranch.vInfArr) : null;
+  const eligibility = checkEligibility({
+    tier,
+    cell,
+    ...(vehicle && missionCostForCheck !== null
+      ? { launch: { vehicle, result: missionCostForCheck.deliveredMassKg } }
+      : {}),
+    ...(vehicle && site ? { siteName: site.name } : {})
+  });
+  if (!eligibility.eligible) {
+    assumptions.unshift(INELIGIBLE_ASSUMPTION);
+  }
+  const cellIdentity = {
+    bodyId: body.bodyId,
+    designation: body.designation,
+    departureDate: args.departureDate,
+    tofDays: quantity(args.tofDays, 'days', {
+      confidence: 'derived',
+      sourceIds: ['grid-compute']
+    }),
+    M: args.M
+  };
+
   return makeEnvelope({
     tool: 'explain_cell',
-    value: {
-      feasible: true,
-      bodyId: body.bodyId,
-      designation: body.designation,
-      departureDate: args.departureDate,
-      tofDays: quantity(args.tofDays, 'days', {
-        confidence: 'derived',
-        sourceIds: ['grid-compute']
-      }),
-      M: args.M,
-      stages
-    },
-    provenance,
+    value: eligibility.eligible
+      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), stages }
+      : {
+          feasible: false,
+          reason: ineligibleReason(eligibility),
+          ...cellIdentity,
+          ...eligibilityFields(eligibility),
+          diagnostics: { stages }
+        },
+    provenance: [...provenance, supportDataProvenance()],
     assumptions,
     validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; vehicle stage refuses beyond each published C3 curve domain.`
   });

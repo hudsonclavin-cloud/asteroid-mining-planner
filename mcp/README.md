@@ -16,11 +16,23 @@ Node >= 18. Speaks MCP over stdio (spec 2025-11-25, SDK 1.29.0).
 | --- | --- | --- |
 | `search_bodies` | Search the closed-world Slice 9 NEA catalog by designation, name, orbit class, and Lambert screening status. | none |
 | `get_body` | Return one full Slice 9 catalog body record with Lambert screening status and quantity leaves. | `not_found` |
-| `porkchop_scan` | Run a bounded Lambert grid and return the lowest-C3 feasible cells. | `not_found`, `out_of_envelope` |
+| `porkchop_scan` | Run a bounded Lambert grid and return the lowest-C3 feasible cells; ineligible cells are left out and counted unless `includeIneligible` is true. | `not_found`, `out_of_envelope` |
 | `explain_cell` | Return the ordered derivation trail for one departure/TOF cell. | `not_found`, `out_of_envelope` |
 | `dla_feasibility` | Return DLA and launch-site screening verdicts for one Lambert cell. | `not_found`, `out_of_envelope` |
 | `estimate_mission_cost` | Return the Slice 13 delivered-mass screening chain for one Lambert cell and vehicle. | `not_found`, `out_of_envelope` |
 | `get_validation_report` | Read the committed solver-validation artifacts without recomputing them. | none |
+
+## Breaking changes in 0.2.0
+
+One eligibility check, shared with Aster's planner and Compare pages, now decides whether a cell's delivered mass is certified. It has four parts, each `{ "ok": true }`, `{ "ok": false, "reason": "…" }` or `"n/a"`: `solver` (the Lambert solver converged), `orbitSupport` (Aster's orbit for the body is supported at the cell's arrival), `vehicleSite` (the vehicle's launch curve is quoted for the selected site) and `launchCurve` (the cell's C3 is inside the vehicle's published curve). `eligible` is true only when no part fails.
+
+- `estimate_mission_cost`, `explain_cell` and `dla_feasibility` return `eligible` and the four parts under `eligibility`. When a cell is ineligible, `feasible` is `false`, `reason` is the failing part's sentence, and the computed values (C3, payload, delivered mass, site verdict, derivation stages) move under a separate `diagnostics` field instead of the top level. Before 0.2.0 these tools returned `feasible: true` and a delivered mass for an arrival after a body's support boundary (for example 99942 Apophis after 2028-09-12), for Jupiter-crossing bodies and comets, and for bodies that no longer exist.
+- `orbitSupport` fails for an arrival at or after an L1 body's support boundary, for L2 bodies that are structurally blind (Jupiter-crossing, comets) or measured but unbounded (including 433 Eros), and for every L0 body. L2 bodies whose error is unmeasured pass.
+- `vehicleSite` is verified only for a `KSC` or `CCSFS` curve at `cape-canaveral`; every vehicle at `vandenberg-sfb` is unverified. It is `"n/a"` when no `siteId` is given, and for `dla_feasibility`, which takes no vehicle (`launchCurve` is `"n/a"` there too).
+- A C3 beyond the vehicle's curve is still the `out_of_envelope` refusal it was.
+- L0 bodies (destroyed, disintegrated or hyperbolic, such as 2018 LA and 2015 D1) are refused by every cell tool with `out_of_envelope` and a reason that names them. 2015 D1 used to throw an exception.
+- `porkchop_scan` leaves ineligible cells out of `bestCells` by default and reports how many in `summary.ineligibleCells` (they are also counted in `infeasibleCells`). The new optional input `includeIneligible: true` includes them, each with `feasible: false`, `eligible: false` and its parts. Every returned cell carries `eligible` and `eligibility`.
+- The package ships `mcp/data/tier-support.json`, the per-body tier data the check reads, generated from `docs/tier-sizing-per-body.json` by `scripts/build-support-data.mjs`; a test checks its recorded sha256 against the source.
 
 ## Resources (4)
 
