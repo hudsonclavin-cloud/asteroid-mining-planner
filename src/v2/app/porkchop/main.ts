@@ -54,8 +54,15 @@ import { resolveSlice9CatalogBody } from '../../boundary/resolve-catalog-body.js
 import type { Slice9AnchorSource } from '../../boundary/slice9-nea-catalog.js';
 import { displayBodyLabel } from '../../boundary/display-body-label.js';
 import { loadTierAssignments, type TierAssignment } from '../../boundary/tier-assignments.js';
-import { fullTierDisclosure, L1_CRITERION, legendLineFor } from '../../porkchop/tier-disclosure.js';
+import { fullTierDisclosure, L1_CRITERION, L2_UNMEASURED_DISCLOSURE, legendLineFor } from '../../porkchop/tier-disclosure.js';
 import { supportBoundaryFor } from '../../porkchop/support-boundary.js';
+import {
+  checkEligibility,
+  eligibilityStatusLines,
+  notAValidTargetReason,
+  type Eligibility,
+} from '../../porkchop/eligibility.js';
+import { el5Estimate, HIDE_ESTIMATE_CONTROL, SHOW_ESTIMATE_CONTROL } from '../../porkchop/eligibility-copy.js';
 import {
   createPairedReturnController,
   resolvePairedReturn,
@@ -160,6 +167,74 @@ interface CostCardState {
   /** True when deliveredMassKg rejected the inputs (INVALID_INPUT) — renders an
    *  em-dash + "invalid cell data", never the beyond-curve copy (audit MED-2). */
   readonly invalidInput: boolean;
+  /** S20 Front E1: the one eligibility check for this cell, vehicle and site (§9.22 item 6). */
+  readonly eligibility: Eligibility;
+  /** EL-1 to EL-3 for a failing orbit or pairing, orbit first; empty when neither fails. */
+  readonly statusLines: readonly string[];
+}
+
+/** S20 Front E1: EL-1 to EL-3, orbit first, each once (eligibility.ts eligibilityStatusLines). */
+function EligibilityStatusLines({ lines }: { readonly lines: readonly string[] }) {
+  return lines.length === 0
+    ? null
+    : h(
+        'div',
+        { 'data-eligibility': 'status', style: 'margin-top:6px;' },
+        lines.map((line) =>
+          h('div', { key: line, style: 'font-size:12px;color:#fbbf24;line-height:1.5;margin-top:4px;' }, line),
+        ),
+      );
+}
+
+/**
+ * S20 Front E1 (§9.22 items 6.3 and 6.4): an unsupported orbit or an unverified pairing gets no
+ * headline mass. The status line says why; the computed mass waits behind the E-9 control,
+ * labelled EL-5. With no computed mass (beyond the curve, invalid input) there is no control.
+ */
+function WithheldMassHeadline({
+  state,
+  bodyLabel,
+  showEstimate,
+  onToggle,
+}: {
+  readonly state: CostCardState;
+  readonly bodyLabel: string;
+  readonly showEstimate: boolean;
+  readonly onToggle: () => void;
+}) {
+  return h(
+    'div',
+    { key: 'card-headline', 'data-eligibility': 'withheld', style: 'margin:6px 0 10px;' },
+    h('div', { style: 'font-size:22px;font-weight:700;color:#93a4bf;line-height:1.3;' }, '\u2014'),
+    h(
+      'div',
+      { style: 'display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin-top:4px;' },
+      `delivered to ${bodyLabel}`,
+      state.band === null
+        ? null
+        : FeasibilityBadge({ label: `${state.band} \u00B7 launch geometry`, tone: state.band }),
+    ),
+    EligibilityStatusLines({ lines: state.statusLines }),
+    state.deliveredKg === null
+      ? null
+      : h(
+          'div',
+          { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
+          h(
+            'button',
+            {
+              type: 'button',
+              'data-eligibility': 'estimate-control',
+              style: 'background:none;border:none;padding:0;color:#7dd3fc;text-decoration:underline;cursor:pointer;font:inherit;',
+              onClick: onToggle,
+            },
+            showEstimate ? HIDE_ESTIMATE_CONTROL : SHOW_ESTIMATE_CONTROL,
+          ),
+          showEstimate
+            ? h('div', { 'data-eligibility': 'estimate', style: 'margin-top:4px;' }, el5Estimate(formatKg(state.deliveredKg)))
+            : null,
+        ),
+  );
 }
 
 const MISSION_MODE_LABELS: Record<MissionMode, string> = {
@@ -361,6 +436,9 @@ function PorkchopDedicatedPage() {
   const [selectedLaunchSite, setSelectedLaunchSite] = useState<LaunchSite>(CAPE_CANAVERAL);
   const [selectedVehicle, setSelectedVehicle] = useState<LaunchVehicle>(LAUNCH_VEHICLES[0]);
   const [selectedMode, setSelectedMode] = useState<MissionMode>('one-way');
+  // S20 Front E1, E-9: the withheld mass stays behind the control until asked for; a new
+  // pin, vehicle, site or mode hides it again.
+  const [showEstimate, setShowEstimate] = useState(false);
   const [tourPinRequestId, setTourPinRequestId] = useState(0);
   const [tourPendingStart, setTourPendingStart] = useState(false);
   const [tourAutoAttempted, setTourAutoAttempted] = useState(false);
@@ -526,6 +604,13 @@ function PorkchopDedicatedPage() {
     const payload = payloadAtC3(selectedVehicle, pinnedReadout.c3);
     const delivered = deliveredMassKg(selectedVehicle, pinnedReadout.c3, budget, selectedMode);
 
+    const eligibility = checkEligibility({
+      tier: pageState?.tier ?? null,
+      cell: pinnedReadout,
+      launch: { vehicle: selectedVehicle, result: delivered },
+      siteName: selectedLaunchSite.name,
+    });
+
     return {
       readout: pinnedReadout,
       c3,
@@ -538,8 +623,18 @@ function PorkchopDedicatedPage() {
       marginBaseText: marginPolicy.baseText,
       deliveredKg: isBeyondCurve(delivered) || isInvalidInput(delivered) || isNonFiniteC3(delivered) ? null : delivered,
       invalidInput: isInvalidInput(delivered),
+      eligibility,
+      statusLines: eligibilityStatusLines(eligibility),
     };
-  }, [pinnedReadout, selectedMode, selectedVehicle]);
+  }, [pageState, pinnedReadout, selectedLaunchSite, selectedMode, selectedVehicle]);
+  useEffect(() => {
+    setShowEstimate(false);
+  }, [pinnedReadout, selectedLaunchSite, selectedMode, selectedVehicle]);
+  // L0 (destroyed, disintegrated, hyperbolic): the card is refused by name, with no mass and no control.
+  const notAValidTarget = notAValidTargetReason(pageState?.tier ?? null);
+  // An orbit or pairing failure withholds the headline; the mass waits behind E-9 (EL-5).
+  const massWithheld = costCardState !== null && costCardState.statusLines.length > 0;
+  const unmeasuredDisclosure = pageState?.tier?.tier === 'L2' && pageState.tier.subReason === 'unmeasured';
 
   const requestTourStart = () => {
     setTourPendingStart(true);
@@ -853,7 +948,13 @@ function PorkchopDedicatedPage() {
             h('option', { key: 'sample-return', value: 'sample-return' }, MISSION_MODE_LABELS['sample-return']),
           ),
         ),
-        costCardState === null
+        notAValidTarget !== null
+          ? h(
+              'div',
+              { key: 'card-not-valid', 'data-eligibility': 'not-a-valid-target', style: 'font-size:13px;color:#fca5a5;line-height:1.55;margin:6px 0 10px;' },
+              notAValidTarget,
+            )
+          : costCardState === null
           ? h(
               'div',
               { style: 'font-size:12px;color:#93a4bf;line-height:1.6;' },
@@ -876,7 +977,15 @@ function PorkchopDedicatedPage() {
                       { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
                       `DLA ${costCardState.readout.dlaDeg === null ? '—' : costCardState.readout.dlaDeg.toFixed(1)}° exceeds ${costCardState.readout.siteName}'s direct-injection capability; a plane change of this class consumes most of the vehicle's payload (IXPE-class), so no delivered-mass number is honest at screening fidelity.`,
                     ),
+                    EligibilityStatusLines({ lines: costCardState.statusLines }),
                   )
+                : massWithheld
+                ? WithheldMassHeadline({
+                    state: costCardState,
+                    bodyLabel: pageState.bodyLabel,
+                    showEstimate,
+                    onToggle: () => setShowEstimate((current) => !current),
+                  })
                 : h(
                     'div',
                     { key: 'card-headline', style: 'margin:6px 0 10px;' },
@@ -918,6 +1027,13 @@ function PorkchopDedicatedPage() {
                           'div',
                           { style: 'font-size:11px;color:#fbbf24;line-height:1.45;margin-top:6px;' },
                           'Delivered mass excludes the launch-site payload penalty for this DLA band; Aster does not model that penalty.',
+                        )
+                      : null,
+                    unmeasuredDisclosure && costCardState.deliveredKg !== null
+                      ? h(
+                          'div',
+                          { 'data-eligibility': 'l2-unmeasured', style: 'font-size:11px;color:#93c5fd;line-height:1.45;margin-top:6px;' },
+                          L2_UNMEASURED_DISCLOSURE,
                         )
                       : null,
                   ),
@@ -994,7 +1110,7 @@ function PorkchopDedicatedPage() {
                 h(
                   'span',
                   { style: 'font-weight:700;color:#fff;' },
-                  costCardState.band === 'RED' || costCardState.deliveredKg === null ? '—' : formatKg(costCardState.deliveredKg),
+                  costCardState.band === 'RED' || costCardState.deliveredKg === null || massWithheld ? '—' : formatKg(costCardState.deliveredKg),
                 ),
               ),
               h(
