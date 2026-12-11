@@ -121,6 +121,13 @@ import {
   supportBoundaryFor,
   type SupportBoundary,
 } from '../../porkchop/support-boundary.js';
+import {
+  checkEligibility,
+  eligibilityStatusLines,
+  notAValidTargetReason,
+  type Eligibility,
+} from '../../porkchop/eligibility.js';
+import { el5Estimate, HIDE_ESTIMATE_CONTROL, SHOW_ESTIMATE_CONTROL } from '../../porkchop/eligibility-copy.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 
@@ -666,6 +673,7 @@ interface DominanceMetrics {
  */
 function computeDominance(
   results: readonly CompareBodyResult[],
+  tiers?: ReadonlyMap<string, TierAssignment>,
 ): ReadonlyMap<string, DominanceVerdict> {
   const participants: DominanceMetrics[] = [];
   const verdicts = new Map<string, DominanceVerdict>();
@@ -673,7 +681,9 @@ function computeDominance(
     if (
       !isRefusal(result) &&
       result.segmentation.bestPractical !== null &&
-      typeof result.deliveredMass === 'number'
+      typeof result.deliveredMass === 'number' &&
+      // S20 Front E1 (§9.22 item 6.6): an ineligible best window leaves the Pareto ranking.
+      bestWindowEligibility(result, tiers?.get(result.bodyId))?.eligible !== false
     ) {
       participants.push({
         bodyId: result.bodyId,
@@ -702,6 +712,72 @@ function computeDominance(
     verdicts.set(row.bodyId, dominated ? 'dominated' : 'nondominated');
   }
   return verdicts;
+}
+
+/**
+ * S20 Front E1: the one eligibility check (§9.22 item 6) for a row's best practical window.
+ * Compare has no site selector, so the pairing part is 'n/a'; its one vehicle supplies the
+ * launch-curve part. Null when the row has no best window.
+ */
+function bestWindowEligibility(
+  result: CompareBodyResult,
+  tier: TierAssignment | undefined,
+  vehicle?: LaunchVehicle,
+): Eligibility | null {
+  if (isRefusal(result) || result.segmentation.bestPractical === null) {
+    return null;
+  }
+  const best = result.segmentation.bestPractical;
+  return checkEligibility({
+    tier,
+    cell: { status: 'ok', depJD: best.argmin.depJd, tofDays: best.argmin.tofDays },
+    ...(vehicle !== undefined && result.deliveredMass !== null
+      ? { launch: { vehicle, result: result.deliveredMass } }
+      : {}),
+  });
+}
+
+/** The E-9 control's state for one row: whether its estimate is shown, and the toggle. */
+interface CompareEstimateView {
+  readonly shown: boolean;
+  readonly onToggle: () => void;
+}
+
+/**
+ * S20 Front E1 (§9.22 items 6.3, 6.5 and 6.6): the delivered-mass cell of a row whose best
+ * window fails the check on orbit support. "—", the status line, and the E-9 control
+ * revealing EL-5; an L0 body gets EL-4 and neither a mass nor a control.
+ */
+function renderWithheldMassCell(
+  lines: readonly string[],
+  deliveredMass: DeliveredMassResult | null,
+  notAValidTarget: string | null,
+  estimate: CompareEstimateView | undefined,
+) {
+  const mass = notAValidTarget === null && typeof deliveredMass === 'number' ? deliveredMass : null;
+  return h('td', { style: CELL_STYLE, 'data-eligibility': 'withheld' }, [
+    h('span', { style: 'color:#cbd5e1;' }, '\u2014'),
+    ...(notAValidTarget !== null ? [notAValidTarget] : lines).map((line) =>
+      h('span', { key: line, style: NOTE_STYLE + 'color:#fbbf24;' }, line),
+    ),
+    mass === null || estimate === undefined
+      ? null
+      : h('span', { style: NOTE_STYLE }, [
+          h(
+            'button',
+            {
+              type: 'button',
+              'data-eligibility': 'estimate-control',
+              style: 'background:none;border:none;padding:0;color:#7dd3fc;text-decoration:underline;cursor:pointer;font:inherit;',
+              onClick: estimate.onToggle,
+            },
+            estimate.shown ? HIDE_ESTIMATE_CONTROL : SHOW_ESTIMATE_CONTROL,
+          ),
+          estimate.shown
+            ? h('span', { 'data-eligibility': 'estimate', style: 'display:block;margin-top:2px;' }, el5Estimate(formatMassKg(mass)))
+            : null,
+        ]),
+  ]);
 }
 
 const DOMINANCE_TITLE =
@@ -760,7 +836,8 @@ function renderRefusalRow(
     // for a body whose grid was refused.
     h('td', { style: CELL_STYLE, colSpan: 5 }, [
       h('span', { style: 'color:#cbd5e1;' }, copy.title),
-      h('span', { style: NOTE_STYLE }, copy.body),
+      // S20 Front E1: an L0 body is refused by name with EL-4 (its own sentence, prefixed).
+      h('span', { style: NOTE_STYLE }, notAValidTargetReason(tier) ?? copy.body),
     ]),
     ...renderFactCells(facts),
     // S20 Front D2: a refused body has no outbound window, so no paired return.
@@ -967,8 +1044,16 @@ function renderOkRow(
   nearZeroC3HiddenCount: number,
   vehicle?: LaunchVehicle,
   filter?: CompareFilterView,
+  estimate?: CompareEstimateView,
 ) {
   const { segmentation, echo } = result;
+  // S20 Front E1: the best window's eligibility; a failing orbit withholds the mass cell.
+  const notAValidTarget = notAValidTargetReason(tier);
+  const eligibilityLines = (() => {
+    const eligibility = bestWindowEligibility(result, tier, vehicle);
+    return eligibility === null ? [] : eligibilityStatusLines(eligibility);
+  })();
+  const massWithheld = notAValidTarget !== null || eligibilityLines.length > 0;
   const best = segmentation.bestPractical;
   const supportBoundary = supportBoundaryFor(tier);
   // Filter notices exist only for a body with a support boundary (L1 with an encounter).
@@ -1200,14 +1285,16 @@ function renderOkRow(
       : h('span', null, formatBreadth(widest, echo.depCellDays))),
 
     // Delivered mass.
-    h('td', { style: CELL_STYLE }, [
-      h('span', { style: `color:${massColor};` }, massSummary),
-      nearZeroMassCaveat,
-      mass.note ? h('span', { style: NOTE_STYLE }, mass.note) : null,
-      hasMassDetails
-        ? h('span', { style: NOTE_STYLE }, payloadCurveProvenance(vehicle, best.c3, result.payloadAtC3), nearZeroMassCaveat)
-        : null,
-    ]),
+    massWithheld
+      ? renderWithheldMassCell(eligibilityLines, result.deliveredMass, notAValidTarget, estimate)
+      : h('td', { style: CELL_STYLE }, [
+          h('span', { style: `color:${massColor};` }, massSummary),
+          nearZeroMassCaveat,
+          mass.note ? h('span', { style: NOTE_STYLE }, mass.note) : null,
+          hasMassDetails
+            ? h('span', { style: NOTE_STYLE }, payloadCurveProvenance(vehicle, best.c3, result.payloadAtC3), nearZeroMassCaveat)
+            : null,
+        ]),
 
     // With no supported cell there is no floor to anchor on: show a dash, never a non-finite number.
     // B-1 fix (2026-12-03 addendum): this is the second site (main.ts ~969-977 in the
@@ -1335,6 +1422,8 @@ function ComparePage() {
   const [data, setData] = useState<PageData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  // S20 Front E1, E-9: the rows whose withheld estimate is shown.
+  const [shownEstimates, setShownEstimates] = useState<ReadonlySet<string>>(new Set());
   // DEC-17-8 UI clause: "mode toggle (relative Δ=5 | absolute 25), both
   // labeled with values". Session state only — the DEC does not require URL
   // persistence.
@@ -1576,7 +1665,7 @@ function ComparePage() {
   const firstOk = data.results.find((result) => result.ok);
   const echo = firstOk && firstOk.ok ? firstOk.echo : null;
   // DEC-17-3 dominance verdicts, N<=5 — cheap enough to recompute per render.
-  const dominance = computeDominance(data.results);
+  const dominance = computeDominance(data.results, data.tiers);
   const nearZeroC3HiddenCount = data.results.reduce(
     (count, result) =>
       !result.ok
@@ -1702,6 +1791,18 @@ function ComparePage() {
                 nearZeroC3HiddenCount,
                 data.vehicle,
                 { hideUnsupported: data.hideUnsupported, onToggle: toggleHideUnsupported },
+                {
+                  shown: shownEstimates.has(result.bodyId),
+                  onToggle: () => {
+                    const next = new Set(shownEstimates);
+                    if (next.has(result.bodyId)) {
+                      next.delete(result.bodyId);
+                    } else {
+                      next.add(result.bodyId);
+                    }
+                    setShownEstimates(next);
+                  },
+                },
               ),
         ];
         if (isExpanded && result.ok) {
