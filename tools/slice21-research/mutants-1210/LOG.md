@@ -185,3 +185,20 @@ Free memory is now in each watch row.
 | 19:49 | 160 | 153 | 172 | 171 | 656 | survived 331, killed 323, timeout 2 | 0 | alive w0,w1,w2,w3; free 12777 MB; sleep events since 12:51: 0 |
 | 19:54 | 162 | 155 | 174 | 172 | 663 | survived 336, killed 325, timeout 2 | 0 | alive w0,w1,w2,w3; free 12306 MB; sleep events since 12:51: 0 |
 | 19:59 | 163 | 156 | 176 | 174 | 669 | survived 340, killed 327, timeout 2 | 0 | alive w0,w1,w2,w3; free 12810 MB; sleep events since 12:51: 1 |
+| 19:59 | | | | | | | | Kernel-Power 506 (entering Modern Standby) at 19:57:44 with the keep-awake (PID 39068) still alive; no 507 yet at 19:59:39; the workers were alive and recording at 19:59 |
+| 20:04 | 165 | 161 | 177 | 175 | 678 | survived 345, killed 331, timeout 2 | 0 | alive w0,w1,w2,w3; free 12851 MB; sleep events since 12:51: 1 |
+| 20:09 | 166 | 162 | 179 | 176 | 683 | survived 349, killed 332, timeout 2 | 0 | alive w0,w1,w2,w3; free 12796 MB; sleep events since 12:51: 1 |
+| 20:14 | 169 | 164 | 180 | 180 | 693 | survived 353, killed 338, timeout 2 | 0 | alive w0,w1,w2,w3; free 13013 MB; sleep events since 12:51: 1 |
+| 20:19 | 171 | 164 | 183 | 182 | 700 | survived 358, killed 340, timeout 2 | 0 | alive w0,w1,w2,w3; free 12026 MB; sleep events since 12:51: 1 |
+| 20:24 | 174 | 165 | 184 | 187 | 710 | survived 363, killed 345, timeout 2 | 0 | alive w0,w1,w2,w3; free 11349 MB; sleep events since 12:51: 1 |
+| 20:29 | 175 | 170 | 185 | 189 | 719 | survived 366, killed 351, timeout 2 | 0 | alive w0,w1,w2,w3; free 11752 MB; sleep events since 12:51: 1 |
+| 20:34 | 176 | 171 | 186 | 192 | 725 | survived 369, killed 354, timeout 2 | 0 | alive w0,w3; free 12066 MB; sleep events since 12:51: 1; exit w1 rc=0 2026-12-10T20:33:24-05:00;exit w2 rc=0 2026-12-10T20:33:01-05:00; |
+| 20:36 | 177 | 171 | 186 | 193 | 727 | survived 370, killed 355, timeout 2 | 0 | alive none; free 12898 MB; sleep events since 12:51: 1; exit w0 rc=0 2026-12-10T20:36:27-05:00;exit w1 rc=0 2026-12-10T20:33:24-05:00;exit w2 rc=0 2026-12-10T20:33:01-05:00;exit w3 rc=0 2026-12-10T20:34:52-05:00; |
+
+## Step 8: end of the time-box (20:33–20:36)
+
+All four workers exited `state: time-box`, rc 0: w2 20:33:01 (175 processed since 13:03), w1 20:33:24 (159), w3 20:34:52
+(183), w0 20:36:27 (173). `git status --porcelain` in each clone afterwards: only the marker. Results: 727 of 878 run
+(killed 355, survived 370, timeout 2, error 0); 151 not run (porkchop-view 25, return-leg-panel 126). Source mismatches: 0.
+Kernel-Power events from 01:15 to 20:36: 506 at 04:37:52, 507 at 12:49:37 (the pause), 506 at 19:57:44 with no 507
+logged by 20:36 (the workers kept recording through it). `SUMMARY.md`, `survivors-1210.csv` (from `make-summary.mjs`) written.
