@@ -1,12 +1,12 @@
-// S20 Front E1 (SLICE_20_FOUNDING.md §9.22 item 6.9): the MCP package carries the support data.
+// S20 Front E1 (SLICE_20_FOUNDING.md \u00a79.22 item 6.9): the MCP package carries the support data.
 //
 // Writes mcp/data/tier-support.json from docs/tier-sizing-per-body.json, trimmed to the fields
 // the eligibility check reads (src/v2/porkchop/eligibility.ts and the EL-2 / EL-4 tier sentence,
 // fullTierDisclosure in src/v2/porkchop/tier-disclosure.ts):
 //   des, tier, subReason, classification (TierAssignment requires it);
-//   encounter (jd, cd, body, dvKmS) — the L1 support boundary;
-//   terminationTdb — the L0 impactors' sentence;
-//   firstDayDriftKm — 3D/Biela's sentence; e — 2015 D1's sentence; Q — the Jupiter-crossing sentence.
+//   encounter (jd, cd, body, dvKmS) \u2014 the L1 support boundary;
+//   terminationTdb \u2014 the L0 impactors' sentence;
+//   firstDayDriftKm \u2014 3D/Biela's sentence; e \u2014 2015 D1's sentence; Q \u2014 the Jupiter-crossing sentence.
 // It records the source file's sha256 and commit; mcp/test/support-data.test.ts checks the hash.
 //
 // Generated from a clean, committed tree: the script refuses when the source file differs from

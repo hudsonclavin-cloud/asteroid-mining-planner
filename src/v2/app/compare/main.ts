@@ -682,7 +682,7 @@ function computeDominance(
       !isRefusal(result) &&
       result.segmentation.bestPractical !== null &&
       typeof result.deliveredMass === 'number' &&
-      // S20 Front E1 (§9.22 item 6.6): an ineligible best window leaves the Pareto ranking.
+      // S20 Front E1 (\u00a79.22 item 6.6): an ineligible best window leaves the Pareto ranking.
       bestWindowEligibility(result, tiers?.get(result.bodyId))?.eligible !== false
     ) {
       participants.push({
@@ -715,7 +715,7 @@ function computeDominance(
 }
 
 /**
- * S20 Front E1: the one eligibility check (§9.22 item 6) for a row's best practical window.
+ * S20 Front E1: the one eligibility check (\u00a79.22 item 6) for a row's best practical window.
  * Compare has no site selector, so the pairing part is 'n/a'; its one vehicle supplies the
  * launch-curve part. Null when the row has no best window.
  */
@@ -744,8 +744,8 @@ interface CompareEstimateView {
 }
 
 /**
- * S20 Front E1 (§9.22 items 6.3, 6.5 and 6.6): the delivered-mass cell of a row whose best
- * window fails the check on orbit support. "—", the status line, and the E-9 control
+ * S20 Front E1 (\u00a79.22 items 6.3, 6.5 and 6.6): the delivered-mass cell of a row whose best
+ * window fails the check on orbit support. "\u2014", the status line, and the E-9 control
  * revealing EL-5; an L0 body gets EL-4 and neither a mass nor a control.
  */
 function renderWithheldMassCell(

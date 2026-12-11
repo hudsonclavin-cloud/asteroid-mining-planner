@@ -167,7 +167,7 @@ interface CostCardState {
   /** True when deliveredMassKg rejected the inputs (INVALID_INPUT) — renders an
    *  em-dash + "invalid cell data", never the beyond-curve copy (audit MED-2). */
   readonly invalidInput: boolean;
-  /** S20 Front E1: the one eligibility check for this cell, vehicle and site (§9.22 item 6). */
+  /** S20 Front E1: the one eligibility check for this cell, vehicle and site (\u00a79.22 item 6). */
   readonly eligibility: Eligibility;
   /** EL-1 to EL-3 for a failing orbit or pairing, orbit first; empty when neither fails. */
   readonly statusLines: readonly string[];
@@ -187,7 +187,7 @@ function EligibilityStatusLines({ lines }: { readonly lines: readonly string[] }
 }
 
 /**
- * S20 Front E1 (§9.22 items 6.3 and 6.4): an unsupported orbit or an unverified pairing gets no
+ * S20 Front E1 (\u00a79.22 items 6.3 and 6.4): an unsupported orbit or an unverified pairing gets no
  * headline mass. The status line says why; the computed mass waits behind the E-9 control,
  * labelled EL-5. With no computed mass (beyond the curve, invalid input) there is no control.
  */
@@ -1110,7 +1110,7 @@ function PorkchopDedicatedPage() {
                 h(
                   'span',
                   { style: 'font-weight:700;color:#fff;' },
-                  costCardState.band === 'RED' || costCardState.deliveredKg === null || massWithheld ? '—' : formatKg(costCardState.deliveredKg),
+                  costCardState.band === 'RED' || costCardState.deliveredKg === null || massWithheld ? '\u2014' : formatKg(costCardState.deliveredKg),
                 ),
               ),
               h(

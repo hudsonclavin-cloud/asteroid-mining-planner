@@ -1,5 +1,5 @@
 // S20 Front E1, step 2: the planner's Mission cost card reads the one eligibility check
-// (SLICE_20_FOUNDING.md §9.22 items 6.3 to 6.5). The real page runs in a fake DOM (the
+// (SLICE_20_FOUNDING.md \u00a79.22 items 6.3 to 6.5). The real page runs in a fake DOM (the
 // tests/v2-dla-render.test.mjs pattern; the fake DOM is copied from it). Boundaries and
 // tiers come from the committed tier artifact.
 
@@ -365,7 +365,7 @@ function compileOnce() {
   compiled = true;
 }
 
-/** Loads the real page for `?body=…` in a fresh fake DOM, runs `body`, and restores the globals. */
+/** Loads the real page for `?body=\u2026` in a fresh fake DOM, runs `body`, and restores the globals. */
 async function withPage(search, body) {
   compileOnce();
   const names = [
@@ -461,7 +461,7 @@ const apophisDate = (() => {
 })();
 const EL1 = `Outside the supported orbit model: arrival is at or after the ${apophisDate} ${apophis.encounter.body} encounter. Delivered mass not certified.`;
 const EL3 =
-  'Vehicle–site pairing unverified: the Falcon Heavy — Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.';
+  'Vehicle\u2013site pairing unverified: the Falcon Heavy \u2014 Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.';
 
 test('99942: a supported cell shows its mass; the post-boundary cell withholds it behind E-9 with EL-1 and EL-5', async () => {
   await withPage('?body=asteroid-99942', async (document) => {
@@ -485,8 +485,8 @@ test('99942: a supported cell shows its mass; the post-boundary cell withholds i
     assert.ok(card.includes(EL1), card);
     assert.equal(card.split(EL1).length - 1, 1, 'EL-1 is shown once');
     assert.ok(!card.includes(supportedMass), `no mass anywhere on the card before the control is used:\n${card}`);
-    assert.match(card, /—delivered to/);
-    assert.match(card, /Delivered mass—/);
+    assert.match(card, /\u2014delivered to/);
+    assert.match(card, /Delivered mass\u2014/);
     assert.ok(card.includes('show the estimate'), card);
     assert.ok(!card.includes('Estimate, not certified'), card);
 
@@ -494,7 +494,7 @@ test('99942: a supported cell shows its mass; the post-boundary cell withholds i
     card = costCard(document).textContent;
     assert.ok(card.includes(`Estimate, not certified: ${supportedMass}.`), card);
     assert.ok(card.includes('hide the estimate'), card);
-    assert.match(card, /Delivered mass—/, 'the bottom row stays withheld');
+    assert.match(card, /Delivered mass\u2014/, 'the bottom row stays withheld');
 
     await clickControl(document);
     card = costCard(document).textContent;

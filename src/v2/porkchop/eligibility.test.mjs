@@ -1,9 +1,9 @@
-// Front E1 eligibility check tests (SLICE_20_FOUNDING.md §9.22 items 6 and 7).
+// Front E1 eligibility check tests (SLICE_20_FOUNDING.md \u00a79.22 items 6 and 7).
 //
 // Every boundary, tier and sub-reason is read from the committed tier artifact
 // (tools/slice18-research/tier-sizing-per-body.json, identical to the served
 // docs/ copy); nothing about a body is typed in here. The copy is checked
-// verbatim against §9.22 item 7.
+// verbatim against \u00a79.22 item 7.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,7 +58,7 @@ async function loadModules() {
 }
 
 const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
-/** 'YYYY-Mon-DD hh:mm' (CAD) → 'YYYY-MM-DD', by its own parse (not the module's). */
+/** 'YYYY-Mon-DD hh:mm' (CAD) \u2192 'YYYY-MM-DD', by its own parse (not the module's). */
 function cadDate(cd) {
   const [year, month, day] = cd.slice(0, 11).split('-');
   return `${year}-${MONTHS[month]}-${day}`;
@@ -78,7 +78,7 @@ function firstWith(records, tier, subReason) {
   return entry;
 }
 
-test('copy: EL-1 to EL-5 and the E-9 control are §9.22 item 7 verbatim', async () => {
+test('copy: EL-1 to EL-5 and the E-9 control are \u00a79.22 item 7 verbatim', async () => {
   const { copy } = await loadModules();
   assert.equal(
     copy.el1AfterEncounter('{D}', '{B}'),
@@ -90,7 +90,7 @@ test('copy: EL-1 to EL-5 and the E-9 control are §9.22 item 7 verbatim', async 
   );
   assert.equal(
     copy.el3PairingUnverified('{vehicle}', '{curveSite}', '{site}'),
-    'Vehicle–site pairing unverified: the {vehicle} launch curve is quoted for {curveSite}, not {site}. Delivered mass not certified.',
+    'Vehicle\u2013site pairing unverified: the {vehicle} launch curve is quoted for {curveSite}, not {site}. Delivered mass not certified.',
   );
   assert.equal(copy.el4NotAValidTarget('{tierSentence}'), 'Not a valid target. {tierSentence}');
   assert.equal(copy.el5Estimate('{mass}'), 'Estimate, not certified: {mass}.');
@@ -154,7 +154,7 @@ test('L2: a Jupiter-crossing body, a comet and 433 Eros (measured but unbounded)
   assert.equal(passing.eligible, true);
 });
 
-test('every sub-reason in the artifact gets the verdict §9.22 item 6.2 gives it (all 41,906 records)', async () => {
+test('every sub-reason in the artifact gets the verdict \u00a79.22 item 6.2 gives it (all 41,906 records)', async () => {
   const { eligibility, records } = await loadModules();
   const cell = { status: 'ok', depJD: 2400000.5, tofDays: 1 }; // before every L1 boundary
   const failing = new Set([
@@ -171,7 +171,7 @@ test('every sub-reason in the artifact gets the verdict §9.22 item 6.2 gives it
     counts[key] = (counts[key] ?? 0) + 1;
   }
   assert.equal(Object.keys(records).length, 41906);
-  // §9.22 item 6.2's counts: 482 Jupiter-crossing, 206 comets, 7 measured but unbounded fail;
+  // \u00a79.22 item 6.2's counts: 482 Jupiter-crossing, 206 comets, 7 measured but unbounded fail;
   // 31,050 unmeasured pass; the 11 L0 bodies fail.
   assert.equal(counts['L2/structurally-blind-jupiter-crossing/fail'], 482);
   assert.equal(counts['L2/structurally-blind-comet/fail'], 206);
@@ -218,7 +218,7 @@ test('pairing: Falcon Heavy at Cape Canaveral is verified, at Vandenberg SFB unv
   assert.deepEqual(vandenberg.vehicleSite, {
     ok: false,
     reason:
-      'Vehicle–site pairing unverified: the Falcon Heavy — Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.',
+      'Vehicle\u2013site pairing unverified: the Falcon Heavy \u2014 Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.',
   });
   assert.equal(vandenberg.eligible, false);
 
@@ -243,7 +243,7 @@ test('launch curve: a C3 beyond the curve, a non-finite C3 and an invalid budget
   const beyond = vehicles.deliveredMassKg(falconHeavy, lastAnchor + 1, ONE_WAY_BUDGET, 'one-way');
   assert.equal(vehicles.isBeyondCurve(beyond), true);
   const result = eligibility.checkEligibility({ tier: null, cell, launch: { vehicle: falconHeavy, result: beyond }, siteName: 'Cape Canaveral' });
-  assert.deepEqual(result.launchCurve, { ok: false, reason: 'No published payload data past this C3 — not extrapolating.' });
+  assert.deepEqual(result.launchCurve, { ok: false, reason: 'No published payload data past this C3 \u2014 not extrapolating.' });
   assert.equal(result.eligible, false);
   // Solver, orbit and pairing still pass: the parts are independent.
   assert.deepEqual(result.solver, { ok: true });
@@ -300,7 +300,7 @@ test('two failing parts: the status lines list the orbit first, then the pairing
   const lines = eligibility.eligibilityStatusLines(result);
   assert.equal(lines.length, 2);
   assert.ok(lines[0].startsWith('Outside the supported orbit model: arrival is at or after the '));
-  assert.ok(lines[1].startsWith('Vehicle–site pairing unverified: '));
+  assert.ok(lines[1].startsWith('Vehicle\u2013site pairing unverified: '));
   // The same reason twice is shown once.
   const doubled = { ...result, vehicleSite: result.orbitSupport };
   assert.deepEqual(eligibility.eligibilityStatusLines(doubled), [lines[0]]);

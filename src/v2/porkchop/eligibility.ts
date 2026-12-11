@@ -1,4 +1,4 @@
-// Front E1: one eligibility check (SLICE_20_FOUNDING.md §9.22 item 6), used by the planner,
+// Front E1: one eligibility check (SLICE_20_FOUNDING.md \u00a79.22 item 6), used by the planner,
 // Compare and the MCP package. Four parts and one verdict:
 //
 //   solver        the cell's solver status is `ok`
@@ -56,7 +56,7 @@ export interface Eligibility {
 }
 
 export interface EligibilityCell {
-  /** Solver status token (`ok`, `no_solution`, `stall`, `through-sun`, …). */
+  /** Solver status token (`ok`, `no_solution`, `stall`, `through-sun`, \u2026). */
   readonly status: string;
   readonly depJD: number;
   readonly tofDays: number;
@@ -75,7 +75,7 @@ export interface EligibilityInput {
   readonly siteName?: string;
 }
 
-/** Curve sites quoted from the Florida east coast: verified at Cape Canaveral (§9.22 item 6.4). */
+/** Curve sites quoted from the Florida east coast: verified at Cape Canaveral (\u00a79.22 item 6.4). */
 const CAPE_CURVE_SITES: ReadonlySet<string> = new Set(['KSC', 'CCSFS']);
 
 const OK: EligibilityPart = Object.freeze({ ok: true } as const);

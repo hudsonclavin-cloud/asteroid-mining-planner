@@ -1,4 +1,4 @@
-// S20 Front E1 (SLICE_20_FOUNDING.md §9.22 item 6.9): the shipped support data is generated from
+// S20 Front E1 (SLICE_20_FOUNDING.md \u00a79.22 item 6.9): the shipped support data is generated from
 // docs/tier-sizing-per-body.json by mcp/scripts/build-support-data.mjs, never by hand. This test
 // checks the recorded sha256 against the source file and re-trims the source to compare.
 

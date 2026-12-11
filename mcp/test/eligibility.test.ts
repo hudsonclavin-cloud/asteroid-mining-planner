@@ -1,4 +1,4 @@
-// S20 Front E1, step 4 (SLICE_20_FOUNDING.md §9.22 items 6.5, 6.7 and 6.8): the MCP tools carry the
+// S20 Front E1, step 4 (SLICE_20_FOUNDING.md \u00a79.22 items 6.5, 6.7 and 6.8): the MCP tools carry the
 // one eligibility check. Boundaries and tiers come from the shipped support data, whose hash
 // against docs/tier-sizing-per-body.json is checked in support-data.test.ts.
 
@@ -21,7 +21,7 @@ type Verdict = {
   diagnostics?: Record<string, unknown>;
 };
 
-// RECON §3c: 99942, departure 2028-08-12, TOF 245.46149144254278 d, M=0, arrival 2029-04-14.
+// RECON \u00a73c: 99942, departure 2028-08-12, TOF 245.46149144254278 d, M=0, arrival 2029-04-14.
 const APOPHIS_CELL = { designation: '99942', departureDate: '2028-08-12', tofDays: 245.46149144254278, M: 0 as const };
 // An eligible cell: 2020 FK3 is L2 unmeasured, and this cell's C3 (0.61) is inside every Falcon Heavy anchor.
 const FK3_CELL = { designation: '2020 FK3', departureDate: '2027-07-11', tofDays: 266, M: 0 as const };
@@ -34,7 +34,7 @@ async function el1ForApophis(): Promise<string> {
   return `Outside the supported orbit model: arrival is at or after the ${year}-${months[month!]}-${day} ${record.encounter.body} encounter. Delivered mass not certified.`;
 }
 
-test('E1: the RECON §3c Apophis cell is feasible:false with EL-1, and its mass, 2,013.98 kg, under diagnostics', async () => {
+test('E1: the RECON \u00a73c Apophis cell is feasible:false with EL-1, and its mass, 2,013.98 kg, under diagnostics', async () => {
   const el1 = await el1ForApophis();
   const envelope = await runEstimateMissionCost({ ...APOPHIS_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'cape-canaveral' });
   assert.equal(envelope.refusal, undefined);
@@ -95,7 +95,7 @@ test('E1: an eligible cell keeps feasible:true and reports every part', async ()
 
 test('E1: Falcon Heavy at Vandenberg SFB is unverified (EL-3); at Cape Canaveral it is verified', async () => {
   const el3 =
-    'Vehicle–site pairing unverified: the Falcon Heavy — Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.';
+    'Vehicle\u2013site pairing unverified: the Falcon Heavy \u2014 Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.';
   for (const run of [
     () => runEstimateMissionCost({ ...FK3_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' }),
     () => runExplainCell({ ...FK3_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' }),

@@ -1,4 +1,4 @@
-// S20 Front E1 (SLICE_20_FOUNDING.md §9.22 items 6.1, 6.5, 6.7 to 6.9): the MCP side of the one
+// S20 Front E1 (SLICE_20_FOUNDING.md \u00a79.22 items 6.1, 6.5, 6.7 to 6.9): the MCP side of the one
 // eligibility check. The check itself is src/v2/porkchop/eligibility.ts, unchanged; this file
 // loads the trimmed support data the package ships (mcp/data/tier-support.json, written by
 // mcp/scripts/build-support-data.mjs) and shapes the verdict for the envelopes.

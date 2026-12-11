@@ -36,7 +36,7 @@ export const porkchopScanInputSchema = z.object({
   gridDeparture: z.number().int().positive().default(DEFAULT_GRID_DEPARTURE),
   gridTof: z.number().int().positive().default(DEFAULT_GRID_TOF),
   topN: z.number().int().min(1).max(50).default(DEFAULT_TOP_N),
-  // S20 Front E1 (§9.22 item 6.8): ineligible cells are left out by default and counted;
+  // S20 Front E1 (\u00a79.22 item 6.8): ineligible cells are left out by default and counted;
   // true includes them, each marked feasible:false with its eligibility parts.
   includeIneligible: z.boolean().default(false)
 });

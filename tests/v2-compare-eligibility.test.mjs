@@ -1,5 +1,5 @@
-// S20 Front E1, step 3: Compare reads the one eligibility check (SLICE_20_FOUNDING.md §9.22
-// item 6.6). An ineligible best window (reachable with the filter off) shows "—" with its
+// S20 Front E1, step 3: Compare reads the one eligibility check (SLICE_20_FOUNDING.md \u00a79.22
+// item 6.6). An ineligible best window (reachable with the filter off) shows "\u2014" with its
 // status line and the E-9 control revealing EL-5, and leaves the Pareto dominance
 // computation. Tiers and boundaries come from the committed tier artifact.
 
@@ -105,7 +105,7 @@ function row(bodyId, { c3 = 1, breadthCells = 2, deliveredMass = 12_345, dateIso
 const MASS_CELL = 5;
 function massCell(m, result, tier, { shown = false, onToggle = () => {}, filterOff = true } = {}) {
   const vehicle = m.vehicles.LAUNCH_VEHICLES[0];
-  const rendered = m.renderOkRow(result, 'Body', 'Falcon Heavy — Expendable', false, () => {}, undefined, undefined, tier, false, 0,
+  const rendered = m.renderOkRow(result, 'Body', 'Falcon Heavy \u2014 Expendable', false, () => {}, undefined, undefined, tier, false, 0,
     vehicle, { hideUnsupported: !filterOff, onToggle: () => {} }, { shown, onToggle });
   return rendered.props.children[MASS_CELL];
 }
@@ -126,7 +126,7 @@ test('setup: the two windows sit on either side of the Apophis boundary read fro
   assert.ok(isoToJd(EARLY.dateIso) + EARLY.tofDays < apophis.encounter.jd);
 });
 
-test('an ineligible best window: "—", EL-1 and the E-9 control; the control reveals EL-5 and hides it again', async () => {
+test('an ineligible best window: "\u2014", EL-1 and the E-9 control; the control reveals EL-5 and hides it again', async () => {
   const m = await loadCompareRenderers();
   const eligibleText = textOf(massCell(m, row('asteroid-99942', EARLY), apophis));
   const massText = eligibleText.match(/^([0-9,]+ kg)/)?.[1];
@@ -135,7 +135,7 @@ test('an ineligible best window: "—", EL-1 and the E-9 control; the control re
   let toggled = 0;
   const hidden = massCell(m, row('asteroid-99942', LATE), apophis, { onToggle: () => { toggled += 1; } });
   const hiddenText = textOf(hidden);
-  assert.ok(hiddenText.startsWith('—'), hiddenText);
+  assert.ok(hiddenText.startsWith('\u2014'), hiddenText);
   assert.ok(hiddenText.includes(EL1), hiddenText);
   assert.ok(hiddenText.includes('show the estimate'), hiddenText);
   assert.ok(!hiddenText.includes(massText), `no mass before the control is used: ${hiddenText}`);
