@@ -36,6 +36,10 @@ One eligibility check, shared with Aster's planner and Compare pages, now decide
 - `porkchop_scan` leaves ineligible cells out of `bestCells` by default and reports how many in `summary.ineligibleCells` (they are also counted in `infeasibleCells`). The new optional input `includeIneligible: true` includes them, each with `feasible: false`, `eligible: false`, a `reason`, its parts and its computed values (`c3`, `nearZeroC3`, `vInfDep`, `vInfArr`) under `diagnostics`. Every returned cell carries `eligible` and `eligibility`, and `summary.bestCell` is the best eligible cell, or `null` when there is none.
 - The package ships `mcp/data/tier-support.json`, the per-body tier data the check reads, generated from `docs/tier-sizing-per-body.json` by `scripts/build-support-data.mjs`; a test checks its recorded sha256 against the source.
 
+## Publishing
+
+Restore the two eval files `npm run eval` rewrites (`git checkout -- mcp/eval/slice15-eval-report.json mcp/eval/slice15-eval-summary.md`) before `npm publish`: the publish gate refuses a dirty tree.
+
 ## Resources (4)
 
 | URI | Contents |
