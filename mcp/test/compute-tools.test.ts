@@ -524,7 +524,7 @@ test('T21b estimate_mission_cost unknown well-formed ids return structured refus
   assert.equal(siteEnvelope.value, null);
 });
 
-test('T22 estimate_mission_cost flags RED selected sites without hiding the mass math', async () => {
+test('T22 estimate_mission_cost flags RED selected sites with the mass math under diagnostics', async () => {
   const envelope = await runEstimateMissionCost({
     designation: '99942',
     departureDate: '2027-04-07',
