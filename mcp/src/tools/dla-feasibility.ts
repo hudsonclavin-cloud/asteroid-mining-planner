@@ -132,6 +132,7 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
         feasible: false,
         reason: ineligibleReason(eligibility),
         ...eligibilityFields(eligibility),
+        ...tierDisclosureField(tier),
         departureDate: args.departureDate,
         tofDays: quantity(args.tofDays, 'days', {
           confidence: 'derived',

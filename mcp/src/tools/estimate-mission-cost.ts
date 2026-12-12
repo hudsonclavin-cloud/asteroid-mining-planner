@@ -165,6 +165,7 @@ export async function runEstimateMissionCost(args: z.output<typeof estimateMissi
         feasible: false,
         reason: ineligibleReason(unsolved),
         ...eligibilityFields(unsolved),
+        ...tierDisclosureField(tier),
         vehicleId: args.vehicleId,
         departureDate: args.departureDate,
         tofDays: quantity(args.tofDays, 'days', {

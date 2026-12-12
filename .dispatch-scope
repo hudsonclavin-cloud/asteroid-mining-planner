@@ -1,15 +1,8 @@
-# S20_FRONT_E1_FIX_2026-12-11 (Front E1 fix round, audit findings E1-01 to E1-19)
-src/v2/app/compare/main.ts
-src/v2/app/porkchop/main.ts
-src/v2/porkchop/eligibility-copy.ts
-src/v2/porkchop/supported-filter-copy.ts
-tests/v2-compare-eligibility.test.mjs
-tests/v2-compare-filter-truth.test.mjs
-tests/v2-compare-filter-ui.test.mjs
-tests/v2-compare-honesty.test.mjs
+# S20_FRONT_E_AUDITFIX_2026-12-12 (part E1FIX, cycle 1: E1F-02, E1F-03, E1F-06, E1F-10)
+mcp/src/tools/estimate-mission-cost.ts
+mcp/src/tools/explain-cell.ts
+mcp/src/tools/dla-feasibility.ts
+mcp/test/eligibility.test.ts
+mcp/test/compute-tools.test.ts
 tests/v2-eligibility-card.test.mjs
-mcp/src/tools/*.ts
-mcp/test/*.ts
-mcp/README.md
-mcp/scripts/build-support-data.mjs
-mcp/data/tier-support.json
+.dispatch-scope

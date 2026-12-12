@@ -171,6 +171,7 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
         feasible: false,
         reason: ineligibleReason(unsolved),
         ...eligibilityFields(unsolved),
+        ...tierDisclosureField(tier),
         departureDate: args.departureDate,
         tofDays: quantity(args.tofDays, 'days', {
           confidence: 'derived',

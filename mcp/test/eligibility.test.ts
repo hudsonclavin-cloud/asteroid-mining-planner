@@ -422,6 +422,10 @@ test('E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDiscl
     await runPorkchopScan({ designation: '2020 FK3', departureStart: '2027-07-11', departureEnd: '2027-07-12', tofMinDays: 266, tofMaxDays: 266.02, M: 0, gridDeparture: 2, gridTof: 2, topN: 2 }),
     // Ineligible for another reason (pairing), the disclosure still rides with the numbers.
     await runEstimateMissionCost({ ...FK3_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' }),
+    // E1F-02: an unsolved cell of the same body carries it too.
+    await runEstimateMissionCost({ ...THROUGH_SUN_CELL, vehicleId: 'falcon-heavy-expendable' }),
+    await runExplainCell({ ...THROUGH_SUN_CELL }),
+    await runDlaFeasibility({ ...THROUGH_SUN_CELL }),
   ];
   for (const envelope of answers) {
     assert.equal((envelope.value as { tierDisclosure?: string }).tierDisclosure, sentence, envelope.tool);
