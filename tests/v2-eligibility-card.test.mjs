@@ -581,6 +581,12 @@ test('a revealed estimate is hidden again when another post-boundary cell is pin
     card = costCard(document).textContent;
     assert.ok(card.includes('show the estimate'), card);
     assert.ok(!card.includes('Estimate, not certified'), card);
+    // E1F-06: a site change hides it too.
+    await clickControl(document);
+    await selectSite(document, 'Vandenberg SFB');
+    card = costCard(document).textContent;
+    assert.ok(card.includes('show the estimate'), card);
+    assert.ok(!card.includes('Estimate, not certified'), card);
   });
 });
 
