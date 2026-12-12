@@ -62,7 +62,13 @@ import {
   notAValidTargetReason,
   type Eligibility,
 } from '../../porkchop/eligibility.js';
-import { el5Estimate, HIDE_ESTIMATE_CONTROL, SHOW_ESTIMATE_CONTROL } from '../../porkchop/eligibility-copy.js';
+import {
+  AMBER_MASS_CAVEAT,
+  el5Estimate,
+  HIDE_ESTIMATE_CONTROL,
+  RED_LAUNCH_GEOMETRY_HEADLINE,
+  SHOW_ESTIMATE_CONTROL,
+} from '../../porkchop/eligibility-copy.js';
 import {
   createPairedReturnController,
   resolvePairedReturn,
@@ -232,6 +238,11 @@ function WithheldMassHeadline({
           ),
           showEstimate
             ? h('div', { 'data-eligibility': 'estimate', style: 'margin-top:4px;' }, el5Estimate(formatKg(state.deliveredKg)))
+            : null,
+          // S20 Front E1 (\u00a79.23 E1-16a): the revealed estimate is the same mass the card's AMBER
+          // caveat is about, so it keeps that caveat on an AMBER cell.
+          showEstimate && state.band === 'AMBER'
+            ? h('div', { 'data-eligibility': 'amber-caveat', style: 'font-size:11px;color:#fbbf24;line-height:1.45;margin-top:6px;' }, AMBER_MASS_CAVEAT)
             : null,
         ),
   );
@@ -971,7 +982,7 @@ function PorkchopDedicatedPage() {
                 ? h(
                     'div',
                     { key: 'card-headline', style: 'margin:6px 0 10px;' },
-                    h('div', { style: 'font-size:22px;font-weight:700;color:#fca5a5;line-height:1.3;' }, 'Not feasible at screening fidelity'),
+                    h('div', { style: 'font-size:22px;font-weight:700;color:#fca5a5;line-height:1.3;' }, RED_LAUNCH_GEOMETRY_HEADLINE),
                     h(
                       'div',
                       { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
@@ -1026,7 +1037,7 @@ function PorkchopDedicatedPage() {
                       ? h(
                           'div',
                           { style: 'font-size:11px;color:#fbbf24;line-height:1.45;margin-top:6px;' },
-                          'Delivered mass excludes the launch-site payload penalty for this DLA band; Aster does not model that penalty.',
+                          AMBER_MASS_CAVEAT,
                         )
                       : null,
                     unmeasuredDisclosure && costCardState.deliveredKg !== null

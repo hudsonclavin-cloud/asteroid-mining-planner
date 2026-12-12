@@ -281,6 +281,9 @@ function storage(initial = {}) {
 // Every cell converges with the same values, so a cell's mass is the same everywhere and only
 // its arrival date (and the selected site) decides eligibility. c3 = 1 km^2/s^2 is inside every
 // curve; DLA 10 deg is GREEN at both sites.
+// The fake worker's DLA for every cell (degrees): 10 is GREEN at Cape Canaveral, 40 is AMBER.
+let workerDlaDeg = 10;
+
 function gridCells(gridParams, M) {
   const cells = [];
   for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
@@ -293,7 +296,7 @@ function gridCells(gridParams, M) {
         tofDays: gridParams.tofMinDays + (gridParams.tofMaxDays - gridParams.tofMinDays) * tofFraction,
         status: 'ok',
         M,
-        branches: [{ branch: 'single', converged: true, c3: 1, vInfDep: 1, vInfArr: 2, dlaDeg: 10, x: 0 }],
+        branches: [{ branch: 'single', converged: true, c3: 1, vInfDep: 1, vInfArr: 2, dlaDeg: workerDlaDeg, x: 0 }],
         selectedBranch: 0,
       });
     }
@@ -560,5 +563,57 @@ test('2020 FK3 (L2 unmeasured, the default page): the mass shows with its disclo
     );
     assert.equal(byData(document.app, 'l2-unmeasured').length, 1);
     assert.equal(byData(document.app, 'withheld').length, 0);
+  });
+});
+
+// Mutant killed (audit mutant C, E1-07): the card keeps a revealed estimate showing when the pinned
+// cell changes, so the next post-boundary cell opens with an estimate nobody asked for.
+test('a revealed estimate is hidden again when another post-boundary cell is pinned', async () => {
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, LONG_TOF.x, LONG_TOF.y);
+    await clickControl(document);
+    let card = costCard(document).textContent;
+    assert.ok(card.includes('Estimate, not certified'), card);
+    assert.ok(card.includes('hide the estimate'), card);
+
+    await pin(document, LONG_TOF.x, LONG_TOF.y + 19);
+    assert.match(document.app.textContent, UNSUPPORTED_PANEL, 'setup: the second cell is also post-boundary');
+    card = costCard(document).textContent;
+    assert.ok(card.includes('show the estimate'), card);
+    assert.ok(!card.includes('Estimate, not certified'), card);
+  });
+});
+
+// S20 Front E1 audit fix (SLICE_20_FOUNDING.md \u00a79.23, E1-16a): the revealed estimate keeps the card's
+// existing AMBER caveat; a GREEN cell has none. The caveat is the sentence the supported AMBER card shows.
+test('a revealed estimate on an AMBER cell keeps the AMBER caveat; GREEN has none; hidden, neither', async () => {
+  const CAVEAT = 'Delivered mass excludes the launch-site payload penalty for this DLA band; Aster does not model that penalty.';
+  workerDlaDeg = 40;
+  try {
+    await withPage('?body=asteroid-99942', async (document) => {
+      await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+      assert.ok(costCard(document).textContent.includes(CAVEAT), 'setup: the supported AMBER card shows the caveat beside its mass');
+      await pin(document, LONG_TOF.x, LONG_TOF.y);
+      let card = costCard(document).textContent;
+      assert.ok(card.includes('AMBER'), card);
+      assert.ok(card.includes('show the estimate'), card);
+      assert.ok(!card.includes(CAVEAT), 'no mass, no caveat');
+      await clickControl(document);
+      card = costCard(document).textContent;
+      assert.ok(card.includes('Estimate, not certified'), card);
+      assert.equal(card.split(CAVEAT).length - 1, 1, card);
+      await clickControl(document);
+      assert.ok(!costCard(document).textContent.includes(CAVEAT));
+    });
+  } finally {
+    workerDlaDeg = 10;
+  }
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, LONG_TOF.x, LONG_TOF.y);
+    await clickControl(document);
+    const card = costCard(document).textContent;
+    assert.ok(card.includes('Estimate, not certified'), card);
+    assert.ok(card.includes('GREEN'), card);
+    assert.ok(!card.includes(CAVEAT), card);
   });
 });
