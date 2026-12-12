@@ -824,3 +824,14 @@ Audit: `S20_FRONT_E1_AUDIT_2026-12-11` (fresh Opus session) of `s20-front-e1` (`
    - EL-9 replaces the ending `Not certified; ranking unchanged.`: `Not certified; kept in its place in the list but left out of the Pareto comparison.`
    - EL-10 replaces the MCP assumption "…delivered mass is still shown, but the launch is flagged siteFeasible:false.": `Selected site is outside the direct-injection screening band for this cell (siteFeasible:false); the delivered mass is under diagnostics and is not certified.`
    - EL-11 the README's "Before 0.2.0…" sentence: `Before 0.2.0 these tools returned feasible: true for cells the eligibility check now refuses, and the tools that compute a delivered mass returned it at the top level.`
+
+### §9.24 Finishing Front E in one run; relabel copy — Hudson, 2026-12-11; approved with this commit
+§9.23 merged (PR #41) before Nova's revision of it; founding docs are additive-only, so this entry carries the revision.
+1. **Amends §9.23 item 6.** Hudson, 2026-12-11: "time to try a brute force method". The E1 fix, its re-audit, the E2 build and its audit run as one coordinated overnight run (`S20_FRONT_E_FINISH_2026-12-11`), without a human ruling between rounds. A fresh session audits each part; a fix worker may fix only findings that break a locked rule or lack a test, at most two audit-fix cycles per part; a finding that needs new copy or a new rule stops that item and is listed for Hudson. Nova then reviews both bundles with its own mutation check, which replaces §9.23 item 6's re-audit. Nothing is pushed, merged or published until Hudson has Nova's review.
+2. **Relabel copy approved by Hudson in chat (2026-12-10), built in E2:**
+   - RL-1 the planner card heading "Mission cost" becomes `Modeled delivered mass`
+   - RL-2 the green launch-geometry badge reads `Within site geometry limits`
+   - RL-3 Compare's mass column header becomes `Reference mass at fixed ΔV`
+   - RL-4 "Replay tour" becomes `Open demo scenario`
+   - RL-5 the orbit-class filter shows `Amor`, `Apollo`, `Aten`, `Atira` in place of their codes, and an empty result offers `Clear filters`
+   - RL-6 the validation percentage states its scope: `{max}% maximum error on selected held-out interpolation segments ({all}% across the full held-out set)`, both numbers read from the committed validation artifact
