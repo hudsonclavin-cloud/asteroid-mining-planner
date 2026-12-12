@@ -581,12 +581,15 @@ test('a revealed estimate is hidden again when another post-boundary cell is pin
     card = costCard(document).textContent;
     assert.ok(card.includes('show the estimate'), card);
     assert.ok(!card.includes('Estimate, not certified'), card);
-    // E1F-06: a site change hides it too.
-    await clickControl(document);
-    await selectSite(document, 'Vandenberg SFB');
-    card = costCard(document).textContent;
-    assert.ok(card.includes('show the estimate'), card);
-    assert.ok(!card.includes('Estimate, not certified'), card);
+    // E1F-06: a vehicle or mode change hides it too (a site change re-pins the cell, so it cannot show this).
+    for (const picker of ['Launch vehicle', 'Mission mode']) {
+      await clickControl(document);
+      const select = findElements(findElements(document.app, 'label').find((entry) => entry.textContent.startsWith(picker)), 'select')[0];
+      select.value = findElements(select, 'option').find((option) => option.value !== select.value).value;
+      select.dispatchEvent({ type: 'input' });
+      await flushEffects();
+      assert.ok(costCard(document).textContent.includes('show the estimate'), picker);
+    }
   });
 });
 
