@@ -27,6 +27,7 @@ import {
   ineligibleReason,
   notAValidTargetRefusal,
   supportDataProvenance,
+  tierDisclosureField,
   tierForDesignation
 } from './eligibility-shared.js';
 
@@ -43,7 +44,7 @@ export function registerDlaFeasibilityTool(server: McpServer): void {
     'dla_feasibility',
     {
       title: 'Assess DLA launch-site feasibility',
-      description: 'Return DLA and launch-site screening verdicts for one Lambert cell. Unknown bodies and unknown siteIds return not_found; departure dates outside the committed Earth ephemeris span return out_of_envelope.',
+      description: 'Return DLA and launch-site screening verdicts for one Lambert cell. Unknown bodies and unknown siteIds return not_found; departure dates outside the committed Earth ephemeris span return out_of_envelope. Every answer carries the eligibility check (solver and orbit support; this tool has no vehicle, so the pairing and launch-curve parts are n/a); an ineligible cell is feasible:false with the DLA and site rows under diagnostics. Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
       inputSchema: dlaFeasibilityInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS
@@ -129,7 +130,7 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
       tool: 'dla_feasibility',
       value: {
         feasible: false,
-        reason: 'Lambert solver returned no converged branch for the requested cell.',
+        reason: ineligibleReason(eligibility),
         ...eligibilityFields(eligibility),
         departureDate: args.departureDate,
         tofDays: quantity(args.tofDays, 'days', {
@@ -183,12 +184,13 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
   return makeEnvelope({
     tool: 'dla_feasibility',
     value: eligibility.eligible
-      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), ...computed }
+      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), ...tierDisclosureField(tier), ...computed }
       : {
           feasible: false,
           reason: ineligibleReason(eligibility),
           ...cellIdentity,
           ...eligibilityFields(eligibility),
+          ...tierDisclosureField(tier),
           diagnostics: computed
         },
     provenance: [...baseComputeProvenance(), supportDataProvenance()],

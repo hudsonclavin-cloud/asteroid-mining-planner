@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Slice9NeaBody } from '../../../src/v2/boundary/slice9-nea-catalog.js';
 import { dlaDegFromVInf } from '../../../src/v2/core/lambert/dla.js';
 import { type CanonicalState } from '../../../src/v2/core/types.js';
+import { EL10_SITE_OUTSIDE_BAND_ASSUMPTION } from '../../../src/v2/porkchop/eligibility-copy.js';
 import { NON_FINITE_C3, payloadAtC3 } from '../../../src/v2/porkchop/launch-vehicles.js';
 import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
 import {
@@ -11,7 +12,9 @@ import {
   INELIGIBLE_ASSUMPTION,
   ineligibleReason,
   notAValidTargetRefusal,
+  RED_LAUNCH_GEOMETRY_REASON,
   supportDataProvenance,
+  tierDisclosureField,
   tierForDesignation
 } from './eligibility-shared.js';
 import { makeEnvelope, quantity, refuse } from '../envelope/index.js';
@@ -54,7 +57,7 @@ export function registerExplainCellTool(server: McpServer): void {
     'explain_cell',
     {
       title: 'Explain one Lambert cell',
-      description: 'Return the ordered derivation trail for one departure/TOF cell. Unknown bodies return not_found; selecting a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating.',
+      description: 'Return the ordered derivation trail for one departure/TOF cell. Unknown bodies return not_found; selecting a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its derivation trail under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED). Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
       inputSchema: explainCellInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS
@@ -166,7 +169,7 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
       tool: 'explain_cell',
       value: {
         feasible: false,
-        reason: 'Lambert solver returned no converged branch for the requested cell.',
+        reason: ineligibleReason(unsolved),
         ...eligibilityFields(unsolved),
         departureDate: args.departureDate,
         tofDays: quantity(args.tofDays, 'days', {
@@ -357,8 +360,15 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
       : {}),
     ...(vehicle && site ? { siteName: site.name } : {})
   });
+  // A RED site is not a fifth eligibility part: the check passes, but the planner withholds the mass at
+  // RED, so the tool reports feasible:false the same way. The site verdict alone triggers it.
+  const redLaunchGeometry = site !== undefined && classifyDlaForSite(dlaDeg, site) === 'RED';
+  const feasible = eligibility.eligible && !redLaunchGeometry;
   if (!eligibility.eligible) {
     assumptions.unshift(INELIGIBLE_ASSUMPTION);
+  }
+  if (redLaunchGeometry && vehicle) {
+    assumptions.unshift(EL10_SITE_OUTSIDE_BAND_ASSUMPTION);
   }
   const cellIdentity = {
     bodyId: body.bodyId,
@@ -373,13 +383,14 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
 
   return makeEnvelope({
     tool: 'explain_cell',
-    value: eligibility.eligible
-      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), stages }
+    value: feasible
+      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), ...tierDisclosureField(tier), stages }
       : {
           feasible: false,
-          reason: ineligibleReason(eligibility),
+          reason: eligibility.eligible ? RED_LAUNCH_GEOMETRY_REASON : ineligibleReason(eligibility),
           ...cellIdentity,
           ...eligibilityFields(eligibility),
+          ...tierDisclosureField(tier),
           diagnostics: { stages }
         },
     provenance: [...provenance, supportDataProvenance()],

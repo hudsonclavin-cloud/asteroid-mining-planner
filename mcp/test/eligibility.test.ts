@@ -11,6 +11,12 @@ import { runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
 import { runExplainCell } from '../src/tools/explain-cell.js';
 import { porkchopScanInputSchema, runPorkchopScan } from '../src/tools/porkchop-scan.js';
 import { loadSupportData } from '../src/tools/eligibility-shared.js';
+import { fullTierDisclosure } from '../../src/v2/porkchop/tier-disclosure.js';
+import {
+  EL10_SITE_OUTSIDE_BAND_ASSUMPTION,
+  RED_LAUNCH_GEOMETRY_HEADLINE,
+  SOLVER_THROUGH_SUN_REASON,
+} from '../../src/v2/porkchop/eligibility-copy.js';
 
 type Part = { ok: true } | { ok: false; reason: string } | 'n/a';
 type Verdict = {
@@ -164,7 +170,15 @@ test('E1: porkchop_scan leaves ineligible cells out by default and counts them; 
     gridTof: 10,
     topN: 50,
   };
-  type ScanCell = { c3: { value: number }; feasible: boolean; eligible: boolean; eligibility: { orbitSupport: Part } };
+  type ScanCell = {
+    c3?: { value: number };
+    diagnostics?: { c3: { value: number } };
+    feasible: boolean;
+    eligible: boolean;
+    eligibility: { orbitSupport: Part };
+  };
+  // \u00a79.23 E1-01: an ineligible cell's computed values sit under diagnostics.
+  const c3Of = (cell: ScanCell) => (cell.diagnostics ?? (cell as { c3: { value: number } })).c3.value;
   type ScanValue = {
     summary: { feasibleCells: { value: number }; infeasibleCells: { value: number }; ineligibleCells: { value: number }; ineligibleIncluded: boolean };
     bestCells: ScanCell[];
@@ -196,7 +210,225 @@ test('E1: porkchop_scan leaves ineligible cells out by default and counts them; 
     assert.deepEqual(cell.eligibility.orbitSupport, { ok: false, reason: el1 });
   }
   for (let index = 1; index < included.bestCells.length; index += 1) {
-    assert.ok(included.bestCells[index - 1]!.c3.value <= included.bestCells[index]!.c3.value);
+    assert.ok(c3Of(included.bestCells[index - 1]!) <= c3Of(included.bestCells[index]!));
   }
   assert.match(optedIn.coverage?.selection_rule ?? '', /ineligible cells included/);
+});
+
+// ---------------------------------------------------------------------------
+// S20 Front E1 audit fix (SLICE_20_FOUNDING.md \u00a79.23): E1-01, E1-17, E1-10, E1-05, E1-06, E1-14, E1-03.
+// ---------------------------------------------------------------------------
+
+const SCAN_ACROSS_BOUNDARY = {
+  designation: '99942',
+  departureStart: '2027-06-01',
+  departureEnd: '2028-06-01',
+  tofMinDays: 150,
+  tofMaxDays: 600,
+  M: 0 as const,
+  gridDeparture: 12,
+  gridTof: 10,
+  topN: 50,
+};
+// Every cell of this grid arrives after the Apophis boundary.
+const SCAN_ALL_AFTER_BOUNDARY = {
+  designation: '99942',
+  departureStart: '2028-08-01',
+  departureEnd: '2028-09-01',
+  tofMinDays: 200,
+  tofMaxDays: 300,
+  M: 0 as const,
+  gridDeparture: 4,
+  gridTof: 4,
+  topN: 50,
+};
+const SCAN_COMPUTED_KEYS = ['c3', 'nearZeroC3', 'vInfDep', 'vInfArr'] as const;
+
+type ScanCellShape = Record<string, unknown> & {
+  feasible: boolean;
+  eligible: boolean;
+  reason?: string;
+  diagnostics?: Record<string, { value?: number } | undefined>;
+  c3?: { value: number };
+};
+
+test('E1-01: an included ineligible scan cell puts its computed values under diagnostics, with its reason', async () => {
+  const el1 = await el1ForApophis();
+  const envelope = await runPorkchopScan({ ...SCAN_ACROSS_BOUNDARY, includeIneligible: true });
+  const cells = (envelope.value as { bestCells: ScanCellShape[] }).bestCells;
+  const ineligible = cells.filter((cell) => !cell.eligible);
+  assert.ok(ineligible.length > 0, 'setup: the opt-in returns ineligible cells');
+  for (const cell of ineligible) {
+    assert.equal(cell.feasible, false);
+    assert.equal(cell.reason, el1);
+    for (const key of SCAN_COMPUTED_KEYS) {
+      assert.equal(cell[key], undefined, `${key} is not at the top level of an ineligible cell`);
+      assert.ok(cell.diagnostics?.[key] !== undefined, `${key} is under diagnostics`);
+    }
+  }
+  for (const cell of cells.filter((entry) => entry.eligible)) {
+    assert.equal(cell.feasible, true);
+    assert.equal(cell.diagnostics, undefined);
+    assert.equal(cell.reason, undefined);
+    for (const key of SCAN_COMPUTED_KEYS) assert.ok(cell[key] !== undefined, key);
+  }
+  assert.deepEqual(validateLeafRefs(envelope), []);
+
+  // The default leaves the ineligible cells out, so no cell carries diagnostics.
+  const byDefault = (await runPorkchopScan(SCAN_ACROSS_BOUNDARY)).value as { bestCells: ScanCellShape[] };
+  assert.ok(byDefault.bestCells.length > 0);
+  for (const cell of byDefault.bestCells) assert.equal(cell.diagnostics, undefined);
+});
+
+test('E1-01: summary.bestCell is the best eligible cell, never an ineligible one, with includeIneligible true or false', async () => {
+  const withIneligible = await runPorkchopScan({ ...SCAN_ACROSS_BOUNDARY, includeIneligible: true });
+  const without = await runPorkchopScan({ ...SCAN_ACROSS_BOUNDARY, includeIneligible: false });
+  type Scan = { summary: { bestCell: ScanCellShape | null }; bestCells: ScanCellShape[] };
+  const included = withIneligible.value as Scan;
+  const filtered = without.value as Scan;
+  const diagnosticC3 = (cell: ScanCellShape) => (cell.diagnostics?.c3?.value ?? cell.c3?.value) as number;
+  // Setup: an ineligible cell has the lowest C3 of the whole list, so a "first cell" rule would pick it.
+  assert.equal(included.bestCells[0]!.eligible, false, 'setup: the lowest-C3 cell is ineligible');
+  const firstEligible = included.bestCells.find((cell) => cell.eligible)!;
+  assert.ok(diagnosticC3(included.bestCells[0]!) < diagnosticC3(firstEligible));
+  assert.equal(included.summary.bestCell?.eligible, true);
+  assert.equal(included.summary.bestCell?.feasible, true);
+  assert.deepEqual(included.summary.bestCell, firstEligible);
+  assert.deepEqual(included.summary.bestCell, filtered.summary.bestCell, 'the opt-in does not change the best cell');
+  assert.deepEqual(filtered.summary.bestCell, filtered.bestCells[0]);
+});
+
+test('E1-01: with no eligible cell, summary.bestCell is null (opt-in or not)', async () => {
+  for (const includeIneligible of [true, false]) {
+    const envelope = await runPorkchopScan({ ...SCAN_ALL_AFTER_BOUNDARY, includeIneligible });
+    const value = envelope.value as { summary: { bestCell: unknown; feasibleCells: { value: number }; ineligibleCells: { value: number } }; bestCells: ScanCellShape[] };
+    assert.equal(value.summary.feasibleCells.value, 0);
+    assert.ok(value.summary.ineligibleCells.value > 0);
+    assert.equal(value.summary.bestCell, null, `includeIneligible ${includeIneligible}`);
+    assert.equal(value.bestCells.length, includeIneligible ? value.summary.ineligibleCells.value : 0);
+  }
+});
+
+// A RED launch-geometry cell on an eligible body: the P9 anchor (2020 FK3, 2027-06-12 + 300 d) at Cape Canaveral.
+const RED_CELL = { designation: '2020 FK3', departureDate: '2027-06-12', tofDays: 300, M: 0 as const };
+
+test('E1-17: a RED launch-geometry cell returns feasible:false, the mass under diagnostics, and the planner\'s RED headline', async () => {
+  const envelope = await runEstimateMissionCost({ ...RED_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'cape-canaveral' });
+  assert.equal(envelope.refusal, undefined);
+  const value = envelope.value as Verdict & { deliveredMass?: unknown; payloadAtC3?: unknown; c3?: unknown; tierDisclosure?: string };
+  assert.equal(RED_LAUNCH_GEOMETRY_HEADLINE, 'Not feasible at screening fidelity');
+  assert.equal(value.feasible, false);
+  assert.equal(value.reason, RED_LAUNCH_GEOMETRY_HEADLINE);
+  assert.equal(value.eligible, true, 'launch geometry is not a fifth eligibility part');
+  assert.equal(value.deliveredMass, undefined, 'no mass at the top level');
+  assert.equal(value.payloadAtC3, undefined);
+  assert.equal(value.c3, undefined);
+  const diagnostics = value.diagnostics as { deliveredMass: { value: number }; site: { verdict: string; siteFeasible: boolean } };
+  assert.ok(diagnostics.deliveredMass.value > 0);
+  assert.equal(diagnostics.site.verdict, 'RED');
+  assert.equal(diagnostics.site.siteFeasible, false);
+  assert.ok((envelope.assumptions ?? []).includes(EL10_SITE_OUTSIDE_BAND_ASSUMPTION));
+  assert.ok(!(envelope.assumptions ?? []).some((entry) => entry.includes('is still shown')));
+  assert.deepEqual(validateLeafRefs(envelope), []);
+
+  const explain = await runExplainCell({ ...RED_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'cape-canaveral' });
+  const explained = explain.value as Verdict & { stages?: unknown };
+  assert.equal(explained.feasible, false);
+  assert.equal(explained.reason, RED_LAUNCH_GEOMETRY_HEADLINE);
+  assert.equal(explained.eligible, true);
+  assert.equal(explained.stages, undefined);
+  const stages = (explained.diagnostics as { stages: Array<{ stage: string }> }).stages;
+  assert.ok(stages.some((stage) => stage.stage === 'screening-dv-and-delivered-mass'));
+  assert.ok((explain.assumptions ?? []).includes(EL10_SITE_OUTSIDE_BAND_ASSUMPTION));
+
+  // The same cell at a GREEN site is feasible with its mass at the top level, and no RED sentence.
+  const green = await runEstimateMissionCost({ ...RED_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' });
+  const greenValue = green.value as Verdict & { site?: { verdict: string } };
+  assert.notEqual(greenValue.reason, RED_LAUNCH_GEOMETRY_HEADLINE);
+  assert.ok(!(green.assumptions ?? []).includes(EL10_SITE_OUTSIDE_BAND_ASSUMPTION));
+});
+
+test('E1-17: with no vehicle, a RED site alone makes explain_cell feasible:false (the planner headline does not depend on the vehicle)', async () => {
+  const explain = await runExplainCell({ ...RED_CELL, siteId: 'cape-canaveral' });
+  const value = explain.value as Verdict;
+  assert.equal(value.feasible, false);
+  assert.equal(value.reason, RED_LAUNCH_GEOMETRY_HEADLINE);
+  assert.ok(value.diagnostics);
+  const open = await runExplainCell({ ...RED_CELL });
+  assert.equal((open.value as Verdict).feasible, true, 'no site, no RED verdict');
+});
+
+test('E1-10: reason is the failing part\'s own sentence; with orbit and pairing both failing, orbit comes first', async () => {
+  const el1 = await el1ForApophis();
+  for (const run of [
+    () => runEstimateMissionCost({ ...APOPHIS_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' }),
+    () => runExplainCell({ ...APOPHIS_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' }),
+  ]) {
+    const envelope = await run();
+    const value = envelope.value as Verdict;
+    assert.equal(value.feasible, false, envelope.tool);
+    assert.ok(value.eligibility.orbitSupport !== 'n/a' && value.eligibility.orbitSupport.ok === false, envelope.tool);
+    assert.ok(value.eligibility.vehicleSite !== 'n/a' && value.eligibility.vehicleSite.ok === false, `both parts fail: ${envelope.tool}`);
+    assert.equal(value.reason, el1, `orbit before pairing: ${envelope.tool}`);
+  }
+});
+
+// 2020 FK3, M=0, departing 2027-01-01 with a 275.38 d transfer: the Lambert arc passes through the Sun.
+const THROUGH_SUN_CELL = { designation: '2020 FK3', departureDate: '2027-01-01', tofDays: 275.3846153846154, M: 0 as const };
+
+test('E1-10: an unsolved through-Sun cell reports the through-Sun sentence, not the no-branch one', async () => {
+  const cases = [
+    await runEstimateMissionCost({ ...THROUGH_SUN_CELL, vehicleId: 'falcon-heavy-expendable' }),
+    await runExplainCell({ ...THROUGH_SUN_CELL }),
+    await runDlaFeasibility({ ...THROUGH_SUN_CELL }),
+  ];
+  for (const envelope of cases) {
+    const value = envelope.value as Verdict;
+    assert.equal(value.feasible, false, envelope.tool);
+    assert.deepEqual(value.eligibility.solver, { ok: false, reason: SOLVER_THROUGH_SUN_REASON }, envelope.tool);
+    assert.equal(value.reason, SOLVER_THROUGH_SUN_REASON, envelope.tool);
+    assert.notEqual(value.reason, 'Lambert solver returned no converged branch for the requested cell.', envelope.tool);
+  }
+});
+
+test('E1-05: an ineligible dla_feasibility and explain_cell keep dla, vInfDep, sites and stages off the top level', async () => {
+  const dla = (await runDlaFeasibility({ ...APOPHIS_CELL, siteId: 'cape-canaveral' })).value as Verdict & Record<string, unknown>;
+  assert.equal(dla.feasible, false);
+  for (const key of ['dla', 'vInfDep', 'sites']) {
+    assert.equal(dla[key], undefined, `${key} is not at the top level`);
+    assert.ok((dla.diagnostics as Record<string, unknown>)[key] !== undefined, `${key} is under diagnostics`);
+  }
+  const explain = (await runExplainCell({ ...APOPHIS_CELL, vehicleId: 'falcon-heavy-expendable' })).value as Verdict & Record<string, unknown>;
+  assert.equal(explain.feasible, false);
+  assert.equal(explain.stages, undefined, 'stages are not at the top level');
+  assert.ok((explain.diagnostics as { stages: unknown[] }).stages.length > 0);
+  // An eligible cell keeps them at the top level.
+  const fk3 = (await runDlaFeasibility({ ...FK3_CELL })).value as Verdict & Record<string, unknown>;
+  assert.equal(fk3.feasible, true);
+  assert.ok(fk3.dla !== undefined && fk3.vInfDep !== undefined && fk3.sites !== undefined);
+  assert.equal(fk3.diagnostics, undefined);
+});
+
+test('E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDisclosure; no other body does', async () => {
+  const support = await loadSupportData();
+  const fk3 = support.get('2020 FK3');
+  assert.ok(fk3 && fk3.tier === 'L2' && fk3.subReason === 'unmeasured');
+  const sentence = fullTierDisclosure(fk3);
+  assert.ok(sentence && sentence.startsWith('Aster has not measured the screening error for this object.'));
+  const answers = [
+    await runEstimateMissionCost({ ...FK3_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'cape-canaveral' }),
+    await runExplainCell({ ...FK3_CELL, vehicleId: 'falcon-heavy-expendable' }),
+    await runDlaFeasibility({ ...FK3_CELL }),
+    await runPorkchopScan({ designation: '2020 FK3', departureStart: '2027-07-11', departureEnd: '2027-07-12', tofMinDays: 266, tofMaxDays: 266.02, M: 0, gridDeparture: 2, gridTof: 2, topN: 2 }),
+    // Ineligible for another reason (pairing), the disclosure still rides with the numbers.
+    await runEstimateMissionCost({ ...FK3_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' }),
+  ];
+  for (const envelope of answers) {
+    assert.equal((envelope.value as { tierDisclosure?: string }).tierDisclosure, sentence, envelope.tool);
+  }
+  // L1 Apophis (before the boundary) and an L2 measured-unbounded body carry none.
+  const apophisBefore = await runEstimateMissionCost({ designation: '99942', departureDate: '2027-06-03', tofDays: 232.3, M: 0, vehicleId: 'falcon-heavy-expendable' });
+  assert.equal((apophisBefore.value as { tierDisclosure?: string }).tierDisclosure, undefined);
+  const eros = await runExplainCell({ designation: '433', departureDate: '2032-06-10', tofDays: 272, M: 0 });
+  assert.equal((eros.value as { tierDisclosure?: string }).tierDisclosure, undefined);
 });

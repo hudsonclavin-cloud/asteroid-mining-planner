@@ -4,7 +4,9 @@
 // mcp/scripts/build-support-data.mjs) and shapes the verdict for the envelopes.
 
 import type { TierAssignment } from '../../../src/v2/boundary/tier-assignments.js';
-import { type Eligibility, notAValidTargetReason } from '../../../src/v2/porkchop/eligibility.js';
+import { type Eligibility, isFailing, notAValidTargetReason } from '../../../src/v2/porkchop/eligibility.js';
+import { RED_LAUNCH_GEOMETRY_HEADLINE } from '../../../src/v2/porkchop/eligibility-copy.js';
+import { fullTierDisclosure } from '../../../src/v2/porkchop/tier-disclosure.js';
 import { type EvidenceEnvelope, refuse, type SourceRef } from '../envelope/index.js';
 import { gitCommitForPath, readRepoJson } from '../resources/repo.js';
 
@@ -81,14 +83,37 @@ export function eligibilityFields(eligibility: Eligibility) {
   };
 }
 
-/** The reason an ineligible cell reports: the first failing part, orbit before pairing (EL-1 to EL-4). */
+/**
+ * The reason an ineligible cell reports: the first failing part's own sentence, in the order
+ * solver, orbit support, vehicle-site pairing, launch curve (so orbit comes before pairing when
+ * both fail). A through-Sun cell reports the through-Sun sentence; EL-1 to EL-4 are verbatim.
+ */
 export function ineligibleReason(eligibility: Eligibility): string {
   for (const part of [eligibility.solver, eligibility.orbitSupport, eligibility.vehicleSite, eligibility.launchCurve]) {
-    if (part !== 'n/a' && part.ok === false) {
+    if (isFailing(part)) {
       return part.reason;
     }
   }
   throw new Error('ineligibleReason called on an eligible verdict');
+}
+
+/**
+ * The reason when the eligibility check passes but the selected site's direct-injection band is
+ * RED (\u00a79.23 item 3): the planner's own RED headline, imported from the module the planner
+ * card reads, never retyped. Launch geometry is not a fifth eligibility part.
+ */
+export const RED_LAUNCH_GEOMETRY_REASON = RED_LAUNCH_GEOMETRY_HEADLINE;
+
+/**
+ * The tier disclosure an L2 `unmeasured` body carries beside its numbers (\u00a79.22 item 6.2, \u00a79.23 E1-14):
+ * fullTierDisclosure(tier), as the planner card shows it. Empty for every other body.
+ */
+export function tierDisclosureField(tier: TierAssignment | undefined): { tierDisclosure?: string } {
+  if (tier === undefined || tier.tier !== 'L2' || tier.subReason !== 'unmeasured') {
+    return {};
+  }
+  const sentence = fullTierDisclosure(tier);
+  return sentence === null ? {} : { tierDisclosure: sentence };
 }
 
 export const INELIGIBLE_ASSUMPTION =

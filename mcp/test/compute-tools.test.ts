@@ -198,9 +198,12 @@ test('T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields
   });
   assert.equal(nearPorkchop.refusal, undefined);
   assert.equal(normalPorkchop.refusal, undefined);
-  const nearCells = (nearPorkchop.value as {
-    bestCells: Array<{ c3: { value: number }; nearZeroC3: { degenerate: boolean; thresholdKm2S2: number } }>;
-  }).bestCells;
+  // S20 Front E1 (\u00a79.23 E1-01): an ineligible scan cell's computed values sit under diagnostics;
+  // only the accessor changes, the assertions below are the same.
+  type ScanValues = { c3: { value: number }; nearZeroC3: { degenerate: boolean; thresholdKm2S2: number } };
+  const nearCells = (nearPorkchop.value as { bestCells: Array<ScanValues & { diagnostics?: ScanValues }> }).bestCells.map(
+    (cell) => cell.diagnostics ?? cell
+  );
   const normalCells = (normalPorkchop.value as {
     bestCells: Array<{ c3: { value: number }; nearZeroC3: { degenerate: boolean; thresholdKm2S2: number } }>;
   }).bestCells;
@@ -540,7 +543,11 @@ test('T22 estimate_mission_cost flags RED selected sites without hiding the mass
   } }).diagnostics;
   assert(value.deliveredMass.value > 0);
   assert.equal(value.site.siteFeasible, false);
-  assert((envelope.assumptions ?? []).some((entry) => entry.includes('siteFeasible:false')));
+  // S20 Front E1 (\u00a79.23 E1-03, EL-10): the assumption no longer says the mass is still shown.
+  assert((envelope.assumptions ?? []).includes(
+    'Selected site is outside the direct-injection screening band for this cell (siteFeasible:false); the delivered mass is under diagnostics and is not certified.'
+  ));
+  assert(!(envelope.assumptions ?? []).some((entry) => entry.includes('still shown')));
 });
 
 test('T23 get_validation_report(all) keeps all class labels distinct and sourceIds resolvable', async () => {

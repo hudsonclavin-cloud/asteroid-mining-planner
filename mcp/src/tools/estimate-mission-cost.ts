@@ -3,13 +3,16 @@ import { z } from 'zod';
 
 import { dlaDegFromVInf } from '../../../src/v2/core/lambert/dla.js';
 import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
+import { EL10_SITE_OUTSIDE_BAND_ASSUMPTION } from '../../../src/v2/porkchop/eligibility-copy.js';
 import { NON_FINITE_C3 } from '../../../src/v2/porkchop/launch-vehicles.js';
 import {
   eligibilityFields,
   INELIGIBLE_ASSUMPTION,
   ineligibleReason,
   notAValidTargetRefusal,
+  RED_LAUNCH_GEOMETRY_REASON,
   supportDataProvenance,
+  tierDisclosureField,
   tierForDesignation
 } from './eligibility-shared.js';
 import { makeEnvelope, quantity, refuse } from '../envelope/index.js';
@@ -52,7 +55,7 @@ export function registerEstimateMissionCostTool(server: McpServer): void {
     'estimate_mission_cost',
     {
       title: 'Estimate mission screening cost',
-      description: 'Return the Slice 13 delivered-mass screening chain for one Lambert cell and vehicle. Unknown bodies return not_found; choosing a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its computed values under diagnostics, and bodies that no longer exist or cannot be propagated are refused.',
+      description: 'Return the Slice 13 delivered-mass screening chain for one Lambert cell and vehicle. Unknown bodies return not_found; choosing a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its computed values under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED); bodies that no longer exist or cannot be propagated are refused.',
       inputSchema: estimateMissionCostInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS
@@ -160,7 +163,7 @@ export async function runEstimateMissionCost(args: z.output<typeof estimateMissi
       tool: 'estimate_mission_cost',
       value: {
         feasible: false,
-        reason: 'Lambert solver returned no converged branch for the requested cell.',
+        reason: ineligibleReason(unsolved),
         ...eligibilityFields(unsolved),
         vehicleId: args.vehicleId,
         departureDate: args.departureDate,
@@ -205,6 +208,11 @@ export async function runEstimateMissionCost(args: z.output<typeof estimateMissi
     launch: { vehicle, result: missionCost.deliveredMassKg },
     ...(site ? { siteName: site.name } : {})
   });
+
+  // A RED site (outside the direct-injection band) is not a fifth eligibility part: the check passes,
+  // but the planner withholds the mass at RED, so the tool reports feasible:false the same way.
+  const redLaunchGeometry = siteFeasible === false;
+  const feasible = eligibility.eligible && !redLaunchGeometry;
 
   const cellIdentity = {
     bodyId: body.bodyId,
@@ -277,13 +285,14 @@ export async function runEstimateMissionCost(args: z.output<typeof estimateMissi
   return makeEnvelope({
     tool: 'estimate_mission_cost',
     as_of: vehicle.asOf,
-    value: eligibility.eligible
-      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), ...computed }
+    value: feasible
+      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), ...tierDisclosureField(tier), ...computed }
       : {
           feasible: false,
-          reason: ineligibleReason(eligibility),
+          reason: eligibility.eligible ? RED_LAUNCH_GEOMETRY_REASON : ineligibleReason(eligibility),
           ...cellIdentity,
           ...eligibilityFields(eligibility),
+          ...tierDisclosureField(tier),
           diagnostics: computed
         },
     provenance: [
@@ -299,9 +308,7 @@ export async function runEstimateMissionCost(args: z.output<typeof estimateMissi
       ...(site
         ? [
             `Site verdict evaluated for siteId=${makeSiteId(site)}.`,
-            ...(siteFeasible === false
-              ? ['Selected site is outside the direct-injection screening band for this cell; delivered mass is still shown, but the launch is flagged siteFeasible:false.']
-              : [])
+            ...(siteFeasible === false ? [EL10_SITE_OUTSIDE_BAND_ASSUMPTION] : [])
           ]
         : ['No launch site selected; site-band feasibility omitted.'])
     ],
