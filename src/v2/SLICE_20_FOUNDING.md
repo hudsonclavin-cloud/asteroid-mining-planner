@@ -835,3 +835,12 @@ Audit: `S20_FRONT_E1_AUDIT_2026-12-11` (fresh Opus session) of `s20-front-e1` (`
    - RL-4 "Replay tour" becomes `Open demo scenario`
    - RL-5 the orbit-class filter shows `Amor`, `Apollo`, `Aten`, `Atira` in place of their codes, and an empty result offers `Clear filters`
    - RL-6 the validation percentage states its scope: `{max}% maximum error on selected held-out interpolation segments ({all}% across the full held-out set)`, both numbers read from the committed validation artifact
+
+### §9.25 E2 build stopped at its gates; the assertion rule and the margin wording — Nova's proposals, approved by Hudson with this commit
+1. **What happened.** The E2 worker (run `S20_FRONT_E_FINISH_2026-12-11`, Part 2) stopped before any commit. Gate b allowed only label swaps to change existing assertions, but the Front D polish (§9.20 item 5) and the retirement of the symmetric return (§9.21 E-R1, E-R6) necessarily change assertions that pin the old behaviour (`v2-compare-return-burn.test.mjs`, `v2-return-leg-panel.test.mjs`, `delta-v.test.mjs`, `v2-dla-render.test.mjs`). Gate c: two margin sentences say the margin covers "rendezvous and departure ΔV", which E-R3 (entry control inside the margin) makes untrue. Nova miss: the dispatch's gates did not match the rulings it was carrying out. The worker and coordinator stopped correctly.
+2. **The assertion rule for E2 (replaces its gate b):** an existing assertion may change only (a) to a label approved in §9.24 item 2, or (b) from the behaviour a ruling retires to the behaviour that ruling sets, where the ruling is named in the commit message (§9.20 item 5, §9.21 E-R1 to E-R8). Any other assertion change is a STOP.
+3. **Margin wording approved** (`{c}` the cost card's percentage, `{s}` the ΔV stack's, as the page prints them today):
+   - MG-1 the cost card's margin base (`launch-vehicles.ts`, today "rendezvous and departure ΔV"): `rendezvous, departure and entry-control ΔV`
+   - MG-2 `Margin here is {c}% of rendezvous, departure and entry-control ΔV; the ΔV stack below applies {s}% to the full stack.`
+   - MG-3 `Margin here is {s}% of the full stack; the cost card applies {c}% to rendezvous, departure and entry-control ΔV only.`
+4. **E2 runs again as its own run** (`S20_FRONT_E2_RUN_2026-12-12`): the build with this rule and this wording, then a fresh-session audit, at most two audit-fix cycles, as §9.24 item 1. Nova reviews the bundle before anything is pushed.
