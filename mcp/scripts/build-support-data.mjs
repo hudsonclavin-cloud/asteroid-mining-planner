@@ -10,7 +10,9 @@
 // It records the source file's sha256 and commit; mcp/test/support-data.test.ts checks the hash.
 //
 // Generated from a clean, committed tree: the script refuses when the source file differs from
-// HEAD or the output would be written into a dirty tree. Never hand-edit the output; re-run this.
+// HEAD or the tree is dirty, untracked files included (S20 Front E1, \u00a79.23 E1-09: an untracked
+// generator let a file be produced by a script no commit contained). Never hand-edit the output;
+// re-run this.
 //
 // Usage: node mcp/scripts/build-support-data.mjs   (from anywhere in the repository)
 
@@ -80,9 +82,9 @@ function main() {
     console.error(`REFUSED: ${SOURCE_PATH} differs from HEAD; generate only from a committed source.\n${sourceStatus}`);
     process.exit(1);
   }
-  const treeStatus = git(['status', '--porcelain', '--untracked-files=no']);
+  const treeStatus = git(['status', '--porcelain', '--untracked-files=all']);
   if (treeStatus.length > 0) {
-    console.error(`REFUSED: the tree has uncommitted changes; generate from a clean, committed tree.\n${treeStatus}`);
+    console.error(`REFUSED: the tree has uncommitted or untracked changes; generate from a clean, committed tree.\n${treeStatus}`);
     process.exit(1);
   }
   const sourceText = readFileSync(resolve(repoRoot, SOURCE_PATH), 'utf8');
