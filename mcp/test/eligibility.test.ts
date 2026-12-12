@@ -426,6 +426,8 @@ test('E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDiscl
     await runEstimateMissionCost({ ...THROUGH_SUN_CELL, vehicleId: 'falcon-heavy-expendable' }),
     await runExplainCell({ ...THROUGH_SUN_CELL }),
     await runDlaFeasibility({ ...THROUGH_SUN_CELL }),
+    // E1F-03: explain_cell's own ineligible branch.
+    await runExplainCell({ ...FK3_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' }),
   ];
   for (const envelope of answers) {
     assert.equal((envelope.value as { tierDisclosure?: string }).tierDisclosure, sentence, envelope.tool);
