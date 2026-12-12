@@ -730,3 +730,61 @@ test('mounted compare page: one body the filter trims and one it does not: the m
   assert.match(page.text(), FLOOR_CLAUSE);
   render(null, page.document.app);
 });
+
+// ---------------------------------------------------------------------------
+// S20 Front E1 audit fix (SLICE_20_FOUNDING.md \u00a79.23, E1-04, E1-02, E1-16b), on the mounted page.
+// ---------------------------------------------------------------------------
+
+function elementsWith(node, attribute, value) {
+  const found = [];
+  if (node.getAttribute?.(attribute) === value) found.push(node);
+  for (const child of node.childNodes ?? []) found.push(...elementsWith(child, attribute, value));
+  return found;
+}
+
+const rowOf = (document, label) =>
+  findElements(document.app, 'tr').find((tr) => tr.childNodes[0]?.textContent.startsWith(label) && findElements(tr, 'td').length >= 8);
+
+// Mutant killed (audit mutant E): the page calls computeDominance without the tiers, so an
+// Apophis best window that arrives after the boundary ranks again and pushes the other row down.
+// The other row's own chip is read: with the check it is "nondominated" (nothing can dominate it
+// once Apophis is out of the comparison); without it, Apophis (lower C3, wider, heavier) dominates it.
+test('mounted compare page, filter off: an Apophis post-boundary best window reads "not certified" and dominates nothing', async () => {
+  const m = await loadModules();
+  const page = await mountComparePage(m, '?bodies=99942,719&unsupported=show', 'e1-pareto');
+  const apophis = rowOf(page.document, '99942');
+  const other = rowOf(page.document, '719');
+  assert.ok(apophis && other, 'both rows render');
+  assert.match(apophis.textContent, /ARRIVES AT OR AFTER SUPPORTED DATE/, 'setup: the best window arrives at or after the boundary');
+  assert.match(apophis.childNodes[0].textContent, /not certified/);
+  assert.doesNotMatch(apophis.childNodes[0].textContent, /insufficient data/);
+  assert.match(apophis.textContent, /Not certified; kept in its place in the list but left out of the Pareto comparison\./);
+  assert.match(other.childNodes[0].textContent, /nondominated/);
+  assert.doesNotMatch(other.childNodes[0].textContent, /(?<!non)dominated/);
+  assert.match(page.text(), /Rows whose best window is not certified read "not certified" and are left out of the comparison\./);
+  render(null, page.document.app);
+});
+
+// Mutant killed (E1-16b): the page keeps the revealed E-9 estimates when the rows are recomputed,
+// so turning the filter on and off again shows an estimate nobody asked to see on those rows.
+test('mounted compare page: a revealed estimate is hidden again when the rows are recomputed (filter flip)', async () => {
+  const m = await loadModules();
+  const page = await mountComparePage(m, '?bodies=99942&unsupported=show', 'e1-reset');
+  const control = () => elementsWith(page.document.app, 'data-eligibility', 'estimate-control')[0];
+  assert.ok(control(), 'setup: the post-boundary Apophis window has the E-9 control');
+  assert.equal(control().textContent, 'show the estimate');
+  control().dispatchEvent({ type: 'click' });
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(control().textContent, 'hide the estimate', 'setup: the click revealed the estimate');
+  assert.match(page.text(), /Estimate, not certified: [0-9,]+ kg\./);
+
+  page.flip(); // filter on: the row's best window is supported, no control
+  await waitFor(() => page.settled() && control() === undefined, 'the filter-on rows');
+  assert.doesNotMatch(page.text(), /Estimate, not certified/);
+  page.flip(); // filter off again: new rows, estimate hidden
+  await waitFor(() => page.settled() && control() !== undefined, 'the filter-off rows');
+  assert.equal(control().textContent, 'show the estimate');
+  assert.doesNotMatch(page.text(), /Estimate, not certified/);
+  render(null, page.document.app);
+});

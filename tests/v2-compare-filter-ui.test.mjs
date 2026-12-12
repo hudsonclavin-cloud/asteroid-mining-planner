@@ -197,7 +197,7 @@ test('filter off: C-3 beside the unchanged badge and sentence', async () => {
   const text = textOf(render(m, unsupportedBest, APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
   assert.doesNotMatch(text, /windows? that qualif(?:y|ies) without the filter (?:has|have) (?:its|their) best transfer|No window qualifies once/, 'C-1 and C-2 belong to the filter-on state only');
   assert.match(text, /ARRIVES AT OR AFTER SUPPORTED DATE/);
-  assert.match(text, /, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; ranking unchanged\./);
+  assert.match(text, /, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; kept in its place in the list but left out of the Pareto comparison\./);
   assert.ok(text.includes(`With the filter on, 2 of these windows would have their best transfer (departure date and flight time) in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), text);
   const one = textOf(render(m, okResult({ support: { hiddenWindowCount: 1, filterApplied: false } }), APOPHIS_TIER, { hideUnsupported: false, onToggle: () => {} }));
   assert.ok(one.includes(`With the filter on, 1 of these windows would have its best transfer (departure date and flight time) in no qualifying window, because arrivals at or after the 2028-09-12 Earth encounter are excluded ${DASH} turn on the filter`), one);

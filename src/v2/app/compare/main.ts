@@ -127,7 +127,14 @@ import {
   notAValidTargetReason,
   type Eligibility,
 } from '../../porkchop/eligibility.js';
-import { el5Estimate, HIDE_ESTIMATE_CONTROL, SHOW_ESTIMATE_CONTROL } from '../../porkchop/eligibility-copy.js';
+import {
+  EL6_NOT_CERTIFIED_CHIP,
+  EL7_NOT_CERTIFIED_CHIP_TITLE,
+  EL8_DOMINANCE_LEGEND_ADDITION,
+  el5Estimate,
+  HIDE_ESTIMATE_CONTROL,
+  SHOW_ESTIMATE_CONTROL,
+} from '../../porkchop/eligibility-copy.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 
@@ -646,7 +653,7 @@ function isRefusal(result: CompareBodyResult): result is CompareBodyRefusal {
 // Dominance badge (DEC-17-3) — S-S17-FRONTB-BATCH-2026-08-11-A
 // ---------------------------------------------------------------------------
 
-type DominanceVerdict = 'dominated' | 'nondominated' | 'insufficient-data';
+type DominanceVerdict = 'dominated' | 'nondominated' | 'insufficient-data' | 'not-certified';
 
 interface DominanceMetrics {
   readonly bodyId: string;
@@ -667,7 +674,9 @@ interface DominanceMetrics {
  * A row that cannot supply all three metrics — a refusal, a
  * no-practical-window body, or a sentinel (non-numeric) delivered mass —
  * takes the DEC's third state, insufficient-data, which is an honest
- * "not compared", never a losing badge. Note: OQ-17-3 (metric-set
+ * "not compared", never a losing badge. A row whose best window is ineligible
+ * (S20 Front E1, \u00a79.22 item 6.6 and \u00a79.23 E1-02) has all three measurements and
+ * is out of the comparison for another reason, so it takes its own state, not-certified. Note: OQ-17-3 (metric-set
  * finalization) is OPEN at this HEAD; the set implemented is DEC-17-3's own
  * currently-named three.
  */
@@ -678,12 +687,16 @@ function computeDominance(
   const participants: DominanceMetrics[] = [];
   const verdicts = new Map<string, DominanceVerdict>();
   for (const result of results) {
+    // S20 Front E1 (\u00a79.22 item 6.6): an ineligible best window leaves the Pareto ranking,
+    // and says so (\u00a79.23 EL-6): it is not "insufficient data".
+    if (bestWindowEligibility(result, tiers?.get(result.bodyId))?.eligible === false) {
+      verdicts.set(result.bodyId, 'not-certified');
+      continue;
+    }
     if (
       !isRefusal(result) &&
       result.segmentation.bestPractical !== null &&
-      typeof result.deliveredMass === 'number' &&
-      // S20 Front E1 (\u00a79.22 item 6.6): an ineligible best window leaves the Pareto ranking.
-      bestWindowEligibility(result, tiers?.get(result.bodyId))?.eligible !== false
+      typeof result.deliveredMass === 'number'
     ) {
       participants.push({
         bodyId: result.bodyId,
@@ -804,6 +817,17 @@ function renderDominanceChip(verdict: DominanceVerdict | undefined) {
       'span',
       { style: base + 'border:1px solid rgba(148,163,184,0.4);color:#94a3b8;', title: DOMINANCE_TITLE },
       'dominated',
+    );
+  }
+  if (verdict === 'not-certified') {
+    return h(
+      'span',
+      {
+        style: base + 'border:1px solid rgba(251,191,36,0.45);color:#fbbf24;',
+        'data-eligibility': 'not-certified',
+        title: EL7_NOT_CERTIFIED_CHIP_TITLE,
+      },
+      EL6_NOT_CERTIFIED_CHIP,
     );
   }
   return h(
@@ -1384,7 +1408,8 @@ function MethodBadge(props: {
     'Size column — diameters are estimated from brightness (absolute magnitude H) via D = (1329/√reflectivity) × 10^(−H/5); the range spans the dark-to-bright taxonomy median reflectivities 0.053–0.166 (Mainzer et al. 2011), and the survey-average 0.14 (Stuart & Binzel 2004) quoted beneath it is the same assumption behind this tool\'s 3D marker sizes. These are estimates, not measurements.',
     // S-S17-FRONTB-BATCH-2026-08-11-A (D1): plain-English legend for the
     // DEC-17-3 badge — three named measurements, no composite score.
-    'Dominance badge — each compared body is checked on three measurements: best practical window energy (lower is better), widest window in departure columns (higher), and delivered mass (higher). A body is "dominated" when another selected body is at least as good on all three and better on at least one; "nondominated" otherwise. There is no combined score. Rows missing any of the three measurements read "insufficient data" and are not compared.',
+    'Dominance badge — each compared body is checked on three measurements: best practical window energy (lower is better), widest window in departure columns (higher), and delivered mass (higher). A body is "dominated" when another selected body is at least as good on all three and better on at least one; "nondominated" otherwise. There is no combined score. Rows missing any of the three measurements read "insufficient data" and are not compared. ' +
+    EL8_DOMINANCE_LEGEND_ADDITION,
     `Computed live in this browser — ${formatComputeTime(props.totalComputeMs, props.timingAvailable)}.`,
   );
 
@@ -1584,6 +1609,9 @@ function ComparePage() {
           0,
         );
         const successfulResults = results.filter((result): result is CompareBodyOk => result.ok);
+        // S20 Front E1 (\u00a79.23 E1-16b): the E-9 estimates a reader revealed belong to the rows
+        // they were revealed on. New rows (a new vehicle, a filter flip or a mode change) hide them again.
+        setShownEstimates(new Set());
         setData({
           results,
           labels: sources.labels,

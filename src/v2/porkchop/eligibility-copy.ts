@@ -69,3 +69,26 @@ export const SOLVER_THROUGH_SUN_REASON = THROUGH_SUN_REFUSAL_COPY;
 export const CURVE_BEYOND_REASON = 'No published payload data past this C3 \u2014 not extrapolating.';
 export const CURVE_NON_FINITE_C3_REASON = 'No delivered-mass estimate: C3 was not computed for this cell.';
 export const CURVE_INVALID_INPUT_REASON = 'invalid cell data';
+
+// Front E1 audit fix copy (SLICE_20_FOUNDING.md \u00a79.23 item 7, EL-6 to EL-10), approved by Hudson.
+
+/** EL-6: Compare's chip for a row whose best window is ineligible. */
+export const EL6_NOT_CERTIFIED_CHIP = 'not certified';
+/** EL-7: the title of that chip. */
+export const EL7_NOT_CERTIFIED_CHIP_TITLE =
+  "This row's best window is not certified, so it is left out of the Pareto comparison. Its status line says why.";
+/** EL-8: appended to Compare's dominance legend. */
+export const EL8_DOMINANCE_LEGEND_ADDITION =
+  'Rows whose best window is not certified read "not certified" and are left out of the comparison.';
+/** EL-10: the MCP assumption for a cell at a site outside the direct-injection band (replaces the untrue "mass is still shown"). */
+export const EL10_SITE_OUTSIDE_BAND_ASSUMPTION =
+  'Selected site is outside the direct-injection screening band for this cell (siteFeasible:false); the delivered mass is under diagnostics and is not certified.';
+
+/**
+ * Existing planner sentences, moved here unchanged so the MCP reads the planner's own words
+ * (\u00a79.23 item 3: "the planner's existing RED headline, verbatim"; item 4, E1-16: the AMBER caveat).
+ * The planner card imports them from here; neither is retyped anywhere.
+ */
+export const RED_LAUNCH_GEOMETRY_HEADLINE = 'Not feasible at screening fidelity';
+export const AMBER_MASS_CAVEAT =
+  'Delivered mass excludes the launch-site payload penalty for this DLA band; Aster does not model that penalty.';

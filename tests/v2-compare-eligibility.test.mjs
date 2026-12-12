@@ -36,7 +36,7 @@ async function loadCompareRenderers() {
   const emitted = fs.readFileSync(emittedPath, 'utf8');
   const mountStart = emitted.lastIndexOf("const mount = document.getElementById('app');");
   assert.notEqual(mountStart, -1, 'compare module mount should be present in emitted source');
-  fs.writeFileSync(emittedPath, `${emitted.slice(0, mountStart)}\nexport { renderOkRow, renderRefusalRow, computeDominance };\n`);
+  fs.writeFileSync(emittedPath, `${emitted.slice(0, mountStart)}\nexport { renderOkRow, renderRefusalRow, computeDominance, renderDominanceChip };\n`);
   const compare = await import(`${pathToFileURL(emittedPath).href}?eligibility=${Date.now()}`);
   const vehicles = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'launch-vehicles.js')).href);
   loaded = { ...compare, vehicles };
@@ -177,7 +177,7 @@ test('an ineligible best window leaves the Pareto dominance computation', async 
 
   const tierMap = new Map([['asteroid-99942', apophis]]);
   const withCheck = m.computeDominance([late, other], tierMap);
-  assert.equal(withCheck.get('asteroid-99942'), 'insufficient-data');
+  assert.equal(withCheck.get('asteroid-99942'), 'not-certified');
   assert.equal(withCheck.get('asteroid-other'), 'nondominated');
 
   // A supported Apophis window stays in the comparison.
@@ -197,7 +197,7 @@ test('L2 blind and unbounded bodies (433 Eros) withhold the mass with EL-2', asy
     text,
   );
   assert.ok(text.includes('show the estimate'), text);
-  assert.equal(m.computeDominance([row('asteroid-433')], new Map([['asteroid-433', eros]])).get('asteroid-433'), 'insufficient-data');
+  assert.equal(m.computeDominance([row('asteroid-433')], new Map([['asteroid-433', eros]])).get('asteroid-433'), 'not-certified');
 });
 
 test('L0 bodies are refused by name with EL-4: no mass and no control, in a computed row and in a refusal row', async () => {
@@ -209,7 +209,7 @@ test('L0 bodies are refused by name with EL-4: no mass and no control, in a comp
   assert.ok(text.includes('Not a valid target. This object no longer exists. Its JPL ephemeris terminates 2018-06-02 at a verified Earth impact.'), text);
   assert.doesNotMatch(text, /[0-9] kg/);
   assert.equal(findAll(cell, (node) => node.props['data-eligibility'] === 'estimate-control').length, 0);
-  assert.equal(m.computeDominance([row('asteroid-2018-la')], new Map([['asteroid-2018-la', la]])).get('asteroid-2018-la'), 'insufficient-data');
+  assert.equal(m.computeDominance([row('asteroid-2018-la')], new Map([['asteroid-2018-la', la]])).get('asteroid-2018-la'), 'not-certified');
 
   const d1 = tiers['2015 D1'];
   assert.equal(d1.subReason, 'cannot-propagate-hyperbolic-orbit');
@@ -223,4 +223,36 @@ test('L0 bodies are refused by name with EL-4: no mass and no control, in a comp
   const refusalText = textOf(refusal);
   assert.match(refusalText, /Not a valid target\. /);
   assert.ok(!refusalText.includes('detail sentence'), refusalText);
+});
+
+// S20 Front E1 audit fix (SLICE_20_FOUNDING.md \u00a79.23, E1-02): a row whose best window is ineligible
+// has its own dominance state and chip, EL-6 with the title EL-7, not "insufficient data".
+test('the not-certified chip reads EL-6 with title EL-7; the insufficient-data chip keeps its own words', async () => {
+  const m = await loadCompareRenderers();
+  const chip = m.renderDominanceChip('not-certified');
+  assert.equal(textOf(chip), 'not certified');
+  assert.equal(
+    chip.props.title,
+    "This row's best window is not certified, so it is left out of the Pareto comparison. Its status line says why.",
+  );
+  const insufficient = m.renderDominanceChip('insufficient-data');
+  assert.equal(textOf(insufficient), 'insufficient data');
+  assert.match(insufficient.props.title, /does not carry all three ranked measurements/);
+
+  // The row carries the chip it was given (the page passes computeDominance's verdict).
+  const late = row('asteroid-99942', LATE);
+  const verdict = m.computeDominance([late], new Map([['asteroid-99942', apophis]])).get('asteroid-99942');
+  const rendered = m.renderOkRow(late, 'Body', 'Falcon Heavy \u2014 Expendable', false, () => {}, verdict, undefined, apophis, false, 0,
+    m.vehicles.LAUNCH_VEHICLES[0], { hideUnsupported: false, onToggle: () => {} }, { shown: false, onToggle: () => {} });
+  assert.ok(textOf(rendered.props.children[0]).includes('not certified'), textOf(rendered.props.children[0]));
+  assert.ok(!textOf(rendered.props.children[0]).includes('insufficient data'));
+});
+
+test('an ineligible best window with no delivered mass still reads not certified; a refusal row stays insufficient data', async () => {
+  const m = await loadCompareRenderers();
+  const noMass = row('asteroid-99942', { ...LATE, deliveredMass: null });
+  const verdicts = m.computeDominance([noMass], new Map([['asteroid-99942', apophis]]));
+  assert.equal(verdicts.get('asteroid-99942'), 'not-certified');
+  const refusal = { ok: false, bodyId: 'asteroid-2015-d1', reason: 'not-propagatable', detail: 'detail sentence' };
+  assert.equal(m.computeDominance([refusal], new Map([['asteroid-2015-d1', tiers['2015 D1']]])).get('asteroid-2015-d1'), 'insufficient-data');
 });
