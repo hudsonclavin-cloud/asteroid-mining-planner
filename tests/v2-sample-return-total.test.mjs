@@ -916,6 +916,21 @@ test('an ineligible outbound cell with a selected return: status line first, tot
   assert.ok(!document.app.textContent.includes(hand.total));
 });
 
+test('changing the filter hides a revealed estimate (99942, real kernel)', async () => {
+  await sampleReturnAt('?body=99942&unsupported=show', PIN_LATE);
+  assert.equal(kernelDerivation(false).selection.kind, 'selected');
+  await click(estimateControls()[0]);
+  assert.match(card().textContent, /Estimate, not certified/);
+  assert.match(stack().textContent, /Estimate, not certified/);
+
+  // Filter on: this cell has no supported return, so E-8 is offered, and not yet shown.
+  await click(panelButton('hide them'));
+  assert.equal(kernelDerivation(true).selection.kind, 'no-supported');
+  assert.equal(estimateControls().length, 1);
+  assert.equal(estimateControls()[0].textContent, 'show the estimate');
+  assert.doesNotMatch(document.app.textContent, /Estimate, not certified/);
+});
+
 test('an L0 body: the total is withheld with EL-4 first, and there is no control', async () => {
   await sampleReturnAt('?body=2018%20LA', PIN_EARLY, oneReturn({ vInfAsteroidDepartureKmps: 3.25 }));
   const refusal = byAttr(card(), 'data-eligibility', 'not-a-valid-target')[0].textContent;
