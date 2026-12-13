@@ -209,7 +209,7 @@ function jsonResponse(value) {
 // ---------------------------------------------------------------- fake worker
 
 /** The synthetic outbound grid; the (last departure, first TOF) cell has no converged branch. */
-function outboundCells(gridParams, M) {
+function outboundCells(gridParams, M, dlaDeg) {
   const cells = [];
   for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
     const depJD = gridParams.depStartJD + ((gridParams.depEndJD - gridParams.depStartJD) * depIndex) / (gridParams.nDep - 1);
@@ -223,7 +223,7 @@ function outboundCells(gridParams, M) {
         M,
         branches: unconverged
           ? []
-          : [{ branch: 'single', converged: true, c3: 5, vInfDep: 2.2, vInfArr: 2, dlaDeg: 10, x: 0 }],
+          : [{ branch: 'single', converged: true, c3: 5, vInfDep: 2.2, vInfArr: 2, dlaDeg, x: 0 }],
         selectedBranch: unconverged ? null : 0,
       });
     }
@@ -238,6 +238,8 @@ const harness = {
   returnResults: [],
   realScopeListener: null,
   realScopeEmit: null,
+  /** DLA of every synthetic outbound cell: 10 is GREEN at Cape Canaveral, 40 AMBER, 75 RED. */
+  outboundDlaDeg: 10,
 };
 
 class FakeWorker {
@@ -260,7 +262,7 @@ class FakeWorker {
     if (message.type !== 'compute-grid') return;
     if (message.direction === 'outbound') {
       const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
-      const cells = this.outboundCache.get(key) ?? outboundCells(message.gridParams, message.M);
+      const cells = this.outboundCache.get(key) ?? outboundCells(message.gridParams, message.M, harness.outboundDlaDeg);
       this.outboundCache.set(key, cells);
       queueMicrotask(() => this.emit({ type: 'grid-result', direction: 'outbound', bodyId: message.bodyId, M: message.M, cells, compute_ms: 1 }));
       return;
@@ -357,9 +359,10 @@ async function load(relativePath) {
   return import(pathToFileURL(path.join(tempOutDir, relativePath)).href);
 }
 
-async function mount(search, returnHandler = null) {
+async function mount(search, returnHandler = null, outboundDlaDeg = 10) {
   render(null, document.app);
   await flushEffects(5);
+  harness.outboundDlaDeg = outboundDlaDeg;
   harness.returnHandler = returnHandler;
   harness.returnResults = [];
   location.search = search;
@@ -587,8 +590,8 @@ async function click(button) {
 const estimateControls = () => byAttr(document.app, 'data-eligibility', 'estimate-control');
 
 /** Mount, pin, and switch the planner to sample return. */
-async function sampleReturnAt(search, target, returnHandler = null) {
-  await mount(search, returnHandler);
+async function sampleReturnAt(search, target, returnHandler = null, outboundDlaDeg = 10) {
+  await mount(search, returnHandler, outboundDlaDeg);
   await pin(target);
   await selectMode('sample-return');
   await flushEffects();
@@ -790,6 +793,19 @@ test('no-supported: dashes and D-29 everywhere, the estimate only behind E-9, an
   assert.equal(row(stack(), 'Total \u0394V'), hand.total);
   assert.equal(row(card(), 'Delivered mass'), hand.mass);
   assert.equal(estimateControls().length, 0);
+});
+
+test('no-supported on a RED cell: E-8 gives the estimate total and never a mass', async () => {
+  await sampleReturnAt('?body=99942', PIN_EARLY, onlyUnsupported, 75);
+  assert.equal(row(card(), 'Dogleg penalty'), 'exceeds site capability', 'setup: a RED cell');
+  assert.equal(estimateControls().length, 1);
+
+  await click(estimateControls()[0]);
+  const hand = byHand(1.5, 9);
+  assert.ok(card().textContent.includes(modules.sampleCopy.e8TotalEstimate(hand.total, '2028-09-12', 'Earth')), card().textContent);
+  assert.doesNotMatch(document.app.textContent, /on the same return/);
+  assert.ok(!card().textContent.includes(hand.mass), card().textContent);
+  assert.equal(row(card(), 'Delivered mass').startsWith(DASH), true);
 });
 
 test('a post-boundary cell with no supported return: E1\'s status line comes first, then E-4, and E-8 uses the filter-off return (real kernel)', async () => {
