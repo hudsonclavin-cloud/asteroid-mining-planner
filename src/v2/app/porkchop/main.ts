@@ -1420,11 +1420,12 @@ function PorkchopDedicatedPage() {
                       totalStatusLines.map((line) =>
                         h('div', { key: line, 'data-sample-return': 'status', style: 'color:#fbbf24;margin-bottom:4px;' }, line),
                       ),
-                      returnReason(),
+                      // A body refused by name (EL-4) has no return to explain and no total to qualify.
+                      notAValidTarget === null ? returnReason() : null,
                       totalRevealed
                         ? h('div', { 'data-sample-return': 'withheld-total', style: 'margin-bottom:4px;' }, el5Estimate(`${stackState.breakdown.totalKmps.toFixed(3)} km/s`))
                         : null,
-                      h('div', null, E7_NO_DURATION_NOTE),
+                      notAValidTarget === null ? h('div', null, E7_NO_DURATION_NOTE) : null,
                       returnBoundary === undefined
                         ? null
                         : h('div', { style: 'margin-top:4px;' }, e6FilterNote(returnBoundary.encounterDateLabel, returnBoundary.encounterBody)),

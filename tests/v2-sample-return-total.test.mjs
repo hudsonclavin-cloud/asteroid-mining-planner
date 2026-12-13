@@ -941,3 +941,12 @@ test('an L0 body: the total is withheld with EL-4 first, and there is no control
   assert.ok(byAttr(stack(), 'data-sample-return', 'total-notes')[0].textContent.startsWith(refusal));
   assert.equal(estimateControls().length, 0);
 });
+
+test('an L0 body: the total\'s notes are EL-4 alone, with no return reason and no E-7', async () => {
+  // With a return selected, and while one is still computing (which would add D-34).
+  for (const handler of [oneReturn({ vInfAsteroidDepartureKmps: 3.25 }), () => {}]) {
+    await sampleReturnAt('?body=2018%20LA', PIN_EARLY, handler);
+    const refusal = byAttr(card(), 'data-eligibility', 'not-a-valid-target')[0].textContent;
+    assert.equal(byAttr(stack(), 'data-sample-return', 'total-notes')[0].textContent, refusal);
+  }
+});
