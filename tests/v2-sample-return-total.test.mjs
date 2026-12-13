@@ -510,6 +510,7 @@ before(async () => {
     sample: await load('porkchop/sample-return.js'),
     sampleCopy: await load('porkchop/sample-return-copy.js'),
     vehicles: await load('porkchop/launch-vehicles.js'),
+    eligibilityCopy: await load('porkchop/eligibility-copy.js'),
   };
   // The real worker, installed on a fake scope the FakeWorker forwards to.
   modules.worker.installPorkchopWorker({
@@ -806,6 +807,20 @@ test('no-supported on a RED cell: E-8 gives the estimate total and never a mass'
   assert.doesNotMatch(document.app.textContent, /on the same return/);
   assert.ok(!card().textContent.includes(hand.mass), card().textContent);
   assert.equal(row(card(), 'Delivered mass').startsWith(DASH), true);
+});
+
+test('no-supported on an AMBER cell: the revealed E-8 mass keeps the AMBER caveat after it', async () => {
+  await sampleReturnAt('?body=99942', PIN_EARLY, onlyUnsupported, 40);
+  assert.match(row(card(), 'Dogleg penalty'), /AMBER/, 'setup: an AMBER cell');
+  // The headline's own caveat is not the one asked for: read only the block that holds E-9.
+  const block = () => byAttr(card(), 'data-sample-return', 'headline')[0].textContent;
+  const { AMBER_MASS_CAVEAT } = modules.eligibilityCopy;
+  assert.ok(!block().includes(AMBER_MASS_CAVEAT), block());
+
+  await click(estimateControls()[0]);
+  const mass = modules.sampleCopy.e8MassEstimate(byHand(1.5, 9).mass);
+  assert.ok(block().includes(mass), block());
+  assert.ok(block().indexOf(AMBER_MASS_CAVEAT) > block().indexOf(mass), block());
 });
 
 test('a post-boundary cell with no supported return: E1\'s status line comes first, then E-4, and E-8 uses the filter-off return (real kernel)', async () => {
