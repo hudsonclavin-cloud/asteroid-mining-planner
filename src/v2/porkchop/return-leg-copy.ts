@@ -51,7 +51,7 @@ export function returnSearchWindowText(smin: string, smax: string): string {
   );
 }
 
-/** D-5. tof and stay are whole days. */
+/** D-5. tof and stay are days to 3 decimals (SS9.20 item 5.3). */
 export function returnDatesText(dep: string, arr: string, tof: string, stay: string): string {
   return `Departs the asteroid ${dep} \u00B7 arrives at Earth ${arr} \u00B7 ${tof} d flight \u00B7 ${stay} d at the asteroid`;
 }

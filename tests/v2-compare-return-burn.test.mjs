@@ -1,8 +1,9 @@
 // S20 Front D, dispatch 2, step 4: compare's "Return burn" column (D-26 .. D-32).
 //
 // Render-level, on the tests/v2-compare-filter-ui.test.mjs pattern: compare/main.ts is compiled,
-// its mount is cut off and renderOkRow, renderRefusalRow and compareTableHeaders are called
-// directly. One row per return state; the D-28 header note appears once on the page.
+// its mount is cut off and renderOkRow, renderRefusalRow, compareTableHeaders and
+// renderCompareTable are called directly. One row per return state; the D-28 note appears once on
+// the page, below the table (SLICE_20_FOUNDING.md \u00a79.20 item 5.1).
 // The column is appended LAST: existing compare tests index cells by position.
 
 import assert from 'node:assert/strict';
@@ -36,7 +37,7 @@ before(async () => {
   const emitted = fs.readFileSync(emittedPath, 'utf8');
   const mountStart = emitted.lastIndexOf("const mount = document.getElementById('app');");
   assert.notEqual(mountStart, -1);
-  fs.writeFileSync(emittedPath, `${emitted.slice(0, mountStart)}\nexport { renderOkRow, renderRefusalRow, compareTableHeaders };\n`);
+  fs.writeFileSync(emittedPath, `${emitted.slice(0, mountStart)}\nexport { renderOkRow, renderRefusalRow, compareTableHeaders, renderCompareTable };\n`);
   m = await import(`${pathToFileURL(emittedPath).href}?returnburn=${Date.now()}`);
   copy = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'return-leg-copy.js')).href);
   ({ formatJdTdb } = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'format-jd.js')).href));
@@ -139,12 +140,12 @@ function returnCell(pairedReturn, view = { hideUnsupported: true, onToggle: () =
   return { row, cells, cell: cells.at(-1) };
 }
 
-test('headers: Return burn is the last of ten columns and carries the D-28 note', () => {
+test('headers: Return burn is the last of ten columns; the D-28 note is not in the header', () => {
   const headers = m.compareTableHeaders('Falcon 9');
   assert.equal(headers.length, 10);
   const last = textOf(headers.at(-1));
   assert.ok(last.startsWith(copy.RETURN_BURN_HEADER), last);
-  assert.ok(last.includes(copy.RETURN_BURN_HEADER_NOTE), last);
+  assert.equal(last, copy.RETURN_BURN_HEADER);
   assert.equal(textOf(headers.slice(0, -1)).includes('Return burn'), false);
   // The columns before it are unchanged, in order.
   assert.deepEqual(headers.slice(0, 3).map(textOf), ['Target', 'Fidelity tier', 'Best practical window']);
@@ -230,14 +231,29 @@ test('refusal row: a dash in the return column, and the row still spans ten colu
   assert.equal(textOf(cells.at(-1)), DASH);
 });
 
-test('the D-28 note appears once: in the header, never in a row', () => {
+test('the D-28 note appears once: below the table, never in the header or a row', () => {
   const rows = [
     returnCell(computed(SELECTED)).row,
     returnCell(computed({ kind: 'no-supported', hiddenCount: 1, earthSpanRefusedCount: 0 })).row,
     returnCell({ kind: 'no-outbound-window' }).row,
   ];
-  const page = textOf(m.compareTableHeaders('Falcon 9')) + rows.map(textOf).join('');
+  const headersAndRows = textOf(m.compareTableHeaders('Falcon 9')) + rows.map(textOf).join('');
+  assert.equal(headersAndRows.split(copy.RETURN_BURN_HEADER_NOTE).length - 1, 0);
+  const page = textOf(m.renderCompareTable(m.compareTableHeaders('Falcon 9'), rows, false));
   assert.equal(page.split(copy.RETURN_BURN_HEADER_NOTE).length - 1, 1);
+});
+
+// SS9.20 items 5.1 and 5.2: the table scrolls inside its own container at narrow widths, and
+// the note follows that container, so it wraps to the page instead of scrolling with the table.
+test('the table sits in its own sideways-scrolling container, with D-28 after it', () => {
+  const [container, note, ...rest] = m.renderCompareTable(m.compareTableHeaders('Falcon 9'), [], false);
+  assert.equal(rest.length, 0);
+  assert.equal(container.type, 'div');
+  assert.match(container.props.style, /(^|;)overflow-x:auto(;|$)/);
+  assert.match(container.props.style, /(^|;)max-width:100%(;|$)/);
+  assert.equal(container.props.children.type, 'table');
+  assert.equal(textOf(note), copy.RETURN_BURN_HEADER_NOTE);
+  assert.ok(!textOf(container).includes(copy.RETURN_BURN_HEADER_NOTE), textOf(container));
 });
 
 // ---------------------------------------------------------------- SS9.19 item 1: {earthEnd}

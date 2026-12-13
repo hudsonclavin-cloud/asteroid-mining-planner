@@ -28,7 +28,7 @@
 // is NEVER displayed alone — always with the cell count and the sampling
 // interval, day values at 3 significant figures).
 
-import { h, render } from 'preact';
+import { h, render, type ComponentChildren } from 'preact';
 import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
 import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
 import {
@@ -944,7 +944,7 @@ function renderReturnBurnCell(pairedReturn: ComparePairedReturn | undefined, fil
   }
 }
 
-/** The table's column headers. Return burn is appended last (existing tests index cells by position); its D-28 note appears once, here. */
+/** The table's column headers. Return burn is appended last (existing tests index cells by position); its D-28 note is below the table (renderCompareTable). */
 function compareTableHeaders(vehicleName: string) {
   return [
     'Target',
@@ -957,10 +957,33 @@ function compareTableHeaders(vehicleName: string) {
     // A4c (DEC-17-4 context/quality): estimated size + orbit quality.
     'Size (from brightness)',
     'Orbit quality',
-    [
-      RETURN_BURN_HEADER,
-      h('span', { style: 'display:block;margin-top:4px;font-size:10px;text-transform:none;letter-spacing:0;font-weight:400;color:#94a3b8;line-height:1.45;' }, RETURN_BURN_HEADER_NOTE),
-    ],
+    RETURN_BURN_HEADER,
+  ];
+}
+
+/**
+ * The comparison table in its own sideways-scrolling container, so a narrow window does not
+ * widen the page, and D-28 once below it (SLICE_20_FOUNDING.md \u00a79.20 items 5.1 and 5.2).
+ * The note is outside the container: it wraps to the page instead of scrolling with the table.
+ */
+function renderCompareTable(headers: ReturnType<typeof compareTableHeaders>, rows: ComponentChildren, busy: boolean) {
+  return [
+    h(
+      'div',
+      { key: 'compare-table-scroll', 'data-compare': 'table-scroll', style: 'max-width:100%;overflow-x:auto;' },
+      h('table', { style: 'width:100%;border-collapse:collapse;' + (busy ? 'opacity:0.45;pointer-events:none;' : '') }, [
+        h('thead', null, h('tr', null, headers.map((header) =>
+          h('th', {
+            style: 'text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.2);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;font-weight:600;',
+          }, header)))),
+        h('tbody', null, rows),
+      ]),
+    ),
+    h(
+      'div',
+      { key: 'compare-return-burn-note', 'data-compare': 'return-burn-note', style: 'margin-top:8px;font-size:11px;color:#94a3b8;line-height:1.5;' },
+      RETURN_BURN_HEADER_NOTE,
+    ),
   ];
 }
 
@@ -1786,12 +1809,9 @@ function ComparePage() {
       HIDE_UNSUPPORTED_CHECKBOX_LABEL,
     ),
 
-    h('table', { style: 'width:100%;border-collapse:collapse;' + (busy ? 'opacity:0.45;pointer-events:none;' : '') }, [
-      h('thead', null, h('tr', null, headers.map((header) =>
-        h('th', {
-          style: 'text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.2);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;font-weight:600;',
-        }, header)))),
-      h('tbody', null, ordered.flatMap((result) => {
+    renderCompareTable(
+      headers,
+      ordered.flatMap((result) => {
         const label = data.labels.get(result.bodyId) ?? result.bodyId;
         const isExpanded = expanded.has(result.bodyId);
         const onToggle = () => {
@@ -1842,8 +1862,9 @@ function ComparePage() {
             ])));
         }
         return rows;
-      })),
-    ]),
+      }),
+      busy,
+    ),
 
     h(MethodBadge, {
       echo,

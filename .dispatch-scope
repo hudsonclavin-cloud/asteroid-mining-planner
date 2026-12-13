@@ -1,8 +1,24 @@
-# S20_FRONT_E_AUDITFIX_2026-12-12 (part E1FIX, cycle 1: E1F-02, E1F-03, E1F-06, E1F-10)
-mcp/src/tools/estimate-mission-cost.ts
-mcp/src/tools/explain-cell.ts
-mcp/src/tools/dla-feasibility.ts
-mcp/test/eligibility.test.ts
-mcp/test/compute-tools.test.ts
+# S20_FRONT_E2_2026-12-12 (version B): Front D polish, relabels RL-1 to RL-6, sample-return total, Slice 11 amendment
+src/v2/app/compare/main.ts
+src/v2/app/porkchop/main.ts
+src/v2/app/porkchop/return-leg-panel.ts
+src/v2/app/porkchop/validation-card.ts
+src/v2/app/catalog-list/panel.ts
+src/v2/app/catalog-list/empty.ts
+src/v2/porkchop/return-leg-copy.ts
+src/v2/porkchop/relabel-copy.ts
+src/v2/porkchop/sample-return-copy.ts
+src/v2/porkchop/sample-return.ts
+src/v2/porkchop/delta-v.ts
+src/v2/porkchop/delta-v.test.mjs
+src/v2/porkchop/launch-vehicles.ts
+src/v2/porkchop/launch-vehicles.test.mjs
+src/v2/porkchop/paired-return-controller.ts
+tests/v2-compare-return-burn.test.mjs
+tests/v2-return-leg-panel.test.mjs
+tests/v2-dla-render.test.mjs
 tests/v2-eligibility-card.test.mjs
+tests/v2-relabels.test.mjs
+tests/v2-sample-return-total.test.mjs
+src/v2/SLICE_11_FOUNDING.md
 .dispatch-scope
