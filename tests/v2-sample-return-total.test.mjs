@@ -719,6 +719,11 @@ test('the total pays the return the Return leg panel shows (99942, real kernel)'
   assert.equal(row(stack(), 'Total \u0394V'), hand.total);
   assert.equal(row(card(), 'Delivered mass'), hand.mass);
   assert.ok(panelText().includes(modules.copy.asteroidDepartureVInfText(vInfAsteroidDepartureKmps.toFixed(3))), panelText());
+  // E2A-01: E-2 names this return's date and revolution count. The planner selects M=1 here.
+  assert.equal(derivation.branch.M, 1, 'setup: a non-zero M, so a fixed 0 would be wrong');
+  const dep = modules.formatJd.formatJdTdb(J2000 + derivation.cell.asteroidDepartureTdbSeconds / DAY);
+  const e2 = modules.sampleCopy.e2DepartureAssumption(dep, String(derivation.branch.M));
+  assert.ok(stack().textContent.includes(e2), stack().textContent);
 });
 
 test('the total follows the supported-windows filter, on and off, without recomputing', async () => {
