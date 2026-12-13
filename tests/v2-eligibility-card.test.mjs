@@ -1,4 +1,4 @@
-// S20 Front E1, step 2: the planner's Mission cost card reads the one eligibility check
+// S20 Front E1, step 2: the planner's cost card (RL-1 heading) reads the one eligibility check
 // (SLICE_20_FOUNDING.md \u00a79.22 items 6.3 to 6.5). The real page runs in a fake DOM (the
 // tests/v2-dla-render.test.mjs pattern; the fake DOM is copied from it). Boundaries and
 // tiers come from the committed tier artifact.
@@ -411,14 +411,14 @@ async function withPage(search, body) {
   }
 }
 
-/** The Mission cost card: the element that holds the card's heading. */
+/** The cost card: the element that holds the card's heading (RL-1). */
 function costCard(document) {
   const all = (node) => [node, ...(node.childNodes ?? []).flatMap(all)];
-  const heading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent === 'Mission cost');
-  assert.ok(heading, 'expected the Mission cost heading');
+  const heading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent === 'Modeled delivered mass');
+  assert.ok(heading, 'expected the cost card heading');
   let card = heading.parentNode;
   while (card !== null && !card.textContent.includes('Launch vehicle')) card = card.parentNode;
-  assert.ok(card, 'expected the Mission cost card');
+  assert.ok(card, 'expected the cost card');
   return card;
 }
 
@@ -542,7 +542,7 @@ test('2018 LA (L0): the card refuses the body by name with EL-4, with no mass an
     assert.match(before, /Not a valid target\. This object no longer exists\. Its JPL ephemeris terminates 2018-06-02 at a verified Earth impact\./);
     await pin(document, SHORT_TOF.x, SHORT_TOF.y);
     const card = costCard(document).textContent;
-    assert.ok(card.startsWith('Mission cost') || card.includes('Not a valid target. '), card);
+    assert.ok(card.startsWith('Modeled delivered mass') || card.includes('Not a valid target. '), card);
     assert.equal(byData(document.app, 'not-a-valid-target').length, 1);
     assert.doesNotMatch(card, MASS, card);
     assert.ok(!card.includes('show the estimate'), card);

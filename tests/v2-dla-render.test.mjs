@@ -435,7 +435,12 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
 
     const pinnedText = document.app.textContent;
     assert.doesNotMatch(pinnedText, /asteroid-[0-9A-Z]/);
-    assert.match(pinnedText, /Mission cost/);
+    assert.match(pinnedText, /Modeled delivered mass/);
+    // RL-6 on the mounted validation card, under its headline figure; numbers from the artifact.
+    const percent = (id) => provenance.rows.find((row) => row.id === id).value.split('%')[0];
+    assert.ok(pinnedText.includes(
+      `${percent('cost-oracle-strict')}% maximum error on selected held-out interpolation segments (${percent('cost-oracle-observed')}% across the full held-out set)`,
+    ), 'expected the validation scope line');
     assert.match(pinnedText, /Target: 2020 FK3/);
     assert.doesNotMatch(pinnedText, /Target: \(2020 FK3\)/);
     assert.match(pinnedText, /AMBER|Raised inclination/);
@@ -476,7 +481,7 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.match(greenText, /— \(see payload row\)/);
     assert.match(greenText, /No published payload data past this C3 \u2014 not extrapolating\./);
     assert.match(greenText, /pinned cell, shown to 3 significant figures/);
-    assert.match(greenText, /GREEN \u00B7 launch geometry/);
+    assert.match(greenText, /Within site geometry limits/);
     canvas.dispatchEvent({ type: 'click', clientX: 759, clientY: 419 });
     await flushEffects();
     const redText = document.app.textContent;
@@ -491,19 +496,19 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.match(nearZeroText, /near-zero C3/);
 
     // S19.5 tail2 F3: no rendered attribute or tooltip leaks an internal storage key.
-    const replay = findElements(document.app, 'button').find((button) => button.textContent.includes('Replay tour'));
-    assert.ok(replay, 'expected the Replay tour control');
+    const replay = findElements(document.app, 'button').find((button) => button.textContent.includes('Open demo scenario'));
+    assert.ok(replay, 'expected the demo scenario control');
     const replayTitle = replay.title ?? replay.attributes.get('title');
-    assert.equal(typeof replayTitle, 'string', 'Replay tour control should carry a tooltip');
-    // S20-FRONT-C-TAIL-2026-12-06-A, Step 2: the sidebar's "About this tool" link and "Replay tour"
+    assert.equal(typeof replayTitle, 'string', 'the demo scenario control should carry a tooltip');
+    // S20-FRONT-C-TAIL-2026-12-06-A, Step 2: the sidebar's "About this tool" link and demo-scenario
     // button are separate controls with a separator between them, not text run together.
-    // Mutant killed: the separating element removed (the text reads "About this tool →Replay tour →").
+    // Mutant killed: the separating element removed (the two controls' texts read as one).
     const aboutLink = findElements(document.app, 'a').find((link) => link.textContent.includes('About this tool'));
     assert.ok(aboutLink, 'expected the About this tool link');
     assert.equal(aboutLink.textContent, 'About this tool →', 'the link text is its own, without the button text');
-    assert.equal(replay.textContent, 'Replay tour →', 'the button text is its own, without the link text');
-    assert.doesNotMatch(document.app.textContent, /About this tool →Replay tour →/, 'the two controls must not run together');
-    assert.match(document.app.textContent, /About this tool → · Replay tour →/, 'a separator sits between the two controls');
+    assert.equal(replay.textContent, 'Open demo scenario →', 'the button text is its own, without the link text');
+    assert.doesNotMatch(document.app.textContent, /About this tool →Open demo scenario →/, 'the two controls must not run together');
+    assert.match(document.app.textContent, /About this tool → · Open demo scenario →/, 'a separator sits between the two controls');
     const everyElement = (node) => [node, ...(node.childNodes ?? []).flatMap(everyElement)];
     for (const element of everyElement(document.app)) {
       if (element.nodeType !== 1) continue;

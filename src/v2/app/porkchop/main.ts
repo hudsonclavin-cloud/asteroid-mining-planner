@@ -88,6 +88,7 @@ import {
 import { ValidationCard } from './validation-card.js';
 import { ReturnLegPanel } from './return-leg-panel.js';
 import { SAMPLE_RETURN_SENTENCE } from '../../porkchop/return-leg-copy.js';
+import { RL1_CARD_HEADING, RL2_GREEN_GEOMETRY_BADGE, RL4_DEMO_SCENARIO } from '../../porkchop/relabel-copy.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 
 installGlobalFocusStyle();
@@ -179,6 +180,11 @@ interface CostCardState {
   readonly statusLines: readonly string[];
 }
 
+/** The card's launch-geometry badge. The green band reads RL-2; `other` labels AMBER and RED. */
+function geometryBadge(band: Exclude<FeasibilityClass, null>, other: string) {
+  return FeasibilityBadge({ label: band === 'GREEN' ? RL2_GREEN_GEOMETRY_BADGE : other, tone: band });
+}
+
 /** S20 Front E1: EL-1 to EL-3, orbit first, each once (eligibility.ts eligibilityStatusLines). */
 function EligibilityStatusLines({ lines }: { readonly lines: readonly string[] }) {
   return lines.length === 0
@@ -218,7 +224,7 @@ function WithheldMassHeadline({
       `delivered to ${bodyLabel}`,
       state.band === null
         ? null
-        : FeasibilityBadge({ label: `${state.band} \u00B7 launch geometry`, tone: state.band }),
+        : geometryBadge(state.band, `${state.band} \u00B7 launch geometry`),
     ),
     EligibilityStatusLines({ lines: state.statusLines }),
     state.deliveredKg === null
@@ -804,7 +810,7 @@ function PorkchopDedicatedPage() {
         'About this tool →',
       ),
       // The link above and the button below are adjacent inline-blocks with no text between
-      // them, so they rendered run together ("About this tool →Replay tour →"). A separating
+      // them, so they rendered run together (the link's arrow against the button's text). A separating
       // element, in the " · " form the catalog footer already uses; hidden from assistive tech.
       h(
         'span',
@@ -822,7 +828,7 @@ function PorkchopDedicatedPage() {
           title: 'Restores FK3, Cape Canaveral, and DLA-on before replaying.',
           style: 'display:inline-block;background:transparent;border:0;color:#7dd3fc;text-decoration:none;margin:0 0 20px;padding:0;font:inherit;font-size:12px;cursor:pointer;',
         },
-        'Replay tour →',
+        `${RL4_DEMO_SCENARIO} \u2192`,
       ),
       h(
         'a',
@@ -914,7 +920,7 @@ function PorkchopDedicatedPage() {
           },
           style: 'border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:14px;background:rgba(255,255,255,0.03);margin-bottom:16px;',
         },
-        h('div', { style: 'font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;' }, 'Mission cost'),
+        h('div', { style: 'font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;' }, RL1_CARD_HEADING),
         h(
           'label',
           { key: 'vehicle-picker', style: 'display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:12px;color:#cbd5e1;' },
@@ -1021,17 +1027,17 @@ function PorkchopDedicatedPage() {
                       costCardState.invalidInput ? 'invalid cell data' : `delivered to ${pageState.bodyLabel}`,
                       costCardState.band === null
                         ? null
-                        : FeasibilityBadge({
-                            // 2026-11-04 live review fix 1.2: the badge is the DLA launch-geometry
-                            // band, not overall feasibility. When no delivered mass can be stated
-                            // (deliveredKg is null: beyond the published curve, or invalid /
-                            // non-finite input, see costCardState), say so in the badge itself.
-                            label:
-                              costCardState.deliveredKg === null
-                                ? `${costCardState.band} \u00B7 launch geometry`
-                                : costCardState.band,
-                            tone: costCardState.band,
-                          }),
+                        : // 2026-11-04 live review fix 1.2: the badge is the DLA launch-geometry
+                          // band, not overall feasibility. When no delivered mass can be stated
+                          // (deliveredKg is null: beyond the published curve, or invalid /
+                          // non-finite input, see costCardState), say so in the badge itself.
+                          // The green band says it either way (RL-2).
+                          geometryBadge(
+                            costCardState.band,
+                            costCardState.deliveredKg === null
+                              ? `${costCardState.band} \u00B7 launch geometry`
+                              : costCardState.band,
+                          ),
                     ),
                     costCardState.band === 'AMBER'
                       ? h(

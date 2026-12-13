@@ -1,4 +1,5 @@
 import { h, type VNode } from 'preact';
+import { RL5_CLEAR_FILTERS } from '../../porkchop/relabel-copy.js';
 
 export type EmptyReason = 'no-matches' | 'loading' | 'tiers-not-loaded';
 
@@ -18,7 +19,8 @@ export function catalogEmptyReason(args: {
   return 'no-matches';
 }
 
-export function renderEmpty(reason: EmptyReason): VNode {
+/** `onClearFilters` is offered only when the filters are what emptied the list (RL-5). */
+export function renderEmpty(reason: EmptyReason, onClearFilters?: () => void): VNode {
   const message =
     reason === 'loading'
       ? 'Loading the catalog\u2026'
@@ -38,6 +40,29 @@ export function renderEmpty(reason: EmptyReason): VNode {
       },
     },
     message,
+    reason === 'no-matches' && onClearFilters !== undefined
+      ? h(
+          'div',
+          { style: { marginTop: '10px' } },
+          h(
+            'button',
+            {
+              type: 'button',
+              onClick: onClearFilters,
+              style: {
+                padding: '4px 10px',
+                background: 'rgba(255,255,255,0.08)',
+                border: '1px solid rgba(255,255,255,0.15)',
+                borderRadius: '4px',
+                color: '#ddd',
+                cursor: 'pointer',
+                fontSize: '12px',
+              },
+            },
+            RL5_CLEAR_FILTERS,
+          ),
+        )
+      : null,
   );
 }
 

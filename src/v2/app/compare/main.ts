@@ -68,6 +68,7 @@ import {
   vInfNotComputedText,
 } from '../../porkchop/return-leg-copy.js';
 import { formatJdTdb, formatJdTdbIsoDate, formatTdbSecondsIsoMinute } from '../../porkchop/format-jd.js';
+import { RL3_COMPARE_MASS_HEADER } from '../../porkchop/relabel-copy.js';
 import { VInfValue, formatVInfKmps } from '../design/components/VInfValue.js';
 import {
   COMPARE_BODIES_CAP,
@@ -945,14 +946,14 @@ function renderReturnBurnCell(pairedReturn: ComparePairedReturn | undefined, fil
 }
 
 /** The table's column headers. Return burn is appended last (existing tests index cells by position); its D-28 note is below the table (renderCompareTable). */
-function compareTableHeaders(vehicleName: string) {
+function compareTableHeaders() {
   return [
     'Target',
     'Fidelity tier',
     'Best practical window',
     'Distinct windows',
     'Widest window',
-    `Delivered mass \u2014 ${vehicleName}`,
+    RL3_COMPARE_MASS_HEADER,
     'Threshold',
     // A4c (DEC-17-4 context/quality): estimated size + orbit quality.
     'Size (from brightness)',
@@ -1727,7 +1728,7 @@ function ComparePage() {
     0,
   );
 
-  const headers = compareTableHeaders(data.vehicleName);
+  const headers = compareTableHeaders();
 
   // S-S17-FRONTB-BATCH-2026-08-11-A (D2): DEC-17-8 mode toggle, both options
   // labeled with their values. Δ is the injected segmentation parameter; the
