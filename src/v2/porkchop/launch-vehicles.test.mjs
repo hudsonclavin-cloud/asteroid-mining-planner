@@ -340,3 +340,14 @@ test('deliveredMassKg rejects corrupted budgets and invalid modes with INVALID_I
   };
   assertClose(deliveredMassKg(fhExp, 20, frozenBudget), 5837.652223940382, 'finite behavior byte-identical');
 });
+
+test('deliveredMassKg rejects a negative or non-finite entry-control line with INVALID_INPUT', async () => {
+  const { INVALID_INPUT, LAUNCH_VEHICLES, deliveredMassKg } = await loadModule();
+  const fhExp = findVehicle(LAUNCH_VEHICLES, 'Falcon Heavy', 'Expendable');
+  const budget = { rendezvousMps: 1500, stationkeepingMps: 150, marginMps: 75, departureMps: 600 };
+
+  assert.equal(typeof deliveredMassKg(fhExp, 20, { ...budget, entryControlMps: 0 }, 'sample-return'), 'number');
+  // A negative line leaves a finite total, so only the input check can refuse it.
+  assert.equal(deliveredMassKg(fhExp, 20, { ...budget, entryControlMps: -1 }, 'sample-return'), INVALID_INPUT);
+  assert.equal(deliveredMassKg(fhExp, 20, { ...budget, entryControlMps: Number.NaN }, 'sample-return'), INVALID_INPUT);
+});
