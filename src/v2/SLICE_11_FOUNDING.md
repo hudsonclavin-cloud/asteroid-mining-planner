@@ -306,6 +306,8 @@ Encoding detail: the stipple marks M=1 cells on a checkerboard subset (every oth
 
 Rationale-figure note: DEC-5 cites "the 28% gap". OQ-2 subsequently closed (2026-06-30, §4) at meaningfulWinFraction = 0.242. The ruling stands; the number in its justification predates the measurement that followed.
 
+**AMD-10 — Sample-return departure ΔV (amends DEC-7). Recorded 2026-12-12.** DEC-7's "Departure ΔV (sample return) = v∞_arr (matches outbound)" is retired by `SLICE_20_FOUNDING.md` §9.21 item 2 (E-R2, E-R3, E-R7): the planner's sample-return total takes the paired return's asteroid-departure v∞, with the entry-control Δv as its own line, and D-33's sentence retires with that rule.
+
 ---
 
 ## §6. Phase breakdown
