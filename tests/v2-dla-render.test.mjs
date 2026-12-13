@@ -273,6 +273,30 @@ function storage(initial = {}) {
   };
 }
 
+/** The paired return's M=0 and M=1 grids: every cell one selectable return. */
+function returnCells(gridParams, M) {
+  return gridCells(gridParams, M).map((cell) => {
+    const asteroidDepartureTdbSeconds = (cell.depJD - 2_451_545.0) * 86_400;
+    const earthArrivalTdbSeconds = asteroidDepartureTdbSeconds + cell.tofDays * 86_400;
+    return {
+      ...cell,
+      asteroidDepartureTdbSeconds,
+      earthArrivalTdbSeconds,
+      branches: [{
+        branch: 'single', converged: true, M, asteroidDepartureTdbSeconds, earthArrivalTdbSeconds,
+        vInfE: [3, 0, 0], vInfEKmps: 3, arrivalC3: 9,
+        vInfAsteroidDeparture: [0.6, 0.8, 0], vInfAsteroidDepartureKmps: 1,
+        v1: [1, 0, 0], v2: [0, 1, 0], muKm3S2: 132_712_440_041.279_42, arrivalDeclinationDeg: -12,
+        elementProvenance: null, tier: 'L1', notSupplied: ['elementProvenance'], departureAfterSupport: false,
+        notEvaluated: {
+          bPlane: null, entryFlightPathAngle: null, entryLocation: null,
+          atmosphereRelativeEntrySpeed: null, earthMoonCapture: null, catchFeasibility: null,
+        },
+      }],
+    };
+  });
+}
+
 function gridCells(gridParams, M) {
   const cells = [];
   for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
@@ -323,8 +347,9 @@ class FakeWorker {
       return;
     }
     if (message.type !== 'compute-grid') return;
-    const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
-    const cells = this.cache.get(key) ?? gridCells(message.gridParams, message.M);
+    const key = `${message.direction}:${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
+    const build = message.direction === 'return' ? returnCells : gridCells;
+    const cells = this.cache.get(key) ?? build(message.gridParams, message.M);
     this.cache.set(key, cells);
     queueMicrotask(() => this.emit({
       type: 'grid-result',
@@ -332,6 +357,7 @@ class FakeWorker {
       bodyId: message.bodyId,
       M: message.M,
       cells,
+      ...(message.direction === 'return' ? { earthSpanRefusedCount: 0, metadata: { units: {}, vectorFrame: 'FRAME_HELIO_J2000_ICRF' } } : {}),
       compute_ms: 1,
     }));
   }
@@ -565,13 +591,15 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     const sampleReturnText = document.app.textContent;
     assert.match(sampleReturnText, /ΔV stack — Sample return/);
     assert.match(sampleReturnText, /Assumptions: Sample return; impulsive, patched-conic, no gravity assists, no SEP; 200 km circular LEO/);
-    const sampleReturnCostMarginSentence = `Margin here is ${costMarginPercent}% of rendezvous and departure \u0394V; the \u0394V stack below applies ${stackMarginPercent}% to the full stack.`;
-    const sampleReturnStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the cost card applies ${costMarginPercent}% to rendezvous and departure \u0394V only.`;
+    const sampleReturnCostMarginSentence = `Margin here is ${costMarginPercent}% of rendezvous, departure and entry-control \u0394V; the \u0394V stack below applies ${stackMarginPercent}% to the full stack.`;
+    const sampleReturnStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the cost card applies ${costMarginPercent}% to rendezvous, departure and entry-control \u0394V only.`;
     assert.ok(sampleReturnText.includes(sampleReturnCostMarginSentence), sampleReturnText);
     assert.ok(sampleReturnText.includes(sampleReturnStackMarginSentence), sampleReturnText);
     assert.match(sampleReturnText, /This stack counts launch injection as \u0394V \(a vehicle-agnostic total\); the cost card above does not/);
-    assert.match(sampleReturnText, /departure = arrival v∞ under the symmetric-return assumption/);
-    assert.ok(sampleReturnText.includes('Sample-return totals here still assume the return burn equals the arrival v\u221E; the Return leg panel shows the computed return for the pinned cell.'), sampleReturnText);
+    // SS9.21 item 2, E-R7: the symmetric clause and D-33 are retired; E-2 names the paired return.
+    assert.doesNotMatch(sampleReturnText, /symmetric-return assumption/);
+    assert.match(sampleReturnText, /departure = the asteroid-departure v∞ of the paired return in the Return leg panel \(/);
+    assert.ok(!sampleReturnText.includes('Sample-return totals here still assume'), sampleReturnText);
   } finally {
     render(null, document.app);
     await flushEffects(10);

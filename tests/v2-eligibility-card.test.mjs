@@ -284,6 +284,30 @@ function storage(initial = {}) {
 // The fake worker's DLA for every cell (degrees): 10 is GREEN at Cape Canaveral, 40 is AMBER.
 let workerDlaDeg = 10;
 
+/** The paired return's M=0 and M=1 grids: every cell one selectable return. */
+function returnCells(gridParams, M) {
+  return gridCells(gridParams, M).map((cell) => {
+    const asteroidDepartureTdbSeconds = (cell.depJD - 2_451_545.0) * 86_400;
+    const earthArrivalTdbSeconds = asteroidDepartureTdbSeconds + cell.tofDays * 86_400;
+    return {
+      ...cell,
+      asteroidDepartureTdbSeconds,
+      earthArrivalTdbSeconds,
+      branches: [{
+        branch: 'single', converged: true, M, asteroidDepartureTdbSeconds, earthArrivalTdbSeconds,
+        vInfE: [3, 0, 0], vInfEKmps: 3, arrivalC3: 9,
+        vInfAsteroidDeparture: [0.6, 0.8, 0], vInfAsteroidDepartureKmps: 1,
+        v1: [1, 0, 0], v2: [0, 1, 0], muKm3S2: 132_712_440_041.279_42, arrivalDeclinationDeg: -12,
+        elementProvenance: null, tier: 'L1', notSupplied: ['elementProvenance'], departureAfterSupport: false,
+        notEvaluated: {
+          bPlane: null, entryFlightPathAngle: null, entryLocation: null,
+          atmosphereRelativeEntrySpeed: null, earthMoonCapture: null, catchFeasibility: null,
+        },
+      }],
+    };
+  });
+}
+
 function gridCells(gridParams, M) {
   const cells = [];
   for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
@@ -323,13 +347,16 @@ class FakeWorker {
       return;
     }
     if (message.type !== 'compute-grid') return;
-    const cells = gridCells(message.gridParams, message.M);
+    // A return compute gets return-shaped cells (it was answered with outbound cells).
+    const isReturn = message.direction === 'return';
+    const cells = (isReturn ? returnCells : gridCells)(message.gridParams, message.M);
     queueMicrotask(() => this.emit({
       type: 'grid-result',
       direction: message.direction,
       bodyId: message.bodyId,
       M: message.M,
       cells,
+      ...(isReturn ? { earthSpanRefusedCount: 0, metadata: { units: {}, vectorFrame: 'FRAME_HELIO_J2000_ICRF' } } : {}),
       compute_ms: 1,
     }));
   }

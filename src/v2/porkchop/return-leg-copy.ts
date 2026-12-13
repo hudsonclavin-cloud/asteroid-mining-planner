@@ -217,6 +217,4 @@ export const RETURN_BURN_NONE_CONVERGED = 'no Lambert solution';
 /** D-32: compare cell, 'not-propagatable'. */
 export const RETURN_BURN_NOT_PROPAGATABLE = 'cannot be propagated';
 
-/** D-33: replaces the symmetric-return clause in the Delta-V stack's assumptions line. */
-export const SAMPLE_RETURN_SENTENCE =
-  'Sample-return totals here still assume the return burn equals the arrival v\u221E; the Return leg panel shows the computed return for the pinned cell.';
+// D-33 retired with the symmetric-return total (SS9.21 item 2, E-R7).

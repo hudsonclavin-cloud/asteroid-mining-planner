@@ -42,15 +42,19 @@ async function loadModule() {
   return modulePromise;
 }
 
-test('ΔV stack is mode-aware: one-way omits departure and sample return uses symmetric-return assumption', async () => {
+test('ΔV stack is mode-aware: one-way omits departure; sample return takes the paired return\'s burns (SS9.21 E-R2, E-R3)', async () => {
   const { buildDeltaVStack, DV_MARGIN_FRACTION, injectionDvFromC3, STATIONKEEPING_DV_KMPS } = await loadModule();
   const c3 = 25;
   const vInfArr = 4.5;
   const oneWay = buildDeltaVStack(c3, vInfArr, 'one-way');
-  const sampleReturn = buildDeltaVStack(c3, vInfArr, 'sample-return');
+  const paired = { departureKmps: 1.25, entryControlKmps: 0.75 };
+  const sampleReturn = buildDeltaVStack(c3, vInfArr, 'sample-return', paired);
+  assert.throws(() => buildDeltaVStack(c3, vInfArr, 'sample-return'), /needs the paired return/);
 
   assert.equal(oneWay.departureKmps, 0);
-  assert.equal(sampleReturn.departureKmps, vInfArr);
+  assert.equal(sampleReturn.departureKmps, paired.departureKmps);
+  assert.equal(oneWay.entryControlKmps, 0);
+  assert.equal(sampleReturn.entryControlKmps, paired.entryControlKmps);
   assert.equal(oneWay.rendezvousKmps, vInfArr);
   assert.equal(sampleReturn.rendezvousKmps, vInfArr);
   assert.equal(
@@ -59,7 +63,7 @@ test('ΔV stack is mode-aware: one-way omits departure and sample return uses sy
   );
   assert.equal(
     sampleReturn.subtotalKmps,
-    injectionDvFromC3(c3) + vInfArr + vInfArr + STATIONKEEPING_DV_KMPS,
+    injectionDvFromC3(c3) + vInfArr + paired.departureKmps + paired.entryControlKmps + STATIONKEEPING_DV_KMPS,
   );
   assert.equal(oneWay.marginKmps, oneWay.subtotalKmps * DV_MARGIN_FRACTION);
   assert.ok(oneWay.totalKmps < sampleReturn.totalKmps);
@@ -89,7 +93,9 @@ test('D10 labels name margin bases and preserve the displayed value expressions'
 
   assert.ok(source.includes('Margin (\${DETERMINISTIC_MARGIN_PERCENT}% of deterministic maneuver \\u0394V; stationkeeping not margined)'));
   assert.ok(source.includes('Margin (\${(DV_MARGIN_FRACTION * 100).toFixed(0)}% of full \\u0394V stack)'));
-  assert.ok(source.includes('departure = arrival v\u221e under the symmetric-return assumption'));
+  // SS9.21 item 2, E-R7: the symmetric-return clause is retired; E-2 states the departure burn.
+  assert.ok(!source.includes('symmetric-return assumption'));
+  assert.ok(source.includes('e2DepartureAssumption('));
   assert.ok(source.includes('stackState.breakdown.marginKmps.toFixed(3)'));
   assert.ok(source.includes('formatMps(costCardState.marginMps)'));
 });
