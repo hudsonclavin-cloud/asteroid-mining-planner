@@ -438,3 +438,39 @@ test('E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDiscl
   const eros = await runExplainCell({ designation: '433', departureDate: '2032-06-10', tofDays: 272, M: 0 });
   assert.equal((eros.value as { tierDisclosure?: string }).tierDisclosure, undefined);
 });
+
+// ---------------------------------------------------------------------------
+// S20 close (SLICE_20_FOUNDING.md \u00a79.26 item 2): A4, A5.
+// ---------------------------------------------------------------------------
+
+test('A4: an unsolved explain_cell returns its stages under diagnostics, never at the top level', async () => {
+  for (const extra of [{}, { vehicleId: 'falcon-heavy-expendable', siteId: 'cape-canaveral' }]) {
+    const envelope = await runExplainCell({ ...THROUGH_SUN_CELL, ...extra });
+    const value = envelope.value as Verdict & { stages?: unknown };
+    assert.equal(value.feasible, false);
+    assert.deepEqual(value.eligibility.solver, { ok: false, reason: SOLVER_THROUGH_SUN_REASON });
+    assert.equal(value.stages, undefined, 'stages are not at the top level');
+    const stages = (value.diagnostics as { stages: Array<{ stage: string }> } | undefined)?.stages;
+    assert.deepEqual(stages?.map((entry) => entry.stage), ['geometry']);
+    assert.deepEqual(validateLeafRefs(envelope), []);
+  }
+});
+
+test('A5: when the solver failed, launchCurve is n/a in every tool that reports it; the pairing is still checked', async () => {
+  const el3 =
+    'Vehicle\u2013site pairing unverified: the Falcon Heavy \u2014 Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.';
+  const args = { ...THROUGH_SUN_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' };
+  for (const envelope of [
+    await runEstimateMissionCost(args),
+    await runExplainCell(args),
+    await runDlaFeasibility({ ...THROUGH_SUN_CELL, siteId: 'vandenberg-sfb' }),
+  ]) {
+    const value = envelope.value as Verdict;
+    assert.equal(value.eligibility.launchCurve, 'n/a', envelope.tool);
+    assert.equal(value.eligible, false, envelope.tool);
+    assert.equal(value.reason, SOLVER_THROUGH_SUN_REASON, envelope.tool);
+    if (envelope.tool !== 'dla_feasibility') {
+      assert.deepEqual(value.eligibility.vehicleSite, { ok: false, reason: el3 }, envelope.tool);
+    }
+  }
+});

@@ -178,13 +178,16 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
           sourceIds: ['grid-compute']
         }),
         M: args.M,
-        stages: [
-          {
-            stage: 'geometry',
-            earthDepartureState: canonicalStateToKm(earthState, 'earth-ephemeris'),
-            targetArrivalState: canonicalStateToKm(targetState, 'catalog-boundary')
-          }
-        ]
+        // \u00a79.26 item 2.4: an unsolved cell is ineligible, so its stages sit under diagnostics.
+        diagnostics: {
+          stages: [
+            {
+              stage: 'geometry',
+              earthDepartureState: canonicalStateToKm(earthState, 'earth-ephemeris'),
+              targetArrivalState: canonicalStateToKm(targetState, 'catalog-boundary')
+            }
+          ]
+        }
       },
       provenance: [...baseComputeProvenance(), supportDataProvenance()],
       assumptions: [

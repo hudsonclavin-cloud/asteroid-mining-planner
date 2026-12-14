@@ -12,7 +12,8 @@
 //                 selected site is Cape Canaveral; every other pairing is unverified. A
 //                 surface without a site selector (or with no site chosen) reports 'n/a'.
 //   launchCurve   today's meaning: the BEYOND_CURVE / NON_FINITE_C3 / INVALID_INPUT
-//                 sentinels fail it. A surface without a vehicle reports 'n/a'.
+//                 sentinels fail it. A surface without a vehicle reports 'n/a', and so
+//                 does a cell whose solver failed (\u00a79.26 item 2.5: there is no C3).
 //
 // `eligible` is true only when no part fails ('n/a' never fails).
 //
@@ -165,7 +166,7 @@ export function checkEligibility(input: EligibilityInput): Eligibility {
   const solver = solverPart(input.cell);
   const orbitSupport = orbitSupportPart(input.tier, input.cell);
   const vehicleSite = vehicleSitePart(input.launch?.vehicle, input.siteName);
-  const launchCurve = launchCurvePart(input.launch);
+  const launchCurve = isFailing(solver) ? 'n/a' : launchCurvePart(input.launch);
   const eligible = ![solver, orbitSupport, vehicleSite, launchCurve].some(isFailing);
   return { solver, orbitSupport, vehicleSite, launchCurve, eligible };
 }

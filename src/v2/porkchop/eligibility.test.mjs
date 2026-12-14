@@ -313,3 +313,22 @@ test('a body with no tier record is not refused on orbit support (no specific re
   assert.deepEqual(eligibility.orbitSupportPart(undefined, cell), { ok: true });
   assert.equal(eligibility.isNotAValidTarget(null), false);
 });
+
+// S20 close (\u00a79.26 item 2, A5): with no solution there is no C3 to hold against the curve.
+test('A5: a failed solver makes launchCurve n/a, and the pairing is still checked', async () => {
+  const { eligibility, vehicles } = await loadModules();
+  const falconHeavy = vehicleByName(vehicles, 'Falcon Heavy', 'Expendable');
+  const nonFinite = vehicles.payloadAtC3(falconHeavy, Number.NaN);
+  for (const status of ['no_solution', 'stall', 'through-sun']) {
+    const result = eligibility.checkEligibility({
+      tier: null,
+      cell: { status, depJD: 2462000.5, tofDays: 200 },
+      launch: { vehicle: falconHeavy, result: nonFinite },
+      siteName: 'Vandenberg SFB',
+    });
+    assert.equal(result.launchCurve, 'n/a', status);
+    assert.equal(result.solver.ok, false, status);
+    assert.equal(result.vehicleSite.ok, false, status);
+    assert.equal(result.eligible, false, status);
+  }
+});
