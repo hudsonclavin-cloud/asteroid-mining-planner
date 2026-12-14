@@ -482,13 +482,22 @@ const C8 = 'The selected site\'s launch geometry is outside its direct-injection
 test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d, Cape Canaveral)', async () => {
   const atCape = { ...RED_CELL, siteId: 'cape-canaveral' };
 
-  const estimate = (await runEstimateMissionCost({ ...atCape, vehicleId: 'falcon-heavy-expendable' })).value as Verdict;
+  // SS9.27 item 2.7: 2020 FK3 is L2 unmeasured, so every verdict at this RED cell carries its disclosure.
+  const fk3 = (await loadSupportData()).get('2020 FK3');
+  assert.ok(fk3 && fk3.tier === 'L2' && fk3.subReason === 'unmeasured');
+  const sentence = fullTierDisclosure(fk3);
+  const disclosure = (envelope: { value: unknown }) => (envelope.value as { tierDisclosure?: string }).tierDisclosure;
+
+  const estimateEnvelope = await runEstimateMissionCost({ ...atCape, vehicleId: 'falcon-heavy-expendable' });
+  assert.equal(disclosure(estimateEnvelope), sentence, 'estimate_mission_cost');
+  const estimate = estimateEnvelope.value as Verdict;
   assert.equal(estimate.feasible, false, 'estimate_mission_cost');
   assert.equal(estimate.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'estimate_mission_cost');
 
   for (const extra of [{}, { vehicleId: 'falcon-heavy-expendable' }]) {
     const envelope = await runExplainCell({ ...atCape, ...extra });
     const explain = envelope.value as Verdict;
+    assert.equal(disclosure(envelope), sentence, 'explain_cell');
     assert.equal(explain.feasible, false, 'explain_cell');
     assert.equal(explain.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'explain_cell');
     assert.ok((envelope.assumptions ?? []).includes(C8), `explain_cell carries C8: ${JSON.stringify(envelope.assumptions)}`);
@@ -496,6 +505,7 @@ test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d
 
   const dlaEnvelope = await runDlaFeasibility(atCape);
   const dla = dlaEnvelope.value as Verdict & { dla?: unknown; vInfDep?: unknown; sites?: Array<{ siteId: string; verdict: string; feasible: boolean }> };
+  assert.equal(disclosure(dlaEnvelope), sentence, 'dla_feasibility');
   assert.equal(dla.feasible, false, 'dla_feasibility');
   assert.equal(dla.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'dla_feasibility');
   assert.equal(dla.eligible, true, 'launch geometry is not a fifth eligibility part');
@@ -506,6 +516,7 @@ test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d
 
   // porkchop_scan takes no site, so launch geometry does not enter it.
   const scan = await runPorkchopScan({ designation: '2020 FK3', departureStart: '2027-06-12', departureEnd: '2027-06-13', tofMinDays: 300, tofMaxDays: 300.02, M: 0, gridDeparture: 2, gridTof: 2, topN: 4 });
+  assert.equal(disclosure(scan), sentence, 'porkchop_scan');
   const cells = (scan.value as { bestCells: Array<{ departureDate: string; tofDays: { value: number }; feasible: boolean; reason?: string }> }).bestCells;
   const cell = cells.find((entry) => entry.departureDate === '2027-06-12' && entry.tofDays.value === 300);
   assert.ok(cell, 'setup: the scan returns the cell');
