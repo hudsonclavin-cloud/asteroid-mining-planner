@@ -280,3 +280,46 @@ test('compare defines the breadth qualifier from B_min and the sampling interval
   assert.match(text, /1 meet the breadth qualifier \(a window at least 2 departure cells wide: 14\.0 days; one cell is 7\.00 days\)/);
   assert.doesNotMatch(text, /at least 2 departure cells wide, 7\.00 d/);
 });
+
+// S20 close (SS9.26 item 4, C2 to C5): the legend and titles name the mass column by its header.
+function titlesOf(value, found = []) {
+  if (Array.isArray(value)) {
+    value.forEach((child) => titlesOf(child, found));
+  } else if (value !== null && typeof value === 'object' && value.props) {
+    if (typeof value.props.title === 'string') found.push(value.props.title);
+    titlesOf(value.props.children, found);
+  }
+  return found;
+}
+
+test('C2 and C3: the dominance chip titles say reference mass', async () => {
+  const { renderOkRow, constants } = await loadCompareRenderers();
+  const row = result('chip-body', 5, 2, 800, constants.isNearZeroC3Degenerate(5));
+  const titles = (verdict) => titlesOf(renderOkRow(row, 'Chip', 'vehicle', false, () => {}, verdict, undefined, undefined, false, 0)).join('\n');
+
+  for (const verdict of ['nondominated', 'dominated']) {
+    const text = titles(verdict);
+    assert.ok(text.includes('widest window in departure columns (higher is better), reference mass at fixed \u0394V (higher is better). '), text);
+    assert.ok(!text.includes('delivered mass (higher is better)'), text);
+  }
+  const insufficient = titles('insufficient');
+  assert.ok(insufficient.includes('(no practical window, no reference mass, or no computed grid)'), insufficient);
+  assert.ok(!insufficient.includes('no delivered mass'), insufficient);
+});
+
+test('C4 and C5: the column explainer and the dominance note say reference mass at fixed \u0394V', async () => {
+  const { MethodBadge, constants } = await loadCompareRenderers();
+  const row = result('note-body', 5, 2, 800, constants.isNearZeroC3Degenerate(5));
+  const text = textOf(MethodBadge({
+    echo: row.echo,
+    ephemerisSpan: { firstJd: 2_461_041.5, lastJd: 2_466_519.5 },
+    vehicleName: 'New Glenn - Standard',
+    totalComputeMs: 1,
+    timingAvailable: true,
+    thresholdMode: 'absolute',
+  }));
+  assert.ok(text.includes('Reference mass at fixed \u0394V \u2014 interpolated from the published performance curve for New Glenn - Standard, against'), text);
+  assert.ok(!text.includes('Delivered mass \u2014 interpolated from'), text);
+  assert.ok(text.includes('widest window in departure columns (higher), and reference mass at fixed \u0394V (higher).'), text);
+  assert.ok(!text.includes('and delivered mass (higher)'), text);
+});

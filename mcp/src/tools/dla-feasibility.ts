@@ -8,6 +8,7 @@ import { CLOSED_WORLD_TOOL_ANNOTATIONS, toolResult } from './common.js';
 import {
   LAUNCH_SITES,
   baseComputeProvenance,
+  classifyDlaForSite,
   computeGridForBody,
   earthSpanLabel,
   earthSpanHelp,
@@ -26,6 +27,7 @@ import {
   INELIGIBLE_ASSUMPTION,
   ineligibleReason,
   notAValidTargetRefusal,
+  RED_LAUNCH_GEOMETRY_REASON,
   supportDataProvenance,
   tierDisclosureField,
   tierForDesignation
@@ -182,10 +184,20 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
     sites: siteVerdictRows(dlaDeg, requestedSites)
   };
 
+  // \u00a79.26 item 2.2: with a siteId, a RED site is feasible:false here as in the other cell tools. Launch
+  // geometry is not a fifth eligibility part, and with no mass to withhold the site rows stay in place.
+  const redLaunchGeometry = requestedSite !== undefined && classifyDlaForSite(dlaDeg, requestedSite) === 'RED';
+
   return makeEnvelope({
     tool: 'dla_feasibility',
     value: eligibility.eligible
-      ? { feasible: true, ...cellIdentity, ...eligibilityFields(eligibility), ...tierDisclosureField(tier), ...computed }
+      ? {
+          ...(redLaunchGeometry ? { feasible: false, reason: RED_LAUNCH_GEOMETRY_REASON } : { feasible: true }),
+          ...cellIdentity,
+          ...eligibilityFields(eligibility),
+          ...tierDisclosureField(tier),
+          ...computed
+        }
       : {
           feasible: false,
           reason: ineligibleReason(eligibility),

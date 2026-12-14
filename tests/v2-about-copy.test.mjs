@@ -75,7 +75,9 @@ test('About decision record carries no emoji (tail2 F7)', async () => {
     await flush();
     const text = mount.textContent;
     assert.match(text, /Launch-feasibility overlay — founding document/);
-    assert.match(text, /Mission cost card — founding document/);
+    // SS9.26 item 4, C6: the link is named by the card's current heading.
+    assert.match(text, /Modeled delivered mass \u2014 founding document/);
+    assert.doesNotMatch(text, /Mission cost card/);
     assert.doesNotMatch(text, /[⭐☀-➿\u{1F300}-\u{1FAFF}]/u);
   } finally {
     render(null, mount);

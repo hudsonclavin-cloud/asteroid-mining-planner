@@ -261,7 +261,7 @@ class FakeWorker {
     }
     if (message.type !== 'compute-grid') return;
     if (message.direction === 'outbound') {
-      const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
+      const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}:${harness.outboundDlaDeg}`;
       const cells = this.outboundCache.get(key) ?? outboundCells(message.gridParams, message.M, harness.outboundDlaDeg);
       this.outboundCache.set(key, cells);
       queueMicrotask(() => this.emit({ type: 'grid-result', direction: 'outbound', bodyId: message.bodyId, M: message.M, cells, compute_ms: 1 }));
@@ -949,4 +949,179 @@ test('an L0 body: the total\'s notes are EL-4 alone, with no return reason and n
     const refusal = byAttr(card(), 'data-eligibility', 'not-a-valid-target')[0].textContent;
     assert.equal(byAttr(stack(), 'data-sample-return', 'total-notes')[0].textContent, refusal);
   }
+});
+
+// S20 close (SS9.26 item 2.6, E2B-03): a body refused by name shows no burn of a return.
+test('an L0 body: the stack\'s departure and entry-control rows show a dash', async () => {
+  for (const handler of [oneReturn({ vInfAsteroidDepartureKmps: 3.25 }), () => {}]) {
+    await sampleReturnAt('?body=2018%20LA', PIN_EARLY, handler);
+    assert.equal(row(stack(), labels().departure), DASH);
+    assert.equal(row(stack(), labels().entry), DASH);
+    assert.ok(row(stack(), 'Injection').endsWith(' km/s'), 'setup: the stack is shown');
+  }
+});
+
+// ------------------------------------------------ S20 close (SS9.26 item 2.1, A1): the total follows E1 in both modes
+
+/** One-way, worked from first principles at the synthetic outbound cell, as byHand is. */
+function byHandOneWay() {
+  const injection = Math.sqrt(C3 + (2 * EARTH_MU) / PARKING_RADIUS_KM) - Math.sqrt(EARTH_MU / PARKING_RADIUS_KM);
+  const vehicle = modules.vehicles.LAUNCH_VEHICLES[0];
+  const cardDvMps = V_INF_ARR * 1000 + 150 + 0.05 * V_INF_ARR * 1000;
+  const massKg = modules.vehicles.payloadAtC3(vehicle, C3) * Math.exp(-cardDvMps / (320 * 9.80665));
+  return {
+    total: `${((injection + V_INF_ARR + 0.15) * 1.1).toFixed(3)} km/s`,
+    mass: `${Math.round(massKg).toLocaleString('en-US')} kg`,
+  };
+}
+
+async function choose(labelStart, pick) {
+  const label = findElements(document.app, 'label').find((entry) => entry.textContent.startsWith(labelStart));
+  const select = findElements(label, 'select')[0];
+  select.value = pick(findElements(select, 'option').map((option) => option.value), select.value);
+  select.dispatchEvent({ type: 'input' });
+  await flushEffects();
+}
+const chooseSite = (name) => choose('Launch site', () => name);
+const otherOption = (values, current) => values.find((value) => value !== current);
+
+const statusLines = () => byAttr(card(), 'data-eligibility', 'status').map((node) => node.textContent).join('');
+const totalNotes = () => byAttr(stack(), 'data-sample-return', 'total-notes');
+const withheldTotal = () => byAttr(stack(), 'data-sample-return', 'withheld-total').map((node) => node.textContent);
+const estimateCount = () => document.app.textContent.split('Estimate, not certified').length - 1;
+
+function assertTotalWithheld(total) {
+  assert.equal(row(stack(), 'Total \u0394V'), DASH);
+  assert.equal(row(stack(), 'Subtotal'), DASH);
+  assert.equal(row(stack(), 'Margin (10% of full \u0394V stack)'), DASH);
+  assert.ok(!document.app.textContent.includes(total), 'the withheld total is on screen');
+}
+
+test('A1: one-way at a cell that fails E1, not RED: total hidden under its status line; E-9 reveals total and mass', async () => {
+  await mount('?body=99942');
+  await pin(PIN_LATE);
+  const hand = byHandOneWay();
+  const status = statusLines();
+  assert.match(status, /^Outside the supported orbit model: /, status);
+  assert.doesNotMatch(row(card(), 'Dogleg penalty'), /RED|AMBER|exceeds/, 'setup: a GREEN cell');
+  assertTotalWithheld(hand.total);
+  // The notes are the status line alone: E-6 and E-7 are sample-return lines.
+  assert.equal(totalNotes().length, 1);
+  assert.equal(totalNotes()[0].textContent, status);
+  assert.equal(estimateControls().length, 1);
+  assert.equal(estimateCount(), 0);
+
+  await click(estimateControls()[0]);
+  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${hand.total}.`]);
+  assert.ok(card().textContent.includes(`Estimate, not certified: ${hand.mass}.`), card().textContent);
+  assert.equal(totalNotes()[0].textContent, `${status}Estimate, not certified: ${hand.total}.`);
+  assert.equal(row(stack(), 'Total \u0394V'), DASH);
+  assert.equal(row(card(), 'Delivered mass'), DASH);
+
+  await click(estimateControls()[0]);
+  assert.equal(estimateCount(), 0);
+});
+
+/** At RED plus an E1 failure: one control, the reveal is the total, and no mass appears. */
+async function assertRedOffersTotalOnly(total, mass) {
+  assert.equal(row(card(), 'Dogleg penalty'), 'exceeds site capability', 'setup: a RED cell');
+  assert.match(statusLines(), /^Outside the supported orbit model: /);
+  assertTotalWithheld(total);
+  assert.equal(estimateControls().length, 1);
+  assert.equal(estimateControls()[0].textContent, 'show the estimate');
+  assert.ok(card().textContent.includes('show the estimate'), 'the control is on the card');
+  assert.equal(estimateCount(), 0);
+  assert.ok(!document.app.textContent.includes(mass), 'a mass is on screen at RED');
+
+  await click(estimateControls()[0]);
+  assert.equal(estimateControls()[0].textContent, 'hide the estimate');
+  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${total}.`]);
+  assert.equal(estimateCount(), 1, 'the total is the only estimate');
+  assert.ok(!document.app.textContent.includes(mass), 'a mass is on screen at RED');
+  assert.equal(row(card(), 'Delivered mass'), DASH);
+  assert.equal(row(stack(), 'Total \u0394V'), DASH);
+}
+
+test('A1: one-way at RED plus an E1 failure: E-9 offers the total and never a mass', async () => {
+  await mount('?body=99942', null, 75);
+  await pin(PIN_LATE);
+  const hand = byHandOneWay();
+  await assertRedOffersTotalOnly(hand.total, hand.mass);
+});
+
+test('A1: sample return at RED plus an E1 failure: the same', async () => {
+  await sampleReturnAt('?body=99942&unsupported=show', PIN_LATE, null, 75);
+  const derivation = kernelDerivation(false);
+  assert.equal(derivation.selection.kind, 'selected');
+  const hand = byHand(derivation.branch.vInfAsteroidDepartureKmps, derivation.branch.vInfEKmps);
+  await assertRedOffersTotalOnly(hand.total, hand.mass);
+});
+
+test('A1: sample return at RED plus an E1 failure with no supported return has one control, not two', async () => {
+  await sampleReturnAt('?body=99942', PIN_LATE, null, 75);
+  assert.equal(row(card(), 'Dogleg penalty'), 'exceeds site capability', 'setup: a RED cell');
+  assert.equal(estimateControls().length, 1);
+  await click(estimateControls()[0]);
+  const off = kernelDerivation(false);
+  const hand = byHand(off.branch.vInfAsteroidDepartureKmps, off.branch.vInfEKmps);
+  assert.ok(card().textContent.includes(modules.sampleCopy.e8TotalEstimate(hand.total, '2028-09-12', 'Earth')), card().textContent);
+  assert.ok(!document.app.textContent.includes(hand.mass), 'a mass is on screen at RED');
+});
+
+test('A1: a cell that passes E1 is unchanged in both modes, RED or not', async () => {
+  for (const dla of [10, 75]) {
+    await mount('?body=99942', oneReturn({ vInfAsteroidDepartureKmps: 3.25 }), dla);
+    await pin(PIN_EARLY);
+    assert.equal(row(stack(), 'Total \u0394V'), byHandOneWay().total);
+    assert.equal(totalNotes().length, 0);
+    assert.equal(estimateControls().length, 0);
+    await selectMode('sample-return');
+    assert.equal(row(stack(), 'Total \u0394V'), byHand(3.25, 3).total);
+    assert.equal(totalNotes().length, 1);
+    assert.equal(byAttr(stack(), 'data-sample-return', 'status').length, 0);
+    assert.equal(estimateControls().length, 0);
+  }
+});
+
+test('A1: an L0 body in one-way mode shows no total, EL-4 and no control', async () => {
+  await mount('?body=2018%20LA');
+  await pin(PIN_EARLY);
+  const refusal = byAttr(card(), 'data-eligibility', 'not-a-valid-target')[0].textContent;
+  assert.equal(row(stack(), 'Total \u0394V'), DASH);
+  assert.equal(totalNotes()[0].textContent, refusal);
+  assert.equal(estimateControls().length, 0);
+});
+
+/** Reveal the estimate, make one change, and require it hidden again. */
+async function assertHiddenAfter(name, change) {
+  if (estimateControls()[0].textContent !== 'hide the estimate') await click(estimateControls()[0]);
+  assert.ok(estimateCount() > 0, `${name}: setup, an estimate is shown`);
+  await change();
+  assert.equal(estimateCount(), 0, `${name} left the estimate on screen`);
+  assert.equal(estimateControls()[0].textContent, 'show the estimate', name);
+  assert.equal(row(stack(), 'Total \u0394V'), DASH, name);
+}
+
+test('A1: the pin, site, vehicle and mode each hide a revealed one-way total at RED', async () => {
+  await mount('?body=99942', oneReturn({ vInfAsteroidDepartureKmps: 3.25 }), 75);
+  await pin(PIN_LATE);
+  await assertHiddenAfter('pin', () => pin({ clientX: PIN_LATE.clientX, clientY: PIN_LATE.clientY + 19 }));
+  await assertHiddenAfter('vehicle', () => choose('Launch vehicle', otherOption));
+  await assertHiddenAfter('mode', () => selectMode('sample-return'));
+  await selectMode('one-way');
+  // At Vandenberg SFB nothing is RED; the post-boundary cell still fails E1.
+  await assertHiddenAfter('site', () => chooseSite('Vandenberg SFB'));
+});
+
+test('A1: the filter hides a revealed sample-return total', async () => {
+  await sampleReturnAt('?body=99942', PIN_EARLY, twoReturns);
+  // Vandenberg SFB fails the pairing only, so both filter states have a selected return.
+  await chooseSite('Vandenberg SFB');
+  await click(estimateControls()[0]);
+  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${byHand(3.25, 8).total}.`]);
+  await click(panelButton('show it'));
+  assert.equal(estimateCount(), 0);
+  assert.equal(estimateControls()[0].textContent, 'show the estimate');
+  await click(estimateControls()[0]);
+  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${byHand(1.5, 9).total}.`]);
 });

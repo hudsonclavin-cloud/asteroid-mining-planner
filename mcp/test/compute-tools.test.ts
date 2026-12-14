@@ -537,6 +537,11 @@ test('T22 estimate_mission_cost flags RED selected sites with the mass math unde
   assert.equal(envelope.refusal, undefined);
   // S20 Front E1: the cell arrives after the Apophis support boundary (an Apophis-type expectation).
   assert.equal((envelope.value as { feasible: boolean }).feasible, false);
+  // SS9.26 item 2.3 (A3): RED and ineligible, so the eligibility sentence is the reason, not the RED headline.
+  assert.equal(
+    (envelope.value as { reason?: string }).reason,
+    'Outside the supported orbit model: arrival is at or after the 2028-09-12 Earth encounter. Delivered mass not certified.'
+  );
   const value = (envelope.value as { diagnostics: {
     deliveredMass: { value: number };
     site: { siteFeasible: boolean };

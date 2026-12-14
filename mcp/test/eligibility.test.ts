@@ -438,3 +438,104 @@ test('E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDiscl
   const eros = await runExplainCell({ designation: '433', departureDate: '2032-06-10', tofDays: 272, M: 0 });
   assert.equal((eros.value as { tierDisclosure?: string }).tierDisclosure, undefined);
 });
+
+// ---------------------------------------------------------------------------
+// S20 close (SLICE_20_FOUNDING.md \u00a79.26 item 2): A4, A5.
+// ---------------------------------------------------------------------------
+
+test('A4: an unsolved explain_cell returns its stages under diagnostics, never at the top level', async () => {
+  for (const extra of [{}, { vehicleId: 'falcon-heavy-expendable', siteId: 'cape-canaveral' }]) {
+    const envelope = await runExplainCell({ ...THROUGH_SUN_CELL, ...extra });
+    const value = envelope.value as Verdict & { stages?: unknown };
+    assert.equal(value.feasible, false);
+    assert.deepEqual(value.eligibility.solver, { ok: false, reason: SOLVER_THROUGH_SUN_REASON });
+    assert.equal(value.stages, undefined, 'stages are not at the top level');
+    const stages = (value.diagnostics as { stages: Array<{ stage: string }> } | undefined)?.stages;
+    assert.deepEqual(stages?.map((entry) => entry.stage), ['geometry']);
+    assert.deepEqual(validateLeafRefs(envelope), []);
+  }
+});
+
+test('A5: when the solver failed, launchCurve is n/a in every tool that reports it; the pairing is still checked', async () => {
+  const el3 =
+    'Vehicle\u2013site pairing unverified: the Falcon Heavy \u2014 Expendable launch curve is quoted for KSC, not Vandenberg SFB. Delivered mass not certified.';
+  const args = { ...THROUGH_SUN_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' };
+  for (const envelope of [
+    await runEstimateMissionCost(args),
+    await runExplainCell(args),
+    await runDlaFeasibility({ ...THROUGH_SUN_CELL, siteId: 'vandenberg-sfb' }),
+  ]) {
+    const value = envelope.value as Verdict;
+    assert.equal(value.eligibility.launchCurve, 'n/a', envelope.tool);
+    assert.equal(value.eligible, false, envelope.tool);
+    assert.equal(value.reason, SOLVER_THROUGH_SUN_REASON, envelope.tool);
+    if (envelope.tool !== 'dla_feasibility') {
+      assert.deepEqual(value.eligibility.vehicleSite, { ok: false, reason: el3 }, envelope.tool);
+    }
+  }
+});
+
+// \u00a79.26 item 4, C8, verbatim.
+const C8 = 'The selected site\'s launch geometry is outside its direct-injection band (RED), so this cell is not feasible at screening fidelity.';
+
+test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d, Cape Canaveral)', async () => {
+  const atCape = { ...RED_CELL, siteId: 'cape-canaveral' };
+
+  const estimate = (await runEstimateMissionCost({ ...atCape, vehicleId: 'falcon-heavy-expendable' })).value as Verdict;
+  assert.equal(estimate.feasible, false, 'estimate_mission_cost');
+  assert.equal(estimate.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'estimate_mission_cost');
+
+  for (const extra of [{}, { vehicleId: 'falcon-heavy-expendable' }]) {
+    const envelope = await runExplainCell({ ...atCape, ...extra });
+    const explain = envelope.value as Verdict;
+    assert.equal(explain.feasible, false, 'explain_cell');
+    assert.equal(explain.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'explain_cell');
+    assert.ok((envelope.assumptions ?? []).includes(C8), `explain_cell carries C8: ${JSON.stringify(envelope.assumptions)}`);
+  }
+
+  const dlaEnvelope = await runDlaFeasibility(atCape);
+  const dla = dlaEnvelope.value as Verdict & { dla?: unknown; vInfDep?: unknown; sites?: Array<{ siteId: string; verdict: string; feasible: boolean }> };
+  assert.equal(dla.feasible, false, 'dla_feasibility');
+  assert.equal(dla.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'dla_feasibility');
+  assert.equal(dla.eligible, true, 'launch geometry is not a fifth eligibility part');
+  assert.deepEqual(dla.sites?.map((site) => [site.siteId, site.verdict, site.feasible]), [['cape-canaveral', 'RED', false]], 'the site verdict stays among the values');
+  assert.ok(dla.dla !== undefined && dla.vInfDep !== undefined);
+  assert.equal(dla.diagnostics, undefined, 'there is no mass to move');
+  assert.deepEqual(validateLeafRefs(dlaEnvelope), []);
+
+  // porkchop_scan takes no site, so launch geometry does not enter it.
+  const scan = await runPorkchopScan({ designation: '2020 FK3', departureStart: '2027-06-12', departureEnd: '2027-06-13', tofMinDays: 300, tofMaxDays: 300.02, M: 0, gridDeparture: 2, gridTof: 2, topN: 4 });
+  const cells = (scan.value as { bestCells: Array<{ departureDate: string; tofDays: { value: number }; feasible: boolean; reason?: string }> }).bestCells;
+  const cell = cells.find((entry) => entry.departureDate === '2027-06-12' && entry.tofDays.value === 300);
+  assert.ok(cell, 'setup: the scan returns the cell');
+  assert.equal(cell.feasible, true, 'porkchop_scan');
+  assert.equal(cell.reason, undefined, 'porkchop_scan');
+
+  // Without a RED site: no siteId, and a GREEN site, stay feasible and carry no C8.
+  for (const extra of [{}, { siteId: 'vandenberg-sfb' }]) {
+    const open = (await runDlaFeasibility({ ...RED_CELL, ...extra })).value as Verdict;
+    assert.equal(open.feasible, true, `dla_feasibility ${JSON.stringify(extra)}`);
+    assert.equal(open.reason, undefined);
+    const explained = await runExplainCell({ ...RED_CELL, ...extra });
+    assert.equal((explained.value as Verdict).feasible, true);
+    assert.ok(!(explained.assumptions ?? []).includes(C8));
+  }
+});
+
+test('A3: at a cell both RED and ineligible, every site tool reports the eligibility sentence', async () => {
+  const el1 = await el1ForApophis();
+  const cell = { designation: '99942', departureDate: '2027-04-07', tofDays: 903.4868421052632, M: 2 as const, siteId: 'cape-canaveral' };
+  for (const envelope of [
+    await runEstimateMissionCost({ ...cell, vehicleId: 'falcon-heavy-expendable' }),
+    await runExplainCell({ ...cell, vehicleId: 'falcon-heavy-expendable' }),
+    await runDlaFeasibility(cell),
+  ]) {
+    const value = envelope.value as Verdict;
+    assert.equal(value.feasible, false, envelope.tool);
+    assert.equal(value.eligible, false, envelope.tool);
+    assert.equal(value.reason, el1, envelope.tool);
+    assert.ok(value.diagnostics, envelope.tool);
+  }
+  const sites = ((await runDlaFeasibility(cell)).value as { diagnostics: { sites: Array<{ verdict: string }> } }).diagnostics.sites;
+  assert.equal(sites[0]?.verdict, 'RED', 'setup: the cell is RED at the Cape');
+});

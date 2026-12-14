@@ -283,6 +283,10 @@ function storage(initial = {}) {
 // curve; DLA 10 deg is GREEN at both sites.
 // The fake worker's DLA for every cell (degrees): 10 is GREEN at Cape Canaveral, 40 is AMBER.
 let workerDlaDeg = 10;
+// The departure C3 of every cell (km^2/s^2); 1 is inside every curve.
+let workerC3 = 1;
+// The solver status of every cell the fake worker returns; anything but 'ok' carries no branch.
+let workerStatus = 'ok';
 
 /** The paired return's M=0 and M=1 grids: every cell one selectable return. */
 function returnCells(gridParams, M) {
@@ -318,10 +322,10 @@ function gridCells(gridParams, M) {
       cells.push({
         depJD,
         tofDays: gridParams.tofMinDays + (gridParams.tofMaxDays - gridParams.tofMinDays) * tofFraction,
-        status: 'ok',
+        status: workerStatus,
         M,
-        branches: [{ branch: 'single', converged: true, c3: 1, vInfDep: 1, vInfArr: 2, dlaDeg: workerDlaDeg, x: 0 }],
-        selectedBranch: 0,
+        branches: workerStatus === 'ok' ? [{ branch: 'single', converged: true, c3: workerC3, vInfDep: 1, vInfArr: 2, dlaDeg: workerDlaDeg, x: 0 }] : [],
+        selectedBranch: workerStatus === 'ok' ? 0 : null,
       });
     }
   }
@@ -652,4 +656,92 @@ test('a revealed estimate on an AMBER cell keeps the AMBER caveat; GREEN has non
     assert.ok(card.includes('GREEN'), card);
     assert.ok(!card.includes(CAVEAT), card);
   });
+});
+
+// S20 close (SS9.26 item 4, C1 and C7): the planner's two new sentences, on the mounted page.
+async function selectMode(document, mode) {
+  const label = findElements(document.app, 'label').find((entry) => entry.textContent.startsWith('Mission mode'));
+  const select = findElements(label, 'select')[0];
+  select.value = mode;
+  select.dispatchEvent({ type: 'input' });
+  await flushEffects();
+}
+
+test('C1: a pinned cell with no converged branch says the modeled delivered mass is unavailable', async () => {
+  workerStatus = 'no_solution';
+  try {
+    await withPage('?body=asteroid-99942', async (document) => {
+      await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+      const card = costCard(document).textContent;
+      assert.ok(card.includes('Pinned cell has no converged branch, so the modeled delivered mass is unavailable.'), card);
+      assert.ok(!document.app.textContent.includes('mission cost card is unavailable'), card);
+    });
+  } finally {
+    workerStatus = 'ok';
+  }
+});
+
+test('C7: sample return says what the shown mass is; one-way keeps its sentence', async () => {
+  const ONE_WAY = 'Delivered mass is arrival wet mass (no dry-mass modeling).';
+  const SAMPLE_RETURN = 'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns (no dry-mass modeling).';
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+    let card = costCard(document).textContent;
+    assert.ok(card.includes(`Mission mode: One-way rendezvous. ${ONE_WAY}`), card);
+    assert.ok(!card.includes(SAMPLE_RETURN), card);
+
+    await selectMode(document, 'sample-return');
+    card = costCard(document).textContent;
+    assert.ok(card.includes(`Mission mode: Sample return. ${SAMPLE_RETURN}`), card);
+    assert.ok(!card.includes(ONE_WAY), card);
+  });
+});
+
+// S20 close (SS9.26 item 2.3, A3): at a cell both RED and ineligible the status line leads the card.
+test('A3: at RED plus an eligibility failure the status line comes before the RED headline', async () => {
+  const HEADLINE = 'Not feasible at screening fidelity';
+  workerDlaDeg = 75;
+  try {
+    await withPage('?body=asteroid-99942', async (document) => {
+      await pin(document, LONG_TOF.x, LONG_TOF.y);
+      const card = costCard(document).textContent;
+      assert.ok(card.includes(HEADLINE), card);
+      assert.ok(card.includes(EL1), card);
+      assert.ok(card.indexOf(EL1) < card.indexOf(HEADLINE), card);
+      assert.equal(card.split(EL1).length - 1, 1, 'EL-1 is shown once');
+      // A RED cell that passes keeps the headline and gains no status line.
+      await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+      const passing = costCard(document).textContent;
+      assert.ok(passing.includes(HEADLINE) && !passing.includes(EL1), passing);
+      assert.equal(byData(document.app, 'status').length, 0);
+    });
+  } finally {
+    workerDlaDeg = 10;
+  }
+});
+
+// S20 close (SS9.26 item 2.1, A1): past the published curve there is no mass, but the total is
+// still computed, so a cell that fails E1 offers it behind E-9.
+test('A1: past the curve, a cell that fails E1 offers the total alone behind E-9', async () => {
+  workerC3 = 1_000;
+  workerDlaDeg = 40;
+  try {
+    await withPage('?body=asteroid-99942', async (document) => {
+      await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+      assert.equal(byData(document.app, 'estimate-control').length, 0, 'a passing cell offers nothing');
+      assert.ok(!document.app.textContent.includes('Estimate, not certified'));
+
+      await pin(document, LONG_TOF.x, LONG_TOF.y);
+      assert.ok(costCard(document).textContent.includes(EL1), costCard(document).textContent);
+      assert.equal(byData(document.app, 'estimate-control').length, 1);
+      await clickControl(document);
+      const page = document.app.textContent;
+      assert.equal(page.split('Estimate, not certified').length - 1, 1, 'the total only');
+      assert.match(page, /Estimate, not certified: \d+\.\d{3} km\/s\./);
+      assert.ok(!costCard(document).textContent.includes('Delivered mass excludes the launch-site payload penalty'), 'no mass, no AMBER caveat');
+    });
+  } finally {
+    workerC3 = 1;
+    workerDlaDeg = 10;
+  }
 });
