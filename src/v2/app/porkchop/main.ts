@@ -152,6 +152,12 @@ const SIDEBAR_STYLE = [
   'overflow:auto',
 ].join(';');
 
+/**
+ * The label and value columns of the sidebar's two grids (\u00a79.27 item 2.1). A label wraps at half
+ * the grid, so a long one cannot push the values past their panel's edge.
+ */
+const SIDEBAR_GRID_COLUMNS = 'grid-template-columns:fit-content(50%) minmax(0,1fr);overflow-wrap:anywhere;';
+
 const MAIN_STYLE = [
   'flex:1',
   'min-width:0',
@@ -1298,7 +1304,7 @@ function PorkchopDedicatedPage() {
                 'div',
                 {
                   key: 'card-stack',
-                  style: `display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;font-size:12px;line-height:1.6;color:#d8e1f1;${costCardState.band === 'RED' ? 'opacity:0.55;' : ''}`,
+                  style: `display:grid;${SIDEBAR_GRID_COLUMNS}gap:7px 14px;font-size:12px;line-height:1.6;color:#d8e1f1;${costCardState.band === 'RED' ? 'opacity:0.55;' : ''}`,
                 },
                 // S-S17-FRONTB-BATCH-2026-08-11-A (B0): cost-card C3 carries
                 // its units; hover/pin 6-decimal readouts stay untouched.
@@ -1463,7 +1469,7 @@ function PorkchopDedicatedPage() {
                   'div',
                   {
                     key: 'stack-lines',
-                    style: 'display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:12px;line-height:1.6;color:#d8e1f1;',
+                    style: `display:grid;${SIDEBAR_GRID_COLUMNS}gap:8px 14px;font-size:12px;line-height:1.6;color:#d8e1f1;`,
                   },
                   h('span', null, 'Injection'),
                   h('span', null, `${stackState.breakdown.injectionKmps.toFixed(3)} km/s`),
