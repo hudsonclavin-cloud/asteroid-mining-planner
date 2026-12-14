@@ -28,7 +28,7 @@
 // is NEVER displayed alone — always with the cell count and the sampling
 // interval, day values at 3 significant figures).
 
-import { h, render } from 'preact';
+import { h, render, type ComponentChildren } from 'preact';
 import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
 import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
 import {
@@ -68,6 +68,7 @@ import {
   vInfNotComputedText,
 } from '../../porkchop/return-leg-copy.js';
 import { formatJdTdb, formatJdTdbIsoDate, formatTdbSecondsIsoMinute } from '../../porkchop/format-jd.js';
+import { RL3_COMPARE_MASS_HEADER } from '../../porkchop/relabel-copy.js';
 import { VInfValue, formatVInfKmps } from '../design/components/VInfValue.js';
 import {
   COMPARE_BODIES_CAP,
@@ -121,6 +122,20 @@ import {
   supportBoundaryFor,
   type SupportBoundary,
 } from '../../porkchop/support-boundary.js';
+import {
+  checkEligibility,
+  eligibilityStatusLines,
+  notAValidTargetReason,
+  type Eligibility,
+} from '../../porkchop/eligibility.js';
+import {
+  EL6_NOT_CERTIFIED_CHIP,
+  EL7_NOT_CERTIFIED_CHIP_TITLE,
+  EL8_DOMINANCE_LEGEND_ADDITION,
+  el5Estimate,
+  HIDE_ESTIMATE_CONTROL,
+  SHOW_ESTIMATE_CONTROL,
+} from '../../porkchop/eligibility-copy.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 
@@ -639,7 +654,7 @@ function isRefusal(result: CompareBodyResult): result is CompareBodyRefusal {
 // Dominance badge (DEC-17-3) — S-S17-FRONTB-BATCH-2026-08-11-A
 // ---------------------------------------------------------------------------
 
-type DominanceVerdict = 'dominated' | 'nondominated' | 'insufficient-data';
+type DominanceVerdict = 'dominated' | 'nondominated' | 'insufficient-data' | 'not-certified';
 
 interface DominanceMetrics {
   readonly bodyId: string;
@@ -660,16 +675,25 @@ interface DominanceMetrics {
  * A row that cannot supply all three metrics — a refusal, a
  * no-practical-window body, or a sentinel (non-numeric) delivered mass —
  * takes the DEC's third state, insufficient-data, which is an honest
- * "not compared", never a losing badge. Note: OQ-17-3 (metric-set
+ * "not compared", never a losing badge. A row whose best window is ineligible
+ * (S20 Front E1, \u00a79.22 item 6.6 and \u00a79.23 E1-02) has all three measurements and
+ * is out of the comparison for another reason, so it takes its own state, not-certified. Note: OQ-17-3 (metric-set
  * finalization) is OPEN at this HEAD; the set implemented is DEC-17-3's own
  * currently-named three.
  */
 function computeDominance(
   results: readonly CompareBodyResult[],
+  tiers?: ReadonlyMap<string, TierAssignment>,
 ): ReadonlyMap<string, DominanceVerdict> {
   const participants: DominanceMetrics[] = [];
   const verdicts = new Map<string, DominanceVerdict>();
   for (const result of results) {
+    // S20 Front E1 (\u00a79.22 item 6.6): an ineligible best window leaves the Pareto ranking,
+    // and says so (\u00a79.23 EL-6): it is not "insufficient data".
+    if (bestWindowEligibility(result, tiers?.get(result.bodyId))?.eligible === false) {
+      verdicts.set(result.bodyId, 'not-certified');
+      continue;
+    }
     if (
       !isRefusal(result) &&
       result.segmentation.bestPractical !== null &&
@@ -704,6 +728,72 @@ function computeDominance(
   return verdicts;
 }
 
+/**
+ * S20 Front E1: the one eligibility check (\u00a79.22 item 6) for a row's best practical window.
+ * Compare has no site selector, so the pairing part is 'n/a'; its one vehicle supplies the
+ * launch-curve part. Null when the row has no best window.
+ */
+function bestWindowEligibility(
+  result: CompareBodyResult,
+  tier: TierAssignment | undefined,
+  vehicle?: LaunchVehicle,
+): Eligibility | null {
+  if (isRefusal(result) || result.segmentation.bestPractical === null) {
+    return null;
+  }
+  const best = result.segmentation.bestPractical;
+  return checkEligibility({
+    tier,
+    cell: { status: 'ok', depJD: best.argmin.depJd, tofDays: best.argmin.tofDays },
+    ...(vehicle !== undefined && result.deliveredMass !== null
+      ? { launch: { vehicle, result: result.deliveredMass } }
+      : {}),
+  });
+}
+
+/** The E-9 control's state for one row: whether its estimate is shown, and the toggle. */
+interface CompareEstimateView {
+  readonly shown: boolean;
+  readonly onToggle: () => void;
+}
+
+/**
+ * S20 Front E1 (\u00a79.22 items 6.3, 6.5 and 6.6): the delivered-mass cell of a row whose best
+ * window fails the check on orbit support. "\u2014", the status line, and the E-9 control
+ * revealing EL-5; an L0 body gets EL-4 and neither a mass nor a control.
+ */
+function renderWithheldMassCell(
+  lines: readonly string[],
+  deliveredMass: DeliveredMassResult | null,
+  notAValidTarget: string | null,
+  estimate: CompareEstimateView | undefined,
+) {
+  const mass = notAValidTarget === null && typeof deliveredMass === 'number' ? deliveredMass : null;
+  return h('td', { style: CELL_STYLE, 'data-eligibility': 'withheld' }, [
+    h('span', { style: 'color:#cbd5e1;' }, '\u2014'),
+    ...(notAValidTarget !== null ? [notAValidTarget] : lines).map((line) =>
+      h('span', { key: line, style: NOTE_STYLE + 'color:#fbbf24;' }, line),
+    ),
+    mass === null || estimate === undefined
+      ? null
+      : h('span', { style: NOTE_STYLE }, [
+          h(
+            'button',
+            {
+              type: 'button',
+              'data-eligibility': 'estimate-control',
+              style: 'background:none;border:none;padding:0;color:#7dd3fc;text-decoration:underline;cursor:pointer;font:inherit;',
+              onClick: estimate.onToggle,
+            },
+            estimate.shown ? HIDE_ESTIMATE_CONTROL : SHOW_ESTIMATE_CONTROL,
+          ),
+          estimate.shown
+            ? h('span', { 'data-eligibility': 'estimate', style: 'display:block;margin-top:2px;' }, el5Estimate(formatMassKg(mass)))
+            : null,
+        ]),
+  ]);
+}
+
 const DOMINANCE_TITLE =
   'Compared on three measurements: best practical window energy (lower is better), ' +
   'widest window in departure columns (higher is better), delivered mass (higher is better). ' +
@@ -728,6 +818,17 @@ function renderDominanceChip(verdict: DominanceVerdict | undefined) {
       'span',
       { style: base + 'border:1px solid rgba(148,163,184,0.4);color:#94a3b8;', title: DOMINANCE_TITLE },
       'dominated',
+    );
+  }
+  if (verdict === 'not-certified') {
+    return h(
+      'span',
+      {
+        style: base + 'border:1px solid rgba(251,191,36,0.45);color:#fbbf24;',
+        'data-eligibility': 'not-certified',
+        title: EL7_NOT_CERTIFIED_CHIP_TITLE,
+      },
+      EL6_NOT_CERTIFIED_CHIP,
     );
   }
   return h(
@@ -760,7 +861,8 @@ function renderRefusalRow(
     // for a body whose grid was refused.
     h('td', { style: CELL_STYLE, colSpan: 5 }, [
       h('span', { style: 'color:#cbd5e1;' }, copy.title),
-      h('span', { style: NOTE_STYLE }, copy.body),
+      // S20 Front E1: an L0 body is refused by name with EL-4 (its own sentence, prefixed).
+      h('span', { style: NOTE_STYLE }, notAValidTargetReason(tier) ?? copy.body),
     ]),
     ...renderFactCells(facts),
     // S20 Front D2: a refused body has no outbound window, so no paired return.
@@ -843,23 +945,46 @@ function renderReturnBurnCell(pairedReturn: ComparePairedReturn | undefined, fil
   }
 }
 
-/** The table's column headers. Return burn is appended last (existing tests index cells by position); its D-28 note appears once, here. */
-function compareTableHeaders(vehicleName: string) {
+/** The table's column headers. Return burn is appended last (existing tests index cells by position); its D-28 note is below the table (renderCompareTable). */
+function compareTableHeaders() {
   return [
     'Target',
     'Fidelity tier',
     'Best practical window',
     'Distinct windows',
     'Widest window',
-    `Delivered mass \u2014 ${vehicleName}`,
+    RL3_COMPARE_MASS_HEADER,
     'Threshold',
     // A4c (DEC-17-4 context/quality): estimated size + orbit quality.
     'Size (from brightness)',
     'Orbit quality',
-    [
-      RETURN_BURN_HEADER,
-      h('span', { style: 'display:block;margin-top:4px;font-size:10px;text-transform:none;letter-spacing:0;font-weight:400;color:#94a3b8;line-height:1.45;' }, RETURN_BURN_HEADER_NOTE),
-    ],
+    RETURN_BURN_HEADER,
+  ];
+}
+
+/**
+ * The comparison table in its own sideways-scrolling container, so a narrow window does not
+ * widen the page, and D-28 once below it (SLICE_20_FOUNDING.md \u00a79.20 items 5.1 and 5.2).
+ * The note is outside the container: it wraps to the page instead of scrolling with the table.
+ */
+function renderCompareTable(headers: ReturnType<typeof compareTableHeaders>, rows: ComponentChildren, busy: boolean) {
+  return [
+    h(
+      'div',
+      { key: 'compare-table-scroll', 'data-compare': 'table-scroll', style: 'max-width:100%;overflow-x:auto;' },
+      h('table', { style: 'width:100%;border-collapse:collapse;' + (busy ? 'opacity:0.45;pointer-events:none;' : '') }, [
+        h('thead', null, h('tr', null, headers.map((header) =>
+          h('th', {
+            style: 'text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.2);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;font-weight:600;',
+          }, header)))),
+        h('tbody', null, rows),
+      ]),
+    ),
+    h(
+      'div',
+      { key: 'compare-return-burn-note', 'data-compare': 'return-burn-note', style: 'margin-top:8px;font-size:11px;color:#94a3b8;line-height:1.5;' },
+      RETURN_BURN_HEADER_NOTE,
+    ),
   ];
 }
 
@@ -967,8 +1092,16 @@ function renderOkRow(
   nearZeroC3HiddenCount: number,
   vehicle?: LaunchVehicle,
   filter?: CompareFilterView,
+  estimate?: CompareEstimateView,
 ) {
   const { segmentation, echo } = result;
+  // S20 Front E1: the best window's eligibility; a failing orbit withholds the mass cell.
+  const notAValidTarget = notAValidTargetReason(tier);
+  const eligibilityLines = (() => {
+    const eligibility = bestWindowEligibility(result, tier, vehicle);
+    return eligibility === null ? [] : eligibilityStatusLines(eligibility);
+  })();
+  const massWithheld = notAValidTarget !== null || eligibilityLines.length > 0;
   const best = segmentation.bestPractical;
   const supportBoundary = supportBoundaryFor(tier);
   // Filter notices exist only for a body with a support boundary (L1 with an encounter).
@@ -1200,14 +1333,16 @@ function renderOkRow(
       : h('span', null, formatBreadth(widest, echo.depCellDays))),
 
     // Delivered mass.
-    h('td', { style: CELL_STYLE }, [
-      h('span', { style: `color:${massColor};` }, massSummary),
-      nearZeroMassCaveat,
-      mass.note ? h('span', { style: NOTE_STYLE }, mass.note) : null,
-      hasMassDetails
-        ? h('span', { style: NOTE_STYLE }, payloadCurveProvenance(vehicle, best.c3, result.payloadAtC3), nearZeroMassCaveat)
-        : null,
-    ]),
+    massWithheld
+      ? renderWithheldMassCell(eligibilityLines, result.deliveredMass, notAValidTarget, estimate)
+      : h('td', { style: CELL_STYLE }, [
+          h('span', { style: `color:${massColor};` }, massSummary),
+          nearZeroMassCaveat,
+          mass.note ? h('span', { style: NOTE_STYLE }, mass.note) : null,
+          hasMassDetails
+            ? h('span', { style: NOTE_STYLE }, payloadCurveProvenance(vehicle, best.c3, result.payloadAtC3), nearZeroMassCaveat)
+            : null,
+        ]),
 
     // With no supported cell there is no floor to anchor on: show a dash, never a non-finite number.
     // B-1 fix (2026-12-03 addendum): this is the second site (main.ts ~969-977 in the
@@ -1297,7 +1432,8 @@ function MethodBadge(props: {
     'Size column — diameters are estimated from brightness (absolute magnitude H) via D = (1329/√reflectivity) × 10^(−H/5); the range spans the dark-to-bright taxonomy median reflectivities 0.053–0.166 (Mainzer et al. 2011), and the survey-average 0.14 (Stuart & Binzel 2004) quoted beneath it is the same assumption behind this tool\'s 3D marker sizes. These are estimates, not measurements.',
     // S-S17-FRONTB-BATCH-2026-08-11-A (D1): plain-English legend for the
     // DEC-17-3 badge — three named measurements, no composite score.
-    'Dominance badge — each compared body is checked on three measurements: best practical window energy (lower is better), widest window in departure columns (higher), and delivered mass (higher). A body is "dominated" when another selected body is at least as good on all three and better on at least one; "nondominated" otherwise. There is no combined score. Rows missing any of the three measurements read "insufficient data" and are not compared.',
+    'Dominance badge — each compared body is checked on three measurements: best practical window energy (lower is better), widest window in departure columns (higher), and delivered mass (higher). A body is "dominated" when another selected body is at least as good on all three and better on at least one; "nondominated" otherwise. There is no combined score. Rows missing any of the three measurements read "insufficient data" and are not compared. ' +
+    EL8_DOMINANCE_LEGEND_ADDITION,
     `Computed live in this browser — ${formatComputeTime(props.totalComputeMs, props.timingAvailable)}.`,
   );
 
@@ -1335,6 +1471,8 @@ function ComparePage() {
   const [data, setData] = useState<PageData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  // S20 Front E1, E-9: the rows whose withheld estimate is shown.
+  const [shownEstimates, setShownEstimates] = useState<ReadonlySet<string>>(new Set());
   // DEC-17-8 UI clause: "mode toggle (relative Δ=5 | absolute 25), both
   // labeled with values". Session state only — the DEC does not require URL
   // persistence.
@@ -1495,6 +1633,9 @@ function ComparePage() {
           0,
         );
         const successfulResults = results.filter((result): result is CompareBodyOk => result.ok);
+        // S20 Front E1 (\u00a79.23 E1-16b): the E-9 estimates a reader revealed belong to the rows
+        // they were revealed on. New rows (a new vehicle, a filter flip or a mode change) hide them again.
+        setShownEstimates(new Set());
         setData({
           results,
           labels: sources.labels,
@@ -1576,7 +1717,7 @@ function ComparePage() {
   const firstOk = data.results.find((result) => result.ok);
   const echo = firstOk && firstOk.ok ? firstOk.echo : null;
   // DEC-17-3 dominance verdicts, N<=5 — cheap enough to recompute per render.
-  const dominance = computeDominance(data.results);
+  const dominance = computeDominance(data.results, data.tiers);
   const nearZeroC3HiddenCount = data.results.reduce(
     (count, result) =>
       !result.ok
@@ -1587,7 +1728,7 @@ function ComparePage() {
     0,
   );
 
-  const headers = compareTableHeaders(data.vehicleName);
+  const headers = compareTableHeaders();
 
   // S-S17-FRONTB-BATCH-2026-08-11-A (D2): DEC-17-8 mode toggle, both options
   // labeled with their values. Δ is the injected segmentation parameter; the
@@ -1669,12 +1810,9 @@ function ComparePage() {
       HIDE_UNSUPPORTED_CHECKBOX_LABEL,
     ),
 
-    h('table', { style: 'width:100%;border-collapse:collapse;' + (busy ? 'opacity:0.45;pointer-events:none;' : '') }, [
-      h('thead', null, h('tr', null, headers.map((header) =>
-        h('th', {
-          style: 'text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.2);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;font-weight:600;',
-        }, header)))),
-      h('tbody', null, ordered.flatMap((result) => {
+    renderCompareTable(
+      headers,
+      ordered.flatMap((result) => {
         const label = data.labels.get(result.bodyId) ?? result.bodyId;
         const isExpanded = expanded.has(result.bodyId);
         const onToggle = () => {
@@ -1702,6 +1840,18 @@ function ComparePage() {
                 nearZeroC3HiddenCount,
                 data.vehicle,
                 { hideUnsupported: data.hideUnsupported, onToggle: toggleHideUnsupported },
+                {
+                  shown: shownEstimates.has(result.bodyId),
+                  onToggle: () => {
+                    const next = new Set(shownEstimates);
+                    if (next.has(result.bodyId)) {
+                      next.delete(result.bodyId);
+                    } else {
+                      next.add(result.bodyId);
+                    }
+                    setShownEstimates(next);
+                  },
+                },
               ),
         ];
         if (isExpanded && result.ok) {
@@ -1713,8 +1863,9 @@ function ComparePage() {
             ])));
         }
         return rows;
-      })),
-    ]),
+      }),
+      busy,
+    ),
 
     h(MethodBadge, {
       echo,

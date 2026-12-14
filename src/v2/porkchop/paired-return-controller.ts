@@ -89,7 +89,7 @@ export function resolvePairedReturn(
 }
 
 /** Two pins are the same pin when they name the same outbound cell and branch (a launch-site change rebuilds the readout but not the cell). */
-function pinKey(pin: PairedReturnPin): string {
+export function pinnedCellKey(pin: PairedReturnPin): string {
   return `${pin.depJD}|${pin.tofDays}|${pin.M}|${pin.selectedBranchIndex}|${pin.selectedBranchLabel}`;
 }
 
@@ -134,7 +134,7 @@ export function createPairedReturnController(options: PairedReturnControllerOpti
       if (disposed) {
         return;
       }
-      const key = pin === null ? null : pinKey(pin);
+      const key = pin === null ? null : pinnedCellKey(pin);
       if (key === currentKey) {
         return;
       }

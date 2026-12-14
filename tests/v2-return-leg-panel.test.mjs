@@ -676,7 +676,7 @@ function expectedSelectedLines(derivation, target, anchor) {
   const age = modules.epochAge.returnEpochAge(anchor.elementsEpochTdbSeconds, cell.asteroidDepartureTdbSeconds);
   const lines = [
     c.returnSearchWindowText('8', '730.5'),
-    c.returnDatesText(dep, arr, String(Math.round(cell.tofDays)), String(Math.round(cell.depJD - arrivalJD))),
+    c.returnDatesText(dep, arr, cell.tofDays.toFixed(3), (cell.depJD - arrivalJD).toFixed(3)),
     c.asteroidDepartureVInfText(branch.vInfAsteroidDepartureKmps.toFixed(3)),
     c.earthArrivalText(branch.vInfEKmps.toFixed(3), branch.arrivalC3.toFixed(6), modules.c3Grid.formatJdC3GridLabel(meta)),
     c.arrivalDeclinationText(branch.arrivalDeclinationDeg.toFixed(1)),

@@ -26,6 +26,7 @@ import {
 } from '../../boundary/lambert-screen-cache.js';
 import { cachedC3GridFromMetadata, type CachedC3Grid } from '../../boundary/c3-grid.js';
 import { catalogEmptyReason, renderCatalogHeading, renderEmpty, type EmptyReason } from './empty.js';
+import { RL5_ORBIT_CLASS_NAMES } from '../../porkchop/relabel-copy.js';
 import {
   disclosureIntro,
   disclosureSections,
@@ -556,7 +557,10 @@ export function renderPanel(options: RenderPanelOptions = {}): VNode {
       screeningLoaded: screeningIndex !== null,
       tierLoadState: tierLoadStateSignal.value,
     });
-    listContent = renderEmpty(emptyReason);
+    listContent = renderEmpty(emptyReason, () => {
+      setFilterClass(null);
+      setSearch('');
+    });
   } else {
     listContent = h(
           'div',
@@ -675,7 +679,7 @@ export function renderPanel(options: RenderPanelOptions = {}): VNode {
                   fontSize: '11px',
                 },
               },
-              orbitClass,
+              RL5_ORBIT_CLASS_NAMES[orbitClass] ?? orbitClass,
             ),
           ),
         ),

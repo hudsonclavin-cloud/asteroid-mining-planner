@@ -65,7 +65,8 @@ import type { SupportBoundary } from '../../porkchop/support-boundary.js';
 //   arrival C3: D-7 with its grid suffix (SS9.17 item 3), the pinned readout's 6-decimal path,
 //     "{c3} km^2/s^2 ({grid label})", the label built from the RETURN grid (gridMeta), never the
 //     outbound GRID_PARAMS.
-//   declination 0.1 degree; durations whole days; vectors 6 decimals; mu as stored.
+//   declination 0.1 degree; durations 3 decimals of a day (SS9.20 item 5.3); vectors 6 decimals;
+//   mu as stored.
 
 const PANEL_STYLE =
   'border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:14px;background:rgba(255,255,255,0.03);margin-top:16px;';
@@ -110,8 +111,9 @@ function formatDate(jdTdb: number): string {
   return Number.isFinite(jdTdb) ? formatJdTdb(jdTdb) : ABSENT;
 }
 
-function wholeDays(days: number): string {
-  return Number.isFinite(days) ? String(Math.round(days)) : ABSENT;
+/** D-5's durations: 3 decimals of a day, as the pinned readout's TOF (SS9.20 item 5.3). */
+function durationDays(days: number): string {
+  return Number.isFinite(days) ? days.toFixed(3) : ABSENT;
 }
 
 function isoDateFromJd(jd: number): string {
@@ -264,7 +266,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
         h(
           'div',
           { key: 'dates', style: `${LINE_STYLE}margin-top:8px;` },
-          returnDatesText(departureLabel, arrivalLabel, wholeDays(cell.tofDays), wholeDays(cell.depJD - state.arrivalJD)),
+          returnDatesText(departureLabel, arrivalLabel, durationDays(cell.tofDays), durationDays(cell.depJD - state.arrivalJD)),
         ),
         vInfLine('vinf-dep', branch.vInfAsteroidDepartureKmps, departureLabel, grid, gridLabel, 'Asteroid-departure v\u221E', asteroidDepartureVInfText),
         vInfLine('vinf-arr', branch.vInfEKmps, arrivalLabel, grid, gridLabel, 'Earth-arrival v\u221E', (formatted) =>

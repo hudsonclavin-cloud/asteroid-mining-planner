@@ -37,7 +37,6 @@ import {
 import { createPorkchopClient, type PorkchopClient } from '../../porkchop/porkchop-client.js';
 import {
   buildDeltaVStack,
-  departureDvFromVInf,
   DV_MARGIN_FRACTION,
   LEO_PARKING_RADIUS_KM,
   rendezvousDvFromVInf,
@@ -54,8 +53,21 @@ import { resolveSlice9CatalogBody } from '../../boundary/resolve-catalog-body.js
 import type { Slice9AnchorSource } from '../../boundary/slice9-nea-catalog.js';
 import { displayBodyLabel } from '../../boundary/display-body-label.js';
 import { loadTierAssignments, type TierAssignment } from '../../boundary/tier-assignments.js';
-import { fullTierDisclosure, L1_CRITERION, legendLineFor } from '../../porkchop/tier-disclosure.js';
+import { fullTierDisclosure, L1_CRITERION, L2_UNMEASURED_DISCLOSURE, legendLineFor } from '../../porkchop/tier-disclosure.js';
 import { supportBoundaryFor } from '../../porkchop/support-boundary.js';
+import {
+  checkEligibility,
+  eligibilityStatusLines,
+  notAValidTargetReason,
+  type Eligibility,
+} from '../../porkchop/eligibility.js';
+import {
+  AMBER_MASS_CAVEAT,
+  el5Estimate,
+  HIDE_ESTIMATE_CONTROL,
+  RED_LAUNCH_GEOMETRY_HEADLINE,
+  SHOW_ESTIMATE_CONTROL,
+} from '../../porkchop/eligibility-copy.js';
 import {
   createPairedReturnController,
   resolvePairedReturn,
@@ -74,7 +86,30 @@ import {
 } from './fk3-guided-tour.js';
 import { ValidationCard } from './validation-card.js';
 import { ReturnLegPanel } from './return-leg-panel.js';
-import { SAMPLE_RETURN_SENTENCE } from '../../porkchop/return-leg-copy.js';
+import {
+  RETURN_BURN_NONE_CONVERGED,
+  RETURN_BURN_NOT_PROPAGATABLE,
+  RETURN_BURN_NO_SUPPORTED,
+  RETURN_LEG_COMPUTING,
+  returnBurnAllEarthSpanText,
+  returnLegErrorText,
+} from '../../porkchop/return-leg-copy.js';
+import {
+  E11_NO_LAMBERT_SOLUTION,
+  E1_DEPARTURE_LABEL,
+  E3_ENTRY_CONTROL_LABEL,
+  E7_NO_DURATION_NOTE,
+  e10NoEarthPositions,
+  e12NotPropagatable,
+  e2DepartureAssumption,
+  e4NotComputed,
+  e6FilterNote,
+  e8MassEstimate,
+  e8TotalEstimate,
+} from '../../porkchop/sample-return-copy.js';
+import { pairedBurns, readSampleReturn, type SampleReturn } from '../../porkchop/sample-return.js';
+import { formatJdTdb, formatTdbSecondsIsoMinute } from '../../porkchop/format-jd.js';
+import { RL1_CARD_HEADING, RL2_GREEN_GEOMETRY_BADGE, RL4_DEMO_SCENARIO } from '../../porkchop/relabel-copy.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 
 installGlobalFocusStyle();
@@ -153,13 +188,207 @@ interface CostCardState {
   readonly payload: PayloadAtC3Result;
   readonly rendezvousMps: number;
   readonly stationkeepingMps: number;
-  readonly departureMps: number; // 0 in one-way mode
+  readonly departureMps: number; // 0 in one-way mode, and in sample return with no paired return
+  readonly entryControlMps: number; // SS9.21 E-R3; 0 as departureMps
+  /** Sample return with no paired return to price: departure, margin and mass are not shown. */
+  readonly returnMissing: boolean;
   readonly marginMps: number; // DEC-13-6: 5% of deterministic maneuver lines only
   readonly marginBaseText: string;
   readonly deliveredKg: number | null; // null = beyond published curve OR invalid input
   /** True when deliveredMassKg rejected the inputs (INVALID_INPUT) — renders an
    *  em-dash + "invalid cell data", never the beyond-curve copy (audit MED-2). */
   readonly invalidInput: boolean;
+  /** S20 Front E1: the one eligibility check for this cell, vehicle and site (\u00a79.22 item 6). */
+  readonly eligibility: Eligibility;
+  /** EL-1 to EL-3 for a failing orbit or pairing, orbit first; empty when neither fails. */
+  readonly statusLines: readonly string[];
+}
+
+/** The card's launch-geometry badge. The green band reads RL-2; `other` labels AMBER and RED. */
+function geometryBadge(band: Exclude<FeasibilityClass, null>, other: string) {
+  return FeasibilityBadge({ label: band === 'GREEN' ? RL2_GREEN_GEOMETRY_BADGE : other, tone: band });
+}
+
+/** S20 Front E1: EL-1 to EL-3, orbit first, each once (eligibility.ts eligibilityStatusLines). */
+function EligibilityStatusLines({ lines }: { readonly lines: readonly string[] }) {
+  return lines.length === 0
+    ? null
+    : h(
+        'div',
+        { 'data-eligibility': 'status', style: 'margin-top:6px;' },
+        lines.map((line) =>
+          h('div', { key: line, style: 'font-size:12px;color:#fbbf24;line-height:1.5;margin-top:4px;' }, line),
+        ),
+      );
+}
+
+const SAMPLE_RETURN_REASON_STYLE = 'display:block;font-size:11px;color:#fbbf24;line-height:1.5;margin-top:2px;';
+const INLINE_CONTROL_STYLE = 'background:none;border:none;padding:0;color:#7dd3fc;text-decoration:underline;cursor:pointer;font:inherit;';
+const DASH = '\u2014';
+
+/** SS9.21 E-4 and E-5: why a sample-return burn is not shown. Nothing when a return is selected. */
+function SampleReturnReason({ sample, onTurnOffFilter }: { readonly sample: SampleReturn | null; readonly onTurnOffFilter: () => void }) {
+  if (sample === null || sample.kind === 'selected') {
+    return null;
+  }
+  const text = (() => {
+    switch (sample.kind) {
+      case 'computing':
+        return RETURN_LEG_COMPUTING;
+      case 'error':
+        return returnLegErrorText(sample.message);
+      case 'no-supported':
+        return e4NotComputed(RETURN_BURN_NO_SUPPORTED.text);
+      case 'all-earth-span':
+        return e4NotComputed(returnBurnAllEarthSpanText(formatTdbSecondsIsoMinute(sample.earthMaxTdbSeconds)));
+      case 'none-converged':
+        return e4NotComputed(RETURN_BURN_NONE_CONVERGED);
+      case 'not-propagatable':
+        return e4NotComputed(RETURN_BURN_NOT_PROPAGATABLE);
+    }
+  })();
+  return h(
+    'span',
+    { 'data-sample-return': 'reason', style: SAMPLE_RETURN_REASON_STYLE },
+    text,
+    sample.kind === 'no-supported'
+      ? h(
+          'button',
+          { type: 'button', 'data-sample-return': 'turn-off-filter', style: INLINE_CONTROL_STYLE, onClick: onTurnOffFilter },
+          RETURN_BURN_NO_SUPPORTED.control,
+        )
+      : null,
+  );
+}
+
+/** SS9.21 E-R1.2: where no estimate exists, what would find the answer (E-10 to E-12). */
+function noEstimateLine(sample: SampleReturn | null): string | null {
+  switch (sample?.kind) {
+    case 'all-earth-span':
+      return e10NoEarthPositions(formatTdbSecondsIsoMinute(sample.earthMaxTdbSeconds));
+    case 'none-converged':
+      return E11_NO_LAMBERT_SOLUTION;
+    case 'not-propagatable':
+      return e12NotPropagatable(sample.message);
+    default:
+      return null;
+  }
+}
+
+/** SS9.21 E-R1.1: the filter-off paired return's total and mass, as E-8 states them. */
+interface ReturnEstimate {
+  readonly total: string;
+  /** Null where the card can state no mass: RED, or beyond the published curve. */
+  readonly mass: string | null;
+}
+
+/**
+ * The line under the headline in sample-return mode when no return is selected: the reason,
+ * then either what would find the answer or the estimate behind E-9. Showing the estimate
+ * changes nothing else: the filter, the panel and the selection stay as they are.
+ */
+function SampleReturnNotes({
+  sample,
+  estimate,
+  amber,
+  showEstimate,
+  onToggle,
+  onTurnOffFilter,
+}: {
+  readonly sample: SampleReturn | null;
+  readonly estimate: ReturnEstimate | null;
+  readonly amber: boolean;
+  readonly showEstimate: boolean;
+  readonly onToggle: () => void;
+  readonly onTurnOffFilter: () => void;
+}) {
+  if (sample === null || sample.kind === 'selected') {
+    return null;
+  }
+  const noEstimate = noEstimateLine(sample);
+  return h(
+    'div',
+    { key: 'card-sample-return', 'data-sample-return': 'headline', style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin:-4px 0 10px;' },
+    SampleReturnReason({ sample, onTurnOffFilter }),
+    noEstimate === null ? null : h('div', { 'data-sample-return': 'no-estimate', style: 'margin-top:4px;' }, noEstimate),
+    estimate === null
+      ? null
+      : h(
+          'div',
+          { style: 'margin-top:6px;' },
+          h(
+            'button',
+            { type: 'button', 'data-eligibility': 'estimate-control', style: INLINE_CONTROL_STYLE, onClick: onToggle },
+            showEstimate ? HIDE_ESTIMATE_CONTROL : SHOW_ESTIMATE_CONTROL,
+          ),
+          showEstimate
+            ? h('div', { 'data-sample-return': 'estimate-total', style: 'margin-top:4px;' }, estimate.total)
+            : null,
+          showEstimate && estimate.mass !== null
+            ? h('div', { 'data-sample-return': 'estimate-mass', style: 'margin-top:4px;' }, estimate.mass)
+            : null,
+          // \u00a79.23 E1-16a's rule: a revealed mass keeps the AMBER caveat.
+          showEstimate && estimate.mass !== null && amber
+            ? h('div', { 'data-eligibility': 'amber-caveat', style: 'font-size:11px;color:#fbbf24;line-height:1.45;margin-top:6px;' }, AMBER_MASS_CAVEAT)
+            : null,
+        ),
+  );
+}
+
+/**
+ * S20 Front E1 (\u00a79.22 items 6.3 and 6.4): an unsupported orbit or an unverified pairing gets no
+ * headline mass. The status line says why; the computed mass waits behind the E-9 control,
+ * labelled EL-5. With no computed mass (beyond the curve, invalid input) there is no control.
+ */
+function WithheldMassHeadline({
+  state,
+  bodyLabel,
+  showEstimate,
+  onToggle,
+}: {
+  readonly state: CostCardState;
+  readonly bodyLabel: string;
+  readonly showEstimate: boolean;
+  readonly onToggle: () => void;
+}) {
+  return h(
+    'div',
+    { key: 'card-headline', 'data-eligibility': 'withheld', style: 'margin:6px 0 10px;' },
+    h('div', { style: 'font-size:22px;font-weight:700;color:#93a4bf;line-height:1.3;' }, '\u2014'),
+    h(
+      'div',
+      { style: 'display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin-top:4px;' },
+      `delivered to ${bodyLabel}`,
+      state.band === null
+        ? null
+        : geometryBadge(state.band, `${state.band} \u00B7 launch geometry`),
+    ),
+    EligibilityStatusLines({ lines: state.statusLines }),
+    state.deliveredKg === null
+      ? null
+      : h(
+          'div',
+          { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
+          h(
+            'button',
+            {
+              type: 'button',
+              'data-eligibility': 'estimate-control',
+              style: 'background:none;border:none;padding:0;color:#7dd3fc;text-decoration:underline;cursor:pointer;font:inherit;',
+              onClick: onToggle,
+            },
+            showEstimate ? HIDE_ESTIMATE_CONTROL : SHOW_ESTIMATE_CONTROL,
+          ),
+          showEstimate
+            ? h('div', { 'data-eligibility': 'estimate', style: 'margin-top:4px;' }, el5Estimate(formatKg(state.deliveredKg)))
+            : null,
+          // S20 Front E1 (\u00a79.23 E1-16a): the revealed estimate is the same mass the card's AMBER
+          // caveat is about, so it keeps that caveat on an AMBER cell.
+          showEstimate && state.band === 'AMBER'
+            ? h('div', { 'data-eligibility': 'amber-caveat', style: 'font-size:11px;color:#fbbf24;line-height:1.45;margin-top:6px;' }, AMBER_MASS_CAVEAT)
+            : null,
+        ),
+  );
 }
 
 const MISSION_MODE_LABELS: Record<MissionMode, string> = {
@@ -361,6 +590,9 @@ function PorkchopDedicatedPage() {
   const [selectedLaunchSite, setSelectedLaunchSite] = useState<LaunchSite>(CAPE_CANAVERAL);
   const [selectedVehicle, setSelectedVehicle] = useState<LaunchVehicle>(LAUNCH_VEHICLES[0]);
   const [selectedMode, setSelectedMode] = useState<MissionMode>('one-way');
+  // S20 Front E1, E-9: the withheld mass stays behind the control until asked for; a new
+  // pin, vehicle, site or mode hides it again.
+  const [showEstimate, setShowEstimate] = useState(false);
   const [tourPinRequestId, setTourPinRequestId] = useState(0);
   const [tourPendingStart, setTourPendingStart] = useState(false);
   const [tourAutoAttempted, setTourAutoAttempted] = useState(false);
@@ -475,6 +707,23 @@ function PorkchopDedicatedPage() {
     selectedLaunchSite.name === CAPE_CANAVERAL.name &&
     showDlaContours;
 
+  // SS9.21: sample-return lines read the same paired return, under the same filter, that the
+  // Return leg panel renders.
+  const sampleReturn: SampleReturn | null = useMemo(
+    () => (selectedMode !== 'sample-return' || pinnedReadout === null
+      ? null
+      : readSampleReturn(pinnedReadout, pairedReturnState, pairedReturn)),
+    [selectedMode, pinnedReadout, pairedReturnState, pairedReturn],
+  );
+  // E-R1.1: the estimate is the filter-off selection of the same grids; the page's filter,
+  // panel and selection are not touched.
+  const estimateBurns = useMemo(
+    () => (sampleReturn?.kind === 'no-supported' && pairedReturnState.kind === 'computed'
+      ? pairedBurns(resolvePairedReturn(pairedReturnState, false))
+      : null),
+    [sampleReturn, pairedReturnState],
+  );
+
   const stackState: StackState | null = useMemo(() => {
     if (
       pinnedReadout === null ||
@@ -485,12 +734,17 @@ function PorkchopDedicatedPage() {
       return null;
     }
 
+    // With no paired return there is no sample-return total: the rows the two modes share are
+    // built one-way, and the stack shows no departure, subtotal, margin or total from them.
+    const burns = sampleReturn?.kind === 'selected' ? sampleReturn.burns : undefined;
     return {
       readout: pinnedReadout,
-      breakdown: buildDeltaVStack(pinnedReadout.c3, pinnedReadout.vInfArr, selectedMode),
+      breakdown: burns === undefined
+        ? buildDeltaVStack(pinnedReadout.c3, pinnedReadout.vInfArr, 'one-way')
+        : buildDeltaVStack(pinnedReadout.c3, pinnedReadout.vInfArr, 'sample-return', burns),
       vInfArrKmps: pinnedReadout.vInfArr,
     };
-  }, [pinnedReadout, selectedMode]);
+  }, [pinnedReadout, sampleReturn]);
 
   const costCardState: CostCardState | null = useMemo(() => {
     if (
@@ -511,20 +765,31 @@ function PorkchopDedicatedPage() {
     // option (a): zero-with-disclosure); RED cells never price (infeasible panel).
     const c3 = pinnedReadout.c3;
     const rendezvousMps = rendezvousDvFromVInf(pinnedReadout.vInfArr) * 1000;
-    const departureMps =
-      selectedMode === 'sample-return' ? departureDvFromVInf(pinnedReadout.vInfArr) * 1000 : 0;
+    const burns = sampleReturn?.kind === 'selected' ? sampleReturn.burns : null;
+    const returnMissing = selectedMode === 'sample-return' && burns === null;
+    const departureMps = burns === null ? 0 : burns.departureKmps * 1000;
+    const entryControlMps = burns === null ? 0 : burns.entryControlKmps * 1000;
     const stationkeepingMps = SPACECRAFT_STATIONKEEPING_MPS;
     // DEC-13-6: margin on deterministic maneuver lines only; stationkeeping is
     // the generic allocation and is not margined.
-    const marginPolicy = deterministicMarginPolicy(rendezvousMps, departureMps, selectedMode);
+    const marginPolicy = deterministicMarginPolicy(rendezvousMps, departureMps, selectedMode, entryControlMps);
     const marginMps = marginPolicy.marginMps;
     const budget: SpacecraftDvBudget =
       selectedMode === 'sample-return'
-        ? { rendezvousMps, stationkeepingMps, marginMps, departureMps }
+        ? { rendezvousMps, stationkeepingMps, marginMps, departureMps, entryControlMps }
         : { rendezvousMps, stationkeepingMps, marginMps };
 
     const payload = payloadAtC3(selectedVehicle, pinnedReadout.c3);
-    const delivered = deliveredMassKg(selectedVehicle, pinnedReadout.c3, budget, selectedMode);
+    // With no return to price there is no sample-return mass; the launch-curve part still
+    // reads this vehicle's payload at this C3.
+    const delivered = returnMissing ? payload : deliveredMassKg(selectedVehicle, pinnedReadout.c3, budget, selectedMode);
+
+    const eligibility = checkEligibility({
+      tier: pageState?.tier ?? null,
+      cell: pinnedReadout,
+      launch: { vehicle: selectedVehicle, result: delivered },
+      siteName: selectedLaunchSite.name,
+    });
 
     return {
       readout: pinnedReadout,
@@ -534,12 +799,62 @@ function PorkchopDedicatedPage() {
       rendezvousMps,
       stationkeepingMps,
       departureMps,
+      entryControlMps,
+      returnMissing,
       marginMps,
       marginBaseText: marginPolicy.baseText,
-      deliveredKg: isBeyondCurve(delivered) || isInvalidInput(delivered) || isNonFiniteC3(delivered) ? null : delivered,
+      deliveredKg: returnMissing || isBeyondCurve(delivered) || isInvalidInput(delivered) || isNonFiniteC3(delivered) ? null : delivered,
       invalidInput: isInvalidInput(delivered),
+      eligibility,
+      statusLines: eligibilityStatusLines(eligibility),
     };
-  }, [pinnedReadout, selectedMode, selectedVehicle]);
+  }, [pageState, pinnedReadout, sampleReturn, selectedLaunchSite, selectedMode, selectedVehicle]);
+  // In sample return the filter chooses the return, so changing it hides an estimate too.
+  const estimateFilterKey = selectedMode === 'sample-return' ? hideUnsupported : null;
+  useEffect(() => {
+    setShowEstimate(false);
+  }, [pinnedReadout, selectedLaunchSite, selectedMode, selectedVehicle, estimateFilterKey]);
+
+  const returnEstimate: ReturnEstimate | null = useMemo(() => {
+    const boundary = supportBoundaryFor(pageState?.tier ?? null);
+    if (estimateBurns === null || costCardState === null || stackState === null || boundary === undefined) {
+      return null;
+    }
+    const { c3, rendezvousMps, stationkeepingMps } = costCardState;
+    const departureMps = estimateBurns.departureKmps * 1000;
+    const entryControlMps = estimateBurns.entryControlKmps * 1000;
+    const { marginMps } = deterministicMarginPolicy(rendezvousMps, departureMps, 'sample-return', entryControlMps);
+    const delivered = deliveredMassKg(
+      selectedVehicle,
+      c3,
+      { rendezvousMps, stationkeepingMps, marginMps, departureMps, entryControlMps },
+      'sample-return',
+    );
+    const total = buildDeltaVStack(c3, stackState.vInfArrKmps, 'sample-return', estimateBurns).totalKmps;
+    return {
+      total: e8TotalEstimate(`${total.toFixed(3)} km/s`, boundary.encounterDateLabel, boundary.encounterBody),
+      mass: costCardState.band !== 'RED' && typeof delivered === 'number' ? e8MassEstimate(formatKg(delivered)) : null,
+    };
+  }, [pageState, estimateBurns, costCardState, stackState, selectedVehicle]);
+  // L0 (destroyed, disintegrated, hyperbolic): the card is refused by name, with no mass and no control.
+  const notAValidTarget = notAValidTargetReason(pageState?.tier ?? null);
+  // An orbit or pairing failure withholds the headline; the mass waits behind E-9 (EL-5).
+  const massWithheld = costCardState !== null && costCardState.statusLines.length > 0;
+  const sampleReturnMode = selectedMode === 'sample-return';
+  // SS9.21: the total is withheld the way E1 withholds the mass, status line first.
+  const totalStatusLines = !sampleReturnMode
+    ? []
+    : notAValidTarget !== null ? [notAValidTarget] : costCardState?.statusLines ?? [];
+  const totalShown = !sampleReturnMode || (sampleReturn?.kind === 'selected' && totalStatusLines.length === 0);
+  // The card's E-9 control, where E1 offers it, reveals the withheld total with the mass.
+  const totalRevealed =
+    sampleReturnMode && sampleReturn?.kind === 'selected' && massWithheld && notAValidTarget === null &&
+    showEstimate && costCardState !== null && costCardState.band !== 'RED' && costCardState.deliveredKg !== null;
+  const turnOffFilter = () => handleHideUnsupportedChange(false);
+  const returnReason = () => SampleReturnReason({ sample: sampleReturn, onTurnOffFilter: turnOffFilter });
+  const pairedBurnsShown = sampleReturn?.kind === 'selected' ? sampleReturn.burns : null;
+  const returnBoundary = supportBoundaryFor(pageState?.tier ?? null);
+  const unmeasuredDisclosure = pageState?.tier?.tier === 'L2' && pageState.tier.subReason === 'unmeasured';
 
   const requestTourStart = () => {
     setTourPendingStart(true);
@@ -698,7 +1013,7 @@ function PorkchopDedicatedPage() {
         'About this tool →',
       ),
       // The link above and the button below are adjacent inline-blocks with no text between
-      // them, so they rendered run together ("About this tool →Replay tour →"). A separating
+      // them, so they rendered run together (the link's arrow against the button's text). A separating
       // element, in the " · " form the catalog footer already uses; hidden from assistive tech.
       h(
         'span',
@@ -716,7 +1031,7 @@ function PorkchopDedicatedPage() {
           title: 'Restores FK3, Cape Canaveral, and DLA-on before replaying.',
           style: 'display:inline-block;background:transparent;border:0;color:#7dd3fc;text-decoration:none;margin:0 0 20px;padding:0;font:inherit;font-size:12px;cursor:pointer;',
         },
-        'Replay tour →',
+        `${RL4_DEMO_SCENARIO} \u2192`,
       ),
       h(
         'a',
@@ -808,7 +1123,7 @@ function PorkchopDedicatedPage() {
           },
           style: 'border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:14px;background:rgba(255,255,255,0.03);margin-bottom:16px;',
         },
-        h('div', { style: 'font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;' }, 'Mission cost'),
+        h('div', { style: 'font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;' }, RL1_CARD_HEADING),
         h(
           'label',
           { key: 'vehicle-picker', style: 'display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:12px;color:#cbd5e1;' },
@@ -853,7 +1168,13 @@ function PorkchopDedicatedPage() {
             h('option', { key: 'sample-return', value: 'sample-return' }, MISSION_MODE_LABELS['sample-return']),
           ),
         ),
-        costCardState === null
+        notAValidTarget !== null
+          ? h(
+              'div',
+              { key: 'card-not-valid', 'data-eligibility': 'not-a-valid-target', style: 'font-size:13px;color:#fca5a5;line-height:1.55;margin:6px 0 10px;' },
+              notAValidTarget,
+            )
+          : costCardState === null
           ? h(
               'div',
               { style: 'font-size:12px;color:#93a4bf;line-height:1.6;' },
@@ -870,20 +1191,28 @@ function PorkchopDedicatedPage() {
                 ? h(
                     'div',
                     { key: 'card-headline', style: 'margin:6px 0 10px;' },
-                    h('div', { style: 'font-size:22px;font-weight:700;color:#fca5a5;line-height:1.3;' }, 'Not feasible at screening fidelity'),
+                    h('div', { style: 'font-size:22px;font-weight:700;color:#fca5a5;line-height:1.3;' }, RED_LAUNCH_GEOMETRY_HEADLINE),
                     h(
                       'div',
                       { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
                       `DLA ${costCardState.readout.dlaDeg === null ? '—' : costCardState.readout.dlaDeg.toFixed(1)}° exceeds ${costCardState.readout.siteName}'s direct-injection capability; a plane change of this class consumes most of the vehicle's payload (IXPE-class), so no delivered-mass number is honest at screening fidelity.`,
                     ),
+                    EligibilityStatusLines({ lines: costCardState.statusLines }),
                   )
+                : massWithheld
+                ? WithheldMassHeadline({
+                    state: costCardState,
+                    bodyLabel: pageState.bodyLabel,
+                    showEstimate,
+                    onToggle: () => setShowEstimate((current) => !current),
+                  })
                 : h(
                     'div',
                     { key: 'card-headline', style: 'margin:6px 0 10px;' },
                     h(
                       'div',
                       {
-                        style: costCardState.invalidInput
+                        style: costCardState.invalidInput || (costCardState.returnMissing && typeof costCardState.payload === 'number')
                           ? 'font-size:22px;font-weight:700;color:#93a4bf;line-height:1.3;'
                           : costCardState.deliveredKg === null
                             ? 'font-size:22px;font-weight:700;color:#fbbf24;line-height:1.3;'
@@ -892,7 +1221,9 @@ function PorkchopDedicatedPage() {
                       costCardState.invalidInput
                         ? '—'
                         : costCardState.deliveredKg === null
-                          ? '— (see payload row)'
+                          ? costCardState.returnMissing && typeof costCardState.payload === 'number'
+                            ? DASH
+                            : '\u2014 (see payload row)'
                           : formatKg(costCardState.deliveredKg),
                     ),
                     h(
@@ -901,26 +1232,41 @@ function PorkchopDedicatedPage() {
                       costCardState.invalidInput ? 'invalid cell data' : `delivered to ${pageState.bodyLabel}`,
                       costCardState.band === null
                         ? null
-                        : FeasibilityBadge({
-                            // 2026-11-04 live review fix 1.2: the badge is the DLA launch-geometry
-                            // band, not overall feasibility. When no delivered mass can be stated
-                            // (deliveredKg is null: beyond the published curve, or invalid /
-                            // non-finite input, see costCardState), say so in the badge itself.
-                            label:
-                              costCardState.deliveredKg === null
-                                ? `${costCardState.band} \u00B7 launch geometry`
-                                : costCardState.band,
-                            tone: costCardState.band,
-                          }),
+                        : // 2026-11-04 live review fix 1.2: the badge is the DLA launch-geometry
+                          // band, not overall feasibility. When no delivered mass can be stated
+                          // (deliveredKg is null: beyond the published curve, or invalid /
+                          // non-finite input, see costCardState), say so in the badge itself.
+                          // The green band says it either way (RL-2).
+                          geometryBadge(
+                            costCardState.band,
+                            costCardState.deliveredKg === null
+                              ? `${costCardState.band} \u00B7 launch geometry`
+                              : costCardState.band,
+                          ),
                     ),
                     costCardState.band === 'AMBER'
                       ? h(
                           'div',
                           { style: 'font-size:11px;color:#fbbf24;line-height:1.45;margin-top:6px;' },
-                          'Delivered mass excludes the launch-site payload penalty for this DLA band; Aster does not model that penalty.',
+                          AMBER_MASS_CAVEAT,
+                        )
+                      : null,
+                    unmeasuredDisclosure && costCardState.deliveredKg !== null
+                      ? h(
+                          'div',
+                          { 'data-eligibility': 'l2-unmeasured', style: 'font-size:11px;color:#93c5fd;line-height:1.45;margin-top:6px;' },
+                          L2_UNMEASURED_DISCLOSURE,
                         )
                       : null,
                   ),
+              SampleReturnNotes({
+                sample: sampleReturn,
+                estimate: returnEstimate,
+                amber: costCardState.band === 'AMBER',
+                showEstimate,
+                onToggle: () => setShowEstimate((current) => !current),
+                onTurnOffFilter: turnOffFilter,
+              }),
               h(
                 'div',
                 { key: 'card-subline', style: 'font-size:11px;color:#93a4bf;margin-bottom:10px;' },
@@ -968,10 +1314,12 @@ function PorkchopDedicatedPage() {
                   : null,
                 h('span', null, 'Rendezvous burn'),
                 h('span', null, formatMps(costCardState.rendezvousMps)),
-                selectedMode === 'sample-return'
+                sampleReturnMode
                   ? [
-                      h('span', { key: 'dep-label' }, 'Departure burn (sample return)'),
-                      h('span', { key: 'dep-value' }, formatMps(costCardState.departureMps)),
+                      h('span', { key: 'dep-label' }, E1_DEPARTURE_LABEL),
+                      h('span', { key: 'dep-value' }, costCardState.returnMissing ? [DASH, returnReason()] : formatMps(costCardState.departureMps)),
+                      h('span', { key: 'entry-label' }, E3_ENTRY_CONTROL_LABEL),
+                      h('span', { key: 'entry-value' }, costCardState.returnMissing ? DASH : formatMps(costCardState.entryControlMps)),
                     ]
                   : null,
                 h('span', null, 'Stationkeeping'),
@@ -989,12 +1337,13 @@ function PorkchopDedicatedPage() {
                         : '— (no DLA for this cell)',
                 ),
                 h('span', null, `Margin (${DETERMINISTIC_MARGIN_PERCENT}% of deterministic maneuver \u0394V; stationkeeping not margined)`),
-                h('span', null, `${formatMps(costCardState.marginMps)} (deterministic lines)`),
+                h('span', null, costCardState.returnMissing ? DASH : `${formatMps(costCardState.marginMps)} (deterministic lines)`),
                 h('span', { style: 'font-weight:700;color:#fff;' }, 'Delivered mass'),
                 h(
                   'span',
                   { style: 'font-weight:700;color:#fff;' },
-                  costCardState.band === 'RED' || costCardState.deliveredKg === null ? '—' : formatKg(costCardState.deliveredKg),
+                  costCardState.band === 'RED' || costCardState.deliveredKg === null || massWithheld ? '\u2014' : formatKg(costCardState.deliveredKg),
+                  costCardState.returnMissing ? returnReason() : null,
                 ),
               ),
               h(
@@ -1062,8 +1411,26 @@ function PorkchopDedicatedPage() {
                     style: 'display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);',
                   },
                   h('span', { style: 'font-size:13px;color:#a5b4cf;text-transform:uppercase;letter-spacing:0.08em;' }, 'Total ΔV'),
-                  h('span', { style: 'font-size:26px;font-weight:700;color:#fff;' }, `${stackState.breakdown.totalKmps.toFixed(3)} km/s`),
+                  h('span', { style: 'font-size:26px;font-weight:700;color:#fff;' }, totalShown ? `${stackState.breakdown.totalKmps.toFixed(3)} km/s` : DASH),
                 ),
+                sampleReturnMode
+                  ? h(
+                      'div',
+                      { key: 'stack-total-notes', 'data-sample-return': 'total-notes', style: 'font-size:11px;color:#9fb0c8;line-height:1.5;margin:-4px 0 10px;' },
+                      totalStatusLines.map((line) =>
+                        h('div', { key: line, 'data-sample-return': 'status', style: 'color:#fbbf24;margin-bottom:4px;' }, line),
+                      ),
+                      // A body refused by name (EL-4) has no return to explain and no total to qualify.
+                      notAValidTarget === null ? returnReason() : null,
+                      totalRevealed
+                        ? h('div', { 'data-sample-return': 'withheld-total', style: 'margin-bottom:4px;' }, el5Estimate(`${stackState.breakdown.totalKmps.toFixed(3)} km/s`))
+                        : null,
+                      notAValidTarget === null ? h('div', null, E7_NO_DURATION_NOTE) : null,
+                      returnBoundary === undefined
+                        ? null
+                        : h('div', { style: 'margin-top:4px;' }, e6FilterNote(returnBoundary.encounterDateLabel, returnBoundary.encounterBody)),
+                    )
+                  : null,
                 h(
                   'div',
                   { key: 'stack-injection-explainer', style: 'font-size:11px;color:#9fb0c8;line-height:1.5;margin-bottom:10px;' },
@@ -1079,18 +1446,20 @@ function PorkchopDedicatedPage() {
                   h('span', null, `${stackState.breakdown.injectionKmps.toFixed(3)} km/s`),
                   h('span', null, 'Rendezvous'),
                   h('span', null, `${stackState.breakdown.rendezvousKmps.toFixed(3)} km/s`),
-                  selectedMode === 'sample-return'
+                  sampleReturnMode
                     ? [
-                        h('span', { key: 'stack-departure-label' }, 'Departure'),
-                        h('span', { key: 'stack-departure-value' }, `${stackState.breakdown.departureKmps.toFixed(3)} km/s`),
+                        h('span', { key: 'stack-departure-label' }, E1_DEPARTURE_LABEL),
+                        h('span', { key: 'stack-departure-value' }, pairedBurnsShown === null ? [DASH, returnReason()] : `${stackState.breakdown.departureKmps.toFixed(3)} km/s`),
+                        h('span', { key: 'stack-entry-label' }, E3_ENTRY_CONTROL_LABEL),
+                        h('span', { key: 'stack-entry-value' }, pairedBurnsShown === null ? DASH : `${stackState.breakdown.entryControlKmps.toFixed(3)} km/s`),
                       ]
                     : null,
                   h('span', null, 'Stationkeeping'),
                   h('span', null, `${stackState.breakdown.stationkeepingKmps.toFixed(3)} km/s`),
                   h('span', null, 'Subtotal'),
-                  h('span', null, `${stackState.breakdown.subtotalKmps.toFixed(3)} km/s`),
+                  h('span', null, totalShown ? `${stackState.breakdown.subtotalKmps.toFixed(3)} km/s` : DASH),
                   h('span', null, `Margin (${(DV_MARGIN_FRACTION * 100).toFixed(0)}% of full \u0394V stack)`),
-                  h('span', null, `${stackState.breakdown.marginKmps.toFixed(3)} km/s (${(DV_MARGIN_FRACTION * 100).toFixed(0)}%)`),
+                  h('span', null, totalShown ? `${stackState.breakdown.marginKmps.toFixed(3)} km/s (${(DV_MARGIN_FRACTION * 100).toFixed(0)}%)` : DASH),
                   h('span', null, 'Pinned C3'),
                   h(
                     'span',
@@ -1109,7 +1478,7 @@ function PorkchopDedicatedPage() {
                     key: 'stack-assumptions',
                     style: 'margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;line-height:1.55;color:#9fb0c8;',
                   },
-                  `Assumptions: ${MISSION_MODE_LABELS[selectedMode]}; impulsive, patched-conic, no gravity assists, no SEP; 200 km circular LEO (r = ${LEO_PARKING_RADIUS_KM.toFixed(3)} km); rendezvous = arrival v∞; ${selectedMode === 'sample-return' ? 'departure = arrival v∞ under the symmetric-return assumption; ' : 'no departure burn in one-way mode; '}stationkeeping ${STATIONKEEPING_DV_KMPS.toFixed(3)} km/s (${(STATIONKEEPING_DV_KMPS * 1000).toFixed(0)} m/s); ${(DV_MARGIN_FRACTION * 100).toFixed(0)}% margin.${selectedMode === 'sample-return' ? ` ${SAMPLE_RETURN_SENTENCE}` : ''}`,
+                  `Assumptions: ${MISSION_MODE_LABELS[selectedMode]}; impulsive, patched-conic, no gravity assists, no SEP; 200 km circular LEO (r = ${LEO_PARKING_RADIUS_KM.toFixed(3)} km); rendezvous = arrival v∞; ${sampleReturnMode ? (pairedBurnsShown === null ? '' : `${e2DepartureAssumption(formatJdTdb(J2000_TDB_JULIAN_DATE + pairedBurnsShown.departureTdbSeconds / SECONDS_PER_DAY), String(pairedBurnsShown.M))}; `) : 'no departure burn in one-way mode; '}stationkeeping ${STATIONKEEPING_DV_KMPS.toFixed(3)} km/s (${(STATIONKEEPING_DV_KMPS * 1000).toFixed(0)} m/s); ${(DV_MARGIN_FRACTION * 100).toFixed(0)}% margin.`,
                 ),
                 h(
                   'div',

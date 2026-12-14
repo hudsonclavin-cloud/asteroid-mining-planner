@@ -51,7 +51,7 @@ export function returnSearchWindowText(smin: string, smax: string): string {
   );
 }
 
-/** D-5. tof and stay are whole days. */
+/** D-5. tof and stay are days to 3 decimals (SS9.20 item 5.3). */
 export function returnDatesText(dep: string, arr: string, tof: string, stay: string): string {
   return `Departs the asteroid ${dep} \u00B7 arrives at Earth ${arr} \u00B7 ${tof} d flight \u00B7 ${stay} d at the asteroid`;
 }
@@ -217,6 +217,4 @@ export const RETURN_BURN_NONE_CONVERGED = 'no Lambert solution';
 /** D-32: compare cell, 'not-propagatable'. */
 export const RETURN_BURN_NOT_PROPAGATABLE = 'cannot be propagated';
 
-/** D-33: replaces the symmetric-return clause in the Delta-V stack's assumptions line. */
-export const SAMPLE_RETURN_SENTENCE =
-  'Sample-return totals here still assume the return burn equals the arrival v\u221E; the Return leg panel shows the computed return for the pinned cell.';
+// D-33 retired with the symmetric-return total (SS9.21 item 2, E-R7).

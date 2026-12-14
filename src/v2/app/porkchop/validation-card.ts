@@ -1,6 +1,7 @@
 import { h, type ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { EvidenceBadge } from '../design/components/EvidenceBadge.js';
+import { rl6ValidationScope } from '../../porkchop/relabel-copy.js';
 
 // Front 2 validation card. Renders EXCLUSIVELY from the committed provenance JSON —
 // no validation number is a literal in this file (INV-026). The JSON is loaded at
@@ -59,6 +60,21 @@ const DETAILS_STYLE =
   'margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;line-height:1.55;color:#9fb0c8;';
 const OBSERVED_VALUE_STYLE = 'font-size:16px;font-weight:700;color:#fbbf24;';
 const DISCLOSURE_STYLE = 'margin-top:10px;color:#cbd5e1;line-height:1.55;';
+
+/** The leading "N% max" of a provenance row's value, as stored; null if it has none. */
+function maxPercent(row: ProvenanceRow | undefined): string | null {
+  return row?.value.match(/^(\d+(?:\.\d+)?)% max\b/)?.[1] ?? null;
+}
+
+/**
+ * RL-6: the held-out scope of the headline percentage, from the artifact's two
+ * payload-interpolation rows. Null when the artifact does not hold both numbers.
+ */
+export function validationScopeLine(rows: readonly ProvenanceRow[]): string | null {
+  const max = maxPercent(rows.find((row) => row.id === 'cost-oracle-strict'));
+  const all = maxPercent(rows.find((row) => row.id === 'cost-oracle-observed'));
+  return max === null || all === null ? null : rl6ValidationScope(max, all);
+}
 
 function artifactBasename(path: string): string {
   const parts = path.split('/');
@@ -132,6 +148,7 @@ export function ValidationCard() {
   const observedRow = doc.rows.find((row) => row.class === 'OBSERVED');
   const strictDef = doc.classDefinitions.STRICT;
   const observedDef = doc.classDefinitions.OBSERVED;
+  const scopeLine = validationScopeLine(doc.rows);
 
   return panel(
     h(
@@ -149,6 +166,7 @@ export function ValidationCard() {
             h('span', { style: HEADLINE_VALUE_STYLE }, headlineRow.value),
             EvidenceBadge({ label: doc.headline.className, tone: 'strict' }),
           ),
+          scopeLine ? h('div', { style: FRAMING_STYLE, 'data-validation': 'scope' }, scopeLine) : null,
           h('div', { style: HEADLINE_SUB_STYLE }, `${doc.headline.label} · ${doc.headline.surface}`),
           h('div', { style: FRAMING_STYLE }, doc.headline.framing),
           strictDef ? h('div', { style: CLASSDEF_STYLE }, `STRICT — ${strictDef}`) : null,

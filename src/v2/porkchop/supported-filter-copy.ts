@@ -131,7 +131,7 @@ export function arrivesAfterEncounterNote(
   encounterBody: string,
   label: string,
 ): string {
-  return `This window arrives ${arrival}, at or after the ${date} ${encounterBody} encounter. Aster's orbit for ${label} is not supported from then on. Not certified; ranking unchanged.`;
+  return `This window arrives ${arrival}, at or after the ${date} ${encounterBody} encounter. Aster's orbit for ${label} is not supported from then on. Not certified; kept in its place in the list but left out of the Pareto comparison.`;
 }
 
 /** The persistent per-row toggle (compare), labelled by what it does next. */

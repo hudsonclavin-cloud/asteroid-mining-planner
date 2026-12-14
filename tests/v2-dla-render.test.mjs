@@ -273,6 +273,30 @@ function storage(initial = {}) {
   };
 }
 
+/** The paired return's M=0 and M=1 grids: every cell one selectable return. */
+function returnCells(gridParams, M) {
+  return gridCells(gridParams, M).map((cell) => {
+    const asteroidDepartureTdbSeconds = (cell.depJD - 2_451_545.0) * 86_400;
+    const earthArrivalTdbSeconds = asteroidDepartureTdbSeconds + cell.tofDays * 86_400;
+    return {
+      ...cell,
+      asteroidDepartureTdbSeconds,
+      earthArrivalTdbSeconds,
+      branches: [{
+        branch: 'single', converged: true, M, asteroidDepartureTdbSeconds, earthArrivalTdbSeconds,
+        vInfE: [3, 0, 0], vInfEKmps: 3, arrivalC3: 9,
+        vInfAsteroidDeparture: [0.6, 0.8, 0], vInfAsteroidDepartureKmps: 1,
+        v1: [1, 0, 0], v2: [0, 1, 0], muKm3S2: 132_712_440_041.279_42, arrivalDeclinationDeg: -12,
+        elementProvenance: null, tier: 'L1', notSupplied: ['elementProvenance'], departureAfterSupport: false,
+        notEvaluated: {
+          bPlane: null, entryFlightPathAngle: null, entryLocation: null,
+          atmosphereRelativeEntrySpeed: null, earthMoonCapture: null, catchFeasibility: null,
+        },
+      }],
+    };
+  });
+}
+
 function gridCells(gridParams, M) {
   const cells = [];
   for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
@@ -323,8 +347,9 @@ class FakeWorker {
       return;
     }
     if (message.type !== 'compute-grid') return;
-    const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
-    const cells = this.cache.get(key) ?? gridCells(message.gridParams, message.M);
+    const key = `${message.direction}:${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
+    const build = message.direction === 'return' ? returnCells : gridCells;
+    const cells = this.cache.get(key) ?? build(message.gridParams, message.M);
     this.cache.set(key, cells);
     queueMicrotask(() => this.emit({
       type: 'grid-result',
@@ -332,6 +357,7 @@ class FakeWorker {
       bodyId: message.bodyId,
       M: message.M,
       cells,
+      ...(message.direction === 'return' ? { earthSpanRefusedCount: 0, metadata: { units: {}, vectorFrame: 'FRAME_HELIO_J2000_ICRF' } } : {}),
       compute_ms: 1,
     }));
   }
@@ -435,7 +461,12 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
 
     const pinnedText = document.app.textContent;
     assert.doesNotMatch(pinnedText, /asteroid-[0-9A-Z]/);
-    assert.match(pinnedText, /Mission cost/);
+    assert.match(pinnedText, /Modeled delivered mass/);
+    // RL-6 on the mounted validation card, under its headline figure; numbers from the artifact.
+    const percent = (id) => provenance.rows.find((row) => row.id === id).value.split('%')[0];
+    assert.ok(pinnedText.includes(
+      `${percent('cost-oracle-strict')}% maximum error on selected held-out interpolation segments (${percent('cost-oracle-observed')}% across the full held-out set)`,
+    ), 'expected the validation scope line');
     assert.match(pinnedText, /Target: 2020 FK3/);
     assert.doesNotMatch(pinnedText, /Target: \(2020 FK3\)/);
     assert.match(pinnedText, /AMBER|Raised inclination/);
@@ -476,7 +507,7 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.match(greenText, /— \(see payload row\)/);
     assert.match(greenText, /No published payload data past this C3 \u2014 not extrapolating\./);
     assert.match(greenText, /pinned cell, shown to 3 significant figures/);
-    assert.match(greenText, /GREEN \u00B7 launch geometry/);
+    assert.match(greenText, /Within site geometry limits/);
     canvas.dispatchEvent({ type: 'click', clientX: 759, clientY: 419 });
     await flushEffects();
     const redText = document.app.textContent;
@@ -491,19 +522,19 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.match(nearZeroText, /near-zero C3/);
 
     // S19.5 tail2 F3: no rendered attribute or tooltip leaks an internal storage key.
-    const replay = findElements(document.app, 'button').find((button) => button.textContent.includes('Replay tour'));
-    assert.ok(replay, 'expected the Replay tour control');
+    const replay = findElements(document.app, 'button').find((button) => button.textContent.includes('Open demo scenario'));
+    assert.ok(replay, 'expected the demo scenario control');
     const replayTitle = replay.title ?? replay.attributes.get('title');
-    assert.equal(typeof replayTitle, 'string', 'Replay tour control should carry a tooltip');
-    // S20-FRONT-C-TAIL-2026-12-06-A, Step 2: the sidebar's "About this tool" link and "Replay tour"
+    assert.equal(typeof replayTitle, 'string', 'the demo scenario control should carry a tooltip');
+    // S20-FRONT-C-TAIL-2026-12-06-A, Step 2: the sidebar's "About this tool" link and demo-scenario
     // button are separate controls with a separator between them, not text run together.
-    // Mutant killed: the separating element removed (the text reads "About this tool →Replay tour →").
+    // Mutant killed: the separating element removed (the two controls' texts read as one).
     const aboutLink = findElements(document.app, 'a').find((link) => link.textContent.includes('About this tool'));
     assert.ok(aboutLink, 'expected the About this tool link');
     assert.equal(aboutLink.textContent, 'About this tool →', 'the link text is its own, without the button text');
-    assert.equal(replay.textContent, 'Replay tour →', 'the button text is its own, without the link text');
-    assert.doesNotMatch(document.app.textContent, /About this tool →Replay tour →/, 'the two controls must not run together');
-    assert.match(document.app.textContent, /About this tool → · Replay tour →/, 'a separator sits between the two controls');
+    assert.equal(replay.textContent, 'Open demo scenario →', 'the button text is its own, without the link text');
+    assert.doesNotMatch(document.app.textContent, /About this tool →Open demo scenario →/, 'the two controls must not run together');
+    assert.match(document.app.textContent, /About this tool → · Open demo scenario →/, 'a separator sits between the two controls');
     const everyElement = (node) => [node, ...(node.childNodes ?? []).flatMap(everyElement)];
     for (const element of everyElement(document.app)) {
       if (element.nodeType !== 1) continue;
@@ -560,13 +591,15 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     const sampleReturnText = document.app.textContent;
     assert.match(sampleReturnText, /ΔV stack — Sample return/);
     assert.match(sampleReturnText, /Assumptions: Sample return; impulsive, patched-conic, no gravity assists, no SEP; 200 km circular LEO/);
-    const sampleReturnCostMarginSentence = `Margin here is ${costMarginPercent}% of rendezvous and departure \u0394V; the \u0394V stack below applies ${stackMarginPercent}% to the full stack.`;
-    const sampleReturnStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the cost card applies ${costMarginPercent}% to rendezvous and departure \u0394V only.`;
+    const sampleReturnCostMarginSentence = `Margin here is ${costMarginPercent}% of rendezvous, departure and entry-control \u0394V; the \u0394V stack below applies ${stackMarginPercent}% to the full stack.`;
+    const sampleReturnStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the cost card applies ${costMarginPercent}% to rendezvous, departure and entry-control \u0394V only.`;
     assert.ok(sampleReturnText.includes(sampleReturnCostMarginSentence), sampleReturnText);
     assert.ok(sampleReturnText.includes(sampleReturnStackMarginSentence), sampleReturnText);
     assert.match(sampleReturnText, /This stack counts launch injection as \u0394V \(a vehicle-agnostic total\); the cost card above does not/);
-    assert.match(sampleReturnText, /departure = arrival v∞ under the symmetric-return assumption/);
-    assert.ok(sampleReturnText.includes('Sample-return totals here still assume the return burn equals the arrival v\u221E; the Return leg panel shows the computed return for the pinned cell.'), sampleReturnText);
+    // SS9.21 item 2, E-R7: the symmetric clause and D-33 are retired; E-2 names the paired return.
+    assert.doesNotMatch(sampleReturnText, /symmetric-return assumption/);
+    assert.match(sampleReturnText, /departure = the asteroid-departure v∞ of the paired return in the Return leg panel \(/);
+    assert.ok(!sampleReturnText.includes('Sample-return totals here still assume'), sampleReturnText);
   } finally {
     render(null, document.app);
     await flushEffects(10);

@@ -1,2 +1,5 @@
-# S20_FRONT_C_FIX_ROUND7_2026-12-05 commit 6 (founding addendum)
-src/v2/SLICE_20_FOUNDING.md
+# S20_FRONT_E_AUDITFIX_2026-12-12: part E2, round 1 (E2A-01, 02, 03, 07, 08, 12)
+src/v2/app/porkchop/main.ts
+tests/v2-sample-return-total.test.mjs
+src/v2/porkchop/launch-vehicles.test.mjs
+.dispatch-scope

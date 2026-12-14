@@ -10,6 +10,7 @@ export interface DeltaVStackBreakdown {
   readonly injectionKmps: number;
   readonly rendezvousKmps: number;
   readonly departureKmps: number;
+  readonly entryControlKmps: number;
   readonly stationkeepingKmps: number;
   readonly subtotalKmps: number;
   readonly marginKmps: number;
@@ -30,27 +31,38 @@ export function rendezvousDvFromVInf(vInfArrKmps: number): number {
   return vInfArrKmps;
 }
 
-export function departureDvFromVInf(vInfArrKmps: number): number {
-  return vInfArrKmps;
+/** The paired return's two sample-return burns, km/s (porkchop/sample-return.ts). */
+export interface PairedReturnBurnsKmps {
+  readonly departureKmps: number;
+  readonly entryControlKmps: number;
 }
 
+/**
+ * A one-way rendezvous ends at the target. Sample return also pays the paired return's
+ * asteroid-departure burn and any entry control (SS9.21 E-R2, E-R3), so it cannot be built
+ * without a paired return: there is no symmetric stand-in.
+ */
 export function buildDeltaVStack(
   c3Km2PerS2: number,
   vInfArrKmps: number,
   missionMode: MissionMode,
+  pairedReturn?: PairedReturnBurnsKmps,
 ): DeltaVStackBreakdown {
+  const returnBurns = missionMode === 'sample-return' ? pairedReturn : { departureKmps: 0, entryControlKmps: 0 };
+  if (returnBurns === undefined) {
+    throw new Error('A sample-return \u0394V stack needs the paired return');
+  }
   const injectionKmps = injectionDvFromC3(c3Km2PerS2);
   const rendezvousKmps = rendezvousDvFromVInf(vInfArrKmps);
-  // A one-way rendezvous ends at the target; only sample return pays the
-  // symmetric-return departure burn (the screening assumption is vInf_arr).
-  const departureKmps = missionMode === 'sample-return' ? departureDvFromVInf(vInfArrKmps) : 0;
+  const { departureKmps, entryControlKmps } = returnBurns;
   const stationkeepingKmps = STATIONKEEPING_DV_KMPS;
-  const subtotalKmps = injectionKmps + rendezvousKmps + departureKmps + stationkeepingKmps;
+  const subtotalKmps = injectionKmps + rendezvousKmps + departureKmps + entryControlKmps + stationkeepingKmps;
   const marginKmps = subtotalKmps * DV_MARGIN_FRACTION;
   return {
     injectionKmps,
     rendezvousKmps,
     departureKmps,
+    entryControlKmps,
     stationkeepingKmps,
     subtotalKmps,
     marginKmps,

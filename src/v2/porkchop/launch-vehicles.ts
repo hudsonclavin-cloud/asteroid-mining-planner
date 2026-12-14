@@ -38,7 +38,16 @@ export interface SpacecraftDvBudget {
   readonly marginMps: number;
   /** Departure maneuver, m/s. Used only in sample-return mode. */
   readonly departureMps?: number;
+  /** Entry-control delta-v, m/s (SS9.21 E-R3). Used only in sample-return mode. */
+  readonly entryControlMps?: number;
 }
+
+/**
+ * MG-1 (SLICE_20_FOUNDING.md \u00A79.25 item 3): the sample-return margin base. Defined here, not in
+ * sample-return-copy.ts: the golden-numbers test loads this module by native type-stripping, which
+ * cannot resolve a relative `.js` import.
+ */
+export const MG1_SAMPLE_RETURN_MARGIN_BASE = 'rendezvous, departure and entry-control \u0394V';
 
 export const BEYOND_CURVE = Object.freeze({ kind: 'beyond-curve' } as const);
 export type BeyondCurve = typeof BEYOND_CURVE;
@@ -217,12 +226,14 @@ export function deterministicMarginPolicy(
   rendezvousMps: number,
   departureMps: number,
   mode: MissionMode,
+  entryControlMps = 0,
 ): DeterministicMarginPolicy {
   switch (mode) {
     case 'sample-return':
+      // SS9.21 E-R3: the entry-control line is inside the margin.
       return {
-        marginMps: deterministicMarginMps(rendezvousMps, departureMps),
-        baseText: 'rendezvous and departure ΔV',
+        marginMps: deterministicMarginMps(rendezvousMps, departureMps + entryControlMps),
+        baseText: MG1_SAMPLE_RETURN_MARGIN_BASE,
       };
     case 'one-way':
       return {
@@ -238,7 +249,8 @@ export function spacecraftDvTotalMps(
   mode: MissionMode,
 ): number {
   const departureMps = mode === 'sample-return' ? (budget.departureMps ?? 0) : 0;
-  return budget.rendezvousMps + budget.stationkeepingMps + budget.marginMps + departureMps;
+  const entryControlMps = mode === 'sample-return' ? (budget.entryControlMps ?? 0) : 0;
+  return budget.rendezvousMps + budget.stationkeepingMps + budget.marginMps + departureMps + entryControlMps;
 }
 
 export function payloadAtC3(vehicle: LaunchVehicle, c3: number): PayloadAtC3Result {
@@ -306,7 +318,8 @@ export function deliveredMassKg(
     !isNonNegativeFinite(budget.rendezvousMps) ||
     !isNonNegativeFinite(budget.stationkeepingMps) ||
     !isNonNegativeFinite(budget.marginMps) ||
-    (budget.departureMps !== undefined && !isNonNegativeFinite(budget.departureMps))
+    (budget.departureMps !== undefined && !isNonNegativeFinite(budget.departureMps)) ||
+    (budget.entryControlMps !== undefined && !isNonNegativeFinite(budget.entryControlMps))
   ) {
     return INVALID_INPUT;
   }

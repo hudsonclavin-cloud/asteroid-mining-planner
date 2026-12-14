@@ -200,7 +200,7 @@ test('W3a compare flags an Apophis window arriving after support without changin
   assert.match(text, /ARRIVES AT OR AFTER SUPPORTED DATE/);
   assert.match(
     text,
-    /This window arrives 2029-04-13, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; ranking unchanged\./,
+    /This window arrives 2029-04-13, at or after the 2028-09-12 Earth encounter\. Aster's orbit for Apophis is not supported from then on\. Not certified; kept in its place in the list but left out of the Pareto comparison\./,
   );
   assert.doesNotMatch(text, /asteroid-[0-9A-Z]/);
   assert.deepEqual(rows, before);
