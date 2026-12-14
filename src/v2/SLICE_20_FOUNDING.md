@@ -877,3 +877,41 @@ Audit: `S20_FRONT_E1_AUDIT_2026-12-11` (fresh Opus session) of `s20-front-e1` (`
    3. Auditor advisor calls in the E1 fix cycle-2 audit and E2 audit 1 broke their dispatches; each was disclosed, and Nova re-checked every item they informed (item 1).
    4. The carry list (`tools/slice21-research/S21_CARRIED_FROM_S20.md`, item 18) still describes 878 remaining mutants at "about 28 h". Run mutants-1210 (PR #40) has since run 727 of them, so 151 remain. Item 18 now reads: `The remaining 151 mutants of the night run's 1,044 (mutants-1210, PR #40, ran 727 of 878), as a background run`.
 6. **The close run** (`S20_CLOSE_RUN_2026-12-13`): one build of items 2 and 4 plus the carry-list fix, a fresh-session audit, at most two audit-fix cycles, then the site rebuild and STATUS refresh from the final committed tree. A worker deletes its own throwaway clones under `%TEMP%` before reporting. Nova reviews the bundle before anything is pushed; Slice 20's close record follows the live bundle-hash check and the Clome cold read.
+
+### §9.27 Slice 20 close tail: live-site findings, provenance and wording — Nova's proposals; T1 to T6 approved by Hudson 2026-12-14, T7 to T11 and the rest approved with this commit
+1. **What the live site showed** (s20-close merged, entry bundle `porkchopV2-VZYIlAez.js` confirmed live with the cache disabled, 2026-12-14):
+   1. In sample-return mode the ΔV stack's values sit outside the left panel. E-3's label sets the grid's `max-content` label column to 332 px in a 249 px grid, so every value starts at x=381 against a right edge at 284. Measured in Chrome on the built `docs/`; the control (one-way, and both modes on the pre-Front-E build `4972c6a`) has every value inside the panel. Introduced by Front E2; first deployed by the close.
+   2. The left panel (`aside`) is wider than its box in both modes and on the pre-Front-E build (scrollWidth 613 against 319): pre-existing, cause not yet found.
+   3. The return-grid export has carried `buildId: null` since Front C (`886d327`), so no export names the build that made it.
+   4. Clome's cold read of the live site (2026-12-14, window 1150 px; deploy last-modified 18:29:55 GMT; the four entry bundles of `e328b4a`; no console errors; the card and stack arithmetic re-derived and matching) found, besides items 1 to 3:
+      - the cost card's values also sit outside the left panel in one-way mode (`aside` 304 px, content 569 px): the same `max-content` cause as item 1, pre-existing;
+      - "the cost card" survives in two ΔV-stack sentences (the injection explainer and the margin sentence), after RL-1 renamed the card;
+      - Compare's "Reference mass at fixed ΔV" column shows EL-1 to EL-3, which end "Delivered mass not certified.";
+      - in sample-return mode the card's headline reads "{mass} delivered to {body}" and its bold row reads "Delivered mass", though that mass is what is left at Earth entry after the return;
+      - the card's row labelled "C3 used for payload lookup: …" carries the launch vehicle's payload in kg as its value;
+      - the pinned readout shows an internal "Branch index" row.
+   5. Nova misses: (i) no E2 or close dispatch had a real-browser layout gate, so a text snapshot passed a page whose values were off-screen; (ii) the close docs dispatch named STATUS base `6acd86b`, written before PR #45 existed; the worker's `403190a` is right; (iii) the rulings sheet said RED is computed from "the arrival geometry"; the DLA is a departure quantity, so RED comes from the transfer solution (§9.26 does not carry the wrong wording).
+2. **Rulings:**
+   1. Every value in the cost card, the ΔV stack and the Return leg panel sits inside its panel, at 1400 px and 1900 px window widths, in both mission modes; long labels wrap. The left panel has no sideways overflow.
+   2. The export's `buildId` is the source commit's short SHA, stamped at build time.
+   3. CA1-02: a cell that fails only on the launch curve keeps its Total ΔV (the total does not depend on the vehicle), as built.
+   4. The ΔV stack's component rows stay shown when the total is withheld; the status lines head the stack.
+   5. CA1-03: `dla_feasibility` at RED carries C8 as an assumption, as `explain_cell` does.
+   6. An L0 body's Assumptions sentence names no paired-return departure.
+   7. A verdict (`feasible:false` at RED with values, and an unsolved cell) carries `tierDisclosure` where the tier calls for it; the A2 four-tool test asserts it.
+   8. Before MCP 0.2.0 is published, every agent-visible string (README, tool descriptions, assumptions, `selection_rule`) and the output schema are checked against the merged behaviour; any mismatch is a STOP.
+   9. Every visible "the cost card" becomes "the Modeled delivered mass card" (T7). Compare's mass column states its ineligibility with T8. Sample-return mode uses T9 and T10 for the headline's subline and the bold row; one-way keeps "delivered to {body}" and "Delivered mass". The payload row uses T11. The pinned readout drops its "Branch index" row (no copy).
+   10. Before the close, the built `docs/` bundles are searched for "cost card", "Mission cost", "Replay tour", "symmetric", "arrival wet mass", "matches outbound" and "Delivered mass"; every hit is listed with its context and must be a ruled string.
+   11. Standing rule from this slice on: a dispatch that changes UI carries a real-browser layout gate (installed Chrome, Playwright under `%TEMP%`) that measures each changed value inside its panel, with a known-good control in the same run.
+3. **Copy approved:**
+   - T1 `dla_feasibility` description: `With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity"; the site verdict stays among the values.`
+   - T2 MCP README: `When the solver fails, launchCurve is "n/a": there is no C3 to check.`
+   - T3 Return leg download control: `Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)`
+   - T4 About link (replaces C6): `Modeled delivered mass (mission cost card) — founding document`
+   - T5 planner, sample-return mode (replaces C7): `In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns with their margin, and stationkeeping (no dry-mass modeling).`
+   - T6 planner, one-way mode (replaces "Delivered mass is arrival wet mass (no dry-mass modeling)."): `Delivered mass is the wet mass left after the rendezvous burn with its margin, and stationkeeping (no dry-mass modeling).`
+   - T7 every visible occurrence of `the cost card`: `the Modeled delivered mass card`
+   - T8 Compare's mass column, for EL-1 to EL-3 only: the closing sentence `Delivered mass not certified.` reads `Reference mass not certified.` (the planner keeps EL-1 to EL-3 as approved)
+   - T9 the card's headline subline in sample-return mode: `at Earth entry, after the round trip to {body}`
+   - T10 the card's bold mass row label in sample-return mode: `Mass at Earth entry`
+   - T11 the card's payload row label: `Launch-vehicle payload at C3 {c3} (pinned cell, shown to 3 significant figures)` ({c3} as the row prints it today)
