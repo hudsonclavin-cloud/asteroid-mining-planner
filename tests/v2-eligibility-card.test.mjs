@@ -694,3 +694,26 @@ test('C7: sample return says what the shown mass is; one-way keeps its sentence'
     assert.ok(!card.includes(ONE_WAY), card);
   });
 });
+
+// S20 close (SS9.26 item 2.3, A3): at a cell both RED and ineligible the status line leads the card.
+test('A3: at RED plus an eligibility failure the status line comes before the RED headline', async () => {
+  const HEADLINE = 'Not feasible at screening fidelity';
+  workerDlaDeg = 75;
+  try {
+    await withPage('?body=asteroid-99942', async (document) => {
+      await pin(document, LONG_TOF.x, LONG_TOF.y);
+      const card = costCard(document).textContent;
+      assert.ok(card.includes(HEADLINE), card);
+      assert.ok(card.includes(EL1), card);
+      assert.ok(card.indexOf(EL1) < card.indexOf(HEADLINE), card);
+      assert.equal(card.split(EL1).length - 1, 1, 'EL-1 is shown once');
+      // A RED cell that passes keeps the headline and gains no status line.
+      await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+      const passing = costCard(document).textContent;
+      assert.ok(passing.includes(HEADLINE) && !passing.includes(EL1), passing);
+      assert.equal(byData(document.app, 'status').length, 0);
+    });
+  } finally {
+    workerDlaDeg = 10;
+  }
+});

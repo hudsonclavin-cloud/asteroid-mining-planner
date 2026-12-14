@@ -521,3 +521,21 @@ test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d
     assert.ok(!(explained.assumptions ?? []).includes(C8));
   }
 });
+
+test('A3: at a cell both RED and ineligible, every site tool reports the eligibility sentence', async () => {
+  const el1 = await el1ForApophis();
+  const cell = { designation: '99942', departureDate: '2027-04-07', tofDays: 903.4868421052632, M: 2 as const, siteId: 'cape-canaveral' };
+  for (const envelope of [
+    await runEstimateMissionCost({ ...cell, vehicleId: 'falcon-heavy-expendable' }),
+    await runExplainCell({ ...cell, vehicleId: 'falcon-heavy-expendable' }),
+    await runDlaFeasibility(cell),
+  ]) {
+    const value = envelope.value as Verdict;
+    assert.equal(value.feasible, false, envelope.tool);
+    assert.equal(value.eligible, false, envelope.tool);
+    assert.equal(value.reason, el1, envelope.tool);
+    assert.ok(value.diagnostics, envelope.tool);
+  }
+  const sites = ((await runDlaFeasibility(cell)).value as { diagnostics: { sites: Array<{ verdict: string }> } }).diagnostics.sites;
+  assert.equal(sites[0]?.verdict, 'RED', 'setup: the cell is RED at the Cape');
+});

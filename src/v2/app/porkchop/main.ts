@@ -1191,13 +1191,14 @@ function PorkchopDedicatedPage() {
                 ? h(
                     'div',
                     { key: 'card-headline', style: 'margin:6px 0 10px;' },
+                    // SS9.26 item 2.3 (A3): at RED and ineligible the eligibility reason leads.
+                    EligibilityStatusLines({ lines: costCardState.statusLines }),
                     h('div', { style: 'font-size:22px;font-weight:700;color:#fca5a5;line-height:1.3;' }, RED_LAUNCH_GEOMETRY_HEADLINE),
                     h(
                       'div',
                       { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
                       `DLA ${costCardState.readout.dlaDeg === null ? '—' : costCardState.readout.dlaDeg.toFixed(1)}° exceeds ${costCardState.readout.siteName}'s direct-injection capability; a plane change of this class consumes most of the vehicle's payload (IXPE-class), so no delivered-mass number is honest at screening fidelity.`,
                     ),
-                    EligibilityStatusLines({ lines: costCardState.statusLines }),
                   )
                 : massWithheld
                 ? WithheldMassHeadline({
