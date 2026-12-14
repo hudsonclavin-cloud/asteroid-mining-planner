@@ -1,5 +1,19 @@
-# S20_FRONT_E_AUDITFIX_2026-12-12: part E2, round 1 (E2A-01, 02, 03, 07, 08, 12)
+# S20_CLOSE_2026-12-13: section 9.26 items 2, 4 and 5.4
+mcp/README.md
+mcp/src/tools/dla-feasibility.ts
+mcp/src/tools/explain-cell.ts
+mcp/test/compute-tools.test.ts
+mcp/test/eligibility.test.ts
+src/v2/app/about/main.ts
+src/v2/app/compare/main.ts
 src/v2/app/porkchop/main.ts
+src/v2/porkchop/eligibility.ts
+src/v2/porkchop/eligibility.test.mjs
+src/v2/porkchop/eligibility-copy.ts
+tests/v2-about-copy.test.mjs
+tests/v2-compare-honesty.test.mjs
+tests/v2-compare-return-burn.test.mjs
+tests/v2-eligibility-card.test.mjs
 tests/v2-sample-return-total.test.mjs
-src/v2/porkchop/launch-vehicles.test.mjs
+tools/slice21-research/S21_CARRIED_FROM_S20.md
 .dispatch-scope

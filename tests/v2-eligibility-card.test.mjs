@@ -283,6 +283,8 @@ function storage(initial = {}) {
 // curve; DLA 10 deg is GREEN at both sites.
 // The fake worker's DLA for every cell (degrees): 10 is GREEN at Cape Canaveral, 40 is AMBER.
 let workerDlaDeg = 10;
+// The solver status of every cell the fake worker returns; anything but 'ok' carries no branch.
+let workerStatus = 'ok';
 
 /** The paired return's M=0 and M=1 grids: every cell one selectable return. */
 function returnCells(gridParams, M) {
@@ -318,10 +320,10 @@ function gridCells(gridParams, M) {
       cells.push({
         depJD,
         tofDays: gridParams.tofMinDays + (gridParams.tofMaxDays - gridParams.tofMinDays) * tofFraction,
-        status: 'ok',
+        status: workerStatus,
         M,
-        branches: [{ branch: 'single', converged: true, c3: 1, vInfDep: 1, vInfArr: 2, dlaDeg: workerDlaDeg, x: 0 }],
-        selectedBranch: 0,
+        branches: workerStatus === 'ok' ? [{ branch: 'single', converged: true, c3: 1, vInfDep: 1, vInfArr: 2, dlaDeg: workerDlaDeg, x: 0 }] : [],
+        selectedBranch: workerStatus === 'ok' ? 0 : null,
       });
     }
   }
@@ -651,5 +653,44 @@ test('a revealed estimate on an AMBER cell keeps the AMBER caveat; GREEN has non
     assert.ok(card.includes('Estimate, not certified'), card);
     assert.ok(card.includes('GREEN'), card);
     assert.ok(!card.includes(CAVEAT), card);
+  });
+});
+
+// S20 close (SS9.26 item 4, C1 and C7): the planner's two new sentences, on the mounted page.
+async function selectMode(document, mode) {
+  const label = findElements(document.app, 'label').find((entry) => entry.textContent.startsWith('Mission mode'));
+  const select = findElements(label, 'select')[0];
+  select.value = mode;
+  select.dispatchEvent({ type: 'input' });
+  await flushEffects();
+}
+
+test('C1: a pinned cell with no converged branch says the modeled delivered mass is unavailable', async () => {
+  workerStatus = 'no_solution';
+  try {
+    await withPage('?body=asteroid-99942', async (document) => {
+      await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+      const card = costCard(document).textContent;
+      assert.ok(card.includes('Pinned cell has no converged branch, so the modeled delivered mass is unavailable.'), card);
+      assert.ok(!document.app.textContent.includes('mission cost card is unavailable'), card);
+    });
+  } finally {
+    workerStatus = 'ok';
+  }
+});
+
+test('C7: sample return says what the shown mass is; one-way keeps its sentence', async () => {
+  const ONE_WAY = 'Delivered mass is arrival wet mass (no dry-mass modeling).';
+  const SAMPLE_RETURN = 'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns (no dry-mass modeling).';
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+    let card = costCard(document).textContent;
+    assert.ok(card.includes(`Mission mode: One-way rendezvous. ${ONE_WAY}`), card);
+    assert.ok(!card.includes(SAMPLE_RETURN), card);
+
+    await selectMode(document, 'sample-return');
+    card = costCard(document).textContent;
+    assert.ok(card.includes(`Mission mode: Sample return. ${SAMPLE_RETURN}`), card);
+    assert.ok(!card.includes(ONE_WAY), card);
   });
 });

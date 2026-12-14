@@ -38,7 +38,7 @@ Not on this list: Fronts E and F, which stay in Slice 20 (Hudson, 2026-12-09, §
 | 15 | GM_SUN: verify-before-lock of the kernel's 1.32712440018e11 against DE440's 1.3271244004127942e11; align test fixtures | §9.18 item 4 |
 | 16 | `tools/run-tests.mjs`: parse on `close`, not `exit`, and read the final summary, not the first "pass N" | §9.18 item 5, re-audit NOTE 3 |
 | 17 | Laptop Node v26.7.0 against CI's Node 24: align, or record the difference as accepted | re-audit NOTE 5 |
-| 18 | The remaining 878 mutants of the night run's 1,044 (about 28 h on four workers), as a background run | §9.20 item 6 |
+| 18 | The remaining 151 mutants of the night run's 1,044 (mutants-1210, PR #40, ran 727 of 878), as a background run | §9.20 item 6 |
 | 19 | NHATS declinations use the mean obliquity of date, not J2000 (oracle note) | burn run W1 |
 | 20 | Oracle refresh with lamberthub's three solvers; poliastro 0.17 needs `numpy<2` in Claude Science's laptop VM | this session, 2026-12-07 |
 | 21 | A "best sample-return window" readout, if wanted (Front E keeps only the pinned cell's total) | §9.21 item 2 (E-R4) |

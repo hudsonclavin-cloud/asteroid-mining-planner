@@ -796,7 +796,7 @@ function renderWithheldMassCell(
 
 const DOMINANCE_TITLE =
   'Compared on three measurements: best practical window energy (lower is better), ' +
-  'widest window in departure columns (higher is better), delivered mass (higher is better). ' +
+  'widest window in departure columns (higher is better), reference mass at fixed \u0394V (higher is better). ' +
   'A row is dominated when another selected body is at least as good on all three and ' +
   'strictly better on at least one.';
 
@@ -836,7 +836,7 @@ function renderDominanceChip(verdict: DominanceVerdict | undefined) {
     {
       style: base + 'border:1px solid rgba(148,163,184,0.25);color:#64748b;font-style:italic;',
       title:
-        'This row does not carry all three ranked measurements (no practical window, no delivered mass, or no computed grid), so it is not compared. Not a losing badge.',
+        'This row does not carry all three ranked measurements (no practical window, no reference mass, or no computed grid), so it is not compared. Not a losing badge.',
     },
     'insufficient data',
   );
@@ -1424,7 +1424,7 @@ function MethodBadge(props: {
     );
   }
   lines.push(
-    `Delivered mass — interpolated from the published performance curve for ${props.vehicleName}, against a fixed reference rendezvous budget of ${REFERENCE_RENDEZVOUS_MPS} m/s plus ${SPACECRAFT_STATIONKEEPING_MPS} m/s stationkeeping and a ${(DETERMINISTIC_MARGIN_FRACTION * 100).toFixed(0)}% margin on the rendezvous budget (${REFERENCE_DV_TOTAL_KMPS.toFixed(2)} km/s in all). Rendezvous ΔV varies by target; a single reference budget is used here so the mass column is comparable across bodies, which means it is not a per-target mission estimate.`,
+    `Reference mass at fixed \u0394V \u2014 interpolated from the published performance curve for ${props.vehicleName}, against a fixed reference rendezvous budget of ${REFERENCE_RENDEZVOUS_MPS} m/s plus ${SPACECRAFT_STATIONKEEPING_MPS} m/s stationkeeping and a ${(DETERMINISTIC_MARGIN_FRACTION * 100).toFixed(0)}% margin on the rendezvous budget (${REFERENCE_DV_TOTAL_KMPS.toFixed(2)} km/s in all). Rendezvous ΔV varies by target; a single reference budget is used here so the mass column is comparable across bodies, which means it is not a per-target mission estimate.`,
     "NASA Launch Services contract context \u2014 these official-published curves reflect performance available through NASA's launch-services contract; terms, performance, and services may differ from provider advertising or commercial or other contracts. Mission-unique analysis can change usable performance.",
     'New Glenn caveat \u2014 interior values on its steep final published-anchor segment are linearly interpolated and optimistic versus the held-out NASA LSP checks.',
     // A4c (S-S17-BATCH2-2026-08-12-A): size-column provenance — the formula
@@ -1432,7 +1432,7 @@ function MethodBadge(props: {
     'Size column — diameters are estimated from brightness (absolute magnitude H) via D = (1329/√reflectivity) × 10^(−H/5); the range spans the dark-to-bright taxonomy median reflectivities 0.053–0.166 (Mainzer et al. 2011), and the survey-average 0.14 (Stuart & Binzel 2004) quoted beneath it is the same assumption behind this tool\'s 3D marker sizes. These are estimates, not measurements.',
     // S-S17-FRONTB-BATCH-2026-08-11-A (D1): plain-English legend for the
     // DEC-17-3 badge — three named measurements, no composite score.
-    'Dominance badge — each compared body is checked on three measurements: best practical window energy (lower is better), widest window in departure columns (higher), and delivered mass (higher). A body is "dominated" when another selected body is at least as good on all three and better on at least one; "nondominated" otherwise. There is no combined score. Rows missing any of the three measurements read "insufficient data" and are not compared. ' +
+    'Dominance badge — each compared body is checked on three measurements: best practical window energy (lower is better), widest window in departure columns (higher), and reference mass at fixed \u0394V (higher). A body is "dominated" when another selected body is at least as good on all three and better on at least one; "nondominated" otherwise. There is no combined score. Rows missing any of the three measurements read "insufficient data" and are not compared. ' +
     EL8_DOMINANCE_LEGEND_ADDITION,
     `Computed live in this browser — ${formatComputeTime(props.totalComputeMs, props.timingAvailable)}.`,
   );

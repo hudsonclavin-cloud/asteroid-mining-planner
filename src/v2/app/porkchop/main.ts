@@ -1182,7 +1182,7 @@ function PorkchopDedicatedPage() {
               // mirroring the sibling ΔV-stack panel (audit L-f).
               pinnedReadout === null
                 ? 'Pin a cell to price the mission.'
-                : 'Pinned cell has no converged branch, so the mission cost card is unavailable.',
+                : 'Pinned cell has no converged branch, so the modeled delivered mass is unavailable.',
             )
           : [
               // Headline: delivered mass for GREEN/AMBER; verdict panel for RED (DEC-13-3 / D3 —
@@ -1365,7 +1365,7 @@ function PorkchopDedicatedPage() {
                   { style: 'margin-top:8px;display:flex;flex-direction:column;gap:6px;' },
                   h('div', null, `Vehicle curve: ${selectedVehicle.source}, as-of ${selectedVehicle.asOf} (queried 2026-07-02); official anchors only.`),
                   h('div', null, 'Interpolation: piecewise-linear between published anchors; no extrapolation — past the last published anchor the card reads "No published payload data past this C3 — not extrapolating."'),
-                  h('div', null, `Spacecraft propulsion: screening Isp ${SCREENING_ISP_S} s (representative of the 300–350 s storable-bipropellant class). Mission mode: ${MISSION_MODE_LABELS[selectedMode]}. Delivered mass is arrival wet mass (no dry-mass modeling).`),
+                  h('div', null, `Spacecraft propulsion: screening Isp ${SCREENING_ISP_S} s (representative of the 300–350 s storable-bipropellant class). Mission mode: ${MISSION_MODE_LABELS[selectedMode]}. ${sampleReturnMode ? 'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns (no dry-mass modeling).' : 'Delivered mass is arrival wet mass (no dry-mass modeling).'}`),
                   h('div', null, `Margin policy: ${DETERMINISTIC_MARGIN_PERCENT}% on deterministic maneuver lines (ECSS-anchored); the ${SPACECRAFT_STATIONKEEPING_DISPLAY_MPS} m/s stationkeeping line is a generic allocation and is not margined.`),
                   h(
                     'div',
