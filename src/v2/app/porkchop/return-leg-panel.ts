@@ -1,5 +1,6 @@
 import { h, type ComponentChildren } from 'preact';
 import { formatJdC3GridLabel } from '../../boundary/c3-grid.js';
+import { BUILD_ID } from '../../porkchop/build-id.js';
 import type { Slice9AnchorSource } from '../../boundary/slice9-nea-catalog.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
 import type { GridDescriptor } from '../design/components/C3Value.js';
@@ -356,7 +357,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
                 selection,
                 hideUnsupported: props.hideUnsupported,
                 generatedAtUtc: new Date().toISOString(),
-                buildId: null,
+                buildId: BUILD_ID,
               });
               downloadJson(returnGridDownloadFilename(props.bodyId, state.arrivalJD), JSON.stringify(exported));
             },

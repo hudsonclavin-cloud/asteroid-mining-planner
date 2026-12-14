@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { execFileSync } from 'child_process';
 import { resolve } from 'path';
 import { copyFileSync, createReadStream, mkdirSync, writeFileSync } from 'fs';
 
@@ -6,6 +7,12 @@ export default defineConfig({
   root: '.',
   base: '/asteroid-mining-planner/',
   publicDir: 'textures',   // serves textures/ as static assets
+  // SS9.27 item 2.2: the return grid export names the source commit it was built from.
+  define: {
+    __ASTER_BUILD_ID__: JSON.stringify(
+      execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: __dirname }).toString().trim(),
+    ),
+  },
   build: {
     outDir: 'docs',
     emptyOutDir: true,

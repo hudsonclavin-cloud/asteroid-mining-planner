@@ -514,6 +514,7 @@ before(async () => {
     panel: await load('app/porkchop/return-leg-panel.js'),
     epochAge: await load('porkchop/epoch-age.js'),
     supportBoundary: await load('porkchop/support-boundary.js'),
+    buildId: await load('porkchop/build-id.js'),
   };
   // The real worker, installed on a fake scope the FakeWorker forwards to.
   modules.worker.installPorkchopWorker({
@@ -1092,8 +1093,12 @@ test('export: clicking D-17 downloads the JSON D1\'s builder makes for the same 
     selection,
     hideUnsupported: true,
     generatedAtUtc: exported.generatedAtUtc,
-    buildId: null,
+    // SS9.27 item 2.2: the panel stamps the build's source commit; a test build has the fixed value.
+    buildId: modules.buildId.TEST_BUILD_ID,
   });
+  assert.notEqual(exported.buildId, null);
+  assert.equal(exported.buildId, modules.buildId.BUILD_ID);
+  assert.equal(modules.buildId.BUILD_ID, 'test-build');
   assert.deepEqual(exported, JSON.parse(JSON.stringify(expected)));
   // The page's own label for the body (displayBodyLabel), as the sidebar heading shows it.
   assert.equal(exported.body.label, '99942 Apophis (2004 MN4) (99942)');
