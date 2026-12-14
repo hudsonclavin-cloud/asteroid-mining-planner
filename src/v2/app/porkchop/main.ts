@@ -335,19 +335,32 @@ function SampleReturnNotes({
   );
 }
 
+/** E-9: shows or hides what an eligibility failure withholds. */
+function EstimateControl({ showEstimate, onToggle }: { readonly showEstimate: boolean; readonly onToggle: () => void }) {
+  return h(
+    'button',
+    { type: 'button', 'data-eligibility': 'estimate-control', style: INLINE_CONTROL_STYLE, onClick: onToggle },
+    showEstimate ? HIDE_ESTIMATE_CONTROL : SHOW_ESTIMATE_CONTROL,
+  );
+}
+
 /**
  * S20 Front E1 (\u00a79.22 items 6.3 and 6.4): an unsupported orbit or an unverified pairing gets no
  * headline mass. The status line says why; the computed mass waits behind the E-9 control,
- * labelled EL-5. With no computed mass (beyond the curve, invalid input) there is no control.
+ * labelled EL-5. The control is also offered with no computed mass (beyond the curve, invalid
+ * input) when the stack holds a withheld total (\u00a79.26 item 2.1).
  */
 function WithheldMassHeadline({
   state,
   bodyLabel,
+  totalOffered,
   showEstimate,
   onToggle,
 }: {
   readonly state: CostCardState;
   readonly bodyLabel: string;
+  /** True when the stack holds a total that this control reveals. */
+  readonly totalOffered: boolean;
   readonly showEstimate: boolean;
   readonly onToggle: () => void;
 }) {
@@ -364,27 +377,18 @@ function WithheldMassHeadline({
         : geometryBadge(state.band, `${state.band} \u00B7 launch geometry`),
     ),
     EligibilityStatusLines({ lines: state.statusLines }),
-    state.deliveredKg === null
+    state.deliveredKg === null && !totalOffered
       ? null
       : h(
           'div',
           { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
-          h(
-            'button',
-            {
-              type: 'button',
-              'data-eligibility': 'estimate-control',
-              style: 'background:none;border:none;padding:0;color:#7dd3fc;text-decoration:underline;cursor:pointer;font:inherit;',
-              onClick: onToggle,
-            },
-            showEstimate ? HIDE_ESTIMATE_CONTROL : SHOW_ESTIMATE_CONTROL,
-          ),
-          showEstimate
+          EstimateControl({ showEstimate, onToggle }),
+          showEstimate && state.deliveredKg !== null
             ? h('div', { 'data-eligibility': 'estimate', style: 'margin-top:4px;' }, el5Estimate(formatKg(state.deliveredKg)))
             : null,
           // S20 Front E1 (\u00a79.23 E1-16a): the revealed estimate is the same mass the card's AMBER
           // caveat is about, so it keeps that caveat on an AMBER cell.
-          showEstimate && state.band === 'AMBER'
+          showEstimate && state.deliveredKg !== null && state.band === 'AMBER'
             ? h('div', { 'data-eligibility': 'amber-caveat', style: 'font-size:11px;color:#fbbf24;line-height:1.45;margin-top:6px;' }, AMBER_MASS_CAVEAT)
             : null,
         ),
@@ -841,15 +845,16 @@ function PorkchopDedicatedPage() {
   // An orbit or pairing failure withholds the headline; the mass waits behind E-9 (EL-5).
   const massWithheld = costCardState !== null && costCardState.statusLines.length > 0;
   const sampleReturnMode = selectedMode === 'sample-return';
-  // SS9.21: the total is withheld the way E1 withholds the mass, status line first.
-  const totalStatusLines = !sampleReturnMode
-    ? []
-    : notAValidTarget !== null ? [notAValidTarget] : costCardState?.statusLines ?? [];
-  const totalShown = !sampleReturnMode || (sampleReturn?.kind === 'selected' && totalStatusLines.length === 0);
-  // The card's E-9 control, where E1 offers it, reveals the withheld total with the mass.
-  const totalRevealed =
-    sampleReturnMode && sampleReturn?.kind === 'selected' && massWithheld && notAValidTarget === null &&
-    showEstimate && costCardState !== null && costCardState.band !== 'RED' && costCardState.deliveredKg !== null;
+  // SS9.26 item 2.1 (A1): in both modes the total is withheld the way E1 withholds the mass,
+  // status line first.
+  const totalStatusLines = notAValidTarget !== null ? [notAValidTarget] : costCardState?.statusLines ?? [];
+  // There is a total one-way, and in sample return once a return is selected.
+  const totalComputed = !sampleReturnMode || sampleReturn?.kind === 'selected';
+  const totalShown = totalComputed && totalStatusLines.length === 0;
+  // The card's E-9 control reveals the withheld total, with the mass where there is one; at RED
+  // it offers the total and never a mass. A body refused by name gets no control.
+  const totalOffered = totalComputed && massWithheld && notAValidTarget === null;
+  const totalRevealed = totalOffered && showEstimate;
   const turnOffFilter = () => handleHideUnsupportedChange(false);
   const returnReason = () => SampleReturnReason({ sample: sampleReturn, onTurnOffFilter: turnOffFilter });
   const pairedBurnsShown = sampleReturn?.kind === 'selected' ? sampleReturn.burns : null;
@@ -1199,11 +1204,19 @@ function PorkchopDedicatedPage() {
                       { style: 'font-size:12px;color:#cbd5e1;line-height:1.5;margin-top:6px;' },
                       `DLA ${costCardState.readout.dlaDeg === null ? '—' : costCardState.readout.dlaDeg.toFixed(1)}° exceeds ${costCardState.readout.siteName}'s direct-injection capability; a plane change of this class consumes most of the vehicle's payload (IXPE-class), so no delivered-mass number is honest at screening fidelity.`,
                     ),
+                    totalOffered
+                      ? h(
+                          'div',
+                          { style: 'font-size:12px;line-height:1.5;margin-top:6px;' },
+                          EstimateControl({ showEstimate, onToggle: () => setShowEstimate((current) => !current) }),
+                        )
+                      : null,
                   )
                 : massWithheld
                 ? WithheldMassHeadline({
                     state: costCardState,
                     bodyLabel: pageState.bodyLabel,
+                    totalOffered,
                     showEstimate,
                     onToggle: () => setShowEstimate((current) => !current),
                   })
@@ -1414,7 +1427,7 @@ function PorkchopDedicatedPage() {
                   h('span', { style: 'font-size:13px;color:#a5b4cf;text-transform:uppercase;letter-spacing:0.08em;' }, 'Total ΔV'),
                   h('span', { style: 'font-size:26px;font-weight:700;color:#fff;' }, totalShown ? `${stackState.breakdown.totalKmps.toFixed(3)} km/s` : DASH),
                 ),
-                sampleReturnMode
+                sampleReturnMode || totalStatusLines.length > 0
                   ? h(
                       'div',
                       { key: 'stack-total-notes', 'data-sample-return': 'total-notes', style: 'font-size:11px;color:#9fb0c8;line-height:1.5;margin:-4px 0 10px;' },
@@ -1426,8 +1439,9 @@ function PorkchopDedicatedPage() {
                       totalRevealed
                         ? h('div', { 'data-sample-return': 'withheld-total', style: 'margin-bottom:4px;' }, el5Estimate(`${stackState.breakdown.totalKmps.toFixed(3)} km/s`))
                         : null,
-                      notAValidTarget === null ? h('div', null, E7_NO_DURATION_NOTE) : null,
-                      returnBoundary === undefined
+                      // E-7 and E-6 are sample-return lines.
+                      sampleReturnMode && notAValidTarget === null ? h('div', null, E7_NO_DURATION_NOTE) : null,
+                      !sampleReturnMode || returnBoundary === undefined
                         ? null
                         : h('div', { style: 'margin-top:4px;' }, e6FilterNote(returnBoundary.encounterDateLabel, returnBoundary.encounterBody)),
                     )

@@ -283,6 +283,8 @@ function storage(initial = {}) {
 // curve; DLA 10 deg is GREEN at both sites.
 // The fake worker's DLA for every cell (degrees): 10 is GREEN at Cape Canaveral, 40 is AMBER.
 let workerDlaDeg = 10;
+// The departure C3 of every cell (km^2/s^2); 1 is inside every curve.
+let workerC3 = 1;
 // The solver status of every cell the fake worker returns; anything but 'ok' carries no branch.
 let workerStatus = 'ok';
 
@@ -322,7 +324,7 @@ function gridCells(gridParams, M) {
         tofDays: gridParams.tofMinDays + (gridParams.tofMaxDays - gridParams.tofMinDays) * tofFraction,
         status: workerStatus,
         M,
-        branches: workerStatus === 'ok' ? [{ branch: 'single', converged: true, c3: 1, vInfDep: 1, vInfArr: 2, dlaDeg: workerDlaDeg, x: 0 }] : [],
+        branches: workerStatus === 'ok' ? [{ branch: 'single', converged: true, c3: workerC3, vInfDep: 1, vInfArr: 2, dlaDeg: workerDlaDeg, x: 0 }] : [],
         selectedBranch: workerStatus === 'ok' ? 0 : null,
       });
     }
@@ -714,6 +716,32 @@ test('A3: at RED plus an eligibility failure the status line comes before the RE
       assert.equal(byData(document.app, 'status').length, 0);
     });
   } finally {
+    workerDlaDeg = 10;
+  }
+});
+
+// S20 close (SS9.26 item 2.1, A1): past the published curve there is no mass, but the total is
+// still computed, so a cell that fails E1 offers it behind E-9.
+test('A1: past the curve, a cell that fails E1 offers the total alone behind E-9', async () => {
+  workerC3 = 1_000;
+  workerDlaDeg = 40;
+  try {
+    await withPage('?body=asteroid-99942', async (document) => {
+      await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+      assert.equal(byData(document.app, 'estimate-control').length, 0, 'a passing cell offers nothing');
+      assert.ok(!document.app.textContent.includes('Estimate, not certified'));
+
+      await pin(document, LONG_TOF.x, LONG_TOF.y);
+      assert.ok(costCard(document).textContent.includes(EL1), costCard(document).textContent);
+      assert.equal(byData(document.app, 'estimate-control').length, 1);
+      await clickControl(document);
+      const page = document.app.textContent;
+      assert.equal(page.split('Estimate, not certified').length - 1, 1, 'the total only');
+      assert.match(page, /Estimate, not certified: \d+\.\d{3} km\/s\./);
+      assert.ok(!costCard(document).textContent.includes('Delivered mass excludes the launch-site payload penalty'), 'no mass, no AMBER caveat');
+    });
+  } finally {
+    workerC3 = 1;
     workerDlaDeg = 10;
   }
 });
