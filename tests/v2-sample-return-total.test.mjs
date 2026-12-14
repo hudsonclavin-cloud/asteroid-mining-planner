@@ -261,7 +261,7 @@ class FakeWorker {
     }
     if (message.type !== 'compute-grid') return;
     if (message.direction === 'outbound') {
-      const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
+      const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}:${harness.outboundDlaDeg}`;
       const cells = this.outboundCache.get(key) ?? outboundCells(message.gridParams, message.M, harness.outboundDlaDeg);
       this.outboundCache.set(key, cells);
       queueMicrotask(() => this.emit({ type: 'grid-result', direction: 'outbound', bodyId: message.bodyId, M: message.M, cells, compute_ms: 1 }));
@@ -948,5 +948,15 @@ test('an L0 body: the total\'s notes are EL-4 alone, with no return reason and n
     await sampleReturnAt('?body=2018%20LA', PIN_EARLY, handler);
     const refusal = byAttr(card(), 'data-eligibility', 'not-a-valid-target')[0].textContent;
     assert.equal(byAttr(stack(), 'data-sample-return', 'total-notes')[0].textContent, refusal);
+  }
+});
+
+// S20 close (SS9.26 item 2.6, E2B-03): a body refused by name shows no burn of a return.
+test('an L0 body: the stack\'s departure and entry-control rows show a dash', async () => {
+  for (const handler of [oneReturn({ vInfAsteroidDepartureKmps: 3.25 }), () => {}]) {
+    await sampleReturnAt('?body=2018%20LA', PIN_EARLY, handler);
+    assert.equal(row(stack(), labels().departure), DASH);
+    assert.equal(row(stack(), labels().entry), DASH);
+    assert.ok(row(stack(), 'Injection').endsWith(' km/s'), 'setup: the stack is shown');
   }
 });

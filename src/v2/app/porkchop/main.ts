@@ -1450,9 +1450,9 @@ function PorkchopDedicatedPage() {
                   sampleReturnMode
                     ? [
                         h('span', { key: 'stack-departure-label' }, E1_DEPARTURE_LABEL),
-                        h('span', { key: 'stack-departure-value' }, pairedBurnsShown === null ? [DASH, returnReason()] : `${stackState.breakdown.departureKmps.toFixed(3)} km/s`),
+                        h('span', { key: 'stack-departure-value' }, notAValidTarget !== null ? DASH : pairedBurnsShown === null ? [DASH, returnReason()] : `${stackState.breakdown.departureKmps.toFixed(3)} km/s`),
                         h('span', { key: 'stack-entry-label' }, E3_ENTRY_CONTROL_LABEL),
-                        h('span', { key: 'stack-entry-value' }, pairedBurnsShown === null ? DASH : `${stackState.breakdown.entryControlKmps.toFixed(3)} km/s`),
+                        h('span', { key: 'stack-entry-value' }, notAValidTarget !== null || pairedBurnsShown === null ? DASH : `${stackState.breakdown.entryControlKmps.toFixed(3)} km/s`),
                       ]
                     : null,
                   h('span', null, 'Stationkeeping'),

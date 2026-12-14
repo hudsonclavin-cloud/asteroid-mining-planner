@@ -141,7 +141,7 @@ function returnCell(pairedReturn, view = { hideUnsupported: true, onToggle: () =
 }
 
 test('headers: Return burn is the last of ten columns; the D-28 note is not in the header', () => {
-  const headers = m.compareTableHeaders('Falcon 9');
+  const headers = m.compareTableHeaders();
   assert.equal(headers.length, 10);
   const last = textOf(headers.at(-1));
   assert.ok(last.startsWith(copy.RETURN_BURN_HEADER), last);
@@ -237,16 +237,16 @@ test('the D-28 note appears once: below the table, never in the header or a row'
     returnCell(computed({ kind: 'no-supported', hiddenCount: 1, earthSpanRefusedCount: 0 })).row,
     returnCell({ kind: 'no-outbound-window' }).row,
   ];
-  const headersAndRows = textOf(m.compareTableHeaders('Falcon 9')) + rows.map(textOf).join('');
+  const headersAndRows = textOf(m.compareTableHeaders()) + rows.map(textOf).join('');
   assert.equal(headersAndRows.split(copy.RETURN_BURN_HEADER_NOTE).length - 1, 0);
-  const page = textOf(m.renderCompareTable(m.compareTableHeaders('Falcon 9'), rows, false));
+  const page = textOf(m.renderCompareTable(m.compareTableHeaders(), rows, false));
   assert.equal(page.split(copy.RETURN_BURN_HEADER_NOTE).length - 1, 1);
 });
 
 // SS9.20 items 5.1 and 5.2: the table scrolls inside its own container at narrow widths, and
 // the note follows that container, so it wraps to the page instead of scrolling with the table.
 test('the table sits in its own sideways-scrolling container, with D-28 after it', () => {
-  const [container, note, ...rest] = m.renderCompareTable(m.compareTableHeaders('Falcon 9'), [], false);
+  const [container, note, ...rest] = m.renderCompareTable(m.compareTableHeaders(), [], false);
   assert.equal(rest.length, 0);
   assert.equal(container.type, 'div');
   assert.match(container.props.style, /(^|;)overflow-x:auto(;|$)/);
