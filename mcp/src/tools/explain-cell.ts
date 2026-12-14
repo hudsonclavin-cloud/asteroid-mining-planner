@@ -4,7 +4,10 @@ import { z } from 'zod';
 import type { Slice9NeaBody } from '../../../src/v2/boundary/slice9-nea-catalog.js';
 import { dlaDegFromVInf } from '../../../src/v2/core/lambert/dla.js';
 import { type CanonicalState } from '../../../src/v2/core/types.js';
-import { EL10_SITE_OUTSIDE_BAND_ASSUMPTION } from '../../../src/v2/porkchop/eligibility-copy.js';
+import {
+  C8_RED_LAUNCH_GEOMETRY_ASSUMPTION,
+  EL10_SITE_OUTSIDE_BAND_ASSUMPTION
+} from '../../../src/v2/porkchop/eligibility-copy.js';
 import { NON_FINITE_C3, payloadAtC3 } from '../../../src/v2/porkchop/launch-vehicles.js';
 import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
 import {
@@ -373,6 +376,10 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
   }
   if (redLaunchGeometry && vehicle) {
     assumptions.unshift(EL10_SITE_OUTSIDE_BAND_ASSUMPTION);
+  }
+  // \u00a79.26 item 2.2: C8 says why the cell is not feasible, with or without a vehicle.
+  if (redLaunchGeometry) {
+    assumptions.unshift(C8_RED_LAUNCH_GEOMETRY_ASSUMPTION);
   }
   const cellIdentity = {
     bodyId: body.bodyId,
