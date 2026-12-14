@@ -844,3 +844,36 @@ Audit: `S20_FRONT_E1_AUDIT_2026-12-11` (fresh Opus session) of `s20-front-e1` (`
    - MG-2 `Margin here is {c}% of rendezvous, departure and entry-control ΔV; the ΔV stack below applies {s}% to the full stack.`
    - MG-3 `Margin here is {s}% of the full stack; the cost card applies {c}% to rendezvous, departure and entry-control ΔV only.`
 4. **E2 runs again as its own run** (`S20_FRONT_E2_RUN_2026-12-12`): the build with this rule and this wording, then a fresh-session audit, at most two audit-fix cycles, as §9.24 item 1. Nova reviews the bundle before anything is pushed.
+
+### §9.26 Front E merged; close rulings and copy — Nova's proposals (sheet `S20_CLOSE_RULINGS_2026-12-13`), "all as recommended" by Hudson 2026-12-13; copy approved with this commit
+1. **Front E merged.** PR #44, `6acd86b` (E1 and E2; branch head `d040d10`). The E2 run ended PASS-WITH-NOTES after two audit cycles. Nova's review before the push: bundle hash matched; 23 files, all in scope, none deleted; every changed assertion met §9.25 item 2; Linux `npm run verify` on the branch merged with main 145/145 files, 651 tests, 0 failed; audit 1's advisor-informed mutants re-planted by Nova, M22 (symmetric return) killed by 9 tests and M21 (total ignores the filter) by 4.
+2. **Behaviour rulings:**
+   1. A1 (E2A-04): in both one-way and sample-return modes, a cell that fails E1 shows Total ΔV "—" with its status lines, and the estimate total behind E-9. This holds at RED too: at RED the card offers E-9 for the total, and never a mass. The revealed total is EL-5 with the total (item 3.3).
+   2. A2 (E1F-01, E1F-07): when a `siteId` is given, `dla_feasibility` is `feasible:false` at RED, with the site verdict still among its values. `explain_cell` at RED adds C8 as an assumption. One test pins all four cell tools at the same RED cell.
+   3. A3 (E1F-04, E1F-11): at a cell that is both RED and ineligible, the eligibility reason leads, as the MCP's `reason` and as the planner card's first line (the status lines before the RED headline). T22 gains the assertion that kills mutant Q11.
+   4. A4 (E1F2-02): an unsolved cell in `explain_cell` returns `stages` under `diagnostics`.
+   5. A5 (E1F-08): `launchCurve` is `"n/a"` when the solver failed.
+   6. A6: E2B-03 (an L0 body's stack departure and entry-control rows show "—"), E2B-04 (the DLA in the test worker's cache key), E2B-01/E2A-20 (the unused argument dropped), E2A-19 (STATUS.md refreshed at close).
+3. **Placement and scope rulings:**
+   1. B1 (E2A-09): the estimate offer stays on the card only.
+   2. B2 (E2A-18): RL-2 covers the card badge only; the pinned readout keeps `Direct` / `Raised inclination` / `Dogleg req.`.
+   3. B3 (E2A-05): EL-5 is approved for a ΔV total as well as a mass.
+4. **Copy approved** (verbatim; "rest unchanged" keeps the remainder of the sentence):
+   - C1 planner, no converged branch: `Pinned cell has no converged branch, so the modeled delivered mass is unavailable.`
+   - C2 Compare legend: `delivered mass (higher is better)` becomes `reference mass at fixed ΔV (higher is better)`
+   - C3 Compare insufficient-data title: `no delivered mass` becomes `no reference mass`
+   - C4 Compare column explainer opening: `Delivered mass — interpolated from…` becomes `Reference mass at fixed ΔV — interpolated from…` (rest unchanged)
+   - C5 Compare dominance note: `and delivered mass (higher)` becomes `and reference mass at fixed ΔV (higher)`
+   - C6 About link: `Modeled delivered mass — founding document`
+   - C7 planner, sample-return mode only (one-way keeps its sentence): `In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns (no dry-mass modeling).`
+   - C8 MCP `explain_cell` assumption at RED: `The selected site's launch geometry is outside its direct-injection band (RED), so this cell is not feasible at screening fidelity.`
+   - C9 MCP README, L2 unmeasured: `For an L2 body whose screening error is unmeasured, every answer that returns a value carries tierDisclosure, the sentence the planner shows beside the mass; a refusal (such as a C3 beyond the curve) carries none.`
+   - C10 MCP README (EL-11 as amended): `…and the tools that compute a delivered mass returned it outside diagnostics.`
+   - C11 the agent-visible strings the E1 fix added (MCP README lines 29–31, 35, 39–41 at `6acd86b`, tool descriptions, `selection_rule`, one assumption): approved as written, with C9, C10 and C12 applied.
+   - C12 MCP README, the RED bullet, rewritten to carry A2 and A3: `A cell whose selected site is outside the direct-injection band (the planner's RED) is feasible: false in estimate_mission_cost, explain_cell and, when a siteId is given, dla_feasibility, with reason "Not feasible at screening fidelity" and any mass under diagnostics; eligible stays true, because launch geometry is not a fifth eligibility part. When the cell is also ineligible, the failing eligibility part's sentence is the reason. dla_feasibility still reports the site verdict among its values.` (code spans as the README writes them)
+5. **Corrections to the record:**
+   1. Nova miss: §9.25 item 1 and the E2 build dispatch (step 4) name the Slice 11 amendment "E-R6"; it is E-R7 (§9.21 item 2; charter). AMD-10 (`d4ec073`) cites it correctly.
+   2. The E2 fix run's mutants ran inside Hudson's deletion window (2026-12-12, 23:05–23:28) and do not count. Audit 2's K1, K2 and K5–K9 re-planted all seven at `d040d10` and all were killed; they are accepted as the re-run.
+   3. Auditor advisor calls in the E1 fix cycle-2 audit and E2 audit 1 broke their dispatches; each was disclosed, and Nova re-checked every item they informed (item 1).
+   4. The carry list (`tools/slice21-research/S21_CARRIED_FROM_S20.md`, item 18) still describes 878 remaining mutants at "about 28 h". Run mutants-1210 (PR #40) has since run 727 of them, so 151 remain. Item 18 now reads: `The remaining 151 mutants of the night run's 1,044 (mutants-1210, PR #40, ran 727 of 878), as a background run`.
+6. **The close run** (`S20_CLOSE_RUN_2026-12-13`): one build of items 2 and 4 plus the carry-list fix, a fresh-session audit, at most two audit-fix cycles, then the site rebuild and STATUS refresh from the final committed tree. A worker deletes its own throwaway clones under `%TEMP%` before reporting. Nova reviews the bundle before anything is pushed; Slice 20's close record follows the live bundle-hash check and the Clome cold read.
