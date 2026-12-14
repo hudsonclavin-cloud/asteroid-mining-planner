@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-12-01 from command output on branch `s20-docs-followup`; `origin/main` was `50272cc` (PR #26, Front B audit fixes; re-audit PASS-WITH-NOTES). This branch commits the Slice 20–30 roadmap and text corrections; Front B deploys with Fronts C and D. This STATUS commit is the last commit on its branch.**
+> **Refreshed 2026-12-14 from command output on branch `s20-close`; `origin/main` was `403190a` (PR #45). This branch carries the Slice 20 close fixes and the site rebuild for the close. This STATUS commit is the last commit on its branch.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -18,29 +18,27 @@
 
 ## Git State
 
-The following is the command transcript used to rebuild this section (run in the `s20-a-cache` worktree before the
-STATUS commit; `tools/slice20-research/a-cache/write-status.mjs` (dispatch S20_CHAIN) reads every value below from git
-or the tree, except the three test counts, which come from the runs named):
+The following are the commands used to rebuild this section (run in the `aster-s20-close` worktree, branch
+`s20-close`, before the STATUS commit):
 
 ```text
 git rev-parse --short origin/main
-git log --merges --reverse --format=%h 0d31cda..origin/main
-git log --reverse --format='%h %s' da27cb5..s20-mcp-fix
-git log --merges --format='%h %P' da27cb5..HEAD
-git log --first-parent --reverse --format=%h da27cb5..HEAD
+git ls-remote origin refs/heads/main
+git log --reverse --format='%h %s' origin/main..s20-close
+git log --first-parent --reverse --format='%h %s | %b' 50272cc..origin/main
 docs/v2/*/index.html entry-bundle names; docs/lambert-screen-cache.json bytes, gzip (Node zlib, default level), schemaVersion
-npm run verify ; npm --prefix mcp test
+npm run verify
 ```
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `50272cc` | `50272cc Merge pull request #26 from hudsonclavin-cloud/s20-front-b-fix` |
-| This record | branch `s20-docs-followup` | From `50272cc`: roadmap and supersession banner, pre-research pack addenda, stale-statement corrections, re-audit report, INVARIANTS and SLICE_20 §9.10 hand-committed by Hudson, this STATUS commit last |
+| origin/main before this record | `403190a` | `403190a Merge pull request #45 from hudsonclavin-cloud/s20-9-26-close` |
+| This record | branch `s20-close` | From `403190a`: Slice 20 close fixes `515a2a1`, `0d618b9`, `f07f7d0`, `8b229f4`, `ce0017a`, `efe6736`; site rebuild `11a475b`; this STATUS commit last |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
-**Merged since the prior record (`origin/main` was `0d31cda`), oldest first:** `75606da` PR #13 long-run research · `f6ba35d` PR #14 long-run 2 · `f066cc1` PR #15 Front A text sweep · `34716d0` PR #1 K2 momentum bank · `35e63d6` PR #16 mcp-config · `ebc045a` Front A tail (B1, B3, B4, B6, B7) · `c1d88a7` PR #17 NHATS research · `d05fac2` PR #18 MCP scope · `da27cb5` Slice 20 §9 rulings · `cf94d88` PR #19 s20-a-cache (MCP fix, CI mcp job, DEC-20-15 cache; contains `87631ae`, `b3b0f0e`, `69eea08`, `75867c0`) · `b25a37b` PR #20 s20-close-a (SLICE_20 §9.7, STATUS refresh) · `69ccc06` PR #21 overnight research runs 1 and 2 (research only; merged without a STATUS commit) · `4f97cac` PR #22 s20-b0 Front B entry gate (research only; merged without a STATUS commit) · `0e54367` PR #23 s20-rulings-b (SLICE_20 §9.8 rulings) · `d0f1fc8` PR #24 s20-front-b (Front B; merged before its audit, nothing deployed) · `bc65f08` PR #25 s20-burn (chores, survivor tests, pre-research packs) · `50272cc` PR #26 s20-front-b-fix (audit fixes, kernel oracle, §9.9; re-audit PASS-WITH-NOTES).
-**Open work not on main:** branch `s20-docs-followup` (roadmap and text corrections). Next: the Front C/D charter (supported-windows filter; return panel and `VInfValue`), then Fronts E–F.
-**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles live since `cf94d88` (checked 2026-11-19): `aboutV2-DL_Fcx9X.js`, `compareV2-Cdr7Y37T.js`, `porkchopV2-CU68GLWB.js`, `solarSystemV2-DMCzKWJd.js`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages): 1,167,454 bytes.
+**Merged since the prior record (`origin/main` was `50272cc`), oldest first:** `1c51e93` PR #27 S20 docs followup · `08c153b` PR #28 S20 front cd · `4a1853c` PR #29 build(docs): rebuild for Front C (PR #28, 08c153b) · `addbe45` PR #30 docs(slice20): S9.12 Front C close record (additive-only) · `da62f8a` PR #31 S20 front c tail · `65aef1b` PR #32 S20 front d · `a23accc` PR #33 S20 front f · `1bfb127` PR #34 S20 tests survivors · `c5bdb74` PR #35 S20 front e · `6dfe48a` PR #37 Research/s20 burn 1205 · `47ba67d` PR #36 Research/s20 night 1209 · `1ab8a4f` PR #38 Research/s21 night 1210 · `0a210c7` PR #39 docs(s20): 9.22 Front F closed, Front E split, E1 rulings and copy (H… · `5caeed5` PR #40 Research/s21 mutants 1210 · `f380907` PR #41 docs(s20): 9.23 Front E1 audit rulings and fix copy (Hudson 2026-12-11) · `249db30` PR #42 docs(s20): 9.24 finish Front E in one run; relabel copy (Hudson 2026-… · `4972c6a` PR #43 docs(s20): 9.25 E2 assertion rule and margin wording (Hudson 2026-12-12) · `6acd86b` PR #44 S20 front e2 · `403190a` PR #45 docs(s20): 9.26 Front E merged; close rulings and copy (Hudson 2026-1….
+**Open work not on main:** branch `s20-close` (Slice 20 close fixes and site rebuild). Next: Hudson's merge, the live bundle-hash check, the Clome cold read, MCP 0.2.0 publish, the Slice 20 close record, then the Slice 21 charter.
+**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `11a475b` (built from `efe6736`; not yet checked on the live site): `aboutV2-Swr7uxSO.js`, `compareV2-BGmDtUEP.js`, `porkchopV2-VZYIlAez.js`, `solarSystemV2-D0tNn_R2.js`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
 Solar-system ephemeris window 2026-11-01..2027-03-31 TDB; refresh due before 2027-03-31 (S20_00)
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
 **Baseline verification (2026-11-27, `s20-front-b` at `f3bf9b0` with the W7/W8 pack unstaged, Windows, Node v26.7.0):** `npm run verify` passed 115/115 files and 384 tests, with 0 failures and 0 load-timeouts. MCP tests 29/29 and eval 10/10 remain green against the schemaVersion 2 cache. CI (Linux, Node 24) is the reference count; the Windows-vs-Linux per-file comparison is in `tools/slice20-research/a-cache/REPORT.md`.
