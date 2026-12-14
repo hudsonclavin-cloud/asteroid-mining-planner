@@ -94,7 +94,7 @@ export const EL10_SITE_OUTSIDE_BAND_ASSUMPTION =
 
 // Front E close copy (\u00a79.26 item 4), approved by Hudson.
 
-/** C8: explain_cell's assumption for a cell whose selected site is outside its direct-injection band. */
+/** C8: explain_cell's and dla_feasibility's assumption for a cell whose selected site is outside its direct-injection band. */
 export const C8_RED_LAUNCH_GEOMETRY_ASSUMPTION =
   'The selected site\'s launch geometry is outside its direct-injection band (RED), so this cell is not feasible at screening fidelity.';
 

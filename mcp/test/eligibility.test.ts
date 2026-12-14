@@ -541,6 +541,26 @@ test('A3: at a cell both RED and ineligible, every site tool reports the eligibi
   assert.equal(sites[0]?.verdict, 'RED', 'setup: the cell is RED at the Cape');
 });
 
+// SS9.27 item 2.5: dla_feasibility carries C8 at RED, as explain_cell does.
+test('L3: dla_feasibility carries C8 once at a RED site, eligible or not, and nowhere else', async () => {
+  const count = (envelope: { assumptions?: readonly string[] }) => (envelope.assumptions ?? []).filter((entry) => entry === C8).length;
+  const red = await runDlaFeasibility({ ...RED_CELL, siteId: 'cape-canaveral' });
+  assert.equal(count(red), 1, JSON.stringify(red.assumptions));
+  assert.equal(red.assumptions?.[0], C8, 'C8 leads, as in explain_cell');
+  // RED and ineligible (the A3 cell).
+  const ineligible = await runDlaFeasibility({ designation: '99942', departureDate: '2027-04-07', tofDays: 903.4868421052632, M: 2, siteId: 'cape-canaveral' });
+  assert.equal((ineligible.value as Verdict).eligible, false, 'setup');
+  assert.equal(count(ineligible), 1, JSON.stringify(ineligible.assumptions));
+  // No siteId, a GREEN site, and an unsolved cell carry none.
+  for (const envelope of [
+    await runDlaFeasibility({ ...RED_CELL }),
+    await runDlaFeasibility({ ...RED_CELL, siteId: 'vandenberg-sfb' }),
+    await runDlaFeasibility({ ...THROUGH_SUN_CELL, siteId: 'cape-canaveral' }),
+  ]) {
+    assert.equal(count(envelope), 0, JSON.stringify(envelope.assumptions));
+  }
+});
+
 // SS9.27 item 3, T1 and T2: the two ruled sentences on the registered description and the README.
 test('T1 and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"', () => {
   let description = '';

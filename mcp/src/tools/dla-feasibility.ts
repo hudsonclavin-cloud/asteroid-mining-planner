@@ -22,6 +22,7 @@ import {
   withinEarthSpan
 } from './compute-shared.js';
 import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
+import { C8_RED_LAUNCH_GEOMETRY_ASSUMPTION } from '../../../src/v2/porkchop/eligibility-copy.js';
 import {
   eligibilityFields,
   INELIGIBLE_ASSUMPTION,
@@ -208,6 +209,8 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
         },
     provenance: [...baseComputeProvenance(), supportDataProvenance()],
     assumptions: [
+      // SS9.27 item 2.5: C8 leads at RED, eligible or not, as in explain_cell.
+      ...(redLaunchGeometry ? [C8_RED_LAUNCH_GEOMETRY_ASSUMPTION] : []),
       ...(eligibility.eligible ? [] : [INELIGIBLE_ASSUMPTION]),
       'DLA is computed from departure v-infinity components in the ICRF/equatorial frame.',
       args.siteId ? `Only siteId=${args.siteId} was evaluated.` : 'All committed launch-site screening bands were evaluated.',
