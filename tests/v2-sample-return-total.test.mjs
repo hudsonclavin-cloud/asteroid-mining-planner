@@ -965,6 +965,19 @@ test('an L0 body: the stack\'s departure and entry-control rows show a dash', as
   }
 });
 
+// SS9.27 item 2.6: nor does the stack's Assumptions sentence name one.
+test('an L0 body: the stack\'s Assumptions sentence names no paired-return departure', async () => {
+  // With a return selected, which the sentence would otherwise name, and while one is computing.
+  for (const handler of [oneReturn({ vInfAsteroidDepartureKmps: 3.25 }), () => {}]) {
+    await sampleReturnAt('?body=2018%20LA', PIN_EARLY, handler);
+    // The sentence alone: the departure row's own label also reads "paired return".
+    const sentence = stack().textContent.match(/Assumptions: .*?% margin\./)?.[0];
+    assert.ok(sentence, stack().textContent);
+    assert.ok(sentence.includes('rendezvous = arrival v∞; stationkeeping '), sentence);
+    assert.doesNotMatch(sentence, /departure = |paired return/);
+  }
+});
+
 // ------------------------------------------------ S20 close (SS9.26 item 2.1, A1): the total follows E1 in both modes
 
 /** One-way, worked from first principles at the synthetic outbound cell, as byHand is. */
