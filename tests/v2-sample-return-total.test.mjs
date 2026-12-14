@@ -561,6 +561,8 @@ function headingParent(startsWith) {
 }
 
 const card = () => headingParent('Modeled delivered mass');
+// SS9.27 item 3, T10: the card's bold mass row in sample return; one-way keeps "Delivered mass".
+const SR_MASS_ROW = 'Mass at Earth entry';
 const stack = () => headingParent('\u0394V stack \u2014 ');
 
 /** The text of the cell after the label cell, or undefined when there is no such row. */
@@ -647,7 +649,7 @@ function assertRefused(reason) {
   const l = labels();
   const values = {
     'card departure': row(card(), l.departure),
-    'card mass': row(card(), 'Delivered mass'),
+    'card mass': row(card(), SR_MASS_ROW),
     'stack departure': row(stack(), l.departure),
     total: row(stack(), 'Total \u0394V') + byAttr(stack(), 'data-sample-return', 'total-notes')[0].textContent,
   };
@@ -685,12 +687,14 @@ test('a supported total, checked by hand against its lines: paired departure, en
   assert.equal(row(card(), l.departure), hand.cardDeparture);
   assert.equal(row(card(), l.entry), hand.cardEntry);
   assert.equal(row(card(), 'Margin (5% of deterministic maneuver \u0394V; stationkeeping not margined)'), hand.cardMargin);
-  assert.equal(row(card(), 'Delivered mass'), hand.mass);
-  assert.ok(card().textContent.includes(`${hand.mass}delivered to `), card().textContent);
+  assert.equal(row(card(), SR_MASS_ROW), hand.mass);
+  assert.ok(card().textContent.includes(`${hand.mass}at Earth entry, after the round trip to 99942 `), card().textContent);
+  assert.ok(!card().textContent.includes('delivered to'), card().textContent);
+  assert.equal(row(card(), 'Delivered mass'), undefined);
 
   // MG-2 and MG-3 with MG-1 as the base.
   assert.ok(card().textContent.includes('Margin here is 5% of rendezvous, departure and entry-control \u0394V; the \u0394V stack below applies 10% to the full stack.'));
-  assert.ok(stack().textContent.includes('Margin here is 10% of the full stack; the cost card applies 5% to rendezvous, departure and entry-control \u0394V only.'));
+  assert.ok(stack().textContent.includes('Margin here is 10% of the full stack; the Modeled delivered mass card applies 5% to rendezvous, departure and entry-control \u0394V only.'));
   // E-2 names this return, E-6 the boundary, E-7 the choice; the retired text is gone.
   const dep = modules.formatJd.formatJdTdb(J2000 + harness.returnResults[0].cells[0].asteroidDepartureTdbSeconds / DAY);
   assert.ok(stack().textContent.includes(modules.sampleCopy.e2DepartureAssumption(dep, '0')), stack().textContent);
@@ -708,7 +712,7 @@ test('entry speed within the profile: the entry-control line is 0 and adds nothi
   assert.equal(row(stack(), labels().entry), '0.000 km/s');
   assert.equal(row(card(), labels().entry), '0 m/s');
   assert.equal(row(stack(), 'Total \u0394V'), hand.total);
-  assert.equal(row(card(), 'Delivered mass'), hand.mass);
+  assert.equal(row(card(), SR_MASS_ROW), hand.mass);
 });
 
 test('the total pays the return the Return leg panel shows (99942, real kernel)', async () => {
@@ -721,7 +725,7 @@ test('the total pays the return the Return leg panel shows (99942, real kernel)'
   assert.equal(row(stack(), labels().departure), hand.stackDeparture);
   assert.equal(row(stack(), labels().entry), hand.stackEntry);
   assert.equal(row(stack(), 'Total \u0394V'), hand.total);
-  assert.equal(row(card(), 'Delivered mass'), hand.mass);
+  assert.equal(row(card(), SR_MASS_ROW), hand.mass);
   assert.ok(panelText().includes(modules.copy.asteroidDepartureVInfText(vInfAsteroidDepartureKmps.toFixed(3))), panelText());
   // E2A-01: E-2 names this return's date and revolution count. The planner selects M=1 here.
   assert.equal(derivation.branch.M, 1, 'setup: a non-zero M, so a fixed 0 would be wrong');
@@ -737,13 +741,13 @@ test('the total follows the supported-windows filter, on and off, without recomp
   assert.notEqual(supported.total, unfiltered.total, 'setup: the filter must change the total');
   assert.equal(row(stack(), 'Total \u0394V'), supported.total);
   assert.equal(row(stack(), labels().departure), supported.stackDeparture);
-  assert.equal(row(card(), 'Delivered mass'), supported.mass);
+  assert.equal(row(card(), SR_MASS_ROW), supported.mass);
 
   await click(panelButton('show it'));
   assert.equal(row(stack(), 'Total \u0394V'), unfiltered.total);
   assert.equal(row(stack(), labels().departure), unfiltered.stackDeparture);
   // Filter off: the cell is still the supported outbound one, so nothing is withheld.
-  assert.equal(row(card(), 'Delivered mass'), unfiltered.mass);
+  assert.equal(row(card(), SR_MASS_ROW), unfiltered.mass);
   assert.ok(stack().textContent.includes(modules.sampleCopy.e6FilterNote('2028-09-12', 'Earth')));
 
   await click(panelButton('hide it'));
@@ -784,7 +788,7 @@ test('no-supported: dashes and D-29 everywhere, the estimate only behind E-9, an
   assert.equal(location.search, urlBefore);
   assert.equal(historyUrls.length, urlWrites);
   assert.equal(stack().textContent, stackBefore);
-  assert.equal(row(card(), 'Delivered mass').startsWith(DASH), true);
+  assert.equal(row(card(), SR_MASS_ROW).startsWith(DASH), true);
 
   await click(estimateControls()[0]);
   assert.doesNotMatch(document.app.textContent, /Estimate, not certified/);
@@ -792,7 +796,7 @@ test('no-supported: dashes and D-29 everywhere, the estimate only behind E-9, an
   // D-29's control is the page's filter: the return is then selected and totalled.
   await click(byAttr(stack(), 'data-sample-return', 'turn-off-filter')[0]);
   assert.equal(row(stack(), 'Total \u0394V'), hand.total);
-  assert.equal(row(card(), 'Delivered mass'), hand.mass);
+  assert.equal(row(card(), SR_MASS_ROW), hand.mass);
   assert.equal(estimateControls().length, 0);
 });
 
@@ -806,7 +810,7 @@ test('no-supported on a RED cell: E-8 gives the estimate total and never a mass'
   assert.ok(card().textContent.includes(modules.sampleCopy.e8TotalEstimate(hand.total, '2028-09-12', 'Earth')), card().textContent);
   assert.doesNotMatch(document.app.textContent, /on the same return/);
   assert.ok(!card().textContent.includes(hand.mass), card().textContent);
-  assert.equal(row(card(), 'Delivered mass').startsWith(DASH), true);
+  assert.equal(row(card(), SR_MASS_ROW).startsWith(DASH), true);
 });
 
 test('no-supported on an AMBER cell: the revealed E-8 mass keeps the AMBER caveat after it', async () => {
@@ -902,7 +906,7 @@ test('an ineligible outbound cell with a selected return: status line first, tot
   assert.equal(row(stack(), 'Total \u0394V'), DASH);
   assert.equal(row(stack(), 'Subtotal'), DASH);
   assert.equal(row(stack(), 'Margin (10% of full \u0394V stack)'), DASH);
-  assert.equal(row(card(), 'Delivered mass'), DASH);
+  assert.equal(row(card(), SR_MASS_ROW), DASH);
   assert.ok(!document.app.textContent.includes(hand.total), 'the withheld total is on screen');
   assert.ok(!card().textContent.includes(hand.mass), card().textContent);
   assert.equal(estimateControls().length, 1);
@@ -1023,7 +1027,7 @@ test('A1: one-way at a cell that fails E1, not RED: total hidden under its statu
 });
 
 /** At RED plus an E1 failure: one control, the reveal is the total, and no mass appears. */
-async function assertRedOffersTotalOnly(total, mass) {
+async function assertRedOffersTotalOnly(total, mass, massRow) {
   assert.equal(row(card(), 'Dogleg penalty'), 'exceeds site capability', 'setup: a RED cell');
   assert.match(statusLines(), /^Outside the supported orbit model: /);
   assertTotalWithheld(total);
@@ -1038,7 +1042,7 @@ async function assertRedOffersTotalOnly(total, mass) {
   assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${total}.`]);
   assert.equal(estimateCount(), 1, 'the total is the only estimate');
   assert.ok(!document.app.textContent.includes(mass), 'a mass is on screen at RED');
-  assert.equal(row(card(), 'Delivered mass'), DASH);
+  assert.equal(row(card(), massRow), DASH);
   assert.equal(row(stack(), 'Total \u0394V'), DASH);
 }
 
@@ -1046,7 +1050,7 @@ test('A1: one-way at RED plus an E1 failure: E-9 offers the total and never a ma
   await mount('?body=99942', null, 75);
   await pin(PIN_LATE);
   const hand = byHandOneWay();
-  await assertRedOffersTotalOnly(hand.total, hand.mass);
+  await assertRedOffersTotalOnly(hand.total, hand.mass, 'Delivered mass');
 });
 
 test('A1: sample return at RED plus an E1 failure: the same', async () => {
@@ -1054,7 +1058,7 @@ test('A1: sample return at RED plus an E1 failure: the same', async () => {
   const derivation = kernelDerivation(false);
   assert.equal(derivation.selection.kind, 'selected');
   const hand = byHand(derivation.branch.vInfAsteroidDepartureKmps, derivation.branch.vInfEKmps);
-  await assertRedOffersTotalOnly(hand.total, hand.mass);
+  await assertRedOffersTotalOnly(hand.total, hand.mass, SR_MASS_ROW);
 });
 
 test('A1: sample return at RED plus an E1 failure with no supported return has one control, not two', async () => {

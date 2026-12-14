@@ -3,10 +3,11 @@
 // against docs/tier-sizing-per-body.json is checked in support-data.test.ts.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { validateLeafRefs } from '../src/envelope/index.js';
-import { runDlaFeasibility } from '../src/tools/dla-feasibility.js';
+import { registerDlaFeasibilityTool, runDlaFeasibility } from '../src/tools/dla-feasibility.js';
 import { runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
 import { runExplainCell } from '../src/tools/explain-cell.js';
 import { porkchopScanInputSchema, runPorkchopScan } from '../src/tools/porkchop-scan.js';
@@ -538,4 +539,19 @@ test('A3: at a cell both RED and ineligible, every site tool reports the eligibi
   }
   const sites = ((await runDlaFeasibility(cell)).value as { diagnostics: { sites: Array<{ verdict: string }> } }).diagnostics.sites;
   assert.equal(sites[0]?.verdict, 'RED', 'setup: the cell is RED at the Cape');
+});
+
+// SS9.27 item 3, T1 and T2: the two ruled sentences on the registered description and the README.
+test('T1 and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"', () => {
+  let description = '';
+  registerDlaFeasibilityTool({
+    registerTool: (_name: string, config: { description: string }) => { description = config.description; }
+  } as unknown as Parameters<typeof registerDlaFeasibilityTool>[0]);
+  const T1 = 'With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity"; the site verdict stays among the values.';
+  assert.ok(description.includes(` ${T1} `), description);
+
+  // dist/mcp/test -> mcp/
+  const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8');
+  const parts = readme.split(/\r?\n/).find((line) => line.includes('It has four parts'));
+  assert.ok(parts?.includes('`eligible` is true only when no part fails. When the solver fails, `launchCurve` is `"n/a"`: there is no C3 to check.'), parts);
 });

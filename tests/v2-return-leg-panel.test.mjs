@@ -1049,7 +1049,11 @@ test('export: clicking D-17 downloads the JSON D1\'s builder makes for the same 
   await pin(PIN_EARLY);
   const { m0, m1, selection } = kernelDerivation(true);
   downloads.length = 0;
-  panelButton(modules.copy.RETURN_LEG_DOWNLOAD).dispatchEvent({ type: 'click' });
+  // SS9.27 item 3, T3: the control says what the file is and who it is for.
+  const control = panelButton(modules.copy.RETURN_LEG_DOWNLOAD);
+  assert.equal(control.textContent, 'Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)');
+  assert.ok(!document.app.textContent.includes('Download this return grid (JSON)'));
+  control.dispatchEvent({ type: 'click' });
   await flushEffects(5);
   const blobEntry = downloads.find((entry) => entry.blob);
   const anchor = downloads.find((entry) => entry.filename);

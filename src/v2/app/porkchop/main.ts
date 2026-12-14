@@ -345,6 +345,14 @@ function EstimateControl({ showEstimate, onToggle }: { readonly showEstimate: bo
 }
 
 /**
+ * The line under the card's headline. In sample return the headline is the mass left at Earth
+ * entry, not a mass delivered to the body (\u00a79.27 item 2.9, T9).
+ */
+function cardHeadlineSubline(mode: MissionMode, bodyLabel: string): string {
+  return mode === 'sample-return' ? `at Earth entry, after the round trip to ${bodyLabel}` : `delivered to ${bodyLabel}`;
+}
+
+/**
  * S20 Front E1 (\u00a79.22 items 6.3 and 6.4): an unsupported orbit or an unverified pairing gets no
  * headline mass. The status line says why; the computed mass waits behind the E-9 control,
  * labelled EL-5. The control is also offered with no computed mass (beyond the curve, invalid
@@ -352,13 +360,13 @@ function EstimateControl({ showEstimate, onToggle }: { readonly showEstimate: bo
  */
 function WithheldMassHeadline({
   state,
-  bodyLabel,
+  subline,
   totalOffered,
   showEstimate,
   onToggle,
 }: {
   readonly state: CostCardState;
-  readonly bodyLabel: string;
+  readonly subline: string;
   /** True when the stack holds a total that this control reveals. */
   readonly totalOffered: boolean;
   readonly showEstimate: boolean;
@@ -371,7 +379,7 @@ function WithheldMassHeadline({
     h(
       'div',
       { style: 'display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin-top:4px;' },
-      `delivered to ${bodyLabel}`,
+      subline,
       state.band === null
         ? null
         : geometryBadge(state.band, `${state.band} \u00B7 launch geometry`),
@@ -1215,7 +1223,7 @@ function PorkchopDedicatedPage() {
                 : massWithheld
                 ? WithheldMassHeadline({
                     state: costCardState,
-                    bodyLabel: pageState.bodyLabel,
+                    subline: cardHeadlineSubline(selectedMode, pageState.bodyLabel),
                     totalOffered,
                     showEstimate,
                     onToggle: () => setShowEstimate((current) => !current),
@@ -1243,7 +1251,7 @@ function PorkchopDedicatedPage() {
                     h(
                       'div',
                       { style: 'display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin-top:4px;' },
-                      costCardState.invalidInput ? 'invalid cell data' : `delivered to ${pageState.bodyLabel}`,
+                      costCardState.invalidInput ? 'invalid cell data' : cardHeadlineSubline(selectedMode, pageState.bodyLabel),
                       costCardState.band === null
                         ? null
                         : // 2026-11-04 live review fix 1.2: the badge is the DLA launch-geometry
@@ -1299,7 +1307,7 @@ function PorkchopDedicatedPage() {
                   null,
                   isNearZeroC3Degenerate(costCardState.c3) && hideNearZeroC3
                     ? nearZeroC3HiddenNotice(1)
-                    : `C3 used for payload lookup: ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: PORKCHOP_C3_GRID_DESCRIPTOR, refusal: 'not computed', includeGrid: false })} (pinned cell, shown to 3 significant figures)`,
+                    : `Launch-vehicle payload at C3 ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: PORKCHOP_C3_GRID_DESCRIPTOR, refusal: 'not computed', includeGrid: false })} (pinned cell, shown to 3 significant figures)`,
                   NearZeroC3Badge({ flagged: isNearZeroC3Degenerate(costCardState.c3) && !hideNearZeroC3 }),
                 ),
                 h(
@@ -1352,7 +1360,7 @@ function PorkchopDedicatedPage() {
                 ),
                 h('span', null, `Margin (${DETERMINISTIC_MARGIN_PERCENT}% of deterministic maneuver \u0394V; stationkeeping not margined)`),
                 h('span', null, costCardState.returnMissing ? DASH : `${formatMps(costCardState.marginMps)} (deterministic lines)`),
-                h('span', { style: 'font-weight:700;color:#fff;' }, 'Delivered mass'),
+                h('span', { style: 'font-weight:700;color:#fff;' }, sampleReturnMode ? 'Mass at Earth entry' : 'Delivered mass'),
                 h(
                   'span',
                   { style: 'font-weight:700;color:#fff;' },
@@ -1379,7 +1387,7 @@ function PorkchopDedicatedPage() {
                   { style: 'margin-top:8px;display:flex;flex-direction:column;gap:6px;' },
                   h('div', null, `Vehicle curve: ${selectedVehicle.source}, as-of ${selectedVehicle.asOf} (queried 2026-07-02); official anchors only.`),
                   h('div', null, 'Interpolation: piecewise-linear between published anchors; no extrapolation — past the last published anchor the card reads "No published payload data past this C3 — not extrapolating."'),
-                  h('div', null, `Spacecraft propulsion: screening Isp ${SCREENING_ISP_S} s (representative of the 300–350 s storable-bipropellant class). Mission mode: ${MISSION_MODE_LABELS[selectedMode]}. ${sampleReturnMode ? 'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns (no dry-mass modeling).' : 'Delivered mass is arrival wet mass (no dry-mass modeling).'}`),
+                  h('div', null, `Spacecraft propulsion: screening Isp ${SCREENING_ISP_S} s (representative of the 300–350 s storable-bipropellant class). Mission mode: ${MISSION_MODE_LABELS[selectedMode]}. ${sampleReturnMode ? 'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns with their margin, and stationkeeping (no dry-mass modeling).' : 'Delivered mass is the wet mass left after the rendezvous burn with its margin, and stationkeeping (no dry-mass modeling).'}`),
                   h('div', null, `Margin policy: ${DETERMINISTIC_MARGIN_PERCENT}% on deterministic maneuver lines (ECSS-anchored); the ${SPACECRAFT_STATIONKEEPING_DISPLAY_MPS} m/s stationkeeping line is a generic allocation and is not margined.`),
                   h(
                     'div',
@@ -1449,7 +1457,7 @@ function PorkchopDedicatedPage() {
                 h(
                   'div',
                   { key: 'stack-injection-explainer', style: 'font-size:11px;color:#9fb0c8;line-height:1.5;margin-bottom:10px;' },
-                  'This stack counts launch injection as ΔV (a vehicle-agnostic total); the cost card above does not, because the launch-vehicle payload at this C3 already pays for injection.',
+                  'This stack counts launch injection as ΔV (a vehicle-agnostic total); the Modeled delivered mass card above does not, because the launch-vehicle payload at this C3 already pays for injection.',
                 ),
                 h(
                   'div',
@@ -1498,7 +1506,7 @@ function PorkchopDedicatedPage() {
                 h(
                   'div',
                   { key: 'stack-margin-explainer', style: 'margin-top:8px;color:#9fb0c8;' },
-                  `Margin here is ${STACK_MARGIN_PERCENT}% of the full stack; the cost card applies ${DETERMINISTIC_MARGIN_PERCENT}% to ${costCardState?.marginBaseText ?? deterministicMarginPolicy(0, 0, selectedMode).baseText} only.`,
+                  `Margin here is ${STACK_MARGIN_PERCENT}% of the full stack; the Modeled delivered mass card applies ${DETERMINISTIC_MARGIN_PERCENT}% to ${costCardState?.marginBaseText ?? deterministicMarginPolicy(0, 0, selectedMode).baseText} only.`,
                 ),
                 h(
                   'div',

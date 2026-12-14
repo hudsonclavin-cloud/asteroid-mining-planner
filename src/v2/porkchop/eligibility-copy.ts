@@ -32,6 +32,14 @@ export function el3PairingUnverified(vehicle: string, curveSite: string, site: s
   return `Vehicle\u2013site pairing unverified: the ${vehicle} launch curve is quoted for ${curveSite}, not ${site}. Delivered mass not certified.`;
 }
 
+/**
+ * T8 (§9.27 item 2.9): Compare's mass column holds a reference mass, so there EL-1 to EL-3 say
+ * so. The planner and the MCP keep EL-1 to EL-3 as approved.
+ */
+export function compareStatusLine(line: string): string {
+  return line.replace('Delivered mass not certified.', 'Reference mass not certified.');
+}
+
 /** EL-4: an L0 body (destroyed, disintegrated, hyperbolic), refused everywhere by name. */
 export function el4NotAValidTarget(tierSentence: string): string {
   return `Not a valid target. ${tierSentence}`;

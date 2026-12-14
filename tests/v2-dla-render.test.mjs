@@ -490,7 +490,7 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.doesNotMatch(pinnedText, /launch-site payload penalty named above/);
     assert.ok(pinnedText.includes('Launch vehicle provides injection to C3 = 1.00 km\u00B2/s\u00B2 \u2014 embodied in payload-at-C3, not a spacecraft \u0394V line.'), pinnedText);
     const oneWayCostMarginSentence = `Margin here is ${costMarginPercent}% of rendezvous \u0394V; the \u0394V stack below applies ${stackMarginPercent}% to the full stack.`;
-    const oneWayStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the cost card applies ${costMarginPercent}% to rendezvous \u0394V only.`;
+    const oneWayStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the Modeled delivered mass card applies ${costMarginPercent}% to rendezvous \u0394V only.`;
     assert.ok(pinnedText.includes(oneWayCostMarginSentence), pinnedText);
     assert.ok(pinnedText.includes(oneWayStackMarginSentence), pinnedText);
     assert.match(pinnedText, /Rendezvous burn[0-9,]+ m\/s/);
@@ -592,10 +592,11 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
     assert.match(sampleReturnText, /ΔV stack — Sample return/);
     assert.match(sampleReturnText, /Assumptions: Sample return; impulsive, patched-conic, no gravity assists, no SEP; 200 km circular LEO/);
     const sampleReturnCostMarginSentence = `Margin here is ${costMarginPercent}% of rendezvous, departure and entry-control \u0394V; the \u0394V stack below applies ${stackMarginPercent}% to the full stack.`;
-    const sampleReturnStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the cost card applies ${costMarginPercent}% to rendezvous, departure and entry-control \u0394V only.`;
+    const sampleReturnStackMarginSentence = `Margin here is ${stackMarginPercent}% of the full stack; the Modeled delivered mass card applies ${costMarginPercent}% to rendezvous, departure and entry-control \u0394V only.`;
     assert.ok(sampleReturnText.includes(sampleReturnCostMarginSentence), sampleReturnText);
     assert.ok(sampleReturnText.includes(sampleReturnStackMarginSentence), sampleReturnText);
-    assert.match(sampleReturnText, /This stack counts launch injection as \u0394V \(a vehicle-agnostic total\); the cost card above does not/);
+    assert.match(sampleReturnText, /This stack counts launch injection as \u0394V \(a vehicle-agnostic total\); the Modeled delivered mass card above does not/);
+    assert.doesNotMatch(sampleReturnText, /the cost card/);
     // SS9.21 item 2, E-R7: the symmetric clause and D-33 are retired; E-2 names the paired return.
     assert.doesNotMatch(sampleReturnText, /symmetric-return assumption/);
     assert.match(sampleReturnText, /departure = the asteroid-departure v∞ of the paired return in the Return leg panel \(/);

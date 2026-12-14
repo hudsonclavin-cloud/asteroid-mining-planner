@@ -137,7 +137,8 @@ export const RETURN_LEG_VECTOR_LABELS = {
 export const RETURN_LEG_VECTOR_UNIT_FRAME = 'km/s, ICRF equatorial';
 
 /** D-17 */
-export const RETURN_LEG_DOWNLOAD = 'Download this return grid (JSON)';
+export const RETURN_LEG_DOWNLOAD =
+  'Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)';
 
 /** D-18; singular ratified in SS9.17 item 5.1; {earthEnd} per SS9.19 item 1. */
 export function earthSpanRefusedText(n: number, earthEnd: string): string {

@@ -759,6 +759,9 @@ test('mounted compare page, filter off: an Apophis post-boundary best window rea
   assert.match(apophis.childNodes[0].textContent, /not certified/);
   assert.doesNotMatch(apophis.childNodes[0].textContent, /insufficient data/);
   assert.match(apophis.textContent, /Not certified; kept in its place in the list but left out of the Pareto comparison\./);
+  // SS9.27 item 2.9, T8, on the mounted page.
+  assert.match(apophis.textContent, /Reference mass not certified\./);
+  assert.doesNotMatch(page.text(), /Delivered mass not certified\./);
   assert.match(other.childNodes[0].textContent, /nondominated/);
   assert.doesNotMatch(other.childNodes[0].textContent, /(?<!non)dominated/);
   assert.match(page.text(), /Rows whose best window is not certified read "not certified" and are left out of the comparison\./);

@@ -328,7 +328,7 @@ function AboutPage(): VNode {
         ARTIFACTS.slice12,
       ),
       exhibit(
-        'Modeled delivered mass \u2014 founding document',
+        'Modeled delivered mass (mission cost card) \u2014 founding document',
         'drafted by Nova and locked by the human engineer after independent re-verification of every launch-vehicle anchor.',
         ARTIFACTS.slice13,
       ),
