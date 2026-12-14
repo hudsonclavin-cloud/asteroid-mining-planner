@@ -1567,8 +1567,6 @@ export function PorkchopView(props: PorkchopViewProps) {
             h('span', null, String(pinnedReadout.M)),
             h('span', null, 'Branch'),
             h('span', null, pinnedReadout.selectedBranchLabel ?? 'n/a'),
-            h('span', null, 'Branch index'),
-            h('span', null, pinnedReadout.selectedBranchIndex === null ? 'n/a' : String(pinnedReadout.selectedBranchIndex)),
             h('span', null, 'C3'),
             h(
               'span',
