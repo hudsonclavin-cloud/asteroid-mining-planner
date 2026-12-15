@@ -198,6 +198,8 @@ test('U6: the L0 bullet promises a reason that says why, not one that names the 
   const bullet = readmeLine('- L0 bodies');
   assert.ok(bullet.includes('are refused by every cell tool with `out_of_envelope` and a reason that says why.'), bullet);
   assert.ok(!bullet.includes('names them'), bullet);
+  // Nova's V1 (R4): the bullet's final sentence says the two catalog tools still list an L0 body.
+  assert.ok(bullet.endsWith(' `get_body` and `search_bodies` still list an L0 body, with its screening fields null.'), bullet);
   const reason = (await runDlaFeasibility({ designation: '2018 LA', departureDate: '2028-01-01', tofDays: 200, M: 0 })).refusal?.reason ?? '';
   assert.match(reason, /no longer exists/);
   assert.ok(!reason.includes('2018 LA'), 'the sentence does not name the body');
