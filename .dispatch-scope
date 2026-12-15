@@ -1,15 +1,8 @@
-# S20_TAIL2_2026-12-14: Slice 20 close tail, finishing run (SS9.28)
+# S20_TAIL_AUDITFIX_2026-12-14: tail audit 1 fixes (A1-01, A1-02, A1-03, A1-05)
 .dispatch-scope
-mcp/README.md
-mcp/src/index.ts
-mcp/src/resources/reference.ts
-mcp/src/tools/eligibility-shared.ts
-mcp/src/tools/explain-cell.ts
-mcp/src/tools/dla-feasibility.ts
-mcp/src/tools/estimate-mission-cost.ts
-mcp/test/agent-text.test.ts
-mcp/test/eligibility.test.ts
-mcp/test/server-info.test.ts
-tests/v2-eligibility-card.test.mjs
+tests/v2-build-id.test.mjs
+tests/v2-sample-return-total.test.mjs
+tests/v2-return-leg-panel.test.mjs
+src/v2/app/porkchop/main.ts
+src/v2/app/porkchop/return-leg-panel.ts
 tools/layout-gate/run.mjs
-tools/layout-gate/README.md
