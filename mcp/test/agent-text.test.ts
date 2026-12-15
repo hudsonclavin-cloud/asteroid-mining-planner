@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { registerReferenceResources } from '../src/resources/reference.js';
 import { registerDlaFeasibilityTool, runDlaFeasibility } from '../src/tools/dla-feasibility.js';
 import { registerEstimateMissionCostTool, runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
 import { registerGetBodyTool } from '../src/tools/get-body.js';
@@ -235,4 +236,17 @@ test('U8\u2032: as_of is on estimate_mission_cost answers that use a curve and o
     assert.equal(refused.refusal?.code, 'out_of_envelope', refused.tool);
     assert.equal(refused.as_of, '2024-02-29', refused.tool);
   }
+});
+
+test('U9: the dv-stack-model resource names the card and the stack the planner shows today', async () => {
+  const reads = new Map<string, (uri: URL) => { contents: Array<{ text: string }> }>();
+  registerReferenceResources({
+    registerResource: (name: string, _uri: string, _config: unknown, read: never) => { reads.set(name, read); },
+  } as never);
+  const text = reads.get('dv-stack-model')!(new URL('aster://reference/dv-stack-model')).contents[0]!.text;
+  const body = JSON.parse(text) as { provenance: Array<{ note?: string }>; note: string };
+  assert.equal(body.note, "The app's Modeled delivered mass card uses deliveredMassScreening constants; deltaVStack records the patched-conic stack helper in src/v2/porkchop/delta-v.ts, which the planner's \u0394V stack uses.");
+  assert.ok(body.provenance.some((entry) => entry.note === 'Delivered-mass screening constants used by the Modeled delivered mass card.'), text);
+  assert.ok(!text.includes('cost card'), text);
+  assert.ok(!text.includes('older'), text);
 });
