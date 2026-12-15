@@ -216,3 +216,23 @@ test('U7: every answer of the three single-cell tools carries the eligibility ch
     assert.equal(envelope.value, null, envelope.tool);
   }
 });
+
+test('U8\u2032: as_of is on estimate_mission_cost answers that use a curve and on curve-domain refusals', async () => {
+  const line = readmeLine('Outputs are evidence envelopes');
+  assert.ok(line.includes("freshness is explicit via as_of, the launch-vehicle curve's as-of date, on estimate_mission_cost answers that use a curve and on curve-domain refusals; infeasibility is a value, not an error."), line);
+  const vehicleId = 'falcon-heavy-expendable';
+  // Answers that use a curve: certified, and RED with the mass under diagnostics.
+  for (const cell of [FK3_CELL, RED_CELL]) {
+    const solved = await runEstimateMissionCost({ ...cell, vehicleId, siteId: 'cape-canaveral' });
+    assert.equal(solved.as_of, '2024-02-29');
+  }
+  // An unsolved cell uses no curve.
+  const unsolved = await runEstimateMissionCost({ ...THROUGH_SUN_CELL, vehicleId });
+  assert.equal(unsolved.refusal, undefined);
+  assert.equal(unsolved.as_of, undefined);
+  const beyond = { designation: '2020 FK3', departureDate: '2028-01-01', tofDays: 40, M: 0 as const, vehicleId };
+  for (const refused of [await runEstimateMissionCost(beyond), await runExplainCell(beyond)]) {
+    assert.equal(refused.refusal?.code, 'out_of_envelope', refused.tool);
+    assert.equal(refused.as_of, '2024-02-29', refused.tool);
+  }
+});

@@ -51,7 +51,7 @@ Restore the two eval files `npm run eval` rewrites (`git checkout -- mcp/eval/sl
 
 ## The Honesty Model
 
-Outputs are evidence envelopes (envelope_version 1): every Quantity leaf carries confidence and resolving source IDs; freshness is explicit via as_of; infeasibility is a value, not an error. Refusals are structured results — code, reason, what_would_help — not exceptions. Example (a real one, pinned as a committed fixture):
+Outputs are evidence envelopes (envelope_version 1): every Quantity leaf carries confidence and resolving source IDs; freshness is explicit via as_of, the launch-vehicle curve's as-of date, on estimate_mission_cost answers that use a curve and on curve-domain refusals; infeasibility is a value, not an error. Refusals are structured results — code, reason, what_would_help — not exceptions. Example (a real one, pinned as a committed fixture):
 
 ```json
 {
