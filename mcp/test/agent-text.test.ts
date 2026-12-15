@@ -6,10 +6,10 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { registerDlaFeasibilityTool, runDlaFeasibility } from '../src/tools/dla-feasibility.js';
-import { runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
+import { registerEstimateMissionCostTool, runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
 import { registerGetBodyTool } from '../src/tools/get-body.js';
 import { registerSearchBodiesTool } from '../src/tools/search-bodies.js';
-import { runExplainCell } from '../src/tools/explain-cell.js';
+import { registerExplainCellTool, runExplainCell } from '../src/tools/explain-cell.js';
 import { runPorkchopScan } from '../src/tools/porkchop-scan.js';
 import { loadSupportData, notAValidTargetRefusal } from '../src/tools/eligibility-shared.js';
 import { fullTierDisclosure } from '../../src/v2/porkchop/tier-disclosure.js';
@@ -185,4 +185,34 @@ test('U6: the L0 bullet promises a reason that says why, not one that names the 
   const reason = (await runDlaFeasibility({ designation: '2018 LA', departureDate: '2028-01-01', tofDays: 200, M: 0 })).refusal?.reason ?? '';
   assert.match(reason, /no longer exists/);
   assert.ok(!reason.includes('2018 LA'), 'the sentence does not name the body');
+});
+
+// Through-Sun: an unsolved cell of 2020 FK3.
+const THROUGH_SUN_CELL = { designation: '2020 FK3', departureDate: '2027-01-01', tofDays: 275.3846153846154, M: 0 as const };
+
+test('U7: every answer of the three single-cell tools carries the eligibility check, except a refusal', async () => {
+  for (const register of [registerExplainCellTool, registerDlaFeasibilityTool, registerEstimateMissionCostTool]) {
+    const text = description(register);
+    assert.ok(text.includes(' Every answer except a refusal carries the eligibility check ('), text);
+    assert.ok(!text.includes('Every answer carries'), text);
+  }
+  const vehicleId = 'falcon-heavy-expendable';
+  for (const cell of [FK3_CELL, RED_CELL, THROUGH_SUN_CELL]) {
+    for (const envelope of [
+      await runExplainCell({ ...cell }),
+      await runDlaFeasibility({ ...cell }),
+      await runEstimateMissionCost({ ...cell, vehicleId }),
+    ]) {
+      assert.equal(envelope.refusal, undefined);
+      assert.ok((envelope.value as { eligibility?: unknown }).eligibility !== undefined, envelope.tool);
+    }
+  }
+  for (const envelope of [
+    await runExplainCell({ ...FK3_CELL, designation: 'NO_SUCH_BODY' }),
+    await runDlaFeasibility({ ...FK3_CELL, departureDate: '2025-12-31' }),
+    await runEstimateMissionCost({ ...FK3_CELL, vehicleId: 'no-such-vehicle' }),
+  ]) {
+    assert.ok(envelope.refusal, envelope.tool);
+    assert.equal(envelope.value, null, envelope.tool);
+  }
 });

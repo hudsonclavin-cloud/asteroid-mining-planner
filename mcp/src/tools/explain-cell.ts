@@ -58,7 +58,7 @@ export function registerExplainCellTool(server: McpServer): void {
     'explain_cell',
     {
       title: 'Explain one Lambert cell',
-      description: 'Return the ordered derivation trail for one departure/TOF cell. Unknown bodies return not_found; selecting a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its derivation trail under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED). Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
+      description: 'Return the ordered derivation trail for one departure/TOF cell. Unknown bodies return not_found; selecting a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer except a refusal carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its derivation trail under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED). Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
       inputSchema: explainCellInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS
