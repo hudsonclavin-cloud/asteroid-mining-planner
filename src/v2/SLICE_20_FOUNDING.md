@@ -915,3 +915,26 @@ Audit: `S20_FRONT_E1_AUDIT_2026-12-11` (fresh Opus session) of `s20-front-e1` (`
    - T9 the card's headline subline in sample-return mode: `at Earth entry, after the round trip to {body}`
    - T10 the card's bold mass row label in sample-return mode: `Mass at Earth entry`
    - T11 the card's payload row label: `Launch-vehicle payload at C3 {c3} (pinned cell, shown to 3 significant figures)` ({c3} as the row prints it today)
+
+### §9.28 Tail build stopped at G2: MCP agent text — Nova's rulings on the builder's report (`S20_TAIL_2026-12-14_REPORT`), approved by Hudson with this commit
+1. **What happened.** The tail build (`s20-tail`, seven commits to `18b9feb`, unpushed) passed `npm run verify` twice (145/145 files, 671 tests), MCP 53/53, eval 10/10, G1 (pass on the tail, fail on `origin/main`), G3 and five mutants, and stopped at G2: five agent-visible MCP strings disagree with the code (S1 to S5), and T1 as written disagrees with the ineligible rule beside it. The builder stopped correctly. Nova misses: T1 was written without the A3 case (RED and ineligible); C9 claimed every L2 answer, not every cell-tool answer.
+2. **Rulings:**
+   1. S1: the README's "Advertised span vs accepted span" section is resolved history; its body is replaced by U1.
+   2. S2: `explain_cell` emits no `siteFeasible` key, so its EL-10 reads as U2; `estimate_mission_cost` keeps EL-10 as approved.
+   3. S3: the MCP's L0 refusals use U3; the planner keeps its sentences.
+   4. S4: T1 is amended to U4a, and the README's RED bullet's last sentence to U4b.
+   5. S5: the README's L2 bullet reads U5.
+   6. The builder's judgement calls: `serverInfo.version` reports the package's version (today 0.2.0), read from `package.json`, with a test; and U6 to U9.
+   7. L1 gets a rendered-DOM test that the card and stack grids' label column is not `max-content`, and G1's script is committed under `tools/layout-gate/` (Playwright stays outside the repo, its path passed in) so later UI dispatches run the same gate.
+   8. The run resumes with one worker on `s20-tail` for items 2.1 to 2.7, then audit cycle 1 with base `c5a67e5` covering every commit of the tail, at most two fix cycles, then the docs step.
+3. **Copy approved** (verbatim; code spans as the README writes them):
+   - U1 (replaces the section's body; the heading becomes `## Advertised span vs accepted span (recorded 2026-09-22; resolved before 0.2.0)`): `Departures are accepted from 2026-01-01 through 2040-12-30 (UTC), the span the server advertises; 2025-12-31 is refused. acceptedUtcDateBounds fixed the earlier mismatch, in which a caller following the advertised lower edge was refused.`
+   - U2 (`explain_cell` only): `Selected site is outside the direct-injection screening band for this cell (site verdict RED); the delivered mass is under diagnostics and is not certified.`
+   - U3 (MCP L0 refusals; `{date}` and `{drift}` as today): `This object no longer exists. Its JPL ephemeris terminates {date} at a verified Earth impact. Aster computes no transfer windows for it: any computed from its last known orbit would describe a mission to nothing.` and `This object no longer exists. Comet 3D/Biela disintegrated in the 1840s-50s. That is historical record, not ephemeris-verified. Aster computes no transfer windows for it: any computed from 1832 elements would be {drift} km wrong on the window's first day.`
+   - U4a (replaces T1): `With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity" and the site verdict among the values; a cell that is also ineligible follows the ineligible rule above.`
+   - U4b (the RED bullet's last sentence): `dla_feasibility reports the site verdict among its values at an eligible cell, and under diagnostics at an ineligible one.`
+   - U5: `For an L2 body whose screening error is unmeasured, every cell-tool answer that returns a value carries tierDisclosure, the sentence the planner shows beside the mass; a refusal (such as a C3 beyond the curve) carries none, and get_body and search_bodies do not carry it.`
+   - U6 (README, L0 bullet): `a reason that names them` becomes `a reason that says why`
+   - U7 (descriptions of `explain_cell`, `dla_feasibility`, `estimate_mission_cost`): `Every answer carries the eligibility check` becomes `Every answer except a refusal carries the eligibility check`
+   - U8 (README, honesty paragraph): `freshness is explicit via as_of` becomes `freshness is explicit via as_of on estimate_mission_cost answers and curve-domain refusals`
+   - U9 (`mcp/src/resources/reference.ts`): `Delivered-mass screening constants used by the Modeled delivered mass card.` and `The app's Modeled delivered mass card uses deliveredMassScreening constants; deltaVStack records the patched-conic stack helper in src/v2/porkchop/delta-v.ts, which the planner's ΔV stack uses.`
