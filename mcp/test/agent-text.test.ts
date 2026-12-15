@@ -129,13 +129,13 @@ test('U3\u2032: every L0 refusal speaks for this server; the planner keeps its o
   }
 });
 
-test('U4a and U4b: at a RED cell dla_feasibility keeps the site verdict among the values when eligible, under diagnostics when not', async () => {
+test('U4a and V2: at a RED cell dla_feasibility keeps the site verdict among the values when eligible, under diagnostics when not', async () => {
   const U4A = 'With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity" and the site verdict among the values; a cell that is also ineligible follows the ineligible rule above.';
   const text = description(registerDlaFeasibilityTool);
   assert.ok(text.includes(` ${U4A} `), text);
 
   const bullet = readmeLine('- A cell whose selected site is outside the direct-injection band');
-  assert.ok(bullet.endsWith(" the failing eligibility part's sentence is the `reason`. `dla_feasibility` reports the site verdict among its values at an eligible cell, and under `diagnostics` at an ineligible one."), bullet);
+  assert.ok(bullet.endsWith(" the failing eligibility part's sentence is the `reason`. `dla_feasibility` reports the site verdict among its values at an eligible cell, under `diagnostics` at an ineligible cell whose transfer was solved, and not at all when no transfer converged."), bullet);
 
   type Dla = { feasible: boolean; eligible: boolean; reason: string; sites?: Array<{ verdict: string }>; diagnostics?: { sites: Array<{ verdict: string }> } };
   const eligible = (await runDlaFeasibility({ ...RED_CELL, siteId: 'cape-canaveral' })).value as Dla;
@@ -151,6 +151,21 @@ test('U4a and U4b: at a RED cell dla_feasibility keeps the site verdict among th
   assert.match(both.reason, /^Outside the supported orbit model: /);
   assert.equal(both.sites, undefined, 'no site rows among the values');
   assert.deepEqual(both.diagnostics?.sites.map((site) => site.verdict), ['RED']);
+});
+
+// Through-Sun: an unsolved cell of 2020 FK3.
+const THROUGH_SUN_CELL = { designation: '2020 FK3', departureDate: '2027-01-01', tofDays: 275.3846153846154, M: 0 as const };
+
+// A2-06 (Nova's R3): V2 replaces U4b. An unsolved cell is ineligible but has no site verdict anywhere.
+test('V2: dla_feasibility at a through-Sun cell with a siteId carries no site verdict, among the values or under diagnostics', async () => {
+  const envelope = await runDlaFeasibility({ ...THROUGH_SUN_CELL, siteId: 'cape-canaveral' });
+  assert.equal(envelope.refusal, undefined);
+  const value = envelope.value as { eligible: boolean; feasible: boolean; sites?: unknown; diagnostics?: { sites?: unknown } };
+  assert.equal(value.eligible, false);
+  assert.equal(value.feasible, false);
+  assert.equal(value.sites, undefined, 'no site rows among the values');
+  assert.equal(value.diagnostics?.sites, undefined, 'no site rows under diagnostics');
+  assert.ok(!JSON.stringify(envelope.value).includes('"verdict"'), 'no site verdict anywhere');
 });
 
 test('U5: the disclosure claim is about cell-tool answers that return a value, and no others', async () => {
@@ -187,9 +202,6 @@ test('U6: the L0 bullet promises a reason that says why, not one that names the 
   assert.match(reason, /no longer exists/);
   assert.ok(!reason.includes('2018 LA'), 'the sentence does not name the body');
 });
-
-// Through-Sun: an unsolved cell of 2020 FK3.
-const THROUGH_SUN_CELL = { designation: '2020 FK3', departureDate: '2027-01-01', tofDays: 275.3846153846154, M: 0 as const };
 
 test('U7: every answer of the three single-cell tools carries the eligibility check, except a refusal', async () => {
   for (const register of [registerExplainCellTool, registerDlaFeasibilityTool, registerEstimateMissionCostTool]) {
