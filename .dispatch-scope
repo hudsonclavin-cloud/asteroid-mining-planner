@@ -1,23 +1,15 @@
-# S20_TAIL_2026-12-14: Slice 20 close tail (SS9.27)
+# S20_TAIL2_2026-12-14: Slice 20 close tail, finishing run (SS9.28)
 .dispatch-scope
-src/v2/app/porkchop/main.ts
-src/v2/app/porkchop/return-leg-panel.ts
-src/v2/app/compare/main.ts
-src/v2/app/about/main.ts
-src/v2/porkchop/porkchop-view.ts
-src/v2/porkchop/return-leg-copy.ts
-src/v2/porkchop/eligibility-copy.ts
-src/v2/porkchop/build-id.ts
-vite.config.ts
-mcp/src/tools/dla-feasibility.ts
 mcp/README.md
+mcp/src/index.ts
+mcp/src/resources/reference.ts
+mcp/src/tools/eligibility-shared.ts
+mcp/src/tools/explain-cell.ts
+mcp/src/tools/dla-feasibility.ts
+mcp/src/tools/estimate-mission-cost.ts
+mcp/test/agent-text.test.ts
 mcp/test/eligibility.test.ts
-tests/v2-about-copy.test.mjs
-tests/v2-compare-eligibility.test.mjs
-tests/v2-compare-filter-truth.test.mjs
-tests/v2-dla-render.test.mjs
+mcp/test/server-info.test.ts
 tests/v2-eligibility-card.test.mjs
-tests/v2-return-leg-panel.test.mjs
-tests/v2-sample-return-total.test.mjs
-src/v2/porkchop/return-grid-export.ts
-tests/v2-porkchop-view-survivors.test.mjs
+tools/layout-gate/run.mjs
+tools/layout-gate/README.md
