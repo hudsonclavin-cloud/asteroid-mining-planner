@@ -133,11 +133,11 @@ function pinnedReadout(page) {
   return page.evaluate(() => {
     const spans = [...document.querySelectorAll('main span')];
     const value = (label) => spans.find((span) => span.textContent === label)?.nextElementSibling?.textContent ?? null;
-    return { status: value('Solver status'), departure: value('Departure') };
+    return { status: value('Solver status'), departure: value('Departure'), arrival: value('Arrival') };
   });
 }
 
-/** Clicks the heatmap until a converged cell departing on the wanted side of a year is pinned. */
+/** Clicks the heatmap until a converged cell that arrives before a year, or departs after one, is pinned. */
 async function pinByClick(page, want) {
   const canvas = page.locator('main canvas').first();
   await canvas.scrollIntoViewIfNeeded();
@@ -148,7 +148,7 @@ async function pinByClick(page, want) {
       await canvas.click({ position: { x: box.width * fx, y: box.height * fy } });
       await page.waitForTimeout(150);
       const readout = await pinnedReadout(page);
-      const year = Number(readout.departure?.slice(0, 4));
+      const year = Number((want.before !== undefined ? readout.arrival : readout.departure)?.slice(0, 4));
       if (readout.status === 'ok' && (want.before !== undefined ? year < want.before : year > want.after)) return readout;
     }
   }
@@ -221,7 +221,7 @@ async function run({ playwright, build, out, label }) {
             const measured = await measurePorkchop(page);
             await page.locator('aside.porkchop-sidebar').screenshot({ path: path.join(out, `${label}-${spec.id}-${pin.name}-${width}-${mode}.png`) });
             const ok = measured.aside.ok && PANELS.every((name) => measured.panels[name]?.ok === true);
-            rows.push({ page: `${spec.id} (${pin.name})`, width, mode, departure: readout.departure, ok, ...measured });
+            rows.push({ page: `${spec.id} (${pin.name})`, width, mode, departure: readout.departure, arrival: readout.arrival, ok, ...measured });
           }
         }
         await context.close();
