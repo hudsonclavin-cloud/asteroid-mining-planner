@@ -177,3 +177,12 @@ test('U5: the disclosure claim is about cell-tool answers that return a value, a
     assert.ok(!JSON.stringify(envelope).includes(sentence));
   }
 });
+
+test('U6: the L0 bullet promises a reason that says why, not one that names the body', async () => {
+  const bullet = readmeLine('- L0 bodies');
+  assert.ok(bullet.includes('are refused by every cell tool with `out_of_envelope` and a reason that says why.'), bullet);
+  assert.ok(!bullet.includes('names them'), bullet);
+  const reason = (await runDlaFeasibility({ designation: '2018 LA', departureDate: '2028-01-01', tofDays: 200, M: 0 })).refusal?.reason ?? '';
+  assert.match(reason, /no longer exists/);
+  assert.ok(!reason.includes('2018 LA'), 'the sentence does not name the body');
+});
