@@ -116,5 +116,9 @@ export function tierDisclosureField(tier: TierAssignment | undefined): { tierDis
   return sentence === null ? {} : { tierDisclosure: sentence };
 }
 
+/** \u00a79.28 U2: explain_cell's EL-10. It emits no `siteFeasible` key, so it names the site verdict it does emit. */
+export const EXPLAIN_SITE_OUTSIDE_BAND_ASSUMPTION =
+  'Selected site is outside the direct-injection screening band for this cell (site verdict RED); the delivered mass is under diagnostics and is not certified.';
+
 export const INELIGIBLE_ASSUMPTION =
   'Ineligible cells are returned as feasible:false values; the computed screening values sit under diagnostics and are not certified.';

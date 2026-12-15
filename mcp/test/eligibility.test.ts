@@ -340,7 +340,10 @@ test('E1-17: a RED launch-geometry cell returns feasible:false, the mass under d
   assert.equal(explained.stages, undefined);
   const stages = (explained.diagnostics as { stages: Array<{ stage: string }> }).stages;
   assert.ok(stages.some((stage) => stage.stage === 'screening-dv-and-delivered-mass'));
-  assert.ok((explain.assumptions ?? []).includes(EL10_SITE_OUTSIDE_BAND_ASSUMPTION));
+  // \u00a79.28 U2: explain_cell has its own variant; it emits no siteFeasible key.
+  assert.ok((explain.assumptions ?? []).includes(
+    'Selected site is outside the direct-injection screening band for this cell (site verdict RED); the delivered mass is under diagnostics and is not certified.',
+  ));
 
   // The same cell at a GREEN site is feasible with its mass at the top level, and no RED sentence.
   const green = await runEstimateMissionCost({ ...RED_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' });
