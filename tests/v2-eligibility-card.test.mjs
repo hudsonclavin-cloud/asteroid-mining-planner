@@ -453,6 +453,16 @@ function costCard(document) {
   return card;
 }
 
+/** The value cell of the ΔV stack's Total ΔV row. */
+function stackTotalRow(document) {
+  const all = (node) => [node, ...(node.childNodes ?? []).flatMap(all)];
+  const heading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent.startsWith('ΔV stack — '));
+  assert.ok(heading, 'expected the stack heading');
+  const label = all(heading.parentNode).find((node) => node.localName === 'span' && node.textContent === 'Total ΔV');
+  assert.ok(label, 'expected the Total ΔV row');
+  return label.nextSibling.textContent;
+}
+
 function byData(node, value) {
   const all = (n) => [n, ...(n.childNodes ?? []).flatMap(all)];
   return all(node).filter((n) => n.nodeType === 1 && n.getAttribute('data-eligibility') === value);
@@ -773,6 +783,15 @@ test('A1: past the curve, a cell that fails E1 offers the total alone behind E-9
       await pin(document, SHORT_TOF.x, SHORT_TOF.y);
       assert.equal(byData(document.app, 'estimate-control').length, 0, 'a passing cell offers nothing');
       assert.ok(!document.app.textContent.includes('Estimate, not certified'));
+      // SS9.27 item 2.3 (CA1-02, audit A2-01): the cell fails only on the launch curve, so it keeps
+      // its Total ΔV, a number and not withheld, one-way and in sample return.
+      for (const mode of ['one-way', 'sample-return']) {
+        await selectMode(document, mode);
+        const total = stackTotalRow(document);
+        assert.match(total, /^\d+\.\d{3} km\/s$/, `${mode}: the total is shown past the curve`);
+        assert.equal(byData(document.app, 'withheld').length, 0, `${mode}: nothing is withheld`);
+      }
+      await selectMode(document, 'one-way');
 
       await pin(document, LONG_TOF.x, LONG_TOF.y);
       assert.ok(costCard(document).textContent.includes(EL1), costCard(document).textContent);
