@@ -1,4 +1,4 @@
-// S20 tail (SLICE_20_FOUNDING.md §9.28 item 3): the ruled agent-visible strings of the MCP
+// S20 tail (SLICE_20_FOUNDING.md \u00a79.28 item 3): the ruled agent-visible strings of the MCP
 // package, verbatim, each beside the behaviour it describes where a probe is cheap.
 
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// S20 tail (SLICE_20_FOUNDING.md §9.28 item 2.6): `initialize` reports the package's version.
+// S20 tail (SLICE_20_FOUNDING.md \u00a79.28 item 2.6): `initialize` reports the package's version.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

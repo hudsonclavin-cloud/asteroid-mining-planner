@@ -799,7 +799,7 @@ test('L1: neither the card nor the stack sizes a label column with max-content, 
     await pin(document, SHORT_TOF.x, SHORT_TOF.y);
     for (const mode of ['one-way', 'sample-return']) {
       await selectMode(document, mode);
-      const stackHeading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent.startsWith('ΔV stack — '));
+      const stackHeading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent.startsWith('\u0394V stack \u2014 '));
       assert.ok(stackHeading, `expected the stack heading in ${mode}`);
       for (const [name, panel, row] of [
         ['card', costCard(document), 'Launch-vehicle payload at C3'],
