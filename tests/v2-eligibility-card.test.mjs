@@ -788,3 +788,30 @@ test('A1: past the curve, a cell that fails E1 offers the total alone behind E-9
     workerDlaDeg = 10;
   }
 });
+
+// SS9.27 item 2.1, SS9.28 item 2.7 (L1): a `max-content` label column sizes itself to the longest label
+// and pushes the values out of the sidebar. The fake DOM has no layout, so this pins the structure;
+// tools/layout-gate measures it in a real browser.
+test('L1: neither the card nor the stack sizes a label column with max-content, in either mode', async () => {
+  const all = (node) => [node, ...(node.childNodes ?? []).flatMap(all)];
+  const grids = (panel) => all(panel).filter((node) => node.nodeType === 1 && node.style.cssText.includes('display:grid'));
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+    for (const mode of ['one-way', 'sample-return']) {
+      await selectMode(document, mode);
+      const stackHeading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent.startsWith('ΔV stack — '));
+      assert.ok(stackHeading, `expected the stack heading in ${mode}`);
+      for (const [name, panel, row] of [
+        ['card', costCard(document), 'Launch-vehicle payload at C3'],
+        ['stack', stackHeading.parentNode, 'Injection'],
+      ]) {
+        const found = grids(panel);
+        assert.ok(found.some((grid) => grid.textContent.includes(row)), `${name}, ${mode}: its value grid is rendered`);
+        for (const grid of found) {
+          assert.match(grid.style.cssText, /grid-template-columns:/, `${name}, ${mode}`);
+          assert.ok(!grid.style.cssText.includes('max-content'), `${name}, ${mode}: ${grid.style.cssText}`);
+        }
+      }
+    }
+  });
+});
