@@ -754,6 +754,18 @@ test('details block: collapsed by default, holds all four vectors (6 decimals, k
   assert.ok(text.includes(`${labels.mu}${MU_SUN} km\u00B3/s\u00B2`), text);
 });
 
+// SS9.27 item 2.1: a `max-content` label column sizes itself to the longest label and can push the
+// values out of the sidebar. The fake DOM has no layout, so this pins the structure.
+test('details block: the vectors grid does not size its label column with max-content', async () => {
+  await mount('?body=99942', syntheticReturn((gp, M) => [returnCell(gp, 0, M)]));
+  await pin(PIN_EARLY);
+  const grids = findElements(findElements(panel(), 'details')[0], 'div').filter((node) => node.style.cssText.includes('display:grid'));
+  assert.equal(grids.length, 1);
+  assert.ok(grids[0].textContent.includes(modules.copy.RETURN_LEG_VECTOR_LABELS.vInfE), 'setup: the vectors are rendered');
+  assert.match(grids[0].style.cssText, /grid-template-columns:/);
+  assert.ok(!grids[0].style.cssText.includes('max-content'), grids[0].style.cssText);
+});
+
 test('selected below the limit: D-9, never D-11; at the limit D-11 follows the screen', async () => {
   await mount('?body=99942', syntheticReturn((gp, M) => [returnCell(gp, 0, M, 'ok', { vInfE: [3, 0, 0], vInfEKmps: 3, arrivalC3: 9 })]));
   await pin(PIN_EARLY);
