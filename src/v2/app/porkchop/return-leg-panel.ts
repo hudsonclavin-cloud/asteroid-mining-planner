@@ -73,12 +73,6 @@ const PANEL_STYLE =
   'border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:14px;background:rgba(255,255,255,0.03);margin-top:16px;';
 const TITLE_STYLE = 'font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;';
 const MUTED_STYLE = 'font-size:12px;color:#93a4bf;line-height:1.6;';
-/**
- * The label and value columns of the sidebar's grids (\u00a79.27 item 2.1). A label wraps at half
- * the grid, so a long one cannot push the values past their panel's edge.
- */
-export const SIDEBAR_GRID_COLUMNS = 'grid-template-columns:fit-content(50%) minmax(0,1fr);overflow-wrap:anywhere;';
-
 const LINE_STYLE = 'font-size:12px;color:#d8e1f1;line-height:1.6;margin-bottom:4px;';
 const NOTE_STYLE = 'font-size:11px;color:#9fb0c8;line-height:1.55;margin-top:6px;';
 const CONTROL_STYLE =
@@ -310,7 +304,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
           h('summary', { style: 'cursor:pointer;color:#a5b4cf;' }, RETURN_LEG_VECTORS_SUMMARY),
           h(
             'div',
-            { style: `margin-top:6px;display:grid;${SIDEBAR_GRID_COLUMNS}gap:4px 10px;word-break:break-all;` },
+            { style: 'margin-top:6px;display:grid;grid-template-columns:fit-content(50%) minmax(0,1fr);overflow-wrap:anywhere;gap:4px 10px;' },
             h('span', null, RETURN_LEG_VECTOR_LABELS.vInfE),
             h('span', null, vectorText(branch.vInfE)),
             h('span', null, RETURN_LEG_VECTOR_LABELS.vInfAsteroidDeparture),

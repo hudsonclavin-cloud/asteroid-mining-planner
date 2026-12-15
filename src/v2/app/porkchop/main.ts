@@ -85,7 +85,7 @@ import {
   type TourAnchorRect,
 } from './fk3-guided-tour.js';
 import { ValidationCard } from './validation-card.js';
-import { ReturnLegPanel, SIDEBAR_GRID_COLUMNS } from './return-leg-panel.js';
+import { ReturnLegPanel } from './return-leg-panel.js';
 import {
   RETURN_BURN_NONE_CONVERGED,
   RETURN_BURN_NOT_PROPAGATABLE,
@@ -151,6 +151,12 @@ const SIDEBAR_STYLE = [
   'box-sizing:border-box',
   'overflow:auto',
 ].join(';');
+
+/**
+ * The label and value columns of the sidebar's two grids (\u00a79.27 item 2.1). A label wraps at half
+ * the grid, so a long one cannot push the values past their panel's edge.
+ */
+const SIDEBAR_GRID_COLUMNS = 'grid-template-columns:fit-content(50%) minmax(0,1fr);overflow-wrap:anywhere;';
 
 const MAIN_STYLE = [
   'flex:1',
