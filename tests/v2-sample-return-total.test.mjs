@@ -910,6 +910,7 @@ test('an ineligible outbound cell with a selected return: status line first, tot
   assert.ok(!document.app.textContent.includes(hand.total), 'the withheld total is on screen');
   assert.ok(!card().textContent.includes(hand.mass), card().textContent);
   assert.equal(estimateControls().length, 1);
+  assertStackComponentsShown(labels().departure, labels().entry);
 
   await click(estimateControls()[0]);
   assert.equal(byAttr(stack(), 'data-sample-return', 'withheld-total')[0].textContent, `Estimate, not certified: ${hand.total}.`);
@@ -1007,6 +1008,13 @@ const totalNotes = () => byAttr(stack(), 'data-sample-return', 'total-notes');
 const withheldTotal = () => byAttr(stack(), 'data-sample-return', 'withheld-total').map((node) => node.textContent);
 const estimateCount = () => document.app.textContent.split('Estimate, not certified').length - 1;
 
+/** SS9.27 item 2.4: the stack's component rows stay shown when the total is withheld. */
+function assertStackComponentsShown(...sampleReturnRows) {
+  for (const name of ['Injection', 'Rendezvous', 'Stationkeeping', ...sampleReturnRows]) {
+    assert.match(row(stack(), name), /^\d+\.\d{3} km\/s$/, name);
+  }
+}
+
 function assertTotalWithheld(total) {
   assert.equal(row(stack(), 'Total \u0394V'), DASH);
   assert.equal(row(stack(), 'Subtotal'), DASH);
@@ -1022,6 +1030,7 @@ test('A1: one-way at a cell that fails E1, not RED: total hidden under its statu
   assert.match(status, /^Outside the supported orbit model: /, status);
   assert.doesNotMatch(row(card(), 'Dogleg penalty'), /RED|AMBER|exceeds/, 'setup: a GREEN cell');
   assertTotalWithheld(hand.total);
+  assertStackComponentsShown();
   // The notes are the status line alone: E-6 and E-7 are sample-return lines.
   assert.equal(totalNotes().length, 1);
   assert.equal(totalNotes()[0].textContent, status);
