@@ -8,6 +8,9 @@ import test from 'node:test';
 import { runDlaFeasibility } from '../src/tools/dla-feasibility.js';
 import { runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
 import { runExplainCell } from '../src/tools/explain-cell.js';
+import { runPorkchopScan } from '../src/tools/porkchop-scan.js';
+import { loadSupportData, notAValidTargetRefusal } from '../src/tools/eligibility-shared.js';
+import { fullTierDisclosure } from '../../src/v2/porkchop/tier-disclosure.js';
 import { EL10_SITE_OUTSIDE_BAND_ASSUMPTION } from '../../src/v2/porkchop/eligibility-copy.js';
 
 // dist/mcp/test -> mcp/
@@ -53,4 +56,49 @@ test('U2: explain_cell names the RED site verdict it carries; estimate_mission_c
   const estimate = await runEstimateMissionCost(args);
   assert.ok((estimate.assumptions ?? []).includes(EL10_SITE_OUTSIDE_BAND_ASSUMPTION), JSON.stringify(estimate.assumptions));
   assert.ok(!(estimate.assumptions ?? []).includes(U2));
+});
+
+test('U3\u2032: every L0 refusal speaks for this server; the planner keeps its own sentences', async () => {
+  const destroyed = (date: string) =>
+    `Not a valid target. This object no longer exists. Its JPL ephemeris terminates ${date} at a verified Earth impact. ` +
+    'This server computes no transfer windows for it: any computed from its last known orbit would describe a mission to nothing.';
+  const biela =
+    'Not a valid target. This object no longer exists. Comet 3D/Biela disintegrated in the 1840s-50s. That is historical record, not ephemeris-verified. ' +
+    'This server computes no transfer windows for it: any computed from 1832 elements would be 253 million km wrong on the window\'s first day.';
+  const expected: Record<string, string> = {
+    '2018 LA': destroyed('2018-06-02'),
+    '2019 MO': destroyed('2019-06-22'),
+    '2022 EB5': destroyed('2022-03-11'),
+    '2022 WJ1': destroyed('2022-11-19'),
+    '2023 CX1': destroyed('2023-02-13'),
+    '2024 BX1': destroyed('2024-01-21'),
+    '2024 RW1': destroyed('2024-09-04'),
+    '2024 UQ': destroyed('2024-10-22'),
+    '2024 XA1': destroyed('2024-12-03'),
+    '3D': biela,
+  };
+  const support = await loadSupportData();
+  const l0 = [...support].filter(([, record]) => record.tier === 'L0');
+  assert.deepEqual(l0.map(([designation]) => designation).sort(), ['2015 D1', ...Object.keys(expected)].sort());
+  for (const [designation, record] of l0) {
+    const reason = notAValidTargetRefusal('explain_cell', record, [])?.refusal?.reason;
+    if (designation === '2015 D1') {
+      // The hyperbolic sentence names no page and is unchanged.
+      assert.equal(reason, `Not a valid target. ${fullTierDisclosure(record)}`);
+      assert.match(reason ?? '', /No transfer windows are computed\./);
+    } else {
+      assert.equal(reason, expected[designation], designation);
+      assert.match(fullTierDisclosure(record) ?? '', /The transfer windows below are computed from /, `planner: ${designation}`);
+    }
+  }
+  for (const designation of ['2018 LA', '3D']) {
+    for (const envelope of [
+      await runEstimateMissionCost({ designation, departureDate: '2028-01-01', tofDays: 200, M: 0, vehicleId: 'falcon-heavy-expendable' }),
+      await runExplainCell({ designation, departureDate: '2028-01-01', tofDays: 200, M: 0 }),
+      await runDlaFeasibility({ designation, departureDate: '2028-01-01', tofDays: 200, M: 0 }),
+      await runPorkchopScan({ designation, departureStart: '2028-01-01', departureEnd: '2028-01-05', tofMinDays: 150, tofMaxDays: 300, M: 0, gridDeparture: 2, gridTof: 2, topN: 2 }),
+    ]) {
+      assert.equal(envelope.refusal?.reason, expected[designation], `${designation} ${envelope.tool}`);
+    }
+  }
 });
