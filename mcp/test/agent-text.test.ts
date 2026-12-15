@@ -250,3 +250,75 @@ test('U9: the dv-stack-model resource names the card and the stack the planner s
   assert.ok(!text.includes('cost card'), text);
   assert.ok(!text.includes('older'), text);
 });
+
+// A2-04 (Nova's R2, V3): an L0 body's cached screen row is not served as a transfer window, because
+// this server computes none for a destroyed body. Both tools still list it (SS9.23 item 1).
+const V3 = 'An L0 body (destroyed, disintegrated or hyperbolic) is listed with its screening fields null: this server computes no transfer windows for it.';
+
+test('V3: get_body lists an L0 body with its screening fields null, and says why', async () => {
+  const envelope = (await handler(registerGetBodyTool)({ designation: '2018 LA' })).structuredContent as {
+    refusal?: unknown; assumptions?: string[]; value: { designation: string; screening: Record<string, unknown> | null };
+  };
+  assert.equal(envelope.refusal, undefined, 'SS9.23 item 1: not refused');
+  assert.equal(envelope.value.designation, '2018 LA');
+  assert.deepEqual(envelope.value.screening, {
+    screeningStatus: null, minC3: null, nearZeroC3: null, grid: null, minC3Date: null, minC3TofDays: null, isCoOrbital: null,
+  });
+  assert.equal((envelope.assumptions ?? []).filter((entry) => entry === V3).length, 1, JSON.stringify(envelope.assumptions));
+  assert.ok(!JSON.stringify(envelope.value).includes('low_departure_c3'));
+  assert.ok(!JSON.stringify(envelope.value).includes('2038-09-02'));
+});
+
+test('V3: search_bodies lists an L0 body with its screening fields null, and says why', async () => {
+  const envelope = (await handler(registerSearchBodiesTool)({ query: '2018 LA', limit: 25 })).structuredContent as {
+    refusal?: unknown; assumptions?: string[]; value: { results: Array<Record<string, unknown>> };
+  };
+  assert.equal(envelope.refusal, undefined, 'SS9.23 item 1: not refused');
+  const hits = envelope.value.results.filter((row) => row.designation === '2018 LA');
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0]!.screeningStatus, null);
+  assert.equal(hits[0]!.minC3, null);
+  assert.equal(hits[0]!.nearZeroC3, null);
+  assert.equal(hits[0]!.grid, null);
+  assert.equal((envelope.assumptions ?? []).filter((entry) => entry === V3).length, 1, JSON.stringify(envelope.assumptions));
+});
+
+test('V3: a screeningStatus filter never matches an L0 body', async () => {
+  const support = await loadSupportData();
+  const l0 = new Set([...support].filter(([, record]) => record.tier === 'L0').map(([designation]) => designation));
+  assert.ok(l0.has('2018 LA'));
+  for (const screeningStatus of ['low_departure_c3', 'high_departure_c3', 'lambert_unconvergeable', 'propagator_failed']) {
+    const envelope = (await handler(registerSearchBodiesTool)({ screeningStatus, limit: 200 })).structuredContent as {
+      assumptions?: string[]; value: { results: Array<{ designation: string }>; coverage: { total: number } };
+    };
+    assert.ok(envelope.value.results.every((row) => !l0.has(row.designation)), screeningStatus);
+    assert.ok(!(envelope.assumptions ?? []).includes(V3), 'no L0 body in the answer, so no V3');
+  }
+  // The query "2018 LA" also matches other bodies (a substring); 2018 LA itself is never among them.
+  const named = (await handler(registerSearchBodiesTool)({ query: '2018 LA', screeningStatus: 'low_departure_c3', limit: 25 })).structuredContent as {
+    value: { results: Array<{ designation: string }> };
+  };
+  assert.ok(!named.value.results.some((row) => row.designation === '2018 LA'));
+  const unfiltered = (await handler(registerSearchBodiesTool)({ query: '2018 LA', limit: 25 })).structuredContent as {
+    value: { results: Array<{ designation: string }> };
+  };
+  assert.ok(unfiltered.value.results.some((row) => row.designation === '2018 LA'), 'setup: without the filter it is listed');
+});
+
+test('V3: a body that is not L0 is unchanged', async () => {
+  const body = (await handler(registerGetBodyTool)({ designation: '99942' })).structuredContent as {
+    assumptions?: string[]; value: { screening: { screeningStatus: string | null; minC3: unknown; grid: unknown; isCoOrbital: unknown } | null };
+  };
+  assert.ok(body.value.screening !== null);
+  assert.equal(typeof body.value.screening!.screeningStatus, 'string');
+  assert.ok(body.value.screening!.minC3 !== undefined && body.value.screening!.grid !== null);
+  assert.ok(!(body.assumptions ?? []).includes(V3));
+  const search = (await handler(registerSearchBodiesTool)({ query: '99942', limit: 25 })).structuredContent as {
+    assumptions?: string[]; value: { results: Array<{ designation: string; screeningStatus: string | null; grid: unknown; nearZeroC3: unknown }> };
+  };
+  const row = search.value.results.find((entry) => entry.designation === '99942');
+  assert.ok(row !== undefined);
+  assert.equal(typeof row.screeningStatus, 'string');
+  assert.ok(row.grid !== null && row.nearZeroC3 !== null);
+  assert.ok(!(search.assumptions ?? []).includes(V3));
+});

@@ -1,3 +1,8 @@
 # S20_TAIL3_2026-12-15: the last fixes on s20-tail (R1 to R4)
 .dispatch-scope
 tests/v2-eligibility-card.test.mjs
+mcp/src/tools/catalog-shared.ts
+mcp/src/tools/get-body.ts
+mcp/src/tools/search-bodies.ts
+mcp/test/agent-text.test.ts
+mcp/README.md
