@@ -7,6 +7,8 @@ import test from 'node:test';
 
 import { registerDlaFeasibilityTool, runDlaFeasibility } from '../src/tools/dla-feasibility.js';
 import { runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
+import { registerGetBodyTool } from '../src/tools/get-body.js';
+import { registerSearchBodiesTool } from '../src/tools/search-bodies.js';
 import { runExplainCell } from '../src/tools/explain-cell.js';
 import { runPorkchopScan } from '../src/tools/porkchop-scan.js';
 import { loadSupportData, notAValidTargetRefusal } from '../src/tools/eligibility-shared.js';
@@ -21,6 +23,16 @@ const readmeLine = (start: string): string => {
   assert.equal(lines.length, 1, start);
   return lines[0]!;
 };
+
+type Handler = (args: Record<string, unknown>) => Promise<{ structuredContent: Record<string, unknown> }>;
+
+/** The handler a tool registers, for the two tools that export no run function. */
+function handler(register: (server: never) => void): Handler {
+  let found: Handler | null = null;
+  register({ registerTool: (_name: string, _config: unknown, run: Handler) => { found = run; } } as never);
+  assert.ok(found);
+  return found;
+}
 
 /** The description a tool registers. */
 function description(register: (server: never) => void): string {
@@ -138,4 +150,30 @@ test('U4a and U4b: at a RED cell dla_feasibility keeps the site verdict among th
   assert.match(both.reason, /^Outside the supported orbit model: /);
   assert.equal(both.sites, undefined, 'no site rows among the values');
   assert.deepEqual(both.diagnostics?.sites.map((site) => site.verdict), ['RED']);
+});
+
+test('U5: the disclosure claim is about cell-tool answers that return a value, and no others', async () => {
+  assert.equal(
+    readmeLine('- For an L2 body'),
+    '- For an L2 body whose screening error is unmeasured, every cell-tool answer that returns a value carries `tierDisclosure`, the sentence the planner shows beside the mass; a refusal (such as a C3 beyond the curve) carries none, and `get_body` and `search_bodies` do not carry it.',
+  );
+  const fk3 = (await loadSupportData()).get('2020 FK3');
+  assert.ok(fk3 && fk3.tier === 'L2' && fk3.subReason === 'unmeasured');
+  const sentence = fullTierDisclosure(fk3)!;
+
+  const value = await runDlaFeasibility({ ...FK3_CELL });
+  assert.equal((value.value as { tierDisclosure?: string }).tierDisclosure, sentence);
+  const refused = await runExplainCell({ designation: '2020 FK3', departureDate: '2028-01-01', tofDays: 40, M: 0, vehicleId: 'falcon-heavy-expendable' });
+  assert.equal(refused.refusal?.code, 'out_of_envelope');
+  assert.match(refused.refusal?.reason ?? '', /payload anchors only for C3/);
+  assert.ok(!JSON.stringify(refused).includes(sentence));
+
+  const body = (await handler(registerGetBodyTool)({ designation: '2020 FK3' })).structuredContent;
+  assert.ok(body.value !== null);
+  const search = (await handler(registerSearchBodiesTool)({ query: '2020 FK3', limit: 25 })).structuredContent;
+  assert.ok(JSON.stringify(search.value).includes('2020 FK3'));
+  for (const envelope of [body, search]) {
+    assert.ok(!JSON.stringify(envelope).includes('tierDisclosure'));
+    assert.ok(!JSON.stringify(envelope).includes(sentence));
+  }
 });
