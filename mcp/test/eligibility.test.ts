@@ -576,13 +576,14 @@ test('L3: dla_feasibility carries C8 once at a RED site, eligible or not, and no
 });
 
 // SS9.27 item 3, T1 and T2: the two ruled sentences on the registered description and the README.
-test('T1 and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"', () => {
+// \u00a79.28 S4 amends T1 to U4a.
+test('T1 (as U4a) and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"', () => {
   let description = '';
   registerDlaFeasibilityTool({
     registerTool: (_name: string, config: { description: string }) => { description = config.description; }
   } as unknown as Parameters<typeof registerDlaFeasibilityTool>[0]);
-  const T1 = 'With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity"; the site verdict stays among the values.';
-  assert.ok(description.includes(` ${T1} `), description);
+  const U4A = 'With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity" and the site verdict among the values; a cell that is also ineligible follows the ineligible rule above.';
+  assert.ok(description.includes(` ${U4A} `), description);
 
   // dist/mcp/test -> mcp/
   const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8');

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { runDlaFeasibility } from '../src/tools/dla-feasibility.js';
+import { registerDlaFeasibilityTool, runDlaFeasibility } from '../src/tools/dla-feasibility.js';
 import { runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
 import { runExplainCell } from '../src/tools/explain-cell.js';
 import { runPorkchopScan } from '../src/tools/porkchop-scan.js';
@@ -15,6 +15,19 @@ import { EL10_SITE_OUTSIDE_BAND_ASSUMPTION } from '../../src/v2/porkchop/eligibi
 
 // dist/mcp/test -> mcp/
 const readme = () => readFileSync(new URL('../../../README.md', import.meta.url), 'utf8');
+/** The one README line that starts with `start`. */
+const readmeLine = (start: string): string => {
+  const lines = readme().split('\n').filter((line) => line.startsWith(start));
+  assert.equal(lines.length, 1, start);
+  return lines[0]!;
+};
+
+/** The description a tool registers. */
+function description(register: (server: never) => void): string {
+  let found = '';
+  register({ registerTool: (_name: string, config: { description: string }) => { found = config.description; } } as never);
+  return found;
+}
 
 const FK3_CELL = { designation: '2020 FK3', departureDate: '2027-07-11', tofDays: 266, M: 0 as const };
 // RED at Cape Canaveral and eligible (the P9 anchor).
@@ -101,4 +114,28 @@ test('U3\u2032: every L0 refusal speaks for this server; the planner keeps its o
       assert.equal(envelope.refusal?.reason, expected[designation], `${designation} ${envelope.tool}`);
     }
   }
+});
+
+test('U4a and U4b: at a RED cell dla_feasibility keeps the site verdict among the values when eligible, under diagnostics when not', async () => {
+  const U4A = 'With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity" and the site verdict among the values; a cell that is also ineligible follows the ineligible rule above.';
+  const text = description(registerDlaFeasibilityTool);
+  assert.ok(text.includes(` ${U4A} `), text);
+
+  const bullet = readmeLine('- A cell whose selected site is outside the direct-injection band');
+  assert.ok(bullet.endsWith(" the failing eligibility part's sentence is the `reason`. `dla_feasibility` reports the site verdict among its values at an eligible cell, and under `diagnostics` at an ineligible one."), bullet);
+
+  type Dla = { feasible: boolean; eligible: boolean; reason: string; sites?: Array<{ verdict: string }>; diagnostics?: { sites: Array<{ verdict: string }> } };
+  const eligible = (await runDlaFeasibility({ ...RED_CELL, siteId: 'cape-canaveral' })).value as Dla;
+  assert.equal(eligible.eligible, true);
+  assert.equal(eligible.reason, 'Not feasible at screening fidelity');
+  assert.deepEqual(eligible.sites?.map((site) => site.verdict), ['RED']);
+  assert.equal(eligible.diagnostics, undefined);
+
+  // 99942 past its support boundary, and RED at the Cape (the A3 cell).
+  const both = (await runDlaFeasibility({ designation: '99942', departureDate: '2027-04-07', tofDays: 903.4868421052632, M: 2, siteId: 'cape-canaveral' })).value as Dla;
+  assert.equal(both.eligible, false);
+  assert.equal(both.feasible, false);
+  assert.match(both.reason, /^Outside the supported orbit model: /);
+  assert.equal(both.sites, undefined, 'no site rows among the values');
+  assert.deepEqual(both.diagnostics?.sites.map((site) => site.verdict), ['RED']);
 });
