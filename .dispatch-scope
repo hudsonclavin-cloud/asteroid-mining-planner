@@ -1,8 +1,22 @@
-# S20_TAIL3_2026-12-15: the last fixes on s20-tail (R1 to R4)
+# S20_TAIL_DOCS_2026-12-14 step 1: site rebuild (build of 1701728)
 .dispatch-scope
-tests/v2-eligibility-card.test.mjs
-mcp/src/tools/catalog-shared.ts
-mcp/src/tools/get-body.ts
-mcp/src/tools/search-bodies.ts
-mcp/test/agent-text.test.ts
-mcp/README.md
+docs/assets/aboutV2-Swr7uxSO.js
+docs/assets/compareV2-BGmDtUEP.js
+docs/assets/display-body-label-C00B2dT5.js
+docs/assets/grid-compute-2lEW3Ejp.js
+docs/assets/porkchopV2-VZYIlAez.js
+docs/assets/relabel-copy-XGJRQw0P.js
+docs/assets/solarSystemV2-D0tNn_R2.js
+docs/assets/store-EDJZ63HV.js
+docs/v2/about/index.html
+docs/v2/compare/index.html
+docs/v2/porkchop/index.html
+docs/v2/solar-system/index.html
+docs/assets/aboutV2-Bem8ItyB.js
+docs/assets/compareV2-DXNAhOaB.js
+docs/assets/display-body-label-C-hQ5EJZ.js
+docs/assets/grid-compute-BnyMrZ9o.js
+docs/assets/porkchopV2-DzmTDed2.js
+docs/assets/relabel-copy-DkOGHLJL.js
+docs/assets/solarSystemV2-DchTSESY.js
+docs/assets/store-CHs4nuKf.js
