@@ -129,6 +129,7 @@ import {
   type Eligibility,
 } from '../../porkchop/eligibility.js';
 import {
+  compareStatusLine,
   EL6_NOT_CERTIFIED_CHIP,
   EL7_NOT_CERTIFIED_CHIP_TITLE,
   EL8_DOMINANCE_LEGEND_ADDITION,
@@ -771,7 +772,7 @@ function renderWithheldMassCell(
   const mass = notAValidTarget === null && typeof deliveredMass === 'number' ? deliveredMass : null;
   return h('td', { style: CELL_STYLE, 'data-eligibility': 'withheld' }, [
     h('span', { style: 'color:#cbd5e1;' }, '\u2014'),
-    ...(notAValidTarget !== null ? [notAValidTarget] : lines).map((line) =>
+    ...(notAValidTarget !== null ? [notAValidTarget] : lines.map(compareStatusLine)).map((line) =>
       h('span', { key: line, style: NOTE_STYLE + 'color:#fbbf24;' }, line),
     ),
     mass === null || estimate === undefined

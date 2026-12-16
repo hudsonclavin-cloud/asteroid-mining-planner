@@ -3,10 +3,11 @@
 // against docs/tier-sizing-per-body.json is checked in support-data.test.ts.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { validateLeafRefs } from '../src/envelope/index.js';
-import { runDlaFeasibility } from '../src/tools/dla-feasibility.js';
+import { registerDlaFeasibilityTool, runDlaFeasibility } from '../src/tools/dla-feasibility.js';
 import { runEstimateMissionCost } from '../src/tools/estimate-mission-cost.js';
 import { runExplainCell } from '../src/tools/explain-cell.js';
 import { porkchopScanInputSchema, runPorkchopScan } from '../src/tools/porkchop-scan.js';
@@ -339,7 +340,10 @@ test('E1-17: a RED launch-geometry cell returns feasible:false, the mass under d
   assert.equal(explained.stages, undefined);
   const stages = (explained.diagnostics as { stages: Array<{ stage: string }> }).stages;
   assert.ok(stages.some((stage) => stage.stage === 'screening-dv-and-delivered-mass'));
-  assert.ok((explain.assumptions ?? []).includes(EL10_SITE_OUTSIDE_BAND_ASSUMPTION));
+  // \u00a79.28 U2: explain_cell has its own variant; it emits no siteFeasible key.
+  assert.ok((explain.assumptions ?? []).includes(
+    'Selected site is outside the direct-injection screening band for this cell (site verdict RED); the delivered mass is under diagnostics and is not certified.',
+  ));
 
   // The same cell at a GREEN site is feasible with its mass at the top level, and no RED sentence.
   const green = await runEstimateMissionCost({ ...RED_CELL, vehicleId: 'falcon-heavy-expendable', siteId: 'vandenberg-sfb' });
@@ -481,13 +485,22 @@ const C8 = 'The selected site\'s launch geometry is outside its direct-injection
 test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d, Cape Canaveral)', async () => {
   const atCape = { ...RED_CELL, siteId: 'cape-canaveral' };
 
-  const estimate = (await runEstimateMissionCost({ ...atCape, vehicleId: 'falcon-heavy-expendable' })).value as Verdict;
+  // SS9.27 item 2.7: 2020 FK3 is L2 unmeasured, so every verdict at this RED cell carries its disclosure.
+  const fk3 = (await loadSupportData()).get('2020 FK3');
+  assert.ok(fk3 && fk3.tier === 'L2' && fk3.subReason === 'unmeasured');
+  const sentence = fullTierDisclosure(fk3);
+  const disclosure = (envelope: { value: unknown }) => (envelope.value as { tierDisclosure?: string }).tierDisclosure;
+
+  const estimateEnvelope = await runEstimateMissionCost({ ...atCape, vehicleId: 'falcon-heavy-expendable' });
+  assert.equal(disclosure(estimateEnvelope), sentence, 'estimate_mission_cost');
+  const estimate = estimateEnvelope.value as Verdict;
   assert.equal(estimate.feasible, false, 'estimate_mission_cost');
   assert.equal(estimate.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'estimate_mission_cost');
 
   for (const extra of [{}, { vehicleId: 'falcon-heavy-expendable' }]) {
     const envelope = await runExplainCell({ ...atCape, ...extra });
     const explain = envelope.value as Verdict;
+    assert.equal(disclosure(envelope), sentence, 'explain_cell');
     assert.equal(explain.feasible, false, 'explain_cell');
     assert.equal(explain.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'explain_cell');
     assert.ok((envelope.assumptions ?? []).includes(C8), `explain_cell carries C8: ${JSON.stringify(envelope.assumptions)}`);
@@ -495,6 +508,7 @@ test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d
 
   const dlaEnvelope = await runDlaFeasibility(atCape);
   const dla = dlaEnvelope.value as Verdict & { dla?: unknown; vInfDep?: unknown; sites?: Array<{ siteId: string; verdict: string; feasible: boolean }> };
+  assert.equal(disclosure(dlaEnvelope), sentence, 'dla_feasibility');
   assert.equal(dla.feasible, false, 'dla_feasibility');
   assert.equal(dla.reason, RED_LAUNCH_GEOMETRY_HEADLINE, 'dla_feasibility');
   assert.equal(dla.eligible, true, 'launch geometry is not a fifth eligibility part');
@@ -505,6 +519,7 @@ test('A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d
 
   // porkchop_scan takes no site, so launch geometry does not enter it.
   const scan = await runPorkchopScan({ designation: '2020 FK3', departureStart: '2027-06-12', departureEnd: '2027-06-13', tofMinDays: 300, tofMaxDays: 300.02, M: 0, gridDeparture: 2, gridTof: 2, topN: 4 });
+  assert.equal(disclosure(scan), sentence, 'porkchop_scan');
   const cells = (scan.value as { bestCells: Array<{ departureDate: string; tofDays: { value: number }; feasible: boolean; reason?: string }> }).bestCells;
   const cell = cells.find((entry) => entry.departureDate === '2027-06-12' && entry.tofDays.value === 300);
   assert.ok(cell, 'setup: the scan returns the cell');
@@ -538,4 +553,40 @@ test('A3: at a cell both RED and ineligible, every site tool reports the eligibi
   }
   const sites = ((await runDlaFeasibility(cell)).value as { diagnostics: { sites: Array<{ verdict: string }> } }).diagnostics.sites;
   assert.equal(sites[0]?.verdict, 'RED', 'setup: the cell is RED at the Cape');
+});
+
+// SS9.27 item 2.5: dla_feasibility carries C8 at RED, as explain_cell does.
+test('L3: dla_feasibility carries C8 once at a RED site, eligible or not, and nowhere else', async () => {
+  const count = (envelope: { assumptions?: readonly string[] }) => (envelope.assumptions ?? []).filter((entry) => entry === C8).length;
+  const red = await runDlaFeasibility({ ...RED_CELL, siteId: 'cape-canaveral' });
+  assert.equal(count(red), 1, JSON.stringify(red.assumptions));
+  assert.equal(red.assumptions?.[0], C8, 'C8 leads, as in explain_cell');
+  // RED and ineligible (the A3 cell).
+  const ineligible = await runDlaFeasibility({ designation: '99942', departureDate: '2027-04-07', tofDays: 903.4868421052632, M: 2, siteId: 'cape-canaveral' });
+  assert.equal((ineligible.value as Verdict).eligible, false, 'setup');
+  assert.equal(count(ineligible), 1, JSON.stringify(ineligible.assumptions));
+  // No siteId, a GREEN site, and an unsolved cell carry none.
+  for (const envelope of [
+    await runDlaFeasibility({ ...RED_CELL }),
+    await runDlaFeasibility({ ...RED_CELL, siteId: 'vandenberg-sfb' }),
+    await runDlaFeasibility({ ...THROUGH_SUN_CELL, siteId: 'cape-canaveral' }),
+  ]) {
+    assert.equal(count(envelope), 0, JSON.stringify(envelope.assumptions));
+  }
+});
+
+// SS9.27 item 3, T1 and T2: the two ruled sentences on the registered description and the README.
+// \u00a79.28 S4 amends T1 to U4a.
+test('T1 (as U4a) and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"', () => {
+  let description = '';
+  registerDlaFeasibilityTool({
+    registerTool: (_name: string, config: { description: string }) => { description = config.description; }
+  } as unknown as Parameters<typeof registerDlaFeasibilityTool>[0]);
+  const U4A = 'With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity" and the site verdict among the values; a cell that is also ineligible follows the ineligible rule above.';
+  assert.ok(description.includes(` ${U4A} `), description);
+
+  // dist/mcp/test -> mcp/
+  const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8');
+  const parts = readme.split(/\r?\n/).find((line) => line.includes('It has four parts'));
+  assert.ok(parts?.includes('`eligible` is true only when no part fails. When the solver fails, `launchCurve` is `"n/a"`: there is no C3 to check.'), parts);
 });

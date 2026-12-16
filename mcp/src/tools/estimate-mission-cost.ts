@@ -55,7 +55,7 @@ export function registerEstimateMissionCostTool(server: McpServer): void {
     'estimate_mission_cost',
     {
       title: 'Estimate mission screening cost',
-      description: 'Return the Slice 13 delivered-mass screening chain for one Lambert cell and vehicle. Unknown bodies return not_found; choosing a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its computed values under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED); bodies that no longer exist or cannot be propagated are refused.',
+      description: 'Return the Slice 13 delivered-mass screening chain for one Lambert cell and vehicle. Unknown bodies return not_found; choosing a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer except a refusal carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its computed values under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED); bodies that no longer exist or cannot be propagated are refused.',
       inputSchema: estimateMissionCostInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS

@@ -100,7 +100,7 @@ export interface ReturnGridExportInput {
   readonly hideUnsupported: boolean;
   /** ISO-8601 UTC, supplied by the caller so the builder stays pure. */
   readonly generatedAtUtc: string;
-  /** Aster's build id, when the app exposes one (it does not at present). */
+  /** The source commit the app was built from (see build-id.ts); null when the caller has none. */
   readonly buildId?: string | null;
 }
 

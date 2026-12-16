@@ -32,6 +32,14 @@ export function el3PairingUnverified(vehicle: string, curveSite: string, site: s
   return `Vehicle\u2013site pairing unverified: the ${vehicle} launch curve is quoted for ${curveSite}, not ${site}. Delivered mass not certified.`;
 }
 
+/**
+ * T8 (§9.27 item 2.9): Compare's mass column holds a reference mass, so there EL-1 to EL-3 say
+ * so. The planner and the MCP keep EL-1 to EL-3 as approved.
+ */
+export function compareStatusLine(line: string): string {
+  return line.replace('Delivered mass not certified.', 'Reference mass not certified.');
+}
+
 /** EL-4: an L0 body (destroyed, disintegrated, hyperbolic), refused everywhere by name. */
 export function el4NotAValidTarget(tierSentence: string): string {
   return `Not a valid target. ${tierSentence}`;
@@ -86,7 +94,7 @@ export const EL10_SITE_OUTSIDE_BAND_ASSUMPTION =
 
 // Front E close copy (\u00a79.26 item 4), approved by Hudson.
 
-/** C8: explain_cell's assumption for a cell whose selected site is outside its direct-injection band. */
+/** C8: explain_cell's and dla_feasibility's assumption for a cell whose selected site is outside its direct-injection band. */
 export const C8_RED_LAUNCH_GEOMETRY_ASSUMPTION =
   'The selected site\'s launch geometry is outside its direct-injection band (RED), so this cell is not feasible at screening fidelity.';
 

@@ -557,6 +557,21 @@ test('S3 and S11 the feasibility badge names its band, the RED advisory refuses 
   });
 });
 
+// SS9.27 item 2.9: the pinned readout names the branch, not its internal index.
+test('the pinned readout shows the Branch row and no "Branch index" row', async () => {
+  const { PorkchopView } = await loadView();
+  await withFakeDom(async (document) => {
+    const cells = gridCells(GRID_2X2, (point) => okCell(point, 0, 5));
+    const mount = await mountView(document, PorkchopView, baseProps(recordingClient(() => cells), GRID_2X2));
+    clickCell(findElements(mount, 'canvas')[0], GRID_2X2, 0, 0);
+    await flushEffects();
+    assert.ok(pinnedRowValue(mount, 'Branch').textContent.length > 0, mount.textContent);
+    assert.equal(pinnedRowValue(mount, 'Branch').nextSibling.textContent, 'C3', 'C3 follows the Branch row');
+    assert.ok(!mount.textContent.includes('Branch index'), mount.textContent);
+    await unmount(mount);
+  });
+});
+
 // ---------------------------------------------------------------- survivor 4: one unsupported cell still gets its notice
 
 test('S4 the shown-unsupported notice appears for exactly one cell, for two, and not for none', async () => {

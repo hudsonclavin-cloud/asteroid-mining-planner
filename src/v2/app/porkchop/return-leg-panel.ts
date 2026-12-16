@@ -1,5 +1,6 @@
 import { h, type ComponentChildren } from 'preact';
 import { formatJdC3GridLabel } from '../../boundary/c3-grid.js';
+import { BUILD_ID } from '../../porkchop/build-id.js';
 import type { Slice9AnchorSource } from '../../boundary/slice9-nea-catalog.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
 import type { GridDescriptor } from '../design/components/C3Value.js';
@@ -303,7 +304,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
           h('summary', { style: 'cursor:pointer;color:#a5b4cf;' }, RETURN_LEG_VECTORS_SUMMARY),
           h(
             'div',
-            { style: 'margin-top:6px;display:grid;grid-template-columns:max-content 1fr;gap:4px 10px;word-break:break-all;' },
+            { style: 'margin-top:6px;display:grid;grid-template-columns:fit-content(50%) minmax(0,1fr);overflow-wrap:anywhere;gap:4px 10px;' },
             h('span', null, RETURN_LEG_VECTOR_LABELS.vInfE),
             h('span', null, vectorText(branch.vInfE)),
             h('span', null, RETURN_LEG_VECTOR_LABELS.vInfAsteroidDeparture),
@@ -356,7 +357,7 @@ export function ReturnLegPanel(props: ReturnLegPanelProps) {
                 selection,
                 hideUnsupported: props.hideUnsupported,
                 generatedAtUtc: new Date().toISOString(),
-                buildId: null,
+                buildId: BUILD_ID,
               });
               downloadJson(returnGridDownloadFilename(props.bodyId, state.arrivalJD), JSON.stringify(exported));
             },

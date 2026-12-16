@@ -4,9 +4,9 @@
 // mcp/scripts/build-support-data.mjs) and shapes the verdict for the envelopes.
 
 import type { TierAssignment } from '../../../src/v2/boundary/tier-assignments.js';
-import { type Eligibility, isFailing, notAValidTargetReason } from '../../../src/v2/porkchop/eligibility.js';
-import { RED_LAUNCH_GEOMETRY_HEADLINE } from '../../../src/v2/porkchop/eligibility-copy.js';
-import { fullTierDisclosure } from '../../../src/v2/porkchop/tier-disclosure.js';
+import { type Eligibility, isFailing, isNotAValidTarget } from '../../../src/v2/porkchop/eligibility.js';
+import { el4NotAValidTarget, RED_LAUNCH_GEOMETRY_HEADLINE, tierSentence } from '../../../src/v2/porkchop/eligibility-copy.js';
+import { formatDisclosureDate, formatMillionKm, fullTierDisclosure } from '../../../src/v2/porkchop/tier-disclosure.js';
 import { type EvidenceEnvelope, refuse, type SourceRef } from '../envelope/index.js';
 import { gitCommitForPath, readRepoJson } from '../resources/repo.js';
 
@@ -51,6 +51,31 @@ export function supportDataProvenance(): SourceRef {
 }
 
 /**
+ * The MCP's L0 tier sentence (Nova's U3\u2032, approved by Hudson for the tail's finishing run). The
+ * planner draws porkchops for destroyed bodies, so its two sentences say the windows are "below";
+ * this server computes none. Every other L0 body, and a record missing the value a sentence needs,
+ * reads the planner's sentence.
+ */
+function mcpL0TierSentence(tier: TierAssignment): string {
+  if (tier.subReason === 'verified-destroyed-ephemeris-termination') {
+    const date = tier.terminationTdb === undefined ? null : formatDisclosureDate(tier.terminationTdb);
+    if (date !== null) {
+      return `This object no longer exists. Its JPL ephemeris terminates ${date} at a verified Earth impact. ` +
+        'This server computes no transfer windows for it: any computed from its last known orbit would describe a mission to nothing.';
+    }
+  }
+  if (tier.subReason === 'historically-destroyed-disintegration') {
+    const drift = tier.firstDayDriftKm === undefined ? null : formatMillionKm(tier.firstDayDriftKm);
+    if (drift !== null) {
+      return 'This object no longer exists. Comet 3D/Biela disintegrated in the 1840s-50s. That is historical record, ' +
+        `not ephemeris-verified. This server computes no transfer windows for it: any computed from 1832 elements would be ${drift} km ` +
+        "wrong on the window's first day.";
+    }
+  }
+  return tierSentence(tier);
+}
+
+/**
  * L0 (destroyed, disintegrated, hyperbolic): refused by name with EL-4, as an envelope and never
  * an exception. `out_of_envelope` is the existing code that fits: the body is outside what
  * Aster's screening model can represent. Null for any other body.
@@ -60,10 +85,10 @@ export function notAValidTargetRefusal(
   tier: TierAssignment | undefined,
   provenance: SourceRef[],
 ): EvidenceEnvelope<null> | null {
-  const reason = notAValidTargetReason(tier);
-  if (reason === null) {
+  if (tier === undefined || !isNotAValidTarget(tier)) {
     return null;
   }
+  const reason = el4NotAValidTarget(mcpL0TierSentence(tier));
   return refuse(tool, 'out_of_envelope', reason, 'choose a different target body', {
     provenance: [...provenance, supportDataProvenance()],
     validity_envelope: 'Bodies that exist and can be propagated (fidelity tiers L1 and L2) only.',
@@ -115,6 +140,10 @@ export function tierDisclosureField(tier: TierAssignment | undefined): { tierDis
   const sentence = fullTierDisclosure(tier);
   return sentence === null ? {} : { tierDisclosure: sentence };
 }
+
+/** \u00a79.28 U2: explain_cell's EL-10. It emits no `siteFeasible` key, so it names the site verdict it does emit. */
+export const EXPLAIN_SITE_OUTSIDE_BAND_ASSUMPTION =
+  'Selected site is outside the direct-injection screening band for this cell (site verdict RED); the delivered mass is under diagnostics and is not certified.';
 
 export const INELIGIBLE_ASSUMPTION =
   'Ineligible cells are returned as feasible:false values; the computed screening values sit under diagnostics and are not certified.';

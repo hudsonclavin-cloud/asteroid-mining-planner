@@ -116,7 +116,8 @@ const apophisEncounterLabel = (() => {
   const [year, month, day] = apophis.encounter.cd.slice(0, 11).split('-');
   return `${year}-${months[month]}-${day}`;
 })();
-const EL1 = `Outside the supported orbit model: arrival is at or after the ${apophisEncounterLabel} ${apophis.encounter.body} encounter. Delivered mass not certified.`;
+// SS9.27 item 2.9, T8: in Compare's mass column EL-1 to EL-3 read "Reference mass not certified.".
+const EL1 = `Outside the supported orbit model: arrival is at or after the ${apophisEncounterLabel} ${apophis.encounter.body} encounter. Reference mass not certified.`;
 // 2028-08-24 + 232.3 d arrives 2029-04-13, after the boundary; 2027-06-03 + 232.3 d arrives 2028-01-21, before it.
 const LATE = { dateIso: '2028-08-24', tofDays: 232.3 };
 const EARLY = { dateIso: '2027-06-03', tofDays: 232.3 };
@@ -137,6 +138,7 @@ test('an ineligible best window: "\u2014", EL-1 and the E-9 control; the control
   const hiddenText = textOf(hidden);
   assert.ok(hiddenText.startsWith('\u2014'), hiddenText);
   assert.ok(hiddenText.includes(EL1), hiddenText);
+  assert.ok(!hiddenText.includes('Delivered mass'), hiddenText);
   assert.ok(hiddenText.includes('show the estimate'), hiddenText);
   assert.ok(!hiddenText.includes(massText), `no mass before the control is used: ${hiddenText}`);
   assert.ok(!hiddenText.includes('Estimate, not certified'), hiddenText);
@@ -192,10 +194,11 @@ test('L2 blind and unbounded bodies (433 Eros) withhold the mass with EL-2', asy
   const text = textOf(massCell(m, row('asteroid-433'), eros));
   assert.ok(
     text.includes(
-      'Outside the supported orbit model. Delivered mass not certified. Aster measured the screening error for this object, but it exceeds the bound Aster can certify.',
+      'Outside the supported orbit model. Reference mass not certified. Aster measured the screening error for this object, but it exceeds the bound Aster can certify.',
     ),
     text,
   );
+  assert.ok(!text.includes('Delivered mass'), text);
   assert.ok(text.includes('show the estimate'), text);
   assert.equal(m.computeDominance([row('asteroid-433')], new Map([['asteroid-433', eros]])).get('asteroid-433'), 'not-certified');
 });
@@ -255,4 +258,22 @@ test('an ineligible best window with no delivered mass still reads not certified
   assert.equal(verdicts.get('asteroid-99942'), 'not-certified');
   const refusal = { ok: false, bodyId: 'asteroid-2015-d1', reason: 'not-propagatable', detail: 'detail sentence' };
   assert.equal(m.computeDominance([refusal], new Map([['asteroid-2015-d1', tiers['2015 D1']]])).get('asteroid-2015-d1'), 'insufficient-data');
+});
+
+// SS9.27 item 2.9, T8. Compare has no site selector, so EL-3 cannot render there; its variant is
+// pinned here. The planner's EL-1 to EL-3 stay as approved.
+test('T8: Compare\'s variant of EL-1 to EL-3 names the reference mass and leaves the planner strings alone', async () => {
+  await loadCompareRenderers();
+  const copy = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'eligibility-copy.js')).href);
+  const planner = [
+    copy.el1AfterEncounter('2028-09-12', 'Earth'),
+    copy.el2UnsupportedOrbit('A tier sentence.'),
+    copy.el3PairingUnverified('Falcon Heavy — Expendable', 'KSC', 'Vandenberg SFB'),
+  ];
+  assert.deepEqual(planner.map(copy.compareStatusLine), [
+    'Outside the supported orbit model: arrival is at or after the 2028-09-12 Earth encounter. Reference mass not certified.',
+    'Outside the supported orbit model. Reference mass not certified. A tier sentence.',
+    'Vehicle–site pairing unverified: the Falcon Heavy — Expendable launch curve is quoted for KSC, not Vandenberg SFB. Reference mass not certified.',
+  ]);
+  for (const line of planner) assert.ok(line.includes('Delivered mass not certified.'), line);
 });

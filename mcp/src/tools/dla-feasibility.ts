@@ -22,6 +22,7 @@ import {
   withinEarthSpan
 } from './compute-shared.js';
 import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
+import { C8_RED_LAUNCH_GEOMETRY_ASSUMPTION } from '../../../src/v2/porkchop/eligibility-copy.js';
 import {
   eligibilityFields,
   INELIGIBLE_ASSUMPTION,
@@ -46,7 +47,7 @@ export function registerDlaFeasibilityTool(server: McpServer): void {
     'dla_feasibility',
     {
       title: 'Assess DLA launch-site feasibility',
-      description: 'Return DLA and launch-site screening verdicts for one Lambert cell. Unknown bodies and unknown siteIds return not_found; departure dates outside the committed Earth ephemeris span return out_of_envelope. Every answer carries the eligibility check (solver and orbit support; this tool has no vehicle, so the pairing and launch-curve parts are n/a); an ineligible cell is feasible:false with the DLA and site rows under diagnostics. Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
+      description: 'Return DLA and launch-site screening verdicts for one Lambert cell. Unknown bodies and unknown siteIds return not_found; departure dates outside the committed Earth ephemeris span return out_of_envelope. Every answer except a refusal carries the eligibility check (solver and orbit support; this tool has no vehicle, so the pairing and launch-curve parts are n/a); an ineligible cell is feasible:false with the DLA and site rows under diagnostics. With a siteId, a cell whose selected site is outside its direct-injection band (RED) is feasible:false with reason "Not feasible at screening fidelity" and the site verdict among the values; a cell that is also ineligible follows the ineligible rule above. Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
       inputSchema: dlaFeasibilityInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS
@@ -208,6 +209,8 @@ export async function runDlaFeasibility(args: z.output<typeof dlaFeasibilityInpu
         },
     provenance: [...baseComputeProvenance(), supportDataProvenance()],
     assumptions: [
+      // SS9.27 item 2.5: C8 leads at RED, eligible or not, as in explain_cell.
+      ...(redLaunchGeometry ? [C8_RED_LAUNCH_GEOMETRY_ASSUMPTION] : []),
       ...(eligibility.eligible ? [] : [INELIGIBLE_ASSUMPTION]),
       'DLA is computed from departure v-infinity components in the ICRF/equatorial frame.',
       args.siteId ? `Only siteId=${args.siteId} was evaluated.` : 'All committed launch-site screening bands were evaluated.',

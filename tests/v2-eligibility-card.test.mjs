@@ -453,6 +453,16 @@ function costCard(document) {
   return card;
 }
 
+/** The value cell of the ΔV stack's Total ΔV row. */
+function stackTotalRow(document) {
+  const all = (node) => [node, ...(node.childNodes ?? []).flatMap(all)];
+  const heading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent.startsWith('ΔV stack — '));
+  assert.ok(heading, 'expected the stack heading');
+  const label = all(heading.parentNode).find((node) => node.localName === 'span' && node.textContent === 'Total ΔV');
+  assert.ok(label, 'expected the Total ΔV row');
+  return label.nextSibling.textContent;
+}
+
 function byData(node, value) {
   const all = (n) => [n, ...(n.childNodes ?? []).flatMap(all)];
   return all(node).filter((n) => n.nodeType === 1 && n.getAttribute('data-eligibility') === value);
@@ -681,9 +691,14 @@ test('C1: a pinned cell with no converged branch says the modeled delivered mass
   }
 });
 
-test('C7: sample return says what the shown mass is; one-way keeps its sentence', async () => {
-  const ONE_WAY = 'Delivered mass is arrival wet mass (no dry-mass modeling).';
-  const SAMPLE_RETURN = 'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns (no dry-mass modeling).';
+// SS9.27 item 3, T5 (replaces C7) and T6.
+test('T5 and T6: each mission mode says what the shown mass is, and the older sentences are gone', async () => {
+  const ONE_WAY = 'Delivered mass is the wet mass left after the rendezvous burn with its margin, and stationkeeping (no dry-mass modeling).';
+  const SAMPLE_RETURN = 'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns with their margin, and stationkeeping (no dry-mass modeling).';
+  const RETIRED = [
+    'Delivered mass is arrival wet mass (no dry-mass modeling).',
+    'In sample return, the mass shown is what remains after the rendezvous, asteroid-departure and entry-control burns (no dry-mass modeling).',
+  ];
   await withPage('?body=asteroid-99942', async (document) => {
     await pin(document, SHORT_TOF.x, SHORT_TOF.y);
     let card = costCard(document).textContent;
@@ -694,6 +709,44 @@ test('C7: sample return says what the shown mass is; one-way keeps its sentence'
     card = costCard(document).textContent;
     assert.ok(card.includes(`Mission mode: Sample return. ${SAMPLE_RETURN}`), card);
     assert.ok(!card.includes(ONE_WAY), card);
+    for (const retired of RETIRED) assert.ok(!document.app.textContent.includes(retired), retired);
+  });
+});
+
+// SS9.27 item 2.9 and item 3, T7 and T9 to T11: the renamed strings on the mounted page in both
+// modes, and the strings they replace are gone. C3 is the fake worker's 1 km^2/s^2.
+test('T7, T9 to T11: the card and the stack carry the ruled wording; one-way keeps "delivered to" and "Delivered mass"', async () => {
+  const PAYLOAD_ROW = 'Launch-vehicle payload at C3 1.00 km²/s² (pinned cell, shown to 3 significant figures)';
+  const EXPLAINER = 'the Modeled delivered mass card above does not, because the launch-vehicle payload at this C3 already pays for injection.';
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+    let card = costCard(document).textContent;
+    let page = document.app.textContent;
+    assert.match(card, /[0-9,]+ kgdelivered to 99942 /);
+    assert.match(card, /Delivered mass[0-9,]+ kg/);
+    assert.ok(!page.includes('at Earth entry, after the round trip'), page);
+    assert.ok(!page.includes('Mass at Earth entry'), page);
+    for (const mode of ['one-way', 'sample-return']) {
+      await selectMode(document, mode);
+      card = costCard(document).textContent;
+      page = document.app.textContent;
+      assert.ok(card.includes(PAYLOAD_ROW), card);
+      assert.ok(!page.includes('C3 used for payload lookup'), mode);
+      assert.ok(page.includes(EXPLAINER), mode);
+      assert.match(page, /of the full stack; the Modeled delivered mass card applies 5% to /);
+      assert.ok(!page.includes('cost card'), mode);
+    }
+    // Sample return: the headline's subline and the bold row name the mass left at Earth entry.
+    assert.match(card, /[0-9,]+ kgat Earth entry, after the round trip to 99942 /);
+    assert.match(card, /Mass at Earth entry[0-9,]+ kg/);
+    assert.ok(!card.includes('delivered to'), card);
+    assert.ok(!card.includes('Delivered mass'), card);
+    // The withheld headline (a post-boundary cell) carries the same subline.
+    await pin(document, LONG_TOF.x, LONG_TOF.y);
+    card = costCard(document).textContent;
+    assert.equal(byData(document.app, 'withheld').length, 1, 'setup: the headline is withheld');
+    assert.match(byData(document.app, 'withheld')[0].textContent, /^—at Earth entry, after the round trip to 99942 /);
+    assert.match(card, /Mass at Earth entry—/);
   });
 });
 
@@ -730,6 +783,15 @@ test('A1: past the curve, a cell that fails E1 offers the total alone behind E-9
       await pin(document, SHORT_TOF.x, SHORT_TOF.y);
       assert.equal(byData(document.app, 'estimate-control').length, 0, 'a passing cell offers nothing');
       assert.ok(!document.app.textContent.includes('Estimate, not certified'));
+      // SS9.27 item 2.3 (CA1-02, audit A2-01): the cell fails only on the launch curve, so it keeps
+      // its Total ΔV, a number and not withheld, one-way and in sample return.
+      for (const mode of ['one-way', 'sample-return']) {
+        await selectMode(document, mode);
+        const total = stackTotalRow(document);
+        assert.match(total, /^\d+\.\d{3} km\/s$/, `${mode}: the total is shown past the curve`);
+        assert.equal(byData(document.app, 'withheld').length, 0, `${mode}: nothing is withheld`);
+      }
+      await selectMode(document, 'one-way');
 
       await pin(document, LONG_TOF.x, LONG_TOF.y);
       assert.ok(costCard(document).textContent.includes(EL1), costCard(document).textContent);
@@ -744,4 +806,31 @@ test('A1: past the curve, a cell that fails E1 offers the total alone behind E-9
     workerC3 = 1;
     workerDlaDeg = 10;
   }
+});
+
+// SS9.27 item 2.1, SS9.28 item 2.7 (L1): a `max-content` label column sizes itself to the longest label
+// and pushes the values out of the sidebar. The fake DOM has no layout, so this pins the structure;
+// tools/layout-gate measures it in a real browser.
+test('L1: neither the card nor the stack sizes a label column with max-content, in either mode', async () => {
+  const all = (node) => [node, ...(node.childNodes ?? []).flatMap(all)];
+  const grids = (panel) => all(panel).filter((node) => node.nodeType === 1 && node.style.cssText.includes('display:grid'));
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+    for (const mode of ['one-way', 'sample-return']) {
+      await selectMode(document, mode);
+      const stackHeading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent.startsWith('\u0394V stack \u2014 '));
+      assert.ok(stackHeading, `expected the stack heading in ${mode}`);
+      for (const [name, panel, row] of [
+        ['card', costCard(document), 'Launch-vehicle payload at C3'],
+        ['stack', stackHeading.parentNode, 'Injection'],
+      ]) {
+        const found = grids(panel);
+        assert.ok(found.some((grid) => grid.textContent.includes(row)), `${name}, ${mode}: its value grid is rendered`);
+        for (const grid of found) {
+          assert.match(grid.style.cssText, /grid-template-columns:/, `${name}, ${mode}`);
+          assert.ok(!grid.style.cssText.includes('max-content'), `${name}, ${mode}: ${grid.style.cssText}`);
+        }
+      }
+    }
+  });
 });

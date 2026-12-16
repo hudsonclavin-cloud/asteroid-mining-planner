@@ -4,14 +4,12 @@ import { z } from 'zod';
 import type { Slice9NeaBody } from '../../../src/v2/boundary/slice9-nea-catalog.js';
 import { dlaDegFromVInf } from '../../../src/v2/core/lambert/dla.js';
 import { type CanonicalState } from '../../../src/v2/core/types.js';
-import {
-  C8_RED_LAUNCH_GEOMETRY_ASSUMPTION,
-  EL10_SITE_OUTSIDE_BAND_ASSUMPTION
-} from '../../../src/v2/porkchop/eligibility-copy.js';
+import { C8_RED_LAUNCH_GEOMETRY_ASSUMPTION } from '../../../src/v2/porkchop/eligibility-copy.js';
 import { NON_FINITE_C3, payloadAtC3 } from '../../../src/v2/porkchop/launch-vehicles.js';
 import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
 import {
   eligibilityFields,
+  EXPLAIN_SITE_OUTSIDE_BAND_ASSUMPTION,
   INELIGIBLE_ASSUMPTION,
   ineligibleReason,
   notAValidTargetRefusal,
@@ -60,7 +58,7 @@ export function registerExplainCellTool(server: McpServer): void {
     'explain_cell',
     {
       title: 'Explain one Lambert cell',
-      description: 'Return the ordered derivation trail for one departure/TOF cell. Unknown bodies return not_found; selecting a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its derivation trail under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED). Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
+      description: 'Return the ordered derivation trail for one departure/TOF cell. Unknown bodies return not_found; selecting a vehicle outside its published C3 curve returns out_of_envelope instead of extrapolating. Every answer except a refusal carries the eligibility check (solver, orbit support, vehicle-site pairing, launch curve); an ineligible cell is feasible:false with its derivation trail under diagnostics, and so is a cell whose selected site is outside the direct-injection band (RED). Bodies that no longer exist or cannot be propagated (L0) are refused with out_of_envelope.',
       inputSchema: explainCellInputSchema,
       outputSchema: evidenceEnvelopeOutputSchema,
       annotations: CLOSED_WORLD_TOOL_ANNOTATIONS
@@ -375,7 +373,7 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
     assumptions.unshift(INELIGIBLE_ASSUMPTION);
   }
   if (redLaunchGeometry && vehicle) {
-    assumptions.unshift(EL10_SITE_OUTSIDE_BAND_ASSUMPTION);
+    assumptions.unshift(EXPLAIN_SITE_OUTSIDE_BAND_ASSUMPTION);
   }
   // \u00a79.26 item 2.2: C8 says why the cell is not feasible, with or without a vehicle.
   if (redLaunchGeometry) {

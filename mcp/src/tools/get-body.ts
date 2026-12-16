@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { makeEnvelope, refuse } from '../envelope/index.js';
 import { evidenceEnvelopeOutputSchema } from './envelope-schema.js';
 import { CLOSED_WORLD_TOOL_ANNOTATIONS, toolResult } from './common.js';
-import { fullBodyRecord, loadCatalogContext } from './catalog-shared.js';
+import { fullBodyRecord, l0Designations, L0_SCREENING_ASSUMPTION, loadCatalogContext } from './catalog-shared.js';
+import { supportDataProvenance } from './eligibility-shared.js';
 
 const getBodyInputSchema = z.object({
   designation: z.string().trim().min(1)
@@ -40,13 +41,15 @@ export function registerGetBodyTool(server: McpServer): void {
       }
 
       const screen = context.screenByBodyId.get(body.bodyId);
+      const l0 = (await l0Designations()).has(body.designation);
       return toolResult(makeEnvelope({
         tool: 'get_body',
-        value: fullBodyRecord(body, screen ?? null, context.screeningGrid),
-        provenance: context.provenance,
+        value: fullBodyRecord(body, screen ?? null, context.screeningGrid, l0),
+        provenance: l0 ? [...context.provenance, supportDataProvenance()] : context.provenance,
         assumptions: [
           'Physical-parameter confidence is assumed because the Slice 9 catalog boundary does not distinguish measured/derived/assumed per field.',
-          'screeningStatus is the existing Lambert screen-cache status joined by bodyId; missing screen rows are returned as null rather than inferred.'
+          'screeningStatus is the existing Lambert screen-cache status joined by bodyId; missing screen rows are returned as null rather than inferred.',
+          ...(l0 ? [L0_SCREENING_ASSUMPTION] : [])
         ],
         validity_envelope: 'Closed-world Slice 9 NEA fixture joined to the committed Lambert screening cache when present.'
       }));
