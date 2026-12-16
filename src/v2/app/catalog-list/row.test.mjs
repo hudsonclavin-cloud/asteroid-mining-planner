@@ -355,3 +355,30 @@ test('non-L0 and L0 rows: the class tag and the C3 text are separate elements wi
 function textOfNode(node) {
   return collectTexts(node).join('');
 }
+
+// SS9.29 N2: on a row that carries a status chip, the near-zero chip, the close-approach caveat and
+// the tier chip (1998 DK36), the name element was squeezed to a sliver (`flex: 1` on a 0 basis,
+// beside chips that never shrink). tools/layout-gate measures the real widths in a browser; the
+// rendered tree pins the rule that keeps the name from being squeezed.
+test('N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap', async () => {
+  const modules = await loadModules();
+  for (const [designation, orbitClass] of [['1998 DK36', 'IEO'], ['99942', 'ATE'], ['433', 'AMO']]) {
+    const tree = modules.renderRow(committedRow(modules, designation, orbitClass), 0);
+    const line = findNode(tree, (node) => node.type === 'div' && node.props?.style?.display === 'flex' && Array.isArray(node.props.children) && node.props.children[0]?.props?.style?.fontWeight === 600);
+    assert.ok(line, `${designation}: found the name line`);
+    assert.equal(line.props.style.flexWrap, 'wrap', `${designation}: the chips wrap instead of squeezing the name`);
+    const style = line.props.children[0].props.style;
+    const [grow, shrink, basis] = String(style.flex).split(/\s+/);
+    assert.ok(Number(grow) >= 0 && Number(shrink) === 0, `${designation}: the name never shrinks (flex: ${style.flex})`);
+    assert.equal(basis, 'auto', `${designation}: the name's basis is its own text, not 0`);
+    assert.match(String(style.minWidth), /^[1-9]\d*(\.\d+)?(ch|px|em|rem)$/, `${designation}: a non-zero minimum width`);
+    assert.equal(style.maxWidth, '100%', `${designation}: a name wider than the row ellipsizes at the row's edge`);
+    assert.equal(style.textOverflow, 'ellipsis');
+    // No row style sizes anything from its content.
+    assert.ok(!JSON.stringify(tree.props.children).includes('max-content'), `${designation}: no max-content rule`);
+  }
+  const dk36 = collectTexts(modules.renderRow(committedRow(modules, '1998 DK36', 'IEO'), 0));
+  for (const chip of ['low C3', 'near-zero C3', 'close approach \u2014 see caveat']) {
+    assert.ok(dk36.includes(chip), `1998 DK36 carries the ${chip} chip, so the case is the squeezed one`);
+  }
+});

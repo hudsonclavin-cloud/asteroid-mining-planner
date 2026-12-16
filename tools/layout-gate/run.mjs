@@ -6,6 +6,9 @@
 // It serves <built site dir> on 127.0.0.1 at the site's base path, drives the installed Chrome,
 // prints one Markdown row per page, mode and width, and exits 0 only when every row passes.
 // A layout failure exits 1; a usage error or a run that could not measure exits 2.
+//
+// It also measures the solar-system catalog list (SS9.29 N2): every rendered row's name element
+// must be wider than 0, inside its row and readable.
 
 import { createReadStream, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -16,6 +19,8 @@ const BASE_PATH = '/asteroid-mining-planner/';
 const WIDTHS = [1150, 1400, 1900];
 const HEIGHT = 2800;
 const PANELS = ['card', 'stack', 'returnLeg'];
+/** A catalog name is readable when it shows whole, or is at least this wide (a name wider than the row ellipsizes). */
+const NAME_READABLE_PX = 96;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -186,6 +191,45 @@ const PAGES = [
   { id: '2018-LA', query: '?body=2018%20LA', pins: [{ name: 'lowestC3', run: pinLowest }] },
 ];
 
+// The catalog list: each scenario sweeps the list's scroll range and measures every row it renders.
+const CATALOG = [
+  { id: 'default list', apply: async () => {} },
+  { id: 'Atira filter', apply: async (page) => { await page.locator('button', { hasText: /^(Atira|IEO)$/ }).first().click(); } },
+  { id: 'search "1998 DK"', apply: async (page) => { await page.fill('#catalog-search', '1998 DK'); } },
+];
+
+/** Runs in the page: the rendered rows' name elements against their rows. */
+function measureCatalogRows(minReadable) {
+  return [...document.querySelectorAll('button.catalog-list-row')].map((row) => {
+    const name = row.children[0]?.children[0];
+    if (!name) return { text: '(no name element)', width: 0, inside: false, readable: false, fitsHeight: false };
+    const box = row.getBoundingClientRect();
+    const rect = name.getBoundingClientRect();
+    const inside = rect.left >= box.left - 0.5 && rect.right <= box.right + 0.5;
+    const truncated = name.scrollWidth > name.clientWidth + 1;
+    const readable = rect.width > 0 && (!truncated || rect.width >= minReadable);
+    return { text: name.textContent, width: Math.round(rect.width * 10) / 10, rowWidth: Math.round(box.width), inside, readable, fitsHeight: row.scrollHeight <= row.clientHeight + 1 };
+  });
+}
+
+async function measureCatalog(page, scenario) {
+  await scenario.apply(page);
+  await page.waitForTimeout(1500);
+  const scroller = page.locator('button.catalog-list-row').first().locator('xpath=../../..');
+  const { scrollHeight, clientHeight } = await scroller.evaluate((el) => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+  const steps = Math.min(60, Math.max(1, Math.ceil(scrollHeight / (clientHeight * 0.7))));
+  const seen = new Map();
+  for (let step = 0; step <= steps; step += 1) {
+    await scroller.evaluate((el, top) => { el.scrollTop = top; }, Math.round(((scrollHeight - clientHeight) * step) / steps));
+    await page.waitForTimeout(150);
+    for (const entry of await page.evaluate(`(${measureCatalogRows.toString()})(${NAME_READABLE_PX})`)) seen.set(entry.text, entry);
+  }
+  const rows = [...seen.values()];
+  const failing = rows.filter((entry) => !(entry.width > 0 && entry.inside && entry.readable && entry.fitsHeight));
+  const dk36 = rows.find((entry) => entry.text.includes('DK36')) ?? null;
+  return { measured: rows.length, narrowest: rows.length === 0 ? 0 : Math.min(...rows.map((entry) => entry.width)), failing: failing.slice(0, 6), failingCount: failing.length, dk36 };
+}
+
 // The controls: pages with no known overflow, measured by the same function.
 const CONTROLS = [
   { id: 'compare', path: 'v2/compare/?bodies=433,163693,99942', cells: 'td, th' },
@@ -226,6 +270,19 @@ async function run({ playwright, build, out, label }) {
         }
         await context.close();
       }
+      for (const scenario of CATALOG) {
+        const context = await browser.newContext({ viewport: { width, height: 1000 } });
+        const page = await context.newPage();
+        page.on('pageerror', (error) => errors.push(`catalog ${scenario.id} ${width}: ${error.message}`));
+        await page.goto(`${base}v2/solar-system/`);
+        await page.locator('button.catalog-list-row').first().waitFor({ timeout: 120_000 });
+        await page.waitForTimeout(3000);
+        const measured = await measureCatalog(page, scenario);
+        await page.screenshot({ path: path.join(out, `${label}-catalog-${scenario.id.replace(/\W+/g, '-')}-${width}.png`) });
+        const ok = measured.measured > 0 && measured.failingCount === 0;
+        rows.push({ page: `catalog: ${scenario.id}`, width, mode: 'catalog', ok, catalog: measured });
+        await context.close();
+      }
       for (const control of CONTROLS) {
         const context = await browser.newContext({ viewport: { width, height: HEIGHT } });
         const page = await context.newPage();
@@ -260,6 +317,13 @@ async function run({ playwright, build, out, label }) {
   console.log('| Page | Width | Mode | Card | Stack | Return leg | aside scroll/client | Departure |');
   console.log('|---|---|---|---|---|---|---|---|');
   for (const row of rows) {
+    if (row.catalog) {
+      const c = row.catalog;
+      const dk = c.dk36 === null ? 'not rendered' : `${c.dk36.width} px`;
+      console.log(`| ${row.page} | ${row.width} | catalog | ${row.ok ? 'pass' : 'FAIL'} (${c.measured} rows, narrowest name ${c.narrowest} px, ${c.failingCount} failing, 1998 DK36 name: ${dk}) | | | | |`);
+      for (const bad of c.failing) console.log(`|   failing row | | | "${bad.text}" width ${bad.width} px in a ${bad.rowWidth} px row; inside ${bad.inside}; readable ${bad.readable}; fits height ${bad.fitsHeight} | | | | |`);
+      continue;
+    }
     if (row.control) {
       console.log(`| ${row.page} | ${row.width} | control | ${row.ok ? 'pass' : 'FAIL'} (${row.control.measured} cells, document ${row.control.scrollWidth}/${row.control.clientWidth}) | | | | |`);
       continue;

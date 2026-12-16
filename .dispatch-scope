@@ -1,4 +1,7 @@
-# S20_FINAL_2026-12-16: N1, the stack withholds only what it depends on
+# S20_FINAL_2026-12-16: N2, no catalog row hides its name; G1 extended to the catalog list
 .dispatch-scope
-src/v2/app/porkchop/main.ts
-tests/v2-sample-return-total.test.mjs
+src/v2/app/catalog-list/row.ts
+src/v2/app/catalog-list/row.test.mjs
+src/v2/app/catalog-list/types.ts
+tools/layout-gate/run.mjs
+tools/layout-gate/README.md

@@ -35,6 +35,8 @@ function isSuppressedQualityBadge(data: CatalogListRowData): boolean {
 /** Visible context for an L0 row's numeric C3 (S18 Item 3). */
 export const L0_C3_CONTEXT = 'computed from the last known orbit';
 const C3_FAMILY_CONTEXT = 'single-revolution (M=0)';
+/** The narrowest a body name may render before its chips wrap instead (N2). */
+export const NAME_MIN_WIDTH = '8ch';
 const L0_C3_TITLE =
   'Computed from the last known orbit. This object is tier L0, so the value is not a screening-quality signal.';
 
@@ -119,11 +121,14 @@ export function renderRow(
       h(
         'div',
         {
+          // N2 (SS9.29): the name is never squeezed. The chips share the line only where they fit
+          // beside the whole name; otherwise they wrap to the next line.
           style: {
             display: 'flex',
+            flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '8px',
+            gap: '2px 8px',
           },
         },
         h(
@@ -135,32 +140,51 @@ export function renderRow(
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
-              flex: 1,
+              // Grow, never shrink, and never below a readable width; a name wider than the row
+              // still ellipsizes at the row's edge.
+              flex: '1 0 auto',
+              minWidth: NAME_MIN_WIDTH,
+              maxWidth: '100%',
             },
           },
           displayBodyLabel(data.name, data.designation),
         ),
-        isSuppressedQualityBadge(data)
-          ? null
-          : StatusBadge({ status: data.screen.status }),
-        NearZeroC3Badge({ flagged: nearZeroC3Flagged && !hideNearZeroC3 }),
-        nearZeroC3Flagged
-          ? h(
-              'span',
-              {
-                title: 'Close approach — see the near-zero C3 caveat before treating this as a planning number.',
-                style: 'font-size:10px;color:#fbbf24;white-space:nowrap;flex-shrink:0;',
-              },
-              'close approach — see caveat',
-            )
-          : null,
-        StatusBadge({
-          status: data.tier.tier,
-          label: data.tier.tier,
-          // S18 Item 5: the FULL disclosure sentence (values from the committed
-          // artifact), never the slug; the legend line if a value is missing.
-          title: fullTierDisclosure(data.tier) ?? legendLineFor(data.tier.tier),
-        }),
+        h(
+          'span',
+          {
+            style: {
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              gap: '2px 8px',
+              marginLeft: 'auto',
+              minWidth: 0,
+              maxWidth: '100%',
+            },
+          },
+          isSuppressedQualityBadge(data)
+            ? null
+            : StatusBadge({ status: data.screen.status }),
+          NearZeroC3Badge({ flagged: nearZeroC3Flagged && !hideNearZeroC3 }),
+          nearZeroC3Flagged
+            ? h(
+                'span',
+                {
+                  title: 'Close approach — see the near-zero C3 caveat before treating this as a planning number.',
+                  style: 'font-size:10px;color:#fbbf24;white-space:nowrap;flex-shrink:0;',
+                },
+                'close approach — see caveat',
+              )
+            : null,
+          StatusBadge({
+            status: data.tier.tier,
+            label: data.tier.tier,
+            // S18 Item 5: the FULL disclosure sentence (values from the committed
+            // artifact), never the slug; the legend line if a value is missing.
+            title: fullTierDisclosure(data.tier) ?? legendLineFor(data.tier.tier),
+          }),
+        ),
       ),
       deEmphasizeC3
         ? h(
