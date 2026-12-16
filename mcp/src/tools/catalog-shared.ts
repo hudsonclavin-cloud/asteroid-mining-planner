@@ -19,6 +19,7 @@ import { isNotAValidTarget } from '../../../src/v2/porkchop/eligibility.js';
 import { quantity, type SourceRef } from '../envelope/index.js';
 import { gitCommitForPath, readRepoJson } from '../resources/repo.js';
 import { loadSupportData } from './eligibility-shared.js';
+import type { BestWindowEligibility } from './best-window.js';
 import { nearZeroC3EnvelopeField } from './near-zero-c3.js';
 
 export const CATALOG_FIXTURE_PATH = 'tests/fixtures/v2/nea-catalog-slice9.json';
@@ -64,6 +65,8 @@ export interface BodySummary {
   minC3: ReturnType<typeof quantity> | null;
   nearZeroC3: ReturnType<typeof nearZeroC3EnvelopeField>;
   grid: CachedC3Grid;
+  /** Whether the cached best window passes orbitSupport (R1); null for an L0 body or a body with no window. */
+  bestWindowEligibility: BestWindowEligibility | null;
 }
 
 /** An L0 body's summary: listed, with every screen-cache field null (V3). */
@@ -119,8 +122,8 @@ export async function loadCatalogContext(): Promise<CatalogContext> {
 }
 
 export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid): BodySummary;
-export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid, l0: boolean): BodySummary | L0BodySummary;
-export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid, l0 = false): BodySummary | L0BodySummary {
+export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid, l0: boolean, windowEligibility?: BestWindowEligibility | null): BodySummary | L0BodySummary;
+export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid, l0 = false, windowEligibility: BestWindowEligibility | null = null): BodySummary | L0BodySummary {
   if (l0) {
     return {
       bodyId: body.bodyId,
@@ -132,7 +135,8 @@ export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, gr
       inv014Tier: body.inv014Tier,
       minC3: null,
       nearZeroC3: null,
-      grid: null
+      grid: null,
+      bestWindowEligibility: null
     };
   }
   return {
@@ -150,11 +154,18 @@ export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, gr
           sourceIds: ['screen-cache-boundary']
         }),
     nearZeroC3: nearZeroC3EnvelopeField(screen.minC3),
-    grid
+    grid,
+    bestWindowEligibility: windowEligibility
   };
 }
 
-export function fullBodyRecord(body: Slice9NeaBody, screen: LambertScreenResult | null, grid: CachedC3Grid, l0 = false): Record<string, unknown> {
+export function fullBodyRecord(
+  body: Slice9NeaBody,
+  screen: LambertScreenResult | null,
+  grid: CachedC3Grid,
+  l0 = false,
+  windowEligibility: BestWindowEligibility | null = null
+): Record<string, unknown> {
   return {
     bodyId: body.bodyId,
     bodyClass: body.bodyClass,
@@ -248,7 +259,8 @@ export function fullBodyRecord(body: Slice9NeaBody, screen: LambertScreenResult 
             sourceIds: ['screen-cache-boundary']
           }),
       isCoOrbital: screen.isCoOrbital
-    }
+    },
+    bestWindowEligibility: windowEligibility
   };
 }
 
