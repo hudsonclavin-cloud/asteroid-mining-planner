@@ -1118,6 +1118,46 @@ test('A1: an L0 body in one-way mode shows no total, EL-4 and no control', async
   assert.equal(estimateControls().length, 0);
 });
 
+const EL3_PREFIX = 'Vehicle\u2013site pairing unverified';
+const stackNumbers = () => ['Total \u0394V', 'Subtotal', 'Margin (10% of full \u0394V stack)'].map((name) => row(stack(), name));
+
+// SS9.29 N1: the stack is a vehicle- and site-agnostic total, so an unverified pairing (EL-3) does
+// not withhold it. The card keeps EL-3 and its E-9 control, which now reveals the mass alone.
+test('N1: an EL-3-only cell keeps its numeric Total, Subtotal and Margin, one-way and in sample return, with no EL-3 line in the stack', async () => {
+  await mount('?body=99942', oneReturn({ vInfAsteroidDepartureKmps: 3.25 }));
+  await pin(PIN_EARLY);
+  await chooseSite('Vandenberg SFB');
+  assert.ok(statusLines().startsWith(EL3_PREFIX), `the card keeps EL-3: ${statusLines()}`);
+  assert.equal(estimateControls().length, 1, 'the control reveals the mass');
+  for (const mode of ['one-way', 'sample-return']) {
+    await selectMode(mode);
+    const numbers = stackNumbers();
+    for (const value of numbers) assert.match(value, /^\d+\.\d{3} km\/s/, `${mode}: ${value}`);
+    assert.equal(numbers[0], mode === 'one-way' ? byHandOneWay().total : byHand(3.25, 3).total, mode);
+    assert.ok(!stack().textContent.includes(EL3_PREFIX), `${mode}: no EL-3 line in the stack`);
+    assert.equal(byAttr(stack(), 'data-sample-return', 'status').length, 0, mode);
+    assert.ok(statusLines().startsWith(EL3_PREFIX), `${mode}: the card keeps EL-3`);
+  }
+  await selectMode('one-way');
+  await click(estimateControls()[0]);
+  assert.deepEqual(withheldTotal(), [], 'the control reveals no total: it is already shown');
+  assert.equal(estimateCount(), 1, 'the mass only');
+  assert.ok(card().textContent.includes(`Estimate, not certified: ${byHandOneWay().mass}.`), card().textContent);
+});
+
+test('N1: an EL-1 cell is still withheld, and the stack names EL-1 alone even where EL-3 also fails', async () => {
+  await mount('?body=99942');
+  await pin(PIN_LATE);
+  await chooseSite('Vandenberg SFB');
+  assert.ok(statusLines().includes(EL3_PREFIX) && statusLines().startsWith('Outside the supported orbit model: '), statusLines());
+  assertTotalWithheld(byHandOneWay().total);
+  assert.ok(!stack().textContent.includes(EL3_PREFIX), 'EL-3 is on the card, not in the stack');
+  assert.deepEqual(byAttr(stack(), 'data-sample-return', 'status').map((node) => node.textContent), [statusLines().split(EL3_PREFIX)[0]]);
+  assert.equal(estimateControls().length, 1);
+  await click(estimateControls()[0]);
+  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${byHandOneWay().total}.`]);
+});
+
 /** Reveal the estimate, make one change, and require it hidden again. */
 async function assertHiddenAfter(name, change) {
   if (estimateControls()[0].textContent !== 'hide the estimate') await click(estimateControls()[0]);
@@ -1139,15 +1179,23 @@ test('A1: the pin, site, vehicle and mode each hide a revealed one-way total at 
   await assertHiddenAfter('site', () => chooseSite('Vandenberg SFB'));
 });
 
-test('A1: the filter hides a revealed sample-return total', async () => {
+// SS9.29 N1: this test encoded EL-3 withholding the stack's total. The pairing alone no longer does:
+// the stack shows its total at Vandenberg SFB, and E-9 reveals the mass only.
+test('A1: the filter hides a revealed sample-return mass estimate; the total stays shown at an EL-3-only cell', async () => {
   await sampleReturnAt('?body=99942', PIN_EARLY, twoReturns);
   // Vandenberg SFB fails the pairing only, so both filter states have a selected return.
   await chooseSite('Vandenberg SFB');
+  assert.equal(row(stack(), 'Total \u0394V'), byHand(3.25, 8).total);
   await click(estimateControls()[0]);
-  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${byHand(3.25, 8).total}.`]);
+  assert.deepEqual(withheldTotal(), []);
+  assert.equal(estimateCount(), 1, 'the mass only');
+  assert.ok(card().textContent.includes(`Estimate, not certified: ${byHand(3.25, 8).mass}.`), card().textContent);
+  assert.equal(row(stack(), 'Total \u0394V'), byHand(3.25, 8).total);
   await click(panelButton('show it'));
   assert.equal(estimateCount(), 0);
   assert.equal(estimateControls()[0].textContent, 'show the estimate');
+  assert.equal(row(stack(), 'Total \u0394V'), byHand(1.5, 9).total);
   await click(estimateControls()[0]);
-  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${byHand(1.5, 9).total}.`]);
+  assert.deepEqual(withheldTotal(), []);
+  assert.ok(card().textContent.includes(`Estimate, not certified: ${byHand(1.5, 9).mass}.`), card().textContent);
 });

@@ -1,12 +1,4 @@
-# S20_MCP_CATALOG_2026-12-16: bestWindowEligibility on get_body/search_bodies (F1), publish gate runs the eval (F2)
+# S20_FINAL_2026-12-16: N1, the stack withholds only what it depends on
 .dispatch-scope
-mcp/src/tools/best-window.ts
-mcp/src/tools/catalog-shared.ts
-mcp/src/tools/get-body.ts
-mcp/src/tools/search-bodies.ts
-mcp/test/catalog-eligibility.test.ts
-mcp/README.md
-mcp/package.json
-mcp/scripts/prepublish-gate.mjs
-mcp/test/prepublish-gate.test.ts
-STATUS.md
+src/v2/app/porkchop/main.ts
+tests/v2-sample-return-total.test.mjs

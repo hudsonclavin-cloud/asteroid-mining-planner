@@ -58,6 +58,7 @@ import { supportBoundaryFor } from '../../porkchop/support-boundary.js';
 import {
   checkEligibility,
   eligibilityStatusLines,
+  isFailing,
   notAValidTargetReason,
   type Eligibility,
 } from '../../porkchop/eligibility.js';
@@ -859,15 +860,20 @@ function PorkchopDedicatedPage() {
   // An orbit or pairing failure withholds the headline; the mass waits behind E-9 (EL-5).
   const massWithheld = costCardState !== null && costCardState.statusLines.length > 0;
   const sampleReturnMode = selectedMode === 'sample-return';
-  // SS9.26 item 2.1 (A1): in both modes the total is withheld the way E1 withholds the mass,
-  // status line first.
-  const totalStatusLines = notAValidTarget !== null ? [notAValidTarget] : costCardState?.statusLines ?? [];
+  // SS9.29 N1: the stack is a vehicle- and site-agnostic total, so it withholds only what it
+  // depends on: the orbit (EL-1, EL-2) and a body refused by name (EL-4). A solver failure leaves
+  // no stack at all. An unverified pairing (EL-3) or a launch-curve failure does not withhold it.
+  const orbitFailure = costCardState !== null && isFailing(costCardState.eligibility.orbitSupport)
+    ? costCardState.eligibility.orbitSupport.reason
+    : null;
+  const totalStatusLines = notAValidTarget !== null ? [notAValidTarget] : orbitFailure !== null ? [orbitFailure] : [];
   // There is a total one-way, and in sample return once a return is selected.
   const totalComputed = !sampleReturnMode || sampleReturn?.kind === 'selected';
   const totalShown = totalComputed && totalStatusLines.length === 0;
-  // The card's E-9 control reveals the withheld total, with the mass where there is one; at RED
-  // it offers the total and never a mass. A body refused by name gets no control.
-  const totalOffered = totalComputed && massWithheld && notAValidTarget === null;
+  // The card's E-9 control reveals what is hidden: the stack's withheld total, and the mass where
+  // there is one; at RED it offers the total and never a mass. Where only the pairing fails the
+  // total is shown, so the control reveals the mass alone. A body refused by name gets no control.
+  const totalOffered = totalComputed && orbitFailure !== null && notAValidTarget === null;
   const totalRevealed = totalOffered && showEstimate;
   const turnOffFilter = () => handleHideUnsupportedChange(false);
   const returnReason = () => SampleReturnReason({ sample: sampleReturn, onTurnOffFilter: turnOffFilter });
