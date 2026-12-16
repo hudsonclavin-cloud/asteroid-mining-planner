@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-12-14 from command output on branch `s20-close`; `origin/main` was `403190a` (PR #45). This branch carries the Slice 20 close fixes and the site rebuild for the close. This STATUS commit is the last commit on its branch.**
+> **Refreshed 2026-12-15 from command output on branch `s20-tail`; `origin/main` was `ef4e5c5` (PR #48). This branch carries the Slice 20 close tail (§9.27, §9.28) and the site rebuild for it; it was cut from `c5a67e5` (PR #47) and is 2 commits behind `origin/main` (`d67309c` and its merge `ef4e5c5`, which change only `src/v2/SLICE_20_FOUNDING.md`). This STATUS commit is the last commit on its branch.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -18,30 +18,33 @@
 
 ## Git State
 
-The following are the commands used to rebuild this section (run in the `aster-s20-close` worktree, branch
-`s20-close`, before the STATUS commit):
+The following are the commands used to rebuild this section (run in the `aster-s20-tail` worktree, branch
+`s20-tail`, after `git fetch origin` and before the STATUS commit):
 
 ```text
 git rev-parse --short origin/main
 git ls-remote origin refs/heads/main
-git log --reverse --format='%h %s' origin/main..s20-close
-git log --first-parent --reverse --format='%h %s | %b' 50272cc..origin/main
+git merge-base HEAD origin/main
+git rev-list --count HEAD..origin/main
+git log --reverse --format='%h %s' origin/main..s20-tail
+git log --first-parent --reverse --format='%h %s' 403190a..origin/main
+git log --first-parent --reverse --format='%h|%s|%b' 403190a..origin/main
 docs/v2/*/index.html entry-bundle names; docs/lambert-screen-cache.json bytes, gzip (Node zlib, default level), schemaVersion
 npm run verify
 ```
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `403190a` | `403190a Merge pull request #45 from hudsonclavin-cloud/s20-9-26-close` |
-| This record | branch `s20-close` | From `403190a`: Slice 20 close fixes `515a2a1`, `0d618b9`, `f07f7d0`, `8b229f4`, `ce0017a`, `efe6736`; site rebuild `11a475b`; this STATUS commit last |
+| origin/main before this record | `ef4e5c5` | `ef4e5c5 Merge pull request #48 from hudsonclavin-cloud/s20-9-28` |
+| This record | branch `s20-tail` | From merge-base `c5a67e5` (PR #47); 2 commits behind `origin/main` (`d67309c`, `ef4e5c5`). The 30 commits before the rebuild that `git log --reverse origin/main..s20-tail` lists, oldest first: `4043510`, `f72e827`, `d52e864`, `42f944e`, `06ca424`, `5468549`, `18b9feb`, `00eb9d7`, `611ea56`, `86696b2`, `92efbe8`, `b3991ae`, `97957f1`, `355ba99`, `48988e0`, `afaea14`, `f7097c9`, `75a65bb`, `0c4f600`, `f30b20a`, `b045e09`, `66c7e1f`, `464273c`, `6e9080f`, `fbdafd0`, `272c2c3`, `70e67a2`, `570c448`, `133d79f`, `1701728`; site rebuild `41f9b53` (built from `1701728`); this STATUS commit last |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
-**Merged since the prior record (`origin/main` was `50272cc`), oldest first:** `1c51e93` PR #27 S20 docs followup · `08c153b` PR #28 S20 front cd · `4a1853c` PR #29 build(docs): rebuild for Front C (PR #28, 08c153b) · `addbe45` PR #30 docs(slice20): S9.12 Front C close record (additive-only) · `da62f8a` PR #31 S20 front c tail · `65aef1b` PR #32 S20 front d · `a23accc` PR #33 S20 front f · `1bfb127` PR #34 S20 tests survivors · `c5bdb74` PR #35 S20 front e · `6dfe48a` PR #37 Research/s20 burn 1205 · `47ba67d` PR #36 Research/s20 night 1209 · `1ab8a4f` PR #38 Research/s21 night 1210 · `0a210c7` PR #39 docs(s20): 9.22 Front F closed, Front E split, E1 rulings and copy (H… · `5caeed5` PR #40 Research/s21 mutants 1210 · `f380907` PR #41 docs(s20): 9.23 Front E1 audit rulings and fix copy (Hudson 2026-12-11) · `249db30` PR #42 docs(s20): 9.24 finish Front E in one run; relabel copy (Hudson 2026-… · `4972c6a` PR #43 docs(s20): 9.25 E2 assertion rule and margin wording (Hudson 2026-12-12) · `6acd86b` PR #44 S20 front e2 · `403190a` PR #45 docs(s20): 9.26 Front E merged; close rulings and copy (Hudson 2026-1….
-**Open work not on main:** branch `s20-close` (Slice 20 close fixes and site rebuild). Next: Hudson's merge, the live bundle-hash check, the Clome cold read, MCP 0.2.0 publish, the Slice 20 close record, then the Slice 21 charter.
-**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `11a475b` (built from `efe6736`; not yet checked on the live site): `aboutV2-Swr7uxSO.js`, `compareV2-BGmDtUEP.js`, `porkchopV2-VZYIlAez.js`, `solarSystemV2-D0tNn_R2.js`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
+**Merged since the prior record (`origin/main` was `403190a`), oldest first:** `e328b4a` PR #46 S20 close · `c5a67e5` PR #47 docs(s20): 9.27 close tail: live-site findings, provenance and wordin… · `ef4e5c5` PR #48 (merge body empty; second parent `d67309c`: docs(s20): 9.28 tail G2 rulings, MCP agent text (Hudson 2026-12-14)).
+**Open work not on main:** branch `s20-tail` (Slice 20 close tail, §9.27 and §9.28, and the site rebuild `41f9b53`). Next: Hudson's merge, the live bundle-hash check, the Clome cold read, MCP 0.2.0 publish, the Slice 20 close record, then the Slice 21 charter.
+**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `41f9b53` (built from `1701728`, whose short SHA the porkchop bundle carries as the export's `buildId`; not yet checked on the live site): `aboutV2-Bem8ItyB.js`, `compareV2-DXNAhOaB.js`, `porkchopV2-DzmTDed2.js`, `solarSystemV2-DchTSESY.js`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
 Solar-system ephemeris window 2026-11-01..2027-03-31 TDB; refresh due before 2027-03-31 (S20_00)
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
-**Baseline verification (2026-11-27, `s20-front-b` at `f3bf9b0` with the W7/W8 pack unstaged, Windows, Node v26.7.0):** `npm run verify` passed 115/115 files and 384 tests, with 0 failures and 0 load-timeouts. MCP tests 29/29 and eval 10/10 remain green against the schemaVersion 2 cache. CI (Linux, Node 24) is the reference count; the Windows-vs-Linux per-file comparison is in `tools/slice20-research/a-cache/REPORT.md`.
+**Baseline verification (2026-12-15, `s20-tail` at `1701728`, clean tree, host HUD, Windows 11 Home 10.0.26300, Node v26.7.0):** `npm run verify` passed 146/146 files and 673 tests, with 0 failures and 0 load-timeouts (wall clock 1573 s). The MCP suite and eval were not run for this record. CI (Linux, Node 24) is the reference count; the Windows-vs-Linux per-file comparison is in `tools/slice20-research/a-cache/REPORT.md`.
 **Additive-only, hook-enforced:** `src/v2/SLICE_16_FOUNDING.md`, `src/v2/SLICE_16_APPENDIX_A_LOCKED.md`. This file is the documented exception and may be rewritten.
 **Invariants:** global `INV-034` + `INV-V1-001`; Slice 16's four local invariants are namespaced `INV-S16-033..036`. Global `INV-037` (frozen-expectation amendment rule) added 2026-08-01.
 
