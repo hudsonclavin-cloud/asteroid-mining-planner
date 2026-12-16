@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-12-15 from command output on branch `s20-tail`; `origin/main` was `ef4e5c5` (PR #48). This branch carries the Slice 20 close tail (§9.27, §9.28) and the site rebuild for it; it was cut from `c5a67e5` (PR #47) and is 2 commits behind `origin/main` (`d67309c` and its merge `ef4e5c5`, which change only `src/v2/SLICE_20_FOUNDING.md`). This STATUS commit is the last commit on its branch.**
+> **Refreshed 2026-12-16 from command output on branch `s20-mcp-deps`; `origin/main` was `e9a3167` (PR #49, the Slice 20 close tail). This branch pins the MCP SDK at 1.32.2 and is cut from `e9a3167`, 0 commits behind `origin/main`. This STATUS commit is the last commit on its branch.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -18,33 +18,33 @@
 
 ## Git State
 
-The following are the commands used to rebuild this section (run in the `aster-s20-tail` worktree, branch
-`s20-tail`, after `git fetch origin` and before the STATUS commit):
+The following are the commands used to rebuild this section (run in the `aster-mcp-deps` worktree, branch
+`s20-mcp-deps`, after `git fetch origin` and before the STATUS commit):
 
 ```text
 git rev-parse --short origin/main
 git ls-remote origin refs/heads/main
 git merge-base HEAD origin/main
 git rev-list --count HEAD..origin/main
-git log --reverse --format='%h %s' origin/main..s20-tail
-git log --first-parent --reverse --format='%h %s' 403190a..origin/main
-git log --first-parent --reverse --format='%h|%s|%b' 403190a..origin/main
+git log --reverse --format='%h %s' origin/main..s20-mcp-deps
+git log --first-parent --reverse --format='%h %s' ef4e5c5..origin/main
+git log --first-parent --reverse --format='%h|%s|%b' ef4e5c5..origin/main
 docs/v2/*/index.html entry-bundle names; docs/lambert-screen-cache.json bytes, gzip (Node zlib, default level), schemaVersion
 npm run verify
 ```
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `ef4e5c5` | `ef4e5c5 Merge pull request #48 from hudsonclavin-cloud/s20-9-28` |
-| This record | branch `s20-tail` | From merge-base `c5a67e5` (PR #47); 2 commits behind `origin/main` (`d67309c`, `ef4e5c5`). The 30 commits before the rebuild that `git log --reverse origin/main..s20-tail` lists, oldest first: `4043510`, `f72e827`, `d52e864`, `42f944e`, `06ca424`, `5468549`, `18b9feb`, `00eb9d7`, `611ea56`, `86696b2`, `92efbe8`, `b3991ae`, `97957f1`, `355ba99`, `48988e0`, `afaea14`, `f7097c9`, `75a65bb`, `0c4f600`, `f30b20a`, `b045e09`, `66c7e1f`, `464273c`, `6e9080f`, `fbdafd0`, `272c2c3`, `70e67a2`, `570c448`, `133d79f`, `1701728`; site rebuild `41f9b53` (built from `1701728`); this STATUS commit last |
+| origin/main before this record | `e9a3167` | `e9a3167 Merge pull request #49 from hudsonclavin-cloud/s20-tail` |
+| This record | branch `s20-mcp-deps` | From merge-base `e9a3167` (PR #49); 0 commits behind `origin/main`. The 2 commits before this STATUS commit that `git log --reverse origin/main..s20-mcp-deps` lists, oldest first: `617da03` (`@modelcontextprotocol/sdk` pinned at 1.32.2 in `mcp/package.json` and `mcp/package-lock.json`, with `.dispatch-scope`), `6972b3a` (`mcp/README.md` line 11 reads `SDK 1.32.2`; the spec version stays `2025-11-25`, which is the installed SDK's `LATEST_PROTOCOL_VERSION`); this STATUS commit last |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
-**Merged since the prior record (`origin/main` was `403190a`), oldest first:** `e328b4a` PR #46 S20 close · `c5a67e5` PR #47 docs(s20): 9.27 close tail: live-site findings, provenance and wordin… · `ef4e5c5` PR #48 (merge body empty; second parent `d67309c`: docs(s20): 9.28 tail G2 rulings, MCP agent text (Hudson 2026-12-14)).
-**Open work not on main:** branch `s20-tail` (Slice 20 close tail, §9.27 and §9.28, and the site rebuild `41f9b53`). Next: Hudson's merge, the live bundle-hash check, the Clome cold read, MCP 0.2.0 publish, the Slice 20 close record, then the Slice 21 charter.
+**Merged since the prior record (`origin/main` was `ef4e5c5`), oldest first:** `e9a3167` PR #49 S20 tail (second parent `dd4dbe0`: docs(status): refresh the record for the Slice 20 close tail (E2A-19)).
+**Open work not on main:** branch `s20-mcp-deps` (the MCP SDK pin, `S20_MCP_DEPS_2026-12-16`). `mcp/package.json` reads 0.2.0 and 0.2.0 is not yet published (0.1.0 is the only published version). After the pin, `npm audit --omit=dev` in `mcp/` reports 9 advisories (2 critical, 4 high, 3 moderate), down from 10: the SDK's own are fixed; the rest are transitive packages the lockfile still holds at old versions (`@hono/node-server`, `body-parser`, `cross-spawn`, `fast-uri`, `hono`, `ip-address`, `proxy-addr`, `qs`) and `zod` ^3, whose high advisory is fixed only by zod 4, a major upgrade carried to Slice 21 as 0.2.1 and disclosed, not fixed here. Next: Nova review, Hudson merge, ultrareview #1 on MCP, MCP 0.2.0 publish, the Clome full brief, the Slice 20 close record.
 **Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `41f9b53` (built from `1701728`, whose short SHA the porkchop bundle carries as the export's `buildId`; not yet checked on the live site): `aboutV2-Bem8ItyB.js`, `compareV2-DXNAhOaB.js`, `porkchopV2-DzmTDed2.js`, `solarSystemV2-DchTSESY.js`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
 Solar-system ephemeris window 2026-11-01..2027-03-31 TDB; refresh due before 2027-03-31 (S20_00)
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
-**Baseline verification (2026-12-15, `s20-tail` at `1701728`, clean tree, host HUD, Windows 11 Home 10.0.26300, Node v26.7.0):** `npm run verify` passed 146/146 files and 673 tests, with 0 failures and 0 load-timeouts (wall clock 1573 s). The MCP suite and eval were not run for this record. CI (Linux, Node 24) is the reference count; the Windows-vs-Linux per-file comparison is in `tools/slice20-research/a-cache/REPORT.md`.
+**Baseline verification (2026-12-16, `s20-mcp-deps` at `6972b3a`, clean tree, host HUD, Windows 11 Home 10.0.26300, Node v26.7.0):** `npm run verify` was not green in either of two full runs, and no test failed in either. Run 1 on `e9a3167` (default watchdog): 145/146 files, 645 tests, 0 failures, 1 LOAD-TIMEOUT (`tests/v2-sample-return-total.test.mjs`, which passes 28/28 alone in 176 s against the 180 s watchdog; wall clock 1247 s). Run 2 at `6972b3a` with `ASTER_FILE_TIMEOUT=900000`: 145/146 files, 672 tests, 0 test failures, 1 file failed (`tests/v2-dla-render.test.mjs`, one test over the 120 s per-test timeout at 378 s, a host stall; the file passes 1/1 alone in 17 s; wall clock 1559 s). Both runs account for 673 tests. MCP suite 68/68 and eval 10/10 (files restored) before and after the pin; a 40-call stdio probe of all 7 tools, `tools/list` and the 4 resources is byte-identical before and after. CI (Linux, Node 24) is the reference count; the Windows-vs-Linux per-file comparison is in `tools/slice20-research/a-cache/REPORT.md`.
 **Additive-only, hook-enforced:** `src/v2/SLICE_16_FOUNDING.md`, `src/v2/SLICE_16_APPENDIX_A_LOCKED.md`. This file is the documented exception and may be rewritten.
 **Invariants:** global `INV-034` + `INV-V1-001`; Slice 16's four local invariants are namespaced `INV-S16-033..036`. Global `INV-037` (frozen-expectation amendment rule) added 2026-08-01.
 
