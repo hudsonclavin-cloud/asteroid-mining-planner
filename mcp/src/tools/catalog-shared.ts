@@ -11,15 +11,8 @@ import {
   type Slice9Fixture,
   type Slice9NeaBody
 } from '../../../src/v2/boundary/slice9-nea-catalog.js';
-import {
-  cachedC3GridFromMetadata,
-  type CachedC3Grid
-} from '../../../src/v2/boundary/c3-grid.js';
-import { isNotAValidTarget } from '../../../src/v2/porkchop/eligibility.js';
 import { quantity, type SourceRef } from '../envelope/index.js';
 import { gitCommitForPath, readRepoJson } from '../resources/repo.js';
-import { loadSupportData } from './eligibility-shared.js';
-import { nearZeroC3EnvelopeField } from './near-zero-c3.js';
 
 export const CATALOG_FIXTURE_PATH = 'tests/fixtures/v2/nea-catalog-slice9.json';
 export const CATALOG_BOUNDARY_PATH = 'src/v2/boundary/slice9-nea-catalog.ts';
@@ -33,23 +26,9 @@ export const SCREENING_STATUS_VALUES = [
   'propagator_failed'
 ] as const satisfies readonly LambertScreenStatus[];
 
-/**
- * Nova's V3 (S20_TAIL3 R2, audit A2-04): the assumption both catalog tools carry whenever an answer
- * includes an L0 body. The tools still list it (SS9.23 item 1); its cached screen row is not served.
- */
-export const L0_SCREENING_ASSUMPTION =
-  'An L0 body (destroyed, disintegrated or hyperbolic) is listed with its screening fields null: this server computes no transfer windows for it.';
-
-/** Whether a designation is an L0 body (the tier the eligibility check refuses by name). */
-export async function l0Designations(): Promise<ReadonlySet<string>> {
-  const support = await loadSupportData();
-  return new Set([...support].filter(([, tier]) => isNotAValidTarget(tier)).map(([designation]) => designation));
-}
-
 export interface CatalogContext {
   catalog: Slice9CanonicalFixture;
   screenByBodyId: Map<string, LambertScreenResult>;
-  screeningGrid: CachedC3Grid;
   provenance: SourceRef[];
 }
 
@@ -62,17 +41,7 @@ export interface BodySummary {
   screeningStatus: LambertScreenStatus;
   inv014Tier: string;
   minC3: ReturnType<typeof quantity> | null;
-  nearZeroC3: ReturnType<typeof nearZeroC3EnvelopeField>;
-  grid: CachedC3Grid;
 }
-
-/** An L0 body's summary: listed, with every screen-cache field null (V3). */
-export type L0BodySummary = Omit<BodySummary, 'screeningStatus' | 'minC3' | 'nearZeroC3' | 'grid'> & {
-  screeningStatus: null;
-  minC3: null;
-  nearZeroC3: null;
-  grid: null;
-};
 
 let contextPromise: Promise<CatalogContext> | null = null;
 
@@ -93,7 +62,6 @@ export async function loadCatalogContext(): Promise<CatalogContext> {
     return {
       catalog,
       screenByBodyId: screenIndex.byBodyId,
-      screeningGrid: cachedC3GridFromMetadata(screenCache.metadata),
       provenance: [
         {
           id: 'catalog-boundary',
@@ -118,23 +86,7 @@ export async function loadCatalogContext(): Promise<CatalogContext> {
   return contextPromise;
 }
 
-export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid): BodySummary;
-export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid, l0: boolean): BodySummary | L0BodySummary;
-export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, grid: CachedC3Grid, l0 = false): BodySummary | L0BodySummary {
-  if (l0) {
-    return {
-      bodyId: body.bodyId,
-      spkId: String(body.spkId),
-      designation: body.designation,
-      name: body.name,
-      orbitClass: body.orbitClass,
-      screeningStatus: null,
-      inv014Tier: body.inv014Tier,
-      minC3: null,
-      nearZeroC3: null,
-      grid: null
-    };
-  }
+export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult): BodySummary {
   return {
     bodyId: body.bodyId,
     spkId: String(body.spkId),
@@ -148,13 +100,11 @@ export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, gr
       : quantity(screen.minC3, 'km^2/s^2', {
           confidence: 'derived',
           sourceIds: ['screen-cache-boundary']
-        }),
-    nearZeroC3: nearZeroC3EnvelopeField(screen.minC3),
-    grid
+        })
   };
 }
 
-export function fullBodyRecord(body: Slice9NeaBody, screen: LambertScreenResult | null, grid: CachedC3Grid, l0 = false): Record<string, unknown> {
+export function fullBodyRecord(body: Slice9NeaBody, screen: LambertScreenResult | null): Record<string, unknown> {
   return {
     bodyId: body.bodyId,
     bodyClass: body.bodyClass,
@@ -222,15 +172,7 @@ export function fullBodyRecord(body: Slice9NeaBody, screen: LambertScreenResult 
         sourceIds: ['catalog-boundary']
       })
     },
-    screening: screen === null ? null : l0 ? {
-      screeningStatus: null,
-      minC3: null,
-      nearZeroC3: null,
-      grid: null,
-      minC3Date: null,
-      minC3TofDays: null,
-      isCoOrbital: null
-    } : {
+    screening: screen === null ? null : {
       screeningStatus: screen.status,
       minC3: screen.minC3 === null
         ? null
@@ -238,8 +180,6 @@ export function fullBodyRecord(body: Slice9NeaBody, screen: LambertScreenResult 
             confidence: 'derived',
             sourceIds: ['screen-cache-boundary']
           }),
-      nearZeroC3: nearZeroC3EnvelopeField(screen.minC3),
-      grid,
       minC3Date: screen.minC3Date,
       minC3TofDays: screen.minC3TofDays === null
         ? null

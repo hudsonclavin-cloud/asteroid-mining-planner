@@ -16,9 +16,7 @@ const runtimeAssetPaths = [
   'tools/slice11-research/data/poliastro-validation.json',
   'tools/slice11-research/data/multi-rev-poliastro-validation.json',
   'tools/slice12-research/data/dla-oracle-m1-vectors.json',
-  'tools/slice13-research/elvperf/oracle/oracle-report.md',
-  // S20 Front E1: the trimmed support data the eligibility check reads (build-support-data.mjs).
-  'mcp/data/tier-support.json'
+  'tools/slice13-research/elvperf/oracle/oracle-report.md'
 ];
 
 function git(args) {

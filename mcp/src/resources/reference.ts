@@ -135,7 +135,7 @@ export function registerReferenceResources(server: McpServer): void {
     () => ({
       provenance: [
         provenanceNote('src/v2/porkchop/delta-v.ts', 'Patched-conic delta-v stack helper constants.'),
-        provenanceNote('src/v2/porkchop/launch-vehicles.ts', 'Delivered-mass screening constants used by the Modeled delivered mass card.')
+        provenanceNote('src/v2/porkchop/launch-vehicles.ts', 'Delivered-mass screening constants used by the cost card.')
       ],
       deltaVStack: {
         earthMuKm3PerS2: EARTH_MU_KM3_PER_S2,
@@ -149,7 +149,7 @@ export function registerReferenceResources(server: McpServer): void {
         spacecraftStationkeepingMps: SPACECRAFT_STATIONKEEPING_MPS,
         g0Mps2: G0_MPS2
       },
-      note: 'The app\'s Modeled delivered mass card uses deliveredMassScreening constants; deltaVStack records the patched-conic stack helper in src/v2/porkchop/delta-v.ts, which the planner\'s \u0394V stack uses.'
+      note: 'The app cost card uses deliveredMassScreening constants; deltaVStack records the older patched-conic stack helper still present in src/v2/porkchop/delta-v.ts.'
     })
   );
 }
