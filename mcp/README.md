@@ -8,7 +8,7 @@ An MCP server exposing a validated asteroid-mission astrodynamics core — with 
 npx aster-mission-mcp
 ```
 
-Node >= 18. Speaks MCP over stdio (spec 2025-11-25, SDK 1.29.0).
+Node >= 18. Speaks MCP over stdio (spec 2025-11-25, SDK 1.32.2).
 
 ## Tools (7)
 
