@@ -808,6 +808,64 @@ test('A1: past the curve, a cell that fails E1 offers the total alone behind E-9
   }
 });
 
+/** The stack panel: the heading's parent. */
+function stackPanel(document) {
+  const all = (node) => [node, ...(node.childNodes ?? []).flatMap(all)];
+  const heading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1 && node.textContent.startsWith('\u0394V stack \u2014 '));
+  assert.ok(heading, 'expected the stack heading');
+  return heading.parentNode;
+}
+
+function stackRow(document, label) {
+  const all = (node) => [node, ...(node.childNodes ?? []).flatMap(all)];
+  const cell = all(stackPanel(document)).find((node) => node.localName === 'span' && node.textContent === label);
+  assert.ok(cell, `expected the ${label} row`);
+  return cell.nextSibling.textContent;
+}
+
+// SS9.29 N1: the stack is a vehicle- and site-agnostic total, so an unverified pairing (EL-3) does
+// not withhold it. The card keeps EL-3, and its E-9 control reveals the mass alone.
+test('N1: an EL-3-only cell keeps its numeric Total, Subtotal and Margin in both modes, with no EL-3 line in the stack', async () => {
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, SHORT_TOF.x, SHORT_TOF.y);
+    await selectSite(document, 'Vandenberg SFB');
+    assert.ok(costCard(document).textContent.includes(EL3), 'the card keeps EL-3');
+    for (const mode of ['one-way', 'sample-return']) {
+      await selectMode(document, mode);
+      for (const label of ['Total \u0394V', 'Subtotal', 'Margin (10% of full \u0394V stack)']) {
+        assert.match(stackRow(document, label), /^\d+\.\d{3} km\/s/, `${mode}: ${label} is a number`);
+      }
+      assert.ok(!stackPanel(document).textContent.includes('Vehicle\u2013site pairing unverified'), `${mode}: no EL-3 line in the stack`);
+      assert.ok(costCard(document).textContent.includes(EL3), `${mode}: the card keeps EL-3`);
+    }
+    await selectMode(document, 'one-way');
+    assert.equal(byData(document.app, 'estimate-control').length, 1, 'E-9 is offered: it reveals the mass');
+    await clickControl(document);
+    const page = document.app.textContent;
+    assert.equal(page.split('Estimate, not certified').length - 1, 1, 'the mass only: the total is already shown');
+    assert.match(costCard(document).textContent, /Estimate, not certified: [0-9][0-9,]* kg\./);
+    assert.match(stackRow(document, 'Total \u0394V'), /^\d+\.\d{3} km\/s$/);
+  });
+});
+
+test('N1: an EL-1 cell is still withheld, and the stack names EL-1 alone even where EL-3 also fails', async () => {
+  await withPage('?body=asteroid-99942', async (document) => {
+    await pin(document, LONG_TOF.x, LONG_TOF.y);
+    await selectSite(document, 'Vandenberg SFB');
+    const card = costCard(document).textContent;
+    assert.ok(card.includes(EL1) && card.includes(EL3), 'the card shows both');
+    const stack = stackPanel(document).textContent;
+    assert.ok(stack.includes(EL1), 'the stack names EL-1');
+    assert.ok(!stack.includes('Vehicle\u2013site pairing unverified'), 'EL-3 is on the card, not in the stack');
+    for (const label of ['Total \u0394V', 'Subtotal', 'Margin (10% of full \u0394V stack)']) {
+      assert.equal(stackRow(document, label), '\u2014', `${label} is withheld`);
+    }
+    assert.equal(byData(document.app, 'estimate-control').length, 1);
+    await clickControl(document);
+    assert.match(document.app.textContent, /Estimate, not certified: \d+\.\d{3} km\/s\./, 'E-9 reveals the withheld total');
+  });
+});
+
 // SS9.27 item 2.1, SS9.28 item 2.7 (L1): a `max-content` label column sizes itself to the longest label
 // and pushes the values out of the sidebar. The fake DOM has no layout, so this pins the structure;
 // tools/layout-gate measures it in a real browser.

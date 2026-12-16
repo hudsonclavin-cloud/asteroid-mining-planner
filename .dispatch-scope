@@ -1,7 +1,4 @@
-# S20_FINAL_2026-12-16: N2, no catalog row hides its name; G1 extended to the catalog list
+# S20_FINAL_2026-12-16: N1 tests moved off the file that sits at the test watchdog
 .dispatch-scope
-src/v2/app/catalog-list/row.ts
-src/v2/app/catalog-list/row.test.mjs
-src/v2/app/catalog-list/types.ts
-tools/layout-gate/run.mjs
-tools/layout-gate/README.md
+tests/v2-sample-return-total.test.mjs
+tests/v2-eligibility-card.test.mjs
