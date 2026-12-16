@@ -5,13 +5,10 @@ import { makeEnvelope } from '../envelope/index.js';
 import { evidenceEnvelopeOutputSchema } from './envelope-schema.js';
 import { CLOSED_WORLD_TOOL_ANNOTATIONS, toolResult } from './common.js';
 import {
-  L0_SCREENING_ASSUMPTION,
   SCREENING_STATUS_VALUES,
   bodySummary,
-  l0Designations,
   loadCatalogContext
 } from './catalog-shared.js';
-import { supportDataProvenance } from './eligibility-shared.js';
 
 const searchBodiesInputSchema = z.object({
   query: z.string().trim().min(1).optional(),
@@ -33,7 +30,6 @@ export function registerSearchBodiesTool(server: McpServer): void {
     },
     async ({ query, orbitClass, screeningStatus, limit, cursor }) => {
       const context = await loadCatalogContext();
-      const l0 = await l0Designations();
       const offset = cursor === undefined ? 0 : Number(cursor);
       const normalizedQuery = query?.toLowerCase();
 
@@ -44,8 +40,7 @@ export function registerSearchBodiesTool(server: McpServer): void {
           if (orbitClass !== undefined && body.orbitClass !== orbitClass) {
             return false;
           }
-          // An L0 body's cached screen row is not served (V3), so no status filter matches it.
-          if (screeningStatus !== undefined && (l0.has(body.designation) || screen.status !== screeningStatus)) {
+          if (screeningStatus !== undefined && screen.status !== screeningStatus) {
             return false;
           }
           if (
@@ -60,8 +55,7 @@ export function registerSearchBodiesTool(server: McpServer): void {
         .sort((left, right) => left.body.designation.localeCompare(right.body.designation));
 
       const page = allMatches.slice(offset, offset + limit);
-      const results = page.map(({ body, screen }) => bodySummary(body, screen, context.screeningGrid, l0.has(body.designation)));
-      const l0Listed = page.some(({ body }) => l0.has(body.designation));
+      const results = page.map(({ body, screen }) => bodySummary(body, screen));
       const coverage = {
         returned: results.length,
         total: allMatches.length,
@@ -81,10 +75,9 @@ export function registerSearchBodiesTool(server: McpServer): void {
           coverage,
           nextCursor: offset + results.length < allMatches.length ? String(offset + results.length) : null
         },
-        provenance: l0Listed ? [...context.provenance, supportDataProvenance()] : context.provenance,
+        provenance: context.provenance,
         assumptions: [
-          'screeningStatus is the existing Lambert screen-cache status joined by bodyId; the Slice 9 catalog record itself stores inv014Tier, not a traffic-light color field.',
-          ...(l0Listed ? [L0_SCREENING_ASSUMPTION] : [])
+          'screeningStatus is the existing Lambert screen-cache status joined by bodyId; the Slice 9 catalog record itself stores inv014Tier, not a traffic-light color field.'
         ],
         validity_envelope: 'Closed-world Slice 9 NEA fixture joined to the committed Lambert screening cache.',
         coverage

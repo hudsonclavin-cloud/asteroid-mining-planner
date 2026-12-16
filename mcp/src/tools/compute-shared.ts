@@ -4,7 +4,7 @@ import {
   type HorizonsFixture
 } from '../../../src/v2/boundary/horizons.js';
 import { type Slice9NeaBody } from '../../../src/v2/boundary/slice9-nea-catalog.js';
-import { type LaunchSite, LAUNCH_SITES, classifyFeasibility, dlaBandMargin } from '../../../src/v2/core/lambert/feasibility.js';
+import { type LaunchSite, LAUNCH_SITES, classifyFeasibility } from '../../../src/v2/core/lambert/feasibility.js';
 import { interpolateBodyStateSeries } from '../../../src/v2/core/interpolators/hermite.js';
 import { propagateKeplerianStateVectors } from '../../../src/v2/core/propagators/keplerian.js';
 import { type CanonicalState } from '../../../src/v2/core/types.js';
@@ -14,7 +14,6 @@ import {
   deliveredMassKg,
   deterministicMarginMps,
   isBeyondCurve,
-  isNonFiniteC3,
   LAUNCH_VEHICLES,
   payloadAtC3,
   SPACECRAFT_STATIONKEEPING_MPS
@@ -44,16 +43,9 @@ export const DEFAULT_GRID_DEPARTURE = 80;
 export const DEFAULT_GRID_TOF = 50;
 export const DEFAULT_TOP_N = 10;
 
-export interface EarthSpan {
-  minJd: number;
-  maxJd: number;
-  startDate: string;
-  endDate: string;
-}
-
 interface ComputeContext {
   earthSeries: readonly CanonicalState[];
-  earthSpan: EarthSpan;
+  earthSpan: { minJd: number; maxJd: number; startDate: string; endDate: string };
   porkchopDeps: PorkchopEphemerisDependencies;
 }
 
@@ -74,17 +66,13 @@ export async function loadComputeContext(): Promise<ComputeContext> {
       throw new Error('Earth Horizons fixture did not produce a usable state series');
     }
 
-    const minJd = jdFromTdbSeconds(first.tdbSeconds);
-    const maxJd = jdFromTdbSeconds(last.tdbSeconds);
-    const { startDate, endDate } = acceptedUtcDateBounds(minJd, maxJd);
-
     return {
       earthSeries,
       earthSpan: {
-        minJd,
-        maxJd,
-        startDate,
-        endDate
+        minJd: jdFromTdbSeconds(first.tdbSeconds),
+        maxJd: jdFromTdbSeconds(last.tdbSeconds),
+        startDate: jdTdbToUtcDateString(jdFromTdbSeconds(first.tdbSeconds)),
+        endDate: jdTdbToUtcDateString(jdFromTdbSeconds(last.tdbSeconds))
       },
       porkchopDeps: {
         nowMs: () => performance.now(),
@@ -147,38 +135,16 @@ export function jdTdbToUtcDateString(jdTdb: number): string {
   return new Date(utcMillis).toISOString().slice(0, 10);
 }
 
-export function acceptedUtcDateBounds(minJd: number, maxJd: number): Pick<EarthSpan, 'startDate' | 'endDate'> {
-  const renderedLowerDate = jdTdbToUtcDateString(minJd);
-  const renderedUpperDate = jdTdbToUtcDateString(maxJd);
-  const startDate = utcMidnightToJdTdb(renderedLowerDate) < minJd
-    ? shiftUtcDate(renderedLowerDate, 1)
-    : renderedLowerDate;
-  const endDate = utcMidnightToJdTdb(renderedUpperDate) > maxJd
-    ? shiftUtcDate(renderedUpperDate, -1)
-    : renderedUpperDate;
-
-  return { startDate, endDate };
-}
-
-function shiftUtcDate(date: string, dayDelta: number): string {
-  const utcMillis = Date.parse(`${date}T00:00:00Z`) + dayDelta * SECONDS_PER_DAY * 1000;
-  return new Date(utcMillis).toISOString().slice(0, 10);
-}
-
 export function withinEarthSpan(
-  span: EarthSpan,
+  span: { minJd: number; maxJd: number; startDate: string; endDate: string },
   departureStartJd: number,
   departureEndJd: number
 ): boolean {
   return departureStartJd >= span.minJd && departureEndJd <= span.maxJd;
 }
 
-export function earthSpanLabel(span: Pick<EarthSpan, 'startDate' | 'endDate'>): string {
-  return `${span.startDate} through ${span.endDate}`;
-}
-
-export function earthSpanHelp(span: Pick<EarthSpan, 'startDate' | 'endDate'>): string {
-  return `choose departure dates inside ${earthSpanLabel(span)}`;
+export function earthSpanHelp(span: { startDate: string; endDate: string }): string {
+  return `choose departure dates inside ${span.startDate} through ${span.endDate}`;
 }
 
 export function makeVehicleId(vehicle: LaunchVehicle): string {
@@ -198,11 +164,6 @@ export function findSiteById(siteId: string): LaunchSite | undefined {
 }
 
 export const SITE_ID_VALUES = LAUNCH_SITES.map((site) => makeSiteId(site)) as [string, ...string[]];
-
-/** Reason text for a siteId that names no committed site (DEC-15-8); lists the valid ids. */
-export function unknownSiteIdReason(siteId: string): string {
-  return `${siteId} is not a known siteId; valid siteIds: ${SITE_ID_VALUES.join(', ')}`;
-}
 export const VEHICLE_ID_VALUES = LAUNCH_VEHICLES.map((vehicle) => makeVehicleId(vehicle)) as [string, ...string[]];
 
 export function vehicleCurveDomain(vehicle: LaunchVehicle): { minC3: number; maxC3: number } {
@@ -251,9 +212,6 @@ export function buildOneWayMissionCost(vehicle: LaunchVehicle, c3: number, vInfA
   if (isBeyondCurve(payload)) {
     return null;
   }
-  if (isNonFiniteC3(payload)) {
-    throw new Error(`Non-finite C3 reached the one-way mission-cost budget for ${makeVehicleId(vehicle)}: C3=${c3}`);
-  }
 
   const rendezvousMps = rendezvousDvFromVInf(vInfArrKmps) * 1000;
   const stationkeepingMps = SPACECRAFT_STATIONKEEPING_MPS;
@@ -287,9 +245,10 @@ export function siteVerdictRows(
   inclinationBand: ReturnType<typeof quantity>;
   marginDeg: ReturnType<typeof quantity>;
 }> {
+  const absDla = dlaDeg === null ? Number.NaN : Math.abs(dlaDeg);
   return sites.map((site) => {
     const verdict = classifyFeasibility(dlaDeg, site);
-    const { activeBandDeg, marginDeg } = dlaBandMargin(dlaDeg, site);
+    const activeBandDeg = verdict === 'GREEN' ? site.iMinDeg : site.dlaCeilingDeg;
     return {
       siteId: makeSiteId(site),
       name: site.name,
@@ -299,7 +258,7 @@ export function siteVerdictRows(
         confidence: 'derived',
         sourceIds: ['dla-feasibility']
       }),
-      marginDeg: quantity(marginDeg, 'deg', {
+      marginDeg: quantity(activeBandDeg - absDla, 'deg', {
         confidence: 'derived',
         sourceIds: ['dla-feasibility']
       })
