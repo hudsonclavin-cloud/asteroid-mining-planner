@@ -1,3 +1,6 @@
-# S20_TAIL_DOCS_2026-12-14 step 2: STATUS refresh
+# S20_MCP_DEPS_2026-12-16: pin the patched MCP SDK
 .dispatch-scope
+mcp/package.json
+mcp/package-lock.json
+mcp/README.md
 STATUS.md
