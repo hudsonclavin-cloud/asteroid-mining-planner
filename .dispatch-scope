@@ -1,4 +1,13 @@
-# S20_FINAL_2026-12-16: N1 tests moved off the file that sits at the test watchdog
+# S20_FINAL_2026-12-16: site rebuild for N1 and N2
 .dispatch-scope
-tests/v2-sample-return-total.test.mjs
-tests/v2-eligibility-card.test.mjs
+docs/assets/compareV2-DXNAhOaB.js
+docs/assets/grid-compute-BnyMrZ9o.js
+docs/assets/porkchopV2-DzmTDed2.js
+docs/assets/solarSystemV2-DchTSESY.js
+docs/v2/compare/index.html
+docs/v2/porkchop/index.html
+docs/v2/solar-system/index.html
+docs/assets/compareV2-CPKJz9Tt.js
+docs/assets/grid-compute-VVPsNICo.js
+docs/assets/porkchopV2-C5IlOkqJ.js
+docs/assets/solarSystemV2-BMMrB5S7.js
