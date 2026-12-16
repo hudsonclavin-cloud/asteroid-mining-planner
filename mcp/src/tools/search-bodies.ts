@@ -11,7 +11,8 @@ import {
   l0Designations,
   loadCatalogContext
 } from './catalog-shared.js';
-import { supportDataProvenance } from './eligibility-shared.js';
+import { bestWindowEligibility } from './best-window.js';
+import { loadSupportData, supportDataProvenance } from './eligibility-shared.js';
 
 const searchBodiesInputSchema = z.object({
   query: z.string().trim().min(1).optional(),
@@ -34,6 +35,7 @@ export function registerSearchBodiesTool(server: McpServer): void {
     async ({ query, orbitClass, screeningStatus, limit, cursor }) => {
       const context = await loadCatalogContext();
       const l0 = await l0Designations();
+      const support = await loadSupportData();
       const offset = cursor === undefined ? 0 : Number(cursor);
       const normalizedQuery = query?.toLowerCase();
 
@@ -60,7 +62,13 @@ export function registerSearchBodiesTool(server: McpServer): void {
         .sort((left, right) => left.body.designation.localeCompare(right.body.designation));
 
       const page = allMatches.slice(offset, offset + limit);
-      const results = page.map(({ body, screen }) => bodySummary(body, screen, context.screeningGrid, l0.has(body.designation)));
+      const results = page.map(({ body, screen }) => bodySummary(
+        body,
+        screen,
+        context.screeningGrid,
+        l0.has(body.designation),
+        bestWindowEligibility(support.get(body.designation), screen)
+      ));
       const l0Listed = page.some(({ body }) => l0.has(body.designation));
       const coverage = {
         returned: results.length,

@@ -1,3 +1,12 @@
-# S20_TAIL_DOCS_2026-12-14 step 2: STATUS refresh
+# S20_MCP_CATALOG_2026-12-16: bestWindowEligibility on get_body/search_bodies (F1), publish gate runs the eval (F2)
 .dispatch-scope
+mcp/src/tools/best-window.ts
+mcp/src/tools/catalog-shared.ts
+mcp/src/tools/get-body.ts
+mcp/src/tools/search-bodies.ts
+mcp/test/catalog-eligibility.test.ts
+mcp/README.md
+mcp/package.json
+mcp/scripts/prepublish-gate.mjs
+mcp/test/prepublish-gate.test.ts
 STATUS.md

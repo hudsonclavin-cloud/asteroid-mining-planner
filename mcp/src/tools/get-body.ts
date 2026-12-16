@@ -5,7 +5,8 @@ import { makeEnvelope, refuse } from '../envelope/index.js';
 import { evidenceEnvelopeOutputSchema } from './envelope-schema.js';
 import { CLOSED_WORLD_TOOL_ANNOTATIONS, toolResult } from './common.js';
 import { fullBodyRecord, l0Designations, L0_SCREENING_ASSUMPTION, loadCatalogContext } from './catalog-shared.js';
-import { supportDataProvenance } from './eligibility-shared.js';
+import { bestWindowEligibility } from './best-window.js';
+import { supportDataProvenance, tierForDesignation } from './eligibility-shared.js';
 
 const getBodyInputSchema = z.object({
   designation: z.string().trim().min(1)
@@ -42,9 +43,10 @@ export function registerGetBodyTool(server: McpServer): void {
 
       const screen = context.screenByBodyId.get(body.bodyId);
       const l0 = (await l0Designations()).has(body.designation);
+      const windowEligibility = bestWindowEligibility(await tierForDesignation(body.designation), screen);
       return toolResult(makeEnvelope({
         tool: 'get_body',
-        value: fullBodyRecord(body, screen ?? null, context.screeningGrid, l0),
+        value: fullBodyRecord(body, screen ?? null, context.screeningGrid, l0, windowEligibility),
         provenance: l0 ? [...context.provenance, supportDataProvenance()] : context.provenance,
         assumptions: [
           'Physical-parameter confidence is assumed because the Slice 9 catalog boundary does not distinguish measured/derived/assumed per field.',
