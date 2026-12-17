@@ -1,0 +1,41 @@
+{
+  "window": {
+    "startDate": "2026-12-15",
+    "endDate": "2027-05-14",
+    "startJd": 2461389.5,
+    "endJd": 2461539.5,
+    "timeScale": "TDB",
+    "daysInclusive": 151
+  },
+  "retrievedAtUtc": "2026-12-17T03:35:33.992Z",
+  "retrievedAtUtcLast": "2026-12-17T03:36:18.518Z",
+  "host": {
+    "name": "HUD",
+    "platform": "win32 x64",
+    "release": "10.0.26300"
+  },
+  "node": "v26.7.0",
+  "generatorCommit": "1116cb1ddcaa69b3f00110ef9e195f73b488a8c8",
+  "files": [
+    {
+      "path": "src/v2/data/horizons-inner-system-rolling.json",
+      "bytes": 200148,
+      "sha256": "f57a5eafbb9219173c034a2330f28f2800ca0a6f9bd950b88fe9c902c6b49905"
+    },
+    {
+      "path": "src/v2/data/horizons-jupiter-system-rolling.json",
+      "bytes": 1295839,
+      "sha256": "3ade6834008bcaa934ec4dea9aabab6fa15bfee0bf53e5faccfdd1fa7b079c21"
+    },
+    {
+      "path": "src/v2/data/horizons-mars-system-rolling.json",
+      "bytes": 2463348,
+      "sha256": "41a3fe3ddfdc285761cd6acf0eb776e56fce0b2c5f1b6a40c28761cf0acba271"
+    },
+    {
+      "path": "src/v2/data/horizons-saturn-system-rolling.json",
+      "bytes": 3074678,
+      "sha256": "e037412cc071be94eb26b11327014f4b286d02cf176380aacc305b04514c921c"
+    }
+  ]
+}

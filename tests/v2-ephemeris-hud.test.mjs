@@ -48,17 +48,17 @@ const coverage = coverageFromRollingFixtures();
 
 test('tracking one day past coverage mounts NOT LIVE and the exact clamped-date warning', async () => {
   const { ephemerisStatusHud } = await loadModule();
-  assert.equal(coverage.coverageStartDate, '2026-11-01');
-  assert.equal(coverage.coverageEndDate, '2027-03-31');
+  assert.equal(coverage.coverageStartDate, '2026-12-15');
+  assert.equal(coverage.coverageEndDate, '2027-05-14');
   const hud = ephemerisStatusHud({
     ...coverage,
     tracking: true,
     wallClockTdbSeconds: coverage.timeMax + 1,
   });
-  assert.equal(hud.trackingText, 'NOT LIVE \u00b7 clamped to 2027-03-31 TDB');
+  assert.equal(hud.trackingText, 'NOT LIVE \u00b7 clamped to 2027-05-14 TDB');
   assert.equal(
     hud.warningText,
-    "Current time is past this view's ephemeris coverage (ends 2027-03-31 TDB). Positions are shown for 2027-03-31, not now.",
+    "Current time is past this view's ephemeris coverage (ends 2027-05-14 TDB). Positions are shown for 2027-05-14, not now.",
   );
   assert.doesNotMatch(hud.trackingText, /LIVE$/);
 });
@@ -111,7 +111,7 @@ test('coverage line gains a refresh-due notice in the last 14 days of coverage o
   const base = `View ephemeris coverage ${coverage.coverageStartDate} – ${coverage.coverageEndDate} TDB`;
 
   const tenDaysBefore = ephemerisStatusHud({ ...secondsCoverage, wallClockTdbSeconds: secondsCoverage.timeMax - 10 * day });
-  assert.equal(tenDaysBefore.coverageText, `${base} (coverage ends 2027-03-31 TDB \u2014 refresh due)`);
+  assert.equal(tenDaysBefore.coverageText, `${base} (coverage ends 2027-05-14 TDB \u2014 refresh due)`);
   assert.equal(tenDaysBefore.trackingText, 'LIVE');
 
   const thirtyDaysBefore = ephemerisStatusHud({ ...secondsCoverage, wallClockTdbSeconds: secondsCoverage.timeMax - 30 * day });
@@ -119,10 +119,10 @@ test('coverage line gains a refresh-due notice in the last 14 days of coverage o
   assert.doesNotMatch(thirtyDaysBefore.coverageText, /refresh due/);
 
   const afterEnd = ephemerisStatusHud({ ...secondsCoverage, wallClockTdbSeconds: secondsCoverage.timeMax + day });
-  assert.equal(afterEnd.trackingText, 'NOT LIVE · clamped to 2027-03-31 TDB');
+  assert.equal(afterEnd.trackingText, 'NOT LIVE · clamped to 2027-05-14 TDB');
   assert.equal(
     afterEnd.warningText,
-    "Current time is past this view's ephemeris coverage (ends 2027-03-31 TDB). Positions are shown for 2027-03-31, not now.",
+    "Current time is past this view's ephemeris coverage (ends 2027-05-14 TDB). Positions are shown for 2027-05-14, not now.",
   );
   assert.equal(afterEnd.coverageText, base);
 });

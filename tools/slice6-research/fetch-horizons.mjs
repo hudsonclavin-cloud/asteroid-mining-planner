@@ -188,7 +188,9 @@ async function fetchDataset(dataset) {
   const startedAt = Date.now();
   console.log(`fetching ${dataset.body} ${dataset.cadence}: ${url}`);
 
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'aster-mission-planner (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)' },
+  });
   const elapsedMs = Date.now() - startedAt;
   if (elapsedMs > SLOW_FETCH_WARNING_MS) {
     console.warn(

@@ -123,7 +123,9 @@ async function fetchDataset(body, stepSize, outputPath) {
   const url = buildUrl(params);
   console.log(`fetching ${body.name} ${stepSize}: ${url}`);
 
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'aster-mission-planner (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)' },
+  });
   if (!response.ok) {
     throw new Error(`Horizons request failed for ${body.name} ${stepSize}: HTTP ${response.status}`);
   }
