@@ -18,4 +18,4 @@ export interface CatalogListRowData {
   tier: TierAssignment;
 }
 
-export const CATALOG_LIST_ROW_HEIGHT_PX = 56;
+export const CATALOG_LIST_ROW_HEIGHT_PX = 76;

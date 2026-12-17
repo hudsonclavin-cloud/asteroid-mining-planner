@@ -1139,15 +1139,20 @@ test('A1: the pin, site, vehicle and mode each hide a revealed one-way total at 
   await assertHiddenAfter('site', () => chooseSite('Vandenberg SFB'));
 });
 
-test('A1: the filter hides a revealed sample-return total', async () => {
+// SS9.29 N1: this test encoded EL-3 withholding the stack's total. The pairing alone no longer does:
+// the stack shows its total at Vandenberg SFB, and E-9 reveals the mass only.
+test('A1: the filter hides a revealed sample-return mass estimate; the total stays shown at an EL-3-only cell', async () => {
   await sampleReturnAt('?body=99942', PIN_EARLY, twoReturns);
   // Vandenberg SFB fails the pairing only, so both filter states have a selected return.
   await chooseSite('Vandenberg SFB');
+  assert.equal(row(stack(), 'Total \u0394V'), byHand(3.25, 8).total);
   await click(estimateControls()[0]);
-  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${byHand(3.25, 8).total}.`]);
+  assert.deepEqual(withheldTotal(), []);
+  assert.equal(estimateCount(), 1, 'the mass only');
+  assert.ok(card().textContent.includes(`Estimate, not certified: ${byHand(3.25, 8).mass}.`), card().textContent);
+  assert.equal(row(stack(), 'Total \u0394V'), byHand(3.25, 8).total);
   await click(panelButton('show it'));
   assert.equal(estimateCount(), 0);
   assert.equal(estimateControls()[0].textContent, 'show the estimate');
-  await click(estimateControls()[0]);
-  assert.deepEqual(withheldTotal(), [`Estimate, not certified: ${byHand(1.5, 9).total}.`]);
+  assert.equal(row(stack(), 'Total \u0394V'), byHand(1.5, 9).total);
 });

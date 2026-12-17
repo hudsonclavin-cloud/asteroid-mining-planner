@@ -25,6 +25,10 @@ At window widths 1150, 1400 and 1900 px, in both mission modes, on the default b
 
 A panel may show 0 grid values in a row and still pass: an L0 body's card and an ineligible cell's Return leg panel have no value grid. Its other text is still measured.
 
+## The catalog list (§9.29 N2)
+
+At the same three widths it opens `v2/solar-system/` in three states: the default list, the Atira filter, and a search for "1998 DK". Each state scrolls the list through its range and measures every row it renders. A row passes when its name element (the first span of the row's first line) is wider than 0, inside its row, shown whole or at least 96 px wide, and the row's content fits the row's height. The table prints the narrowest name and the `1998 DK36` name width. A catalog row must pass, and `origin/main` at `f490d34` must fail it.
+
 ## Control
 
 The same measuring function runs on the Compare and About pages (each table cell, paragraph, list item and heading, and the document's own width). They have no known overflow. A control that fails means the measurement is wrong, not the layout.
