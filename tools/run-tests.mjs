@@ -20,6 +20,7 @@
 import { readdirSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
+import { parseCounts } from './run-tests-parse.mjs';
 
 const repoRoot = process.cwd();
 const searchRoots = ['tests', path.join('src', 'v2')];
@@ -139,7 +140,9 @@ function runOne(file) {
       resolve({ exitCode, timedOut, counts: parseCounts(output) });
     };
 
-    child.on('exit', (code) => finish(code ?? 1));
+    // B16: settle on 'close', after stdout and stderr have ended, so the final
+    // summary is in `output`. 'exit' can fire before the streams flush.
+    child.on('close', (code) => finish(code ?? 1));
     child.on('error', (error) => {
       console.error(`Failed to launch node --test for ${file}:`, error);
       finish(1);
@@ -162,17 +165,6 @@ function killTree(pid) {
       // already gone
     }
   }
-}
-
-function parseCounts(output) {
-  // node --test spec reporter summary lines: "ℹ tests N / ℹ pass N / ℹ fail N".
-  // A load-killed file never prints them — that is exactly the LOAD-TIMEOUT case.
-  const pass = output.match(/\bpass (\d+)\b/);
-  const fail = output.match(/\bfail (\d+)\b/);
-  if (!pass || !fail) {
-    return null;
-  }
-  return { pass: Number(pass[1]), fail: Number(fail[1]) };
 }
 
 function walk(relativeDir) {
