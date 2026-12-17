@@ -17,14 +17,29 @@
 //                            covers module-LOAD hangs where no test ever
 //                            starts and --test-timeout cannot fire.
 
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
+import { parseCounts, nodeVersionWarning } from './run-tests-parse.mjs';
 
 const repoRoot = process.cwd();
 const searchRoots = ['tests', path.join('src', 'v2')];
 const PER_TEST_TIMEOUT_MS = 120_000;
 const FILE_TIMEOUT_MS = Number(process.env.ASTER_FILE_TIMEOUT ?? 180_000);
+
+// B17: record the Node version on the first line of every run and say so when
+// it differs from the major version CI pins in .nvmrc. A difference never fails.
+console.log(`node -v: ${process.version}`);
+let nvmrcText = '';
+try {
+  nvmrcText = readFileSync(path.join(repoRoot, '.nvmrc'), 'utf8');
+} catch {
+  // no .nvmrc: nothing to compare against
+}
+const nodeWarning = nodeVersionWarning(process.version, nvmrcText);
+if (nodeWarning !== null) {
+  console.log(nodeWarning);
+}
 
 const testFiles = [];
 for (const relativeRoot of searchRoots) {
@@ -139,7 +154,9 @@ function runOne(file) {
       resolve({ exitCode, timedOut, counts: parseCounts(output) });
     };
 
-    child.on('exit', (code) => finish(code ?? 1));
+    // B16: settle on 'close', after stdout and stderr have ended, so the final
+    // summary is in `output`. 'exit' can fire before the streams flush.
+    child.on('close', (code) => finish(code ?? 1));
     child.on('error', (error) => {
       console.error(`Failed to launch node --test for ${file}:`, error);
       finish(1);
@@ -162,17 +179,6 @@ function killTree(pid) {
       // already gone
     }
   }
-}
-
-function parseCounts(output) {
-  // node --test spec reporter summary lines: "ℹ tests N / ℹ pass N / ℹ fail N".
-  // A load-killed file never prints them — that is exactly the LOAD-TIMEOUT case.
-  const pass = output.match(/\bpass (\d+)\b/);
-  const fail = output.match(/\bfail (\d+)\b/);
-  if (!pass || !fail) {
-    return null;
-  }
-  return { pass: Number(pass[1]), fail: Number(fail[1]) };
 }
 
 function walk(relativeDir) {
