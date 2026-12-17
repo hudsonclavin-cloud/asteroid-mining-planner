@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { parseCounts } from '../tools/run-tests-parse.mjs';
+import { nodeMajor, nodeVersionWarning, parseCounts } from '../tools/run-tests-parse.mjs';
 
 const FORMS = [
   { name: 'spec', mark: '\u2139', tick: '\u2714', cross: '\u2716' },
@@ -86,3 +86,34 @@ for (const form of FORMS) {
     assert.deepEqual(parseCounts(output), { pass: 5, fail: 1 });
   });
 }
+
+// ---------------------------------------------------------------- B17: the Node-version line
+
+test('the version check warns on a mismatched major version, in the ruled words', () => {
+  assert.equal(
+    nodeVersionWarning('v22.23.5', '24\n'),
+    "WARNING: Node v22.23.5 differs from CI's 24 (.nvmrc); results may differ from CI.",
+  );
+  assert.equal(
+    nodeVersionWarning('v26.7.0', '24'),
+    "WARNING: Node v26.7.0 differs from CI's 24 (.nvmrc); results may differ from CI.",
+  );
+});
+
+test('the version check says nothing when the major version matches', () => {
+  assert.equal(nodeVersionWarning('v24.24.0', '24\n'), null);
+  assert.equal(nodeVersionWarning('v24.0.0', 'v24.1\r\n'), null);
+});
+
+test('the version check never fails a run: an empty or unreadable .nvmrc gives no warning', () => {
+  assert.equal(nodeVersionWarning('v24.24.0', ''), null);
+  assert.equal(nodeVersionWarning('v24.24.0', 'lts/*\n'), null);
+  assert.equal(nodeVersionWarning('not-a-version', '24'), null);
+});
+
+test('nodeMajor reads the major number from the forms node -v and .nvmrc use', () => {
+  assert.equal(nodeMajor('v24.24.0'), 24);
+  assert.equal(nodeMajor('24'), 24);
+  assert.equal(nodeMajor(' v8.1\n'), 8);
+  assert.equal(nodeMajor('lts/*'), null);
+});

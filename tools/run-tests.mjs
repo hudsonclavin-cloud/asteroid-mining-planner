@@ -17,15 +17,29 @@
 //                            covers module-LOAD hangs where no test ever
 //                            starts and --test-timeout cannot fire.
 
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { parseCounts } from './run-tests-parse.mjs';
+import { parseCounts, nodeVersionWarning } from './run-tests-parse.mjs';
 
 const repoRoot = process.cwd();
 const searchRoots = ['tests', path.join('src', 'v2')];
 const PER_TEST_TIMEOUT_MS = 120_000;
 const FILE_TIMEOUT_MS = Number(process.env.ASTER_FILE_TIMEOUT ?? 180_000);
+
+// B17: record the Node version on the first line of every run and say so when
+// it differs from the major version CI pins in .nvmrc. A difference never fails.
+console.log(`node -v: ${process.version}`);
+let nvmrcText = '';
+try {
+  nvmrcText = readFileSync(path.join(repoRoot, '.nvmrc'), 'utf8');
+} catch {
+  // no .nvmrc: nothing to compare against
+}
+const nodeWarning = nodeVersionWarning(process.version, nvmrcText);
+if (nodeWarning !== null) {
+  console.log(nodeWarning);
+}
 
 const testFiles = [];
 for (const relativeRoot of searchRoots) {
