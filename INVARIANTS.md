@@ -208,6 +208,7 @@ excluded by `.gitignore:17`, never committed, unrecoverable.
 | INV-034 | `src/v2/SLICE_9_FOUNDING.md` amendment 2026-07-12 | Evidence-artifact tracking: any file claimed as committed evidence by a founding doc, INVARIANTS.md, or a test must be git-tracked; ignored evidence directories require explicit `!` exceptions and `git check-ignore -v <path>` must return nothing |
 | INV-V1-001 | `src/v2/SLICE_V1_FOUNDING.md` | Visual asset provenance must be confirmed before shipping (CC/public domain) |
 | INV-037 | `src/v2/SLICE_16_FOUNDING.md` Amendment A12 | Frozen-expectation amendment: a frozen negative-control expectation may be amended ONLY when the fixture is demonstrated to encode a defect in the instrument rather than a property of the subject, ONLY with Hudson's explicit authorization, and ONLY with the original expectation, the demonstrated defect, and a replacement fixture preserving or increasing adversarial coverage all recorded additively |
+| INV-040 | `INVARIANTS.md` amendment 2026-12-18 (Slice 21 ruling S21-R6) | No view-time JPL API calls: no page served from `docs/` causes a JPL API request when viewed, from the browser or through a server Aster runs; JPL data a page uses is fetched at build time and committed with its request URL, retrieval time (UTC) and the sha256 of the response as received |
 
 ## Index corrections (2026-11-13; audit A2-F01, A2-F07, A2-F08, A2-F14)
 
@@ -270,3 +271,18 @@ The Slice 11 summary block near the top of this file labels `vInfDep`/`vInfArr` 
 - **X4 — INV-026 clarification:** a constant satisfies INV-026 when a committed
   test binds it to the provenance artifact whose value it states (for example,
   `SLICE9_NEA_CATALOG_TOTAL_BODIES`, `42e917d`).
+
+## Amendment 2026-12-18 — INV-040, no view-time JPL API calls (additive; Slice 21 ruling S21-R6)
+
+**INV-040 (no view-time JPL API calls).**
+
+- **(a)** No page served from `docs/` causes a request to a JPL API at view time, whether from the browser or through a server Aster runs (`aster-proxy`). Page code may link to JPL web pages; it never calls a JPL API. Basis: JPL's API usage terms at `https://ssd-api.jpl.nasa.gov/doc/` say "You may not embed these APIs in your website (per NASA CORS policy)" (read 2026-12-16).
+- **(b)** JPL data a page uses is fetched at build time and committed with its request URL, its retrieval time (UTC) and the sha256 of the response bytes as received, hashed before any parsing. A committed test checks the hash against the committed file.
+
+**Scope of (b).** (b) binds every JPL fetch committed from 2026-12-18 on. JPL data committed before that date keeps its existing provenance and meets (b) at its next refresh. For example, the rolling sky data's `tools/slice21-research/sky-roll/provenance.json` hashes the parsed fixtures, not the raw response bodies.
+
+**Known violation at adoption, to be removed (STATUS.md C22).** The legacy page (`docs/legacy/physics.worker.js`) asks `aster-proxy` for `/api/nhats`, which forwards to `ssd-api.jpl.nasa.gov/nhats.api` at view time (`worker/index.js:349-376`). The proxy also carries `/api/horizons` and `/api/cad` routes to JPL. Dispatch `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17` replaces the NHATS request with a committed snapshot and removes all three routes. Its closure note is appended here once the proxy is redeployed.
+
+**Number choice.** `INV-038` and `INV-039` are reserved provisionally by `src/v2/founding-drafts/DOSSIER_FOUNDING.md` §3. Under ruling R3 of 2026-10-26, a new proposal takes the next free unambiguous identifier, which is `INV-040`.
+
+**Rolling window (note on the "Earth-departure Earth-state source" paragraph in §2).** That paragraph gives the rolling window as 2026-11-01 to 2027-03-31 TDB, its November 2026 span. The rolling window is now 2026-12-15 to 2027-05-14 TDB: the data was rolled by PR #55 and the site rebuilt by PR #58, live-checked 2026-12-18. `tests/v2-rolling-provenance.test.mjs` checks the current window against `tools/slice21-research/sky-roll/provenance.json`.
