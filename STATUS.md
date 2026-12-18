@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-12-17 from command output on branch `s21-status`; `origin/main` was `e151499` (PR #57, `s21-recon-0c`; after PR #55 `s21-sky-roll` and PR #56 `s21-tests`). This branch carries three commits: `d7b82f1` (the first STATUS refresh), the `docs/` rebuild, and this STATUS commit, last. It is cut from `e151499` and is 0 commits behind `origin/main`.**
+> **Refreshed 2026-12-18 from command output on branch `s21-inv040`; `origin/main` was `9e3fad9` (PR #58, `s21-status`: the STATUS refresh `d7b82f1`, the `docs/` rebuild `528fb99` and the STATUS commit `ae47b94`). This branch carries two commits: the INV-040 amendment to `INVARIANTS.md` (Hudson's hand-commit) and this STATUS commit, last. It is cut from `9e3fad9` and is 0 commits behind `origin/main`.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -18,30 +18,26 @@
 
 ## Git State
 
-The following are the commands used to rebuild this section (run in the `aster-s21-0a` worktree, branch
-`s21-status`, after `git fetch origin` and before the STATUS commit):
+The following are the commands used to rebuild this section (Nova, in a fresh clone of `origin/main` at `9e3fad9`, branch
+`s21-inv040`, after `git fetch origin` and before the STATUS commit; the live check is Hudson's, in his browser):
 
 ```text
 git fetch origin
 git rev-parse --short origin/main
-git merge-base HEAD origin/main
-git rev-list --count HEAD..origin/main
-git log --first-parent --reverse --format='%h %s' f490d34..origin/main
-git diff --stat c24ad88..origin/main -- docs   (empty: docs/ unchanged)
-npm ci; npm run verify (at e151499, the merged tree)
-gh run list --branch main (CI on e151499)
-npm view aster-mission-mcp versions
+git log --first-parent --reverse --format='%h %s' e151499..origin/main
+git diff --name-only e151499..origin/main   (docs/ and STATUS.md only)
+live check 2026-12-18: /v2/solar-system/ with DevTools Network, cache disabled (Hudson)
 ```
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `e151499` | `e151499 Merge pull request #57 from hudsonclavin-cloud/s21-recon-0c` |
-| This record | branch `s21-status` | From merge-base `e151499`; 0 commits behind `origin/main`. Three commits: `d7b82f1` (`docs(status): refresh after Slice 21 week-1 merges (PRs #55-#57)`), the `docs/` rebuild (`build(docs): rebuild so the live site serves the rolled sky data (2026-12-15..2027-05-14 TDB, S21 R-6)`), and this STATUS commit, last |
+| origin/main before this record | `9e3fad9` | `9e3fad9 Merge pull request #58 from hudsonclavin-cloud/s21-status` |
+| This record | branch `s21-inv040` | From merge-base `9e3fad9`; 0 commits behind `origin/main`. Two commits: the INV-040 amendment (`docs(invariants): INV-040, no view-time JPL API calls; rolling-window note (S21-R6)`), then this STATUS commit, last |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
-**Merged since the prior record (`origin/main` was `f490d34`), oldest first:** `c24ad88` PR #54 s20-final (Slice 20 close: N1, N2, the rebuilt site, the STATUS refresh); `5a6c81d` PR #55 s21-sky-roll (`S21_0A`: the four Horizons fetchers send an application User-Agent; the rolling sky data rolled to 2026-12-15..2027-05-14 TDB; `tests/v2-rolling-provenance.test.mjs`; the Slice 21 research and charter in `tools/slice21-research/`; two lock-log lines; the 2026-12-16 record below); `df7a407` PR #56 s21-tests (`S21_0B`: `tools/run-tests.mjs` settles on close and reads the final summary (B16); `tests/v2-sample-return-total.test.mjs` split into three files by measured duration with the shared harness `tests/helpers/sample-return-total-harness.mjs`, no assertion changed; `.nvmrc` reads 24 and the runner prints a Node-version line (B17); `tools/run-tests-parse.mjs` with `tests/v2-run-tests-parse.test.mjs`); `e151499` PR #57 s21-recon-0c (`S21_0C`: read-only recon in `tools/slice21-research/recon-0c/`: `RECON.md`, `dispositions.tsv` for the 52 carried rows, `mutants.tsv`).
-**Open work not on main:** none. Slice 21 is chartered (`tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`; S21-R1 to S21-R14 ruled (a) on 2026-12-16). Per `recon-0c/RECON.md`, 29 of the 52 carried rows are OPEN, 16 NEEDS-RULING, 3 REFUTED, 2 FIXED-SINCE and 2 NEEDS-HOST. `aster-mission-mcp` 0.2.0 is published on npm (versions `0.1.0`, `0.2.0`). `INVARIANTS.md` line 54 still names the window "2026-11-01 to 2027-03-31 TDB"; the rolling files now span 2026-12-15 to 2027-05-14 TDB, and `INVARIANTS.md` is changed only by Hudson.
-**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. The entry bundles in `docs/` are now the names this build produced, built from the rebuild's parent commit `d7b82f1` (its short SHA is the porkchop bundle's `buildId`) and not yet checked on the live site: `aboutV2-Bem8ItyB.js` (unchanged), `compareV2-DSLtMZuk.js`, `porkchopV2-7VfZVElj.js`, `solarSystemV2-Bkw0_80l.js`. Until this merges and deploys, the live site served the previous entry bundles (`compareV2-CPKJz9Tt.js`, `porkchopV2-C5IlOkqJ.js`, `solarSystemV2-BMMrB5S7.js`, built from `f25dfb0` and checked on 2026-12-16, see the record below) and the 2026-11-01..2027-03-31 TDB sky window (the old inner-system copy ends at JD 2461495.5), because PR #55 did not rebuild `docs/`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
+**Merged since the prior record (`origin/main` was `e151499`), oldest first:** `9e3fad9` PR #58 s21-status (`d7b82f1` the first STATUS refresh after PRs #55-#57; `528fb99` the `docs/` rebuild so the live site serves the rolled sky data, `S21_0D_REBUILD_2026-12-17`; `ae47b94` its STATUS commit).
+**Open work not on main:** branch `s21-inv040` (this record): INV-040 adopted in `INVARIANTS.md` (no view-time JPL API calls; Slice 21 ruling S21-R6), with an additive note that the rolling window is now 2026-12-15 to 2027-05-14 TDB; Cleanup row C22 opened for INV-040's one known violation. Next: dispatch `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17` (signed by Nova 2026-12-17), which runs after this merges. Slice 21 is chartered (`tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`; S21-R1 to S21-R14 ruled (a) on 2026-12-16). Per `recon-0c/RECON.md`, 29 of the 52 carried rows are OPEN, 16 NEEDS-RULING, 3 REFUTED, 2 FIXED-SINCE and 2 NEEDS-HOST. `aster-mission-mcp` 0.2.0 is published on npm (versions `0.1.0`, `0.2.0`).
+**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `528fb99` (built from `d7b82f1`, whose short SHA is the porkchop bundle's `buildId`): `aboutV2-Bem8ItyB.js`, `compareV2-DSLtMZuk.js`, `porkchopV2-7VfZVElj.js`, `solarSystemV2-Bkw0_80l.js`. Checked live on 2026-12-18 (see the record at the end of this file). From PR #55 until PR #58 deployed, the live site served the 2026-11-01..2027-03-31 TDB sky window, because PR #55 did not rebuild `docs/`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
 Solar-system ephemeris window 2026-12-15..2027-05-14 TDB (JD 2461389.5..2461539.5), rolled by `S21_0A` (PR #55); refresh due before 2027-05-14. A refresh must update `tools/slice21-research/sky-roll/provenance.json` in the same commit as the data, or `tests/v2-rolling-provenance.test.mjs` fails.
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
 **MCP verification (2026-12-16, `s20-mcp-deps` at `6525f66`, clean tree, Node v26.7.0):** `npm test` in `mcp/` 80/80 (68 before this run, plus 7 for F1 and 5 for F2); `npm run eval` 10/10 with the two eval files restored; `npm run prepublishOnly` passed end to end on the clean tree and left it clean; a 40-call stdio probe of all 7 tools, `tools/list` and the 4 resources differs from the baseline at `1f16b1c` only by the new field (byte-identical once it is removed); G2 466 tool calls, all claims true. Root `npm run verify` was not run in this session (no file outside `mcp/` changed, apart from `.dispatch-scope` and this file).
@@ -58,7 +54,7 @@ Solar-system ephemeris window 2026-12-15..2027-05-14 TDB (JD 2461389.5..2461539.
 |---|---|---|
 | Mission planning | **19.5** (Honest Front Door) | **CLOSED 2026-11-02**. F2 remains PARTIAL. The open ephemeris item is separate: common coverage ends 2026-10-16 TDB and the root reports NOT LIVE after that date. |
 | Mission planning | **20** (Return Leg) | **CLOSED 2026-12-16** (PR #54 merged at `c24ad88`; close record `src/v2/SLICE_20_FOUNDING.md` §9.29; live bundles confirmed 2026-12-16, see the record at the end of this file). |
-| Mission planning | **21** | **CHARTERED 2026-12-16** (Hudson's ruling on `tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`, all as recommended). Week-1 dispatches `S21_0A`, `S21_0B`, `S21_0C` merged (PRs #55, #56, #57). |
+| Mission planning | **21** | **CHARTERED 2026-12-16** (Hudson's ruling on `tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`, all as recommended). Week-1 dispatches `S21_0A`, `S21_0B`, `S21_0C` merged (PRs #55, #56, #57); the `docs/` rebuild for the rolled sky data merged (PR #58) and checked live 2026-12-18. INV-040 adopted on branch `s21-inv040`; C22 next. |
 | Mission planning | 9 (catalog) · 10 (Lambert, C3) | COMPLETE |
 | Mission planning | 11 (porkchop + ΔV) · 12 (DLA overlay) | COMPLETE + DEPLOYED |
 | Mission planning | 13 (mission cost card) | COMPLETE + DEPLOYED (showcase figures labelled unreproducible-pending-regeneration, L3-6) |
@@ -564,6 +560,7 @@ separate audit remain the merge gate.
 | C14 | OQ-18-5: the `GM_SUN` comment says "IAU 2015 nominal" on a DE405-era value — one-line docs fix under `src/v2/core/`, needs `ASTER_PROTECTED_OK` + a Hudson dispatch. |
 | C15 | `tools/run-tests.mjs` `parseCounts` takes the FIRST `pass N` / `fail N` match in a child's interleaved stdout+stderr; one 2026-09-21 run's headline read 302 while the per-file `ℹ pass` summaries summed to 303 (re-run: 303). Anchor the regex to the `ℹ pass` summary line, or take the last match. Headline only — the per-file exit codes and accounting were correct. |
 | C16 | **Label collision: three different findings are named "F2".** (1) `SLICE_17_FOUNDING.md:716-719` — cache and view screen different spans, both labelled "2026-2040" (cache to 2040-12-31, view to 2040-01-01); still unfixed. (2) `STATUS.md` math-layer audit paragraph — "F2 (LOW) — izzo mislabels invalid input (NaN, zero, infinity TOF) as `no_convergence`"; carried as OQ-18-4 / C13. (3) `STATUS.md` Cleanup `C7` — the Slice 16 "F2 negative-control transcript". Cite them as **S17-F2 (span mismatch)**, **audit-F2 (izzo taxonomy)** and **S16-F2 (negative control)**; a bare "F2" is ambiguous across these three. |
+| C22 | INV-040's one known violation: the legacy page asks `aster-proxy` for `/api/nhats`, which forwards to JPL at view time; the proxy also carries `/api/horizons` and `/api/cad`. Fix: dispatch `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17` (a committed NHATS snapshot with request URL, retrieval time and raw sha256; the three routes removed from the proxy source), then Hudson redeploys the proxy after the live check and appends the closure note to `INVARIANTS.md`. |
 
 ---
 
@@ -610,3 +607,13 @@ Written from command output on branch `s21-status`, cut from `origin/main` at `e
 - **Churn.** 25 paths under `docs/`, all in the expected groups: 11 deleted and 11 added (the four rolling data assets; `solarSystemV2`, `porkchopV2`, `compareV2`, `relabel-copy`, `store`, `grid-compute`, `display-body-label`) and 3 modified (`docs/v2/{solar-system,porkchop,compare}/index.html`). Nothing else changed: not `docs/v2/about/`, `docs/legacy/`, `docs/index.html`, `aboutV2-Bem8ItyB.js`, `lambert-screen-cache.json`, `nea-catalog-*`, `tier-sizing-*` or the 2026-2040 fixture. Nova measured 25 on Node 22.23.5; Node 24.24.0 gave the same count.
 - **Byte and date checks.** Each new `docs/assets/horizons-*-system-rolling-*.json` is byte-identical (`cmp`) to its `src/v2/data/horizons-*-system-rolling.json` source (4 of 4). The last JD of every target in each file is 2461539.5 (the first is 2461389.5).
 - **Why the live site was stale.** `S21_0A` changed the rolling data under `src/v2/data/` without rebuilding `docs/` (Nova's dispatch had no build step); this branch carries the rebuild.
+
+## Record 2026-12-18 — the rolled sky data is live; INV-040 adopted (branch `s21-inv040`)
+
+Written from command output by Nova in a fresh clone of `origin/main` at `9e3fad9`. This record is the newer one where it differs from the records above.
+
+- **Live check (Hudson, 2026-12-18).** `https://hudsonclavin-cloud.github.io/asteroid-mining-planner/v2/solar-system/` in Chrome with DevTools Network and "Disable cache" on: `solarSystemV2-Bkw0_80l.js` 200; `horizons-inner-system-rolling-cdbmBI1u.json`, `horizons-jupiter-system-rolling-CZiF3C6Z.json`, `horizons-saturn-system-rolling-1WTNYa5S.json` and `horizons-mars-system-rolling-C_PcDFRD.json` 200; the sky panel reads live. 26 requests, 30.0 MB transferred, 155 MB resources. `tier-sizing-per-body.json` and `nea-catalog-slice9` are each still fetched twice (carried, §9.29 item 5.4; S21-R5's loader fixes it).
+- **INV-040.** Adopted by Hudson's hand-commit on this branch, from Slice 21 ruling S21-R6: no page served from `docs/` causes a JPL API request at view time, from the browser or through `aster-proxy`; JPL data a page uses is fetched at build time and committed with request URL, retrieval time (UTC) and the sha256 of the response as received. Part (b) binds JPL fetches committed from 2026-12-18; earlier data meets it at its next refresh. One known violation (C22).
+- **INVARIANTS.md rolling window.** The §2 paragraph still names the November 2026 window; the amendment adds an additive note that the window is now 2026-12-15 to 2027-05-14 TDB. The open item in the 2026-12-17 "Open work" line is closed by that note.
+- **Cleanup numbering.** C18 to C21 are not assigned in this file; C22 is the number the C22 dispatch checks for.
+- **Verification.** Only `INVARIANTS.md` and `STATUS.md` change on this branch (no code, no tests, no `docs/`); CI on the PR is the check. Verify at `e151499` (2026-12-17): 150 files, 698 tests, 0 failures; at `9e3fad9` the 0D session's run on the same tree plus `docs/`: 150 files, 698 tests, 0 failures, 845.5 s (Node v24.24.0).
