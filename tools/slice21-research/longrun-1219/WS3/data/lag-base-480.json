@@ -1,0 +1,89 @@
+{
+ "label": "base-480",
+ "url": "http://localhost:5174/asteroid-mining-planner/v2/solar-system/",
+ "viewport": [
+  480,
+  300
+ ],
+ "startedUtc": "2026-12-19T07:24:22.939Z",
+ "live60": {
+  "frames": 392,
+  "frameMs": {
+   "n": 391,
+   "min": 50.099999999998545,
+   "p50": 150,
+   "p95": 183.39999999999964,
+   "max": 316.6999999999989
+  },
+  "lagSimSeconds": {
+   "n": 392,
+   "min": 0.125,
+   "p50": 0.15199995040893555,
+   "p95": 0.1699998378753662,
+   "max": 0.312999963760376
+  },
+  "firstLag": 0.15400004386901855,
+  "lastLag": 0.15600013732910156,
+  "repliesAccepted": 390
+ },
+ "singleJobMs": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "endSettleMs": 0,
+ "returnFromEnd": {
+  "frames": 196,
+  "frameMs": {
+   "n": 195,
+   "min": 116.70000000001164,
+   "p50": 150,
+   "p95": 183.29999999998836,
+   "max": 233.3000000000029
+  },
+  "lagSimSeconds": {
+   "n": 196,
+   "min": 0.12599992752075195,
+   "p50": 0.1529998779296875,
+   "p95": 0.17300009727478027,
+   "max": 0.24699997901916504
+  },
+  "firstLag": 0.1380000114440918,
+  "lastLag": 0.1510000228881836,
+  "repliesAccepted": 195,
+  "firstFrameWithLagUnder5s": 0,
+  "msToLagUnder5s": -12.100000000093132,
+  "lagAfterConvergence": {
+   "n": 196,
+   "min": 0.12599992752075195,
+   "p50": 0.1529998779296875,
+   "p95": 0.17300009727478027,
+   "max": 0.24699997901916504
+  }
+ },
+ "fastScrub": {
+  "frames": 91,
+  "frameMs": {
+   "n": 90,
+   "min": 50,
+   "p50": 83.30000000000291,
+   "p95": 166.8000000000029,
+   "max": 200
+  },
+  "lagSimSeconds": {
+   "n": 91,
+   "min": 0,
+   "p50": 1800,
+   "p95": 14400,
+   "max": 21600
+  },
+  "firstLag": 0,
+  "lastLag": 1800,
+  "repliesAccepted": 41,
+  "msToCatchUpAfterRelease": 0
+ },
+ "errors": [],
+ "finishedUtc": "2026-12-19T07:26:12.526Z"
+}

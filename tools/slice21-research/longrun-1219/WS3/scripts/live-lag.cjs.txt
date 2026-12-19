@@ -1,0 +1,58 @@
+// WS3 UI-R1: HUD-date to asteroid-positions-epoch lag on a throwaway copy with the recon's read-only hook.
+//   node live-lag.cjs <label> <url> <width> <height> <out.json>
+const fs = require('fs');
+const { launch, openHook, key, summarize } = require('./wl.cjs');
+const [, , LABEL, URL, W, H, OUT] = process.argv;
+const sample = (page, ms, scrubEveryMs = 0) => page.evaluate(({ ms, scrubEveryMs }) => new Promise((res) => {
+  const d = window.__asterDiag; const rows = []; const t0 = performance.now(); let last = t0; let timer = null;
+  if (scrubEveryMs > 0) timer = setInterval(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })), scrubEveryMs);
+  const tick = (now) => {
+    const s = d.read();
+    rows.push({ t: now - t0, frameMs: now - last, lag: s.currentTdbSeconds - s.asteroidPositionsEpochTdbSeconds, rev: s.asteroidPropagationRevision, pending: s.asteroidPendingWorkerRequestId, tracking: s.tracking });
+    last = now;
+    if (now - t0 < ms) requestAnimationFrame(tick); else { if (timer) clearInterval(timer); res(rows); }
+  };
+  requestAnimationFrame(tick);
+}), { ms, scrubEveryMs });
+const until = (page, ms) => page.evaluate((ms) => new Promise((res) => {
+  const d = window.__asterDiag; const t0 = performance.now();
+  const poll = () => { const s = d.read(); if (s.asteroidPositionsEpochTdbSeconds === s.currentTdbSeconds) res(performance.now() - t0); else if (performance.now() - t0 > ms) res(null); else setTimeout(poll, 2); };
+  poll();
+}), ms);
+const digest = (rows, from = 0) => {
+  const r = rows.slice(from);
+  return {
+    frames: r.length, frameMs: summarize(r.slice(1).map((x) => x.frameMs)), lagSimSeconds: summarize(r.map((x) => x.lag)),
+    firstLag: r[0]?.lag ?? null, lastLag: r[r.length - 1]?.lag ?? null, repliesAccepted: r.length ? r[r.length - 1].rev - r[0].rev : 0,
+  };
+};
+(async () => {
+  const { browser, page, errors } = await launch();
+  await page.setViewportSize({ width: Number(W), height: Number(H) });
+  const out = { label: LABEL, url: URL, viewport: [Number(W), Number(H)], startedUtc: new Date().toISOString() };
+  await openHook(page, URL);
+  await page.waitForTimeout(2000);
+  // 1. LIVE for 60 s from a fresh load
+  out.live60 = digest(await sample(page, 60000));
+  console.log(LABEL, 'live60', JSON.stringify(out.live60));
+  // single job: one 30-min scrub step, paused, timed until the epoch equals the HUD date (5 times)
+  await key(page, 'Home'); await until(page, 120000);
+  out.singleJobMs = [];
+  for (let i = 0; i < 5; i += 1) { await key(page, 'ArrowRight'); out.singleJobMs.push(await until(page, 120000)); }
+  // 2. return to LIVE from a scrubbed date: End (window end, about 150 d ahead), settle, then N
+  await key(page, 'End'); out.endSettleMs = await until(page, 120000);
+  await key(page, 'N');
+  const ret = await sample(page, 30000);
+  const conv = ret.findIndex((x) => Math.abs(x.lag) < 5);
+  out.returnFromEnd = { ...digest(ret), firstFrameWithLagUnder5s: conv, msToLagUnder5s: conv >= 0 ? ret[conv].t : null, lagAfterConvergence: conv >= 0 ? digest(ret, conv).lagSimSeconds : null };
+  console.log(LABEL, 'returnFromEnd', JSON.stringify(out.returnFromEnd));
+  // 3. fast scrubbing: paused at Home, one 30-min ArrowRight every 5 ms for 10 s, then release
+  await key(page, 'Home'); await until(page, 120000);
+  const sc = await sample(page, 10000, 5);
+  out.fastScrub = { ...digest(sc), msToCatchUpAfterRelease: await until(page, 600000) };
+  console.log(LABEL, 'fastScrub', JSON.stringify(out.fastScrub));
+  out.errors = errors.slice(0, 10);
+  out.finishedUtc = new Date().toISOString();
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
+  await browser.close();
+})().catch((e) => { console.error(e); process.exit(1); });

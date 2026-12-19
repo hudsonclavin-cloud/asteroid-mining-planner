@@ -1,0 +1,193 @@
+rule	body	e	vertices_built	build_us_median_of_5	path	packing
+nu-64	101955	0.20369784790713552	65	5.8	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	101955	0.20369784790713552	129	9.1	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	101955	0.20369784790713552	257	16.2	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	101955	0.20369784790713552	513	31.4	product sampleOrbitEllipse + product packing	heliocentric
+E-64	101955	0.20369784790713552	65	6.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	101955	0.20369784790713552	129	12.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	101955	0.20369784790713552	257	23.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	101955	0.20369784790713552	513	45.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	101955	0.20369784790713552	1026	105.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	101955	0.20369784790713552	2050	220.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	101955	0.20369784790713552	4098	450.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	101955	0.20369784790713552	8194	886.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	101955	0.20369784790713552	1026	352.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	101955	0.20369784790713552	4098	1452.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	101955	0.20369784790713552	8194	2893.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	101955	0.20369784790713552	182	67.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	99942	0.19114292963930402	65	5.9	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	99942	0.19114292963930402	129	9.4	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	99942	0.19114292963930402	257	17.7	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	99942	0.19114292963930402	513	35.5	product sampleOrbitEllipse + product packing	heliocentric
+E-64	99942	0.19114292963930402	65	6.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	99942	0.19114292963930402	129	12.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	99942	0.19114292963930402	257	24.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	99942	0.19114292963930402	513	47.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	99942	0.19114292963930402	1026	108.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	99942	0.19114292963930402	2050	214.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	99942	0.19114292963930402	4098	431.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	99942	0.19114292963930402	8194	850.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	99942	0.19114292963930402	1026	346.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	99942	0.19114292963930402	4098	1438.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	99942	0.19114292963930402	8194	2964.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	99942	0.19114292963930402	182	60.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	2020 FK3	0.5041937710957592	65	5.2	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	2020 FK3	0.5041937710957592	129	9.1	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	2020 FK3	0.5041937710957592	257	17.5	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	2020 FK3	0.5041937710957592	513	34.3	product sampleOrbitEllipse + product packing	heliocentric
+E-64	2020 FK3	0.5041937710957592	65	6.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	2020 FK3	0.5041937710957592	129	12.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	2020 FK3	0.5041937710957592	257	23.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	2020 FK3	0.5041937710957592	513	45.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	2020 FK3	0.5041937710957592	1026	103.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	2020 FK3	0.5041937710957592	2050	213.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	2020 FK3	0.5041937710957592	4098	421.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	2020 FK3	0.5041937710957592	8194	867.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	2020 FK3	0.5041937710957592	2050	721.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	2020 FK3	0.5041937710957592	4098	1466.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	2020 FK3	0.5041937710957592	8194	2884.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	2020 FK3	0.5041937710957592	188	67.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	2015 A3	0.8444209493419738	65	7.2	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	2015 A3	0.8444209493419738	129	11.9	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	2015 A3	0.8444209493419738	257	22.3	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	2015 A3	0.8444209493419738	513	42.0	product sampleOrbitEllipse + product packing	heliocentric
+E-64	2015 A3	0.8444209493419738	65	6.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	2015 A3	0.8444209493419738	129	12.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	2015 A3	0.8444209493419738	257	24.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	2015 A3	0.8444209493419738	513	47.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	2015 A3	0.8444209493419738	1026	111.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	2015 A3	0.8444209493419738	2050	221.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	2015 A3	0.8444209493419738	4098	444.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	2015 A3	0.8444209493419738	8194	885.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	2015 A3	0.8444209493419738	2790	968.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	2015 A3	0.8444209493419738	8194	2915.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	2015 A3	0.8444209493419738	16386	5934.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	2015 A3	0.8444209493419738	196	72.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	2017 UR52	0.9964262210658009	65	6.0	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	2017 UR52	0.9964262210658009	129	11.0	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	2017 UR52	0.9964262210658009	257	21.2	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	2017 UR52	0.9964262210658009	513	40.0	product sampleOrbitEllipse + product packing	heliocentric
+E-64	2017 UR52	0.9964262210658009	65	6.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	2017 UR52	0.9964262210658009	129	12.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	2017 UR52	0.9964262210658009	257	24.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	2017 UR52	0.9964262210658009	513	47.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	2017 UR52	0.9964262210658009	1026	112.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	2017 UR52	0.9964262210658009	2050	226.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	2017 UR52	0.9964262210658009	4098	453.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	2017 UR52	0.9964262210658009	8194	902.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	2017 UR52	0.9964262210658009	9882	3594.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	2017 UR52	0.9964262210658009	30340	11208.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	2017 UR52	0.9964262210658009	54650	20650.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	2017 UR52	0.9964262210658009	129	45.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	163693	0.32216557986238864	65	6.3	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	163693	0.32216557986238864	129	10.9	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	163693	0.32216557986238864	257	21.0	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	163693	0.32216557986238864	513	40.8	product sampleOrbitEllipse + product packing	heliocentric
+E-64	163693	0.32216557986238864	65	6.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	163693	0.32216557986238864	129	12.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	163693	0.32216557986238864	257	23.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	163693	0.32216557986238864	513	45.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	163693	0.32216557986238864	1026	108.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	163693	0.32216557986238864	2050	214.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	163693	0.32216557986238864	4098	449.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	163693	0.32216557986238864	8194	894.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	163693	0.32216557986238864	1026	353.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	163693	0.32216557986238864	4098	1412.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	163693	0.32216557986238864	8194	2878.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	163693	0.32216557986238864	179	66.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	2024 G8	0.9916894938591901	65	6.2	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	2024 G8	0.9916894938591901	129	10.3	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	2024 G8	0.9916894938591901	257	19.9	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	2024 G8	0.9916894938591901	513	36.6	product sampleOrbitEllipse + product packing	heliocentric
+E-64	2024 G8	0.9916894938591901	65	7.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	2024 G8	0.9916894938591901	129	12.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	2024 G8	0.9916894938591901	257	24.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	2024 G8	0.9916894938591901	513	46.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	2024 G8	0.9916894938591901	1026	110.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	2024 G8	0.9916894938591901	2050	218.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	2024 G8	0.9916894938591901	4098	458.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	2024 G8	0.9916894938591901	8194	891.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	2024 G8	0.9916894938591901	7298	2628.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	2024 G8	0.9916894938591901	21682	8043.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	2024 G8	0.9916894938591901	41326	15598.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	2024 G8	0.9916894938591901	155	55.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	100926	0.4075795849526852	65	6.2	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	100926	0.4075795849526852	129	10.8	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	100926	0.4075795849526852	257	21.1	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	100926	0.4075795849526852	513	39.4	product sampleOrbitEllipse + product packing	heliocentric
+E-64	100926	0.4075795849526852	65	6.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	100926	0.4075795849526852	129	12.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	100926	0.4075795849526852	257	23.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	100926	0.4075795849526852	513	45.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	100926	0.4075795849526852	1026	107.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	100926	0.4075795849526852	2050	215.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	100926	0.4075795849526852	4098	458.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	100926	0.4075795849526852	8194	964.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	100926	0.4075795849526852	2050	717.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	100926	0.4075795849526852	4098	1447.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	100926	0.4075795849526852	8194	2933.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	100926	0.4075795849526852	179	66.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	433	0.22288929294611265	65	6.0	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	433	0.22288929294611265	129	11.2	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	433	0.22288929294611265	257	22.4	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	433	0.22288929294611265	513	42.9	product sampleOrbitEllipse + product packing	heliocentric
+E-64	433	0.22288929294611265	65	7.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	433	0.22288929294611265	129	12.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	433	0.22288929294611265	257	23.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	433	0.22288929294611265	513	45.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	433	0.22288929294611265	1026	108.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	433	0.22288929294611265	2050	215.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	433	0.22288929294611265	4098	425.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	433	0.22288929294611265	8194	892.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	433	0.22288929294611265	2050	705.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	433	0.22288929294611265	4098	1410.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	433	0.22288929294611265	8194	2833.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	433	0.22288929294611265	183	67.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	3200	0.8896773323682308	65	6.1	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	3200	0.8896773323682308	129	11.1	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	3200	0.8896773323682308	257	22.0	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	3200	0.8896773323682308	513	43.0	product sampleOrbitEllipse + product packing	heliocentric
+E-64	3200	0.8896773323682308	65	7.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	3200	0.8896773323682308	129	12.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	3200	0.8896773323682308	257	23.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	3200	0.8896773323682308	513	46.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	3200	0.8896773323682308	1026	110.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	3200	0.8896773323682308	2050	218.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	3200	0.8896773323682308	4098	430.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	3200	0.8896773323682308	8194	898.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	3200	0.8896773323682308	1026	359.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	3200	0.8896773323682308	4098	1431.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	3200	0.8896773323682308	6550	2305.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	3200	0.8896773323682308	162	58.8	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	1P	0.9679359956953211	65	6.8	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	1P	0.9679359956953211	129	11.6	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	1P	0.9679359956953211	257	23.3	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	1P	0.9679359956953211	513	44.7	product sampleOrbitEllipse + product packing	heliocentric
+E-64	1P	0.9679359956953211	65	7.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	1P	0.9679359956953211	129	12.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	1P	0.9679359956953211	257	24.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	1P	0.9679359956953211	513	47.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	1P	0.9679359956953211	1026	113.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	1P	0.9679359956953211	2050	229.5	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	1P	0.9679359956953211	4098	451.9	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	1P	0.9679359956953211	8194	929.4	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	1P	0.9679359956953211	3210	1156.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	1P	0.9679359956953211	10578	3848.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	1P	0.9679359956953211	19986	7370.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	1P	0.9679359956953211	191	71.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+nu-64	1036	0.5334380037514452	65	6.5	product sampleOrbitEllipse + product packing	heliocentric
+nu-128	1036	0.5334380037514452	129	10.4	product sampleOrbitEllipse + product packing	heliocentric
+nu-256	1036	0.5334380037514452	257	21.0	product sampleOrbitEllipse + product packing	heliocentric
+nu-512	1036	0.5334380037514452	513	40.5	product sampleOrbitEllipse + product packing	heliocentric
+E-64	1036	0.5334380037514452	65	7.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-128	1036	0.5334380037514452	129	12.7	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-256	1036	0.5334380037514452	257	24.1	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-512	1036	0.5334380037514452	513	46.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-1024+body	1036	0.5334380037514452	1026	110.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-2048+body	1036	0.5334380037514452	2050	218.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-4096+body	1036	0.5334380037514452	4098	445.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+E-8192+body	1036	0.5334380037514452	8194	918.2	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-1000	1036	0.5334380037514452	2050	719.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-100	1036	0.5334380037514452	7554	2712.0	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-km-30	1036	0.5334380037514452	8194	2915.6	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
+adaptive-px-0.5	1036	0.5334380037514452	188	70.3	this bench builder (closed-form sag), state: default focus, recon day 0	anchor-relative (body)
