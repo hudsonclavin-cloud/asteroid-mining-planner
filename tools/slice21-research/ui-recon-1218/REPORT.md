@@ -1,0 +1,192 @@
+# S21 UI recon, 2026-12-18: what the 3D solar-system page actually draws
+
+Dispatch: `S21_UI_RECON_2026-12-18` (COPY-VERSION S21-UI-RECON-2026-12-18-A, Reviewed by Nova: 2026-12-18). Read-only: no tracked file outside `tools/slice21-research/ui-recon-1218/` was changed, nothing was pushed, nothing was fixed.
+
+## Status
+
+1. **Part A, measured:** the selected body is 2,798 km to 36 million km away from its own orbit line (up to 281 px for a near-Earth orbit at camera 0.01 AU, 670 px for Halley at 0.1 AU) because the line is a 64- or 128-sided polygon. The body itself is exactly on the true ellipse. Two routes agree to 0.08 px on 99 samples; the live site gives the same pixels as the local build.
+2. **Part A, measured and new:** at 180 of 240 measured states the selected body has no visible mark at all. It is drawn as a true-size sphere with no minimum pixel size, so "the dot" Hudson compares with the line is not the selected body. I need his steps to know which mark he reads (question at the end of Part A).
+3. **Part B, measured:** no control hides the other bodies and no "show only selected" state exists. With the whole orbit in view, 1,678 to 5,208 other dots sit within 100 px of the selected body. Mock screenshots of hide, dim and keep-near are in `shots/part-b/`.
+4. **Part C, measured:** the spread is real. Drawn positions match Aster's kernel to Float32 rounding for 41,905 of 41,906 bodies; 59 % of the catalog is beyond 1.5 AU today. The one exception is a hyperbolic comet drawn at a fixed point 36 AU out.
+5. **Surprise, measured on the throwaway copy:** while the clock shows LIVE, the asteroid positions never update (0 worker replies accepted in 15 s), and after 30 s of LIVE a time jump takes 8.8 s to reach the cloud. Parts D and E carry the rest. V2 and V4 reproduce; V1 is likely explained.
+
+## Run facts
+
+| Item | Value |
+|---|---|
+| Commit measured | `7555268` (`origin/main`), worktree `C:\Users\hudso\aster-ui-recon`, branch `s21-ui-recon` |
+| Host | HUD, Windows 11 Home |
+| Node | v26.7.0 |
+| Chrome | 159.0.8154.59 (installed Chrome, `channel: 'chrome'`, headed, GPU on) |
+| WebGL renderer | ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11), WebGL 2.0 |
+| Playwright | 1.66.1, installed in `%TEMP%\aster-ui-recon-pw`, not in the repository |
+| Viewport | 1440 x 900 CSS px, device scale factor 2 (all pixel figures below are CSS px) |
+| Dev server | `node node_modules/vite/bin/vite.js --port 5173 --strictPort` (what `npm run dev` runs), started directly so its PID could be recorded |
+| Live bundle checked | `/asteroid-mining-planner/assets/solarSystemV2-Bkw0_80l.js` |
+| `npm run verify` | not run, as instructed |
+
+Labels used below: **measured** (a number from this run), **likely** (inferred from measured facts and the code, not separately tested), **speculative** (a guess).
+
+## The harness
+
+Two routes, built once.
+
+- **Scene route.** The page exposes no handle, so the worktree was copied to `%TEMP%\aster-ui-recon-throwaway` and patched there by `harness/make-throwaway.cjs` (three edits, each marked `// TEMP DIAGNOSTIC`): a read-only handle on the scene in `runtime.ts`, and two switches in `asteroid-renderer.ts` that do nothing unless the harness sets a global (the known-bad shift and the Part B mocks). That copy was served on port 5174. It was never committed.
+- **Pixel route.** Screenshots of the unmodified build on port 5173 at device scale factor 2. A 480 x 480 px window around the canvas centre is searched for thin bright pixels, a straight line is fitted to them (RANSAC, then least squares), and the distance from the canvas centre to that line is reported.
+
+Both builds were driven by the same inputs: the store's `selectBody` and `requestFocus` (what a catalog row click calls), `Home` / `End` / arrow `keydown` events, and wheel events.
+
+Controls, all **measured**:
+
+| Control | Result |
+|---|---|
+| Hooked copy against unmodified build, pixel route, 99 samples | 0.00 px difference on every sample: the hook changes no drawing |
+| Scene route against pixel route, same frames, 99 samples | median 0.003 px, 95th percentile 0.04 px, worst 0.08 px. No sample over the 2 px / 1 % tripwire |
+| Known-bad (table below) | both routes report the applied shift to 0.14 px (0.07 %) |
+| Known-good | **not available as specified.** The page draws no planet orbit lines: the only line objects in `src/v2` are the two asteroid ones (`src/v2/render/asteroid-orbits.ts:98` and `:135`). Substitute: the body's drawn position against the kernel's own position for the same epoch is 0 km in all 240 states |
+| Live site against local build, real UI only (search box, row click, Display buttons, keys, wheel), 4 states | identical to every printed digit (`part-a-live-ui-check.json`, `part-a-local-ui-check.json`) |
+
+Known-bad control: Bennu, camera 52 km, the selected body's drawn position shifted along the camera's right axis in the throwaway copy.
+
+<!--TABLE:knownBad-->
+| Shift applied (km) | Expected (px) | Scene route (px) | Pixel route (px) | Routes differ (px) |
+|---|---|---|---|---|
+| 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 5 | 105.25 | 105.25 | 105.33 | 0.08 |
+| 10 | 210.49 | 210.49 | 210.63 | 0.14 |
+| -10 | -210.49 | -210.49 | -210.62 | 0.13 |
+<!--/TABLE:knownBad-->
+
+The pixel route found the body here by its colour (the selected body is a lit blue or orange sphere; catalog points are green).
+
+Outcomes are kept apart. Over the 240 states (12 bodies, 5 dates, 4 zooms), none was "still loading" and none was "no line drawn":
+
+| Zoom | Body drawn, line outside the view | Line drawn, body sub-pixel | Neither visible |
+|---|---|---|---|
+| Default focus (camera 5 km to 520 km) | 60 | 0 | 0 |
+| Camera 0.001 AU | 0 | 36 | 24 |
+| Camera 0.01 AU | 0 | 55 | 5 |
+| Camera 0.1 AU | 0 | 60 | 0 |
+
+At default focus the harness flagged 11 states as "both visible", but in each the nearest part of the line is 627 px or more from the body, which is outside or at the edge of the 1440 x 900 view, so I count them with "line outside the view". There is no state among the 240 in which a visible body and its line are close enough to compare by eye.
+
+## Part A: the selected asteroid is not on its orbit line
+
+**Verdict: measured. The body is on its true ellipse; the drawn line is not. The line is a polygon whose straight sides cut inside the ellipse by up to hundreds of thousands of km for ordinary near-Earth orbits and by millions of km for eccentric ones.**
+
+### The three measurements
+
+Twelve bodies, five dates across the 150-day scrub window (day 0, 1.25, 13.75, 137.5, 150), four zooms (the default focus distance, and camera distances of 0.001, 0.01 and 0.1 AU). All dates were measured with the clock paused and the propagation worker caught up (lag 0 s in all 240 states). Full rows: `part-a-table.tsv`; per-body digest: `part-a-summary.json`.
+
+1. **Body to analytic ellipse.** 0 km against the kernel's own position for the drawn epoch, in all 240 states (**measured**). Against a 65,536-point sampling of the kernel's ellipse the distance is 0.1 to 0.9 km for the inner bodies, which is the spacing of that sampling, not an offset.
+2. **Body to drawn polyline.** In the table: the range over the five dates in km, and the range in px at each zoomed-out level.
+3. **Drawn polyline to analytic ellipse.** "Worst sag" in the table: the largest distance from any point of the true ellipse to the polygon.
+
+<!--TABLE:partA-->
+| Body | a (AU) | e | Chords N | Worst sag, line to ellipse (km) | a(1-cos(pi/N)) (km) | Body to its line, 5 dates (km) | px at 0.001 AU | px at 0.01 AU | px at 0.1 AU | Body to kernel position (km) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 101955 (Bennu) | 1.126 | 0.204 | 64 | 306,400 | 202,899 | 28,112 to 266,177 | 125 to 2,460 | 11 to 129 | 1 to 11 | 0 |
+| 99942 (Apophis) | 0.922 | 0.191 | 64 | 244,538 | 166,208 | 10,819 to 241,603 | 76 to 671 | 8 to 150 | 1 to 16 | 0 |
+| 2020 FK3 (2020 FK3) | 1.922 | 0.504 | 128 | 262,366 | 86,582 | 38,883 to 233,254 | 174 to 539 | 21 to 113 | 2 to 13 | 0 |
+| 2015 A3 (high inclination (i=172.5 deg)) | 7.447 | 0.844 | 128 | 3,923,683 | 335,513 | 430,548 to 3,276,411 | 710 to 2,420 | 241 to 753 | 29 to 221 | 0 |
+| 2017 UR52 (high eccentricity (e=0.996), a=353 AU) | 353.304 | 0.996 | 128 | 1,188,839,374 | 15,918,502 | 1,840,757 to 2,213,892 | 1,708 to 1,980 | 592 to 612 | 130 to 159 | 0 |
+| 163693 (Atira) | 0.741 | 0.322 | 64 | 259,919 | 133,519 | 30,702 to 138,962 | 179 to 1,848 | 15 to 73 | 2 to 7 | 0 |
+| 2024 G8 (large semi-major axis (a=141 AU)) | 141.044 | 0.992 | 128 | 472,108,624 | 6,354,868 | 395,507 to 604,841 | 1,934 to 2,075 | 297 to 465 | 28 to 43 | 0 |
+| 100926 (V1 body (1998 MQ)) | 1.783 | 0.408 | 128 | 190,696 | 80,321 | 27,460 to 82,014 | 194 to 712 | 20 to 50 | 2 to 5 | 0 |
+| 433 (Eros) | 1.458 | 0.223 | 64 | 413,038 | 262,772 | 20,417 to 410,990 | 143 to 2,762 | 15 to 231 | 1 to 18 | 0 |
+| 3200 (Phaethon (e=0.89)) | 1.271 | 0.890 | 128 | 955,787 | 57,287 | 2,798 to 878,731 | 19 to 800 | 2 to 281 | 0 to 41 | 0 |
+| 1P (comet 1P/Halley) | 17.929 | 0.968 | 128 | 39,026,052 | 807,794 | 33,967,648 to 36,209,669 | 101,245 to 108,305 | 5,060 to 5,755 | 654 to 670 | 0 |
+| 1036 (Ganymed (largest NEA)) | 2.664 | 0.533 | 128 | 393,991 | 120,040 | 188,924 to 302,395 | 1,271 to 2,085 | 138 to 223 | 13 to 22 | 0 |
+<!--/TABLE:partA-->
+
+How to read the px columns: at camera 0.001 AU one px is 138 km, at 0.01 AU 1,378 km, at 0.1 AU 13,775 km. A range starting near 0 means the body happened to be near a polygon corner on one of the five dates.
+
+Annotated worst cases (unmodified build, stars and labels on, as shipped):
+
+- `shots/A1-eros-day13.75-0.01au.png`: 433 Eros, 231 px = 410,990 km.
+- `shots/A2-phaethon-day137.5-0.01au.png`: 3200 Phaethon, 281 px = 878,731 km.
+- `shots/A3-bennu-day150-0.001au.png`: Bennu, 213 px = 74,836 km.
+- `shots/A4-2015A3-day0-0.1au.png`: 2015 A3, 221 px = 3,276,411 km.
+
+### Ranked causes
+
+**1. H1, chord sag: confirmed, and it is the whole of the measured offset (measured).**
+
+- The line is built from `sampleOrbitEllipse(elements, N)` with N = 128 if the body is flagged curated or e >= 0.35, otherwise 64 (`src/v2/render/asteroid-orbits.ts:20-21`, `:38-42`; the focused line reuses the same samples, `:109-121`, and the fallback for bodies without a batch line uses the same rule, `src/v2/render/asteroid-renderer.ts:524-536`). No body in the catalog is flagged curated (0 of 41,906), so 13,800 bodies get 64 sides and 28,105 get 128.
+- The samples are evenly spaced in true anomaly (`src/v2/core/propagators/keplerian.ts:176-177`).
+- Decisive test: measurement 2 equals the local sag of the polygon at the body's position, and measurement 1 is zero. Nothing is left over for another cause.
+- The dispatch's formula a(1 - cos(pi/N)) is the circular case. It under-predicts: measured worst sag is 1.5 times the formula for Bennu and Apophis, 17 times for Phaethon, 48 times for 1P/Halley and 75 times for 2017 UR52. The dispatch expected the worst near perihelion; it is the opposite. Even spacing in true anomaly puts the longest sides at aphelion, and the worst sag is at true anomaly 177 to 183 degrees for all twelve bodies.
+- Across the catalog the circular formula alone gives a median of 105,380 km and a 95th percentile of 271,884 km (**measured** from the elements; real sags are larger).
+- Bennu has 64 sides although the dispatch names it first: one side near its position is 19.3 million km long.
+
+**2. New, not in the dispatch's list: the selected body is not drawn as a visible mark at most zooms (measured).**
+
+- A selected body is taken out of the point cloud and drawn as a sphere of its estimated true radius: an instanced sphere below 32 px, a dedicated mesh above (`src/v2/render/asteroid-renderer.ts:88-102`, `:415-441`; scale set to the radius at `src/v2/render/asteroid-cell-renderer.ts:263` and `asteroid-renderer.ts:438`). Neither has a minimum size on screen.
+- At the default focus distance the sphere is 7 to 115 px wide. At camera 0.001 AU it is 0.003 px for Bennu and 0.4 px for Ganymed, the largest body in the catalog. In 180 of the 240 states it is under 1 px, and the pixel route finds nothing at the centre.
+- What remains at the body's position is the label pill, and its centre sits about 30 to 40 px to the right of the body (**likely**: read off two screenshots, not measured across bodies).
+- So at the zooms where the orbit line is visible, the eye has the line, the label, and thousands of other green dots, but no dot for the selected body.
+
+**3. H4, Float32 precision: real, and four to five orders of magnitude smaller than H1 (measured).**
+
+- Line vertices are heliocentric metres rounded to Float32 (`asteroid-orbits.ts:118-120`), then moved by `line.position = -anchor` (`asteroid-renderer.ts:485`), so the subtraction of two numbers near 1.5e11 happens in the GPU's Float32.
+- Decisive test: 24 small camera drags at camera 0.001 AU. The drawn line stayed within 0.14 px (about 20 km) of the Float64 prediction, and a Float32 emulation of the vertex shader predicts the same 0.14 px.
+
+<!--TABLE:partAFloat-->
+| Body | Float32 step at the body (km) | Worst vertex rounding (km) | Worst sag (km) | Sag / rounding |
+|---|---|---|---|---|
+| 101955 | 16.4 | 8.5 | 306,400 | 36,232 |
+| 99942 | 16.4 | 6.6 | 244,538 | 36,897 |
+| 2020 FK3 | 32.8 | 16.4 | 262,366 | 15,965 |
+| 2015 A3 | 131.1 | 84.4 | 3,923,683 | 46,470 |
+| 2017 UR52 | 262.1 | 4551.9 | 1,188,839,374 | 261,175 |
+| 163693 | 16.4 | 5.1 | 259,919 | 50,506 |
+| 2024 G8 | 131.1 | 756.5 | 472,108,624 | 624,049 |
+| 100926 | 16.4 | 15.8 | 190,696 | 12,066 |
+| 433 | 16.4 | 9.3 | 413,038 | 44,267 |
+| 3200 | 32.8 | 11.3 | 955,787 | 84,289 |
+| 1P | 524.3 | 122.4 | 39,026,052 | 318,815 |
+| 1036 | 65.5 | 30.9 | 393,991 | 12,735 |
+<!--/TABLE:partAFloat-->
+
+- It would show as jitter only below a camera distance of roughly 20,000 km with the line passing through the view, a state none of the 240 reached because the sag keeps the line away. If H1 is fixed, H4 becomes the next visible error at close zoom (**likely**).
+
+**4. H3, time mismatch: refuted as a cause of the offset; a separate defect was found (measured).**
+
+- The line is built once from the elements and never rebuilt for a date (`asteroid-renderer.ts:469-482`), and a two-body position lies on that ellipse at every time, so a stale time moves the body along its line, never off it. With the clock paused the offset stayed at the H1 value, as the dispatch's test requires.
+- The separate defect is in "Anything surprising".
+
+**5. H2, frame or plane mismatch: refuted (measured).** The line and the position use the same rotation, `rotatePerifocalPositionToCanonicalFrame` (`keplerian.ts:137-161`, called at `:184` and `:240`). A 23.4 degree mismatch would give offsets of the order of 0.4 a; the body-to-ellipse distance is 0.
+
+**6. H5, sprite placement: refuted for the selected body (measured).** It is a sphere, not a sprite. The known-bad control puts its centroid within 0.14 px of its position. The offset is constant in km across zooms, not constant in px.
+
+**7. H6, focus target: refuted at rest, confirmed during the transition (measured).** At rest the camera's target is the body: the body projects to the canvas centre within 1e-13 px and its distance from the anchor is 0 m in all 240 states. During the 650 ms focus transition see V4 below.
+
+### Parked issues
+
+- **V4, `camera.far` clipping during the focus transition: reproduced (measured).** On selecting Bennu from the default view, the camera distance snaps to 5.2 km at once, so the far plane becomes 500,000 km (`src/v2/app/solar-system/runtime.ts:1773`), while the anchor slides from the Sun over 650 ms. The target was beyond the far plane in 36 of 54 sampled frames, until 660 ms; between 27 and 47 catalog points were inside the depth range.
+- **V2, the cloud vanishes at high zoom-in: reproduced, cause measured.** Same line of code: far = 10 x camera distance, with a floor of 500,000 km. With Bennu selected:
+
+<!--TABLE:zoomSweep-->
+| Camera distance (km) | Far plane (km) | Catalog points between near and far | Of those, inside the view |
+|---|---|---|---|
+| 5 | 500,000 | 43 of 41,905 | 0 |
+| 1,000 | 500,000 | 43 of 41,905 | 0 |
+| 10,000 | 500,000 | 42 of 41,905 | 0 |
+| 100,000 | 1,000,000 | 82 of 41,905 | 0 |
+| 1,000,000 | 10,000,000 | 602 of 41,905 | 0 |
+| 10,000,000 | 100,000,000 | 4,921 of 41,905 | 81 |
+| 52,000,000 | 520,000,000 | 12,267 of 41,905 | 754 |
+| 150,000,000 | 1,500,000,000 | 20,465 of 41,905 | 3,848 |
+| 450,000,000 | 4,500,000,000 | 39,311 of 41,905 | 16,622 |
+<!--/TABLE:zoomSweep-->
+
+  Nothing tells the user the other bodies are clipped. Screenshots: `shots/controls/sweep-*.png`.
+- **V1, straight green line on Bennu / 100926: likely explained, not reproduced as a picture.** The selected orbit is drawn as straight sides up to millions of km long that do not pass through the body, so at close zoom any side that crosses the view is a straight green line unconnected to the body (`shots/explore/local-Bennu-zoom7.png` shows the corners). I did not find the exact view in the STATUS entry, which gives no steps.
+
+### Question for Hudson (tripwire d, in part)
+
+The offset reproduces in km and in px against the body's true position. What does not reproduce is "a dot that is off the line": at every zoom where the line is on screen, the selected body has no dot. Tried: 12 bodies (list in `part-a-bodies.json`), days 0, 1.25, 13.75, 137.5 and 150 of the window, camera distances of 5 to 520 km, 0.001, 0.01 and 0.1 AU, window 1440 x 900. Which mark do you read as the asteroid after clicking: the label pill, the large sphere right after the click, or a nearby green dot? And at roughly what "camera" reading in the HUD?
+
+### View, labelled as a view
+
+Three separate things would each change what Hudson sees, and they belong to different owners: the polygon (a line that passes through the body needs either many more sides, sides spaced by time or eccentric anomaly, or the body's own position inserted as a vertex each frame); a visible marker for the selected body; and camera-relative line vertices for close zoom. I did not prototype any of them.
