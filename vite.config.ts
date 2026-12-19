@@ -48,6 +48,10 @@ export default defineConfig({
           resolve(__dirname, 'legacy/physics.worker.js'),
           resolve(__dirname, 'docs/legacy/physics.worker.js')
         );
+        // INV-040: the legacy page's NHATS list ships as a committed snapshot, copied byte-for-byte.
+        for (const name of ['nhats-snapshot.json', 'nhats-snapshot.provenance.json']) {
+          copyFileSync(resolve(__dirname, 'legacy', name), resolve(__dirname, 'docs/legacy', name));
+        }
       },
     },
     {

@@ -15,14 +15,6 @@ These are the browser-facing routes served by `aster-proxy.hudsonclavin.workers.
   - primary screening catalog
   - falls back to local `FALLBACK_CATALOG` if unavailable
 
-### `GET /api/nhats`
-- Upstream: `https://ssd-api.jpl.nasa.gov/nhats.api`
-- Purpose: accessibility screening
-- Used by: `physics.worker.js`
-- Notes:
-  - provides NHATS mission accessibility rows
-  - surfaced in UI as NHATS status / accessible-target enrichment
-
 ### `GET /api/horizons`
 - Upstream: `https://ssd.jpl.nasa.gov/api/horizons.api`
 - Purpose: ephemerides
@@ -73,6 +65,15 @@ These are fetched directly by the browser rather than through the worker.
   - small hardcoded set of known objects
   - marked as fallback/static in the app flow
 
+### `legacy/nhats-snapshot.json` (NHATS accessibility, fetched at build time)
+- Upstream: `https://ssd-api.jpl.nasa.gov/nhats.api?dv=12&dur=450&stay=8`, fetched once by `tools/slice21-research/nhats-snapshot/fetch-nhats-snapshot.mjs`
+- Purpose: accessibility screening
+- Used by: `physics.worker.js` (same-origin file, no API call)
+- Notes:
+  - JPL's response stored byte for byte; request URL, retrieval time (UTC) and sha256 in `legacy/nhats-snapshot.provenance.json` (INV-040)
+  - surfaced in UI as NHATS status / accessible-target enrichment; the HUD shows the retrieval date
+  - not refreshed automatically; replaced the worker route `GET /api/nhats` (S21 C22)
+
 ### `STATIC_PRICES_EARTH`
 - Location: `index.html`
 - Purpose: backup commodity prices if `/api/prices` is unavailable
@@ -98,7 +99,7 @@ These are linked in the UI but are not part of the app's primary runtime API ing
 ## Source Map Summary
 
 - Asteroid catalog: Asterank via `/api/asterank`
-- Accessibility: JPL NHATS via `/api/nhats`
+- Accessibility: JPL NHATS, a committed build-time snapshot (`legacy/nhats-snapshot.json`; INV-040)
 - Ephemerides: JPL Horizons via `/api/horizons`
 - Close approaches: JPL CAD via `/api/cad`
 - Commodity prices: Metals API via `/api/prices`, with worker/static fallbacks
