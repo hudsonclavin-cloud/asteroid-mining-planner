@@ -378,3 +378,41 @@ Sizes at the four Part A zooms (**measured** for the selected body from the scen
 - **Size.** Every radius is H plus an assumed albedo. The HUD already says "asteroid radii estimated from brightness" (`runtime.ts:1029`), but a sphere 115 px wide reads as known.
 - **Shape, surface, colour and lighting detail.** Nothing is held; the sphere, the blue and the orange are all invented.
 - **Visibility.** At a camera distance of 1 AU a body 500 m across is 3.8e-6 px. Any mark that can be seen at the zooms where orbits are visible is a symbol with a floor, and has to be labelled as one, the way the scale chip already does for the 2.5 px points.
+
+## Part E: the rest of the page, read cold
+
+**Verdict: a short pass, mostly from frames already taken for Parts A to D. Ten findings, ordered by how much each misleads. Budget did not allow a separate walk-through of every control.**
+
+| # | Finding | Label | Evidence |
+|---|---|---|---|
+| 1 | While the HUD says LIVE, the asteroid cloud does not move. See "Anything surprising" | measured (throwaway copy) | `part-a-h3-live.json`; no screenshot can show a frozen frame |
+| 2 | A selected body has no visible mark at the zooms where its orbit is visible; the label pill sits to the right of the true position | measured / likely | `shots/A1-eros-day13.75-0.01au.png` |
+| 3 | The selected orbit line does not pass through the body | measured | `shots/A2-phaethon-day137.5-0.01au.png`, `shots/A3-bennu-day150-0.001au.png` |
+| 4 | Zooming in on a selected body silently removes the whole catalog (V2); nothing says "41,862 bodies not shown" | measured | `shots/controls/sweep-1.0e+8.png`, table in Part A |
+| 5 | During a time scrub the asteroids trail the planets and the date. Holding the arrow key at one step per frame left them 4.3 to 9.2 days of simulated time behind; 240 steps took 0.9 s to settle, 600 steps sent together took 14 to 21 s, 1,800 took 53 to 66 s | measured (throwaway copy) | `part-a-controls.json`, `part-a-summary.json` |
+| 6 | The two faint grey ellipses in the default view are the orbits of Eros and Ganymed. They are unlabelled, and they sit where a stranger expects the orbits of Earth and Mars | measured (what they are) / likely (how they read) | `shots/00-default-local.png` |
+| 7 | The list is titled "NEA Catalog (41,906)" and its class buttons offer Aten, Apollo, Amor and Atira, but it holds 208 comet-class bodies, among them 1P/Halley, and one hyperbolic object frozen 36 AU out | measured | Part C; `shots/00-default-local.png` |
+| 8 | For about 0.66 s after a click the target is beyond the far plane (V4) | measured | `part-a-controls.json`, `focusTransition` |
+| 9 | The sidebar covers the left 385 px of the canvas (27 %), and the scene is centred on the whole canvas, so a focused body sits left of the middle of what is visible | measured (geometry) | `shots/00-default-local.png` |
+| 10 | One request returns 404 on every load. I did not identify it | measured (that it happens) | `phase0-local.json`, `consoleErrors` |
+
+V1, V2 and V4 are covered in Part A. V3 and V5 to V8 were not examined.
+
+## What would change these conclusions
+
+- **Part A, the offset.** If Hudson's steps show a visible dot for the selected body that I did not find (a different entry path, a different display, a state I did not reach), cause 2 is wrong and the question is reopened. The polygon measurement itself does not depend on that.
+- **Part A, Float32.** All measurements are on one GPU (Intel Arc through ANGLE / D3D11). A GPU with different vertex-shader arithmetic could show more or less jitter. The 20 km figure is this machine's.
+- **Part A and E, the LIVE freeze.** Measured only on the throwaway copy, because the unmodified page gives no way to read the positions epoch. The copy draws pixel-identical frames, so I expect the same on the live site (**likely**). A machine whose worker finishes one catalog pass in under one frame (16.7 ms at 60 Hz) would not freeze; this one takes longer.
+- **Part B, the line-overdraw share** is parked until the pixel test is limited to the line.
+- **Part C** is one date. The share inside 1.5 AU will drift over months, slowly.
+- **Dates.** Five dates across a 150-day window, with the three middle ones near its ends, because scrubbing far is slow (finding 5). Bodies with long periods barely move in 150 days, so their "5 dates" are nearly one position.
+
+## Anything surprising
+
+1. **LIVE mode never updates the asteroids (measured, throwaway copy).** Every frame asks the worker for a whole-catalog propagation at "now" and marks that request as the only acceptable one (`runtime.ts:1518-1541`); a reply is dropped unless it answers the newest request (`runtime.ts:1393-1395`). One pass takes longer than one frame here, so no reply is ever accepted: 0 accepted in 15 s on a fresh load and 0 in 15 s after pressing Shift+N, while the lag between the displayed date and the positions grew one second per second. The requests also queue: after 30 s of LIVE, pressing Home took 8.8 s before the cloud reached the displayed date. At real-time rate the error grows by about 30 km per second of viewing for a typical body, so it is small over minutes; it is large when the user returns to LIVE from a scrubbed date, because the cloud stays at the scrubbed date. In one run it stayed 4.2 days behind the HUD.
+2. **The selected body is invisible exactly when its orbit is visible** (Part A, cause 2). I expected a dot off a line; there is a line and no dot.
+3. **The dispatch's sag formula points the wrong way for eccentric orbits.** The worst error is at aphelion and is up to 75 times the circular estimate.
+4. **No body is flagged curated,** so the 128-side rule fires on eccentricity alone and Bennu and Apophis get 64 sides.
+5. **Dimming to 10 % equals hiding** under additive blending at 0.4 opacity.
+6. **Every asteroid radius in the scene is derived or assumed; none is a measurement** (Part D).
+7. **The live site and the local build gave identical pixel measurements to 15 digits,** which says the deployed bundle draws what `7555268` draws.
