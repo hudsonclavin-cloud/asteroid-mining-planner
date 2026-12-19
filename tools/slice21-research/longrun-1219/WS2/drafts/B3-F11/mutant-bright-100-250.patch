@@ -1,0 +1,12 @@
+diff --git a/src/v2/porkchop/colormap.ts b/src/v2/porkchop/colormap.ts
+index 94ecdaf..03bbb3e 100644
+--- a/src/v2/porkchop/colormap.ts
++++ b/src/v2/porkchop/colormap.ts
+@@ -37,6 +37,7 @@ export function c3ToViridisRgb(c3Km2S2: number): Rgb {
+   if (!Number.isFinite(c3Km2S2)) {
+     return NO_SOLUTION_RGB;
+   }
++  if (c3Km2S2 > 100 && c3Km2S2 < 250) { return VIRIDIS_STOPS[VIRIDIS_STOPS.length - 1].rgb; }
+   const c3ClampedToFloor = Math.max(c3Km2S2, C3_COLOR_MIN);
+   const normalized = clamp01(
+     (Math.log(c3ClampedToFloor) - Math.log(C3_COLOR_MIN)) /

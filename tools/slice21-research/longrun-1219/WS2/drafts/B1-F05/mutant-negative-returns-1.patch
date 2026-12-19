@@ -1,0 +1,12 @@
+diff --git a/src/v2/core/lambert/hyp2f1b.ts b/src/v2/core/lambert/hyp2f1b.ts
+index 5c91d0e..446daf4 100644
+--- a/src/v2/core/lambert/hyp2f1b.ts
++++ b/src/v2/core/lambert/hyp2f1b.ts
+@@ -20,6 +20,7 @@ const MAX_ITER = 1000;
+ const RTOL = 1e-15;
+ 
+ export function hyp2f1b(x: number): number {
++    if (x < 0) { return 1.0; }
+     if (x >= 1) {
+         return Infinity;
+     }

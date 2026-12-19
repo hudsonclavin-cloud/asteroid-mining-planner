@@ -1,0 +1,13 @@
+diff --git a/tools/slice18-research/dv-scope-results.json b/tools/slice18-research/dv-scope-results.json
+index 7fe6946..9cb985d 100644
+--- a/tools/slice18-research/dv-scope-results.json
++++ b/tools/slice18-research/dv-scope-results.json
+@@ -166,7 +166,7 @@
+   "Mercury": 0.0999845454195656,
+   "Jupiter": 0.283265795530111
+  },
+- "rowsTotal": 49652,
++ "rowsTotal": 49629,
+  "rowsInCatalog": 48470,
+  "scope": {
+   "catalogTotal": 41906,

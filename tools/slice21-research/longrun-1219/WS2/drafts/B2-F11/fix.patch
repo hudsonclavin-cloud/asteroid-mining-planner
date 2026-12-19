@@ -1,0 +1,19 @@
+diff --git a/tests/v2-lambert/utc-to-tdb.test.mjs b/tests/v2-lambert/utc-to-tdb.test.mjs
+index 786d9cd..d9267af 100644
+--- a/tests/v2-lambert/utc-to-tdb.test.mjs
++++ b/tests/v2-lambert/utc-to-tdb.test.mjs
+@@ -60,4 +60,14 @@ assert.ok(
+     `Apophis - 2026-01-01 should be ~3.3 years (Jan to April), got ${years_2026_to_2029}`
+ );
+ 
++// B2-F11: pin the physical offset for a date inside the function's stated validity (>= 2017-01-01), as a literal,
++// independent of the exported constant: TAI-UTC = 37 s since 2017-01-01 (IERS Bulletin C), TT-TAI = 32.184 s.
++const UNIX_2020 = Date.UTC(2020, 0, 1) / 1000;
++const J2000_TDB_NOON_UNIX = 946_728_000;
++const t2020 = utcStringToTdbSeconds('2020-01-01T00:00:00Z');
++assert.ok(
++    Math.abs(t2020 - (UNIX_2020 - J2000_TDB_NOON_UNIX + 37 + 32.184)) < 1e-6,
++    `utcStringToTdbSeconds("2020-01-01T00:00:00Z") = ${t2020}, expected UTC + 69.184 s`
++);
++
+ console.log('utc-to-tdb.test: PASS');

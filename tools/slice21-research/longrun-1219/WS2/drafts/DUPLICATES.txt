@@ -1,0 +1,7 @@
+Duplicate OPEN rows are replayed once, under the row that carries the fix:
+  A2-F04, B2-F09, B5-F03 -> A2-F03 (one script fix plus one regeneration fixes the hash, the bytes and the unit)
+  B5-F01, B5-F02        -> B2-F02 (one annotation pass, three errata)
+  B2-F05                -> A4-F10
+Each draft folder holds: test.mjs.txt (the test, renamed so no runner picks it up; in the throwaway clone it ran as
+tests/ws2-<row>.test.mjs), fix.patch (prototype fix against e574724), mutant-*.patch (applied on top of fix.patch),
+target.txt (the repo tests also run after the fix, when any) and run.txt (the replay log: baseline, fix, each mutant).

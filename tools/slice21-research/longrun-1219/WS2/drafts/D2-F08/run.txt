@@ -1,0 +1,93 @@
+## D2-F08  (throwaway clone at e574724, node v24.24.0, 2026-12-19T07:02:12Z)
+
+### 1. baseline e574724: tests/ws2-d2-f08.test.mjs (expect FAIL)
+✖ D2-F08: the RUNBOOK states the executed primary, control and total runs from the ledgers (61.577238ms)
+✖ D2-F08: the "expect: # fail 0" line is annotated with the suite's current count when they differ (410.027593ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 522.860313
+✖ failing tests:
+test at tests/ws2-d2-f08.test.mjs:13:1
+✖ D2-F08: the RUNBOOK states the executed primary, control and total runs from the ledgers (61.577238ms)
+  AssertionError [ERR_ASSERTION]: RUNBOOK does not state 312
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-d2-f08.test.mjs:15:41)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+test at tests/ws2-d2-f08.test.mjs:17:1
+✖ D2-F08: the "expect: # fail 0" line is annotated with the suite's current count when they differ (410.027593ms)
+  AssertionError [ERR_ASSERTION]: suite today: 191 tests, 1 fail; RUNBOOK still says 179 tests, fail 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-d2-f08.test.mjs:23:43)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-d2-f08.test.mjs  (expect PASS)
+✔ D2-F08: the RUNBOOK states the executed primary, control and total runs from the ledgers (56.966056ms)
+✔ D2-F08: the "expect: # fail 0" line is annotated with the suite's current count when they differ (413.809405ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 526.421176
+exit=0
+
+### 3. fix + planted mutant-drop-suite-status: tests/ws2-d2-f08.test.mjs  (expect FAIL = mutant killed)
+✔ D2-F08: the RUNBOOK states the executed primary, control and total runs from the ledgers (56.988433ms)
+✖ D2-F08: the "expect: # fail 0" line is annotated with the suite's current count when they differ (393.746022ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 502.166125
+✖ failing tests:
+test at tests/ws2-d2-f08.test.mjs:17:1
+✖ D2-F08: the "expect: # fail 0" line is annotated with the suite's current count when they differ (393.746022ms)
+  AssertionError [ERR_ASSERTION]: suite today: 191 tests, 1 fail; RUNBOOK still says 179 tests, fail 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-d2-f08.test.mjs:23:43)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY D2-F08 baseline_exit=1 fix_exit=0 mutants: mutant-drop-suite-status=1

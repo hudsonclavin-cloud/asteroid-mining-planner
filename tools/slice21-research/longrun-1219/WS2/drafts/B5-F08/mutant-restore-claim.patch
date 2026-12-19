@@ -1,0 +1,12 @@
+diff --git a/tools/slice12-research/data/dla-oracle-m1-vectors.json b/tools/slice12-research/data/dla-oracle-m1-vectors.json
+index 0be94bc..28e88f0 100644
+--- a/tools/slice12-research/data/dla-oracle-m1-vectors.json
++++ b/tools/slice12-research/data/dla-oracle-m1-vectors.json
+@@ -96,6 +96,6 @@
+   "ambiguousCells": [],
+   "oursOnlyCells": [],
+   "skippedLowVInf": [],
+-  "deadCounterNote": "The Phase A output field `branchMismatchCells` was dead code (declared, never incremented). The generator (tools/slice12-research/dla-oracle-validation.mjs) writes schemaVersion 2 without it, but the committed dla-oracle-validation.json is still schemaVersion 1 and still carries the field (regeneration needs the poliastro oracle; audit B5-F08). This file carries the honest per-branch matching statistics that counter pretended to be. Audit report M-C.",
++  "deadCounterNote": "The Phase A output field `branchMismatchCells` was dead code (declared, never incremented) and was removed in schemaVersion 2 of dla-oracle-validation.json; this file carries the honest per-branch matching statistics that counter pretended to be. Audit report M-C.",
+   "metricNote": "Angular separation uses atan2(|a x b|, a . b). The first run of this harness used acos(dot/(|a||b|)), whose double-precision floor (~1.2e-6 deg near zero) sat at the 1e-6 bar and produced a false FAIL (reported max 1.909e-6 deg while componentwise deltas of 1.49e-14 relative bound the true angle at ~8.5e-13 deg, and |dDLA| max was 5.6e-13 deg). The metric was corrected; the bar was NOT changed."
+ }

@@ -1,0 +1,100 @@
+## C4-F03  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:52:15Z)
+
+### 1. baseline e574724: tests/ws2-c4-f03.test.mjs (expect FAIL)
+✔ C4-F03 guard: the camera-preset test passes on the unmutated code (3147.373615ms)
+✖ C4-F03 guard: the camera-preset test goes red when the preset points along the x axis (M-C4F03) (3096.032966ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6299.497298
+✖ failing tests:
+test at tests/ws2-c4-f03.test.mjs:30:1
+✖ C4-F03 guard: the camera-preset test goes red when the preset points along the x axis (M-C4F03) (3096.032966ms)
+  AssertionError [ERR_ASSERTION]: target test stayed green on M-C4F03:
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f03.test.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-c4-f03.test.mjs tests/v2-runtime-camera-presets.test.mjs (expect PASS)
+}
+Failed to load fidelity tier assignments: [TypeError: Failed to parse URL from /tier-sizing-per-body.json] {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:907:25)
+      at new Request (node:internal/deps/undici/undici:12283:25)
+      at fetch (node:internal/deps/undici/undici:13207:25)
+      at fetch (node:internal/deps/undici/undici:18127:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at loadTierAssignments (file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-camera-presets/boundary/tier-assignments.js:8:28)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-camera-presets/app/catalog-list/panel.js:52:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async Promise.all (index 0) {
+    code: 'ERR_INVALID_URL',
+    input: '/tier-sizing-per-body.json'
+  }
+}
+✔ pressing t resolves to the top-down preset with the expected final orbit state (3067.242676ms)
+✔ camera tween locks controls during animation and releases them on completion (0.233802ms)
+✔ existing regression shortcuts remain intact; Titan focus is on k, and t stays with the top-down preset (3.062719ms)
+✔ C4-F03 guard: the camera-preset test passes on the unmutated code (3225.693567ms)
+✔ C4-F03 guard: the camera-preset test goes red when the preset points along the x axis (M-C4F03) (3251.749317ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9645.32976
+exit=0
+
+### 3. fix + planted mutant: tests/ws2-c4-f03.test.mjs tests/v2-runtime-camera-presets.test.mjs (expect FAIL = mutant killed)
+    operator: '==',
+    diff: 'simple'
+  }
+test at tests/ws2-c4-f03.test.mjs:26:1
+✖ C4-F03 guard: the camera-preset test passes on the unmutated code (3005.755646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f03.test.mjs:28:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-c4-f03.test.mjs:30:1
+✖ C4-F03 guard: the camera-preset test goes red when the preset points along the x axis (M-C4F03) (0.434882ms)
+  Error: mutant anchor not found in src/v2/app/solar-system/runtime.ts
+      at withMutant (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f03.test.mjs:17:35)
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f03.test.mjs:31:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+exit=1
+
+SUMMARY C4-F03 baseline_exit=1 fix_exit=0 mutant_exit=1

@@ -1,0 +1,13 @@
+diff --git a/src/v2/app/solar-system/runtime.ts b/src/v2/app/solar-system/runtime.ts
+index 0523086..741eb47 100644
+--- a/src/v2/app/solar-system/runtime.ts
++++ b/src/v2/app/solar-system/runtime.ts
+@@ -299,7 +299,7 @@ export function pickNearestUnoccludedAsteroid(
+   if (!nearestAsteroidBodyId) {
+     return null;
+   }
+-  if (occluderDistance !== null && occluderDistance <= nearestAsteroidDistance) {
++  if (occluderDistance !== null && occluderDistance < nearestAsteroidDistance) {
+     return null;
+   }
+   return nearestAsteroidBodyId;

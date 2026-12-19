@@ -1,0 +1,13 @@
+diff --git a/tools/slice12-research/data/earth-vz-span-max.json b/tools/slice12-research/data/earth-vz-span-max.json
+index 52a1149..31a2104 100644
+--- a/tools/slice12-research/data/earth-vz-span-max.json
++++ b/tools/slice12-research/data/earth-vz-span-max.json
+@@ -44,7 +44,7 @@
+     "2028": 11.89523856958411,
+     "2029": 11.89287034158351,
+     "2030": 11.88753775801929,
+-    "2031": 11.89632870821088,
++    "2031": 1.821712904135764,
+     "2032": 11.89003913532435,
+     "2033": 11.89007966806194,
+     "2034": 11.89629719299704,

@@ -1,0 +1,115 @@
+## C2-F01  (throwaway clone at e574724, node v24.24.0, 2026-12-19T07:06:46Z)
+
+### 1. baseline e574724: tests/ws2-c2-f01.test.mjs (expect FAIL)
+✖ C2-F01: rowsTotal and rowsInCatalog equal the committed CAD snapshot (307.572258ms)
+✖ C2-F01: dv-scope.mjs names no machine-local paths (0.493943ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.940765
+✖ failing tests:
+test at tests/ws2-c2-f01.test.mjs:10:1
+✖ C2-F01: rowsTotal and rowsInCatalog equal the committed CAD snapshot (307.572258ms)
+  AssertionError [ERR_ASSERTION]: rowsTotal 49629 vs 49652 rows in the committed CAD file
+  49629 !== 49652
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c2-f01.test.mjs:17:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 49629,
+    expected: 49652,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-c2-f01.test.mjs:22:1
+✖ C2-F01: dv-scope.mjs names no machine-local paths (0.493943ms)
+  AssertionError [ERR_ASSERTION]: dv-scope.mjs still hardcodes C:/Users/ paths
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c2-f01.test.mjs:24:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-c2-f01.test.mjs tests/v2-tier-disclosure.test.mjs (expect PASS)
+✔ the seven representative bodies render their sentences verbatim from the committed artifact (1965.473908ms)
+✔ structurally blind splits by cause: 206 comets + 482 Jupiter-crossing = 688, each with its own sentence (265.857575ms)
+✔ every one of the 41,906 bodies has a full sentence — no value is missing from committed data (21.170688ms)
+✔ L1: the max-drift date traces to dv-scope-per-body.json, and the boundary is the EARLIEST material encounter, recomputed from the CAD snapshot (338.93418ms)
+✔ impactor dates and the 3D drift trace to the truth fixture and nea-drift-results.json (35.890303ms)
+✔ formatters: dates, million-km, m/s, AU — and no value is invented from junk (0.244422ms)
+✔ a record missing its value yields null (omit), never a sentence with a hole (0.233935ms)
+✔ L2 disclosure distinguishes a measured-but-unbounded body from an unmeasured body (10.015598ms)
+✔ threshold provenance is verbatim and rides with every mention of 10^6 km; legend has one line per key (0.333521ms)
+✔ short labels never expose a slug (13.698868ms)
+✔ legend L1 title: arrivals at or after the encounter are computed from an orbit it invalidates (0.177569ms)
+✔ C2-F01: rowsTotal and rowsInCatalog equal the committed CAD snapshot (268.292294ms)
+✔ C2-F01: dv-scope.mjs names no machine-local paths (0.334213ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3034.552236
+exit=0
+
+### 3. fix + planted mutant-stale-rowsTotal: tests/ws2-c2-f01.test.mjs tests/v2-tier-disclosure.test.mjs (expect FAIL = mutant killed)
+✔ the seven representative bodies render their sentences verbatim from the committed artifact (1920.309025ms)
+✔ structurally blind splits by cause: 206 comets + 482 Jupiter-crossing = 688, each with its own sentence (288.969301ms)
+✔ every one of the 41,906 bodies has a full sentence — no value is missing from committed data (22.943707ms)
+✔ L1: the max-drift date traces to dv-scope-per-body.json, and the boundary is the EARLIEST material encounter, recomputed from the CAD snapshot (424.57381ms)
+✔ impactor dates and the 3D drift trace to the truth fixture and nea-drift-results.json (39.66956ms)
+✔ formatters: dates, million-km, m/s, AU — and no value is invented from junk (0.295595ms)
+✔ a record missing its value yields null (omit), never a sentence with a hole (0.219018ms)
+✔ L2 disclosure distinguishes a measured-but-unbounded body from an unmeasured body (12.161124ms)
+✔ threshold provenance is verbatim and rides with every mention of 10^6 km; legend has one line per key (0.431249ms)
+✔ short labels never expose a slug (15.209873ms)
+✔ legend L1 title: arrivals at or after the encounter are computed from an orbit it invalidates (0.229614ms)
+✖ C2-F01: rowsTotal and rowsInCatalog equal the committed CAD snapshot (297.782695ms)
+✔ C2-F01: dv-scope.mjs names no machine-local paths (0.382115ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3160.500402
+✖ failing tests:
+test at tests/ws2-c2-f01.test.mjs:10:1
+✖ C2-F01: rowsTotal and rowsInCatalog equal the committed CAD snapshot (297.782695ms)
+  AssertionError [ERR_ASSERTION]: rowsTotal 49629 vs 49652 rows in the committed CAD file
+  49629 !== 49652
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c2-f01.test.mjs:17:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 49629,
+    expected: 49652,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY C2-F01 baseline_exit=1 fix_exit=0 mutants: mutant-stale-rowsTotal=1

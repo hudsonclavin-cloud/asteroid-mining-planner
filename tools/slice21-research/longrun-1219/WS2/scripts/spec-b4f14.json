@@ -1,0 +1,9 @@
+{"row":"B4-F14",
+ "fix":[
+  ["tools/build/precompute-lambert-screen.mjs","    tofMaxDays: TOF_MAX_DAYS,\n","    // B4-F14: the last TOF actually sampled (182 + 30k <= 1826 stops at 1802), not the loop bound.\n    tofMaxDays: tofDaysList[tofDaysList.length - 1],\n"]
+ ],
+ "fix_cmds":["python3 /root/s21-longrun-1219-store/ws2/b4f14-emulate.py"],
+ "mutants":{
+  "cache-says-1826":[["tests/fixtures/v2/lambert-screen-cache.json","\"tofMaxDays\":1802,","\"tofMaxDays\":1826,"],["docs/lambert-screen-cache.json","\"tofMaxDays\":1802,","\"tofMaxDays\":1826,"]],
+  "script-writes-bound":[["tools/build/precompute-lambert-screen.mjs","    tofMaxDays: tofDaysList[tofDaysList.length - 1],\n","    tofMaxDays: TOF_MAX_DAYS,\n"]]
+ }}

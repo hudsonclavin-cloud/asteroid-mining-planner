@@ -1,0 +1,12 @@
+diff --git a/src/v2/render/saturn-rings.ts b/src/v2/render/saturn-rings.ts
+index ec65a84..f9a9061 100644
+--- a/src/v2/render/saturn-rings.ts
++++ b/src/v2/render/saturn-rings.ts
+@@ -433,6 +433,7 @@ export function createSaturnRingsGroup(
+ 
+   const ringMesh = new THREE.Mesh(ringGeometry, ringMaterial);
+   ringMesh.name = 'saturn-rings-main';
++  ringMesh.renderOrder = 3;
+   ringMesh.userData = {
+     role: 'main-ring',
+     innerRadiusM,

@@ -1,0 +1,71 @@
+diff --git a/tools/slice18-research/dv-scope-results.json b/tools/slice18-research/dv-scope-results.json
+index 30c2fe8..7fe6946 100644
+--- a/tools/slice18-research/dv-scope-results.json
++++ b/tools/slice18-research/dv-scope-results.json
+@@ -1,5 +1,5 @@
+ {
+- "generatedAtUtc": "2026-09-09T17:42:35.043Z",
++ "generatedAtUtc": "2026-12-19T07:06:41.111Z",
+  "rowsBeforeEpochSkipped": 1906,
+  "validationAgainstMeasured": {
+   "n": 17,
+@@ -166,26 +166,26 @@
+   "Mercury": 0.0999845454195656,
+   "Jupiter": 0.283265795530111
+  },
+- "rowsTotal": 49629,
+- "rowsInCatalog": 48471,
++ "rowsTotal": 49652,
++ "rowsInCatalog": 48470,
+  "scope": {
+   "catalogTotal": 41906,
+   "bodiesWithAnyCadRow": 16046,
+   "byPredictedAddedDrift": {
+    "ge_1e8_km": 55,
+-   "ge_1e7_km": 1088,
+-   "ge_1e6_km_argminMovingRegime": 10173,
++   "ge_1e7_km": 1089,
++   "ge_1e6_km_argminMovingRegime": 10171,
+    "ge_1e5_km_planetFloor": 15459,
+    "lt_1e5_km": 587
+   },
+   "asPercentOfCatalog": {
+    "anyCadRow": 38.29,
+-   "ge_1e6": 24.28,
++   "ge_1e6": 24.27,
+    "ge_1e5": 36.89
+   }
+  },
+  "distanceComparison": {
+-  "within_5M_km_any": 2645,
++  "within_5M_km_any": 2647,
+   "within_0p4M_km_any": 122,
+   "note": "Prior probe (0.1 AU dataset) reported 2,644 and 122. Recomputed here on the 0.3 AU dataset."
+  },
+diff --git a/tools/slice18-research/dv-scope.mjs b/tools/slice18-research/dv-scope.mjs
+index aa416af..f4b7edd 100644
+--- a/tools/slice18-research/dv-scope.mjs
++++ b/tools/slice18-research/dv-scope.mjs
+@@ -18,14 +18,18 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ 
+-const REPO = 'C:/Users/hudso/asteroid-mining-planner';
+-const HERE = 'C:/Users/hudso/Documents/aster-slice18/audit';
+-const OUT = path.join(HERE, 'dv-scope-results.json');
++// C2-F01: repo-relative paths (were absolute Windows home paths), and the aggregate is written next to the
++// per-body file so the two cannot drift apart. BUILD is a tsc build of src/v2 made first:
++//   node node_modules/typescript/bin/tsc --outDir .tmp-tests/audit-1-build --rootDir src/v2 --module NodeNext
++//     --target ES2020 --moduleResolution NodeNext --isolatedModules true src/v2/boundary/slice9-nea-catalog.ts
++const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
++const BUILD = path.join(REPO, '.tmp-tests', 'audit-1-build');
++const OUT = path.join(REPO, 'tools', 'slice18-research', 'dv-scope-results.json');
+ const RESEARCH_DIR = path.join(REPO, 'tools/slice18-research');
+ const PER_BODY_OUT = path.join(RESEARCH_DIR, 'dv-scope-per-body.json');
+ const CAD_PATH = path.join(RESEARCH_DIR, 'cad-wide/cad-all-0.3.json');
+ 
+-const { ingestSlice9Fixture } = await import(pathToFileURL('C:/Users/hudso/Documents/aster-slice18/build-v2x/boundary/slice9-nea-catalog.js').href);
++const { ingestSlice9Fixture } = await import(pathToFileURL(path.join(BUILD, 'boundary', 'slice9-nea-catalog.js')).href);
+ 
+ const AU = 149597870.7;
+ const SPD = 86400;

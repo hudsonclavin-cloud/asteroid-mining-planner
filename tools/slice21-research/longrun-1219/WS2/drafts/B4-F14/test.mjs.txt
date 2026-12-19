@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+// B4-F14: the screening cache's tofMaxDays must be the last TOF the generator sampled. The grid is rebuilt here from
+// the generator's own constants with its own loop; the catalog row shows "TOF <min>-<max> d" from this field
+// (src/v2/boundary/c3-grid.ts formatCachedC3GridDetails), so a wrong value is user-visible.
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const gen = fs.readFileSync(path.join(repoRoot, 'tools/build/precompute-lambert-screen.mjs'), 'utf8');
+const k = (name) => Number(gen.match(new RegExp(`const ${name} = (\\d+);`))[1]);
+function head(p) { const b = fs.readFileSync(path.join(repoRoot, p), 'utf8'); return JSON.parse(b.slice(0, b.indexOf('\n')).replace(/,"bodies":\[$/, '}')).metadata; }
+test('B4-F14: cache tofMaxDays is the generator grid\'s last sampled TOF, in both cache copies', () => {
+  const tofs = []; for (let d = k('TOF_MIN_DAYS'); d <= k('TOF_MAX_DAYS'); d += k('TOF_GRID_SPACING_DAYS')) tofs.push(d);
+  for (const p of ['tests/fixtures/v2/lambert-screen-cache.json', 'docs/lambert-screen-cache.json']) {
+    const m = head(p);
+    assert.equal(m.tofMinDays, tofs[0], p);
+    assert.equal(m.tofMaxDays, tofs.at(-1), `${p}: tofMaxDays ${m.tofMaxDays} but the grid's last sample is ${tofs.at(-1)} (${tofs.length} TOFs)`);
+    assert.equal((m.tofMaxDays - m.tofMinDays) % m.tofGridSpacingDays, 0, `${p}: ${m.tofMinDays}..${m.tofMaxDays} is not a whole number of ${m.tofGridSpacingDays} d steps`);
+  }
+});
+test('B4-F14: the generator writes the last sampled TOF, not the loop bound', () => {
+  assert.ok(/tofMaxDays: tofDaysList\[tofDaysList\.length - 1\]/.test(gen), 'generator metadata still writes TOF_MAX_DAYS');
+});

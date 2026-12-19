@@ -1,0 +1,71 @@
+## B5-F08  (throwaway clone at e574724, node v24.24.0, 2026-12-19T07:02:12Z)
+
+### 1. baseline e574724: tests/ws2-b5-f08.test.mjs (expect FAIL)
+✖ B5-F08: the note and the validation artifact agree on whether branchMismatchCells is gone (1.083533ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.299548
+✖ failing tests:
+test at tests/ws2-b5-f08.test.mjs:12:1
+✖ B5-F08: the note and the validation artifact agree on whether branchMismatchCells is gone (1.083533ms)
+  AssertionError [ERR_ASSERTION]: note says removed in v2; committed file is schemaVersion 1 and still has the counter
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b5-f08.test.mjs:15:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b5-f08.test.mjs  (expect PASS)
+✔ B5-F08: the note and the validation artifact agree on whether branchMismatchCells is gone (0.700751ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.880737
+exit=0
+
+### 3. fix + planted mutant-restore-claim: tests/ws2-b5-f08.test.mjs  (expect FAIL = mutant killed)
+✖ B5-F08: the note and the validation artifact agree on whether branchMismatchCells is gone (0.854834ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.309167
+✖ failing tests:
+test at tests/ws2-b5-f08.test.mjs:12:1
+✖ B5-F08: the note and the validation artifact agree on whether branchMismatchCells is gone (0.854834ms)
+  AssertionError [ERR_ASSERTION]: note says removed in v2; committed file is schemaVersion 1 and still has the counter
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b5-f08.test.mjs:15:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY B5-F08 baseline_exit=1 fix_exit=0 mutants: mutant-restore-claim=1

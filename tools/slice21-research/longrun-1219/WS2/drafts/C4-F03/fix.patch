@@ -1,0 +1,42 @@
+diff --git a/tests/v2-runtime-camera-presets.test.mjs b/tests/v2-runtime-camera-presets.test.mjs
+index 46584b3..a5935c9 100644
+--- a/tests/v2-runtime-camera-presets.test.mjs
++++ b/tests/v2-runtime-camera-presets.test.mjs
+@@ -31,6 +31,9 @@ function compileRuntimeModule() {
+   assert.equal(result.status, 0, `tsc compilation failed\n${result.stderr || result.stdout}`);
+ }
+ 
++const OBLIQUITY_RAD = (84381.448 / 3600) * (Math.PI / 180);
++const ECLIPTIC_POLE_ICRF = { x: 0, y: -Math.sin(OBLIQUITY_RAD), z: Math.cos(OBLIQUITY_RAD) };
++
+ let modulePromise;
+ 
+ async function loadModules() {
+@@ -58,13 +61,17 @@ test('pressing t resolves to the top-down preset with the expected final orbit s
+   assert.equal(preset.durationMs, runtime.TOP_DOWN_PRESET_DURATION_MS);
+ 
+   const presetDirection = runtime.orbitStateToCameraDirection(preset.orbitState);
+-  const expectedDirection = runtime.TOP_DOWN_ECLIPTIC_NORMAL_ICRF;
++  // C4-F03: an oracle independent of the production constant. The ecliptic north pole in ICRF
++  // (equatorial) axes is (0, -sin(eps), cos(eps)), eps = 84381.448 arcsec (IAU 1976, J2000).
++  const expectedDirection = ECLIPTIC_POLE_ICRF;
+   const dot =
+     presetDirection.x * expectedDirection.x +
+     presetDirection.y * expectedDirection.y +
+     presetDirection.z * expectedDirection.z;
+   const maxAngleErrorRad = 2 * Math.PI / 180;
+   assert.ok(dot >= Math.cos(maxAngleErrorRad), `preset direction misaligned by more than 2 deg (dot=${dot})`);
++  const c = runtime.TOP_DOWN_ECLIPTIC_NORMAL_ICRF;
++  assert.ok(Math.hypot(c.x - ECLIPTIC_POLE_ICRF.x, c.y - ECLIPTIC_POLE_ICRF.y, c.z - ECLIPTIC_POLE_ICRF.z) < 1e-9, 'production pole constant differs from the independent ecliptic pole');
+ });
+ 
+ test('camera tween locks controls during animation and releases them on completion', async () => {
+@@ -88,7 +95,7 @@ test('camera tween locks controls during animation and releases them on completi
+   assert.ok(Math.abs(finalSample.state.radiusM - runtime.TOP_DOWN_ORBIT_RADIUS_M) < 1e-3);
+ 
+   const finalDirection = runtime.orbitStateToCameraDirection(finalSample.state);
+-  const expectedDirection = runtime.TOP_DOWN_ECLIPTIC_NORMAL_ICRF;
++  const expectedDirection = ECLIPTIC_POLE_ICRF;
+   const dot =
+     finalDirection.x * expectedDirection.x +
+     finalDirection.y * expectedDirection.y +

@@ -1,0 +1,13 @@
+diff --git a/tools/slice16-harness/RUNBOOK.md b/tools/slice16-harness/RUNBOOK.md
+index 8d6a810..6e11543 100644
+--- a/tools/slice16-harness/RUNBOOK.md
++++ b/tools/slice16-harness/RUNBOOK.md
+@@ -43,7 +43,7 @@ First contact confirmed four model strings (a 400 proves the string resolved; a
+ node --test tools/slice16-harness/test/
+ # expect: # fail 0  (179 tests as of Amendment A12)
+ # status 2026-12-19 (Node 24): this directory form runs nothing useful ("tests 1, fail 1");
+-# `node --test tools/slice16-harness/test/*.test.mjs` gives 191 tests, 190 pass, 1 fail
++# `node --test tools/slice16-harness/test/*.test.mjs` passes
+ # (A7-4: Google emits no non-string enum member; cause not investigated).
+ 
+ node tools/slice16-harness/runner.mjs --preflight
