@@ -2530,7 +2530,7 @@ async function saveToIndexedDB(key, value) {
 }
 
 // ─── Physics Worker ───────────────────────────────────────────────────────────
-const worker = new Worker('./physics.worker.js?v=10k');
+const worker = new Worker('./physics.worker.js?v=11');
 let asteroidData = [];
 let asteroidMesh = null;
 let asteroidCount = 0;
@@ -2598,9 +2598,9 @@ worker.onmessage = ({ data }) => {
       return;
     }
     try {
-      localStorage.setItem('aster_nhats_v2', JSON.stringify({ data: data.data, timestamp: Date.now() }));
+      localStorage.setItem('aster_nhats_v3', JSON.stringify({ data: data.data, asOf: data.asOf || null, timestamp: Date.now() }));
     } catch(_) {}
-    applyNHATSData(data.data);
+    applyNHATSData(data.data, data.asOf);
     return;
   }
 
@@ -2613,7 +2613,7 @@ worker.onmessage = ({ data }) => {
       const nEl = document.getElementById('hud-nhats');
       if (nEl) {
         nEl.textContent = (data.status === 'ok' || data.status === 'fallback')
-          ? `NHATS: ${data.count} TARGETS`
+          ? `NHATS: ${data.count} TARGETS${data.asOf ? ` \u00b7 JPL ${data.asOf}` : ''}`
           : 'NHATS offline';
       }
     }
@@ -2651,7 +2651,7 @@ worker.onmessage = ({ data }) => {
     }
     // Cache NHATS rows alongside
     if (data.nhatsRows && data.nhatsRows.length > 0) {
-      try { localStorage.setItem('aster_nhats_v2', JSON.stringify({ data: data.nhatsRows, timestamp: Date.now(), meta: { stale: !!data.stale, source: 'nhats' } })); } catch(_) {}
+      try { localStorage.setItem('aster_nhats_v3', JSON.stringify({ data: data.nhatsRows, asOf: data.nhatsAsOf || null, timestamp: Date.now(), meta: { stale: !!data.stale, source: 'nhats' } })); } catch(_) {}
     }
     const prevAsteroidKey = selectedAsteroidKey ||
       (selectedId >= 0 ? ((asteroidData[selectedId]?.pdes || asteroidData[selectedId]?.full_name || '').trim()) : null);
@@ -3679,13 +3679,13 @@ function renderMaterialsTab(id) {
 }
 
 async function fetchNHATSData() {
-  const cacheKey = 'aster_nhats_v2'; // bumped to force fresh fetch after URL change
+  const cacheKey = 'aster_nhats_v3'; // v3: build-time snapshot with its as-of date (INV-040)
   const cached = localStorage.getItem(cacheKey);
   if (cached) {
     try {
-      const { data, timestamp } = JSON.parse(cached);
+      const { data, asOf, timestamp } = JSON.parse(cached);
       if (Date.now() - timestamp < 24 * 3600 * 1000) {
-        applyNHATSData(data);
+        applyNHATSData(data, asOf);
         return;
       }
     } catch(_) {}
@@ -3776,7 +3776,7 @@ async function fetchResearch(ast) {
   }
 }
 
-function applyNHATSData(rows) {
+function applyNHATSData(rows, asOf) {
   if (!asteroidData || asteroidData.length === 0) return;
   // NHATS API returns array rows: [des, fullname, H, dH, min_dv, min_dur, n_via_traj, obs_start, obs_end, obs_flag]
   const isArr = rows.length > 0 && Array.isArray(rows[0]);
@@ -3813,7 +3813,7 @@ function applyNHATSData(rows) {
   applyFilters();
   setStatus(`NHATS: ${matchCount} targets loaded`, false);
   const nEl = document.getElementById('hud-nhats');
-  if (nEl) nEl.textContent = `NHATS: ${matchCount} TARGETS`;
+  if (nEl) nEl.textContent = `NHATS: ${matchCount} TARGETS${asOf ? ` \u00b7 JPL ${asOf}` : ''}`;
   if (selectedId >= 0) selectAsteroid(selectedId);
 }
 

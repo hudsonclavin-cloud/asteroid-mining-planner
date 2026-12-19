@@ -7,9 +7,6 @@ Current routes:
 - `POST /api/research`
 - `GET /api/prices`
 - `GET /api/asterank`
-- `GET /api/nhats`
-- `GET /api/horizons`
-- `GET /api/cad`
 
 ## Security Model
 
