@@ -1,0 +1,22 @@
+{
+  "invariant": "INV-040",
+  "item": "S21 C22",
+  "source": "NASA/JPL CNEOS NHATS API",
+  "requestUrl": "https://ssd-api.jpl.nasa.gov/nhats.api?dv=12&dur=450&stay=8",
+  "userAgent": "aster-mission-planner (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)",
+  "retrievedAtUtc": "2026-12-19T04:15:53.430Z",
+  "viaHttpsProxy": false,
+  "httpStatus": 200,
+  "contentType": "application/json",
+  "contentEncoding": null,
+  "bytes": 2607102,
+  "sha256": "9872f7bb6bbcf785da08b8205163e606e19884b653746ac68e93ba07e437ff54",
+  "rows": 7284,
+  "jplSignature": {
+    "source": "NASA/JPL NHATS Data API",
+    "version": "1.3"
+  },
+  "generator": "tools/slice21-research/nhats-snapshot/fetch-nhats-snapshot.mjs",
+  "generatorSha256": "efa8eba33178b576149a88899f05824ae8f8f1d9235f40122f564caabd5e8e45",
+  "note": "legacy/nhats-snapshot.json holds the response body exactly as received, hashed before parsing. Not refreshed automatically."
+}

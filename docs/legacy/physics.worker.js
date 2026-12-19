@@ -67,7 +67,23 @@ let asteroids = [];
 const MISSION_GATE_DEP_KMS = 10.0;
 const MISSION_GATE_TOTAL_KMS = 25.0;
 const MISSION_HIGH_DV_KMS = 12.0;
-const NHATS_DEFAULTS = { dv: '12', dur: '450', stay: '8' };
+// INV-040: the NHATS list is a committed build-time snapshot of JPL's response (legacy/nhats-snapshot.json),
+// never a view-time API call. Provenance: legacy/nhats-snapshot.provenance.json.
+const NHATS_SNAPSHOT_URL = new URL('./nhats-snapshot.json', self.location.href).toString();
+const NHATS_PROVENANCE_URL = new URL('./nhats-snapshot.provenance.json', self.location.href).toString();
+
+async function loadNhatsSnapshot() {
+  const r = await fetch(NHATS_SNAPSHOT_URL);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const json = await r.json();
+  let asOf = null;
+  try {
+    const p = await fetch(NHATS_PROVENANCE_URL);
+    if (p.ok) asOf = String((await p.json()).retrievedAtUtc || '').slice(0, 10) || null;
+  } catch (_) {}
+  const rows = (json.data || []).map(normalizeNhatsRow).filter(row => row && row.des);
+  return { rows, asOf };
+}
 const DEFAULT_PROXY_BASE = 'https://aster-proxy.hudsonclavin.workers.dev';
 let API_BASE_URL = DEFAULT_PROXY_BASE;
 const DEFAULT_REDIRECT_CAPTURE = { key: 'lunar_orbit', label: 'Lunar Orbit', orbitRadiusKm: 6737, captureExtraDv: 1.7 };
@@ -188,13 +204,6 @@ function propagateEarthMoonLagrangeState(jd, pointKey) {
     vz = earth.vz + rel.vz;
   }
   return { x: px, y: py, z: pz, vx, vy, vz };
-}
-
-function buildNhatsUrl(overrides, baseOverride) {
-  return buildApiUrl('/api/nhats', {
-    ...NHATS_DEFAULTS,
-    ...(overrides || {}),
-  }, baseOverride);
 }
 
 function buildAsterankUrl(limit, baseOverride) {
@@ -1723,22 +1732,13 @@ self.onmessage = function(e) {
 
   if (msg.cmd === 'fetch_nhats') {
     (async function() {
-      for (const base of getApiBaseCandidates()) {
-        const url = buildNhatsUrl(undefined, base);
-        try {
-          const r = await fetch(url);
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const json = await r.json();
-          const rows = (json.data || json.nhats || [])
-            .map(normalizeNhatsRow)
-            .filter(row => row && row.des);
-          self.postMessage({ type: 'nhats_result', ok: true, data: rows, source: 'nhats', stale: !!json.stale });
-          return;
-        } catch(err) {
-          console.warn('[NHATS worker] fetch error:', err.message, `(${base})`);
-        }
+      try {
+        const { rows, asOf } = await loadNhatsSnapshot();
+        self.postMessage({ type: 'nhats_result', ok: true, data: rows, source: 'nhats-snapshot', stale: false, asOf });
+      } catch (err) {
+        console.warn('[NHATS worker] snapshot load error:', err.message);
+        self.postMessage({ type: 'nhats_result', ok: false, error: 'NHATS snapshot unavailable' });
       }
-      self.postMessage({ type: 'nhats_result', ok: false, error: 'All NHATS URLs failed' });
     })();
     return;
   }
@@ -1774,23 +1774,16 @@ self.onmessage = function(e) {
       }
 
       async function fetchNHATSWorker() {
-        for (const base of getApiBaseCandidates()) {
-          try {
-            const r = await fetch(buildNhatsUrl(undefined, base));
-            if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            const json = await r.json();
-            const rows = (json.data || json.nhats || [])
-              .map(normalizeNhatsRow)
-              .filter(row => row && row.des);
-            console.log('[Catalog] NHATS:', rows.length, 'rows');
-            self.postMessage({ type: 'load_progress', source: 'nhats', status: 'ok', count: rows.length });
-            return { rows, source: 'nhats', stale: !!json.stale };
-          } catch(err) {
-            console.warn('[Catalog] NHATS fetch failed:', err.message, `(${base})`);
-          }
+        try {
+          const { rows, asOf } = await loadNhatsSnapshot();
+          console.log('[Catalog] NHATS snapshot:', rows.length, 'rows, as of', asOf);
+          self.postMessage({ type: 'load_progress', source: 'nhats', status: 'ok', count: rows.length, asOf });
+          return { rows, source: 'nhats-snapshot', stale: false, asOf };
+        } catch (err) {
+          console.warn('[Catalog] NHATS snapshot load failed:', err.message);
         }
         self.postMessage({ type: 'load_progress', source: 'nhats', status: 'error', error: 'offline' });
-        return { rows: [], source: 'nhats', stale: true };
+        return { rows: [], source: 'nhats-snapshot', stale: true, asOf: null };
       }
 
       // Fetch in parallel
@@ -1853,6 +1846,7 @@ self.onmessage = function(e) {
         type: 'catalog_ready',
         data: trimmed,
         nhatsRows,
+        nhatsAsOf: nhatsPayload.asOf || null,
         source: asterankPayload.source,
         fallback: !!asterankPayload.fallback,
         stale: !!asterankPayload.stale || !!nhatsPayload.stale,
