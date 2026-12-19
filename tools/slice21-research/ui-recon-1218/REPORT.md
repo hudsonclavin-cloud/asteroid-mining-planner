@@ -326,3 +326,55 @@ Nineteen are real, long-period orbits near their aphelia, and they are comets or
 So the reading "spread out" is correct, for two real reasons (**measured**): near-Earth asteroids are defined by where their perihelia are, not by where they are today, and the median body is at 1.71 AU with a quarter beyond 2.63 AU; and the default frame gives the inner region a tenth of the screen. A third thing adds to the impression (**likely**): every dot has a floor of 2.5 px (75 % of the dots are at that floor in the default view), so the sparse outer region is drawn with the same weight per body as the dense inner one.
 
 **My view, labelled as a view:** nothing here needs correcting for truth. If the default should read as "near-Earth", that is a framing choice (a closer default camera, or a distance cue), and the catalog title should say that it includes comets.
+
+## Part D: "just a dot"
+
+**Verdict: measured. An unselected body is a soft round sprite of 2.5 to 12 px whose size says almost nothing about the body; a selected body is a plain sphere at its estimated true size, which is large for a moment after the click and invisible at every zoom where its orbit can be seen.**
+
+### How a body is drawn
+
+| State | Primitive | Size on screen | Colour | Where |
+|---|---|---|---|---|
+| Unselected | `THREE.Points` sprite, round, soft edge, additive | `clamp(aSize x 1.5e12 / depth, 2.5, 12)` CSS px, with `aSize = max(1, log10(radius_m + 10))`. Size attenuation is on, but clamped at both ends | screening colour (green ramp, blue, magenta, red) | `asteroid-points-shader.ts:52-95`, `asteroid-renderer.ts:424` |
+| Selected, under 32 px | instanced sphere (16 x 16 segments), Lambert-lit by the Sun | estimated true radius, no minimum | fixed blue `0x86a7d7`, not the screening colour | `asteroid-cell-renderer.ts:128-131`, `:263` |
+| Selected, 32 px and over (28 px on the way down) | one sphere mesh (24 x 24 segments), Lambert-lit | estimated true radius | fixed orange `0xffb173` | `asteroid-renderer.ts:29-30`, `:207-214`, `:437-441` |
+
+So a selected body changes colour twice (green dot, blue sphere, orange sphere) and none of the sphere colours carries its screening status.
+
+Sizes at the four Part A zooms (**measured** for the selected body from the scene; the sprite column follows from the shader's uniforms, read from the running page):
+
+| Camera distance | Selected: Bennu (R = 161 m) | Selected: Ganymed (R = 26,027 m) | Unselected sprites in view |
+|---|---|---|---|
+| Default focus (5.2 km / 520 km) | 71.6 px | 114.5 px | none on screen (V2) |
+| 0.001 AU | 0.0025 px | 0.40 px | none or a few, all at the 12 px cap |
+| 0.01 AU | 0.00025 px | 0.040 px | at the 12 px cap |
+| 0.1 AU | 0.000025 px | 0.0040 px | at the 12 px cap |
+| Default overview (8 AU, nothing selected) | not applicable | not applicable | 2.5 to 5.5 px; 75 % at the 2.5 px floor |
+
+- **Smallest on screen:** an unselected body never goes below 2.5 px; a selected body has no floor and goes to millionths of a px.
+- **Largest on screen:** an unselected body never exceeds 12 px. A selected body at the closest allowed camera distance (its radius plus 1 km, `runtime.ts:830`) is 316 px for Bennu and about 1,760 px for Ganymed, which is wider than the 900 px view.
+- The sprite's size range is narrow by design: `aSize` runs from 1.01 to 4.42 over radii of 0.24 m to 26 km, so a body 100,000 times wider is drawn at most 4.4 times wider, and usually the same 2.5 px.
+
+### Hover and selection
+
+- **Hover:** the cursor becomes a pointer when an asteroid is within 8 px (`runtime.ts:90`, `:1961-1967`, `:2057-2058`). Nothing in the scene changes, and there is no tooltip; planets have one (`runtime.ts:2021-2050`).
+- **Selection:** the body leaves the point layer and becomes the sphere above; its orbit line appears; a label pill with its designation appears beside it (`runtime.ts:1573-1583`); a HUD box at top left shows "designation · class" (`runtime.ts:598-608`); the catalog row is highlighted; the focus and light-time lines update.
+
+### What Aster holds per body that a drawing could honestly use
+
+| Data | Held? | Note |
+|---|---|---|
+| Absolute magnitude H and slope G | yes | `src/v2/boundary/slice9-nea-catalog.ts:120-121` |
+| Radius | yes, but it is never a measurement | 41,696 bodies have exactly the radius derived from H with an assumed albedo of 0.14; the other 210 (those with no H, mostly comets) have the 250 m fallback (**measured** against the formula at `src/v2/core/constants/asteroids.ts:9`, `:74-87`; fallback at `slice9-runtime-asteroids.ts:10`, `:21-33`) |
+| Diameter tier (measured / derived / assumed) | no | no field records which rule produced the radius; it can be recomputed as above |
+| Albedo and its source | no | one constant, 0.14, for every body |
+| Orbit quality: condition code, data arc, number of observations, sigma a, sigma e, INV-014 tier, quality rank | in the catalog fixture, dropped when the body is prepared for the scene | `slice9-nea-catalog.ts:125-132`; not copied at `slice9-runtime-asteroids.ts:49-71` |
+| Fidelity tier L0 / L1 / L2 | yes, for the list chips and the light-time line | `runtime.ts:840`, `:1717-1745` |
+| Screening status and minimum C3 | yes | the dot colour |
+| Orbit class, NEO and PHA flags | yes | not used in the drawing |
+
+### What would be invented if a body were drawn as a sphere at true scale
+
+- **Size.** Every radius is H plus an assumed albedo. The HUD already says "asteroid radii estimated from brightness" (`runtime.ts:1029`), but a sphere 115 px wide reads as known.
+- **Shape, surface, colour and lighting detail.** Nothing is held; the sphere, the blue and the orange are all invented.
+- **Visibility.** At a camera distance of 1 AU a body 500 m across is 3.8e-6 px. Any mark that can be seen at the zooms where orbits are visible is a symbol with a floor, and has to be labelled as one, the way the scale chip already does for the 2.5 px points.
