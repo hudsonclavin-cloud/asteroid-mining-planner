@@ -190,3 +190,73 @@ The offset reproduces in km and in px against the body's true position. What doe
 ### View, labelled as a view
 
 Three separate things would each change what Hudson sees, and they belong to different owners: the polygon (a line that passes through the body needs either many more sides, sides spaced by time or eccentric anomaly, or the body's own position inserted as a vertex each frame); a visible marker for the selected body; and camera-relative line vertices for close zoom. I did not prototype any of them.
+
+## Part B: the other asteroids cloud the view when one is selected
+
+**Verdict: measured. Selecting a body changes nothing about the other 41,905: same colour, size and opacity, and no control can hide them. They disappear only by accident, when the far clip plane cuts them off at close zoom.**
+
+### 1. What happens today
+
+| Fact | Value | Where |
+|---|---|---|
+| Points submitted with a body selected | 41,905 (every body except the selected one, which leaves the point layer) | `src/v2/render/asteroid-renderer.ts:404-428` |
+| What selection changes for the others | nothing: the point branch has no test on the selection | `asteroid-renderer.ts:415-428` |
+| Colour | the screening colour: a green ramp from `0x00ff80` to `0x18a060` for low departure C3, `0x4080c0` for high C3, magenta and red for failures. Today 41,422 points are on the green ramp, 483 are blue and 1 is red | `src/v2/render/asteroid-screening-color.ts:21-59`, `src/v2/render/asteroid-points-shader.ts:144-152` |
+| Size | 2.5 to 12 CSS px: `clamp(aSize x 1.5e12 / depth, 2.5, 12)`, with `aSize = max(1, log10(radius_m + 10))` | `asteroid-points-shader.ts:40`, `:43`, `:47`, `:66-69`; `asteroid-renderer.ts:424` |
+| Opacity and blending | 0.4 at the centre with a soft falloff, additive, so overlapping dots add up to brighter green | `asteroid-points-shader.ts:39`, `:87-93`, `:167` |
+| Selected body's orbit line | its screening colour at opacity 0.75, 1 device px wide (this GPU reports a line width range of 1 to 1) | `src/v2/render/asteroid-orbits.ts:19`, `:127-135` |
+| Other orbit lines | two only (433 Eros and 1036 Ganymed, the bodies brighter than H 10.98), grey at opacity 0.18, always on | `asteroid-orbits.ts:17-18`, `src/v2/core/constants/asteroids.ts:13`, `:106-110` |
+| Display controls | Starfield on/off and brightness; Labels on/off; "Hide near-zero-C3 windows", which changes catalog rows only | `src/v2/app/catalog-list/panel.ts:723`, `:740`, `:769-776` |
+| Class filter and search box | filter the list only. The scene listens to three store signals: labels, starfield, focus requests | `panel.ts:668`; `src/v2/app/solar-system/runtime.ts:896`, `:1225`, `:1934` |
+| "Show only selected" | does not exist anywhere in `src/v2` | no such signal in `src/v2/app/ui-store/store.ts:49-61` |
+
+### 2. How bad it is
+
+Six selected bodies, clock paused at day 0, three zooms: the default focus distance, camera 0.1 AU, and a "whole orbit" distance of five semi-major axes. Scene route; **measured**.
+
+<!--TABLE:partB-->
+| Selected body | Zoom | Camera | Others between near and far | Others on screen | Others within 100 px | Line samples under another body's sprite | Kept by the 0.1 AU mock |
+|---|---|---|---|---|---|---|---|
+| 101955 | default-focus | 5 km | 43 | 0 | 0 | line not in view | 16 |
+| 101955 | 0.1au | 0.10 AU | 6,570 | 146 | 4 | 1.7 % | 16 |
+| 101955 | whole-orbit | 5.63 AU | 41,885 | 32,759 | 2,835 | 55.5 % | 16 |
+| 99942 | default-focus | 5 km | 44 | 0 | 0 | line not in view | 27 |
+| 99942 | 0.1au | 0.10 AU | 12,211 | 455 | 7 | 5.4 % | 27 |
+| 99942 | whole-orbit | 4.61 AU | 41,886 | 35,019 | 2,980 | 49.6 % | 27 |
+| 2020 FK3 | default-focus | 5 km | 9 | 0 | 0 | line not in view | 4 |
+| 2020 FK3 | 0.1au | 0.10 AU | 7,874 | 58 | 1 | 0.9 % | 4 |
+| 2020 FK3 | whole-orbit | 9.61 AU | 41,897 | 41,814 | 1,678 | 54.5 % | 4 |
+| 163693 | default-focus | 19 km | 43 | 0 | 0 | line not in view | 3 |
+| 163693 | 0.1au | 0.10 AU | 11,836 | 1,303 | 35 | 13.8 % | 3 |
+| 163693 | whole-orbit | 3.70 AU | 41,752 | 26,621 | 1,850 | 36.8 % | 3 |
+| 433 | default-focus | 297 km | 24 | 0 | 0 | line not in view | 8 |
+| 433 | 0.1au | 0.10 AU | 5,221 | 127 | 4 | 0.8 % | 8 |
+| 433 | whole-orbit | 7.29 AU | 41,890 | 35,668 | 3,682 | 53.3 % | 8 |
+| 3200 | default-focus | 47 km | 26 | 0 | 0 | line not in view | 2 |
+| 3200 | 0.1au | 0.10 AU | 12,219 | 926 | 23 | 8.5 % | 2 |
+| 3200 | whole-orbit | 6.36 AU | 41,890 | 39,937 | 5,208 | 44.2 % | 2 |
+<!--/TABLE:partB-->
+
+- **At the default focus zoom the problem does not exist**, for the wrong reason: 9 to 44 bodies are inside the far plane and none is on screen (V2).
+- **With the whole orbit in view it is at its worst:** 1,678 to 5,208 other dots within 100 px of the selected body, and 26,621 to 41,814 on screen.
+- **Share of the orbit line overdrawn: the two routes disagree, so this number is parked (tripwire b).** Geometrically, 37 % to 56 % of the line's on-screen samples lie under another body's sprite disc at the whole-orbit zoom. By pixels (line pixels that change by more than 24/255 when the others are drawn), 0.6 % to 1.6 %. The pixel figure is diluted because my "line pixels" also counted the HUD text and labels in the screenshot, and because a faint sprite edge over an already bright line changes it little. Neither figure should be quoted as "the share" until the pixel test is restricted to the line. The 100 px count above does not depend on this.
+
+### 3. Options, as pictures
+
+Mocked in the throwaway copy only (`harness/make-throwaway.cjs`, the two edits in `asteroid-renderer.ts`). Screenshots: `shots/part-b/<body>-whole-orbit-<mode>.png` for all six bodies, plus `asteroid_101955-0.1au-<mode>.png`. Stars off in all of them so the difference is the catalog dots; labels as shipped.
+
+| Mode | What the mock does | Dots drawn at the whole-orbit zoom | An honest label would have to say | Cost in code |
+|---|---|---|---|---|
+| (c) today | nothing | 41,905 | nothing | none |
+| (a) hide | skips every other body while one is selected | 0 | "41,905 other bodies hidden while 101955 is selected", with the way to bring them back | one early `continue` at `asteroid-renderer.ts:415`; a store signal beside `store.ts:58-60`; a subscription like `runtime.ts:896`; a button beside `panel.ts:723-740`; one HUD line beside `runtime.ts:978-980` |
+| (b) dim | multiplies the others' colour by 0.1 | 41,905, but see below | "41,905 other bodies dimmed" | the three colour writes at `asteroid-renderer.ts:421-423`, plus the same signal, button and HUD line |
+| (d) near | keeps only bodies within 0.1 AU of the selected body's current position | 2 to 27 | "16 bodies within 0.1 AU of 101955 shown; 41,889 hidden", and the count changes with the date | a distance test on `world` at `asteroid-renderer.ts:415`, plus the same signal, button and HUD line |
+
+Facts that bear on the choice, **measured**:
+
+- **Dim at 10 % is indistinguishable from hide.** The lit share of the screenshot is 2.14 % to 2.23 % for dim and 2.14 % to 2.22 % for hide, against 4.2 % to 5.8 % today. Additive dots at 0.4 x 0.1 opacity fall below what the screen shows. A dim that is meant to be seen would need about 25 % to 40 % (**speculative**, not mocked).
+- **Hidden is not the same as unclickable.** Clicking picks from the point buffer and, separately, from the spatial cells (`runtime.ts:1982-1999`). In the hide and near mocks the skipped bodies leave the point buffer; in the dim mock they stay in it, so an invisible dot could still be clicked. I did not test picking in the mocks.
+- **None of the three gives the selected body a dot.** In every mock, as today, the only marks for the selected body are its line and its label (Part A, cause 2).
+- The two grey orbit lines of Eros and Ganymed stay in all modes. With the dots gone they read as planet orbits.
+
+**My view, labelled as a view:** hide-by-default with a visible count and a one-click "show all" is the cleanest of the three in the pictures, and (d) is the most useful for a mission planner because "what else is near this body" is a real question. But a default that hides 41,905 bodies is a product decision about what the page is for, and the pictures alone do not settle it. Whatever is chosen, the count has to be on screen, and the selected body needs its own marker first, or hiding the others leaves a line and a label with nothing on the line.

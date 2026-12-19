@@ -1,0 +1,885 @@
+{
+  "clip": {
+    "x": 420,
+    "y": 100,
+    "width": 900,
+    "height": 700
+  },
+  "nearRadiusAu": 0.1,
+  "rows": [
+    {
+      "bodyId": "asteroid-101955",
+      "designation": "101955",
+      "zooms": [
+        {
+          "zoomName": "default-focus",
+          "targetCameraM": 5161.224473527632,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 43,
+            "pointsOnScreen": 0,
+            "othersWithin100Px": 0,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 0,
+            "lineSamplesUnderASprite": 0,
+            "lineShareUnderASprite": null,
+            "selectedMode": "mesh",
+            "orbitRadiusM": 5161.224473527632,
+            "farM": 500000000,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02654325396825397
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.025141666666666666
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.025142460317460317
+            },
+            "near": {
+              "pointsDrawn": 16,
+              "hiddenByMock": 41889,
+              "litPixelShare": 0.025141666666666666
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 63357,
+            "changedWhenOthersDrawn": 43,
+            "share": 0.0006786937512824155
+          }
+        },
+        {
+          "zoomName": "0.1au",
+          "targetCameraM": 14959787070,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 6570,
+            "pointsOnScreen": 146,
+            "othersWithin100Px": 4,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 1076,
+            "lineSamplesUnderASprite": 18,
+            "lineShareUnderASprite": 0.016728624535315983,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 14959787070.00002,
+            "farM": 149597870700.00018,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.022067063492063492,
+              "shot": "asteroid_101955-0.1au-today.png"
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.02133531746031746,
+              "shot": "asteroid_101955-0.1au-hide.png"
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02133531746031746,
+              "shot": "asteroid_101955-0.1au-dim.png"
+            },
+            "near": {
+              "pointsDrawn": 16,
+              "hiddenByMock": 41889,
+              "litPixelShare": 0.021380158730158732,
+              "shot": "asteroid_101955-0.1au-near.png"
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 53765,
+            "changedWhenOthersDrawn": 26,
+            "share": 0.0004835859760066958
+          }
+        },
+        {
+          "zoomName": "whole-orbit",
+          "targetCameraM": 842222079318.1521,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 41885,
+            "pointsOnScreen": 32759,
+            "othersWithin100Px": 2835,
+            "othersWithin50Px": 830,
+            "lineSamplesOnScreen": 1286,
+            "lineSamplesUnderASprite": 714,
+            "lineShareUnderASprite": 0.5552099533437014,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 842222079318.1527,
+            "farM": 8422220793181.527,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.05097698412698413,
+              "shot": "asteroid_101955-whole-orbit-today.png"
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.02217579365079365,
+              "shot": "asteroid_101955-whole-orbit-hide.png"
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.022326984126984126,
+              "shot": "asteroid_101955-whole-orbit-dim.png"
+            },
+            "near": {
+              "pointsDrawn": 16,
+              "hiddenByMock": 41889,
+              "litPixelShare": 0.022189285714285713,
+              "shot": "asteroid_101955-whole-orbit-near.png"
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 55883,
+            "changedWhenOthersDrawn": 378,
+            "share": 0.006764132204784997
+          }
+        }
+      ]
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "designation": "99942",
+      "zooms": [
+        {
+          "zoomName": "default-focus",
+          "targetCameraM": 5400.835667524406,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 44,
+            "pointsOnScreen": 0,
+            "othersWithin100Px": 0,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 0,
+            "lineSamplesUnderASprite": 0,
+            "lineShareUnderASprite": null,
+            "selectedMode": "mesh",
+            "orbitRadiusM": 5400.835667524406,
+            "farM": 500000000,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.03087579365079365
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.026119444444444445
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.026121031746031746
+            },
+            "near": {
+              "pointsDrawn": 27,
+              "hiddenByMock": 41878,
+              "litPixelShare": 0.026134920634920636
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 65821,
+            "changedWhenOthersDrawn": 101,
+            "share": 0.0015344646845231766
+          }
+        },
+        {
+          "zoomName": "0.1au",
+          "targetCameraM": 14959787070,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 12211,
+            "pointsOnScreen": 455,
+            "othersWithin100Px": 7,
+            "othersWithin50Px": 4,
+            "lineSamplesOnScreen": 906,
+            "lineSamplesUnderASprite": 49,
+            "lineShareUnderASprite": 0.05408388520971302,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 14959787069.999964,
+            "farM": 149597870699.99963,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.024292460317460317
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.021409126984126985
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02140952380952381
+            },
+            "near": {
+              "pointsDrawn": 27,
+              "hiddenByMock": 41878,
+              "litPixelShare": 0.021457539682539682
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 53951,
+            "changedWhenOthersDrawn": 72,
+            "share": 0.0013345443087245834
+          }
+        },
+        {
+          "zoomName": "whole-orbit",
+          "targetCameraM": 689919182473.6157,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 41886,
+            "pointsOnScreen": 35019,
+            "othersWithin100Px": 2980,
+            "othersWithin50Px": 582,
+            "lineSamplesOnScreen": 826,
+            "lineSamplesUnderASprite": 410,
+            "lineShareUnderASprite": 0.4963680387409201,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 689919182473.6141,
+            "farM": 6899191824736.142,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.05336785714285714,
+              "shot": "asteroid_99942-whole-orbit-today.png"
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.022091269841269842,
+              "shot": "asteroid_99942-whole-orbit-hide.png"
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.022106746031746033,
+              "shot": "asteroid_99942-whole-orbit-dim.png"
+            },
+            "near": {
+              "pointsDrawn": 27,
+              "hiddenByMock": 41878,
+              "litPixelShare": 0.022123015873015874,
+              "shot": "asteroid_99942-whole-orbit-near.png"
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 55670,
+            "changedWhenOthersDrawn": 476,
+            "share": 0.008550386204418897
+          }
+        }
+      ]
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "designation": "2020 FK3",
+      "zooms": [
+        {
+          "zoomName": "default-focus",
+          "targetCameraM": 5015.467886171823,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 9,
+            "pointsOnScreen": 0,
+            "othersWithin100Px": 0,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 0,
+            "lineSamplesUnderASprite": 0,
+            "lineShareUnderASprite": null,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 5015.467886171823,
+            "farM": 500000000,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02084246031746032
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.019678571428571427
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.019678571428571427
+            },
+            "near": {
+              "pointsDrawn": 4,
+              "hiddenByMock": 41901,
+              "litPixelShare": 0.019678571428571427
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 49590,
+            "changedWhenOthersDrawn": 4,
+            "share": 0.00008066142367412785
+          }
+        },
+        {
+          "zoomName": "0.1au",
+          "targetCameraM": 14959787070,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 7874,
+            "pointsOnScreen": 58,
+            "othersWithin100Px": 1,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 1164,
+            "lineSamplesUnderASprite": 11,
+            "lineShareUnderASprite": 0.009450171821305841,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 14959787069.999989,
+            "farM": 149597870699.99988,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.021263492063492064
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.020969444444444443
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.020969444444444443
+            },
+            "near": {
+              "pointsDrawn": 4,
+              "hiddenByMock": 41901,
+              "litPixelShare": 0.020969444444444443
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 52843,
+            "changedWhenOthersDrawn": 10,
+            "share": 0.00018923982362848438
+          }
+        },
+        {
+          "zoomName": "whole-orbit",
+          "targetCameraM": 1437375086611.668,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 41897,
+            "pointsOnScreen": 41814,
+            "othersWithin100Px": 1678,
+            "othersWithin50Px": 356,
+            "lineSamplesOnScreen": 978,
+            "lineSamplesUnderASprite": 533,
+            "lineShareUnderASprite": 0.5449897750511248,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 1437375086611.6667,
+            "farM": 14373750866116.668,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.047513095238095236,
+              "shot": "asteroid_2020_FK3-whole-orbit-today.png"
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.021965873015873015,
+              "shot": "asteroid_2020_FK3-whole-orbit-hide.png"
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.022132142857142857,
+              "shot": "asteroid_2020_FK3-whole-orbit-dim.png"
+            },
+            "near": {
+              "pointsDrawn": 4,
+              "hiddenByMock": 41901,
+              "litPixelShare": 0.021968650793650794,
+              "shot": "asteroid_2020_FK3-whole-orbit-near.png"
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 55354,
+            "changedWhenOthersDrawn": 903,
+            "share": 0.01631318423239513
+          }
+        }
+      ]
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "designation": "163693",
+      "zooms": [
+        {
+          "zoomName": "default-focus",
+          "targetCameraM": 18555.000188791342,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 43,
+            "pointsOnScreen": 0,
+            "othersWithin100Px": 0,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 0,
+            "lineSamplesUnderASprite": 0,
+            "lineShareUnderASprite": null,
+            "selectedMode": "mesh",
+            "orbitRadiusM": 18555.000188791342,
+            "farM": 500000000,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.04209563492063492
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.030602777777777777
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.03060515873015873
+            },
+            "near": {
+              "pointsDrawn": 3,
+              "hiddenByMock": 41902,
+              "litPixelShare": 0.030602777777777777
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 77119,
+            "changedWhenOthersDrawn": 168,
+            "share": 0.0021784514840700736
+          }
+        },
+        {
+          "zoomName": "0.1au",
+          "targetCameraM": 14959787070,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 11836,
+            "pointsOnScreen": 1303,
+            "othersWithin100Px": 35,
+            "othersWithin50Px": 4,
+            "lineSamplesOnScreen": 1081,
+            "lineSamplesUnderASprite": 149,
+            "lineShareUnderASprite": 0.13783533765032377,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 14959787070.000002,
+            "farM": 149597870700.00003,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.030938492063492064
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.02135952380952381
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.021367063492063493
+            },
+            "near": {
+              "pointsDrawn": 3,
+              "hiddenByMock": 41902,
+              "litPixelShare": 0.021369047619047617
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 53826,
+            "changedWhenOthersDrawn": 284,
+            "share": 0.005276260543231896
+          }
+        },
+        {
+          "zoomName": "whole-orbit",
+          "targetCameraM": 554229854382.9265,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 41752,
+            "pointsOnScreen": 26621,
+            "othersWithin100Px": 1850,
+            "othersWithin50Px": 548,
+            "lineSamplesOnScreen": 1372,
+            "lineSamplesUnderASprite": 505,
+            "lineShareUnderASprite": 0.3680758017492711,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 554229854382.9265,
+            "farM": 5542298543829.266,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.05788293650793651,
+              "shot": "asteroid_163693-whole-orbit-today.png"
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.021744841269841268,
+              "shot": "asteroid_163693-whole-orbit-hide.png"
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02176984126984127,
+              "shot": "asteroid_163693-whole-orbit-dim.png"
+            },
+            "near": {
+              "pointsDrawn": 3,
+              "hiddenByMock": 41902,
+              "litPixelShare": 0.021757142857142857,
+              "shot": "asteroid_163693-whole-orbit-near.png"
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 54797,
+            "changedWhenOthersDrawn": 551,
+            "share": 0.010055294997901344
+          }
+        }
+      ]
+    },
+    {
+      "bodyId": "asteroid-433",
+      "designation": "433",
+      "zooms": [
+        {
+          "zoomName": "default-focus",
+          "targetCameraM": 296797.9952292787,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 24,
+            "pointsOnScreen": 0,
+            "othersWithin100Px": 0,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 0,
+            "lineSamplesUnderASprite": 0,
+            "lineShareUnderASprite": null,
+            "selectedMode": "mesh",
+            "orbitRadiusM": 296797.9952292787,
+            "farM": 500000000,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.03249166666666667
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.03210793650793651
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.03210793650793651
+            },
+            "near": {
+              "pointsDrawn": 8,
+              "hiddenByMock": 41897,
+              "litPixelShare": 0.03210793650793651
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 80912,
+            "changedWhenOthersDrawn": 9,
+            "share": 0.00011123195570496342
+          }
+        },
+        {
+          "zoomName": "0.1au",
+          "targetCameraM": 14959787070,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 5221,
+            "pointsOnScreen": 127,
+            "othersWithin100Px": 4,
+            "othersWithin50Px": 1,
+            "lineSamplesOnScreen": 1059,
+            "lineSamplesUnderASprite": 8,
+            "lineShareUnderASprite": 0.007554296506137866,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 14959787069.99999,
+            "farM": 149597870699.9999,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02175595238095238
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.021111111111111112
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.021111507936507935
+            },
+            "near": {
+              "pointsDrawn": 8,
+              "hiddenByMock": 41897,
+              "litPixelShare": 0.021111111111111112
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 53200,
+            "changedWhenOthersDrawn": 23,
+            "share": 0.00043233082706766916
+          }
+        },
+        {
+          "zoomName": "whole-orbit",
+          "targetCameraM": 1090752938448.1305,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 41890,
+            "pointsOnScreen": 35668,
+            "othersWithin100Px": 3682,
+            "othersWithin50Px": 899,
+            "lineSamplesOnScreen": 1209,
+            "lineSamplesUnderASprite": 645,
+            "lineShareUnderASprite": 0.533498759305211,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 1090752938448.1293,
+            "farM": 10907529384481.293,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.04364642857142857,
+              "shot": "asteroid_433-whole-orbit-today.png"
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.02199484126984127,
+              "shot": "asteroid_433-whole-orbit-hide.png"
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.022007539682539684,
+              "shot": "asteroid_433-whole-orbit-dim.png"
+            },
+            "near": {
+              "pointsDrawn": 8,
+              "hiddenByMock": 41897,
+              "litPixelShare": 0.02200079365079365,
+              "shot": "asteroid_433-whole-orbit-near.png"
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 55427,
+            "changedWhenOthersDrawn": 351,
+            "share": 0.006332653760802497
+          }
+        }
+      ]
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "designation": "3200",
+      "zooms": [
+        {
+          "zoomName": "default-focus",
+          "targetCameraM": 47256.435817534904,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 26,
+            "pointsOnScreen": 0,
+            "othersWithin100Px": 0,
+            "othersWithin50Px": 0,
+            "lineSamplesOnScreen": 0,
+            "lineSamplesUnderASprite": 0,
+            "lineShareUnderASprite": null,
+            "selectedMode": "mesh",
+            "orbitRadiusM": 47256.435817534904,
+            "farM": 500000000,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.049694444444444444
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.02204484126984127
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02204920634920635
+            },
+            "near": {
+              "pointsDrawn": 2,
+              "hiddenByMock": 41903,
+              "litPixelShare": 0.02204484126984127
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 55553,
+            "changedWhenOthersDrawn": 257,
+            "share": 0.004626212805789066
+          }
+        },
+        {
+          "zoomName": "0.1au",
+          "targetCameraM": 14959787070,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 12219,
+            "pointsOnScreen": 926,
+            "othersWithin100Px": 23,
+            "othersWithin50Px": 6,
+            "lineSamplesOnScreen": 423,
+            "lineSamplesUnderASprite": 36,
+            "lineShareUnderASprite": 0.0851063829787234,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 14959787070.000013,
+            "farM": 149597870700.00012,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.025711904761904762
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.020512301587301586
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02051984126984127
+            },
+            "near": {
+              "pointsDrawn": 2,
+              "hiddenByMock": 41903,
+              "litPixelShare": 0.020524206349206348
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 51691,
+            "changedWhenOthersDrawn": 46,
+            "share": 0.0008899034648197946
+          }
+        },
+        {
+          "zoomName": "whole-orbit",
+          "targetCameraM": 951030614410.4457,
+          "scene": {
+            "pointsDrawRange": 41905,
+            "pointsWithinNearFar": 41890,
+            "pointsOnScreen": 39937,
+            "othersWithin100Px": 5208,
+            "othersWithin50Px": 1396,
+            "lineSamplesOnScreen": 771,
+            "lineSamplesUnderASprite": 341,
+            "lineShareUnderASprite": 0.44228274967574577,
+            "selectedMode": "instanced",
+            "orbitRadiusM": 951030614410.4468,
+            "farM": 9510306144104.469,
+            "selectedInPointsLayer": false
+          },
+          "modes": {
+            "today": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.04234563492063492,
+              "shot": "asteroid_3200-whole-orbit-today.png"
+            },
+            "hide": {
+              "pointsDrawn": 0,
+              "hiddenByMock": 41905,
+              "litPixelShare": 0.021376984126984126,
+              "shot": "asteroid_3200-whole-orbit-hide.png"
+            },
+            "dim": {
+              "pointsDrawn": 41905,
+              "hiddenByMock": 0,
+              "litPixelShare": 0.02143968253968254,
+              "shot": "asteroid_3200-whole-orbit-dim.png"
+            },
+            "near": {
+              "pointsDrawn": 2,
+              "hiddenByMock": 41903,
+              "litPixelShare": 0.021377777777777777,
+              "shot": "asteroid_3200-whole-orbit-near.png"
+            }
+          },
+          "pixelLineOverdraw": {
+            "litPixelsWithOthersHidden": 53870,
+            "changedWhenOthersDrawn": 375,
+            "share": 0.006961202895860405
+          }
+        }
+      ]
+    }
+  ]
+}
