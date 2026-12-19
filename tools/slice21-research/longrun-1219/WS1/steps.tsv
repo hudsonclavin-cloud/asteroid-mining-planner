@@ -1,0 +1,11 @@
+body	coarsest_step_worst_le_0p5km	worst_km_max_over_windows	coarsest_step_worst_le_1km	pull_step	pull_step_reason	pull_rows_2026_2060	synthesis_1km_step_d	implied_1km_step_d_from_1d_or_6h_error	agrees_with_synthesis	target_source	center_source
+sun	16d	0.1928	16d	1d	R-1: stays at 1 d (1 d passes)	12784		22.825		DE441	DE441
+mercury	6h	0.07838	6h	6h	measured coarsest <=0.5 km	51133	0.47	0.472	yes (within 5%)	DE441	DE441
+venus	1d	0.1818	1d	1d	R-1: stays at 1 d (1 d passes)	12784	1.53	1.531	yes (within 5%)	DE441	DE441
+earth	1d	0.09903	1d	1d	R-1: stays at 1 d (1 d passes)	12784	1.78	1.783	yes (within 5%)	DE441	DE441
+moon	12h	0.3171	12h	12h	measured coarsest <=0.5 km	25567	0.67	0.666	yes (within 5%)	DE441	DE441
+mars	2d	0.1399	2d	1d	R-1: stays at 1 d (1 d passes)	12784	3.27	3.225	yes (within 5%)	mar099	DE441
+jupiter	6h	0.03472	12h	6h	measured coarsest <=0.5 km	51133		0.579		jup365_merged	jup365_merged
+saturn	1d	0.2258	1d	1d	measured coarsest <=0.5 km	12784		1.451		sat441l	DE441
+uranus	1d	0.3771	1d	1d	measured coarsest <=0.5 km	12784		1.276		ura184_merged	ura184_merged
+neptune	1d	0.3229	1d	1d	measured coarsest <=0.5 km	12784		1.327		nep098_merged	nep098_merged
