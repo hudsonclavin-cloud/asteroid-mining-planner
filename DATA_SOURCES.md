@@ -15,19 +15,6 @@ These are the browser-facing routes served by `aster-proxy.hudsonclavin.workers.
   - primary screening catalog
   - falls back to local `FALLBACK_CATALOG` if unavailable
 
-### `GET /api/horizons`
-- Upstream: `https://ssd.jpl.nasa.gov/api/horizons.api`
-- Purpose: ephemerides
-- Used by: worker route exists for current/future higher-fidelity state lookup
-- Notes:
-  - documented and proxied
-  - currently underused in the app compared with the two-body propagator
-
-### `GET /api/cad`
-- Upstream: `https://ssd-api.jpl.nasa.gov/cad.api`
-- Purpose: close-approach data
-- Used by: worker route exists for close-approach lookups
-
 ### `GET /api/prices`
 - Upstream: `https://metals-api.com/api/latest`
 - Purpose: commodity pricing
@@ -100,8 +87,6 @@ These are linked in the UI but are not part of the app's primary runtime API ing
 
 - Asteroid catalog: Asterank via `/api/asterank`
 - Accessibility: JPL NHATS, a committed build-time snapshot (`legacy/nhats-snapshot.json`; INV-040)
-- Ephemerides: JPL Horizons via `/api/horizons`
-- Close approaches: JPL CAD via `/api/cad`
 - Commodity prices: Metals API via `/api/prices`, with worker/static fallbacks
 - AI research summaries: OpenAI via `/api/research`
 - Satellite layer: CelesTrak direct browser fetches

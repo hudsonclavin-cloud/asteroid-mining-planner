@@ -107,33 +107,6 @@ async function cachedProxyFetch(targetUrl, ttlMs) {
   }
 }
 
-// ── Parse JPL Horizons VECTORS text output → [{jd, x, y, z, vx, vy, vz}] ───
-// Horizons wraps each epoch block between $$SOE / $$EOE markers:
-//   2459000.500000000 = A.D. 2020-Jun-06 ...
-//   X = -7.87E-01 Y = -5.99E-01 Z = -2.60E-01
-//   VX= 1.02E-02  VY= -1.47E-02  VZ= -6.40E-03
-function parseHorizonsVectors(text) {
-  const soe = text.indexOf('$$SOE');
-  const eoe = text.indexOf('$$EOE');
-  if (soe === -1 || eoe === -1) return [];
-  const body    = text.slice(soe + 5, eoe);
-  const records = [];
-  const blocks  = body.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-  const numRe   = /[-+]?\d+\.?\d*[eE][-+]?\d+|[-+]?\d+\.\d+/g;
-  for (const block of blocks) {
-    const lines   = block.split('\n').map(l => l.trim());
-    const jd      = parseFloat(lines[0]);
-    if (isNaN(jd)) continue;
-    const xyzLine = lines.find(l => /^X\s*=/.test(l)) || '';
-    const vLine   = lines.find(l => /^VX\s*=/.test(l)) || '';
-    const xyz     = [...xyzLine.matchAll(numRe)].map(m => parseFloat(m[0]));
-    const v       = [...vLine.matchAll(numRe)].map(m => parseFloat(m[0]));
-    if (xyz.length < 3 || v.length < 3) continue;
-    records.push({ jd, x: xyz[0], y: xyz[1], z: xyz[2], vx: v[0], vy: v[1], vz: v[2] });
-  }
-  return records;
-}
-
 function checkRateLimit(ip, bucket = 'proxy', limit = RATE_LIMITS.proxy) {
   const now = Date.now();
   const key = `${bucket}:${ip}`;
@@ -346,69 +319,6 @@ export default {
       return jsonResponse(priceCache, 200, origin, env);
     }
 
-    // ── GET /api/nhats ───────────────────────────────────────────────────────
-    if (url.pathname === '/api/nhats' && request.method === 'GET') {
-      const originError = rejectIfOriginDisallowed(origin, env);
-      if (originError) return originError;
-      const ip = request.headers.get('CF-Connecting-IP') || '0.0.0.0';
-      if (!checkRateLimit(ip, 'proxy', RATE_LIMITS.proxy)) {
-        return jsonResponse({ error: 'Rate limit exceeded' }, 429, origin, env);
-      }
-      const nasaUrl = new URL('https://ssd-api.jpl.nasa.gov/nhats.api');
-      const params = pickSearchParams(url.searchParams, ['dv', 'dur', 'stay', 'des'], {
-        dv: v => clampIntegerString(v, 1, 30, 12),
-        dur: v => clampIntegerString(v, 1, 1500, 450),
-        stay: v => clampIntegerString(v, 0, 365, 8),
-        des: v => limitString(v, 64),
-      });
-      if (!params.has('dv')) params.set('dv', '12');
-      if (!params.has('dur')) params.set('dur', '450');
-      if (!params.has('stay')) params.set('stay', '8');
-      nasaUrl.search = params.toString();
-      try {
-        const { data, stale } = await cachedProxyFetch(nasaUrl.toString(), 24 * 60 * 60 * 1000);
-        const body = typeof data === 'object' && data !== null ? { ...data, stale } : { raw: data, stale };
-        return jsonResponse(body, 200, origin, env);
-      } catch (_) {
-        return jsonResponse({ error: 'NHATS upstream unavailable' }, 502, origin, env);
-      }
-    }
-
-    // ── GET /api/horizons ────────────────────────────────────────────────────
-    if (url.pathname === '/api/horizons' && request.method === 'GET') {
-      const originError = rejectIfOriginDisallowed(origin, env);
-      if (originError) return originError;
-      const ip = request.headers.get('CF-Connecting-IP') || '0.0.0.0';
-      if (!checkRateLimit(ip, 'proxy', RATE_LIMITS.proxy)) return jsonResponse({ error: 'Rate limit exceeded' }, 429, origin, env);
-      const target = new URL('https://ssd.jpl.nasa.gov/api/horizons.api');
-      const params = pickSearchParams(url.searchParams, ['COMMAND', 'CENTER', 'START_TIME', 'STOP_TIME', 'STEP_SIZE', 'EPHEM_TYPE', 'OUT_UNITS', 'REF_PLANE', 'REF_SYSTEM', 'VEC_TABLE', 'CSV_FORMAT', 'OBJ_DATA', 'MAKE_EPHEM', 'format'], {
-        COMMAND: v => limitString(v, 128),
-        CENTER: v => limitString(v, 64),
-        START_TIME: v => limitString(v, 64),
-        STOP_TIME: v => limitString(v, 64),
-        STEP_SIZE: v => limitString(v, 32),
-        EPHEM_TYPE: v => limitString(v, 32),
-        OUT_UNITS: v => limitString(v, 16),
-        REF_PLANE: v => limitString(v, 16),
-        REF_SYSTEM: v => limitString(v, 16),
-        VEC_TABLE: v => limitString(v, 8),
-        CSV_FORMAT: v => limitString(v, 8),
-        OBJ_DATA: v => limitString(v, 8),
-        MAKE_EPHEM: v => limitString(v, 8),
-        format: v => limitString(v, 8),
-      });
-      target.search = params.toString();
-      if (!target.searchParams.has('EPHEM_TYPE')) target.searchParams.set('EPHEM_TYPE', 'VECTORS');
-      if (!target.searchParams.has('OUT_UNITS'))  target.searchParams.set('OUT_UNITS',  'AU-D');
-      try {
-        const { data, stale } = await cachedProxyFetch(target.toString(), 24 * 60 * 60 * 1000);
-        const vectors = parseHorizonsVectors(typeof data === 'string' ? data : JSON.stringify(data));
-        return jsonResponse({ vectors, stale, source: 'JPL Horizons' }, 200, origin, env);
-      } catch (_) {
-        return jsonResponse({ error: 'Horizons upstream unavailable' }, 502, origin, env);
-      }
-    }
-
     // ── GET /api/asterank ────────────────────────────────────────────────────
     if (url.pathname === '/api/asterank' && request.method === 'GET') {
       const originError = rejectIfOriginDisallowed(origin, env);
@@ -428,32 +338,6 @@ export default {
         return jsonResponse(data, 200, origin, env);
       } catch (_) {
         return jsonResponse({ error: 'Asterank upstream unavailable' }, 502, origin, env);
-      }
-    }
-
-    // ── GET /api/cad ─────────────────────────────────────────────────────────
-    if (url.pathname === '/api/cad' && request.method === 'GET') {
-      const originError = rejectIfOriginDisallowed(origin, env);
-      if (originError) return originError;
-      const ip = request.headers.get('CF-Connecting-IP') || '0.0.0.0';
-      if (!checkRateLimit(ip, 'proxy', RATE_LIMITS.proxy)) return jsonResponse({ error: 'Rate limit exceeded' }, 429, origin, env);
-      const target = new URL('https://ssd-api.jpl.nasa.gov/cad.api');
-      const params = pickSearchParams(url.searchParams, ['date-min', 'date-max', 'dist-max', 'sort', 'des', 'body', 'limit', 'fullname'], {
-        'date-min': v => limitString(v, 32),
-        'date-max': v => limitString(v, 32),
-        'dist-max': v => limitString(v, 32),
-        sort: v => limitString(v, 32),
-        des: v => limitString(v, 64),
-        body: v => limitString(v, 32),
-        limit: v => clampIntegerString(v, 1, 200, 50),
-        fullname: v => limitString(v, 128),
-      });
-      target.search = params.toString();
-      try {
-        const { data, stale } = await cachedProxyFetch(target.toString(), 24 * 60 * 60 * 1000);
-        return jsonResponse({ ...(typeof data === 'object' ? data : { raw: data }), stale }, 200, origin, env);
-      } catch (_) {
-        return jsonResponse({ error: 'CAD upstream unavailable' }, 502, origin, env);
       }
     }
 
