@@ -260,3 +260,69 @@ Facts that bear on the choice, **measured**:
 - The two grey orbit lines of Eros and Ganymed stay in all modes. With the dots gone they read as planet orbits.
 
 **My view, labelled as a view:** hide-by-default with a visible count and a one-click "show all" is the cleanest of the three in the pictures, and (d) is the most useful for a mission planner because "what else is near this body" is a real question. But a default that hides 41,905 bodies is a product decision about what the page is for, and the pictures alone do not settle it. Whatever is chosen, the count has to be on screen, and the selected body needs its own marker first, or hiding the others leaves a line and a label with nothing on the line.
+
+## Part C: "super spread out"
+
+**Verdict: measured. The spread is real, not a drawing artifact. Every propagated body is drawn where Aster's kernel puts it; the default view is wide enough that the region inside 1.5 AU is a tenth of the canvas, and most of the catalog is outside that region today.**
+
+Source: the throwaway copy at its default view on load (clock LIVE, positions epoch 2026-12-19 TDB), scene route only. A pixel route cannot identify 41,906 individual dots, so this part has one route; the check on it is the body-by-body comparison in item 2. Files: `part-c-distribution.json`, `harness/catalog-dump.cjs`, `harness/part-c.cjs`.
+
+### 1 and 2. Kernel against scene
+
+<!--TABLE:partC-->
+| Quantity (AU) | p1 | p5 | p25 | p50 | p75 | p95 | p99 | max |
+|---|---|---|---|---|---|---|---|---|
+| Heliocentric distance, kernel | 0.623 | 0.853 | 1.200 | 1.712 | 2.630 | 3.859 | 4.634 | 63.209 |
+| Heliocentric distance, as drawn | 0.623 | 0.853 | 1.200 | 1.712 | 2.630 | 3.860 | 4.634 | 63.209 |
+| Height above ecliptic (absolute), kernel | 0.001 | 0.009 | 0.055 | 0.142 | 0.308 | 0.847 | 1.578 | 25.863 |
+| Height above ecliptic (absolute), as drawn | 0.001 | 0.009 | 0.055 | 0.142 | 0.308 | 0.847 | 1.578 | 25.958 |
+<!--/TABLE:partC-->
+
+- The two distributions agree to the fourth significant figure (**measured**). The small differences are the one body the kernel refuses, which the scene still draws.
+- Body by body: for 41,905 bodies the drawn position differs from the kernel's by a median of 2.3e-8 and at most 5.8e-8 of the heliocentric distance. That is Float32 rounding (one part in 1.7e7), 170 times inside the dispatch's limit of 1 part in 1e5 (**measured**).
+- **One body cannot be compared: 2015 D1.** Its elements are hyperbolic (a = -8.39 AU, e = 1.0035), the propagator refuses it, and the page draws its catalog anchor position instead, 36.46 AU from the Sun, on every date (`src/v2/app/solar-system/asteroid-propagation-worker.ts:30-41`, `runtime.ts:727-746`). It is the only red (propagator-failed) point.
+- No body is at the origin (the closest is at 0.158 AU), and no position is non-finite.
+
+### 3. The 20 farthest drawn bodies
+
+<!--TABLE:partCOutliers-->
+| Designation | Class | Drawn at (AU) | a (AU) | e | i (deg) | Aphelion (AU) | Verdict |
+|---|---|---|---|---|---|---|---|
+| 1937 D1 | HTC | 63.209 | 31.902 | 0.9813 | 26.29 | 63.21 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 35P | HTC | 56.355 | 28.844 | 0.974 | 64.21 | 56.94 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 1770 L1 | JFC | 44.063 | 43.105 | 0.8787 | 16.43 | 80.98 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 1917 F1 | HTC | 43.204 | 27.217 | 0.9928 | 32.28 | 54.24 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 109P | HTC | 43.086 | 26.092 | 0.9632 | 113.45 | 51.22 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 1989 A3 | HTC | 37.631 | 19.118 | 0.9778 | 82.83 | 37.81 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 2015 D1 | JFC | 36.464 | -8.39 | 1.0035 | 66.98 | none (hyperbolic) | unpropagated: drawn at the catalog anchor position |
+| 1P | HTC | 35.153 | 17.929 | 0.9679 | 162.19 | 35.28 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 122P | HTC | 34.137 | 17.681 | 0.9627 | 85.38 | 34.7 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 23P | HTC | 33.591 | 17.069 | 0.972 | 19.33 | 33.66 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 1921 H1 | HTC | 33.477 | 17.296 | 0.9356 | 22.3 | 33.48 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 177P | HTC | 32.97 | 24.491 | 0.954 | 30.97 | 47.85 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 1999 XS35 | APO | 32.959 | 17.817 | 0.9471 | 19.58 | 34.69 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 2001 W2 | HTC | 32.005 | 17.775 | 0.9408 | 115.56 | 34.5 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 2009 SY63 | AMO | 28.776 | 19.681 | 0.9408 | 0.79 | 38.2 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 273P | HTC | 28.344 | 31.864 | 0.9748 | 136.17 | 62.92 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 2001 OG108 | HTC | 25.502 | 13.248 | 0.9258 | 80.25 | 25.51 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 2011 S2 | HTC | 25.256 | 16.323 | 0.9326 | 17.73 | 31.55 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 2014 PP69 | AMO | 24.398 | 21.429 | 0.9409 | 93.49 | 41.59 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+| 2016 XK24 | AMO | 24.356 | 133.25 | 0.9905 | 145.65 | 265.23 | real orbit: drawn radius lies between perihelion and aphelion and matches the kernel |
+<!--/TABLE:partCOutliers-->
+
+Nineteen are real, long-period orbits near their aphelia, and they are comets or comet-like: the catalog titled "NEA Catalog (41,906)" holds 208 bodies in comet classes (36 HTC, 6 ETC, 166 JFC) beside 14,516 Amor, 23,757 Apollo, 3,387 Aten and 38 Atira (**measured**). One, 2015 D1, is the unpropagated body above. None is a failed propagation drawn as a line or at the origin; V1 is not a Part C effect.
+
+### 4. Scale and camera
+
+| Item | Value |
+|---|---|
+| Scene unit | 1 unit = 1 m, heliocentric ICRF, re-centred on the focus each frame |
+| Default camera | 8.00 AU from the Sun, looking down the ecliptic pole, field of view 45 degrees (`runtime.ts:101`, `:1229-1234`, `:1412-1414`) |
+| View at the Sun's distance | 6.63 AU tall, 10.60 AU wide; 135.8 px per AU |
+| Disc of radius 1.5 AU | 204 px radius; 45 % of the view's height; 10.1 % of the canvas area, 13.7 % of the canvas not under the sidebar |
+| Bodies inside 1.5 AU today | 41.1 % |
+| Inside 2.5 AU / 5 AU / 10 AU | 72.3 % / 99.45 % / 99.88 % |
+
+So the reading "spread out" is correct, for two real reasons (**measured**): near-Earth asteroids are defined by where their perihelia are, not by where they are today, and the median body is at 1.71 AU with a quarter beyond 2.63 AU; and the default frame gives the inner region a tenth of the screen. A third thing adds to the impression (**likely**): every dot has a floor of 2.5 px (75 % of the dots are at that floor in the default view), so the sparse outer region is drawn with the same weight per body as the dense inner one.
+
+**My view, labelled as a view:** nothing here needs correcting for truth. If the default should read as "near-Earth", that is a framing choice (a closer default camera, or a distance cue), and the catalog title should say that it includes comets.
