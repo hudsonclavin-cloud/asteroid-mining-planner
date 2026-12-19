@@ -1,31 +1,29 @@
 # CHECKPOINT (S21 longrun 1219)
 
-written: 2026-12-19T08:04:22Z by heartbeat (pid 1057)
-HEAD: 491c0d6 on research/s21-longrun-1219
+written: 2026-12-19T08:36:23Z by heartbeat (pid 1057)
+HEAD: f06632d on research/s21-longrun-1219
 
 ```
-stream: WS3 in progress (UI-R1 measurement, UI-R2 sampling)
-done:
-- Phase 0 complete: HEAD e574724, Node v24.24.0, Chromium 158.0.8127.88 (Playwright 1.63.0), Horizons 200
-- WS1 COMMITTED b656448 (steps: sun 16d/1d pull, mercury 6h, venus 1d, earth 1d, moon 12h, mars 2d/1d pull, jupiter 6h, saturn/uranus/neptune 1d; byte identity agree)
-- WS2 COMMITTED 491c0d6: 29 OPEN (23 distinct) all fail->pass->mutants killed; 16 ruling rows written; B4-F14 user-visible + before R-5
-- WS3 so far: UI-R1 unit test fails on e574724, passes with prototype, mutant killed; lag runs base/fix at 1440 and 480 done (SwiftShader frames ~170 ms >= job ~180 ms: today's code does not freeze in LIVE here; fast scrub starves: 48600 s vs 1800 s);
-  slowed-worker (+300 ms busy-wait, TEMP DIAGNOSTIC, both copies) base live60: 0 replies accepted, lag 3.8 -> 63.8 s (freeze reproduced); fix run pending
-  UI-R2 sampling.mjs: nu-N and E-N fail <=1 px at all N<=512; adaptive rules pass in Float64; heliocentric Float32 vertices fail at default focus zoom (hundreds-thousands px) -> anchor-relative storage needed
-next:
-- WS3: fix-slow run, revert slow worker, no-internal-state check on unmodified origin/main :5173, build/frame timing, selected-body min size screenshots, analytic re-derivation, WS3/REPORT.md, commit
-resume notes:
-- source $HOME/s21-longrun-1219-store/env.sh ; commit via $S/commit.sh <msg> <files>
-- vite servers I started: base :5174 pid 32094, fix :5175 pid 32097, main :5173 pid 702 (stop by PID at end); heartbeat pid 1057
+WS4 in progress (started 2026-12-19T08:10:19Z).
+Throwaway: /root/s21-longrun-1219-store/ws4/clone (e574724 -> 99753e2 B4-F14 script fix + guard 4 h -> 45d033f R-5).
+Two full-catalog runs in parallel, background:
+  f14 (B4-F14 only): runner pid 13489, node pid 13496, log /root/s21-longrun-1219-store/ws4/run-f14.log
+  r5 (B4-F14 + R-5):  runner pid 13490, node pid 13497, log /root/s21-longrun-1219-store/ws4/run-r5.log
+Smoke test on 16 bodies passed: overall fields identical to today's cache; Apophis supported 1.032 (2027-04-29, 392 d) vs overall ~0 (2028-09-14, 212 d).
+Next: analysis script (counts.tsv, interim vs regenerated, reconciliation with 8,095 / 7,400), sizes raw + gzip level 6 (Node zlib default; today 8,081,586 / 1,112,999).
+Earlier: WS1 b656448, WS2 491c0d6, WS3 f06632d. No tripwire fired.
+PIDs to stop at end: vite main 702, vite mark 1717, vite base wrapper 32094 (+child), vite fix wrapper 32097 (+child), heartbeat 1057.
+2026-12-19T08:16:56Z: WS4 runs ~1/3; analysis tools ready (/root/s21-longrun-1219-store/ws4/tools); WS5 harness built (/root/s21-longrun-1219-store/ws5/clone/ws5-dist), worker byte-identical to docs/assets/porkchop.worker-DJn6-iOJ.js; WS5 timing waits for WS4 runs to finish.
+2026-12-19T08:34:52Z: WS4 done (analysis in /root/s21-longrun-1219-store/ws4/out, caches in /root/s21-longrun-1219-store/ws4/caches); WS5 timing running: http.server pid 14609 :5180, driver pid 14613
 ```
 
 ## files under longrun-1219 (count, bytes)
 ```
-213
-3152065
+218
+3208222
 ```
 ## store disk
 ```
-/dev/vda        252G   12G   58G  17% /
-1.7G
+/dev/vda        252G   16G   54G  23% /
+5.8G
 ```

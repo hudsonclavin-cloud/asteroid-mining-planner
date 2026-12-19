@@ -1,0 +1,187 @@
+Departure grid: 783 dates
+TOF grid:       55 TOFs
+Grid per body:  43065
+Precomputing Earth states at all departure dates...
+  Precomputed 783 Earth states
+Loading catalog...
+  Catalog size: 41906
+  250 / 41906 bodies, 8s elapsed, ETA 1277s, 1404k solves/s
+  500 / 41906 bodies, 15s elapsed, ETA 1221s, 1460k solves/s
+  750 / 41906 bodies, 22s elapsed, ETA 1192s, 1486k solves/s
+  1000 / 41906 bodies, 29s elapsed, ETA 1175s, 1499k solves/s
+  1250 / 41906 bodies, 36s elapsed, ETA 1165s, 1502k solves/s
+  1500 / 41906 bodies, 43s elapsed, ETA 1159s, 1502k solves/s
+  1750 / 41906 bodies, 50s elapsed, ETA 1154s, 1498k solves/s
+  2000 / 41906 bodies, 57s elapsed, ETA 1146s, 1499k solves/s
+  2250 / 41906 bodies, 65s elapsed, ETA 1138s, 1501k solves/s
+  2500 / 41906 bodies, 72s elapsed, ETA 1136s, 1493k solves/s
+  2750 / 41906 bodies, 79s elapsed, ETA 1130s, 1493k solves/s
+  3000 / 41906 bodies, 87s elapsed, ETA 1124s, 1491k solves/s
+  3250 / 41906 bodies, 94s elapsed, ETA 1117s, 1490k solves/s
+  3500 / 41906 bodies, 101s elapsed, ETA 1109s, 1491k solves/s
+  3750 / 41906 bodies, 108s elapsed, ETA 1101s, 1492k solves/s
+  4000 / 41906 bodies, 115s elapsed, ETA 1093s, 1494k solves/s
+  4250 / 41906 bodies, 122s elapsed, ETA 1084s, 1495k solves/s
+  4500 / 41906 bodies, 129s elapsed, ETA 1076s, 1497k solves/s
+  4750 / 41906 bodies, 137s elapsed, ETA 1069s, 1497k solves/s
+  5000 / 41906 bodies, 144s elapsed, ETA 1061s, 1498k solves/s
+  5250 / 41906 bodies, 151s elapsed, ETA 1054s, 1498k solves/s
+  5500 / 41906 bodies, 158s elapsed, ETA 1046s, 1499k solves/s
+  5750 / 41906 bodies, 165s elapsed, ETA 1039s, 1499k solves/s
+  6000 / 41906 bodies, 172s elapsed, ETA 1031s, 1500k solves/s
+  6250 / 41906 bodies, 179s elapsed, ETA 1024s, 1500k solves/s
+  6500 / 41906 bodies, 186s elapsed, ETA 1015s, 1502k solves/s
+  6750 / 41906 bodies, 194s elapsed, ETA 1008s, 1502k solves/s
+  7000 / 41906 bodies, 201s elapsed, ETA 1001s, 1501k solves/s
+  7250 / 41906 bodies, 208s elapsed, ETA 994s, 1501k solves/s
+  7500 / 41906 bodies, 215s elapsed, ETA 987s, 1501k solves/s
+  7750 / 41906 bodies, 222s elapsed, ETA 980s, 1501k solves/s
+  8000 / 41906 bodies, 229s elapsed, ETA 972s, 1503k solves/s
+  8250 / 41906 bodies, 236s elapsed, ETA 964s, 1504k solves/s
+  8500 / 41906 bodies, 243s elapsed, ETA 955s, 1506k solves/s
+  8750 / 41906 bodies, 250s elapsed, ETA 948s, 1507k solves/s
+  9000 / 41906 bodies, 257s elapsed, ETA 941s, 1507k solves/s
+  9250 / 41906 bodies, 264s elapsed, ETA 933s, 1507k solves/s
+  9500 / 41906 bodies, 271s elapsed, ETA 926s, 1508k solves/s
+  9750 / 41906 bodies, 278s elapsed, ETA 918s, 1508k solves/s
+  10000 / 41906 bodies, 286s elapsed, ETA 911s, 1508k solves/s
+  10250 / 41906 bodies, 293s elapsed, ETA 904s, 1509k solves/s
+  10500 / 41906 bodies, 300s elapsed, ETA 897s, 1508k solves/s
+  10750 / 41906 bodies, 307s elapsed, ETA 890s, 1508k solves/s
+  11000 / 41906 bodies, 314s elapsed, ETA 883s, 1508k solves/s
+  11250 / 41906 bodies, 322s elapsed, ETA 876s, 1506k solves/s
+  11500 / 41906 bodies, 329s elapsed, ETA 869s, 1507k solves/s
+  11750 / 41906 bodies, 336s elapsed, ETA 861s, 1508k solves/s
+  12000 / 41906 bodies, 343s elapsed, ETA 854s, 1507k solves/s
+  12250 / 41906 bodies, 350s elapsed, ETA 847s, 1508k solves/s
+  12500 / 41906 bodies, 357s elapsed, ETA 839s, 1510k solves/s
+  12750 / 41906 bodies, 363s elapsed, ETA 831s, 1511k solves/s
+  13000 / 41906 bodies, 370s elapsed, ETA 823s, 1513k solves/s
+  13250 / 41906 bodies, 377s elapsed, ETA 815s, 1514k solves/s
+  13500 / 41906 bodies, 384s elapsed, ETA 808s, 1514k solves/s
+  13750 / 41906 bodies, 391s elapsed, ETA 800s, 1515k solves/s
+  14000 / 41906 bodies, 398s elapsed, ETA 793s, 1515k solves/s
+  14250 / 41906 bodies, 405s elapsed, ETA 786s, 1516k solves/s
+  14500 / 41906 bodies, 412s elapsed, ETA 778s, 1516k solves/s
+  14750 / 41906 bodies, 419s elapsed, ETA 771s, 1517k solves/s
+  15000 / 41906 bodies, 426s elapsed, ETA 764s, 1517k solves/s
+  15250 / 41906 bodies, 433s elapsed, ETA 757s, 1517k solves/s
+  15500 / 41906 bodies, 440s elapsed, ETA 750s, 1517k solves/s
+  15750 / 41906 bodies, 447s elapsed, ETA 742s, 1517k solves/s
+  16000 / 41906 bodies, 454s elapsed, ETA 735s, 1518k solves/s
+  16250 / 41906 bodies, 461s elapsed, ETA 728s, 1518k solves/s
+  16500 / 41906 bodies, 468s elapsed, ETA 721s, 1518k solves/s
+  16750 / 41906 bodies, 475s elapsed, ETA 713s, 1518k solves/s
+  17000 / 41906 bodies, 482s elapsed, ETA 706s, 1519k solves/s
+  17250 / 41906 bodies, 489s elapsed, ETA 699s, 1519k solves/s
+  17500 / 41906 bodies, 496s elapsed, ETA 692s, 1519k solves/s
+  17750 / 41906 bodies, 503s elapsed, ETA 685s, 1520k solves/s
+  18000 / 41906 bodies, 510s elapsed, ETA 677s, 1520k solves/s
+  18250 / 41906 bodies, 517s elapsed, ETA 670s, 1521k solves/s
+  18500 / 41906 bodies, 524s elapsed, ETA 663s, 1521k solves/s
+  18750 / 41906 bodies, 531s elapsed, ETA 655s, 1522k solves/s
+  19000 / 41906 bodies, 538s elapsed, ETA 648s, 1522k solves/s
+  19250 / 41906 bodies, 545s elapsed, ETA 641s, 1522k solves/s
+  19500 / 41906 bodies, 552s elapsed, ETA 634s, 1523k solves/s
+  19750 / 41906 bodies, 558s elapsed, ETA 626s, 1523k solves/s
+  20000 / 41906 bodies, 565s elapsed, ETA 619s, 1524k solves/s
+  20250 / 41906 bodies, 572s elapsed, ETA 612s, 1524k solves/s
+  20500 / 41906 bodies, 579s elapsed, ETA 605s, 1525k solves/s
+  20750 / 41906 bodies, 586s elapsed, ETA 597s, 1525k solves/s
+  21000 / 41906 bodies, 593s elapsed, ETA 590s, 1526k solves/s
+  21250 / 41906 bodies, 600s elapsed, ETA 583s, 1526k solves/s
+  21500 / 41906 bodies, 607s elapsed, ETA 576s, 1526k solves/s
+  21750 / 41906 bodies, 614s elapsed, ETA 569s, 1526k solves/s
+  22000 / 41906 bodies, 621s elapsed, ETA 562s, 1525k solves/s
+  22250 / 41906 bodies, 629s elapsed, ETA 555s, 1524k solves/s
+  22500 / 41906 bodies, 636s elapsed, ETA 549s, 1523k solves/s
+  22750 / 41906 bodies, 643s elapsed, ETA 542s, 1523k solves/s
+  23000 / 41906 bodies, 651s elapsed, ETA 535s, 1523k solves/s
+  23250 / 41906 bodies, 658s elapsed, ETA 528s, 1522k solves/s
+  23500 / 41906 bodies, 665s elapsed, ETA 521s, 1522k solves/s
+  23750 / 41906 bodies, 672s elapsed, ETA 513s, 1523k solves/s
+  24000 / 41906 bodies, 679s elapsed, ETA 507s, 1522k solves/s
+  24250 / 41906 bodies, 686s elapsed, ETA 499s, 1522k solves/s
+  24500 / 41906 bodies, 693s elapsed, ETA 492s, 1522k solves/s
+  24750 / 41906 bodies, 700s elapsed, ETA 485s, 1523k solves/s
+  25000 / 41906 bodies, 707s elapsed, ETA 478s, 1523k solves/s
+  25250 / 41906 bodies, 714s elapsed, ETA 471s, 1522k solves/s
+  25500 / 41906 bodies, 721s elapsed, ETA 464s, 1522k solves/s
+  25750 / 41906 bodies, 729s elapsed, ETA 457s, 1522k solves/s
+  26000 / 41906 bodies, 735s elapsed, ETA 450s, 1522k solves/s
+  26250 / 41906 bodies, 742s elapsed, ETA 443s, 1523k solves/s
+  26500 / 41906 bodies, 750s elapsed, ETA 436s, 1523k solves/s
+  26750 / 41906 bodies, 757s elapsed, ETA 429s, 1522k solves/s
+  27000 / 41906 bodies, 764s elapsed, ETA 422s, 1523k solves/s
+  27250 / 41906 bodies, 771s elapsed, ETA 415s, 1522k solves/s
+  27500 / 41906 bodies, 778s elapsed, ETA 407s, 1522k solves/s
+  27750 / 41906 bodies, 785s elapsed, ETA 400s, 1523k solves/s
+  28000 / 41906 bodies, 792s elapsed, ETA 393s, 1523k solves/s
+  28250 / 41906 bodies, 799s elapsed, ETA 386s, 1523k solves/s
+  28500 / 41906 bodies, 806s elapsed, ETA 379s, 1523k solves/s
+  28750 / 41906 bodies, 813s elapsed, ETA 372s, 1523k solves/s
+  29000 / 41906 bodies, 820s elapsed, ETA 365s, 1523k solves/s
+  29250 / 41906 bodies, 827s elapsed, ETA 358s, 1523k solves/s
+  29500 / 41906 bodies, 834s elapsed, ETA 351s, 1523k solves/s
+  29750 / 41906 bodies, 842s elapsed, ETA 344s, 1522k solves/s
+  30000 / 41906 bodies, 849s elapsed, ETA 337s, 1523k solves/s
+  30250 / 41906 bodies, 856s elapsed, ETA 330s, 1523k solves/s
+  30500 / 41906 bodies, 863s elapsed, ETA 323s, 1523k solves/s
+  30750 / 41906 bodies, 870s elapsed, ETA 316s, 1522k solves/s
+  31000 / 41906 bodies, 877s elapsed, ETA 308s, 1522k solves/s
+  31250 / 41906 bodies, 884s elapsed, ETA 301s, 1522k solves/s
+  31500 / 41906 bodies, 891s elapsed, ETA 294s, 1522k solves/s
+  31750 / 41906 bodies, 898s elapsed, ETA 287s, 1522k solves/s
+  32000 / 41906 bodies, 905s elapsed, ETA 280s, 1522k solves/s
+  32250 / 41906 bodies, 913s elapsed, ETA 273s, 1522k solves/s
+  32500 / 41906 bodies, 920s elapsed, ETA 266s, 1522k solves/s
+  32750 / 41906 bodies, 927s elapsed, ETA 259s, 1522k solves/s
+  33000 / 41906 bodies, 934s elapsed, ETA 252s, 1522k solves/s
+  33250 / 41906 bodies, 941s elapsed, ETA 245s, 1521k solves/s
+  33500 / 41906 bodies, 948s elapsed, ETA 238s, 1522k solves/s
+  33750 / 41906 bodies, 955s elapsed, ETA 231s, 1522k solves/s
+  34000 / 41906 bodies, 962s elapsed, ETA 224s, 1522k solves/s
+  34250 / 41906 bodies, 969s elapsed, ETA 217s, 1522k solves/s
+  34500 / 41906 bodies, 976s elapsed, ETA 210s, 1522k solves/s
+  34750 / 41906 bodies, 983s elapsed, ETA 203s, 1522k solves/s
+  35000 / 41906 bodies, 991s elapsed, ETA 195s, 1522k solves/s
+  35250 / 41906 bodies, 998s elapsed, ETA 188s, 1521k solves/s
+  35500 / 41906 bodies, 1005s elapsed, ETA 181s, 1521k solves/s
+  35750 / 41906 bodies, 1013s elapsed, ETA 174s, 1521k solves/s
+  36000 / 41906 bodies, 1020s elapsed, ETA 167s, 1520k solves/s
+  36250 / 41906 bodies, 1027s elapsed, ETA 160s, 1519k solves/s
+  36500 / 41906 bodies, 1036s elapsed, ETA 153s, 1517k solves/s
+  36750 / 41906 bodies, 1044s elapsed, ETA 146s, 1516k solves/s
+  37000 / 41906 bodies, 1052s elapsed, ETA 139s, 1515k solves/s
+  37250 / 41906 bodies, 1059s elapsed, ETA 132s, 1515k solves/s
+  37500 / 41906 bodies, 1067s elapsed, ETA 125s, 1514k solves/s
+  37750 / 41906 bodies, 1074s elapsed, ETA 118s, 1514k solves/s
+  38000 / 41906 bodies, 1081s elapsed, ETA 111s, 1513k solves/s
+  38250 / 41906 bodies, 1089s elapsed, ETA 104s, 1513k solves/s
+  38500 / 41906 bodies, 1096s elapsed, ETA 97s, 1512k solves/s
+  38750 / 41906 bodies, 1104s elapsed, ETA 90s, 1512k solves/s
+  39000 / 41906 bodies, 1111s elapsed, ETA 83s, 1511k solves/s
+  39250 / 41906 bodies, 1119s elapsed, ETA 76s, 1510k solves/s
+  39500 / 41906 bodies, 1127s elapsed, ETA 69s, 1509k solves/s
+  39750 / 41906 bodies, 1135s elapsed, ETA 62s, 1509k solves/s
+  40000 / 41906 bodies, 1142s elapsed, ETA 54s, 1508k solves/s
+  40250 / 41906 bodies, 1150s elapsed, ETA 47s, 1508k solves/s
+  40500 / 41906 bodies, 1157s elapsed, ETA 40s, 1507k solves/s
+  40750 / 41906 bodies, 1165s elapsed, ETA 33s, 1507k solves/s
+  41000 / 41906 bodies, 1172s elapsed, ETA 26s, 1506k solves/s
+  41250 / 41906 bodies, 1180s elapsed, ETA 19s, 1506k solves/s
+  41500 / 41906 bodies, 1188s elapsed, ETA 12s, 1505k solves/s
+  41750 / 41906 bodies, 1195s elapsed, ETA 4s, 1505k solves/s
+
+Precompute complete in 1199.8s
+Total solves: 1804638825
+Solves/sec:   1504k
+
+Status breakdown:
+  low_departure_c3             41422 (98.85%)
+  high_departure_c3            483 (1.15%)
+  lambert_unconvergeable       0 (0.00%)
+  propagator_failed            1 (0.00%)
+Co-orbital bodies tagged: 130
+
+Cache written: tests/fixtures/v2/lambert-screen-cache.json (7892 KB)
