@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-12-18 from command output on branch `s21-inv040`; `origin/main` was `9e3fad9` (PR #58, `s21-status`: the STATUS refresh `d7b82f1`, the `docs/` rebuild `528fb99` and the STATUS commit `ae47b94`). This branch carries two commits: the INV-040 amendment to `INVARIANTS.md` (Hudson's hand-commit) and this STATUS commit, last. It is cut from `9e3fad9` and is 0 commits behind `origin/main`.**
+> **Refreshed 2026-12-19 from command output on branch `s21-c22-legacy-nhats`; `origin/main` was `7555268` (PR #59, `s21-inv040`: INV-040 adopted, C22 opened). This branch carries six commits: the five of dispatch `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17` (`c49da8f`, `4fb8445`, `4d4f605`, `2d9cd76`, `2ece2fe`) and this STATUS commit, last. It is cut from `7555268` and is 0 commits behind `origin/main`.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -18,26 +18,28 @@
 
 ## Git State
 
-The following are the commands used to rebuild this section (Nova, in a fresh clone of `origin/main` at `9e3fad9`, branch
-`s21-inv040`, after `git fetch origin` and before the STATUS commit; the live check is Hudson's, in his browser):
+The following are the commands used to rebuild this section (Nova, from the verified `S21_C22` bundle on top of `origin/main` at `7555268`, branch
+`s21-c22-legacy-nhats`, after `git fetch origin` and before the STATUS commit; the STOP-gate browser check is Hudson's):
 
 ```text
 git fetch origin
 git rev-parse --short origin/main
-git log --first-parent --reverse --format='%h %s' e151499..origin/main
-git diff --name-only e151499..origin/main   (docs/ and STATUS.md only)
-live check 2026-12-18: /v2/solar-system/ with DevTools Network, cache disabled (Hudson)
+git bundle verify s21-c22.bundle
+git log --oneline origin/main..s21-c22-legacy-nhats
+git diff --name-status <Item 3 commit> <Item 5 commit>   (9 docs/ paths + the guard test)
+cmp legacy/<file> docs/legacy/<file>   (snapshot, provenance, worker)
+STOP gate 2026-12-19: localhost legacy page, DevTools console (Hudson)
 ```
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `9e3fad9` | `9e3fad9 Merge pull request #58 from hudsonclavin-cloud/s21-status` |
-| This record | branch `s21-inv040` | From merge-base `9e3fad9`; 0 commits behind `origin/main`. Two commits: the INV-040 amendment (`docs(invariants): INV-040, no view-time JPL API calls; rolling-window note (S21-R6)`), then this STATUS commit, last |
+| origin/main before this record | `7555268` | `7555268 Merge pull request #59 from hudsonclavin-cloud/s21-inv040` |
+| This record | branch `s21-c22-legacy-nhats` | From merge-base `7555268`; 0 commits behind `origin/main`. Six commits: `c49da8f` (NHATS snapshot), `4fb8445` (legacy page reads it), `4d4f605` (proxy JPL routes removed), `2d9cd76` (`docs/` rebuild), `2ece2fe` (INV-040 guard test), then this STATUS commit, last |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
-**Merged since the prior record (`origin/main` was `e151499`), oldest first:** `9e3fad9` PR #58 s21-status (`d7b82f1` the first STATUS refresh after PRs #55-#57; `528fb99` the `docs/` rebuild so the live site serves the rolled sky data, `S21_0D_REBUILD_2026-12-17`; `ae47b94` its STATUS commit).
-**Open work not on main:** branch `s21-inv040` (this record): INV-040 adopted in `INVARIANTS.md` (no view-time JPL API calls; Slice 21 ruling S21-R6), with an additive note that the rolling window is now 2026-12-15 to 2027-05-14 TDB; Cleanup row C22 opened for INV-040's one known violation. Next: dispatch `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17` (signed by Nova 2026-12-17), which runs after this merges. Slice 21 is chartered (`tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`; S21-R1 to S21-R14 ruled (a) on 2026-12-16). Per `recon-0c/RECON.md`, 29 of the 52 carried rows are OPEN, 16 NEEDS-RULING, 3 REFUTED, 2 FIXED-SINCE and 2 NEEDS-HOST. `aster-mission-mcp` 0.2.0 is published on npm (versions `0.1.0`, `0.2.0`).
-**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `528fb99` (built from `d7b82f1`, whose short SHA is the porkchop bundle's `buildId`): `aboutV2-Bem8ItyB.js`, `compareV2-DSLtMZuk.js`, `porkchopV2-7VfZVElj.js`, `solarSystemV2-Bkw0_80l.js`. Checked live on 2026-12-18 (see the record at the end of this file). From PR #55 until PR #58 deployed, the live site served the 2026-11-01..2027-03-31 TDB sky window, because PR #55 did not rebuild `docs/`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
+**Merged since the prior record (`origin/main` was `9e3fad9`), oldest first:** `7555268` PR #59 s21-inv040 (`3d06b44` INV-040 in `INVARIANTS.md`, no view-time JPL API calls, with the rolling-window note; `28aba6c` its STATUS commit, C22 opened).
+**Open work not on main:** branch `s21-c22-legacy-nhats` (this record): C22 in code. The legacy page reads `legacy/nhats-snapshot.json` (JPL NHATS response stored byte for byte; provenance in `legacy/nhats-snapshot.provenance.json`, sha256 `9872f7bb6bbcf785da08b8205163e606e19884b653746ac68e93ba07e437ff54`, 7,284 rows, retrieved 2026-12-19T04:15:53Z) and no longer requests `/api/nhats`; the proxy source no longer has `/api/nhats`, `/api/horizons` or `/api/cad`; `tests/inv040-no-view-time-jpl.test.mjs` guards INV-040 (a). After merge: Hudson's live check, then the proxy redeploy (until then the deployed proxy still serves the three routes), the route checks, and Appendix E's closure note in `INVARIANTS.md`. Slice 21 is chartered (`tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`). Per `recon-0c/RECON.md`, 29 of the 52 carried rows are OPEN, 16 NEEDS-RULING, 3 REFUTED, 2 FIXED-SINCE and 2 NEEDS-HOST. `aster-mission-mcp` 0.2.0 is published on npm.
+**Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `2d9cd76` (built from `4d4f605`, whose short SHA is the porkchop bundle's `buildId`), not yet checked on the live site: `aboutV2-Bem8ItyB.js`, `compareV2-DSLtMZuk.js`, `porkchopV2-C5zy0ccK.js`, `solarSystemV2-Bkw0_80l.js`; the legacy page loads `legacy-CyowyAVI.js` and `physics.worker.js?v=11`, and `docs/legacy/` now holds `nhats-snapshot.json` (2,607,102 bytes) and `nhats-snapshot.provenance.json`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
 Solar-system ephemeris window 2026-12-15..2027-05-14 TDB (JD 2461389.5..2461539.5), rolled by `S21_0A` (PR #55); refresh due before 2027-05-14. A refresh must update `tools/slice21-research/sky-roll/provenance.json` in the same commit as the data, or `tests/v2-rolling-provenance.test.mjs` fails.
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
 **MCP verification (2026-12-16, `s20-mcp-deps` at `6525f66`, clean tree, Node v26.7.0):** `npm test` in `mcp/` 80/80 (68 before this run, plus 7 for F1 and 5 for F2); `npm run eval` 10/10 with the two eval files restored; `npm run prepublishOnly` passed end to end on the clean tree and left it clean; a 40-call stdio probe of all 7 tools, `tools/list` and the 4 resources differs from the baseline at `1f16b1c` only by the new field (byte-identical once it is removed); G2 466 tool calls, all claims true. Root `npm run verify` was not run in this session (no file outside `mcp/` changed, apart from `.dispatch-scope` and this file).
@@ -54,7 +56,7 @@ Solar-system ephemeris window 2026-12-15..2027-05-14 TDB (JD 2461389.5..2461539.
 |---|---|---|
 | Mission planning | **19.5** (Honest Front Door) | **CLOSED 2026-11-02**. F2 remains PARTIAL. The open ephemeris item is separate: common coverage ends 2026-10-16 TDB and the root reports NOT LIVE after that date. |
 | Mission planning | **20** (Return Leg) | **CLOSED 2026-12-16** (PR #54 merged at `c24ad88`; close record `src/v2/SLICE_20_FOUNDING.md` §9.29; live bundles confirmed 2026-12-16, see the record at the end of this file). |
-| Mission planning | **21** | **CHARTERED 2026-12-16** (Hudson's ruling on `tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`, all as recommended). Week-1 dispatches `S21_0A`, `S21_0B`, `S21_0C` merged (PRs #55, #56, #57); the `docs/` rebuild for the rolled sky data merged (PR #58) and checked live 2026-12-18. INV-040 adopted on branch `s21-inv040`; C22 next. |
+| Mission planning | **21** | **CHARTERED 2026-12-16** (Hudson's ruling on `tools/slice21-research/S21_CHARTER_RULINGS_2026-12-16.md`, all as recommended). Week-1 dispatches `S21_0A`, `S21_0B`, `S21_0C` merged (PRs #55, #56, #57); the `docs/` rebuild for the rolled sky data merged (PR #58) and checked live 2026-12-18. INV-040 adopted (PR #59). C22 on branch `s21-c22-legacy-nhats`: in code, awaiting merge, live check and proxy redeploy. |
 | Mission planning | 9 (catalog) · 10 (Lambert, C3) | COMPLETE |
 | Mission planning | 11 (porkchop + ΔV) · 12 (DLA overlay) | COMPLETE + DEPLOYED |
 | Mission planning | 13 (mission cost card) | COMPLETE + DEPLOYED (showcase figures labelled unreproducible-pending-regeneration, L3-6) |
@@ -560,7 +562,7 @@ separate audit remain the merge gate.
 | C14 | OQ-18-5: the `GM_SUN` comment says "IAU 2015 nominal" on a DE405-era value — one-line docs fix under `src/v2/core/`, needs `ASTER_PROTECTED_OK` + a Hudson dispatch. |
 | C15 | `tools/run-tests.mjs` `parseCounts` takes the FIRST `pass N` / `fail N` match in a child's interleaved stdout+stderr; one 2026-09-21 run's headline read 302 while the per-file `ℹ pass` summaries summed to 303 (re-run: 303). Anchor the regex to the `ℹ pass` summary line, or take the last match. Headline only — the per-file exit codes and accounting were correct. |
 | C16 | **Label collision: three different findings are named "F2".** (1) `SLICE_17_FOUNDING.md:716-719` — cache and view screen different spans, both labelled "2026-2040" (cache to 2040-12-31, view to 2040-01-01); still unfixed. (2) `STATUS.md` math-layer audit paragraph — "F2 (LOW) — izzo mislabels invalid input (NaN, zero, infinity TOF) as `no_convergence`"; carried as OQ-18-4 / C13. (3) `STATUS.md` Cleanup `C7` — the Slice 16 "F2 negative-control transcript". Cite them as **S17-F2 (span mismatch)**, **audit-F2 (izzo taxonomy)** and **S16-F2 (negative control)**; a bare "F2" is ambiguous across these three. |
-| C22 | INV-040's one known violation: the legacy page asks `aster-proxy` for `/api/nhats`, which forwards to JPL at view time; the proxy also carries `/api/horizons` and `/api/cad`. Fix: dispatch `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17` (a committed NHATS snapshot with request URL, retrieval time and raw sha256; the three routes removed from the proxy source), then Hudson redeploys the proxy after the live check and appends the closure note to `INVARIANTS.md`. |
+| C22 | INV-040's one known violation: the legacy page asks `aster-proxy` for `/api/nhats`, which forwards to JPL at view time; the proxy also carries `/api/horizons` and `/api/cad`. Fix: dispatch `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17` (a committed NHATS snapshot with request URL, retrieval time and raw sha256; the three routes removed from the proxy source), then Hudson redeploys the proxy after the live check and appends the closure note to `INVARIANTS.md`. **2026-12-19:** fixed in code on branch `s21-c22-legacy-nhats` (`c49da8f`..`2ece2fe`); stays open until the proxy is redeployed and the closure note is appended. |
 
 ---
 
@@ -617,3 +619,14 @@ Written from command output by Nova in a fresh clone of `origin/main` at `9e3fad
 - **INVARIANTS.md rolling window.** The §2 paragraph still names the November 2026 window; the amendment adds an additive note that the window is now 2026-12-15 to 2027-05-14 TDB. The open item in the 2026-12-17 "Open work" line is closed by that note.
 - **Cleanup numbering.** C18 to C21 are not assigned in this file; C22 is the number the C22 dispatch checks for.
 - **Verification.** Only `INVARIANTS.md` and `STATUS.md` change on this branch (no code, no tests, no `docs/`); CI on the PR is the check. Verify at `e151499` (2026-12-17): 150 files, 698 tests, 0 failures; at `9e3fad9` the 0D session's run on the same tree plus `docs/`: 150 files, 698 tests, 0 failures, 845.5 s (Node v24.24.0).
+
+## Record 2026-12-19 — C22 in code: the legacy page reads a committed NHATS snapshot (branch `s21-c22-legacy-nhats`, `S21_C22_LEGACY_NHATS_SNAPSHOT_2026-12-17`)
+
+Written by Nova from the verified final bundle (`s21-c22.bundle`, sha256 `f2f871ef6bd86b5a856049790f590848d794f8d0697eddd28b6f333180bac625`) and the executing session's reports. This record is the newer one where it differs from the records above.
+
+- **Run.** A local Claude Code session on the laptop (host HUD), in a fresh clone, under Node v24.24.0 installed in scratch. One GET to `https://ssd-api.jpl.nasa.gov/nhats.api?dv=12&dur=450&stay=8` (HTTP 200, 2,607,102 bytes, 7,284 rows, `viaHttpsProxy: false`), hashed before parsing; the stored blob's sha256 equals the provenance record. Every numstat and sha256 the dispatch predicted for Items 2 and 3 matched; Nova re-checked them on the bundle.
+- **STOP gate (Hudson, 2026-12-19, localhost).** Console: `[Catalog] NHATS snapshot: 7284 rows, as of 2026-12-19`; HUD `NHATS: 18 TARGETS · JPL 2026-12-19`, equal to the live page's `NHATS: 18 TARGETS` at the same time (old code); checks a to f passed; check g moved to the post-merge live check. Hudson said "go".
+- **Build and guard.** `npm run build` changed exactly the 9 predicted `docs/` paths; `docs/legacy/` copies of the snapshot, its provenance and the worker are byte-identical to `legacy/`; no file in `docs/` names `api/nhats`. `tests/inv040-no-view-time-jpl.test.mjs` 3/3. Final `npm run verify`: 152 files, 704 tests, 0 failures, 1155 s (baseline 150 files, 698 tests).
+- **Not in scope, reported.** `src/workers/physics/api-client.ts` (dead pre-v2 code) and `src/v2/boundary/README.md:30-32` still name the removed routes.
+- **Found during the gate.** On the live legacy page, the "frozen" banner covers the top toolbar, so the HUD (including the NHATS count) is not visible; a Slice 19.5-era layout defect, not caused by C22. Logged for triage.
+- **Nova misses.** The signed dispatch had no STATUS commit at the end of the branch (this commit adds it); the INV-040 date in the dispatch (2026-12-17) differs from the merged amendment (2026-12-18).
