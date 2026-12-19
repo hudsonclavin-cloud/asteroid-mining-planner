@@ -1,7 +1,7 @@
 # CHECKPOINT (S21 longrun 1219)
 
-written: 2026-12-19T08:36:23Z by heartbeat (pid 1057)
-HEAD: f06632d on research/s21-longrun-1219
+written: 2026-12-19T08:40:23Z by heartbeat (pid 1057)
+HEAD: 1eea4b0 on research/s21-longrun-1219
 
 ```
 WS4 in progress (started 2026-12-19T08:10:19Z).
@@ -19,8 +19,8 @@ PIDs to stop at end: vite main 702, vite mark 1717, vite base wrapper 32094 (+ch
 
 ## files under longrun-1219 (count, bytes)
 ```
-218
-3208222
+241
+3336411
 ```
 ## store disk
 ```

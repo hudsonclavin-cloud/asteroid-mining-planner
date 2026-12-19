@@ -1,0 +1,63 @@
+// WS5 throwaway harness: production porkchop client + worker (src/v2/porkchop at e574724), driven the way
+// the dedicated porkchop page drives them (computeDualFamilyGrids: M=0 then M=1, one in flight).
+import { ingestSlice2Fixture, type HorizonsFixture } from '../src/v2/boundary/horizons.js';
+import { loadSlice9NeaCatalogFixture } from '../src/v2/boundary/slice9-nea-catalog.js';
+import { resolveSlice9CatalogBody } from '../src/v2/boundary/resolve-catalog-body.js';
+import { createPorkchopClient } from '../src/v2/porkchop/porkchop-client.js';
+import { computeDualFamilyGrids } from '../src/v2/porkchop/dual-m-compute.js';
+import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../src/v2/core/units.js';
+
+// Copied from src/v2/app/porkchop/main.ts (module-private there).
+function utcMidnightToJdTdb(utcDate: string): number {
+  const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
+  if (!Number.isFinite(utcMillis)) throw new Error(`Invalid UTC date '${utcDate}'`);
+  const utcSecondsSinceUnix = utcMillis / 1000;
+  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - 946_728_000 + 69.184;
+  return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
+}
+
+interface RunConfig { label: string; startUtc: string; endUtc: string; nDep: number; nTof: number; tofMinDays: number; tofMaxDays: number; bodyId: string }
+const state: Record<string, unknown> = { ready: false, error: null };
+(window as any).ws5 = state;
+const log = (s: string) => { (document.getElementById('log') as HTMLElement).textContent = s; };
+
+async function main() {
+  const fixtureUrl = new URLSearchParams(location.search).get('fixture') ?? './horizons-hybrid.json';
+  const t0 = performance.now();
+  const fixture = (await (await fetch(fixtureUrl)).json()) as HorizonsFixture;
+  const earth = ingestSlice2Fixture(fixture).earth.map((s) => s.state);
+  const catalog = await loadSlice9NeaCatalogFixture();
+  const client = await createPorkchopClient(earth);
+  state.loadMs = performance.now() - t0;
+  state.earthSamples = earth.length;
+  state.earthFirstTdb = earth[0].tdbSeconds;
+  state.earthLastTdb = earth[earth.length - 1].tdbSeconds;
+  state.hardwareConcurrency = navigator.hardwareConcurrency;
+  state.userAgent = navigator.userAgent;
+  state.run = async (cfg: RunConfig) => {
+    const body = resolveSlice9CatalogBody(catalog, cfg.bodyId);
+    if (!body) throw new Error(`no body ${cfg.bodyId}`);
+    const gridParams = { depStartJD: utcMidnightToJdTdb(cfg.startUtc), depEndJD: utcMidnightToJdTdb(cfg.endUtc), tofMinDays: cfg.tofMinDays, tofMaxDays: cfg.tofMaxDays, nDep: cfg.nDep, nTof: cfg.nTof };
+    const w0 = performance.now();
+    const grids = await computeDualFamilyGrids(client, { bodyId: body.bodyId, bodyElements: body.elements, gridParams });
+    const wallMs = performance.now() - w0;
+    const okCount = (cells: readonly { status: string }[]) => cells.filter((c) => c.status === 'ok').length;
+    return { label: cfg.label, wallMs, m0ComputeMs: grids.m0.compute_ms, m1ComputeMs: grids.m1.compute_ms,
+      cells: grids.m0.cells.length, m0Ok: okCount(grids.m0.cells), m1Ok: okCount(grids.m1.cells),
+      depStepDays: (gridParams.depEndJD - gridParams.depStartJD) / (cfg.nDep - 1) };
+  };
+  // R-4 probe: a second request while one is in flight, as a date change during a compute would make.
+  state.overlap = async (a: RunConfig, b: RunConfig, delayMs: number) => {
+    const mk = (cfg: RunConfig) => {
+      const body = resolveSlice9CatalogBody(catalog, cfg.bodyId)!;
+      return { bodyId: body.bodyId, bodyElements: body.elements, gridParams: { depStartJD: utcMidnightToJdTdb(cfg.startUtc), depEndJD: utcMidnightToJdTdb(cfg.endUtc), tofMinDays: cfg.tofMinDays, tofMaxDays: cfg.tofMaxDays, nDep: cfg.nDep, nTof: cfg.nTof } };
+    };
+    const first = computeDualFamilyGrids(client, mk(a)).then(() => 'resolved', (e) => `rejected: ${e.message}`);
+    await new Promise((r) => setTimeout(r, delayMs));
+    const second = await computeDualFamilyGrids(client, mk(b)).then(() => 'resolved', (e) => `rejected: ${e.message}`);
+    return { first: await first, second };
+  };
+  state.ready = true;
+  log(`ready: ${earth.length} Earth samples`);
+}
+main().catch((e) => { state.error = String(e?.stack ?? e); log(String(e)); });
