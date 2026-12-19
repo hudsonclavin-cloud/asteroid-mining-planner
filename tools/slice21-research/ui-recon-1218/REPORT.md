@@ -280,7 +280,7 @@ Source: the throwaway copy at its default view on load (clock LIVE, positions ep
 
 - The two distributions agree to the fourth significant figure (**measured**). The small differences are the one body the kernel refuses, which the scene still draws.
 - Body by body: for 41,905 bodies the drawn position differs from the kernel's by a median of 2.3e-8 and at most 5.8e-8 of the heliocentric distance. That is Float32 rounding (one part in 1.7e7), 170 times inside the dispatch's limit of 1 part in 1e5 (**measured**).
-- **One body cannot be compared: 2015 D1.** Its elements are hyperbolic (a = -8.39 AU, e = 1.0035), the propagator refuses it, and the page draws its catalog anchor position instead, 36.46 AU from the Sun, on every date (`src/v2/app/solar-system/asteroid-propagation-worker.ts:30-41`, `runtime.ts:727-746`). It is the only red (propagator-failed) point.
+- **One body cannot be compared: 2015 D1.** Its elements are hyperbolic (a = -8.39 AU, e = 1.0035), the propagator refuses it, and the page draws its catalog anchor position instead, 36.46 AU from the Sun, on every date (`src/v2/app/solar-system/asteroid-propagation-worker.ts:30-41`, `runtime.ts:727-746`). The catalog has exactly one red (propagator-failed) point, which is likely this body; I did not match them by identifier.
 - No body is at the origin (the closest is at 0.158 AU), and no position is non-finite.
 
 ### 3. The 20 farthest drawn bodies
@@ -323,7 +323,7 @@ Nineteen are real, long-period orbits near their aphelia, and they are comets or
 | Bodies inside 1.5 AU today | 41.1 % |
 | Inside 2.5 AU / 5 AU / 10 AU | 72.3 % / 99.45 % / 99.88 % |
 
-So the reading "spread out" is correct, for two real reasons (**measured**): near-Earth asteroids are defined by where their perihelia are, not by where they are today, and the median body is at 1.71 AU with a quarter beyond 2.63 AU; and the default frame gives the inner region a tenth of the screen. A third thing adds to the impression (**likely**): every dot has a floor of 2.5 px (75 % of the dots are at that floor in the default view), so the sparse outer region is drawn with the same weight per body as the dense inner one.
+So the reading "spread out" is correct, for two real reasons (**measured**): near-Earth asteroids are defined by where their perihelia are, not by where they are today, and the median body is at 1.71 AU with a quarter beyond 2.63 AU; and the default frame gives the inner region a tenth of the screen. A third thing adds to the impression (**likely**): every dot has a floor of 2.5 px (at least 75 % of the dots are at that floor in the default view), so the sparse outer region is drawn with the same weight per body as the dense inner one.
 
 **My view, labelled as a view:** nothing here needs correcting for truth. If the default should read as "near-Earth", that is a framing choice (a closer default camera, or a distance cue), and the catalog title should say that it includes comets.
 
@@ -348,8 +348,8 @@ Sizes at the four Part A zooms (**measured** for the selected body from the scen
 | Default focus (5.2 km / 520 km) | 71.6 px | 114.5 px | none on screen (V2) |
 | 0.001 AU | 0.0025 px | 0.40 px | none or a few, all at the 12 px cap |
 | 0.01 AU | 0.00025 px | 0.040 px | at the 12 px cap |
-| 0.1 AU | 0.000025 px | 0.0040 px | at the 12 px cap |
-| Default overview (8 AU, nothing selected) | not applicable | not applicable | 2.5 to 5.5 px; 75 % at the 2.5 px floor |
+| 0.1 AU | 0.000025 px | 0.0040 px | 10 to 12 px |
+| Default overview (8 AU, nothing selected) | not applicable | not applicable | 2.5 to 5.5 px; at least 75 % at the 2.5 px floor |
 
 - **Smallest on screen:** an unselected body never goes below 2.5 px; a selected body has no floor and goes to millionths of a px.
 - **Largest on screen:** an unselected body never exceeds 12 px. A selected body at the closest allowed camera distance (its radius plus 1 km, `runtime.ts:830`) is 316 px for Bennu and about 1,760 px for Ganymed, which is wider than the 900 px view.
@@ -388,13 +388,13 @@ Sizes at the four Part A zooms (**measured** for the selected body from the scen
 | 1 | While the HUD says LIVE, the asteroid cloud does not move. See "Anything surprising" | measured (throwaway copy) | `part-a-h3-live.json`; no screenshot can show a frozen frame |
 | 2 | A selected body has no visible mark at the zooms where its orbit is visible; the label pill sits to the right of the true position | measured / likely | `shots/A1-eros-day13.75-0.01au.png` |
 | 3 | The selected orbit line does not pass through the body | measured | `shots/A2-phaethon-day137.5-0.01au.png`, `shots/A3-bennu-day150-0.001au.png` |
-| 4 | Zooming in on a selected body silently removes the whole catalog (V2); nothing says "41,862 bodies not shown" | measured | `shots/controls/sweep-1.0e+8.png`, table in Part A |
-| 5 | During a time scrub the asteroids trail the planets and the date. Holding the arrow key at one step per frame left them 4.3 to 9.2 days of simulated time behind; 240 steps took 0.9 s to settle, 600 steps sent together took 14 to 21 s, 1,800 took 53 to 66 s | measured (throwaway copy) | `part-a-controls.json`, `part-a-summary.json` |
+| 4 | Zooming in on a selected body silently removes the whole catalog (V2); nothing says the other bodies are clipped | measured | `shots/controls/sweep-1.0e+8.png`, table in Part A |
+| 5 | During a time scrub the asteroids trail the planets and the date. With one arrow-key step per frame for 240 frames (5 simulated days) the cloud did not move at all: the lag grew by exactly the scrubbed amount, from 4.3 to 9.2 days, and settled 0.9 s after the key stopped. 60 steps sent together took 1.4 to 2.7 s to settle, 600 took 14 to 21 s, and 1,800 took about 65 s in a trial run whose file was not kept | measured (throwaway copy) | `part-a-controls.json`, `part-a-summary.json` |
 | 6 | The two faint grey ellipses in the default view are the orbits of Eros and Ganymed. They are unlabelled, and they sit where a stranger expects the orbits of Earth and Mars | measured (what they are) / likely (how they read) | `shots/00-default-local.png` |
 | 7 | The list is titled "NEA Catalog (41,906)" and its class buttons offer Aten, Apollo, Amor and Atira, but it holds 208 comet-class bodies, among them 1P/Halley, and one hyperbolic object frozen 36 AU out | measured | Part C; `shots/00-default-local.png` |
 | 8 | For about 0.66 s after a click the target is beyond the far plane (V4) | measured | `part-a-controls.json`, `focusTransition` |
 | 9 | The sidebar covers the left 385 px of the canvas (27 %), and the scene is centred on the whole canvas, so a focused body sits left of the middle of what is visible | measured (geometry) | `shots/00-default-local.png` |
-| 10 | One request returns 404 on every load. I did not identify it | measured (that it happens) | `phase0-local.json`, `consoleErrors` |
+| 10 | The first load logged one console error, a request answered 404. A later load with a response listener saw no failed request, so I could not identify it | measured (once) | `phase0-local.json`, `consoleErrors` |
 
 V1, V2 and V4 are covered in Part A. V3 and V5 to V8 were not examined.
 
@@ -416,3 +416,17 @@ V1, V2 and V4 are covered in Part A. V3 and V5 to V8 were not examined.
 5. **Dimming to 10 % equals hiding** under additive blending at 0.4 opacity.
 6. **Every asteroid radius in the scene is derived or assumed; none is a measurement** (Part D).
 7. **The live site and the local build gave identical pixel measurements to 15 digits,** which says the deployed bundle draws what `7555268` draws.
+
+## Scope file and housekeeping
+
+`.dispatch-scope` is tracked, so it was rewritten for each commit, not staged, and restored with `git checkout -- .dispatch-scope` afterwards. Its contents at each commit (the letter changed per part):
+
+```
+# S21_UI_RECON_2026-12-18: read-only UI recon, part A
+tools/slice21-research/ui-recon-1218/*
+```
+
+- Six commits on `s21-ui-recon`: one per part A to E, then one of text corrections and this section. All pre-commit hooks ran; `--no-verify` was not used.
+- No tracked file outside `tools/slice21-research/ui-recon-1218/` is changed. Nothing was pushed, merged or deployed.
+- Not committed, by design: the throwaway copy (`%TEMP%\aster-ui-recon-throwaway`), Playwright (`%TEMP%\aster-ui-recon-pw`), and the 10 MB full catalog dump (`%TEMP%\aster-ui-recon-dump.json`), which `harness/catalog-dump.cjs` regenerates.
+- Parts C, D and E were written before a set of small text corrections was applied; the corrections are in the sixth commit, so read the report at the branch tip.
