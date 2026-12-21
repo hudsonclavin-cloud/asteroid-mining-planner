@@ -6,7 +6,7 @@ This fixture extends the existing Slice 2 inner-solar-system Horizons truth patt
 
 - Bodies: Sun, Mercury, Venus, Earth, Moon, Mars
 - Window: 2026-01-01 to 2040-12-31 (inclusive; 5,479 daily records per body)
-- Storage location: `tests/fixtures/v2/horizons-inner-solar-system-2026-2040.json`
+- Storage location: `src/v2/data/horizons-inner-solar-system-2026-2040.json`
 - Format: same JSON envelope as `tests/fixtures/v2/horizons-inner-system-90d.json`
 
 ## Horizons API parameters

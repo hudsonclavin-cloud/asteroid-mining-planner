@@ -38,7 +38,7 @@ on Aster v2's MIT-licensed source code.
 - URL: https://ssd.jpl.nasa.gov/horizons/
 - Component used: Tabulated state vectors (position, velocity) for Sun, Mercury,
   Venus, Earth, Moon, Mars across 2026-2040 at daily cadence
-- Distribution: tests/fixtures/v2/horizons-inner-solar-system-2026-2040.json
+- Distribution: src/v2/data/horizons-inner-solar-system-2026-2040.json
 - Generator: tools/slice10-research/extend-horizons-fixture.mjs
 
 ## Historical reference: PyKEP vendor attempt (abandoned)
