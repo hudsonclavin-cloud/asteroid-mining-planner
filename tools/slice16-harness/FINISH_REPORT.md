@@ -80,7 +80,7 @@ By research question, over graded runs only: RQ1 26.2% (84) · RQ2 22.2% (72) ·
 | Control | 156 | **156** | **0** | $1.69 |
 | | | | | **$14.73 of $19** |
 
-**468/468 valid structured answer blocks.** One prefix fingerprint across every row. Every cell carries exactly 6 repetitions; forms balanced 104/104/104. **21 cap-suppressed tool calls** — runs hitting the 5-call cap where the A12 fix issued clean not-executed results instead of orphaning `tool_call_id`s, the exact defect that produced a provider 400 in attempt 1.
+**468/468 valid structured answer blocks.** One prefix fingerprint per arm (primary 71ec9e6e…, control c663abcd…), constant across every row of its arm. Every cell carries exactly 6 repetitions; forms balanced 104/104/104. **21 cap-suppressed tool calls** — runs hitting the 5-call cap where the A12 fix issued clean not-executed results instead of orphaning `tool_call_id`s, the exact defect that produced a provider 400 in attempt 1.
 
 ### Scope, and how it narrowed
 
