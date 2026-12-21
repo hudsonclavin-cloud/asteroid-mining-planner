@@ -1,6 +1,7 @@
 # Slice 10 Founding Document — Lambert Solver + Earth-Departure Screening
 
 **Status:** SKELETON. DECs locked where research supports the choice; OQs open pending measurement or pre-research diagnostic.
+> *Annotation (2026-12-21, additive; S21 carried, WS2-R8 / A4-F19, ledger C-10):* the status above is the state at opening. This slice is recorded complete below: Phase D (verification) COMPLETE 2026-06-02 and Phase E (cutover + deploy) COMPLETE 2026-06-02.
 **Date opened:** 2026-05-22
 **Inherits invariants from:** Slice 8 (INV-001 through INV-013), Slice 9 (INV-014 three-gate)
 **Research library:** src/v2/research/slice-10-lambert/, slice-11-porkchop/, slice-12-deltav-propulsion/, slice-13-spacecraft-sizing/
@@ -33,6 +34,7 @@ This is the first slice that turns the catalog from "things to look at" into "th
 - Spacecraft sizing and propulsion mass-ratio (Slice 13)
 - Composition-weighted scoring (Slice 14)
 - Economic feasibility ranking (Slice 17)
+  - *Annotation (2026-12-21, additive; S21 carried, WS2-R8 / A4-F19, ledger C-09):* superseded. Slice 17 is Target Compare (`SLICE_17_FOUNDING.md`, M10 = A, 2026-08-04, which supersedes any prior use of "Slice 17" for economic ranking); economic ranking is unscheduled there.
 
 ## 3. Inherited Invariants
 
