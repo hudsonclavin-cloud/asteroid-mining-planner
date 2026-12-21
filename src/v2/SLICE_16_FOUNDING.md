@@ -1518,6 +1518,8 @@ By research question, over graded runs only: RQ1 26.2% (84 runs) · RQ2 22.2% (7
 
 312 primary + 156 control runs, **zero provider errors**. One prefix fingerprint across every row. **468/468 valid structured answer blocks.** 21 cap-suppressed tool calls — runs reaching the 5-call cap where the A12/§24.3 fix issued clean not-executed results, the defect that produced a provider 400 in attempt 1. Every cell carries exactly its 6 repetitions; prompt forms balanced 104/104/104.
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R16 / D2-F07).** One prefix fingerprint per arm, not across every row: `ledger-full-a12.jsonl` (312 rows) is all `71ec9e6e426337f8`, and `ledger-control-a12.jsonl` (156 rows) is all `c663abcd8c5a2cd8`. The arms differ in prompt by design. `tools/slice16-harness/FINISH_REPORT.md` was corrected in place in S21 carried commit `18381dd`. The sentence above is left as written.
+
 ## §30.9 — Evidence
 
 | Ledger | sha256 (24) | Rows |
