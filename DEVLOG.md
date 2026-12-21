@@ -1,5 +1,7 @@
 # Aster Physics Approximations — DEVLOG
 
+> **Historical banner (2026-12-21, additive; S21 carried, WS2-R8 / A4-F19, ledger C-01 and C-17).** Parts of this log describe the v1 viewer. Its statements about the time scrubber, pause and `simSpeed === 0` (near lines 75 and 537) and about a first-3,000-body `InstancedMesh` cap (near line 97) do not describe the V2 viewer. Nothing below is edited; see `tools/context-audit-2026-08-07/CONTRADICTIONS.md`.
+
 ## Slice 12 — DLA / Launch-Feasibility Overlay Shipped (2026-07-02)
 
 Slice 12 shipped the dedicated porkchop DLA / launch-feasibility overlay: per-cell
