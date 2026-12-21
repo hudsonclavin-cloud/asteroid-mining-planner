@@ -7,9 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const REPO = 'C:/Users/hudso/asteroid-mining-planner';
-const BUILD = 'C:/Users/hudso/Documents/aster-slice18/build-v2x';
-const OUT = 'C:/Users/hudso/Documents/aster-slice18/audit/audit-1-results.json';
+// A4-F10: repo-relative paths (were absolute Windows home paths). BUILD is a tsc build of src/v2 made first:
+//   node node_modules/typescript/bin/tsc --outDir .tmp-tests/audit-1-build --rootDir src/v2 --module NodeNext
+//     --target ES2020 --moduleResolution NodeNext --isolatedModules true src/v2/core/index.ts src/v2/boundary/slice9-nea-catalog.ts
+const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+const BUILD = path.join(REPO, '.tmp-tests', 'audit-1-build');
+const OUT = path.join(REPO, 'tools', 'slice18-research', 'audit-1-results.json');
 
 const imp = async (rel) => import(pathToFileURL(path.join(BUILD, rel)).href);
 const { propagateKeplerianStateVectors, solveKeplerEquation, GM_SUN_M3_S2 } = await imp('core/propagators/keplerian.js');
@@ -123,17 +126,16 @@ const mag = (v) => Math.hypot(v.x, v.y, v.z);
       const M = -Math.PI + (k / 1440) * 2 * Math.PI;
       try {
         const E = solveKeplerEquation(M, e);
-        const resid = Math.abs(E - e * Math.sin(E) - ((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) > Math.PI
-          ? E - e * Math.sin(E) - M
-          : E - e * Math.sin(E) - M);
-        const r = Math.abs(E - e * Math.sin(E) - M);
+        // A4-F10: wrap the residual to (-pi, pi]. E and M may differ by a whole turn, which the raw
+        // |E - e sinE - M| reported as 2*pi at M = -pi (aliasing in the harness, not solver error).
+        const raw = E - e * Math.sin(E) - M;
+        const r = Math.abs(raw - 2 * Math.PI * Math.round(raw / (2 * Math.PI)));
         if (r > worstResid) { worstResid = r; worstAt = { e, M }; }
-        void resid;
       } catch { throwCount += 1; }
     }
   }
   R.checks.keplerSweep = {
-    method: 'residual |E - e sinE - M| after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)',
+    method: 'residual |E - e sinE - M| wrapped to (-pi, pi] after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)',
     worstResidualRad: worstResid, worstAt, throwCount,
     wouldCatch: 'silent partial convergence (tolerance on step, not residual), divergence at high e near M=0',
   };
