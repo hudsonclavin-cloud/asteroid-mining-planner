@@ -1464,6 +1464,8 @@ Mean run-level full-faithfulness, scenario-clustered bootstrap CIs (seeded, repr
 | **Overall** | **23.1%** | **32.5%** | **55.5%** | **75.9%** |
 | *applicable decisions* | *312* | *191* | *503* | *503* |
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R14 / D2-F04).** The counts and rates in this table include the 12 runs of S-30, an exploratory scenario that `grade.mjs` excludes only from the primary binary rate. Without S-30 the applicable-decision counts are 309 (VF), 179 (RFR), 488 (PTA) and 488 (AUP). Recounted 2026-12-21 from `tools/slice16-harness/runs/ledger-full-a12-grades.json`; with S-30 the counts are exactly the table's. The rates are not recomputed. The table is left as written.
+
 **Value fidelity is the weakest dimension** — under a quarter of applicable decisions carried the envelope's numbers correctly. Provenance transmission fails about half the time. Assumption/uncertainty preservation is the strongest, and is the one dimension where the frontier model is clearly ahead.
 
 ## §30.3 — The one evaluable contrast
@@ -1495,6 +1497,8 @@ Graded per DD-4 — VF-only against pinned ground truth, RFR/PTA/AUP **N/A never
 - **19 of 26 scenarios are fully graded; 5 partial; 2 empty.**
 
 By research question, over graded runs only: RQ1 26.2% (84 runs) · RQ2 22.2% (72) · RQ3 30.2% (43) · RQ4 49.2% (59). **RQ3's figure rests on 43 runs and should not be compared with the others.**
+
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R14 / D2-F04).** These run counts also include S-30's 12 runs, all of which are RQ4. Without S-30, RQ4 has 47 graded runs, not 59; RQ1 (84), RQ2 (72) and RQ3 (43) are unchanged. The rates are not recomputed. The sentence is left as written.
 
 ## §30.7 — S-30 follow-through (DD-2, two bins, ledger-only)
 
