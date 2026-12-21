@@ -9,6 +9,15 @@ const MAX_ITER = 50;
 const EPSILON = 1e-12;
 // Dispatch 37.5 measured hyp2f1b relative error <= 1e-9 through x^2 = 0.95.
 // We fail closed above x^2 = 0.90 to leave margin below the unmeasured 0.95->0.99 region.
+// CORRECTION (S21 carried, WS2-R11 / B1-F03 and B1-F04, 2026-12-21): the two lines above do not explain this cap.
+//  - hyp2f1b is reached only from tof_equation when M === 0 (tof.ts, the near-parabolic branch). This cap is applied
+//    in solveOneBranch, which runs only for M >= 1, where tof_equation takes its psi branch and never calls hyp2f1b.
+//    The M = 0 path of lambertMultiRev uses householder() with no cap. So hyp2f1b's error says nothing about this cap.
+//  - The "Dispatch 37.5" figure had no committed artifact. It is now measured in
+//    tools/slice21-research/carried/README.md: worst relative error 5.7e-15 through x^2 = 0.95 and 2.4e-14 over
+//    S1 in [-0.2, 0.9]. hyp2f1b's argument is S1 = (1 - lambda - x*eta)/2, not x^2.
+//  - The value 0.90 is unchanged. Its reason is NOT measured here. [Likely] it keeps the Householder iteration away
+//    from x^2 -> 1 for M >= 1; treat that as unmeasured before raising the cap.
 const MULTI_REV_X_SQUARED_LIMIT = 0.90;
 
 type BranchName = 'left' | 'right';
