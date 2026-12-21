@@ -178,6 +178,8 @@ artifact. Born from the Slice 9 A.3 cutover sample -- described as "the
 committed 162-body set" (`SLICE_9_FOUNDING.md:202`, `:350-353`), silently
 excluded by `.gitignore:17`, never committed, unrecoverable.
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R10 / C1-F10).** `.gitignore:17` above is a comment line. The excluding rule is the `tools/slice9-research/data/*` glob in `.gitignore`; cite it by that text, not by a line number. The original citation is left as written.
+
 ---
 
 ## §6. Invariant index
