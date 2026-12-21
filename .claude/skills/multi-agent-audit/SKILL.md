@@ -52,7 +52,9 @@ independence is the point).
 ### Lens 3 — Architect (paste-ready)
 
 > Review the API surface and containment. Does the new code touch audited
-> prior code (it must not — INV-019)? Is the frame/unit decision centralized
+> prior code? If so, name it and re-audit what it touched. (INV-019 is narrower:
+> M=1 porkchop solutions use the audited Slice 10 Lambert layer, and new
+> multi-rev code lives in src/v2/core/lambert/ with its own audit.) Is the frame/unit decision centralized
 > in one function with the measurement that justifies it cited in a comment,
 > or scattered across call sites? Are types enforcing the contract or is
 > anything passing through `any`? Do both consumers (worker/renderer,
