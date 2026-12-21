@@ -47,11 +47,20 @@ Pre-research captured for a future DLA / launch-feasibility porkchop overlay, de
 - **Cost:** this is cheap per-cell algebra on the worker's EXISTING vInfDep output — same category as the Phase D ΔV stack (no new Lambert solves). Zero added Lambert cost.
 - **Origin shift (Sun→Earth) does NOT affect v∞ as a free vector** — only the obliquity rotation matters.
 
+  > **ERRATUM (Slice 21 draft, audit B2-F02/B5-F01):** No rotation is applied. The frame premise above is
+  > wrong: vInfDep is already in heliocentric ICRF (equatorial) axes, measured in OQ-12-1, so
+  > DLA = arcsin(vInfDepZ / |vInfDep|) directly (SLICE_12_FOUNDING.md:45 and DEC-12-2 at :80).
+  > Applying Rx(ε) here would inject up to ~23° of silent error. Do not cite the rotation above.
+
 ---
 
 ## 4. Feasibility check (per cell, per site)
 
 - S = cos(DLA) / cos(φ). If |S| ≤ 1, a direct launch azimuth exists: A = arcsin(S). If |S| > 1 (equivalently |DLA| < |φ|), no direct solution — dogleg required.
+
+  > **ERRATUM (Slice 21 draft, audit B2-F02/B5-F02):** This check carries the same inversion as section 1's
+  > erratum: low |DLA| is the reachable side, not the infeasible one. The shipped feasibility model is the
+  > sourced band model of SLICE_12_FOUNDING.md OQ-12-2 + AMD-12-1. Do not cite this line.
 
 ---
 
@@ -73,6 +82,9 @@ Pre-research captured for a future DLA / launch-feasibility porkchop overlay, de
 ## 7. Open questions to resolve in the Slice 12 founding doc (NOT now)
 
 - Where exactly does the obliquity rotation live (worker, or post-process like the ΔV stack)?
+
+  > **ERRATUM (Slice 21 draft, audit B5-F01):** Answered by measurement: nowhere. No rotation is needed
+  > (OQ-12-1, DEC-12-2; see the section 3 erratum).
 - Does DLA go in the modal, the dedicated route, or both? (cf. DEC-6 scoping for the ΔV stack)
 - Static obliquity constant vs per-epoch — is J2000 mean obliquity sufficient, or does the departure-date variation matter at overlay resolution? (Likely static is fine; confirm.)
 
