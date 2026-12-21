@@ -35,7 +35,10 @@ test('A4-F10: committed worstResidualRad is the wrapped residual recomputed from
 test('A4-F10: MATH_LAYER_AUDIT.md cites the artifact value (2 significant figures)', () => {
   const md = fs.readFileSync(path.join(repoRoot, 'tools/slice18-research/MATH_LAYER_AUDIT.md'), 'utf8');
   const want = art().worstResidualRad.toPrecision(2).replace(/e-0*/, 'e-');
-  for (const ln of [54, 70]) assert.ok(md.split('\n')[ln - 1].includes(`**${want} rad**`), `line ${ln} does not cite **${want} rad**`);
+  // Rows are found by their text, not by line number: the audit file gains erratum lines above them (B2-F08).
+  const rows = md.split('\n').filter((l) => /^\| L9 \|/.test(l) || /^\| 2\.7 Kepler residual/.test(l));
+  assert.equal(rows.length, 2, 'expected the L9 row and the 2.7 Kepler residual row');
+  for (const row of rows) assert.ok(row.includes(`**${want} rad**`), `row does not cite **${want} rad**: ${row.slice(0, 60)}`);
 });
 test('A4-F10: the audit script names no machine-local paths and wraps its residual', () => {
   const src = fs.readFileSync(path.join(repoRoot, 'tools/slice18-research/audit-1-core.mjs'), 'utf8');
