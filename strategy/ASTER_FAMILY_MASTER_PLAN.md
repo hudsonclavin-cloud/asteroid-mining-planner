@@ -71,6 +71,7 @@ Every lens declares its market class and whether a buyer exists **today**:
 ## §6. Build order — waves, all gated
 
 - **Wave 0 (now → Sep 2026, unchanged from the portfolio projection):** Slice 14 close → Slice 15 aster-mcp → Slice 16 honesty study. The substrate and the credibility spine. **Nothing in this master plan reorders Wave 0.**
+  - *Annotation (2026-12-21, additive; S21 carried, WS2-R8 / A4-F19, ledger C-12):* "now" and "unchanged" describe the plan when written. Read the maturity of each slice from `STATUS.md`, not from this wave list; for example `STATUS.md` records Slice 16 as "closed, with data".
 - **Wave 1 (post-envelope, ≥80% reuse each, pick by audience signal):** Prospect productization (naming + provenance skin on the existing site), Dossier v0 (envelope→packet export), Ledger v0 (Slice-13 extension). Each is a normal slice with the full lifecycle. Realistic: 1–2 of the three by end of 2026.
 - **Wave 2 (new-domain, entry gate = a named user, data partner, or application deadline that wants it):** Survey (cheaper, on-brand) vs Traffic (real buyers, expensive import) — chosen by which gate fires first. Risk only behind an actual insurer conversation.
 - **Wave 3 (2027, thesis-driven):** Depot, Momentum — each its own pre-research campaign.
