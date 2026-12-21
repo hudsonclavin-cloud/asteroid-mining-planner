@@ -476,6 +476,8 @@ Aggregate counts unchanged. The cache contract is now stable for Slice 11+ consu
 - Phase C.3 per-body badges, departure-energy tag, and fidelity tag per INV-016: PENDING.
 - Phase C.4 honesty-layer UI surfacing per OQ-1 resolution: PENDING.
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R3 / B4-F04).** Superseded: the three "PENDING" lines above were not updated when Phase C.2, C.3 and C.4 shipped. The Phase D record below lists them as verified in the browser (C.2 `eeebf40`, C.3 `e350034`, C.4 `d0fdec9`). F9 in the findings table ("Phase C status text drift", Refreshed) refreshed that table's text, not these three lines. The original lines are left as written.
+
 **Phase D (verification): COMPLETE 2026-06-02.**
 
 - Math layer audit cycle complete (OQ-8, multi-agent audit Dispatch 21, 9 deduplicated findings resolved).
