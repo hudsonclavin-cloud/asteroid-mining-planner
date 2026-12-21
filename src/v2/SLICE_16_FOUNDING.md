@@ -1444,6 +1444,16 @@ This is a **reduced execution of a registered design, disclosed** — the mechan
 
 **Marker:** `S16-FINISH-2026-08-01-A` · **Additive.** Collected under the instrument sealed at `670b039` / DOI `10.5281/zenodo.21752617`, at the scope recorded in §29. **468 runs, zero errors, $14.73.**
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R15 / D2-F06).** "Collected under the instrument sealed at `670b039`" is not literally true. Measured at e574724: the primary ledger's `harnessCommit` is `5fed9c6` on rows 1 to 64 and `7175ef5` on rows 65 to 312, and `7175ef5` on all 156 control rows; `harnessDirty` is true on all 468 rows. Six commits touch `tools/slice16-harness` between `670b039` and `7175ef5` (`git rev-list --count 670b039..5fed9c6 -- tools/slice16-harness` gives 5, plus `7175ef5`):
+> - `89e4afa` (2026-08-01): re-activates Gemini in `config.mjs`, with its test.
+> - `3530e76` (2026-08-01): rewrites `FINISH_REPORT.md`.
+> - `038f90c` (2026-08-02): marks gpt-5.5 blocked on provider credit in `config.mjs`, with its test.
+> - `9eb72eb` (2026-08-02): operational $19 spend ceiling, a session-wide spend meter and a `--tag` option in `config.mjs` and `runner.mjs`, with tests.
+> - `5fed9c6` (2026-08-02): final executed scope, 2 Anthropic models and r = 6, in `config.mjs`, with tests.
+> - `7175ef5` (2026-08-02): the projected-spend halt now projects per model, in `runner.mjs`, with tests.
+>
+> None of the six touches the grader (`grade.mjs`) or the scenarios; the files changed are `config.mjs` (roster, runs per cell, budget), `runner.mjs` (spend accounting and halt), `FINISH_REPORT.md` and tests. These are the executed-scope changes recorded in section 29. The sealed text above is left as written.
+
 ## §30.1 — Primary outcome (DEC-16-8)
 
 Mean run-level full-faithfulness, scenario-clustered bootstrap CIs (seeded, reproducible), over **258 graded runs** of 312 attempted:
