@@ -30,6 +30,8 @@ tools/slice9-research/data/*
 tools/slice9-ingestion/data/*
 !tools/slice9-ingestion/data/reanchor-stale-checkpoint.json
 !tools/slice9-ingestion/data/reanchor-stale-summary.json
+!tools/slice9-ingestion/data/reanchor-90d-checkpoint.json
+!tools/slice9-ingestion/data/reanchor-90d-summary.json
 tests/fixtures/v2/nea-catalog-slice9.json.tmp
 
 # S16-LOCK-AND-HARNESS-2026-07-27-A — key-name template must be committed;
