@@ -1388,6 +1388,8 @@ These are limitations of the shipped Slice 1 through Slice 8.5 deliverables, rec
 
 - **No mission planning or trajectory rendering:** Slice 2 is rendering and validation only. The `src/v2/mission/` folder remains scaffolded but unimplemented. Mission planning slice timing is not yet scoped.
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R8 / A4-F19; ledger `tools/context-audit-2026-08-07/CONTRADICTIONS.md` C-06, C-07, C-08).** Three limitations above were true of Slices 1 through 8.5 and are superseded by later slices. They were not marked when those slices shipped. (C-06) The viewer now has body focus: `selectBody` in `src/v2/app/solar-system/runtime.ts`, with keyboard focus bindings and row/canvas asteroid focus recorded in the 2026-08-07 audit's capability lane. (C-07) The catalog list has designation and name search (`src/v2/app/catalog-list/panel.ts`). (C-08) Mission planning exists: `/v2/porkchop/` (`src/v2/app/porkchop/main.ts`) computes the Lambert porkchop grid, and Slices 10 to 13 record themselves complete in their founding documents. The original text stays as the record of Slices 1 to 8.5.
+
 ### Slice 3
 
 - Per-body fixture cadence is introduced; Slice 2 bodies remain at uniform daily cadence and do not need migration. Existing Slice 2 fixtures continue to work unchanged.
