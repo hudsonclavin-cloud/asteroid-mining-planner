@@ -345,6 +345,7 @@ Absolute v_infinity deviation directly measures the operationally meaningful qua
 
 **Actions taken:**
 - Extended fixture at tests/fixtures/v2/horizons-inner-solar-system-2026-2040.json
+  - *Annotation (2026-12-21, additive; S21 carried, WS2-R4 / B4-F10):* that path does not exist. The fixture is `src/v2/data/horizons-inner-solar-system-2026-2040.json` (moved at `197adfd`, "move long Earth fixture to production data path"). The plain-file citations and the generator's output path were corrected in S21 carried commit `7db3588`.
 - Generator script at tools/slice10-research/extend-horizons-fixture.mjs
 - Fixture spec documented at src/v2/boundary/[slice10-fixture-spec.md or updated slice2-fixture-spec.md]
 - Existing narrow-window fixture preserved in place; code migration to the new fixture is a follow-on dispatch.
