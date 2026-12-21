@@ -443,6 +443,8 @@ Both cases were treated honestly in the engineering record rather than retrofitt
 - Verification report: /tmp/finding-1-verification.md (transient; reproducible via Dispatch 22)
 - Resolution commits: see table above
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R5 / B4-F16).** Neither `/tmp` file above was retained, and neither can be rebuilt from this repository: `git ls-files` holds no copy, and `git log --all --diff-filter=A` finds no commit that ever added either path. The resolution commits in the table above are the durable record. The original lines are left as written.
+
 The multi-agent audit pattern is documented for reuse in future slices' close-out.
 
 ## 7. Status
