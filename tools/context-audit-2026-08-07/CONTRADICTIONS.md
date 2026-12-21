@@ -96,3 +96,20 @@ This ledger states both sides and does not choose one silently. Some disagreemen
 ## Reconciliation count
 
 Seventeen contradictions or staleness traps are recorded above (`tools/context-audit-2026-08-07/CONTRADICTIONS.md:11-94`). No contradiction is silently resolved here.
+
+## Status of eight rows, added 2026-12-21 (additive; S21 carried, WS2-R8 / A4-F19)
+
+The rows above are left as written. Where each stale side now carries a pointer:
+
+| Row | Stale side | Pointer added 2026-12-21 |
+|---|---|---|
+| C-01 | `DEVLOG.md` pause/time controls | historical banner at the top of `DEVLOG.md` |
+| C-06 | `V2_FOUNDING_DOCUMENT.md` camera retargeting | annotation after the Slice 2 limitations |
+| C-07 | `V2_FOUNDING_DOCUMENT.md` search deferred | same annotation |
+| C-08 | `V2_FOUNDING_DOCUMENT.md` no mission planning | same annotation |
+| C-09 | `SLICE_10_FOUNDING.md` Slice 17 forward scope | annotation under the forward-scope bullet |
+| C-10 | `SLICE_10_FOUNDING.md` status SKELETON | annotation under the status line |
+| C-12 | `ASTER_FAMILY_MASTER_PLAN.md` Wave 0 "now" | annotation under the Wave 0 line |
+| C-17 | `DEVLOG.md` first-3,000 model | historical banner at the top of `DEVLOG.md` |
+
+Not re-checked here: C-05 (an npm fact; no npm queries were made).
