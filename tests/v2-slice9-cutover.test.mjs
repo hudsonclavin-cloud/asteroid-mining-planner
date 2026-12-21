@@ -29,7 +29,8 @@ const RESIDUAL_ALERT_RATE = 0.05;
 const ENVELOPE_KM = 50_000;
 const RETIRED_REASON =
   'RETIRED 2026-07-12: fixture slice9-cutover-sample.json was never ' +
-  'committed (.gitignore:17), unrecoverable, no generator. Expected ' +
+  'committed (the tools/slice9-research/data/* rule in .gitignore), ' +
+  'unrecoverable, no generator. Expected ' +
   'values 26/58/66/61 were measured from the lost sample; a regenerated ' +
   'sample would reset them while faking continuity. See ' +
   'SLICE_9_FOUNDING.md amendment.';
