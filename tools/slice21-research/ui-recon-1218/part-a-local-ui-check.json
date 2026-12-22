@@ -1,0 +1,63 @@
+{
+  "which": "local",
+  "chrome": "159.0.8154.59",
+  "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scripts": [
+    "/asteroid-mining-planner/@vite/client",
+    "../../src/v2/app/solar-system/main.ts"
+  ],
+  "rows": [
+    {
+      "name": "Bennu, day 0, camera 0.01 AU",
+      "key": "Home",
+      "targetM": 1495978707,
+      "sceneRoutePx": 10.87,
+      "hud": {
+        "focus": "Focus 101955 · camera 1,495,992 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "pixelRoutePx": 10.866254966112535,
+      "lineFound": true,
+      "differsFromLocalScenePx": 0.0037450338874638334
+    },
+    {
+      "name": "Bennu, day 0, camera 0.001 AU",
+      "key": "Home",
+      "targetM": 149597870.7,
+      "sceneRoutePx": 128.01,
+      "hud": {
+        "focus": "Focus 101955 · camera 149,599 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "pixelRoutePx": 127.93528004679379,
+      "lineFound": true,
+      "differsFromLocalScenePx": 0.0747199532061984
+    },
+    {
+      "name": "Bennu, day 150, camera 0.01 AU",
+      "key": "End",
+      "targetM": 1495978707,
+      "sceneRoutePx": 29.97,
+      "hud": {
+        "focus": "Focus 101955 · camera 1,495,992 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "pixelRoutePx": 29.97297748930049,
+      "lineFound": true,
+      "differsFromLocalScenePx": 0.002977489300491243
+    },
+    {
+      "name": "Bennu, day 150, camera 0.001 AU",
+      "key": "End",
+      "targetM": 149597870.7,
+      "sceneRoutePx": 213.05,
+      "hud": {
+        "focus": "Focus 101955 · camera 149,599 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "pixelRoutePx": 213.03856380012544,
+      "lineFound": true,
+      "differsFromLocalScenePx": 0.011436199874566455
+    }
+  ]
+}

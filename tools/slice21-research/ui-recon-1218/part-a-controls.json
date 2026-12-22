@@ -1,0 +1,1029 @@
+{
+  "focusTransition": [
+    {
+      "tMs": 47,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 193752285711.42838,
+      "targetDepthM": 163326900478.81323,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 33,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 62,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 191505072793.46204,
+      "targetDepthM": 161432572844.63156,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 32,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 78,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 189399552157.1409,
+      "targetDepthM": 159657687210.14865,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 34,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 93,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 186663608281.23596,
+      "targetDepthM": 157351375223.30447,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 34,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 108,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 183358274749.26324,
+      "targetDepthM": 154565086216.26654,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 37,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 134,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 179482962706.66095,
+      "targetDepthM": 151298323803.73022,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 39,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 145,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 175095284210.919,
+      "targetDepthM": 147599653082.3504,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 45,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 168,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 170295524615.4387,
+      "targetDepthM": 143553611353.74762,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 33,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 186,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 164973465181.85376,
+      "targetDepthM": 139067287794.82074,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 32,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 203,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 159322658601.2224,
+      "targetDepthM": 134303841049.06563,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 36,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 217,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 153283837890.38425,
+      "targetDepthM": 129213310971.14061,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 53,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 231,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 146929333332.62253,
+      "targetDepthM": 123856669644.87276,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 46,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 251,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 140298575894.6095,
+      "targetDepthM": 118267156096.79698,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 42,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 266,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 133472746575.51031,
+      "targetDepthM": 112513203277.28459,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 38,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 283,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 126451649900.87411,
+      "targetDepthM": 106594646407.71092,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 46,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 296,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 119230378072.56628,
+      "targetDepthM": 100507348373.3615,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 42,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 315,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 111890105003.55086,
+      "targetDepthM": 94319736151.16988,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 27,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 326,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 104514850668.95085,
+      "targetDepthM": 88102635856.19896,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 45,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 340,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 97099703003.67227,
+      "targetDepthM": 81851906776.82593,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 41,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 368,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 89594186924.40901,
+      "targetDepthM": 75525000054.24886,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 48,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 380,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 82216121814.81305,
+      "targetDepthM": 69305530367.08296,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 42,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 391,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 74871137785.31006,
+      "targetDepthM": 63113946957.93181,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 44,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 409,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 67643266087.98791,
+      "targetDepthM": 57021085447.97406,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 36,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 431,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 60613737088.36377,
+      "targetDepthM": 51095420401.81535,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 57,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 443,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 53777609089.6797,
+      "targetDepthM": 45332786129.3008,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 46,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 460,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 47134607678.7309,
+      "targetDepthM": 39732951308.99533,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 44,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 496,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 40765970239.506195,
+      "targetDepthM": 34364396421.84865,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 36,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 511,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 29042523330.773075,
+      "targetDepthM": 24481910757.26264,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 45,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 535,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 23761654102.04521,
+      "targetDepthM": 20030309205.625107,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 33,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 555,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 18879374225.92514,
+      "targetDepthM": 15914705555.788027,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 35,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 566,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 14468140927.745543,
+      "targetDepthM": 12196178899.610647,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 40,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 577,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 10589145770.123102,
+      "targetDepthM": 8926311740.520596,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 38,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 603,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 7234888312.644907,
+      "targetDepthM": 6098781450.417444,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 32,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 619,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 4469734219.551379,
+      "targetDepthM": 3767846197.4918036,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 46,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 643,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 2333114457.5147176,
+      "targetDepthM": 1966745008.278482,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 36,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 660,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 871188411.6335211,
+      "targetDepthM": 734388747.9073522,
+      "targetBeyondFar": true,
+      "pointsWithinNearFar": 37,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 680,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 105576956.09368603,
+      "targetDepthM": 89003112.35855515,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 47,
+      "pointsTotal": 41905,
+      "current": "sun",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 703,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 718,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 732,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 745,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 761,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 774,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 791,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 806,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 829,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 854,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 879,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 902,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 925,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 945,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 969,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 987,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    },
+    {
+      "tMs": 1004,
+      "orbitRadiusM": 5161.224473527632,
+      "farM": 500000000,
+      "targetDistanceFromAnchorM": 0,
+      "targetDepthM": 5161.224473527633,
+      "targetBeyondFar": false,
+      "pointsWithinNearFar": 43,
+      "pointsTotal": 41905,
+      "current": "asteroid-101955",
+      "target": "asteroid-101955"
+    }
+  ],
+  "zoomSweep": [
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 43,
+      "inFrustum": 0,
+      "beyondFar": 8078,
+      "nearerThanNearOrBehind": 33784,
+      "near": 1,
+      "far": 500000000,
+      "orbitRadius": 5161.224473527632,
+      "shot": "sweep-5.2e+3.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 43,
+      "inFrustum": 0,
+      "beyondFar": 8078,
+      "nearerThanNearOrBehind": 33784,
+      "near": 100.00000000000001,
+      "far": 500000000,
+      "orbitRadius": 1000000.0000000001,
+      "shot": "sweep-1.0e+6.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 42,
+      "inFrustum": 0,
+      "beyondFar": 8079,
+      "nearerThanNearOrBehind": 33784,
+      "near": 1000.0000000000005,
+      "far": 500000000,
+      "orbitRadius": 10000000.000000004,
+      "shot": "sweep-1.0e+7.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 82,
+      "inFrustum": 0,
+      "beyondFar": 8050,
+      "nearerThanNearOrBehind": 33773,
+      "near": 10000.000000000007,
+      "far": 1000000000.0000006,
+      "orbitRadius": 100000000.00000006,
+      "shot": "sweep-1.0e+8.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 602,
+      "inFrustum": 0,
+      "beyondFar": 7593,
+      "nearerThanNearOrBehind": 33710,
+      "near": 100000.00000000007,
+      "far": 10000000000.000008,
+      "orbitRadius": 1000000000.0000007,
+      "shot": "sweep-1.0e+9.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 4921,
+      "inFrustum": 81,
+      "beyondFar": 3889,
+      "nearerThanNearOrBehind": 33095,
+      "near": 1000000.000000001,
+      "far": 100000000000.00009,
+      "orbitRadius": 10000000000.00001,
+      "shot": "sweep-1.0e+10.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 12267,
+      "inFrustum": 754,
+      "beyondFar": 63,
+      "nearerThanNearOrBehind": 29575,
+      "near": 5200000.000000006,
+      "far": 520000000000.00055,
+      "orbitRadius": 52000000000.00005,
+      "shot": "sweep-5.2e+10.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 20465,
+      "inFrustum": 3848,
+      "beyondFar": 14,
+      "nearerThanNearOrBehind": 21426,
+      "near": 15000000.000000017,
+      "far": 1500000000000.0015,
+      "orbitRadius": 150000000000.00015,
+      "shot": "sweep-1.5e+11.png"
+    },
+    {
+      "pointsDrawRange": 41905,
+      "inDepth": 39311,
+      "inFrustum": 16622,
+      "beyondFar": 3,
+      "nearerThanNearOrBehind": 2591,
+      "near": 45000000.00000004,
+      "far": 4500000000000.004,
+      "orbitRadius": 450000000000.00037,
+      "shot": "sweep-4.5e+11.png"
+    }
+  ],
+  "knownBad": {
+    "cameraDistanceM": 51612.24473527632,
+    "kmPerCssPx": 0.04750775945304628,
+    "cases": [
+      {
+        "shiftKm": 0,
+        "expectedCssPx": 0,
+        "sceneRouteCssPx": 0,
+        "sceneRouteKm": 0,
+        "pixelRouteCssPx": 0,
+        "pixelRouteDyCssPx": 0,
+        "blobPixels": 133,
+        "routesDifferCssPx": 0
+      },
+      {
+        "shiftKm": 5,
+        "expectedCssPx": 105.24596523946136,
+        "sceneRouteCssPx": 105.24596523946116,
+        "sceneRouteKm": 5,
+        "pixelRouteCssPx": 105.3297680497086,
+        "pixelRouteDyCssPx": 0.024457687007725326,
+        "blobPixels": 134,
+        "routesDifferCssPx": 0.08380281024744818
+      },
+      {
+        "shiftKm": 10,
+        "expectedCssPx": 210.4919304789227,
+        "sceneRouteCssPx": 210.49193047892254,
+        "sceneRouteKm": 10,
+        "pixelRouteCssPx": 210.63293490146373,
+        "pixelRouteDyCssPx": 0.017593876587397972,
+        "blobPixels": 136,
+        "routesDifferCssPx": 0.1410044225411866
+      },
+      {
+        "shiftKm": -10,
+        "expectedCssPx": -210.4919304789227,
+        "sceneRouteCssPx": -210.49193047892254,
+        "sceneRouteKm": -10,
+        "pixelRouteCssPx": -210.61745729222605,
+        "pixelRouteDyCssPx": -0.012328661086598913,
+        "blobPixels": 134,
+        "routesDifferCssPx": 0.1255268133035088
+      }
+    ]
+  },
+  "h4": {
+    "cameraDistanceM": 149597870.7,
+    "samples": [
+      {
+        "k": 0,
+        "idealCssPx": 125.09297031722302,
+        "f32CssPx": 125.06602537639479,
+        "pixelCssPx": 125.20258299701834,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 1,
+        "idealCssPx": 126.18142820710506,
+        "f32CssPx": 126.16205552199143,
+        "pixelCssPx": 126.29385417137911,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 2,
+        "idealCssPx": 131.3504915687848,
+        "f32CssPx": 131.2300259221995,
+        "pixelCssPx": 131.31432312608317,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 3,
+        "idealCssPx": 128.38785748822738,
+        "f32CssPx": 128.42075979041948,
+        "pixelCssPx": 128.3504758639176,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 4,
+        "idealCssPx": 129.42091389600833,
+        "f32CssPx": 129.55945626579268,
+        "pixelCssPx": 129.48964688682335,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 5,
+        "idealCssPx": 134.2611578307866,
+        "f32CssPx": 134.23491941518486,
+        "pixelCssPx": 134.3252094933306,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 6,
+        "idealCssPx": 130.5311254652913,
+        "f32CssPx": 130.56602751182285,
+        "pixelCssPx": 130.58090722416387,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 7,
+        "idealCssPx": 131.0232289176516,
+        "f32CssPx": 131.1315828854497,
+        "pixelCssPx": 131.06012564059944,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 8,
+        "idealCssPx": 136.02527787296728,
+        "f32CssPx": 136.05072478558338,
+        "pixelCssPx": 136.0491262586109,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 9,
+        "idealCssPx": 131.6083165099853,
+        "f32CssPx": 131.62197191874452,
+        "pixelCssPx": 131.63442937980267,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 10,
+        "idealCssPx": 131.62095563107349,
+        "f32CssPx": 131.6251336721128,
+        "pixelCssPx": 131.5,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 11,
+        "idealCssPx": 136.58834664241178,
+        "f32CssPx": 136.59394202281317,
+        "pixelCssPx": 136.60768348366906,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 12,
+        "idealCssPx": 131.27730317363154,
+        "f32CssPx": 131.30876292746814,
+        "pixelCssPx": 131.31758761753758,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 13,
+        "idealCssPx": 130.71205742664338,
+        "f32CssPx": 130.68370472312634,
+        "pixelCssPx": 130.69406829250198,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 14,
+        "idealCssPx": 135.61192478644054,
+        "f32CssPx": 135.59874911489095,
+        "pixelCssPx": 135.74983498488996,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 15,
+        "idealCssPx": 128.8216031229484,
+        "f32CssPx": 128.94157358815357,
+        "pixelCssPx": 128.86313648802098,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 16,
+        "idealCssPx": 127.52539767156786,
+        "f32CssPx": 127.49828858943447,
+        "pixelCssPx": 127.57747398166048,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 17,
+        "idealCssPx": 132.63615421353182,
+        "f32CssPx": 132.61277734621038,
+        "pixelCssPx": 132.6988352245522,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 18,
+        "idealCssPx": 122.85866286824518,
+        "f32CssPx": 122.86100044977306,
+        "pixelCssPx": 122.8707401826893,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 19,
+        "idealCssPx": 118.72588859905818,
+        "f32CssPx": 118.77490157466474,
+        "pixelCssPx": 118.77081544385481,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 20,
+        "idealCssPx": 124.45977872701842,
+        "f32CssPx": 124.44231580161029,
+        "pixelCssPx": 124.60144866433943,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 21,
+        "idealCssPx": 110.44057734948426,
+        "f32CssPx": 110.43500073394226,
+        "pixelCssPx": 110.58297554046601,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 22,
+        "idealCssPx": 103.28625136158783,
+        "f32CssPx": 103.2533542812719,
+        "pixelCssPx": 103.22094421413756,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      },
+      {
+        "k": 23,
+        "idealCssPx": 105.2819871318084,
+        "f32CssPx": 105.25689690819853,
+        "pixelCssPx": 105.26519500053251,
+        "lineFound": true,
+        "kmPerCssPx": 137.70103765794838
+      }
+    ],
+    "pixelMinusIdealCssPx": {
+      "n": 24,
+      "min": 0.012077314444127296,
+      "p50": 0.049781758872569526,
+      "p95": 0.14166993732101218,
+      "max": 0.14239819098175133
+    },
+    "f32MinusIdealCssPx": {
+      "n": 24,
+      "min": 0.0023375815278825485,
+      "p50": 0.026944940828229846,
+      "p95": 0.12046564658530201,
+      "max": 0.13854236978434642
+    },
+    "usable": 24
+  },
+  "h3": {
+    "liveLagSeconds": {
+      "n": 237,
+      "min": 365789.2760000229,
+      "p50": 365791.2730000019,
+      "p95": 365793.0650000572,
+      "max": 365793.27099990845
+    },
+    "scrubLagSeconds": {
+      "n": 240,
+      "min": 367593.2980000973,
+      "p50": 583593.2980000973,
+      "p95": 776193.2980000973,
+      "max": 797793.2980000973
+    },
+    "msToCatchUpAfter240Steps": 864,
+    "lineIsTimeIndependent": "the focused line is built once from the elements (asteroid-renderer.ts:469-482) and is never rebuilt for a date"
+  }
+}

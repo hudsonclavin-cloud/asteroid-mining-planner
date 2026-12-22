@@ -1,0 +1,6571 @@
+{
+  "mode": "local",
+  "clip": {
+    "x": 480,
+    "y": 210,
+    "width": 480,
+    "height": 480
+  },
+  "dateSteps": [
+    {
+      "key": "Home",
+      "n": 1,
+      "wait": 800,
+      "day": 0
+    },
+    {
+      "key": "ArrowRight",
+      "n": 60,
+      "wait": 8000,
+      "day": 1.25
+    },
+    {
+      "key": "ArrowRight",
+      "n": 600,
+      "wait": 45000,
+      "day": 13.75
+    },
+    {
+      "key": "End",
+      "n": 1,
+      "wait": 1500,
+      "day": 150
+    },
+    {
+      "key": "ArrowLeft",
+      "n": 600,
+      "wait": 45000,
+      "day": 137.5
+    }
+  ],
+  "zoomTargetsM": [
+    null,
+    149597870.7,
+    1495978707,
+    14959787070
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "timing": [],
+  "rows": [
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 5161.224473527632,
+      "hud": {
+        "focus": "Focus 101955 · camera 5 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 71.56812557128703,
+      "pixel": {
+        "thinPixelCount": 181,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 13321,
+        "centreBlobOffsetCssPx": 3.3707469869866644,
+        "centreBlobVector": [
+          -1.2606531784107347,
+          -3.1261300059406665
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 101955 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002469950098654289,
+      "pixel": {
+        "thinPixelCount": 1705,
+        "lineFound": true,
+        "lineDistCssPx": 127.93528004679379,
+        "lines": [
+          {
+            "inliers": 1705,
+            "spanDevicePx": 969.29672901753,
+            "distDevicePx": 255.87056009358759,
+            "angleDeg": -10.441191159186209,
+            "distCssPx": 127.93528004679379
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 101955 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0002469950098655235,
+      "pixel": {
+        "thinPixelCount": 1682,
+        "lineFound": true,
+        "lineDistCssPx": 10.865729441835981,
+        "lines": [
+          {
+            "inliers": 1682,
+            "spanDevicePx": 964.5776231766433,
+            "distDevicePx": 21.731458883671962,
+            "angleDeg": -8.891754470885173,
+            "distCssPx": 10.865729441835981
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 101955 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00002469950098655245,
+      "pixel": {
+        "thinPixelCount": 1705,
+        "lineFound": true,
+        "lineDistCssPx": 1.1230521912918334,
+        "lines": [
+          {
+            "inliers": 1007,
+            "spanDevicePx": 586.1055214240068,
+            "distDevicePx": 2.246104382583667,
+            "angleDeg": -8.78314337646016,
+            "distCssPx": 1.1230521912918334
+          },
+          {
+            "inliers": 697,
+            "spanDevicePx": 427.2429785274925,
+            "distDevicePx": 60.407535566390145,
+            "angleDeg": -12.411669413635988,
+            "distCssPx": 30.203767783195072
+          }
+        ],
+        "centreBrightPixels": 19,
+        "centreBlobOffsetCssPx": 1.091148686300895,
+        "centreBlobVector": [
+          -0.30303030303031164,
+          -1.0482261640798356
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 5161.224473527632,
+      "hud": {
+        "focus": "Focus 101955 · camera 5 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 71.56812557128703,
+      "pixel": {
+        "thinPixelCount": 208,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 13326,
+        "centreBlobOffsetCssPx": 3.4002385930539734,
+        "centreBlobVector": [
+          -1.3297766244576223,
+          -3.1294275225254466
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 101955 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002469950098654289,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 101955 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0002469950098655235,
+      "pixel": {
+        "thinPixelCount": 1743,
+        "lineFound": true,
+        "lineDistCssPx": 45.09935453213714,
+        "lines": [
+          {
+            "inliers": 1743,
+            "spanDevicePx": 979.4306100304334,
+            "distDevicePx": 90.19870906427428,
+            "angleDeg": -13.29276498050512,
+            "distCssPx": 45.09935453213714
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 101955 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00002469950098655245,
+      "pixel": {
+        "thinPixelCount": 1721,
+        "lineFound": true,
+        "lineDistCssPx": 4.2631488419867765,
+        "lines": [
+          {
+            "inliers": 1404,
+            "spanDevicePx": 804.812396159104,
+            "distDevicePx": 8.526297683973553,
+            "angleDeg": -12.513836411682917,
+            "distCssPx": 4.2631488419867765
+          },
+          {
+            "inliers": 316,
+            "spanDevicePx": 191.36346826334216,
+            "distDevicePx": 292.4585047452042,
+            "angleDeg": -8.716491389263188,
+            "distCssPx": 146.2292523726021
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 5161.224473527632,
+      "hud": {
+        "focus": "Focus 101955 · camera 5 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 71.56812557128703,
+      "pixel": {
+        "thinPixelCount": 177,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 13078,
+        "centreBlobOffsetCssPx": 3.9580030504,
+        "centreBlobVector": [
+          -2.3372249301950774,
+          -3.19423978008075
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 101955 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002469950098654289,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 101955 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0002469950098655235,
+      "pixel": {
+        "thinPixelCount": 1826,
+        "lineFound": true,
+        "lineDistCssPx": 129.37169285412557,
+        "lines": [
+          {
+            "inliers": 1826,
+            "spanDevicePx": 1011.4984731215137,
+            "distDevicePx": 258.74338570825114,
+            "angleDeg": -19.529547376455294,
+            "distCssPx": 129.37169285412557
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 101955 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00002469950098655245,
+      "pixel": {
+        "thinPixelCount": 1803,
+        "lineFound": true,
+        "lineDistCssPx": 11.028211371694454,
+        "lines": [
+          {
+            "inliers": 1787,
+            "spanDevicePx": 994.7025390448214,
+            "distDevicePx": 22.056422743388907,
+            "angleDeg": -16.596209592578496,
+            "distCssPx": 11.028211371694454
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 5161.224473527632,
+      "hud": {
+        "focus": "Focus 101955 · camera 5 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 71.56812557128703,
+      "pixel": {
+        "thinPixelCount": 278,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 1830,
+        "centreBlobOffsetCssPx": 26.551816467963523,
+        "centreBlobVector": [
+          -20.980546769091717,
+          16.27315627093816
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 101955 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002469950098654289,
+      "pixel": {
+        "thinPixelCount": 989,
+        "lineFound": true,
+        "lineDistCssPx": 213.03856380012544,
+        "lines": [
+          {
+            "inliers": 989,
+            "spanDevicePx": 681.3896072671016,
+            "distDevicePx": 426.0771276002509,
+            "angleDeg": 12.238364519570055,
+            "distCssPx": 213.03856380012544
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 101955 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0002469950098655235,
+      "pixel": {
+        "thinPixelCount": 1348,
+        "lineFound": true,
+        "lineDistCssPx": 29.97451516844592,
+        "lines": [
+          {
+            "inliers": 1348,
+            "spanDevicePx": 999.104061226445,
+            "distDevicePx": 59.94903033689184,
+            "angleDeg": 17.458072792067338,
+            "distCssPx": 29.97451516844592
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 101955 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00002469950098655245,
+      "pixel": {
+        "thinPixelCount": 1333,
+        "lineFound": true,
+        "lineDistCssPx": 3.157522874964826,
+        "lines": [
+          {
+            "inliers": 1114,
+            "spanDevicePx": 855.4082488004266,
+            "distDevicePx": 6.315045749929652,
+            "angleDeg": 18.205275865341335,
+            "distCssPx": 3.157522874964826
+          },
+          {
+            "inliers": 215,
+            "spanDevicePx": 163.04839080114522,
+            "distDevicePx": 333.76662808502874,
+            "angleDeg": 15.490116189144882,
+            "distCssPx": 166.88331404251437
+          }
+        ],
+        "centreBrightPixels": 1,
+        "centreBlobOffsetCssPx": 2.850438562747845,
+        "centreBlobVector": [
+          -0.75,
+          2.75
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 5161.224473527632,
+      "hud": {
+        "focus": "Focus 101955 · camera 5 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 71.56812557128703,
+      "pixel": {
+        "thinPixelCount": 275,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 2864,
+        "centreBlobOffsetCssPx": 24.647715282506535,
+        "centreBlobVector": [
+          -22.4721971367818,
+          10.124733304789913
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 101955 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002469950098654289,
+      "pixel": {
+        "thinPixelCount": 1359,
+        "lineFound": true,
+        "lineDistCssPx": 124.6106773103416,
+        "lines": [
+          {
+            "inliers": 1359,
+            "spanDevicePx": 1015.9294921805517,
+            "distDevicePx": 249.2213546206832,
+            "angleDeg": 20.243071805565346,
+            "distCssPx": 124.6106773103416
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 101955 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0002469950098655235,
+      "pixel": {
+        "thinPixelCount": 1421,
+        "lineFound": true,
+        "lineDistCssPx": 14.866949001955447,
+        "lines": [
+          {
+            "inliers": 1421,
+            "spanDevicePx": 1047.1695731384357,
+            "distDevicePx": 29.733898003910895,
+            "angleDeg": 24.43323347577238,
+            "distCssPx": 14.866949001955447
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-101955",
+      "why": "Bennu",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 101955 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00002469950098655245,
+      "pixel": {
+        "thinPixelCount": 1440,
+        "lineFound": true,
+        "lineDistCssPx": 1.5558096211942853,
+        "lines": [
+          {
+            "inliers": 874,
+            "spanDevicePx": 650.4568529034768,
+            "distDevicePx": 3.1116192423885707,
+            "angleDeg": 24.957806859834598,
+            "distCssPx": 1.5558096211942853
+          },
+          {
+            "inliers": 565,
+            "spanDevicePx": 430.5727910113543,
+            "distDevicePx": 112.05511644916972,
+            "angleDeg": 28.9221986476677,
+            "distCssPx": 56.02755822458486
+          }
+        ],
+        "centreBrightPixels": 14,
+        "centreBlobOffsetCssPx": 1.4886538204641004,
+        "centreBlobVector": [
+          -0.550609184629792,
+          1.3830834114339154
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 5400.835667524406,
+      "hud": {
+        "focus": "Focus 99942 · camera 5 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 207,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 15809,
+        "centreBlobOffsetCssPx": 29.427804884919247,
+        "centreBlobVector": [
+          -29.308862103933336,
+          2.643161462623368
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 99942 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.004137025321878904,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 99942 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0004137025321883352,
+      "pixel": {
+        "thinPixelCount": 2021,
+        "lineFound": true,
+        "lineDistCssPx": 75.35277248423367,
+        "lines": [
+          {
+            "inliers": 2021,
+            "spanDevicePx": 960.5244705880722,
+            "distDevicePx": 150.70554496846734,
+            "angleDeg": 82.90190860855292,
+            "distCssPx": 75.35277248423367
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 99942 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00004137025321883396,
+      "pixel": {
+        "thinPixelCount": 1537,
+        "lineFound": true,
+        "lineDistCssPx": 7.610876598497498,
+        "lines": [
+          {
+            "inliers": 1445,
+            "spanDevicePx": 916.154444295483,
+            "distDevicePx": 15.221753196994996,
+            "angleDeg": 87.21117642360583,
+            "distCssPx": 7.610876598497498
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 5400.835667524406,
+      "hud": {
+        "focus": "Focus 99942 · camera 5 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 206,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 15349,
+        "centreBlobOffsetCssPx": 29.958560381908157,
+        "centreBlobVector": [
+          -29.76700900034328,
+          3.3823830844419547
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 99942 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.004137025321878904,
+      "pixel": {
+        "thinPixelCount": 1988,
+        "lineFound": true,
+        "lineDistCssPx": 76.04093806302504,
+        "lines": [
+          {
+            "inliers": 1988,
+            "spanDevicePx": 984.9915896529731,
+            "distDevicePx": 152.08187612605008,
+            "angleDeg": 75.42994749816981,
+            "distCssPx": 76.04093806302504
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 99942 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0004137025321883352,
+      "pixel": {
+        "thinPixelCount": 1879,
+        "lineFound": true,
+        "lineDistCssPx": 7.762552142567472,
+        "lines": [
+          {
+            "inliers": 1471,
+            "spanDevicePx": 711.2487386677196,
+            "distDevicePx": 15.525104285134944,
+            "angleDeg": 79.70662146015347,
+            "distCssPx": 7.762552142567472
+          },
+          {
+            "inliers": 408,
+            "spanDevicePx": 258.1554330426437,
+            "distDevicePx": 219.6942972365941,
+            "angleDeg": 88.1971756276039,
+            "distCssPx": 109.84714861829706
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 99942 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00004137025321883396,
+      "pixel": {
+        "thinPixelCount": 1744,
+        "lineFound": true,
+        "lineDistCssPx": 0.7764576686015232,
+        "lines": [
+          {
+            "inliers": 1061,
+            "spanDevicePx": 518.521263785283,
+            "distDevicePx": 1.5529153372030464,
+            "angleDeg": 80.1364739843805,
+            "distCssPx": 0.7764576686015232
+          },
+          {
+            "inliers": 681,
+            "spanDevicePx": 453.39669049057727,
+            "distDevicePx": 23.596370832480982,
+            "angleDeg": 87.74997260087143,
+            "distCssPx": 11.798185416240491
+          }
+        ],
+        "centreBrightPixels": 24,
+        "centreBlobOffsetCssPx": 0.7729780818378404,
+        "centreBlobVector": [
+          -0.75,
+          0.18706981317600935
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 5400.835667524406,
+      "hud": {
+        "focus": "Focus 99942 · camera 5 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 179,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 10528,
+        "centreBlobOffsetCssPx": 35.48991157989215,
+        "centreBlobVector": [
+          -33.56677652705315,
+          11.524119815909444
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 99942 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.004137025321878904,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 99942 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0004137025321883352,
+      "pixel": {
+        "thinPixelCount": 1967,
+        "lineFound": true,
+        "lineDistCssPx": 73.21170589873299,
+        "lines": [
+          {
+            "inliers": 1967,
+            "spanDevicePx": 1103.510502531894,
+            "distDevicePx": 146.42341179746597,
+            "angleDeg": 55.14740242865846,
+            "distCssPx": 73.21170589873299
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 99942 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00004137025321883396,
+      "pixel": {
+        "thinPixelCount": 1975,
+        "lineFound": true,
+        "lineDistCssPx": 7.647477663898371,
+        "lines": [
+          {
+            "inliers": 1641,
+            "spanDevicePx": 914.9580696239029,
+            "distDevicePx": 15.294955327796742,
+            "angleDeg": 58.67126408257689,
+            "distCssPx": 7.647477663898371
+          },
+          {
+            "inliers": 332,
+            "spanDevicePx": 193.4186886388099,
+            "distDevicePx": 340.81809947760496,
+            "angleDeg": 66.6584217360021,
+            "distCssPx": 170.40904973880248
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 5400.835667524406,
+      "hud": {
+        "focus": "Focus 99942 · camera 5 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 258,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 13290,
+        "centreBlobOffsetCssPx": 32.522595195734546,
+        "centreBlobVector": [
+          31.326467117271875,
+          8.73908783661659
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 99942 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.004137025321878904,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 99942 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0004137025321883352,
+      "pixel": {
+        "thinPixelCount": 1116,
+        "lineFound": true,
+        "lineDistCssPx": 150.17276389411927,
+        "lines": [
+          {
+            "inliers": 1116,
+            "spanDevicePx": 761.417653667896,
+            "distDevicePx": 300.34552778823854,
+            "angleDeg": -52.768591383224916,
+            "distCssPx": 150.17276389411927
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 99942 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00004137025321883396,
+      "pixel": {
+        "thinPixelCount": 2029,
+        "lineFound": true,
+        "lineDistCssPx": 16.30802344190147,
+        "lines": [
+          {
+            "inliers": 2026,
+            "spanDevicePx": 1095.851256797233,
+            "distDevicePx": 32.61604688380294,
+            "angleDeg": -60.40932039632915,
+            "distCssPx": 16.30802344190147
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 5400.835667524406,
+      "hud": {
+        "focus": "Focus 99942 · camera 5 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 224,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 11109,
+        "centreBlobOffsetCssPx": 35.13244802429174,
+        "centreBlobVector": [
+          32.476473899695236,
+          13.40028160980114
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 99942 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.004137025321878904,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 99942 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0004137025321883352,
+      "pixel": {
+        "thinPixelCount": 1812,
+        "lineFound": true,
+        "lineDistCssPx": 79.84175672526698,
+        "lines": [
+          {
+            "inliers": 1812,
+            "spanDevicePx": 1038.5614177702387,
+            "distDevicePx": 159.68351345053395,
+            "angleDeg": -40.36835477896602,
+            "distCssPx": 79.84175672526698
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-99942",
+      "why": "Apophis",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 99942 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00004137025321883396,
+      "pixel": {
+        "thinPixelCount": 1485,
+        "lineFound": true,
+        "lineDistCssPx": 8.482517525538867,
+        "lines": [
+          {
+            "inliers": 978,
+            "spanDevicePx": 917.3457093130038,
+            "distDevicePx": 16.965035051077734,
+            "angleDeg": -43.63417720524206,
+            "distCssPx": 8.482517525538867
+          },
+          {
+            "inliers": 507,
+            "spanDevicePx": 359.0052925558118,
+            "distDevicePx": 259.68709371688686,
+            "angleDeg": -52.88226771432586,
+            "distCssPx": 129.84354685844343
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 5015.467886171823,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 5 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 7.068068670680621,
+      "pixel": {
+        "thinPixelCount": 140,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 34,
+        "centreBlobOffsetCssPx": 2.422714749628522,
+        "centreBlobVector": [
+          -1.9388844140152912,
+          1.4526782118405208
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023696716844626714,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1463,
+        "lineFound": true,
+        "lineDistCssPx": 101.28156937131008,
+        "lines": [
+          {
+            "inliers": 1463,
+            "spanDevicePx": 1069.7682501075556,
+            "distDevicePx": 202.56313874262017,
+            "angleDeg": 26.969592589525355,
+            "distCssPx": 101.28156937131008
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1509,
+        "lineFound": true,
+        "lineDistCssPx": 11.131384920921022,
+        "lines": [
+          {
+            "inliers": 1508,
+            "spanDevicePx": 1100.822348751563,
+            "distDevicePx": 22.262769841842044,
+            "angleDeg": 30.01480304256275,
+            "distCssPx": 11.131384920921022
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 5015.467886171823,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 5 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 7.068068670680621,
+      "pixel": {
+        "thinPixelCount": 133,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 34,
+        "centreBlobOffsetCssPx": 2.424464257591809,
+        "centreBlobVector": [
+          -1.936552072800822,
+          1.4586956521739012
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023696716844626714,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1414,
+        "lineFound": true,
+        "lineDistCssPx": 112.60218443594314,
+        "lines": [
+          {
+            "inliers": 1414,
+            "spanDevicePx": 1035.2994238329634,
+            "distDevicePx": 225.2043688718863,
+            "angleDeg": 26.58281345783321,
+            "distCssPx": 112.60218443594314
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1509,
+        "lineFound": true,
+        "lineDistCssPx": 12.517156261173838,
+        "lines": [
+          {
+            "inliers": 1509,
+            "spanDevicePx": 1100.3221420666778,
+            "distDevicePx": 25.034312522347676,
+            "angleDeg": 29.967996430601975,
+            "distCssPx": 12.517156261173838
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 5015.467886171823,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 5 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 7.068068670680621,
+      "pixel": {
+        "thinPixelCount": 132,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 32,
+        "centreBlobOffsetCssPx": 2.4528873741905954,
+        "centreBlobVector": [
+          -1.9125536480686662,
+          1.53583690987125
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023696716844626714,
+      "pixel": {
+        "thinPixelCount": 1018,
+        "lineFound": true,
+        "lineDistCssPx": 174.43805943838296,
+        "lines": [
+          {
+            "inliers": 1018,
+            "spanDevicePx": 749.1485758946048,
+            "distDevicePx": 348.87611887676593,
+            "angleDeg": 24.49300033484414,
+            "distCssPx": 174.43805943838296
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1504,
+        "lineFound": true,
+        "lineDistCssPx": 20.70090069195426,
+        "lines": [
+          {
+            "inliers": 1504,
+            "spanDevicePx": 1097.3352849785424,
+            "distDevicePx": 41.40180138390852,
+            "angleDeg": 29.691727794288855,
+            "distCssPx": 20.70090069195426
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1483,
+        "lineFound": true,
+        "lineDistCssPx": 2.149134914565991,
+        "lines": [
+          {
+            "inliers": 934,
+            "spanDevicePx": 683.8241680361024,
+            "distDevicePx": 4.298269829131982,
+            "angleDeg": 30.305021241521384,
+            "distCssPx": 2.149134914565991
+          },
+          {
+            "inliers": 549,
+            "spanDevicePx": 408.3537542712469,
+            "distDevicePx": 122.3411977940378,
+            "angleDeg": 25.622035404368564,
+            "distCssPx": 61.1705988970189
+          }
+        ],
+        "centreBrightPixels": 12,
+        "centreBlobOffsetCssPx": 2.083580061850432,
+        "centreBlobVector": [
+          -1.0887464387464263,
+          1.7764957264957388
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 5015.467886171823,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 5 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 7.068068670680621,
+      "pixel": {
+        "thinPixelCount": 102,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 19,
+        "centreBlobOffsetCssPx": 2.683535310823931,
+        "centreBlobVector": [
+          -1.5252654345261476,
+          2.2079237121510005
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023696716844626714,
+      "pixel": {
+        "thinPixelCount": 1570,
+        "lineFound": true,
+        "lineDistCssPx": 212.3980956164651,
+        "lines": [
+          {
+            "inliers": 1570,
+            "spanDevicePx": 953.0250613490143,
+            "distDevicePx": 424.7961912329302,
+            "angleDeg": -0.35410056391886763,
+            "distCssPx": 212.3980956164651
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1581,
+        "lineFound": true,
+        "lineDistCssPx": 27.13509514156368,
+        "lines": [
+          {
+            "inliers": 1581,
+            "spanDevicePx": 953.0082129839388,
+            "distDevicePx": 54.27019028312736,
+            "angleDeg": -0.20512109248298868,
+            "distCssPx": 27.13509514156368
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1599,
+        "lineFound": true,
+        "lineDistCssPx": 2.836654414636314,
+        "lines": [
+          {
+            "inliers": 1266,
+            "spanDevicePx": 753.9997254243415,
+            "distDevicePx": 5.673308829272628,
+            "angleDeg": -0.16635088053095942,
+            "distCssPx": 2.836654414636314
+          },
+          {
+            "inliers": 332,
+            "spanDevicePx": 210.23741070291464,
+            "distDevicePx": 266.62132515894893,
+            "angleDeg": 2.857334829302633,
+            "distCssPx": 133.31066257947447
+          }
+        ],
+        "centreBrightPixels": 4,
+        "centreBlobOffsetCssPx": 2.75,
+        "centreBlobVector": [
+          0,
+          2.75
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 5015.467886171823,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 5 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 7.068068670680621,
+      "pixel": {
+        "thinPixelCount": 141,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 21,
+        "centreBlobOffsetCssPx": 2.6584730220328114,
+        "centreBlobVector": [
+          -1.584299166968492,
+          2.1348243390075936
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023696716844626714,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1539,
+        "lineFound": true,
+        "lineDistCssPx": 88.4011663118828,
+        "lines": [
+          {
+            "inliers": 1539,
+            "spanDevicePx": 953.9686518216333,
+            "distDevicePx": 176.8023326237656,
+            "angleDeg": 2.502638842667419,
+            "distCssPx": 88.4011663118828
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2020 FK3",
+      "why": "2020 FK3",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2020 FK3 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00000236967168446268,
+      "pixel": {
+        "thinPixelCount": 1541,
+        "lineFound": true,
+        "lineDistCssPx": 9.716692026303548,
+        "lines": [
+          {
+            "inliers": 1540,
+            "spanDevicePx": 954.2077499274933,
+            "distDevicePx": 19.433384052607096,
+            "angleDeg": 2.8380624811865776,
+            "distCssPx": 9.716692026303548
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 5 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20430,
+        "centreBlobOffsetCssPx": 19.729696868900145,
+        "centreBlobVector": [
+          18.561411233767274,
+          -6.688419211567577
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 863,
+        "lineFound": true,
+        "lineDistCssPx": 221.47036982758743,
+        "lines": [
+          {
+            "inliers": 863,
+            "spanDevicePx": 596.88552802741,
+            "distDevicePx": 442.94073965517487,
+            "angleDeg": -77.53859363235011,
+            "distCssPx": 221.47036982758743
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 5 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20427,
+        "centreBlobOffsetCssPx": 19.732800925933397,
+        "centreBlobVector": [
+          18.565127911181094,
+          -6.687260876024112
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 880,
+        "lineFound": true,
+        "lineDistCssPx": 220.55060248409666,
+        "lines": [
+          {
+            "inliers": 880,
+            "spanDevicePx": 607.0822860768749,
+            "distDevicePx": 441.1012049681933,
+            "angleDeg": -77.60544684030634,
+            "distCssPx": 220.55060248409666
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 5 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20399,
+        "centreBlobOffsetCssPx": 19.76496315878139,
+        "centreBlobVector": [
+          18.604247948044417,
+          -6.673509343341834
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 1060,
+        "lineFound": true,
+        "lineDistCssPx": 210.1119601116419,
+        "lines": [
+          {
+            "inliers": 1060,
+            "spanDevicePx": 724.8557609746549,
+            "distDevicePx": 420.2239202232838,
+            "angleDeg": -78.35199478246535,
+            "distCssPx": 210.1119601116419
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 5 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 1,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20136,
+        "centreBlobOffsetCssPx": 20.108770374572163,
+        "centreBlobVector": [
+          19.012689740435462,
+          -6.548303200922447
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 1381,
+        "lineFound": true,
+        "lineDistCssPx": 54.20578050199572,
+        "lines": [
+          {
+            "inliers": 1381,
+            "spanDevicePx": 1026.709782639945,
+            "distDevicePx": 108.41156100399144,
+            "angleDeg": -68.16546010102618,
+            "distCssPx": 54.20578050199572
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 5 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 2,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20157,
+        "centreBlobOffsetCssPx": 20.077890468949754,
+        "centreBlobVector": [
+          18.975908996445185,
+          -6.560225868197989
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 534,
+        "lineFound": true,
+        "lineDistCssPx": 240.82748307307895,
+        "lines": [
+          {
+            "inliers": 534,
+            "spanDevicePx": 389.67935528056,
+            "distDevicePx": 481.6549661461579,
+            "angleDeg": -56.51261758523658,
+            "distCssPx": 240.82748307307895
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2015 A3",
+      "why": "high inclination (i=172.5 deg)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2015 A3 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 1413,
+        "lineFound": true,
+        "lineDistCssPx": 28.552099596552694,
+        "lines": [
+          {
+            "inliers": 1105,
+            "spanDevicePx": 825.3955302984273,
+            "distDevicePx": 57.10419919310539,
+            "angleDeg": -69.75002390222213,
+            "distCssPx": 28.552099596552694
+          },
+          {
+            "inliers": 308,
+            "spanDevicePx": 180.8976960872545,
+            "distDevicePx": 300.24201491909093,
+            "angleDeg": 84.33801264389942,
+            "distCssPx": 150.12100745954547
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 5102.19531048251,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 5 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 45.89849486929084,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 5671,
+        "centreBlobOffsetCssPx": 1.331182900992145,
+        "centreBlobVector": [
+          0.9190110610464615,
+          0.9630506661480069
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0015656265558533734,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00015656265558536143,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000015656265558536167,
+      "pixel": {
+        "thinPixelCount": 1034,
+        "lineFound": true,
+        "lineDistCssPx": 159.34975932829968,
+        "lines": [
+          {
+            "inliers": 1034,
+            "spanDevicePx": 752.1761168974119,
+            "distDevicePx": 318.69951865659937,
+            "angleDeg": 32.149244961057946,
+            "distCssPx": 159.34975932829968
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 5102.19531048251,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 5 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 45.89849486929084,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 5671,
+        "centreBlobOffsetCssPx": 1.3311449721637765,
+        "centreBlobVector": [
+          0.9190545155664722,
+          0.9629567665963918
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0015656265558533734,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00015656265558536143,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000015656265558536167,
+      "pixel": {
+        "thinPixelCount": 1034,
+        "lineFound": true,
+        "lineDistCssPx": 159.24466520948243,
+        "lines": [
+          {
+            "inliers": 1034,
+            "spanDevicePx": 752.1761578905164,
+            "distDevicePx": 318.48933041896487,
+            "angleDeg": 32.139130848275045,
+            "distCssPx": 159.24466520948243
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 5102.19531048251,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 5 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 45.89849486929084,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 5670,
+        "centreBlobOffsetCssPx": 1.3320482567592113,
+        "centreBlobVector": [
+          0.9219834283874206,
+          0.9614047618533164
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0015656265558533734,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00015656265558536143,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000015656265558536167,
+      "pixel": {
+        "thinPixelCount": 1046,
+        "lineFound": true,
+        "lineDistCssPx": 158.01911125605994,
+        "lines": [
+          {
+            "inliers": 1046,
+            "spanDevicePx": 758.3224829324051,
+            "distDevicePx": 316.0382225121199,
+            "angleDeg": 32.005157136955624,
+            "distCssPx": 158.01911125605994
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 5102.19531048251,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 5 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 45.89849486929084,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 5670,
+        "centreBlobOffsetCssPx": 1.332759779971802,
+        "centreBlobVector": [
+          0.9362537875349517,
+          0.9485132979758077
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0015656265558533734,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00015656265558536143,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000015656265558536167,
+      "pixel": {
+        "thinPixelCount": 1249,
+        "lineFound": true,
+        "lineDistCssPx": 130.23458058154444,
+        "lines": [
+          {
+            "inliers": 1249,
+            "spanDevicePx": 913.2031377844232,
+            "distDevicePx": 260.46916116308887,
+            "angleDeg": 29.080457703230078,
+            "distCssPx": 130.23458058154444
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 5102.19531048251,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 5 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 45.89849486929084,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 5670,
+        "centreBlobOffsetCssPx": 1.3327948542418546,
+        "centreBlobVector": [
+          0.9350312838818695,
+          0.9497676671985573
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0015656265558533734,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00015656265558536143,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2017 UR52",
+      "why": "high eccentricity (e=0.996), a=353 AU",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2017 UR52 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000015656265558536167,
+      "pixel": {
+        "thinPixelCount": 1223,
+        "lineFound": true,
+        "lineDistCssPx": 133.83975211679578,
+        "lines": [
+          {
+            "inliers": 1223,
+            "spanDevicePx": 891.9486740757716,
+            "distDevicePx": 267.67950423359156,
+            "angleDeg": 29.458432345516567,
+            "distCssPx": 133.83975211679578
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 18555.000188791342,
+      "hud": {
+        "focus": "Focus 163693 · camera 19 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 357,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 28116,
+        "centreBlobOffsetCssPx": 14.165048985882732,
+        "centreBlobVector": [
+          7.301272109659948,
+          -12.138370498265374
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 163693 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.014213079299778568,
+      "pixel": {
+        "thinPixelCount": 1682,
+        "lineFound": true,
+        "lineDistCssPx": 179.4628951695065,
+        "lines": [
+          {
+            "inliers": 1682,
+            "spanDevicePx": 964.2701981588643,
+            "distDevicePx": 358.925790339013,
+            "angleDeg": -8.709780150783198,
+            "distCssPx": 179.4628951695065
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 163693 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0014213079299958957,
+      "pixel": {
+        "thinPixelCount": 1730,
+        "lineFound": true,
+        "lineDistCssPx": 15.2782495611105,
+        "lines": [
+          {
+            "inliers": 1730,
+            "spanDevicePx": 975.8630089639576,
+            "distDevicePx": 30.556499122221,
+            "angleDeg": -12.390355068492207,
+            "distCssPx": 15.2782495611105
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 163693 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00014213079299960763,
+      "pixel": {
+        "thinPixelCount": 1606,
+        "lineFound": true,
+        "lineDistCssPx": 1.5400149190009529,
+        "lines": [
+          {
+            "inliers": 982,
+            "spanDevicePx": 602.4145627144798,
+            "distDevicePx": 3.0800298380019058,
+            "angleDeg": -12.68356841747027,
+            "distCssPx": 1.5400149190009529
+          },
+          {
+            "inliers": 616,
+            "spanDevicePx": 386.22638702939815,
+            "distDevicePx": 95.9548000839557,
+            "angleDeg": -8.267824780494243,
+            "distCssPx": 47.97740004197785
+          }
+        ],
+        "centreBrightPixels": 18,
+        "centreBlobOffsetCssPx": 1.4884769343452746,
+        "centreBlobVector": [
+          -0.34509066784607967,
+          -1.447921273772664
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 18555.000188791342,
+      "hud": {
+        "focus": "Focus 163693 · camera 19 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 381,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 28421,
+        "centreBlobOffsetCssPx": 13.713278227444093,
+        "centreBlobVector": [
+          6.660163447912993,
+          -11.987335925483023
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 163693 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.014213079299778568,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 163693 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0014213079299958957,
+      "pixel": {
+        "thinPixelCount": 1712,
+        "lineFound": true,
+        "lineDistCssPx": 73.46398152978529,
+        "lines": [
+          {
+            "inliers": 1712,
+            "spanDevicePx": 971.3657800396651,
+            "distDevicePx": 146.92796305957057,
+            "angleDeg": -11.086796220657313,
+            "distCssPx": 73.46398152978529
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 163693 · camera 14,959,787 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00014213079299960763,
+      "pixel": {
+        "thinPixelCount": 1703,
+        "lineFound": true,
+        "lineDistCssPx": 6.8516772510635064,
+        "lines": [
+          {
+            "inliers": 1696,
+            "spanDevicePx": 976.5131247799841,
+            "distDevicePx": 13.703354502127013,
+            "angleDeg": -12.578731617312314,
+            "distCssPx": 6.8516772510635064
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 18555.000188791342,
+      "hud": {
+        "focus": "Focus 163693 · camera 19 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 332,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 31183,
+        "centreBlobOffsetCssPx": 9.651015801996506,
+        "centreBlobVector": [
+          1.8881634029764598,
+          -9.464509758780252
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 163693 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.014213079299778568,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 163693 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0014213079299958957,
+      "pixel": {
+        "thinPixelCount": 1887,
+        "lineFound": true,
+        "lineDistCssPx": 53.64413371268972,
+        "lines": [
+          {
+            "inliers": 1887,
+            "spanDevicePx": 1040.2389115342075,
+            "distDevicePx": 107.28826742537944,
+            "angleDeg": -23.57726161911408,
+            "distCssPx": 53.64413371268972
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 163693 · camera 14,959,787 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00014213079299960763,
+      "pixel": {
+        "thinPixelCount": 1868,
+        "lineFound": true,
+        "lineDistCssPx": 5.090178062952305,
+        "lines": [
+          {
+            "inliers": 1843,
+            "spanDevicePx": 1039.819263474999,
+            "distDevicePx": 10.18035612590461,
+            "angleDeg": -24.048797632636234,
+            "distCssPx": 5.090178062952305
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 18555.000188791342,
+      "hud": {
+        "focus": "Focus 163693 · camera 19 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 851,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 9375,
+        "centreBlobOffsetCssPx": 35.84843559710252,
+        "centreBlobVector": [
+          35.80333985566142,
+          -1.7975510951330875
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 163693 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.014213079299778568,
+      "pixel": {
+        "thinPixelCount": 128,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 163693 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0014213079299958957,
+      "pixel": {
+        "thinPixelCount": 1448,
+        "lineFound": true,
+        "lineDistCssPx": 43.788252382107885,
+        "lines": [
+          {
+            "inliers": 1448,
+            "spanDevicePx": 1063.4811510264149,
+            "distDevicePx": 87.57650476421577,
+            "angleDeg": -63.701214066212074,
+            "distCssPx": 43.788252382107885
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 163693 · camera 14,959,787 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00014213079299960763,
+      "pixel": {
+        "thinPixelCount": 1438,
+        "lineFound": true,
+        "lineDistCssPx": 4.578667883107869,
+        "lines": [
+          {
+            "inliers": 922,
+            "spanDevicePx": 708.6325438118278,
+            "distDevicePx": 9.157335766215738,
+            "angleDeg": -65.11383767715625,
+            "distCssPx": 4.578667883107869
+          },
+          {
+            "inliers": 516,
+            "spanDevicePx": 372.5049538012068,
+            "distDevicePx": 180.12000151320785,
+            "angleDeg": -58.576697513157534,
+            "distCssPx": 90.06000075660393
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 18555.000188791342,
+      "hud": {
+        "focus": "Focus 163693 · camera 19 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 717,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 7355,
+        "centreBlobOffsetCssPx": 39.10291459364783,
+        "centreBlobVector": [
+          38.90822764335411,
+          3.8971465678175434
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 163693 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.014213079299778568,
+      "pixel": {
+        "thinPixelCount": 304,
+        "lineFound": true,
+        "lineDistCssPx": 281.098690083298,
+        "lines": [
+          {
+            "inliers": 304,
+            "spanDevicePx": 224.18052799924402,
+            "distDevicePx": 562.197380166596,
+            "angleDeg": -45.98068556040386,
+            "distCssPx": 281.098690083298
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 163693 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0014213079299958957,
+      "pixel": {
+        "thinPixelCount": 1655,
+        "lineFound": true,
+        "lineDistCssPx": 39.192475661472656,
+        "lines": [
+          {
+            "inliers": 1655,
+            "spanDevicePx": 1214.2593188274132,
+            "distDevicePx": 78.38495132294531,
+            "angleDeg": -51.52776928530651,
+            "distCssPx": 39.192475661472656
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-163693",
+      "why": "Atira",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 163693 · camera 14,959,787 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00014213079299960763,
+      "pixel": {
+        "thinPixelCount": 1666,
+        "lineFound": true,
+        "lineDistCssPx": 4.1001966154720435,
+        "lines": [
+          {
+            "inliers": 1086,
+            "spanDevicePx": 816.1021651697495,
+            "distDevicePx": 8.200393230944087,
+            "angleDeg": -52.3228294214046,
+            "distCssPx": 4.1001966154720435
+          },
+          {
+            "inliers": 578,
+            "spanDevicePx": 462.07898284271886,
+            "distDevicePx": 179.60563258936045,
+            "angleDeg": -47.178020681351136,
+            "distCssPx": 89.80281629468023
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 5154.607645869309,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 5 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 68.72073431432361,
+      "pixel": {
+        "thinPixelCount": 12,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 3960,
+        "centreBlobOffsetCssPx": 21.036548875020237,
+        "centreBlobVector": [
+          -19.86556667284293,
+          -6.920668272497068
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0023685806615592413,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023685806615600757,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000023685806615600845,
+      "pixel": {
+        "thinPixelCount": 1604,
+        "lineFound": true,
+        "lineDistCssPx": 40.72166958687828,
+        "lines": [
+          {
+            "inliers": 1604,
+            "spanDevicePx": 1188.0155715169033,
+            "distDevicePx": 81.44333917375656,
+            "angleDeg": 42.9172286009829,
+            "distCssPx": 40.72166958687828
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 5154.607645869309,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 5 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 68.72073431432361,
+      "pixel": {
+        "thinPixelCount": 11,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 3958,
+        "centreBlobOffsetCssPx": 21.038994014471854,
+        "centreBlobVector": [
+          -19.865673956400002,
+          -6.927789503080561
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0023685806615592413,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023685806615600757,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000023685806615600845,
+      "pixel": {
+        "thinPixelCount": 1604,
+        "lineFound": true,
+        "lineDistCssPx": 41.05483917505839,
+        "lines": [
+          {
+            "inliers": 1604,
+            "spanDevicePx": 1186.6022758278054,
+            "distDevicePx": 82.10967835011678,
+            "angleDeg": 42.92635001870861,
+            "distCssPx": 41.05483917505839
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 5154.607645869309,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 5 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 68.72073431432361,
+      "pixel": {
+        "thinPixelCount": 11,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 3942,
+        "centreBlobOffsetCssPx": 21.05901276927992,
+        "centreBlobVector": [
+          -19.859083664252324,
+          -7.007054647490719
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0023685806615592413,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023685806615600757,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000023685806615600845,
+      "pixel": {
+        "thinPixelCount": 1592,
+        "lineFound": true,
+        "lineDistCssPx": 43.23067237232539,
+        "lines": [
+          {
+            "inliers": 1592,
+            "spanDevicePx": 1177.3401800218887,
+            "distDevicePx": 86.46134474465077,
+            "angleDeg": 42.9882914615824,
+            "distCssPx": 43.23067237232539
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 5154.607645869309,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 5 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 68.72073431432361,
+      "pixel": {
+        "thinPixelCount": 12,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 3829,
+        "centreBlobOffsetCssPx": 21.2105174631953,
+        "centreBlobVector": [
+          -19.764048763378412,
+          -7.698599063161623
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0023685806615592413,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023685806615600757,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000023685806615600845,
+      "pixel": {
+        "thinPixelCount": 1618,
+        "lineFound": true,
+        "lineDistCssPx": 36.38586432646483,
+        "lines": [
+          {
+            "inliers": 1618,
+            "spanDevicePx": 1202.8487020033658,
+            "distDevicePx": 72.77172865292965,
+            "angleDeg": 44.426949191307735,
+            "distCssPx": 36.38586432646483
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 5154.607645869309,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 5 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 68.72073431432361,
+      "pixel": {
+        "thinPixelCount": 12,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 3837,
+        "centreBlobOffsetCssPx": 21.19928818876631,
+        "centreBlobVector": [
+          -19.772381405377985,
+          -7.646093987823434
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0023685806615592413,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00023685806615600757,
+      "pixel": {
+        "thinPixelCount": 244,
+        "lineFound": true,
+        "lineDistCssPx": 296.50403393216516,
+        "lines": [
+          {
+            "inliers": 244,
+            "spanDevicePx": 157.43249026621214,
+            "distDevicePx": 593.0080678643303,
+            "angleDeg": 51.927233398621,
+            "distCssPx": 296.50403393216516
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-2024 G8",
+      "why": "large semi-major axis (a=141 AU)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 2024 G8 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.000023685806615600845,
+      "pixel": {
+        "thinPixelCount": 1665,
+        "lineFound": true,
+        "lineDistCssPx": 28.241835913178193,
+        "lines": [
+          {
+            "inliers": 1665,
+            "spanDevicePx": 1235.441990482122,
+            "distDevicePx": 56.483671826356385,
+            "angleDeg": 44.19390881921387,
+            "distCssPx": 28.241835913178193
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 16767.216155518516,
+      "hud": {
+        "focus": "Focus 100926 · camera 17 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 126,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 29943,
+        "centreBlobOffsetCssPx": 11.271475179603971,
+        "centreBlobVector": [
+          5.501601465435613,
+          -9.837608146289682
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 100926 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.012843641629248453,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 100926 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0012843641629381563,
+      "pixel": {
+        "thinPixelCount": 1470,
+        "lineFound": true,
+        "lineDistCssPx": 49.22829768424003,
+        "lines": [
+          {
+            "inliers": 1470,
+            "spanDevicePx": 963.2280233890126,
+            "distDevicePx": 98.45659536848007,
+            "angleDeg": 8.304867731849813,
+            "distCssPx": 49.22829768424003
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 100926 · camera 14,959,787 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00012843641629382895,
+      "pixel": {
+        "thinPixelCount": 1474,
+        "lineFound": true,
+        "lineDistCssPx": 4.7769738669136075,
+        "lines": [
+          {
+            "inliers": 1470,
+            "spanDevicePx": 964.577353127182,
+            "distDevicePx": 9.553947733827215,
+            "angleDeg": 8.842924138533155,
+            "distCssPx": 4.7769738669136075
+          }
+        ],
+        "centreBrightPixels": 3,
+        "centreBlobOffsetCssPx": 2.7256121258567503,
+        "centreBlobVector": [
+          1.25,
+          2.422077922077932
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 16767.216155518516,
+      "hud": {
+        "focus": "Focus 100926 · camera 17 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 150,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 29840,
+        "centreBlobOffsetCssPx": 11.281556720010466,
+        "centreBlobVector": [
+          5.418887977877461,
+          -9.894906523561929
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 100926 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.012843641629248453,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 100926 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0012843641629381563,
+      "pixel": {
+        "thinPixelCount": 1468,
+        "lineFound": true,
+        "lineDistCssPx": 50.02666598325905,
+        "lines": [
+          {
+            "inliers": 1468,
+            "spanDevicePx": 963.0835876464181,
+            "distDevicePx": 100.0533319665181,
+            "angleDeg": 8.29500282920399,
+            "distCssPx": 50.02666598325905
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 100926 · camera 14,959,787 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00012843641629382895,
+      "pixel": {
+        "thinPixelCount": 1475,
+        "lineFound": true,
+        "lineDistCssPx": 4.853199724402231,
+        "lines": [
+          {
+            "inliers": 1472,
+            "spanDevicePx": 964.577341982622,
+            "distDevicePx": 9.706399448804461,
+            "angleDeg": 8.84205562725423,
+            "distCssPx": 4.853199724402231
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 16767.216155518516,
+      "hud": {
+        "focus": "Focus 100926 · camera 17 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 215,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 29774,
+        "centreBlobOffsetCssPx": 11.37715529188736,
+        "centreBlobVector": [
+          4.38728290559672,
+          -10.497209688387642
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 100926 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.012843641629248453,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 100926 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0012843641629381563,
+      "pixel": {
+        "thinPixelCount": 1525,
+        "lineFound": true,
+        "lineDistCssPx": 46.16600479878406,
+        "lines": [
+          {
+            "inliers": 1525,
+            "spanDevicePx": 955.0138428136819,
+            "distDevicePx": 92.33200959756812,
+            "angleDeg": 3.6473525810699683,
+            "distCssPx": 46.16600479878406
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 100926 · camera 14,959,787 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00012843641629382895,
+      "pixel": {
+        "thinPixelCount": 1508,
+        "lineFound": true,
+        "lineDistCssPx": 4.493772489487924,
+        "lines": [
+          {
+            "inliers": 1503,
+            "spanDevicePx": 955.6411041905978,
+            "distDevicePx": 8.987544978975848,
+            "angleDeg": 4.277710260586847,
+            "distCssPx": 4.493772489487924
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 16767.216155518516,
+      "hud": {
+        "focus": "Focus 100926 · camera 17 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 588,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 16721,
+        "centreBlobOffsetCssPx": 29.150027988950143,
+        "centreBlobVector": [
+          -28.31649915590984,
+          -6.920983117298732
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 100926 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.012843641629248453,
+      "pixel": {
+        "thinPixelCount": 1595,
+        "lineFound": true,
+        "lineDistCssPx": 223.89005042100447,
+        "lines": [
+          {
+            "inliers": 1595,
+            "spanDevicePx": 953.5035158469303,
+            "distDevicePx": 447.78010084200895,
+            "angleDeg": 88.19832549695428,
+            "distCssPx": 223.89005042100447
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 100926 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0012843641629381563,
+      "pixel": {
+        "thinPixelCount": 1498,
+        "lineFound": true,
+        "lineDistCssPx": 23.784357363798392,
+        "lines": [
+          {
+            "inliers": 1498,
+            "spanDevicePx": 958.1283265967495,
+            "distDevicePx": 47.568714727596785,
+            "angleDeg": -84.08905836718087,
+            "distCssPx": 23.784357363798392
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 100926 · camera 14,959,787 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00012843641629382895,
+      "pixel": {
+        "thinPixelCount": 1399,
+        "lineFound": true,
+        "lineDistCssPx": 2.410596692139393,
+        "lines": [
+          {
+            "inliers": 1266,
+            "spanDevicePx": 877.1863663340748,
+            "distDevicePx": 4.821193384278786,
+            "angleDeg": -83.25878960231768,
+            "distCssPx": 2.410596692139393
+          },
+          {
+            "inliers": 132,
+            "spanDevicePx": 184.13612404145135,
+            "distDevicePx": 297.05163433668923,
+            "angleDeg": -80.82631795978578,
+            "distCssPx": 148.52581716834462
+          }
+        ],
+        "centreBrightPixels": 11,
+        "centreBlobOffsetCssPx": 2.3550087252555962,
+        "centreBlobVector": [
+          -2.352704443013522,
+          -0.10415325177075374
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 16767.216155518516,
+      "hud": {
+        "focus": "Focus 100926 · camera 17 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 666,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 19178,
+        "centreBlobOffsetCssPx": 26.345736693246767,
+        "centreBlobVector": [
+          -24.0332629052576,
+          -10.793521947754499
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 100926 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.012843641629248453,
+      "pixel": {
+        "thinPixelCount": 1320,
+        "lineFound": true,
+        "lineDistCssPx": 193.72548740882615,
+        "lines": [
+          {
+            "inliers": 1320,
+            "spanDevicePx": 901.545643222057,
+            "distDevicePx": 387.4509748176523,
+            "angleDeg": -78.63482054942754,
+            "distCssPx": 193.72548740882615
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 100926 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0012843641629381563,
+      "pixel": {
+        "thinPixelCount": 1364,
+        "lineFound": true,
+        "lineDistCssPx": 19.860917313876996,
+        "lines": [
+          {
+            "inliers": 1364,
+            "spanDevicePx": 1004.3395569999273,
+            "distDevicePx": 39.72183462775399,
+            "angleDeg": -71.5878447683767,
+            "distCssPx": 19.860917313876996
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-100926",
+      "why": "V1 body (1998 MQ)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 100926 · camera 14,959,787 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00012843641629382895,
+      "pixel": {
+        "thinPixelCount": 1373,
+        "lineFound": true,
+        "lineDistCssPx": 2.019828299374808,
+        "lines": [
+          {
+            "inliers": 1107,
+            "spanDevicePx": 831.4055774957876,
+            "distDevicePx": 4.039656598749616,
+            "angleDeg": -70.88506719986594,
+            "distCssPx": 2.019828299374808
+          },
+          {
+            "inliers": 245,
+            "spanDevicePx": 306.80061915460107,
+            "distDevicePx": 193.26797059955496,
+            "angleDeg": -73.08958064164892,
+            "distCssPx": 96.63398529977748
+          }
+        ],
+        "centreBrightPixels": 25,
+        "centreBlobOffsetCssPx": 1.1014373547217864,
+        "centreBlobVector": [
+          -0.7242109314857714,
+          -0.8298691301000645
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 296797.9952292787,
+      "hud": {
+        "focus": "Focus 433 · camera 297 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 33,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 32399,
+        "centreBlobOffsetCssPx": 7.788062097062291,
+        "centreBlobVector": [
+          -4.986327134510162,
+          -5.982512259523247
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 433 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.22734645031016829,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 433 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.022734645104843486,
+      "pixel": {
+        "thinPixelCount": 2011,
+        "lineFound": true,
+        "lineDistCssPx": 194.86961369441943,
+        "lines": [
+          {
+            "inliers": 2011,
+            "spanDevicePx": 965.521957714044,
+            "distDevicePx": 389.73922738883886,
+            "angleDeg": -9.169012364482851,
+            "distCssPx": 194.86961369441943
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 433 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002273464510558175,
+      "pixel": {
+        "thinPixelCount": 2031,
+        "lineFound": true,
+        "lineDistCssPx": 15.381702982771515,
+        "lines": [
+          {
+            "inliers": 2030,
+            "spanDevicePx": 956.6073975976245,
+            "distDevicePx": 30.76340596554303,
+            "angleDeg": -4.945444410752248,
+            "distCssPx": 15.381702982771515
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 296797.9952292787,
+      "hud": {
+        "focus": "Focus 433 · camera 297 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 4,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 32325,
+        "centreBlobOffsetCssPx": 7.886753167213634,
+        "centreBlobVector": [
+          -5.105485668751783,
+          -6.011230456963403
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 433 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.22734645031016829,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 433 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.022734645104843486,
+      "pixel": {
+        "thinPixelCount": 2014,
+        "lineFound": true,
+        "lineDistCssPx": 163.61199689515303,
+        "lines": [
+          {
+            "inliers": 2014,
+            "spanDevicePx": 963.5208779096324,
+            "distDevicePx": 327.22399379030605,
+            "angleDeg": -8.432107513003306,
+            "distCssPx": 163.61199689515303
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 433 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002273464510558175,
+      "pixel": {
+        "thinPixelCount": 2026,
+        "lineFound": true,
+        "lineDistCssPx": 13.359836612972288,
+        "lines": [
+          {
+            "inliers": 2019,
+            "spanDevicePx": 956.6066212798894,
+            "distDevicePx": 26.719673225944575,
+            "angleDeg": -4.89779111229686,
+            "distCssPx": 13.359836612972288
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 296797.9952292787,
+      "hud": {
+        "focus": "Focus 433 · camera 297 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 33,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 31631,
+        "centreBlobOffsetCssPx": 8.876513455062346,
+        "centreBlobVector": [
+          -6.280863740827499,
+          -6.2724191335609305
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 433 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.22734645031016829,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 433 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.022734645104843486,
+      "pixel": {
+        "thinPixelCount": 962,
+        "lineFound": true,
+        "lineDistCssPx": 230.81064740014128,
+        "lines": [
+          {
+            "inliers": 962,
+            "spanDevicePx": 484.20036741027894,
+            "distDevicePx": 461.62129480028256,
+            "angleDeg": -16.181537777152535,
+            "distCssPx": 230.81064740014128
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 433 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002273464510558175,
+      "pixel": {
+        "thinPixelCount": 2010,
+        "lineFound": true,
+        "lineDistCssPx": 17.69184770552505,
+        "lines": [
+          {
+            "inliers": 2009,
+            "spanDevicePx": 966.8390725426941,
+            "distDevicePx": 35.3836954110501,
+            "angleDeg": -9.678869370446467,
+            "distCssPx": 17.69184770552505
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 296797.9952292787,
+      "hud": {
+        "focus": "Focus 433 · camera 297 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 167,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 18367,
+        "centreBlobOffsetCssPx": 26.110856694222004,
+        "centreBlobVector": [
+          -25.717916820160326,
+          -4.512825250052657
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 433 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.22734645031016829,
+      "pixel": {
+        "thinPixelCount": 166,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 433 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.022734645104843486,
+      "pixel": {
+        "thinPixelCount": 2014,
+        "lineFound": true,
+        "lineDistCssPx": 40.23575653619665,
+        "lines": [
+          {
+            "inliers": 2014,
+            "spanDevicePx": 963.2274961106044,
+            "distDevicePx": 80.4715130723933,
+            "angleDeg": 81.72236761839076,
+            "distCssPx": 40.23575653619665
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 433 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002273464510558175,
+      "pixel": {
+        "thinPixelCount": 2010,
+        "lineFound": true,
+        "lineDistCssPx": 4.096374277041917,
+        "lines": [
+          {
+            "inliers": 1209,
+            "spanDevicePx": 574.3578046244835,
+            "distDevicePx": 8.192748554083835,
+            "angleDeg": 84.91077797013553,
+            "distCssPx": 4.096374277041917
+          },
+          {
+            "inliers": 798,
+            "spanDevicePx": 402.05717086340997,
+            "distDevicePx": 91.26870141094471,
+            "angleDeg": 74.24469211121097,
+            "distCssPx": 45.63435070547236
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 296797.9952292787,
+      "hud": {
+        "focus": "Focus 433 · camera 297 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.49620904446991,
+      "pixel": {
+        "thinPixelCount": 98,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20065,
+        "centreBlobOffsetCssPx": 24.076988581669724,
+        "centreBlobVector": [
+          -23.48546088141987,
+          -5.3041970503697655
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 433 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.22734645031016829,
+      "pixel": {
+        "thinPixelCount": 2028,
+        "lineFound": true,
+        "lineDistCssPx": 142.8816166663123,
+        "lines": [
+          {
+            "inliers": 2020,
+            "spanDevicePx": 957.1455242069459,
+            "distDevicePx": 285.7632333326246,
+            "angleDeg": 84.7582734298581,
+            "distCssPx": 142.8816166663123
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 433 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.022734645104843486,
+      "pixel": {
+        "thinPixelCount": 2033,
+        "lineFound": true,
+        "lineDistCssPx": 14.801779657875386,
+        "lines": [
+          {
+            "inliers": 1788,
+            "spanDevicePx": 826.4778364122085,
+            "distDevicePx": 29.603559315750772,
+            "angleDeg": -83.44258038549039,
+            "distCssPx": 14.801779657875386
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-433",
+      "why": "Eros",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 433 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.002273464510558175,
+      "pixel": {
+        "thinPixelCount": 2054,
+        "lineFound": true,
+        "lineDistCssPx": 1.4940662152268942,
+        "lines": [
+          {
+            "inliers": 1107,
+            "spanDevicePx": 516.6278003615282,
+            "distDevicePx": 2.9881324304537884,
+            "angleDeg": -82.23090514735198,
+            "distCssPx": 1.4940662152268942
+          },
+          {
+            "inliers": 943,
+            "spanDevicePx": 448.36723516254193,
+            "distDevicePx": 29.586781692377247,
+            "angleDeg": 85.4069999096089,
+            "distCssPx": 14.793390846188624
+          }
+        ],
+        "centreBrightPixels": 22,
+        "centreBlobOffsetCssPx": 1.466874268439484,
+        "centreBlobVector": [
+          -1.4605831533477271,
+          -0.13570914326854222
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 47256.435817534904,
+      "hud": {
+        "focus": "Focus 3200 · camera 47 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 1483,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 8024,
+        "centreBlobOffsetCssPx": 38.33335961551677,
+        "centreBlobVector": [
+          -38.183508508601705,
+          3.386168540706848
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 3200 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.036198300340520226,
+      "pixel": {
+        "thinPixelCount": 1861,
+        "lineFound": true,
+        "lineDistCssPx": 19.205624676314926,
+        "lines": [
+          {
+            "inliers": 1861,
+            "spanDevicePx": 1213.9656638331103,
+            "distDevicePx": 38.41124935262985,
+            "angleDeg": -38.24792166306704,
+            "distCssPx": 19.205624676314926
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 3200 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0036198300343500203,
+      "pixel": {
+        "thinPixelCount": 1845,
+        "lineFound": true,
+        "lineDistCssPx": 1.932519857752311,
+        "lines": [
+          {
+            "inliers": 1053,
+            "spanDevicePx": 679.4111537586085,
+            "distDevicePx": 3.865039715504622,
+            "angleDeg": -37.09117514882984,
+            "distCssPx": 1.932519857752311
+          },
+          {
+            "inliers": 792,
+            "spanDevicePx": 597.5558137737814,
+            "distDevicePx": 63.17028882794656,
+            "angleDeg": -44.23286329835989,
+            "distCssPx": 31.58514441397328
+          }
+        ],
+        "centreBrightPixels": 15,
+        "centreBlobOffsetCssPx": 1.8880839530590716,
+        "centreBlobVector": [
+          -1.1315855494229936,
+          -1.5114149523331548
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 3200 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00036198300343529997,
+      "pixel": {
+        "thinPixelCount": 1828,
+        "lineFound": true,
+        "lineDistCssPx": 0.22229873036121717,
+        "lines": [
+          {
+            "inliers": 948,
+            "spanDevicePx": 614.6041348313149,
+            "distDevicePx": 0.44459746072243433,
+            "angleDeg": -36.97612130189331,
+            "distCssPx": 0.22229873036121717
+          },
+          {
+            "inliers": 870,
+            "spanDevicePx": 651.990797434602,
+            "distDevicePx": 14.856010509695649,
+            "angleDeg": -44.37927913683979,
+            "distCssPx": 7.428005254847824
+          }
+        ],
+        "centreBrightPixels": 19,
+        "centreBlobOffsetCssPx": 0.19346932616557913,
+        "centreBlobVector": [
+          -0.08664369679772221,
+          -0.17298338062423113
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 47256.435817534904,
+      "hud": {
+        "focus": "Focus 3200 · camera 47 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 1408,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 7823,
+        "centreBlobOffsetCssPx": 38.07387383009563,
+        "centreBlobVector": [
+          -37.952632467323554,
+          3.0360430218129864
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 3200 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.036198300340520226,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 3200 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0036198300343500203,
+      "pixel": {
+        "thinPixelCount": 1549,
+        "lineFound": true,
+        "lineDistCssPx": 52.7838500087621,
+        "lines": [
+          {
+            "inliers": 1549,
+            "spanDevicePx": 1142.2980693722907,
+            "distDevicePx": 105.5677000175242,
+            "angleDeg": -48.14076246128382,
+            "distCssPx": 52.7838500087621
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 3200 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00036198300343529997,
+      "pixel": {
+        "thinPixelCount": 1833,
+        "lineFound": true,
+        "lineDistCssPx": 5.224033394385856,
+        "lines": [
+          {
+            "inliers": 1107,
+            "spanDevicePx": 825.9175859591917,
+            "distDevicePx": 10.448066788771712,
+            "angleDeg": -44.74874120955392,
+            "distCssPx": 5.224033394385856
+          },
+          {
+            "inliers": 708,
+            "spanDevicePx": 447.1976081690851,
+            "distDevicePx": 154.7780140672642,
+            "angleDeg": -36.624375328898864,
+            "distCssPx": 77.3890070336321
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 47256.435817534904,
+      "hud": {
+        "focus": "Focus 3200 · camera 47 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 1447,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 8002,
+        "centreBlobOffsetCssPx": 35.43333477887054,
+        "centreBlobVector": [
+          -35.07814710808793,
+          5.004478895435426
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 3200 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.036198300340520226,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 3200 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0036198300343500203,
+      "pixel": {
+        "thinPixelCount": 911,
+        "lineFound": true,
+        "lineDistCssPx": 178.5147751442678,
+        "lines": [
+          {
+            "inliers": 911,
+            "spanDevicePx": 662.6687501270521,
+            "distDevicePx": 357.0295502885356,
+            "angleDeg": -57.16635272872467,
+            "distCssPx": 178.5147751442678
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 3200 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00036198300343529997,
+      "pixel": {
+        "thinPixelCount": 1746,
+        "lineFound": true,
+        "lineDistCssPx": 17.1608724775283,
+        "lines": [
+          {
+            "inliers": 1725,
+            "spanDevicePx": 1279.9412992611428,
+            "distDevicePx": 34.3217449550566,
+            "angleDeg": -45.609797327940846,
+            "distCssPx": 17.1608724775283
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 47256.435817534904,
+      "hud": {
+        "focus": "Focus 3200 · camera 47 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 1734,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 5207,
+        "centreBlobOffsetCssPx": 41.19908468360344,
+        "centreBlobVector": [
+          -38.1169347212045,
+          15.635340297740953
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 3200 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.036198300340520226,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 3200 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0036198300343500203,
+      "pixel": {
+        "thinPixelCount": 499,
+        "lineFound": true,
+        "lineDistCssPx": 244.73452217490194,
+        "lines": [
+          {
+            "inliers": 499,
+            "spanDevicePx": 369.1124223762705,
+            "distDevicePx": 489.4690443498039,
+            "angleDeg": 44.75871907154331,
+            "distCssPx": 244.73452217490194
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 3200 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00036198300343529997,
+      "pixel": {
+        "thinPixelCount": 1848,
+        "lineFound": true,
+        "lineDistCssPx": 33.486998774301725,
+        "lines": [
+          {
+            "inliers": 1841,
+            "spanDevicePx": 1220.8092186173576,
+            "distDevicePx": 66.97399754860345,
+            "angleDeg": 51.39745833751558,
+            "distCssPx": 33.486998774301725
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 47256.435817534904,
+      "hud": {
+        "focus": "Focus 3200 · camera 47 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 1942,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 5251,
+        "centreBlobOffsetCssPx": 40.32138660055426,
+        "centreBlobVector": [
+          -37.8561121329127,
+          13.88268675623334
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 3200 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.036198300340520226,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 3200 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0036198300343500203,
+      "pixel": {
+        "thinPixelCount": 302,
+        "lineFound": true,
+        "lineDistCssPx": 281.0741297894232,
+        "lines": [
+          {
+            "inliers": 302,
+            "spanDevicePx": 223.51721932229867,
+            "distDevicePx": 562.1482595788464,
+            "angleDeg": 43.60861094237279,
+            "distCssPx": 281.0741297894232
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-3200",
+      "why": "Phaethon (e=0.89)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 3200 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00036198300343529997,
+      "pixel": {
+        "thinPixelCount": 1843,
+        "lineFound": true,
+        "lineDistCssPx": 40.77910095317449,
+        "lines": [
+          {
+            "inliers": 1833,
+            "spanDevicePx": 1205.5110828589732,
+            "distDevicePx": 81.55820190634898,
+            "angleDeg": 51.17015593753654,
+            "distCssPx": 40.77910095317449
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 1P · camera 5 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 18,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 8288,
+        "centreBlobOffsetCssPx": 35.61472803232089,
+        "centreBlobVector": [
+          21.907164915882674,
+          28.079974682404952
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1P · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1P · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1P · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 1P · camera 5 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 18,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 8288,
+        "centreBlobOffsetCssPx": 35.61491536397737,
+        "centreBlobVector": [
+          21.90679121365656,
+          28.080503825688936
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1P · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1P · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1P · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 1P · camera 5 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 17,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 8285,
+        "centreBlobOffsetCssPx": 35.618109005200616,
+        "centreBlobVector": [
+          21.90300747397248,
+          28.087505277284038
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1P · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1P · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1P · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 1P · camera 5 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 19,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 8258,
+        "centreBlobOffsetCssPx": 35.64675625875406,
+        "centreBlobVector": [
+          21.86988544744497,
+          28.149588669937202
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1P · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1P · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1P · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 5250,
+      "hud": {
+        "focus": "Focus 1P · camera 5 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 109.05243975625062,
+      "pixel": {
+        "thinPixelCount": 19,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 8260,
+        "centreBlobOffsetCssPx": 35.644410438561316,
+        "centreBlobVector": [
+          21.87438686098443,
+          28.143119851370614
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1P · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003829986298931258,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1P · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0003829986298934787,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1P",
+      "why": "comet 1P/Halley",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1P · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.00003829986298934823,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 0,
+      "targetCameraM": 520548.21681835625,
+      "hud": {
+        "focus": "Focus 1036 · camera 521 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20118,
+        "centreBlobOffsetCssPx": 23.917268894360582,
+        "centreBlobVector": [
+          22.54293641651418,
+          7.990730197306561
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1036 · camera 149,598 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.3987385036465923,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1036 · camera 1,495,979 km",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0398738507629619,
+      "pixel": {
+        "thinPixelCount": 680,
+        "lineFound": true,
+        "lineDistCssPx": 222.77986741455044,
+        "lines": [
+          {
+            "inliers": 680,
+            "spanDevicePx": 505.2771190987613,
+            "distDevicePx": 445.5597348291009,
+            "angleDeg": -68.17704946919109,
+            "distCssPx": 222.77986741455044
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 0,
+      "day": 0,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1036 · camera 0.10 AU",
+        "date": "2026 Dec 15 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003987385076694493,
+      "pixel": {
+        "thinPixelCount": 1383,
+        "lineFound": true,
+        "lineDistCssPx": 21.83806613861651,
+        "lines": [
+          {
+            "inliers": 1383,
+            "spanDevicePx": 985.7548239085718,
+            "distDevicePx": 43.67613227723302,
+            "angleDeg": -75.2263808394716,
+            "distCssPx": 21.83806613861651
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 0,
+      "targetCameraM": 520548.21681835625,
+      "hud": {
+        "focus": "Focus 1036 · camera 521 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20135,
+        "centreBlobOffsetCssPx": 23.893720696366945,
+        "centreBlobVector": [
+          22.532424746766537,
+          7.949825390994249
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1036 · camera 149,598 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.3987385036465923,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1036 · camera 1,495,979 km",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0398738507629619,
+      "pixel": {
+        "thinPixelCount": 866,
+        "lineFound": true,
+        "lineDistCssPx": 200.63778989025843,
+        "lines": [
+          {
+            "inliers": 866,
+            "spanDevicePx": 641.6391863945064,
+            "distDevicePx": 401.27557978051686,
+            "angleDeg": -68.95944718226225,
+            "distCssPx": 200.63778989025843
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 1,
+      "day": 1.25,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1036 · camera 0.10 AU",
+        "date": "2026 Dec 16 06:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003987385076694493,
+      "pixel": {
+        "thinPixelCount": 1383,
+        "lineFound": true,
+        "lineDistCssPx": 19.689019718171778,
+        "lines": [
+          {
+            "inliers": 1383,
+            "spanDevicePx": 985.2456544889988,
+            "distDevicePx": 39.378039436343556,
+            "angleDeg": -75.30186122820999,
+            "distCssPx": 19.689019718171778
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 0,
+      "targetCameraM": 520548.21681835625,
+      "hud": {
+        "focus": "Focus 1036 · camera 521 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 20316,
+        "centreBlobOffsetCssPx": 23.657106000727374,
+        "centreBlobVector": [
+          22.428570906176788,
+          7.524484795403026
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1036 · camera 149,598 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.3987385036465923,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1036 · camera 1,495,979 km",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0398738507629619,
+      "pixel": {
+        "thinPixelCount": 1427,
+        "lineFound": true,
+        "lineDistCssPx": 138.12528821591792,
+        "lines": [
+          {
+            "inliers": 1427,
+            "spanDevicePx": 973.147735438115,
+            "distDevicePx": 276.25057643183584,
+            "angleDeg": -78.39231924593173,
+            "distCssPx": 138.12528821591792
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 2,
+      "day": 13.75,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1036 · camera 0.10 AU",
+        "date": "2026 Dec 28 18:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003987385076694493,
+      "pixel": {
+        "thinPixelCount": 1479,
+        "lineFound": true,
+        "lineDistCssPx": 13.487420809733976,
+        "lines": [
+          {
+            "inliers": 1479,
+            "spanDevicePx": 961.1621932653386,
+            "distDevicePx": 26.974841619467952,
+            "angleDeg": -82.59380459818136,
+            "distCssPx": 13.487420809733976
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 0,
+      "targetCameraM": 520548.21681835625,
+      "hud": {
+        "focus": "Focus 1036 · camera 521 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 21802,
+        "centreBlobOffsetCssPx": 21.30976735025364,
+        "centreBlobVector": [
+          21.091003916625425,
+          3.045609678016376
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1036 · camera 149,598 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.3987385036465923,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1036 · camera 1,495,979 km",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0398738507629619,
+      "pixel": {
+        "thinPixelCount": 1748,
+        "lineFound": true,
+        "lineDistCssPx": 168.322641256834,
+        "lines": [
+          {
+            "inliers": 1748,
+            "spanDevicePx": 980.8327842257579,
+            "distDevicePx": 336.645282513668,
+            "angleDeg": 76.33093631204966,
+            "distCssPx": 168.322641256834
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 3,
+      "day": 150,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1036 · camera 0.10 AU",
+        "date": "2027 May 14 00:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003987385076694493,
+      "pixel": {
+        "thinPixelCount": 1797,
+        "lineFound": true,
+        "lineDistCssPx": 15.804206415136264,
+        "lines": [
+          {
+            "inliers": 1797,
+            "spanDevicePx": 999.7058765101914,
+            "distDevicePx": 31.608412830272528,
+            "angleDeg": 72.47864297953278,
+            "distCssPx": 15.804206415136264
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 0,
+      "targetCameraM": 520548.21681835625,
+      "hud": {
+        "focus": "Focus 1036 · camera 521 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 114.4962090444699,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 21703,
+        "centreBlobOffsetCssPx": 21.493794021342016,
+        "centreBlobVector": [
+          21.221220655923048,
+          3.4121804325830567
+        ]
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 1,
+      "targetCameraM": 149597870.7,
+      "hud": {
+        "focus": "Focus 1036 · camera 149,598 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.3987385036465923,
+      "pixel": {
+        "thinPixelCount": 0,
+        "lineFound": false,
+        "lineDistCssPx": null,
+        "lines": [],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 2,
+      "targetCameraM": 1495978707,
+      "hud": {
+        "focus": "Focus 1036 · camera 1,495,979 km",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.0398738507629619,
+      "pixel": {
+        "thinPixelCount": 1676,
+        "lineFound": true,
+        "lineDistCssPx": 148.49017035413485,
+        "lines": [
+          {
+            "inliers": 1676,
+            "spanDevicePx": 962.9394950122996,
+            "distDevicePx": 296.9803407082697,
+            "angleDeg": 81.80378070707198,
+            "distCssPx": 148.49017035413485
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    },
+    {
+      "bodyId": "asteroid-1036",
+      "why": "Ganymed (largest NEA)",
+      "dateIndex": 4,
+      "day": 137.5,
+      "zoomIndex": 3,
+      "targetCameraM": 14959787070,
+      "hud": {
+        "focus": "Focus 1036 · camera 0.10 AU",
+        "date": "2027 May 01 12:00 TDB"
+      },
+      "expectedDotDiameterCssPx": 0.003987385076694493,
+      "pixel": {
+        "thinPixelCount": 1723,
+        "lineFound": true,
+        "lineDistCssPx": 14.127032596011361,
+        "lines": [
+          {
+            "inliers": 1723,
+            "spanDevicePx": 974.1725048573048,
+            "distDevicePx": 28.254065192022722,
+            "angleDeg": 78.0893276452847,
+            "distCssPx": 14.127032596011361
+          }
+        ],
+        "centreBrightPixels": 0,
+        "centreBlobOffsetCssPx": null,
+        "centreBlobVector": null
+      }
+    }
+  ]
+}
