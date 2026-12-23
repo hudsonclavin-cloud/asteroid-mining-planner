@@ -45,6 +45,8 @@ already established as the project's accuracy foundation, applied only where
 staleness demands it. Bounded re-anchor (~12k bodies at >180d, not all 42k)
 uses the Slice 8 9k-ingestion fail-closed/resume-safe/overnight pattern.
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R9 / C1-F03).** "~12k bodies" above is the plan, not the result. The committed fixture `tests/fixtures/v2/nea-catalog-slice9.json` records `anchorSource` for all 41,906 bodies: `horizons-reanchor` 41,539 (99.12%), `sbdb` 309, `stale-unanchored` 58. The re-anchor date is 2026-05-01, the date `tools/slice18-research/dv-scope.mjs` records. The plan understated the re-anchor by a factor of about 3.5. The original line is left as written.
+
 DEC-4 — Quality: ingest all, visually down-rank / flag low-confidence. NEAs are
 disproportionately short-arc/uncertain. Matches the honest-astronomy thesis.
 Quality fields feed both UI down-rank and INV-014 tier assignment — ingest once,
@@ -429,6 +431,8 @@ The Slice 9 A.3 cutover harness references
 Verified: zero commits in `git log --all` (including `--diff-filter=D`) ever
 touched the path; no generator exists; disk-wide recovery found nothing. The
 "committed" provenance claim in this document was FALSE from the start.
+
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R10 / C1-F10).** `.gitignore:17` above is the wrong line: it is a comment. The rule that excludes the path is the `tools/slice9-research/data/*` glob in `.gitignore` (line 19 at e574724). Cite it by its text, which survives edits to `.gitignore`. The original citation is left as written.
 
 Disposition: OPT-2 RETIRE. The A.3 sample-dependent harness is retired, not
 fixed. Its expected values `26/58/66/61` were measured from the lost sample; a

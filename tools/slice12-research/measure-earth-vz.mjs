@@ -127,7 +127,7 @@ for (const sample of earth) {
   if (speed > maxSpeed) maxSpeed = speed;
 
   const prior = perYearMax.get(year);
-  if (prior === undefined || absVz > prior.absVzKmS) {
+  if (prior === undefined || absVz / 1000 > prior.absVzKmS) {
     perYearMax.set(year, { absVzKmS: absVz / 1000, dateTdb: dateStr });
   }
 }

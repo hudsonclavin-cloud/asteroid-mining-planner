@@ -1,6 +1,7 @@
 # Slice 10 Founding Document — Lambert Solver + Earth-Departure Screening
 
 **Status:** SKELETON. DECs locked where research supports the choice; OQs open pending measurement or pre-research diagnostic.
+> *Annotation (2026-12-21, additive; S21 carried, WS2-R8 / A4-F19, ledger C-10):* the status above is the state at opening. This slice is recorded complete below: Phase D (verification) COMPLETE 2026-06-02 and Phase E (cutover + deploy) COMPLETE 2026-06-02.
 **Date opened:** 2026-05-22
 **Inherits invariants from:** Slice 8 (INV-001 through INV-013), Slice 9 (INV-014 three-gate)
 **Research library:** src/v2/research/slice-10-lambert/, slice-11-porkchop/, slice-12-deltav-propulsion/, slice-13-spacecraft-sizing/
@@ -33,6 +34,7 @@ This is the first slice that turns the catalog from "things to look at" into "th
 - Spacecraft sizing and propulsion mass-ratio (Slice 13)
 - Composition-weighted scoring (Slice 14)
 - Economic feasibility ranking (Slice 17)
+  - *Annotation (2026-12-21, additive; S21 carried, WS2-R8 / A4-F19, ledger C-09):* superseded. Slice 17 is Target Compare (`SLICE_17_FOUNDING.md`, M10 = A, 2026-08-04, which supersedes any prior use of "Slice 17" for economic ranking); economic ranking is unscheduled there.
 
 ## 3. Inherited Invariants
 
@@ -345,6 +347,7 @@ Absolute v_infinity deviation directly measures the operationally meaningful qua
 
 **Actions taken:**
 - Extended fixture at tests/fixtures/v2/horizons-inner-solar-system-2026-2040.json
+  - *Annotation (2026-12-21, additive; S21 carried, WS2-R4 / B4-F10):* that path does not exist. The fixture is `src/v2/data/horizons-inner-solar-system-2026-2040.json` (moved at `197adfd`, "move long Earth fixture to production data path"). The plain-file citations and the generator's output path were corrected in S21 carried commit `7db3588`.
 - Generator script at tools/slice10-research/extend-horizons-fixture.mjs
 - Fixture spec documented at src/v2/boundary/[slice10-fixture-spec.md or updated slice2-fixture-spec.md]
 - Existing narrow-window fixture preserved in place; code migration to the new fixture is a follow-on dispatch.
@@ -442,6 +445,8 @@ Both cases were treated honestly in the engineering record rather than retrofitt
 - Verification report: /tmp/finding-1-verification.md (transient; reproducible via Dispatch 22)
 - Resolution commits: see table above
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R5 / B4-F16).** Neither `/tmp` file above was retained, and neither can be rebuilt from this repository: `git ls-files` holds no copy, and `git log --all --diff-filter=A` finds no commit that ever added either path. The resolution commits in the table above are the durable record. The original lines are left as written.
+
 The multi-agent audit pattern is documented for reuse in future slices' close-out.
 
 ## 7. Status
@@ -475,6 +480,8 @@ Aggregate counts unchanged. The cache contract is now stable for Slice 11+ consu
 - Phase C.2 catalog list UI integration: PENDING. This is the deferred Slice 9 list-surface work that will consume the screening cache.
 - Phase C.3 per-body badges, departure-energy tag, and fidelity tag per INV-016: PENDING.
 - Phase C.4 honesty-layer UI surfacing per OQ-1 resolution: PENDING.
+
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R3 / B4-F04).** Superseded: the three "PENDING" lines above were not updated when Phase C.2, C.3 and C.4 shipped. The Phase D record below lists them as verified in the browser (C.2 `eeebf40`, C.3 `e350034`, C.4 `d0fdec9`). F9 in the findings table ("Phase C status text drift", Refreshed) refreshed that table's text, not these three lines. The original lines are left as written.
 
 **Phase D (verification): COMPLETE 2026-06-02.**
 

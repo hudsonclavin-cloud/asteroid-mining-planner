@@ -1,0 +1,98 @@
+// WS4 second route: for a sample of bodies, recompute the screening grid and pick the best
+// supported cell by calling the production orbitSupportPart on EVERY cell, built the way the
+// MCP cell tools build one (depJD from the departure date via utcMidnightToJdTdb). Compare with
+// the regenerated cache's supportedMinC3 fields.
+//
+// usage: node route2.mjs <repo> <ws4dir> <cache.json> <out.json> <nRandom> [des ...]
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [repo, ws4, cachePath, outPath, nRandomArg, ...forced] = process.argv.slice(2);
+const compiled = path.join(ws4, 'compiled');
+const imp = (rel) => import(pathToFileURL(path.join(compiled, rel)).href);
+const { lambert } = await imp('core/lambert/izzo.js');
+const { propagateKeplerianStateVectors } = await imp('core/propagators/keplerian.js');
+const { utcStringToTdbSeconds, TDB_MINUS_UTC_SECONDS } = await imp('core/units/utc-to-tdb.js');
+const { interpolateBodyStateSeries } = await imp('core/interpolators/hermite.js');
+const { ingestSlice9Fixture } = await imp('boundary/slice9-nea-catalog.js');
+const { ingestSlice2Fixture } = await imp('boundary/horizons.js');
+const { orbitSupportPart, isFailing } = await imp('porkchop/eligibility.js');
+const { utcMidnightToJdTdb } = await import(pathToFileURL(path.join(ws4, 'mcp-shim/compute-shared.mjs')).href);
+
+const MU_SUN = 1.32712440018e11;
+const DAY = 86_400;
+const UNIX_TO_J2000_SECONDS = 946_728_000;
+const cache = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+const md = cache.metadata;
+const startTdb = utcStringToTdbSeconds(md.screeningWindow.startUtc);
+const endTdb = utcStringToTdbSeconds(md.screeningWindow.endUtc);
+const deps = [];
+for (let t = startTdb; t <= endTdb; t += md.departureGridSpacingDays * DAY) deps.push(t);
+const tofs = [];
+for (let d = md.tofMinDays; d <= 1826; d += md.tofGridSpacingDays) tofs.push(d);
+const depDate = (t) => new Date((t + UNIX_TO_J2000_SECONDS - TDB_MINUS_UTC_SECONDS) * 1000).toISOString().slice(0, 10);
+const horizons = ingestSlice2Fixture(JSON.parse(fs.readFileSync(path.join(repo, 'src/v2/data/horizons-inner-solar-system-2026-2040.json'), 'utf8')));
+const earthSeries = horizons.earth.map((s) => s.state);
+const earth = deps.map((t) => {
+  const e = interpolateBodyStateSeries('earth', earthSeries, t);
+  return { r: [e.positionM.x / 1000, e.positionM.y / 1000, e.positionM.z / 1000], v: [e.velocityMps.x / 1000, e.velocityMps.y / 1000, e.velocityMps.z / 1000] };
+});
+const cat = ingestSlice9Fixture(JSON.parse(fs.readFileSync(path.join(repo, 'tests/fixtures/v2/nea-catalog-slice9.json'), 'utf8')));
+const bodyByDes = new Map(Object.values(cat.asteroids).map((b) => [b.designation, b]));
+const tiers = JSON.parse(fs.readFileSync(path.join(repo, 'docs/tier-sizing-per-body.json'), 'utf8')).records;
+const rowByDes = new Map(cache.bodies.map((b) => [b.designation, b]));
+
+// Deterministic sample: forced designations, then a seeded pick weighted to L1 (3 of 4) and other tiers.
+let seed = 20261219;
+const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+const all = cache.bodies.map((b) => b.designation);
+const l1 = all.filter((d) => tiers[d].tier === 'L1');
+const other = all.filter((d) => tiers[d].tier !== 'L1');
+const nRandom = Number(nRandomArg);
+const sample = [...forced];
+while (sample.length < forced.length + nRandom) {
+  const pool = sample.length % 4 === 3 ? other : l1;
+  const d = pool[Math.floor(rnd() * pool.length)];
+  if (!sample.includes(d)) sample.push(d);
+}
+
+const results = [];
+const t0 = Date.now();
+for (const des of sample) {
+  const body = bodyByDes.get(des);
+  const tier = tiers[des];
+  let best = Infinity, bestDate = null, bestTof = null, sup = Infinity, supDate = null, supTof = null, cellsChecked = 0, cellsSupported = 0;
+  for (let i = 0; i < deps.length; i += 1) {
+    const date = depDate(deps[i]);
+    const depJD = utcMidnightToJdTdb(date);
+    for (const tofDays of tofs) {
+      let st;
+      try { st = propagateKeplerianStateVectors(body.elements, deps[i] + tofDays * DAY); } catch { continue; }
+      const res = lambert(MU_SUN, earth[i].r, [st.positionM.x / 1000, st.positionM.y / 1000, st.positionM.z / 1000], tofDays * DAY);
+      if (!res.ok) continue;
+      const dx = res.v1[0] - earth[i].v[0], dy = res.v1[1] - earth[i].v[1], dz = res.v1[2] - earth[i].v[2];
+      const vInf = Math.sqrt(dx * dx + dy * dy + dz * dz); // the generator's arithmetic: magnitude, then square
+      const c3 = vInf * vInf;
+      if (c3 < best) { best = c3; bestDate = date; bestTof = tofDays; }
+      cellsChecked += 1;
+      if (!isFailing(orbitSupportPart(tier, { status: 'ok', depJD, tofDays }))) {
+        cellsSupported += 1;
+        if (c3 < sup) { sup = c3; supDate = date; supTof = tofDays; }
+      }
+    }
+  }
+  const row = rowByDes.get(des);
+  const r2 = { best: bestDate === null ? null : best, bestDate, bestTof, sup: supDate === null ? null : sup, supDate, supTof };
+  const agreeOverall = r2.best === row.minC3 && r2.bestDate === row.minC3Date && r2.bestTof === row.minC3TofDays;
+  const agreeSupported = r2.sup === row.supportedMinC3 && r2.supDate === row.supportedMinC3Date && r2.supTof === row.supportedMinC3TofDays;
+  results.push({ des, tier: tier.tier, subReason: tier.subReason, cellsChecked, cellsSupported, route2: r2,
+    generator: { minC3: row.minC3, minC3Date: row.minC3Date, minC3TofDays: row.minC3TofDays, sup: row.supportedMinC3, supDate: row.supportedMinC3Date, supTof: row.supportedMinC3TofDays },
+    agreeOverall, agreeSupported,
+    relDiffSupported: r2.sup !== null && row.supportedMinC3 !== null ? Math.abs(r2.sup - row.supportedMinC3) / Math.max(1e-300, Math.abs(row.supportedMinC3)) : null });
+}
+const summary = { n: results.length, seconds: (Date.now() - t0) / 1000, agreeOverall: results.filter((r) => r.agreeOverall).length, agreeSupported: results.filter((r) => r.agreeSupported).length,
+  byTier: results.reduce((m, r) => ((m[r.tier] = (m[r.tier] ?? 0) + 1), m), {}), withSupportedDifferent: results.filter((r) => r.generator.sup !== null && r.generator.supDate !== r.generator.minC3Date).length,
+  noSupported: results.filter((r) => r.generator.sup === null).length };
+fs.writeFileSync(outPath, `${JSON.stringify({ summary, results }, null, 1)}\n`);
+console.log(JSON.stringify(summary));

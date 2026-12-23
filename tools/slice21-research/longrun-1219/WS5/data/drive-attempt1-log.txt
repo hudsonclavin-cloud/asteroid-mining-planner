@@ -1,0 +1,13 @@
+cold {"label":"14 y (today: 2026-01-01..2040-01-01) | default cells 200x100","wallMs":500.59999999962747,"m0ComputeMs":50,"m1ComputeMs":375,"cells":20000,"m0Ok":19866,"m1Ok":11448,"depStepDays":25.693467336683415}
+60 d | default cells 200x100 398 419 432 412 520 ms wall
+1 y | default cells 200x100 443 531 482 498 459 ms wall
+5 y | default cells 200x100 584 527 654 637 500 ms wall
+14 y (today: 2026-01-01..2040-01-01) | default cells 200x100 557 519 514 625 460 ms wall
+15 y | default cells 200x100 552 529 522 594 534 ms wall
+20 y | default cells 200x100 618 562 534 541 486 ms wall
+page.evaluate: Error: Uncaught AssertError: INV-008: Requested interpolation time is outside available sample range for body 'earth'
+    at Worker.<anonymous> (http://127.0.0.1:5180/assets/ws5-D75g2qXs.js:1:13953)
+    at run (/root/s21-longrun-1219-store/ws5/tools/drive.cjs:35:29)
+    at /root/s21-longrun-1219-store/ws5/tools/drive.cjs:41:52 {
+  log: []
+}

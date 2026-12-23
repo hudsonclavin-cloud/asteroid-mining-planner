@@ -18,14 +18,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const REPO = 'C:/Users/hudso/asteroid-mining-planner';
-const HERE = 'C:/Users/hudso/Documents/aster-slice18/audit';
-const OUT = path.join(HERE, 'dv-scope-results.json');
+// C2-F01: repo-relative paths (were absolute Windows home paths), and the aggregate is written next to the
+// per-body file so the two cannot drift apart. BUILD is a tsc build of src/v2 made first:
+//   node node_modules/typescript/bin/tsc --outDir .tmp-tests/audit-1-build --rootDir src/v2 --module NodeNext
+//     --target ES2020 --moduleResolution NodeNext --isolatedModules true src/v2/boundary/slice9-nea-catalog.ts
+const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+const BUILD = path.join(REPO, '.tmp-tests', 'audit-1-build');
+const OUT = path.join(REPO, 'tools', 'slice18-research', 'dv-scope-results.json');
 const RESEARCH_DIR = path.join(REPO, 'tools/slice18-research');
 const PER_BODY_OUT = path.join(RESEARCH_DIR, 'dv-scope-per-body.json');
 const CAD_PATH = path.join(RESEARCH_DIR, 'cad-wide/cad-all-0.3.json');
 
-const { ingestSlice9Fixture } = await import(pathToFileURL('C:/Users/hudso/Documents/aster-slice18/build-v2x/boundary/slice9-nea-catalog.js').href);
+const { ingestSlice9Fixture } = await import(pathToFileURL(path.join(BUILD, 'boundary', 'slice9-nea-catalog.js')).href);
 
 const AU = 149597870.7;
 const SPD = 86400;

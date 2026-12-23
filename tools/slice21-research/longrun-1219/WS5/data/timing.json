@@ -1,0 +1,1011 @@
+{
+ "startedUtc": "2026-12-19T08:35:41.639Z",
+ "browserVersion": "158.0.8127.88",
+ "configs": [
+  {
+   "cfg": {
+    "label": "60 d | default cells 200x100",
+    "startUtc": "2026-01-01",
+    "endUtc": "2026-03-02",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "default-cells",
+    "spanDays": 60
+   },
+   "runs": [
+    {
+     "label": "60 d | default cells 200x100",
+     "wallMs": 473.20000000018626,
+     "m0ComputeMs": 30,
+     "m1ComputeMs": 368,
+     "cells": 20000,
+     "m0Ok": 19904,
+     "m1Ok": 12825,
+     "depStepDays": 0.3015075376884422
+    },
+    {
+     "label": "60 d | default cells 200x100",
+     "wallMs": 472.20000000018626,
+     "m0ComputeMs": 42,
+     "m1ComputeMs": 342,
+     "cells": 20000,
+     "m0Ok": 19904,
+     "m1Ok": 12825,
+     "depStepDays": 0.3015075376884422
+    },
+    {
+     "label": "60 d | default cells 200x100",
+     "wallMs": 508.79999999981374,
+     "m0ComputeMs": 36,
+     "m1ComputeMs": 386,
+     "cells": 20000,
+     "m0Ok": 19904,
+     "m1Ok": 12825,
+     "depStepDays": 0.3015075376884422
+    },
+    {
+     "label": "60 d | default cells 200x100",
+     "wallMs": 481.20000000018626,
+     "m0ComputeMs": 42,
+     "m1ComputeMs": 362,
+     "cells": 20000,
+     "m0Ok": 19904,
+     "m1Ok": 12825,
+     "depStepDays": 0.3015075376884422
+    },
+    {
+     "label": "60 d | default cells 200x100",
+     "wallMs": 373.8999999994412,
+     "m0ComputeMs": 30,
+     "m1ComputeMs": 250,
+     "cells": 20000,
+     "m0Ok": 19904,
+     "m1Ok": 12825,
+     "depStepDays": 0.3015075376884422
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "1 y | default cells 200x100",
+    "startUtc": "2026-01-01",
+    "endUtc": "2027-01-01",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "default-cells",
+    "spanDays": 365
+   },
+   "runs": [
+    {
+     "label": "1 y | default cells 200x100",
+     "wallMs": 627.6000000005588,
+     "m0ComputeMs": 65,
+     "m1ComputeMs": 425,
+     "cells": 20000,
+     "m0Ok": 19882,
+     "m1Ok": 11613,
+     "depStepDays": 1.8341708542713568
+    },
+    {
+     "label": "1 y | default cells 200x100",
+     "wallMs": 625,
+     "m0ComputeMs": 44,
+     "m1ComputeMs": 491,
+     "cells": 20000,
+     "m0Ok": 19882,
+     "m1Ok": 11613,
+     "depStepDays": 1.8341708542713568
+    },
+    {
+     "label": "1 y | default cells 200x100",
+     "wallMs": 657.8999999994412,
+     "m0ComputeMs": 54,
+     "m1ComputeMs": 493,
+     "cells": 20000,
+     "m0Ok": 19882,
+     "m1Ok": 11613,
+     "depStepDays": 1.8341708542713568
+    },
+    {
+     "label": "1 y | default cells 200x100",
+     "wallMs": 583.0999999996275,
+     "m0ComputeMs": 39,
+     "m1ComputeMs": 433,
+     "cells": 20000,
+     "m0Ok": 19882,
+     "m1Ok": 11613,
+     "depStepDays": 1.8341708542713568
+    },
+    {
+     "label": "1 y | default cells 200x100",
+     "wallMs": 522.7000000001863,
+     "m0ComputeMs": 31,
+     "m1ComputeMs": 404,
+     "cells": 20000,
+     "m0Ok": 19882,
+     "m1Ok": 11613,
+     "depStepDays": 1.8341708542713568
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "5 y | default cells 200x100",
+    "startUtc": "2026-01-01",
+    "endUtc": "2031-01-01",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "default-cells",
+    "spanDays": 1826
+   },
+   "runs": [
+    {
+     "label": "5 y | default cells 200x100",
+     "wallMs": 522.7000000001863,
+     "m0ComputeMs": 37,
+     "m1ComputeMs": 413,
+     "cells": 20000,
+     "m0Ok": 19868,
+     "m1Ok": 11319,
+     "depStepDays": 9.175879396984925
+    },
+    {
+     "label": "5 y | default cells 200x100",
+     "wallMs": 483,
+     "m0ComputeMs": 29,
+     "m1ComputeMs": 378,
+     "cells": 20000,
+     "m0Ok": 19868,
+     "m1Ok": 11319,
+     "depStepDays": 9.175879396984925
+    },
+    {
+     "label": "5 y | default cells 200x100",
+     "wallMs": 542.4000000003725,
+     "m0ComputeMs": 29,
+     "m1ComputeMs": 445,
+     "cells": 20000,
+     "m0Ok": 19868,
+     "m1Ok": 11319,
+     "depStepDays": 9.175879396984925
+    },
+    {
+     "label": "5 y | default cells 200x100",
+     "wallMs": 430.29999999981374,
+     "m0ComputeMs": 29,
+     "m1ComputeMs": 337,
+     "cells": 20000,
+     "m0Ok": 19868,
+     "m1Ok": 11319,
+     "depStepDays": 9.175879396984925
+    },
+    {
+     "label": "5 y | default cells 200x100",
+     "wallMs": 421.40000000037253,
+     "m0ComputeMs": 29,
+     "m1ComputeMs": 320,
+     "cells": 20000,
+     "m0Ok": 19868,
+     "m1Ok": 11319,
+     "depStepDays": 9.175879396984925
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+    "startUtc": "2026-01-01",
+    "endUtc": "2040-01-01",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "default-cells",
+    "spanDays": 5113
+   },
+   "runs": [
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+     "wallMs": 474.79999999981374,
+     "m0ComputeMs": 28,
+     "m1ComputeMs": 372,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+     "wallMs": 482.59999999962747,
+     "m0ComputeMs": 28,
+     "m1ComputeMs": 374,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+     "wallMs": 584.8999999994412,
+     "m0ComputeMs": 40,
+     "m1ComputeMs": 468,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+     "wallMs": 516.5,
+     "m0ComputeMs": 44,
+     "m1ComputeMs": 355,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+     "wallMs": 451.5,
+     "m0ComputeMs": 43,
+     "m1ComputeMs": 327,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "15 y | default cells 200x100",
+    "startUtc": "2026-01-01",
+    "endUtc": "2041-01-01",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "default-cells",
+    "spanDays": 5479
+   },
+   "runs": [
+    {
+     "label": "15 y | default cells 200x100",
+     "wallMs": 475.90000000037253,
+     "m0ComputeMs": 28,
+     "m1ComputeMs": 366,
+     "cells": 20000,
+     "m0Ok": 19854,
+     "m1Ok": 11367,
+     "depStepDays": 27.532663316582916
+    },
+    {
+     "label": "15 y | default cells 200x100",
+     "wallMs": 432.40000000037253,
+     "m0ComputeMs": 36,
+     "m1ComputeMs": 323,
+     "cells": 20000,
+     "m0Ok": 19854,
+     "m1Ok": 11367,
+     "depStepDays": 27.532663316582916
+    },
+    {
+     "label": "15 y | default cells 200x100",
+     "wallMs": 459,
+     "m0ComputeMs": 25,
+     "m1ComputeMs": 365,
+     "cells": 20000,
+     "m0Ok": 19854,
+     "m1Ok": 11367,
+     "depStepDays": 27.532663316582916
+    },
+    {
+     "label": "15 y | default cells 200x100",
+     "wallMs": 503.1000000005588,
+     "m0ComputeMs": 29,
+     "m1ComputeMs": 379,
+     "cells": 20000,
+     "m0Ok": 19854,
+     "m1Ok": 11367,
+     "depStepDays": 27.532663316582916
+    },
+    {
+     "label": "15 y | default cells 200x100",
+     "wallMs": 544.0999999996275,
+     "m0ComputeMs": 44,
+     "m1ComputeMs": 431,
+     "cells": 20000,
+     "m0Ok": 19854,
+     "m1Ok": 11367,
+     "depStepDays": 27.532663316582916
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "20 y | default cells 200x100",
+    "startUtc": "2026-01-01",
+    "endUtc": "2046-01-01",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "default-cells",
+    "spanDays": 7305
+   },
+   "runs": [
+    {
+     "label": "20 y | default cells 200x100",
+     "wallMs": 447.6000000005588,
+     "m0ComputeMs": 27,
+     "m1ComputeMs": 348,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11387,
+     "depStepDays": 36.70854271356784
+    },
+    {
+     "label": "20 y | default cells 200x100",
+     "wallMs": 485.30000000074506,
+     "m0ComputeMs": 39,
+     "m1ComputeMs": 333,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11387,
+     "depStepDays": 36.70854271356784
+    },
+    {
+     "label": "20 y | default cells 200x100",
+     "wallMs": 564.1000000005588,
+     "m0ComputeMs": 35,
+     "m1ComputeMs": 396,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11387,
+     "depStepDays": 36.70854271356784
+    },
+    {
+     "label": "20 y | default cells 200x100",
+     "wallMs": 573.2000000001863,
+     "m0ComputeMs": 40,
+     "m1ComputeMs": 416,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11387,
+     "depStepDays": 36.70854271356784
+    },
+    {
+     "label": "20 y | default cells 200x100",
+     "wallMs": 570.4000000003725,
+     "m0ComputeMs": 41,
+     "m1ComputeMs": 436,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11387,
+     "depStepDays": 36.70854271356784
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | default cells 200x100",
+    "startUtc": "2026-01-01",
+    "endUtc": "2060-12-30",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "default-cells",
+    "spanDays": 12782
+   },
+   "runs": [
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | default cells 200x100",
+     "wallMs": 458.20000000018626,
+     "m0ComputeMs": 25,
+     "m1ComputeMs": 367,
+     "cells": 20000,
+     "m0Ok": 19875,
+     "m1Ok": 11436,
+     "depStepDays": 64.23115577889448
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | default cells 200x100",
+     "wallMs": 492.09999999962747,
+     "m0ComputeMs": 31,
+     "m1ComputeMs": 393,
+     "cells": 20000,
+     "m0Ok": 19875,
+     "m1Ok": 11436,
+     "depStepDays": 64.23115577889448
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | default cells 200x100",
+     "wallMs": 510.59999999962747,
+     "m0ComputeMs": 27,
+     "m1ComputeMs": 374,
+     "cells": 20000,
+     "m0Ok": 19875,
+     "m1Ok": 11436,
+     "depStepDays": 64.23115577889448
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | default cells 200x100",
+     "wallMs": 461.90000000037253,
+     "m0ComputeMs": 29,
+     "m1ComputeMs": 343,
+     "cells": 20000,
+     "m0Ok": 19875,
+     "m1Ok": 11436,
+     "depStepDays": 64.23115577889448
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | default cells 200x100",
+     "wallMs": 540,
+     "m0ComputeMs": 33,
+     "m1ComputeMs": 428,
+     "cells": 20000,
+     "m0Ok": 19875,
+     "m1Ok": 11436,
+     "depStepDays": 64.23115577889448
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "60 d | today's step, nDep 3",
+    "startUtc": "2026-01-01",
+    "endUtc": "2026-03-02",
+    "nDep": 3,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "todays-step",
+    "spanDays": 60
+   },
+   "runs": [
+    {
+     "label": "60 d | today's step, nDep 3",
+     "wallMs": 5.2999999998137355,
+     "m0ComputeMs": 0,
+     "m1ComputeMs": 4,
+     "cells": 300,
+     "m0Ok": 299,
+     "m1Ok": 190,
+     "depStepDays": 30
+    },
+    {
+     "label": "60 d | today's step, nDep 3",
+     "wallMs": 5,
+     "m0ComputeMs": 0,
+     "m1ComputeMs": 3,
+     "cells": 300,
+     "m0Ok": 299,
+     "m1Ok": 190,
+     "depStepDays": 30
+    },
+    {
+     "label": "60 d | today's step, nDep 3",
+     "wallMs": 7.800000000745058,
+     "m0ComputeMs": 0,
+     "m1ComputeMs": 5,
+     "cells": 300,
+     "m0Ok": 299,
+     "m1Ok": 190,
+     "depStepDays": 30
+    },
+    {
+     "label": "60 d | today's step, nDep 3",
+     "wallMs": 7.5,
+     "m0ComputeMs": 0,
+     "m1ComputeMs": 5,
+     "cells": 300,
+     "m0Ok": 299,
+     "m1Ok": 190,
+     "depStepDays": 30
+    },
+    {
+     "label": "60 d | today's step, nDep 3",
+     "wallMs": 6,
+     "m0ComputeMs": 0,
+     "m1ComputeMs": 3,
+     "cells": 300,
+     "m0Ok": 299,
+     "m1Ok": 190,
+     "depStepDays": 30
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "1 y | today's step, nDep 15",
+    "startUtc": "2026-01-01",
+    "endUtc": "2027-01-01",
+    "nDep": 15,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "todays-step",
+    "spanDays": 365
+   },
+   "runs": [
+    {
+     "label": "1 y | today's step, nDep 15",
+     "wallMs": 38.799999999813735,
+     "m0ComputeMs": 3,
+     "m1ComputeMs": 19,
+     "cells": 1500,
+     "m0Ok": 1491,
+     "m1Ok": 879,
+     "depStepDays": 26.071428571428573
+    },
+    {
+     "label": "1 y | today's step, nDep 15",
+     "wallMs": 33.59999999962747,
+     "m0ComputeMs": 3,
+     "m1ComputeMs": 22,
+     "cells": 1500,
+     "m0Ok": 1491,
+     "m1Ok": 879,
+     "depStepDays": 26.071428571428573
+    },
+    {
+     "label": "1 y | today's step, nDep 15",
+     "wallMs": 32.69999999925494,
+     "m0ComputeMs": 2,
+     "m1ComputeMs": 20,
+     "cells": 1500,
+     "m0Ok": 1491,
+     "m1Ok": 879,
+     "depStepDays": 26.071428571428573
+    },
+    {
+     "label": "1 y | today's step, nDep 15",
+     "wallMs": 31.5,
+     "m0ComputeMs": 3,
+     "m1ComputeMs": 22,
+     "cells": 1500,
+     "m0Ok": 1491,
+     "m1Ok": 879,
+     "depStepDays": 26.071428571428573
+    },
+    {
+     "label": "1 y | today's step, nDep 15",
+     "wallMs": 47.19999999925494,
+     "m0ComputeMs": 2,
+     "m1ComputeMs": 30,
+     "cells": 1500,
+     "m0Ok": 1491,
+     "m1Ok": 879,
+     "depStepDays": 26.071428571428573
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "5 y | today's step, nDep 72",
+    "startUtc": "2026-01-01",
+    "endUtc": "2031-01-01",
+    "nDep": 72,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "todays-step",
+    "spanDays": 1826
+   },
+   "runs": [
+    {
+     "label": "5 y | today's step, nDep 72",
+     "wallMs": 147,
+     "m0ComputeMs": 12,
+     "m1ComputeMs": 109,
+     "cells": 7200,
+     "m0Ok": 7145,
+     "m1Ok": 4092,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "5 y | today's step, nDep 72",
+     "wallMs": 188,
+     "m0ComputeMs": 9,
+     "m1ComputeMs": 148,
+     "cells": 7200,
+     "m0Ok": 7145,
+     "m1Ok": 4092,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "5 y | today's step, nDep 72",
+     "wallMs": 234.1000000005588,
+     "m0ComputeMs": 8,
+     "m1ComputeMs": 185,
+     "cells": 7200,
+     "m0Ok": 7145,
+     "m1Ok": 4092,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "5 y | today's step, nDep 72",
+     "wallMs": 209.5,
+     "m0ComputeMs": 17,
+     "m1ComputeMs": 144,
+     "cells": 7200,
+     "m0Ok": 7145,
+     "m1Ok": 4092,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "5 y | today's step, nDep 72",
+     "wallMs": 158.19999999925494,
+     "m0ComputeMs": 12,
+     "m1ComputeMs": 117,
+     "cells": 7200,
+     "m0Ok": 7145,
+     "m1Ok": 4092,
+     "depStepDays": 25.718309859154928
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "14 y (today: 2026-01-01..2040-01-01) | today's step, nDep 200",
+    "startUtc": "2026-01-01",
+    "endUtc": "2040-01-01",
+    "nDep": 200,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "todays-step",
+    "spanDays": 5113
+   },
+   "runs": [
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | today's step, nDep 200",
+     "wallMs": 462.29999999981374,
+     "m0ComputeMs": 29,
+     "m1ComputeMs": 359,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | today's step, nDep 200",
+     "wallMs": 594.4000000003725,
+     "m0ComputeMs": 35,
+     "m1ComputeMs": 387,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | today's step, nDep 200",
+     "wallMs": 372.70000000018626,
+     "m0ComputeMs": 28,
+     "m1ComputeMs": 274,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | today's step, nDep 200",
+     "wallMs": 491.5,
+     "m0ComputeMs": 27,
+     "m1ComputeMs": 397,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    },
+    {
+     "label": "14 y (today: 2026-01-01..2040-01-01) | today's step, nDep 200",
+     "wallMs": 554,
+     "m0ComputeMs": 38,
+     "m1ComputeMs": 410,
+     "cells": 20000,
+     "m0Ok": 19866,
+     "m1Ok": 11448,
+     "depStepDays": 25.693467336683415
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "15 y | today's step, nDep 214",
+    "startUtc": "2026-01-01",
+    "endUtc": "2041-01-01",
+    "nDep": 214,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "todays-step",
+    "spanDays": 5479
+   },
+   "runs": [
+    {
+     "label": "15 y | today's step, nDep 214",
+     "wallMs": 604.2000000001863,
+     "m0ComputeMs": 51,
+     "m1ComputeMs": 384,
+     "cells": 21400,
+     "m0Ok": 21250,
+     "m1Ok": 12160,
+     "depStepDays": 25.72300469483568
+    },
+    {
+     "label": "15 y | today's step, nDep 214",
+     "wallMs": 661.0999999996275,
+     "m0ComputeMs": 40,
+     "m1ComputeMs": 484,
+     "cells": 21400,
+     "m0Ok": 21250,
+     "m1Ok": 12160,
+     "depStepDays": 25.72300469483568
+    },
+    {
+     "label": "15 y | today's step, nDep 214",
+     "wallMs": 557.4000000003725,
+     "m0ComputeMs": 40,
+     "m1ComputeMs": 424,
+     "cells": 21400,
+     "m0Ok": 21250,
+     "m1Ok": 12160,
+     "depStepDays": 25.72300469483568
+    },
+    {
+     "label": "15 y | today's step, nDep 214",
+     "wallMs": 601.8000000007451,
+     "m0ComputeMs": 34,
+     "m1ComputeMs": 459,
+     "cells": 21400,
+     "m0Ok": 21250,
+     "m1Ok": 12160,
+     "depStepDays": 25.72300469483568
+    },
+    {
+     "label": "15 y | today's step, nDep 214",
+     "wallMs": 654.0999999996275,
+     "m0ComputeMs": 42,
+     "m1ComputeMs": 516,
+     "cells": 21400,
+     "m0Ok": 21250,
+     "m1Ok": 12160,
+     "depStepDays": 25.72300469483568
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "20 y | today's step, nDep 285",
+    "startUtc": "2026-01-01",
+    "endUtc": "2046-01-01",
+    "nDep": 285,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "todays-step",
+    "spanDays": 7305
+   },
+   "runs": [
+    {
+     "label": "20 y | today's step, nDep 285",
+     "wallMs": 705.0999999996275,
+     "m0ComputeMs": 52,
+     "m1ComputeMs": 514,
+     "cells": 28500,
+     "m0Ok": 28305,
+     "m1Ok": 16232,
+     "depStepDays": 25.721830985915492
+    },
+    {
+     "label": "20 y | today's step, nDep 285",
+     "wallMs": 712.5,
+     "m0ComputeMs": 38,
+     "m1ComputeMs": 529,
+     "cells": 28500,
+     "m0Ok": 28305,
+     "m1Ok": 16232,
+     "depStepDays": 25.721830985915492
+    },
+    {
+     "label": "20 y | today's step, nDep 285",
+     "wallMs": 789.2999999998137,
+     "m0ComputeMs": 39,
+     "m1ComputeMs": 610,
+     "cells": 28500,
+     "m0Ok": 28305,
+     "m1Ok": 16232,
+     "depStepDays": 25.721830985915492
+    },
+    {
+     "label": "20 y | today's step, nDep 285",
+     "wallMs": 963.3000000007451,
+     "m0ComputeMs": 47,
+     "m1ComputeMs": 784,
+     "cells": 28500,
+     "m0Ok": 28305,
+     "m1Ok": 16232,
+     "depStepDays": 25.721830985915492
+    },
+    {
+     "label": "20 y | today's step, nDep 285",
+     "wallMs": 756.2000000001863,
+     "m0ComputeMs": 58,
+     "m1ComputeMs": 467,
+     "cells": 28500,
+     "m0Ok": 28305,
+     "m1Ok": 16232,
+     "depStepDays": 25.721830985915492
+    }
+   ]
+  },
+  {
+   "cfg": {
+    "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | today's step, nDep 498",
+    "startUtc": "2026-01-01",
+    "endUtc": "2060-12-30",
+    "nDep": 498,
+    "tofMinDays": 182.5,
+    "tofMaxDays": 1826.25,
+    "nTof": 100,
+    "bodyId": "asteroid-2020 FK3",
+    "mode": "todays-step",
+    "spanDays": 12782
+   },
+   "runs": [
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | today's step, nDep 498",
+     "wallMs": 1276.2999999998137,
+     "m0ComputeMs": 74,
+     "m1ComputeMs": 870,
+     "cells": 49800,
+     "m0Ok": 49440,
+     "m1Ok": 28433,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | today's step, nDep 498",
+     "wallMs": 1247.4000000003725,
+     "m0ComputeMs": 80,
+     "m1ComputeMs": 841,
+     "cells": 49800,
+     "m0Ok": 49440,
+     "m1Ok": 28433,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | today's step, nDep 498",
+     "wallMs": 1234.300000000745,
+     "m0ComputeMs": 78,
+     "m1ComputeMs": 948,
+     "cells": 49800,
+     "m0Ok": 49440,
+     "m1Ok": 28433,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | today's step, nDep 498",
+     "wallMs": 1107.300000000745,
+     "m0ComputeMs": 76,
+     "m1ComputeMs": 841,
+     "cells": 49800,
+     "m0Ok": 49440,
+     "m1Ok": 28433,
+     "depStepDays": 25.718309859154928
+    },
+    {
+     "label": "35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | today's step, nDep 498",
+     "wallMs": 1523.5,
+     "m0ComputeMs": 88,
+     "m1ComputeMs": 1191,
+     "cells": 49800,
+     "m0Ok": 49440,
+     "m1Ok": 28433,
+     "depStepDays": 25.718309859154928
+    }
+   ]
+  }
+ ],
+ "todayFixtureCheck": {
+  "info": {
+   "ready": true,
+   "error": null,
+   "loadMs": 720.5999999996275,
+   "earthSamples": 5479,
+   "hc": 4,
+   "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36"
+  },
+  "runs": [
+   {
+    "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+    "wallMs": 507,
+    "m0ComputeMs": 39,
+    "m1ComputeMs": 375,
+    "cells": 20000,
+    "m0Ok": 19866,
+    "m1Ok": 11448,
+    "depStepDays": 25.693467336683415
+   },
+   {
+    "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+    "wallMs": 503.19999999925494,
+    "m0ComputeMs": 23,
+    "m1ComputeMs": 392,
+    "cells": 20000,
+    "m0Ok": 19866,
+    "m1Ok": 11448,
+    "depStepDays": 25.693467336683415
+   },
+   {
+    "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+    "wallMs": 458.90000000037253,
+    "m0ComputeMs": 38,
+    "m1ComputeMs": 352,
+    "cells": 20000,
+    "m0Ok": 19866,
+    "m1Ok": 11448,
+    "depStepDays": 25.693467336683415
+   },
+   {
+    "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+    "wallMs": 497.59999999962747,
+    "m0ComputeMs": 30,
+    "m1ComputeMs": 396,
+    "cells": 20000,
+    "m0Ok": 19866,
+    "m1Ok": 11448,
+    "depStepDays": 25.693467336683415
+   },
+   {
+    "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+    "wallMs": 491.5,
+    "m0ComputeMs": 26,
+    "m1ComputeMs": 380,
+    "cells": 20000,
+    "m0Ok": 19866,
+    "m1Ok": 11448,
+    "depStepDays": 25.693467336683415
+   }
+  ]
+ },
+ "page": {
+  "ready": true,
+  "error": null,
+  "loadMs": 750.5999999996275,
+  "earthSamples": 12784,
+  "hc": 4,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36"
+ },
+ "cold": {
+  "label": "14 y (today: 2026-01-01..2040-01-01) | default cells 200x100",
+  "wallMs": 566.3000000007451,
+  "m0ComputeMs": 74,
+  "m1ComputeMs": 401,
+  "cells": 20000,
+  "m0Ok": 19866,
+  "m1Ok": 11448,
+  "depStepDays": 25.693467336683415
+ },
+ "endedUtc": "2026-12-19T08:36:24.071Z"
+}

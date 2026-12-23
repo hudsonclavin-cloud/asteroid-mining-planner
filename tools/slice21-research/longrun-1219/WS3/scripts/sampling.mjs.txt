@@ -1,0 +1,128 @@
+// WS3 UI-R2: orbit-line sampling rules, measured in the orbital plane in Float64.
+// Sag is in-plane; px assume the camera faces the orbit plane at depth D above the body (the case that shows the
+// whole sag), fov 45 deg, 900 CSS px tall view, 1440 wide. Software arithmetic only: no renderer is involved here.
+import fs from 'node:fs';
+const [, , BODIES, TABLE, OUT_TSV, OUT_JSON, TMIN] = process.argv;
+// The recon table prints true anomaly to 0.1 deg; near a vertex the body-to-line distance is very sensitive to that, so
+// with TMIN (the page's window start, TDB s, read from the hook: 850564800) the true anomaly is recomputed from the
+// elements at timeMin + day * 86400 (two-body Kepler, GM_SUN as keplerian.ts) and checked against the table to 0.1 deg.
+const GM_SUN_KM3_S2 = 1.32712440018e20 / 1e9;
+function nuAt(el, tdb) { const a = el.aM / 1000, e = el.e; const n = Math.sqrt(GM_SUN_KM3_S2 / (a * a * a)); let M = (el.maRad + n * (tdb - el.epochTdbSeconds)) % (2 * Math.PI); if (M < 0) M += 2 * Math.PI;
+  let E = e < 0.8 ? M : Math.PI; for (let i = 0; i < 60; i += 1) { const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); E -= dE; if (Math.abs(dE) < 1e-15) break; }
+  const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2)); return nu < 0 ? nu + 2 * Math.PI : nu; }
+const bodies = JSON.parse(fs.readFileSync(BODIES, 'utf8'));
+const rows = fs.readFileSync(TABLE, 'utf8').trim().split('\n').map((l) => l.split('\t'));
+const H = rows[0]; const col = (n) => H.indexOf(n);
+const states = rows.slice(1).map((r) => ({ body: r[col('body')], why: r[col('why')], day: r[col('day')], zoom: r[col('zoom')], camKm: +r[col('camera_km')], nuDeg: +r[col('true_anomaly_deg')], worstSagKm: +r[col('worst_sag_km')], dotToPolyKm: +r[col('dot_to_polyline_km')] }));
+const TAN = Math.tan((22.5 * Math.PI) / 180);
+const kmPerPx = (distKm) => (2 * distKm * TAN) / 900;
+const byDes = Object.fromEntries(Object.values(bodies).map((b) => [b.designation, b]));
+function geom(b) { const a = b.elements.aM / 1000, e = b.elements.e, p = a * (1 - e * e); return { a, e, p, at: (nu) => { const r = p / (1 + e * Math.cos(nu)); return [r * Math.cos(nu), r * Math.sin(nu)]; } }; }
+const E2nu = (E, e) => 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+const wrap = (x) => { let y = x % (2 * Math.PI); if (y < 0) y += 2 * Math.PI; return y; };
+// distance from point q to segment p0-p1
+function segDist(q, p0, p1) { const dx = p1[0] - p0[0], dy = p1[1] - p0[1]; const L2 = dx * dx + dy * dy; let t = L2 > 0 ? ((q[0] - p0[0]) * dx + (q[1] - p0[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t)); const x = p0[0] + t * dx - q[0], y = p0[1] + t * dy - q[1]; return Math.hypot(x, y); }
+// chord sag: max over the arc nu0..nu1 of the distance to the chord (golden section; unimodal on a convex arc)
+function chordSag(g, nu0, nu1) {
+  const p0 = g.at(nu0), p1 = g.at(nu1); const f = (nu) => segDist(g.at(nu), p0, p1);
+  let lo = nu0, hi = nu1; const phi = (Math.sqrt(5) - 1) / 2; let c = hi - phi * (hi - lo), d = lo + phi * (hi - lo); let fc = f(c), fd = f(d);
+  for (let i = 0; i < 80; i += 1) { if (fc > fd) { hi = d; d = c; fd = fc; c = hi - phi * (hi - lo); fc = f(c); } else { lo = c; c = d; fc = fd; d = lo + phi * (hi - lo); fd = f(d); } }
+  const nuMax = (lo + hi) / 2; return { sag: f(nuMax), nuMax };
+}
+// vertex lists as increasing true anomalies covering [0, 2pi]
+const rules = {};
+for (const N of [64, 128, 256, 512]) rules[`nu-${N}`] = { kind: 'fixed', build: (g) => Array.from({ length: N + 1 }, (_, k) => (2 * Math.PI * k) / N) };
+for (const N of [64, 128, 256, 512]) rules[`E-${N}`] = { kind: 'fixed', build: (g) => Array.from({ length: N + 1 }, (_, k) => { const E = (2 * Math.PI * k) / N; return k === N ? 2 * Math.PI : wrap(E2nu(E, g.e)); }) };
+// adaptive in km: bisect in E until each chord's sag <= T km, then add a vertex at the body
+function adaptiveKm(g, T, nuBody) {
+  const out = []; const E2 = (E) => (E >= 2 * Math.PI ? 2 * Math.PI : wrap(E2nu(E, g.e)));
+  const rec = (E0, E1, depth) => { const n0 = E2(E0), n1 = E1 >= 2 * Math.PI ? 2 * Math.PI : E2(E1); if (depth < 30 && chordSag(g, n0, n1 < n0 ? n1 + 2 * Math.PI : n1).sag > T) { const m = (E0 + E1) / 2; rec(E0, m, depth + 1); rec(m, E1, depth + 1); } else out.push(n1); };
+  out.push(0); for (let k = 0; k < 16; k += 1) rec((2 * Math.PI * k) / 16, (2 * Math.PI * (k + 1)) / 16, 0);
+  if (nuBody !== null) out.push(wrap(nuBody));
+  return [...new Set(out.map((x) => +x.toFixed(15)))].sort((x, y) => x - y);
+}
+// adaptive in px (screen-space): bisect until sag <= 0.5 px at the chord's distance from a camera D above the body
+function adaptivePx(g, nuBody, Dkm) {
+  // E runs over [Eb, Eb + 2pi], which may pass 2pi: map every E through wrap (an earlier draft clamped E >= 2pi to 2pi,
+  // which collapsed the chords after E = 2pi whenever the body sat at 0 < nu < pi)
+  const b = g.at(nuBody); const out = []; const E2 = (E) => wrap(E2nu(E, g.e));
+  const rec = (E0, E1, depth) => {
+    const n0 = E2(E0), n1x = E2(E1); const n1 = n1x <= n0 ? n1x + 2 * Math.PI : n1x;
+    const { sag, nuMax } = chordSag(g, n0, n1); const q = g.at(nuMax); const dist = Math.hypot(Math.hypot(q[0] - b[0], q[1] - b[1]), Dkm);
+    if (depth < 40 && sag > 0.5 * kmPerPx(dist)) { const m = (E0 + E1) / 2; rec(E0, m, depth + 1); rec(m, E1, depth + 1); } else out.push(n1x);
+  };
+  // start from a grid that has a vertex at the body: split [E_body, E_body + 2pi] into 16
+  const Eb = 2 * Math.atan2(Math.sqrt(1 - g.e) * Math.sin(nuBody / 2), Math.sqrt(1 + g.e) * Math.cos(nuBody / 2));
+  out.push(wrap(nuBody));
+  for (let k = 0; k < 16; k += 1) rec(Eb + (2 * Math.PI * k) / 16, Eb + (2 * Math.PI * (k + 1)) / 16, 0);
+  return [...new Set(out.map((x) => +wrap(x).toFixed(15)))].sort((x, y) => x - y);
+}
+// Float32 storage of vertices in metres (the product stores scene positions in metres; Float32 relative precision is
+// what matters): heliocentric, and relative to an anchor at the body
+const f32 = (p) => [Math.fround(p[0] * 1000) / 1000, Math.fround(p[1] * 1000) / 1000];
+const f32rel = (p, o) => [o[0] + Math.fround((p[0] - o[0]) * 1000) / 1000, o[1] + Math.fround((p[1] - o[1]) * 1000) / 1000];
+// error of a vertex list: worst sag over the orbit (km), and at a state: worst px inside the view, body-to-line px.
+// View model: camera at depth D straight above the body, looking at it, orbit plane face-on (the orientation that shows the
+// whole in-plane sag); in that plane km per CSS px is the same everywhere, 2*D*tan(22.5 deg)/900. The window is the
+// circle of radius D*tan(22.5 deg)*1440/900 around the body (it over-covers the 1440x900 rectangle's top and bottom).
+function evaluate(g, nus, nuBody, Dkm) {
+  const v = [...nus]; if (v[0] !== 0) v.unshift(0); if (v[v.length - 1] < 2 * Math.PI - 1e-12) v.push(2 * Math.PI);
+  let worstKm = 0, worstNu = 0;
+  const b = g.at(nuBody); let worstPx = 0; let bodyToLineKm = Infinity; let bodyToLineF32Km = Infinity; let bodyToLineAnchorF32Km = Infinity;
+  const halfW = Dkm * TAN * (1440 / 900); const kpp = kmPerPx(Dkm);
+  for (let k = 0; k + 1 < v.length; k += 1) {
+    const n0 = v[k], n1 = v[k + 1]; if (n1 - n0 < 1e-15) continue;
+    const s = chordSag(g, n0, n1); if (s.sag > worstKm) { worstKm = s.sag; worstNu = s.nuMax; }
+    const p0 = g.at(n0), p1 = g.at(n1);
+    bodyToLineKm = Math.min(bodyToLineKm, segDist(b, p0, p1));
+    bodyToLineF32Km = Math.min(bodyToLineF32Km, segDist(b, f32(p0), f32(p1)));
+    bodyToLineAnchorF32Km = Math.min(bodyToLineAnchorF32Km, segDist(b, f32rel(p0, b), f32rel(p1, b)));
+    const qm = g.at(s.nuMax); if (Math.hypot(qm[0] - b[0], qm[1] - b[1]) <= halfW) worstPx = Math.max(worstPx, s.sag / kpp);
+    const M = 32; for (let j = 1; j < M; j += 1) { const q = g.at(n0 + ((n1 - n0) * j) / M); if (Math.hypot(q[0] - b[0], q[1] - b[1]) <= halfW) worstPx = Math.max(worstPx, segDist(q, p0, p1) / kpp); }
+  }
+  // dense sampling of the arc inside the window (chords far longer than the window otherwise go unsampled there)
+  const rB = Math.hypot(b[0], b[1]); const dNu = Math.min(Math.PI, (2 * halfW) / rB); const J = 4000;
+  const nb = ((nuBody % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  for (let j = 0; j <= J; j += 1) {
+    const nu = nb - dNu + (2 * dNu * j) / J; const nw = ((nu % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    const q = g.at(nw); if (Math.hypot(q[0] - b[0], q[1] - b[1]) > halfW) continue;
+    let lo = 0, hi = v.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (v[m] <= nw) lo = m; else hi = m; }
+    worstPx = Math.max(worstPx, segDist(q, g.at(v[lo]), g.at(v[hi])) / kpp);
+  }
+  return { worstKm, worstNuDeg: (worstNu * 180) / Math.PI % 360, vertices: v.length - 1, worstPxInView: worstPx, bodyToLinePx: bodyToLineKm / kpp, bodyToLineKm, bodyToLineF32Px: bodyToLineF32Km / kpp, bodyToLineAnchorF32Px: bodyToLineAnchorF32Km / kpp };
+}
+// E-N with one extra vertex exactly at the body
+for (const N of [1024, 2048, 4096, 8192]) rules[`E-${N}+body`] = { kind: 'perstate', N };
+function eWithBody(g, N, nuB) { const base = Array.from({ length: N + 1 }, (_, k) => { const E = (2 * Math.PI * k) / N; return k === N ? 2 * Math.PI : wrap(E2nu(E, g.e)); }); base.push(wrap(nuB)); return [...new Set(base)].sort((x, y) => x - y); }
+const res = []; const t0 = Date.now();
+const bodyNames = [...new Set(states.map((s) => s.body))];
+for (const ruleName of [...Object.keys(rules), 'adaptive-km-1000', 'adaptive-km-100', 'adaptive-km-30', 'adaptive-px-0.5']) {
+  for (const des of bodyNames) {
+    const b = byDes[des]; const g = geom(b);
+    const fixedV = rules[ruleName] && rules[ruleName].build ? rules[ruleName].build(g) : null;
+    for (const s of states.filter((x) => x.body === des)) {
+      let nuB = (s.nuDeg * Math.PI) / 180; let nus;
+      if (TMIN) { const nu = nuAt(b.elements, Number(TMIN) + Number(s.day) * 86400); const dd = Math.abs(((nu * 180) / Math.PI - s.nuDeg + 540) % 360 - 180); if (dd > 0.051) throw new Error(`true anomaly check failed ${des} day ${s.day}: ${(nu * 180) / Math.PI} vs table ${s.nuDeg}`); nuB = nu; }
+      if (fixedV) nus = fixedV;
+      else if (rules[ruleName] && rules[ruleName].kind === 'perstate') nus = eWithBody(g, rules[ruleName].N, nuB);
+      else if (ruleName === 'adaptive-km-1000') nus = adaptiveKm(g, 1000, nuB);
+      else if (ruleName === 'adaptive-km-100') nus = adaptiveKm(g, 100, nuB);
+      else if (ruleName === 'adaptive-km-30') nus = adaptiveKm(g, 30, nuB);
+      else nus = adaptivePx(g, nuB, s.camKm);
+      const ev = evaluate(g, nus, nuB, s.camKm);
+      res.push({ rule: ruleName, body: des, why: s.why, a: g.a, e: g.e, day: s.day, zoom: s.zoom, camKm: s.camKm, nuDegUsed: (nuB * 180) / Math.PI, ...ev, reconWorstSagKm: s.worstSagKm, reconDotToPolyKm: s.dotToPolyKm });
+    }
+  }
+}
+fs.writeFileSync(OUT_JSON, JSON.stringify(res));
+// per rule x body summary
+const lines = [['rule', 'body', 'why', 'a_AU', 'e', 'vertices_min', 'vertices_max', 'worst_sag_km', 'worst_sag_at_true_anomaly_deg', 'worst_px_in_view_default', 'worst_px_in_view_0.001AU', 'worst_px_in_view_0.01AU', 'worst_px_in_view_0.1AU', 'worst_body_to_line_px_any_zoom', 'meets_1px_all_20_states_float64', 'worst_body_to_line_px_float32_heliocentric', 'worst_body_to_line_px_float32_anchor_relative', 'meets_1px_all_20_states_float32_anchor_relative'].join('\t')];
+const zooms = ['default focus', '0.001 AU', '0.01 AU', '0.1 AU'];
+for (const rule of [...new Set(res.map((r) => r.rule))]) for (const des of bodyNames) {
+  const r = res.filter((x) => x.rule === rule && x.body === des); const mx = (f) => Math.max(...r.map(f));
+  const z = zooms.map((zz) => Math.max(...r.filter((x) => x.zoom === zz).map((x) => x.worstPxInView)));
+  const btl = mx((x) => x.bodyToLinePx);
+  lines.push([rule, des, r[0].why, (r[0].a / 149597870.7).toFixed(3), r[0].e.toFixed(4), Math.min(...r.map((x) => x.vertices)), mx((x) => x.vertices), Math.round(mx((x) => x.worstKm)), r[0].worstNuDeg.toFixed(1), ...z.map((x) => x.toPrecision(3)), btl.toPrecision(3), (Math.max(...z, btl) <= 1 ? 'yes' : 'no'), mx((x) => x.bodyToLineF32Px).toPrecision(3), mx((x) => x.bodyToLineAnchorF32Px).toPrecision(3), (Math.max(...z, mx((x) => x.bodyToLineAnchorF32Px)) <= 1 ? 'yes' : 'no')].join('\t'));
+}
+fs.writeFileSync(OUT_TSV, lines.join('\n') + '\n');
+console.log('states', states.length, 'rows', res.length, 'seconds', (Date.now() - t0) / 1000);

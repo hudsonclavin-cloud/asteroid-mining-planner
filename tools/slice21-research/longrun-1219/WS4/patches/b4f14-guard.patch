@@ -1,0 +1,23 @@
+diff --git a/tools/build/precompute-lambert-screen.mjs b/tools/build/precompute-lambert-screen.mjs
+index c817ffa..8863630 100644
+--- a/tools/build/precompute-lambert-screen.mjs
++++ b/tools/build/precompute-lambert-screen.mjs
+@@ -108,7 +108,7 @@ const COORBITAL_E_MAX = 0.1;
+ const COORBITAL_I_MAX_RAD = (5 * Math.PI) / 180;
+ const COORBITAL_A_DELTA_KM = 0.05 * AU_KM;
+ 
+-const MAX_RUNTIME_SECONDS = 75 * 60;
++const MAX_RUNTIME_SECONDS = 4 * 60 * 60; // WS4 throwaway only: guard raised from 75 * 60 for the measured run
+ const PROGRESS_INTERVAL = 250;
+ 
+ function kmVectorFromMeters(positionM) {
+@@ -364,7 +364,8 @@ const cache = {
+     departureGridSpacingDays: DEPARTURE_GRID_SPACING_DAYS,
+     tofGridSpacingDays: TOF_GRID_SPACING_DAYS,
+     tofMinDays: TOF_MIN_DAYS,
+-    tofMaxDays: TOF_MAX_DAYS,
++    // B4-F14: the last TOF actually sampled (182 + 30k <= 1826 stops at 1802), not the loop bound.
++    tofMaxDays: tofDaysList[tofDaysList.length - 1],
+     feasibleC3MaxKm2S2: FEASIBLE_C3_MAX,
+     coorbitalCriteria: {
+       eMax: COORBITAL_E_MAX,

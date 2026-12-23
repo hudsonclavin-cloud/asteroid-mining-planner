@@ -1,0 +1,13 @@
+diff --git a/src/v2/app/solar-system/asteroid-propagation-worker.ts b/src/v2/app/solar-system/asteroid-propagation-worker.ts
+index bad9e12..8971d14 100644
+--- a/src/v2/app/solar-system/asteroid-propagation-worker.ts
++++ b/src/v2/app/solar-system/asteroid-propagation-worker.ts
+@@ -22,6 +22,8 @@ self.addEventListener('message', (event) => {
+ 
+   if (message.type === 'propagate') {
+     const targetTdbSeconds = Number(message.targetTdbSeconds);
++    // TEMP DIAGNOSTIC WS3 slow worker
++    { const until = performance.now() + 300; while (performance.now() < until) { /* busy */ } }
+     const positionsM = new Float64Array(bodies.length * 3);
+ 
+     for (let bodyIndex = 0; bodyIndex < bodies.length; bodyIndex += 1) {

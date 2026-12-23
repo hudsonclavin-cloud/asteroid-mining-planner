@@ -1,0 +1,151 @@
+## C4-F04  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:59:17Z)
+
+### 1. baseline e574724: tests/ws2-c4-f04.test.mjs (expect FAIL)
+✔ C4-F04 guard: the target test passes on the unmutated code (3195.642896ms)
+✖ C4-F04 guard: the target test stays green on a behaviour-neutral edit (3068.834408ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6309.141379
+✖ failing tests:
+test at tests/ws2-c4-f04.test.mjs:30:1
+✖ C4-F04 guard: the target test stays green on a behaviour-neutral edit (3068.834408ms)
+  AssertionError [ERR_ASSERTION]: target test went red on a no-op edit:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f04.test.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-c4-f04.test.mjs tests/v2-slice5-cutover.test.mjs (expect PASS)
+Compiling Saturn runtime and ring helpers for Slice 5 cutover...
+PASS tsc compilation
+Failed to load Lambert screen cache: [TypeError: Failed to parse URL from /lambert-screen-cache.json] {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:907:25)
+      at new Request (node:internal/deps/undici/undici:12283:25)
+      at fetch (node:internal/deps/undici/undici:13207:25)
+      at fetch (node:internal/deps/undici/undici:18127:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-slice5-cutover/boundary/lambert-screen-cache.js:75:32
+      at loadLambertScreenCacheAsync (file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-slice5-cutover/boundary/lambert-screen-cache.js:81:7)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-slice5-cutover/app/catalog-list/panel.js:42:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26 {
+    code: 'ERR_INVALID_URL',
+    input: '/lambert-screen-cache.json'
+  }
+}
+Failed to load fidelity tier assignments: [TypeError: Failed to parse URL from /tier-sizing-per-body.json] {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:907:25)
+      at new Request (node:internal/deps/undici/undici:12283:25)
+      at fetch (node:internal/deps/undici/undici:13207:25)
+      at fetch (node:internal/deps/undici/undici:18127:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at loadTierAssignments (file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-slice5-cutover/boundary/tier-assignments.js:8:28)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-slice5-cutover/app/catalog-list/panel.js:52:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async Promise.all (index 0) {
+    code: 'ERR_INVALID_URL',
+    input: '/tier-sizing-per-body.json'
+  }
+}
+PASS Slice 5 ring substructure meshes exist under saturn-rings
+PASS renderOrder discipline preserved: baseline default, overlays explicit
+PASS A ring outer radius matches exact 136,770 km PDS value
+PASS Saturn default focus orbit stays non-edge-on (polar=1.047198 rad, view-normal angle=63.469 deg)
+PASS Slice 4 Saturn moon cutover criteria remain green under Slice 5 regression gate
+✔ tests/v2-slice5-cutover.test.mjs (3154.079473ms)
+✔ C4-F04 guard: the target test passes on the unmutated code (3139.961894ms)
+✔ C4-F04 guard: the target test stays green on a behaviour-neutral edit (3066.435422ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9407.849349
+exit=0
+
+### 3. fix + planted mutant-main-ring-order-3: tests/ws2-c4-f04.test.mjs tests/v2-slice5-cutover.test.mjs (expect FAIL = mutant killed)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+3 !== 0
+    at file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-slice5-cutover.test.mjs:117:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+Node.js v24.24.0
+✖ tests/v2-slice5-cutover.test.mjs (3109.475005ms)
+✖ C4-F04 guard: the target test passes on the unmutated code (3043.417883ms)
+✖ C4-F04 guard: the target test stays green on a behaviour-neutral edit (3094.717269ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9294.389604
+✖ failing tests:
+test at tests/v2-slice5-cutover.test.mjs:1:1
+✖ tests/v2-slice5-cutover.test.mjs (3109.475005ms)
+  'test failed'
+test at tests/ws2-c4-f04.test.mjs:26:1
+✖ C4-F04 guard: the target test passes on the unmutated code (3043.417883ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f04.test.mjs:28:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-c4-f04.test.mjs:30:1
+✖ C4-F04 guard: the target test stays green on a behaviour-neutral edit (3094.717269ms)
+  AssertionError [ERR_ASSERTION]: target test went red on a no-op edit:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f04.test.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY C4-F04 baseline_exit=1 fix_exit=0 mutants: mutant-main-ring-order-3=1

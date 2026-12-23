@@ -1,0 +1,5 @@
+file	raw_bytes	gzip6_bytes	gzip9_bytes	brotli11_bytes	note
+today	8081586	1112999	1054003	760328	docs/lambert-screen-cache.json at e574724
+f14	8081595	1113000	1054006	760410	regenerated, B4-F14 only
+r5	12152381	1568330	1492652	1008361	regenerated, B4-F14 + R-5
+r5OmitWhenSame_estimate	8847558	1264279	1200481	877944	estimate: R-5 with the supported fields omitted when they equal the overall cell

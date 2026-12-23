@@ -1,0 +1,13 @@
+diff --git a/tools/slice12-research/data/earth-vz-span-max.json b/tools/slice12-research/data/earth-vz-span-max.json
+index 52a1149..569fe82 100644
+--- a/tools/slice12-research/data/earth-vz-span-max.json
++++ b/tools/slice12-research/data/earth-vz-span-max.json
+@@ -5,7 +5,7 @@
+   "ingestedVia": "src/v2/boundary/horizons.ts ingestSlice2Fixture (production path; no rotation applied)",
+   "fixture": {
+     "path": "src/v2/data/horizons-inner-solar-system-2026-2040.json",
+-    "sha256": "b278dd5567f30266593c49bf4fef203e7570d3613187fd112dc7015109a39c15",
++    "sha256": "c91f4e50da0e6fc550bc5900a94b95aa9256b9623dfcb876d01b22501241bc49",
+     "bytes": 7214102,
+     "frameLabel": "ICRF/J2000",
+     "timeScale": "TDB",

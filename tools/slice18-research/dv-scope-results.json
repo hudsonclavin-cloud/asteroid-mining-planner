@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2026-09-09T17:42:35.043Z",
+ "generatedAtUtc": "2026-12-21T02:52:16.397Z",
  "rowsBeforeEpochSkipped": 1906,
  "validationAgainstMeasured": {
   "n": 17,
@@ -166,26 +166,26 @@
   "Mercury": 0.0999845454195656,
   "Jupiter": 0.283265795530111
  },
- "rowsTotal": 49629,
- "rowsInCatalog": 48471,
+ "rowsTotal": 49652,
+ "rowsInCatalog": 48470,
  "scope": {
   "catalogTotal": 41906,
   "bodiesWithAnyCadRow": 16046,
   "byPredictedAddedDrift": {
    "ge_1e8_km": 55,
-   "ge_1e7_km": 1088,
-   "ge_1e6_km_argminMovingRegime": 10173,
+   "ge_1e7_km": 1089,
+   "ge_1e6_km_argminMovingRegime": 10171,
    "ge_1e5_km_planetFloor": 15459,
    "lt_1e5_km": 587
   },
   "asPercentOfCatalog": {
    "anyCadRow": 38.29,
-   "ge_1e6": 24.28,
+   "ge_1e6": 24.27,
    "ge_1e5": 36.89
   }
  },
  "distanceComparison": {
-  "within_5M_km_any": 2645,
+  "within_5M_km_any": 2647,
   "within_0p4M_km_any": 122,
   "note": "Prior probe (0.1 AU dataset) reported 2,644 and 122. Recomputed here on the 0.3 AU dataset."
  },

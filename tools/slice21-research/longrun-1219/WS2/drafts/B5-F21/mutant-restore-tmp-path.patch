@@ -1,0 +1,15 @@
+diff --git a/tests/v2-golden/launch-vehicles.golden.test.mjs b/tests/v2-golden/launch-vehicles.golden.test.mjs
+index 97a4d09..fc0c4ab 100644
+--- a/tests/v2-golden/launch-vehicles.golden.test.mjs
++++ b/tests/v2-golden/launch-vehicles.golden.test.mjs
+@@ -7,8 +7,8 @@
+ // `payloadAtC3` and `deliveredMassKg` so that class cannot ship unnoticed again.
+ //
+ // It pins PRODUCTION OUTPUTS, not validation error bounds. Values below are the
+-// production truth captured at the Slice-14-founding-doc HEAD (6f42cdd) by an
+-// overnight probe whose output was not committed. SLICE_14_FOUNDING.md:142 names
++// production truth captured at the Slice-14-founding-doc HEAD (6f42cdd) via the
++// overnight probe (/tmp/golden-probe-out.txt). SLICE_14_FOUNDING.md:142 names
+ // ed56f32 instead; src/v2/porkchop/launch-vehicles.ts is byte-identical at both
+ // (ed56f32 is an ancestor of 6f42cdd; `git diff ed56f32 6f42cdd -- <file>` is empty).
+ //

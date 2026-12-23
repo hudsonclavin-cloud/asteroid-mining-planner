@@ -1,0 +1,71 @@
+## A3-F12  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:56:38Z)
+
+### 1. baseline e574724: tests/ws2-a3-f12.test.mjs (expect FAIL)
+✖ A3-F12: header file counts are current or marked historical (0.9717ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.756005
+✖ failing tests:
+test at tests/ws2-a3-f12.test.mjs:12:1
+✖ A3-F12: header file counts are current or marked historical (0.9717ms)
+  AssertionError [ERR_ASSERTION]: header says 209 files; runner discovers 153; not marked historical
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a3-f12.test.mjs:15:34)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-a3-f12.test.mjs  (expect PASS)
+✔ A3-F12: header file counts are current or marked historical (0.678841ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.931647
+exit=0
+
+### 3. fix + planted mutant-drop-historical-marker: tests/ws2-a3-f12.test.mjs  (expect FAIL = mutant killed)
+✖ A3-F12: header file counts are current or marked historical (0.949637ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.276043
+✖ failing tests:
+test at tests/ws2-a3-f12.test.mjs:12:1
+✖ A3-F12: header file counts are current or marked historical (0.949637ms)
+  AssertionError [ERR_ASSERTION]: header says 209 files; runner discovers 153; not marked historical
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a3-f12.test.mjs:15:34)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY A3-F12 baseline_exit=1 fix_exit=0 mutants: mutant-drop-historical-marker=1

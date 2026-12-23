@@ -1,0 +1,73 @@
+## B4-F13  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:55:32Z)
+
+### 1. baseline e574724: tests/ws2-b4-f13.test.mjs (expect FAIL)
+✖ B4-F13: "N viable continuations" equals the number of listed (A), (B), ... options (1.212196ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.858545
+✖ failing tests:
+test at tests/ws2-b4-f13.test.mjs:9:1
+✖ B4-F13: "N viable continuations" equals the number of listed (A), (B), ... options (1.212196ms)
+  AssertionError [ERR_ASSERTION]: text says Three, lists 4
+  3 !== 4
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b4-f13.test.mjs:15:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b4-f13.test.mjs  (expect PASS)
+✔ B4-F13: "N viable continuations" equals the number of listed (A), (B), ... options (0.673737ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.995004
+exit=0
+
+### 3. fix + planted mutant-back-to-three: tests/ws2-b4-f13.test.mjs  (expect FAIL = mutant killed)
+✖ B4-F13: "N viable continuations" equals the number of listed (A), (B), ... options (1.176448ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.709796
+✖ failing tests:
+test at tests/ws2-b4-f13.test.mjs:9:1
+✖ B4-F13: "N viable continuations" equals the number of listed (A), (B), ... options (1.176448ms)
+  AssertionError [ERR_ASSERTION]: text says Three, lists 4
+  3 !== 4
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b4-f13.test.mjs:15:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY B4-F13 baseline_exit=1 fix_exit=0 mutants: mutant-back-to-three=1

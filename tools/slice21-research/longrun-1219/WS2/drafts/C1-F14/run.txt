@@ -1,0 +1,82 @@
+## C1-F14  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:55:32Z)
+
+### 1. baseline e574724: tests/ws2-c1-f14.test.mjs (expect FAIL)
+✖ C1-F14: git ls-files -ci --exclude-standard is empty (8.918614ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.657185
+✖ failing tests:
+test at tests/ws2-c1-f14.test.mjs:8:1
+✖ C1-F14: git ls-files -ci --exclude-standard is empty (8.918614ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + [
+  +   'tools/slice9-ingestion/data/reanchor-90d-checkpoint.json',
+  +   'tools/slice9-ingestion/data/reanchor-90d-summary.json'
+  + ]
+  - []
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c1-f14.test.mjs:11:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'tools/slice9-ingestion/data/reanchor-90d-checkpoint.json', 'tools/slice9-ingestion/data/reanchor-90d-summary.json' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-c1-f14.test.mjs  (expect PASS)
+✔ C1-F14: git ls-files -ci --exclude-standard is empty (7.913844ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.479753
+exit=0
+
+### 3. fix + planted mutant-drop-one-exception: tests/ws2-c1-f14.test.mjs  (expect FAIL = mutant killed)
+✖ C1-F14: git ls-files -ci --exclude-standard is empty (8.881426ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.451542
+✖ failing tests:
+test at tests/ws2-c1-f14.test.mjs:8:1
+✖ C1-F14: git ls-files -ci --exclude-standard is empty (8.881426ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + [
+  +   'tools/slice9-ingestion/data/reanchor-90d-summary.json'
+  + ]
+  - []
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c1-f14.test.mjs:11:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'tools/slice9-ingestion/data/reanchor-90d-summary.json' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY C1-F14 baseline_exit=1 fix_exit=0 mutants: mutant-drop-one-exception=1

@@ -1,0 +1,85 @@
+diff --git a/tools/slice18-research/MATH_LAYER_AUDIT.md b/tools/slice18-research/MATH_LAYER_AUDIT.md
+index a8301a0..98a8a2c 100644
+--- a/tools/slice18-research/MATH_LAYER_AUDIT.md
++++ b/tools/slice18-research/MATH_LAYER_AUDIT.md
+@@ -51,7 +51,7 @@ NaN position, zero TOF, and Infinity TOF all surface as `reason: 'no_convergence
+ | L6 | `interpolateBodyStateSeries` does an O(n) linear scan per call (plus a full equality pre-scan) against the 5,479-sample Earth series, ~20k calls per grid. | Correctness verified; cost only. |
+ | L7 | Colormap paints an `ok`-status cell with null C3 as **C3_MAX bright** via `?? C3_COLOR_MAX` — indistinct from deeply-infeasible. | Phase D investigation measured 0 such cells; still a silent default. |
+ | L8 | `core/lambert/stumpff.ts` is **dead code in v2** (no v2 importer; only v1 `src/physics/` has its own copy). | Inventory fact. |
+-| L9 | Kepler tolerance is on the Newton **step**, not the residual. | Measured worst residual across 17,280 solves: **1.8e-15 rad** — quadratic convergence makes the step criterion sufficient in practice; cap (50) never bound; cap exhaustion **throws** (no silent partial result). |
++| L9 | Kepler tolerance is on the Newton **step**, not the residual. | Measured worst residual across 17,280 solves: **1.3e-15 rad** (S21 re-run of the committed script; an earlier figure here was 1.8e-15) — quadratic convergence makes the step criterion sufficient in practice; cap (50) never bound; cap exhaustion **throws** (no silent partial result). |
+ | L10 | `TDB_MINUS_UTC_SECONDS = 69.184` hardcodes the leap-second count (37). | Documented in-file with update instruction; breaks only if IERS adds a leap second. |
+ | L11 | `hyp2f1b` domain [0, 0.5] enforced only by the callers' x²≤0.90 limit; returns a truncated series silently if pushed. | Documented in-file; multi-rev clamp (Dispatch 37.5 margin) keeps callers inside. |
+ 
+@@ -67,7 +67,7 @@ NaN position, zero TOF, and Infinity TOF all surface as `reason: 'no_convergence
+ | 2.1 i=0 orbit pole vs independently computed rotated ecliptic pole (0, −sin ε, cos ε) | pole error 1.2e-16 | wrong obliquity rotation direction, double/missing rotation |
+ | 2.1 e-boundary | e=0.999999999 accepted; e=1, e>1, e<0 throw RangeError — exactly as claimed | off-by-epsilon rejection |
+ | 2.3 energy + \|h\| conservation, 501 epochs × 2026–2046, 5 real bodies | energy ≤ 7.1e-14 rel (worst: e=0.996 body); \|h\| ≤ 3.7e-15 | E→state algebra or velocity-formula errors |
+-| 2.7 Kepler residual \|E − e sinE − M\|, 17,280 solves to e=0.9999 | worst **1.8e-15 rad**; 0 throws; *(first harness pass showed 2π — an aliasing bug in MY residual at M=−π, self-caught and corrected; disclosed)* | silent partial convergence |
++| 2.7 Kepler residual \|E − e sinE − M\|, 17,280 solves to e=0.9999 | worst **1.3e-15 rad**; 0 throws; *(first harness pass showed 2π — an aliasing bug in MY residual at M=−π, self-caught and corrected; disclosed)* | silent partial convergence |
+ | 2.2 round-trip grid, 245 cases incl. singular regimes | sub-mm typical; see L1 for the one bad corner | anomaly-conversion & inverse-rotation errors |
+ | 2.4 external oracle | solver files have **zero non-comment changes since the poliastro-validated commit `3560ff8`** (verified by filtered git diff) ⇒ the committed dual-oracle result (M=0 max rel err 3.35e-14 over 2,500 cells vs poliastro 0.17; M=1/M=2 dual-oracle per `multi-rev-poliastro-validation.json`) **binds today's HEAD**. Poliastro is not installed locally; no new oracle run (PyPI outside this run's network scope). | solver drift since validation |
+ | 2.5 cross-solver, 1,296 geometries (θ=1°→359° incl. 179.9/181, r₂ 0.7–2.5 AU, z to 0.3, TOF 30–1800 d) | izzo ≡ lambertMultiRev at M=0: **worst diff in x and in v: exactly 0** — bit-identical everywhere both solve; both/neither solve identically (1,296/1,296 agreement) | any divergence between the two implementations |
+diff --git a/tools/slice18-research/audit-1-core.mjs b/tools/slice18-research/audit-1-core.mjs
+index f22d851..4de0858 100644
+--- a/tools/slice18-research/audit-1-core.mjs
++++ b/tools/slice18-research/audit-1-core.mjs
+@@ -7,9 +7,12 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ 
+-const REPO = 'C:/Users/hudso/asteroid-mining-planner';
+-const BUILD = 'C:/Users/hudso/Documents/aster-slice18/build-v2x';
+-const OUT = 'C:/Users/hudso/Documents/aster-slice18/audit/audit-1-results.json';
++// A4-F10: repo-relative paths (were absolute Windows home paths). BUILD is a tsc build of src/v2 made first:
++//   node node_modules/typescript/bin/tsc --outDir .tmp-tests/audit-1-build --rootDir src/v2 --module NodeNext
++//     --target ES2020 --moduleResolution NodeNext --isolatedModules true src/v2/core/index.ts src/v2/boundary/slice9-nea-catalog.ts
++const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
++const BUILD = path.join(REPO, '.tmp-tests', 'audit-1-build');
++const OUT = path.join(REPO, 'tools', 'slice18-research', 'audit-1-results.json');
+ 
+ const imp = async (rel) => import(pathToFileURL(path.join(BUILD, rel)).href);
+ const { propagateKeplerianStateVectors, solveKeplerEquation, GM_SUN_M3_S2 } = await imp('core/propagators/keplerian.js');
+@@ -123,17 +126,16 @@ const mag = (v) => Math.hypot(v.x, v.y, v.z);
+       const M = -Math.PI + (k / 1440) * 2 * Math.PI;
+       try {
+         const E = solveKeplerEquation(M, e);
+-        const resid = Math.abs(E - e * Math.sin(E) - ((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) > Math.PI
+-          ? E - e * Math.sin(E) - M
+-          : E - e * Math.sin(E) - M);
+-        const r = Math.abs(E - e * Math.sin(E) - M);
++        // A4-F10: wrap the residual to (-pi, pi]. E and M may differ by a whole turn, which the raw
++        // |E - e sinE - M| reported as 2*pi at M = -pi (aliasing in the harness, not solver error).
++        const raw = E - e * Math.sin(E) - M;
++        const r = Math.abs(raw - 2 * Math.PI * Math.round(raw / (2 * Math.PI)));
+         if (r > worstResid) { worstResid = r; worstAt = { e, M }; }
+-        void resid;
+       } catch { throwCount += 1; }
+     }
+   }
+   R.checks.keplerSweep = {
+-    method: 'residual |E - e sinE - M| after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)',
++    method: 'residual |E - e sinE - M| wrapped to (-pi, pi] after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)',
+     worstResidualRad: worstResid, worstAt, throwCount,
+     wouldCatch: 'silent partial convergence (tolerance on step, not residual), divergence at high e near M=0',
+   };
+diff --git a/tools/slice18-research/audit-1-results.json b/tools/slice18-research/audit-1-results.json
+index b19228b..72604e8 100644
+--- a/tools/slice18-research/audit-1-results.json
++++ b/tools/slice18-research/audit-1-results.json
+@@ -48,11 +48,11 @@
+    "wouldCatch": "algebra errors in the E->state mapping, velocity formula errors, GM inconsistency between position and velocity"
+   },
+   "keplerSweep": {
+-   "method": "residual |E - e sinE - M| after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)",
+-   "worstResidualRad": 6.283185307179586,
++   "method": "residual |E - e sinE - M| wrapped to (-pi, pi] after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)",
++   "worstResidualRad": 1.3322676295501878e-15,
+    "worstAt": {
+-    "e": 0,
+-    "M": -3.141592653589793
++    "e": 0.1,
++    "M": 2.8099800957108707
+    },
+    "throwCount": 0,
+    "wouldCatch": "silent partial convergence (tolerance on step, not residual), divergence at high e near M=0"

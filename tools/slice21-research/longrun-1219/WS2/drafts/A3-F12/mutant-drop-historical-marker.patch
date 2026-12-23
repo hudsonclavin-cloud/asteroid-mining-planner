@@ -1,0 +1,14 @@
+diff --git a/tools/run-tests.mjs b/tools/run-tests.mjs
+index df4c614..3aa0ab1 100644
+--- a/tools/run-tests.mjs
++++ b/tools/run-tests.mjs
+@@ -1,8 +1,6 @@
+ // Aster test runner — per-file watchdog + count accounting (RR1F).
+ //
+-// WHY THIS SHAPE (historical counts, from when RR1F was written; the runner
+-// prints today's count as 'Discovered N test files'): a single
+-// `node --test <209 files>` invocation lets one
++// WHY THIS SHAPE: a single `node --test <209 files>` invocation lets one
+ // load-hung file wedge the whole run forever, and a file killed externally
+ // VANISHES from node's summary arithmetic (v2-ui-overlay: suite reported
+ // 208 of 209 discovered files — a silent skip is false-green by

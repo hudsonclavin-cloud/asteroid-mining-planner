@@ -24,6 +24,10 @@ What a clean core does NOT establish: correctness of the v1 `src/physics/` legac
 - Constants: GM_SUN (2 sites, equal), obliquity 84381.448″, AU, TDB−UTC 69.184 s, C3 colormap anchors 1/1000, feasibility 25 km²/s², radius formula constant 1329, iteration caps (Kepler 50, Householder 35/50), tolerances (1e-12 rad, 1e-8 rtol, 1e-15 hyp2f1b), x²≤0.90 multi-rev limit, hermite cadences.
 - Unit/frame conversion map: km↔m at the worker boundary and fixture ingestion; JD↔seconds in `units.ts` + `grid-compute.ts:76-78` + app `utcMidnightToJdTdb`; UTC→TDB in one module; **obliquity rotation in exactly two places** — forward in `keplerian.ts:87-95`, inverse in `state-to-elements.mjs` — plus `dla.ts`, which *deliberately* applies none and documents why (OQ-12-1: the pipeline frame is ICRF; applying the rotation there would inject ~23.4° of error — the repo's rejected error class, correctly avoided).
 
+  > **ERRATUM (Slice 21 draft, audit B2-F08):** the inventory above is incomplete. Forward ecliptic-to-ICRF rotations exist in three
+  > production files: `core/propagators/keplerian.ts`, `boundary/horizons.ts` and `app/solar-system/runtime.ts`; the inverse is in
+  > `tools/slice7-research/state-to-elements.mjs`. Four sites in total, not two.
+
 **Not reached (stated per 1.4):** v1 `src/physics/` (superseded); render/store/UI; `feasibility.ts` beyond a read; `frames/transform.ts` provider plumbing (no physical math in it); app-layer ΔV stack beyond locating that payload-at-C3 is sourced-curve interpolation, not a formula; `sampleOrbitEllipse` (render-only). Risk-ordering was: propagator → Lambert → cartesianToElements → unit/frame sites → interpolator → derived quantities → constants.
 
 ---
@@ -51,7 +55,7 @@ NaN position, zero TOF, and Infinity TOF all surface as `reason: 'no_convergence
 | L6 | `interpolateBodyStateSeries` does an O(n) linear scan per call (plus a full equality pre-scan) against the 5,479-sample Earth series, ~20k calls per grid. | Correctness verified; cost only. |
 | L7 | Colormap paints an `ok`-status cell with null C3 as **C3_MAX bright** via `?? C3_COLOR_MAX` — indistinct from deeply-infeasible. | Phase D investigation measured 0 such cells; still a silent default. |
 | L8 | `core/lambert/stumpff.ts` is **dead code in v2** (no v2 importer; only v1 `src/physics/` has its own copy). | Inventory fact. |
-| L9 | Kepler tolerance is on the Newton **step**, not the residual. | Measured worst residual across 17,280 solves: **1.8e-15 rad** — quadratic convergence makes the step criterion sufficient in practice; cap (50) never bound; cap exhaustion **throws** (no silent partial result). |
+| L9 | Kepler tolerance is on the Newton **step**, not the residual. | Measured worst residual across 17,280 solves: **1.3e-15 rad** (S21 re-run of the committed script; an earlier figure here was 1.8e-15) — quadratic convergence makes the step criterion sufficient in practice; cap (50) never bound; cap exhaustion **throws** (no silent partial result). |
 | L10 | `TDB_MINUS_UTC_SECONDS = 69.184` hardcodes the leap-second count (37). | Documented in-file with update instruction; breaks only if IERS adds a leap second. |
 | L11 | `hyp2f1b` domain [0, 0.5] enforced only by the callers' x²≤0.90 limit; returns a truncated series silently if pushed. | Documented in-file; multi-rev clamp (Dispatch 37.5 margin) keeps callers inside. |
 
@@ -67,7 +71,7 @@ NaN position, zero TOF, and Infinity TOF all surface as `reason: 'no_convergence
 | 2.1 i=0 orbit pole vs independently computed rotated ecliptic pole (0, −sin ε, cos ε) | pole error 1.2e-16 | wrong obliquity rotation direction, double/missing rotation |
 | 2.1 e-boundary | e=0.999999999 accepted; e=1, e>1, e<0 throw RangeError — exactly as claimed | off-by-epsilon rejection |
 | 2.3 energy + \|h\| conservation, 501 epochs × 2026–2046, 5 real bodies | energy ≤ 7.1e-14 rel (worst: e=0.996 body); \|h\| ≤ 3.7e-15 | E→state algebra or velocity-formula errors |
-| 2.7 Kepler residual \|E − e sinE − M\|, 17,280 solves to e=0.9999 | worst **1.8e-15 rad**; 0 throws; *(first harness pass showed 2π — an aliasing bug in MY residual at M=−π, self-caught and corrected; disclosed)* | silent partial convergence |
+| 2.7 Kepler residual \|E − e sinE − M\|, 17,280 solves to e=0.9999 | worst **1.3e-15 rad**; 0 throws; *(first harness pass showed 2π — an aliasing bug in MY residual at M=−π, self-caught and corrected; disclosed)* | silent partial convergence |
 | 2.2 round-trip grid, 245 cases incl. singular regimes | sub-mm typical; see L1 for the one bad corner | anomaly-conversion & inverse-rotation errors |
 | 2.4 external oracle | solver files have **zero non-comment changes since the poliastro-validated commit `3560ff8`** (verified by filtered git diff) ⇒ the committed dual-oracle result (M=0 max rel err 3.35e-14 over 2,500 cells vs poliastro 0.17; M=1/M=2 dual-oracle per `multi-rev-poliastro-validation.json`) **binds today's HEAD**. Poliastro is not installed locally; no new oracle run (PyPI outside this run's network scope). | solver drift since validation |
 | 2.5 cross-solver, 1,296 geometries (θ=1°→359° incl. 179.9/181, r₂ 0.7–2.5 AU, z to 0.3, TOF 30–1800 d) | izzo ≡ lambertMultiRev at M=0: **worst diff in x and in v: exactly 0** — bit-identical everywhere both solve; both/neither solve identically (1,296/1,296 agreement) | any divergence between the two implementations |

@@ -1,0 +1,25 @@
+// WS3 shared launcher: headless Chromium (software GL), 1440x900 CSS px.
+const { chromium } = require('playwright');
+async function launch(dsf = 1) {
+  const browser = await chromium.launch({ headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: dsf });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  return { browser, context, page, errors };
+}
+async function openHook(page, url, timeoutMs = 120000) {
+  await page.goto(url, { waitUntil: 'load', timeout: timeoutMs });
+  await page.waitForSelector('canvas', { timeout: timeoutMs });
+  await page.waitForFunction(() => window.__asterDiag && window.__asterDiag.read().asteroidWorkerReady, null, { timeout: timeoutMs, polling: 200 });
+}
+async function key(page, k, n = 1) {
+  await page.evaluate(({ k, n }) => { for (let i = 0; i < n; i += 1) window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); }, { k, n });
+}
+function summarize(values) {
+  const v = values.filter(Number.isFinite).slice().sort((a, b) => a - b);
+  const q = (p) => (v.length ? v[Math.min(v.length - 1, Math.max(0, Math.round((p / 100) * (v.length - 1))))] : null);
+  return { n: v.length, min: v[0] ?? null, p50: q(50), p95: q(95), max: v[v.length - 1] ?? null };
+}
+module.exports = { launch, openHook, key, summarize };

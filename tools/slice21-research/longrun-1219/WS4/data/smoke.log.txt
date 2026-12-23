@@ -1,0 +1,26 @@
+Departure grid: 783 dates
+TOF grid:       55 TOFs
+Grid per body:  43065
+Precomputing Earth states at all departure dates...
+  Departure JD (from date) vs grid TDB: max |diff| 0 d
+  Precomputed 783 Earth states
+Loading catalog...
+  Catalog size: 16
+
+Precompute complete in 0.5s
+Total solves: 689040
+Solves/sec:   1292k
+
+Status breakdown:
+  low_departure_c3             16 (100.00%)
+  high_departure_c3            0 (0.00%)
+  lambert_unconvergeable       0 (0.00%)
+  propagator_failed            0 (0.00%)
+Co-orbital bodies tagged: 0
+Support rule per body: {"all":9,"before":6,"none":1,"noTierRecord":0}
+
+Cache written: tests/fixtures/v2/lambert-screen-cache.json (6 KB)
+
+real	0m3.663s
+user	0m5.805s
+sys	0m0.576s

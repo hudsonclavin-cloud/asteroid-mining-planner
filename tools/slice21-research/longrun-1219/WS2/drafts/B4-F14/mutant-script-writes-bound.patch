@@ -1,0 +1,13 @@
+diff --git a/tools/build/precompute-lambert-screen.mjs b/tools/build/precompute-lambert-screen.mjs
+index 1e57392..3026ee4 100644
+--- a/tools/build/precompute-lambert-screen.mjs
++++ b/tools/build/precompute-lambert-screen.mjs
+@@ -365,7 +365,7 @@ const cache = {
+     tofGridSpacingDays: TOF_GRID_SPACING_DAYS,
+     tofMinDays: TOF_MIN_DAYS,
+     // B4-F14: the last TOF actually sampled (182 + 30k <= 1826 stops at 1802), not the loop bound.
+-    tofMaxDays: tofDaysList[tofDaysList.length - 1],
++    tofMaxDays: TOF_MAX_DAYS,
+     feasibleC3MaxKm2S2: FEASIBLE_C3_MAX,
+     coorbitalCriteria: {
+       eMax: COORBITAL_E_MAX,

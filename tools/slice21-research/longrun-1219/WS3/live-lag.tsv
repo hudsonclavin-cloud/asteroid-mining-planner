@@ -1,0 +1,19 @@
+run	code	worker	viewport_css_px	scenario	frames	frame_ms_p50	frame_ms_p95	lag_s_min	lag_s_p50	lag_s_p95	lag_s_max	first_lag_s	last_lag_s	replies_accepted	ms_to_lag_under_5s	lag_s_p50_after_convergence	lag_s_max_after_convergence	ms_to_catch_up_after_release	single_pass_ms_nonzero
+base-1440	today (e574724)	normal	1440x900	LIVE 60 s from a fresh load	328	183.3	250	0.146	0.18	0.237	0.359	0.169	0.19	327					172,185,161,195
+base-1440	today (e574724)	normal	1440x900	End, settle, N (LIVE), 30 s	184	166.6	183.4	0.146	0.16	0.189	0.263	0.154	0.158	183	-16.7	0.16	0.263		172,185,161,195
+base-1440	today (e574724)	normal	1440x900	paused at Home, ArrowRight (30 min) every 5 ms for 10 s	110	83.3	166.7	0	14400	43200	48600	0	21600	12				0.1	172,185,161,195
+fix-1440	UI-R1 prototype	normal	1440x900	LIVE 60 s from a fresh load	359	166.7	183.4	0.284	0.334	0.392	0.491	0.355	0.323	358					173
+fix-1440	UI-R1 prototype	normal	1440x900	End, settle, N (LIVE), 30 s	176	166.7	183.4	0.143	0.17	0.187	0.33	0.162	0.166	175	-8.9	0.17	0.33		173
+fix-1440	UI-R1 prototype	normal	1440x900	paused at Home, ArrowRight (30 min) every 5 ms for 10 s	56	183.3	216.7	0	1800	1800	1800	0	1800	53				0	173
+base-480	today (e574724)	normal	480x300	LIVE 60 s from a fresh load	392	150	183.4	0.125	0.152	0.17	0.313	0.154	0.156	390					
+base-480	today (e574724)	normal	480x300	End, settle, N (LIVE), 30 s	196	150	183.3	0.126	0.153	0.173	0.247	0.138	0.151	195	-12.1	0.153	0.247		
+base-480	today (e574724)	normal	480x300	paused at Home, ArrowRight (30 min) every 5 ms for 10 s	91	83.3	166.8	0	1800	14400	21600	0	1800	41				0	
+fix-480	UI-R1 prototype	normal	480x300	LIVE 60 s from a fresh load	412	149.9	166.7	0.242	0.288	0.381	0.435	0.271	0.252	411					227,142,141
+fix-480	UI-R1 prototype	normal	480x300	End, settle, N (LIVE), 30 s	200	150	183.4	0.127	0.148	0.173	0.259	0.127	0.145	199	-6.1	0.148	0.259		227,142,141
+fix-480	UI-R1 prototype	normal	480x300	paused at Home, ArrowRight (30 min) every 5 ms for 10 s	66	150.1	199.9	0	1800	1800	1800	0	1800	63				0	227,142,141
+base-1440-slow300	today (e574724)	+300 ms busy-wait per pass (TEMP DIAGNOSTIC, both copies)	1440x900	LIVE 60 s from a fresh load	910	66.7	83.4	3.784	34.46	60.943	63.847	3.784	63.847	0					445,416,410,447
+base-1440-slow300	today (e574724)	+300 ms busy-wait per pass (TEMP DIAGNOSTIC, both copies)	1440x900	End, settle, N (LIVE), 30 s	427	66.7	83.4	-1.25871e+07	-1.25871e+07	-1.2587e+07	-1.2587e+07	-1.25871e+07	-1.2587e+07	0					445,416,410,447
+base-1440-slow300	today (e574724)	+300 ms busy-wait per pass (TEMP DIAGNOSTIC, both copies)	1440x900	paused at Home, ArrowRight (30 min) every 5 ms for 10 s	123	83.3	100	0	108000	207000	217800	0	217800	0				29104.2	445,416,410,447
+fix-1440-slow300	UI-R1 prototype	+300 ms busy-wait per pass (TEMP DIAGNOSTIC, both copies)	1440x900	LIVE 60 s from a fresh load	539	83.4	200.1	0.468	0.627	0.752	0.84	0.635	0.492	169					422,379,403,385,404
+fix-1440-slow300	UI-R1 prototype	+300 ms busy-wait per pass (TEMP DIAGNOSTIC, both copies)	1440x900	End, settle, N (LIVE), 30 s	279	83.4	183.4	-1.25868e+07	0.629	0.765	0.833	-1.25868e+07	0.623	83	329.8	0.632	0.833		422,379,403,385,404
+fix-1440-slow300	UI-R1 prototype	+300 ms busy-wait per pass (TEMP DIAGNOSTIC, both copies)	1440x900	paused at Home, ArrowRight (30 min) every 5 ms for 10 s	83	100	183.4	0	7200	9000	10800	0	9000	26				580.3	422,379,403,385,404

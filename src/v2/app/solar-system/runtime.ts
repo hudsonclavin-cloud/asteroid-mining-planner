@@ -261,6 +261,50 @@ interface ViewportSize {
   height: number;
 }
 
+/**
+ * C4-F32: the asteroid pick with its occlusion rule, extracted so it can be tested on real three.js objects.
+ * The nearest asteroid hit (point, mesh or spatial cell) wins unless an opaque body lies at or before it.
+ */
+export interface AsteroidPickSource {
+  readonly points: THREE.Object3D;
+  getRaycastTargets(): readonly THREE.Object3D[];
+  resolveIntersection(intersection: THREE.Intersection): AsteroidBodyId | null;
+  raycastIntersectCellsDetailed(ray: THREE.Ray): { bodyId: AsteroidBodyId; distance: number } | null;
+}
+
+export function pickNearestUnoccludedAsteroid(
+  raycaster: THREE.Raycaster,
+  opaqueTargets: readonly THREE.Object3D[],
+  source: AsteroidPickSource,
+): AsteroidBodyId | null {
+  const occluderDistance = raycaster.intersectObjects([...opaqueTargets], false)[0]?.distance ?? null;
+  let nearestAsteroidBodyId: AsteroidBodyId | null = null;
+  let nearestAsteroidDistance = Number.POSITIVE_INFINITY;
+  const intersections = raycaster.intersectObjects(
+    source.getRaycastTargets().filter((target) => target.visible !== false || target === source.points),
+    false,
+  );
+  for (const intersection of intersections) {
+    const asteroidBodyId = source.resolveIntersection(intersection);
+    if (asteroidBodyId && intersection.distance < nearestAsteroidDistance) {
+      nearestAsteroidBodyId = asteroidBodyId;
+      nearestAsteroidDistance = intersection.distance;
+    }
+  }
+  const cellHit = source.raycastIntersectCellsDetailed(raycaster.ray);
+  if (cellHit && cellHit.distance < nearestAsteroidDistance) {
+    nearestAsteroidBodyId = cellHit.bodyId;
+    nearestAsteroidDistance = cellHit.distance;
+  }
+  if (!nearestAsteroidBodyId) {
+    return null;
+  }
+  if (occluderDistance !== null && occluderDistance <= nearestAsteroidDistance) {
+    return null;
+  }
+  return nearestAsteroidBodyId;
+}
+
 export function rotateEclipticDirectionToIcrf(direction: Direction3): Direction3 {
   const cosObliquity = Math.cos(J2000_ECLIPTIC_OBLIQUITY_RAD);
   const sinObliquity = Math.sin(J2000_ECLIPTIC_OBLIQUITY_RAD);
@@ -1967,44 +2011,9 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
     );
   }
 
-  function getNearestOpaqueBodyDistance(): number | null {
-    const opaqueTargets = [...meshes.values()].filter((mesh) => mesh.visible !== false);
-    const bodyIntersection = raycaster.intersectObjects(opaqueTargets, false)[0];
-    return bodyIntersection?.distance ?? null;
-  }
-
   function pickAsteroidAt(clientX: number, clientY: number): AsteroidBodyId | null {
     updateRaycasterFromClient(clientX, clientY);
-    const occluderDistance = getNearestOpaqueBodyDistance();
-    let nearestAsteroidBodyId: AsteroidBodyId | null = null;
-    let nearestAsteroidDistance = Number.POSITIVE_INFINITY;
-
-    const intersections = raycaster.intersectObjects(
-      asteroidRenderer
-        .getRaycastTargets()
-        .filter((target) => target.visible !== false || target === asteroidRenderer.points),
-      false,
-    );
-    for (const intersection of intersections) {
-      const asteroidBodyId = asteroidRenderer.resolveIntersection(intersection);
-      if (asteroidBodyId && intersection.distance < nearestAsteroidDistance) {
-        nearestAsteroidBodyId = asteroidBodyId;
-        nearestAsteroidDistance = intersection.distance;
-      }
-    }
-    const cellHit = asteroidRenderer.raycastIntersectCellsDetailed(raycaster.ray);
-    if (cellHit && cellHit.distance < nearestAsteroidDistance) {
-      nearestAsteroidBodyId = cellHit.bodyId;
-      nearestAsteroidDistance = cellHit.distance;
-    }
-
-    if (!nearestAsteroidBodyId) {
-      return null;
-    }
-    if (occluderDistance !== null && occluderDistance <= nearestAsteroidDistance) {
-      return null;
-    }
-    return nearestAsteroidBodyId;
+    return pickNearestUnoccludedAsteroid(raycaster, [...meshes.values()].filter((mesh) => mesh.visible !== false), asteroidRenderer);
   }
 
   const hoverTargets = PLANET_HOVER_TOOLTIP_BODY_IDS

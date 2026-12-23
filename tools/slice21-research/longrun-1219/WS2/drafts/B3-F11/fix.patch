@@ -1,0 +1,26 @@
+diff --git a/src/v2/porkchop/colormap.test.mjs b/src/v2/porkchop/colormap.test.mjs
+index 4fba2d1..f94df11 100644
+--- a/src/v2/porkchop/colormap.test.mjs
++++ b/src/v2/porkchop/colormap.test.mjs
+@@ -74,6 +74,21 @@ test('c3ToViridisRgb uses monotonic log normalization with a hard floor at C3 <=
+   }
+ });
+ 
++test('B3-F11: production c3ToViridisRgb is finite, in range and ordered over a log sweep of C3', async () => {
++  const colormap = await loadModule();
++  // Viridis green rises monotonically from the darkest stop to the brightest (68,1,84 -> 253,231,37), so the
++  // production output's green channel must never fall as C3 rises. (Relative luminance is not used: linear
++  // interpolation between the stops lets it dip by a fraction of a level near C3 = 5.8.)
++  let prev = null;
++  for (let k = 0; k <= 600; k += 1) {
++    const c3 = 10 ** (-0.5 + (4 * k) / 600); // 0.316 .. 3162 km^2/s^2
++    const rgb = colormap.c3ToViridisRgb(c3);
++    assert.ok(rgb.every((v) => Number.isInteger(v) && v >= 0 && v <= 255), `C3=${c3}: ${rgb}`);
++    if (prev) assert.ok(rgb[1] >= prev.rgb[1], `green fell between C3=${prev.c3} and ${c3}: ${prev.rgb} -> ${rgb}`);
++    prev = { c3, rgb };
++  }
++});
++
+ test('colorForPorkchopCell uses sentinel colors for no_solution and stall', async () => {
+   const colormap = await loadModule();
+ 

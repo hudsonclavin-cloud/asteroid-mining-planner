@@ -1,0 +1,20 @@
+## UI-R1 unit test (tests/ws3-ui-r1.test.mjs in the throwaway clone; draft WS3/data/ui-r1.test.mjs.txt), node v24.24.0, 2026-12-19T07:21:38Z
+### 1. baseline e574724 (expect FAIL: nextAsteroidPropagationTarget does not exist)
+✖ UI-R1: LIVE requests every frame (16 ms) with a 50 ms worker pass still get replies and track the clock (26.17893ms)
+✖ UI-R1: fast scrubbing (a 30-min step every 5 ms, 200 ms passes) converges to the last target after release (0.113997ms)
+✖ UI-R1: nothing is sent when the wanted target is already drawn or a request is pending (0.138827ms)
+✖ failing tests:
+exit=1
+### 2. with the UI-R1 prototype (expect PASS)
+✔ UI-R1: LIVE requests every frame (16 ms) with a 50 ms worker pass still get replies and track the clock (29.511089ms)
+✔ UI-R1: fast scrubbing (a 30-min step every 5 ms, 200 ms passes) converges to the last target after release (0.896932ms)
+✔ UI-R1: nothing is sent when the wanted target is already drawn or a request is pending (0.202566ms)
+exit=0
+### 3. prototype + mutant (the pending guard removed: today's request-per-frame behaviour) (expect FAIL)
+✖ UI-R1: LIVE requests every frame (16 ms) with a 50 ms worker pass still get replies and track the clock (35.994424ms)
+✖ UI-R1: fast scrubbing (a 30-min step every 5 ms, 200 ms passes) converges to the last target after release (1.307331ms)
+✖ UI-R1: nothing is sent when the wanted target is already drawn or a request is pending (0.210741ms)
+✖ failing tests:
+✖ UI-R1: LIVE requests every frame (16 ms) with a 50 ms worker pass still get replies and track the clock (35.994424ms)
+  AssertionError [ERR_ASSERTION]: more than one request in flight
+exit=1

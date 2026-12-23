@@ -113,7 +113,7 @@
    "obliquityMatches": true,
    "gmSun": {
     "repo_m3s2": 132712440018000000000,
-    "note": "DE430-era value. DE441 (the ephemeris behind the Horizons truth) uses 1.32712440041e20 - relative difference 1.7e-10; effect ~ 15 km along-track over the 19-year window (derived); negligible vs the 1e5 km planet floor. Comment in keplerian.ts says \"IAU 2015 nominal\", which is 1.3271244e20 exactly - the cited provenance does not match the digits carried. Value is fine; label is imprecise."
+    "note": "DE405-era value (corrected from 'DE430-era', audit A4-F09; DE405 GM_sun = 132712440017.987 km^3/s^2). DE441 (the ephemeris behind the Horizons truth) uses 1.32712440041e20 - relative difference 1.7e-10; effect ~ 15 km along-track over the 19-year window (derived); negligible vs the 1e5 km planet floor. Comment in keplerian.ts says \"IAU 2015 nominal\", which is 1.3271244e20 exactly - the cited provenance does not match the digits carried. Value is fine; label is imprecise."
    },
    "radiusFormula": {
     "formula": "radiusM = (1329/sqrt(albedo)) * 10^(-H/5) * 500",

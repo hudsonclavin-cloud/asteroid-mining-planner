@@ -1,0 +1,13 @@
+diff --git a/tools/slice13-research/literature/3d-verification-record.md b/tools/slice13-research/literature/3d-verification-record.md
+index 44b7d2e..aba620b 100644
+--- a/tools/slice13-research/literature/3d-verification-record.md
++++ b/tools/slice13-research/literature/3d-verification-record.md
+@@ -6,7 +6,7 @@ Status: research phase CLOSED except items 1–4, 6, 7, which convert to a manua
+ 
+ ## Meta-finding
+ 
+-The Perplexity pass returned UNVERIFIABLE on 12 of 14 items and claimed the NASA LSP query tool is not publicly accessible. That claim is REFUTED: https://elvperf.ksc.nasa.gov is public and maintained (page updated 10 Feb 2026) with a Performance Query page; it requires an interactive browser session, which is why search-based tools cannot read it. Lesson recorded: search-based verification bottoms out at interactive tools and paywalled/offline documents; the residue converts to manual primary-source queries, not more search passes.
++The Perplexity pass returned UNVERIFIABLE on 12 of 14 items and claimed the NASA LSP query tool is not publicly accessible. That claim is REFUTED: https://elvperf.ksc.nasa.gov is public and maintained (page updated 10 Feb 2026 [erratum, Slice 21 draft, audit B5-F09: no committed artifact shows this date; the committed query screenshots `tools/slice13-research/elvperf/elvperf-c3-*.png` show "Page updated: 29 February 2024" in five of six, and `elvperf-c3-10.png`'s footer is cut off]) with a Performance Query page; it requires an interactive browser session, which is why search-based tools cannot read it. Lesson recorded: search-based verification bottoms out at interactive tools and paywalled/offline documents; the residue converts to manual primary-source queries, not more search passes.
+ 
+ ## Per-item outcomes
+ 

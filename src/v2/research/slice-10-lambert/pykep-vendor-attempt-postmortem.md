@@ -17,7 +17,7 @@ The vendor attempt proceeded through two iterations:
 
 ## Why we abandoned the path
 
-Three viable continuations were considered:
+Four viable continuations were considered:
 
 - (A) Vendor xtensor and xtensor-blas — adds several megabytes of header-only source, complicates the build, and the complexity-to-value ratio is poor for a single algorithm.
 - (B) Switch to PyKEP v2.x (pre-xtensor) — but v2.x is GPL-2.0-or-later, which would reopen the licensing question we just resolved.

@@ -1,0 +1,82 @@
+## A4-F12  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:56:38Z)
+
+### 1. baseline e574724: tests/ws2-a4-f12.test.mjs (expect FAIL)
+✖ A4-F12: cited tools/ paths exist or are marked "never committed" (19.019412ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.334417
+✖ failing tests:
+test at tests/ws2-a4-f12.test.mjs:10:1
+✖ A4-F12: cited tools/ paths exist or are marked "never committed" (19.019412ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + [
+  +   'src/v2/app/catalog-list/panel.ts:337 tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md',
+  +   'tests/v2-segment-windows.test.mjs:5 tools/overnight-2026-08-05/'
+  + ]
+  - []
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a4-f12.test.mjs:22:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'src/v2/app/catalog-list/panel.ts:337 tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md', 'tests/v2-segment-windows.test.mjs:5 tools/overnight-2026-08-05/' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-a4-f12.test.mjs  (expect PASS)
+✔ A4-F12: cited tools/ paths exist or are marked "never committed" (19.194979ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.02596
+exit=0
+
+### 3. fix + planted mutant-panel-unmarked: tests/ws2-a4-f12.test.mjs  (expect FAIL = mutant killed)
+✖ A4-F12: cited tools/ paths exist or are marked "never committed" (22.425183ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.154154
+✖ failing tests:
+test at tests/ws2-a4-f12.test.mjs:10:1
+✖ A4-F12: cited tools/ paths exist or are marked "never committed" (22.425183ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  + [
+  +   'src/v2/app/catalog-list/panel.ts:337 tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md'
+  + ]
+  - []
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a4-f12.test.mjs:22:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'src/v2/app/catalog-list/panel.ts:337 tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY A4-F12 baseline_exit=1 fix_exit=0 mutants: mutant-panel-unmarked=1

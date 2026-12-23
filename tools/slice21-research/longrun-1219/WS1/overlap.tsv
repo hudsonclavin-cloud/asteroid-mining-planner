@@ -1,0 +1,9 @@
+body	pull_step_h	fixture_records	pulled_records_at_fixture_epochs	identical	differing	max_abs_pos_diff_km	max_abs_vel_diff_km_s
+sun	24	5479	5479	5479	0	0	0
+mercury	6	5479	5479	5479	0	0	0
+venus	24	5479	5479	5479	0	0	0
+earth	24	5479	5479	5479	0	0	0
+moon	12	5479	5479	5479	0	0	0
+mars	24	5479	5479	5479	0	0	0
+
+byte_identity	committed_bytes=7214102	committed_sha256=b278dd5567f30266593c49bf4fef203e7570d3613187fd112dc7015109a39c15	rebuilt_bytes=7214102	rebuilt_sha256=b278dd5567f30266593c49bf4fef203e7570d3613187fd112dc7015109a39c15	identical=true

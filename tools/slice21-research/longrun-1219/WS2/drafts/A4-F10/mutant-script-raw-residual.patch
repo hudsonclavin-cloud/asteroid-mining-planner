@@ -1,0 +1,13 @@
+diff --git a/tools/slice18-research/audit-1-core.mjs b/tools/slice18-research/audit-1-core.mjs
+index 4de0858..62c5ebf 100644
+--- a/tools/slice18-research/audit-1-core.mjs
++++ b/tools/slice18-research/audit-1-core.mjs
+@@ -129,7 +129,7 @@ const mag = (v) => Math.hypot(v.x, v.y, v.z);
+         // A4-F10: wrap the residual to (-pi, pi]. E and M may differ by a whole turn, which the raw
+         // |E - e sinE - M| reported as 2*pi at M = -pi (aliasing in the harness, not solver error).
+         const raw = E - e * Math.sin(E) - M;
+-        const r = Math.abs(raw - 2 * Math.PI * Math.round(raw / (2 * Math.PI)));
++        const r = Math.abs(raw);
+         if (r > worstResid) { worstResid = r; worstAt = { e, M }; }
+       } catch { throwCount += 1; }
+     }

@@ -1,0 +1,57 @@
+// WS5 driver: headless Chromium (Playwright), the WS5 harness page, 5 timed runs per config.
+// usage: NODE_PATH=/opt/node-tools/node_modules node drive.cjs <baseUrl> <out.json>
+const { chromium } = require('playwright');
+const fs = require('fs');
+const [base, outPath] = process.argv.slice(2);
+const TOF = { tofMinDays: 182.5, tofMaxDays: 1826.25, nTof: 100 };
+const BODY = 'asteroid-2020 FK3'; // the page's default body
+const TODAY_STEP = (5113) / 199; // 2026-01-01..2040-01-01 is 5,113 d at nDep 200
+const SPANS = [
+  { span: '60 d', endUtc: '2026-03-02', days: 60 },
+  { span: '1 y', endUtc: '2027-01-01', days: 365 },
+  { span: '5 y', endUtc: '2031-01-01', days: 1826 },
+  { span: '14 y (today: 2026-01-01..2040-01-01)', endUtc: '2040-01-01', days: 5113 },
+  { span: '15 y', endUtc: '2041-01-01', days: 5479 },
+  { span: '20 y', endUtc: '2046-01-01', days: 7305 },
+  { span: '35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008)', endUtc: '2060-12-30', days: 12782 },
+];
+const configs = [];
+for (const s of SPANS) configs.push({ label: `${s.span} | default cells 200x100`, startUtc: '2026-01-01', endUtc: s.endUtc, nDep: 200, ...TOF, bodyId: BODY, mode: 'default-cells', spanDays: s.days });
+for (const s of SPANS) { const nDep = Math.max(2, Math.round(s.days / TODAY_STEP) + 1); configs.push({ label: `${s.span} | today's step, nDep ${nDep}`, startUtc: '2026-01-01', endUtc: s.endUtc, nDep, ...TOF, bodyId: BODY, mode: 'todays-step', spanDays: s.days }); }
+(async () => {
+  const browser = await chromium.launch();
+  const out = { startedUtc: new Date().toISOString(), browserVersion: browser.version(), configs: [], todayFixtureCheck: null };
+  async function openPage(fixture) {
+    const page = await browser.newPage();
+    page.on('pageerror', (e) => console.error('pageerror', e));
+    await page.goto(`${base}/ws5/index.html?fixture=./${fixture}`);
+    await page.waitForFunction(() => window.ws5 && (window.ws5.ready || window.ws5.error), null, { timeout: 180000 });
+    const info = await page.evaluate(() => ({ ready: window.ws5.ready, error: window.ws5.error, loadMs: window.ws5.loadMs, earthSamples: window.ws5.earthSamples, hc: window.ws5.hardwareConcurrency, ua: window.ws5.userAgent }));
+    if (!info.ready) throw new Error(info.error);
+    return { page, info };
+  }
+  const { page, info } = await openPage('horizons-hybrid.json');
+  out.page = info;
+  const run = (cfg) => page.evaluate((c) => window.ws5.run(c), cfg);
+  // Cold run: the first compute after page load (today's default), reported apart from the 5 timed runs.
+  out.cold = await run(configs[3]);
+  console.log('cold', JSON.stringify(out.cold));
+  for (const cfg of configs) {
+    const runs = [];
+    for (let i = 0; i < 5; i += 1) runs.push(await run(cfg));
+    out.configs.push({ cfg, runs });
+    console.log(cfg.label, runs.map((r) => r.wallMs.toFixed(0)).join(' '), 'ms wall');
+    fs.writeFileSync(outPath, JSON.stringify(out, null, 1));
+  }
+  await page.close();
+  // Check: today's fixture (2026-2040 Earth) on today's span gives the same timing as the hybrid fixture.
+  const t = await openPage('horizons-today.json');
+  await t.page.evaluate((c) => window.ws5.run(c), configs[3]);
+  const runs = [];
+  for (let i = 0; i < 5; i += 1) runs.push(await t.page.evaluate((c) => window.ws5.run(c), configs[3]));
+  out.todayFixtureCheck = { info: t.info, runs };
+  console.log('today-fixture check', runs.map((r) => r.wallMs.toFixed(0)).join(' '));
+  out.endedUtc = new Date().toISOString();
+  fs.writeFileSync(outPath, JSON.stringify(out, null, 1));
+  await browser.close();
+})().catch((e) => { console.error(e); process.exit(1); });

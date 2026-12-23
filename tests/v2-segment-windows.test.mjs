@@ -3,7 +3,7 @@
 // FIXTURE PROVENANCE: the "artifact" blocks below carry the numeric VALUES
 // verbatim from tools/slice17-research/data/s17-structure-7day.json,
 // committed at 806745c (extraction: tools/overnight-2026-08-05/
-// L3_A1_FIXTURES.md), with two shape mappings: the artifact's argmin key
+// L3_A1_FIXTURES.md, never committed), with two shape mappings: the artifact's argmin key
 // `date` is written `dateIso` here, and `breadthCells` (NOT stored in the
 // artifact) is derived per the L3 rule round(breadthDays/depCellDays)+1.
 // The 'artifact cross-check' test below READS the committed JSON at runtime

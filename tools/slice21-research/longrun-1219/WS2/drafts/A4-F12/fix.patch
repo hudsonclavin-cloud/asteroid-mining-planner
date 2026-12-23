@@ -1,0 +1,26 @@
+diff --git a/src/v2/app/catalog-list/panel.ts b/src/v2/app/catalog-list/panel.ts
+index db4b120..34be3a5 100644
+--- a/src/v2/app/catalog-list/panel.ts
++++ b/src/v2/app/catalog-list/panel.ts
+@@ -334,7 +334,7 @@ function renderFooter(): VNode {
+       // instead of the label overflowing the panel (same B0 marker as above).
+       { style: { minWidth: 0 } },
+       h('span', { style: { fontWeight: 500, color: '#aaa' } }, footerText(screeningWindowSignal.value)),
+-      // L1 measurements (tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md): the
++      // L1 measurements (tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md, never committed): the
+       // loaded label fits a 400px sidebar with 1.25px slack, and a RENDERED
+       // leading space (+2.94px) wraps it. inline-block collapses the
+       // text-level space at line start (textContent stays correct, width
+diff --git a/tests/v2-segment-windows.test.mjs b/tests/v2-segment-windows.test.mjs
+index b0c0bb5..ea83bed 100644
+--- a/tests/v2-segment-windows.test.mjs
++++ b/tests/v2-segment-windows.test.mjs
+@@ -3,7 +3,7 @@
+ // FIXTURE PROVENANCE: the "artifact" blocks below carry the numeric VALUES
+ // verbatim from tools/slice17-research/data/s17-structure-7day.json,
+ // committed at 806745c (extraction: tools/overnight-2026-08-05/
+-// L3_A1_FIXTURES.md), with two shape mappings: the artifact's argmin key
++// L3_A1_FIXTURES.md, never committed), with two shape mappings: the artifact's argmin key
+ // `date` is written `dateIso` here, and `breadthCells` (NOT stored in the
+ // artifact) is derived per the L3 rule round(breadthDays/depCellDays)+1.
+ // The 'artifact cross-check' test below READS the committed JSON at runtime

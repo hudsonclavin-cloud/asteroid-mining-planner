@@ -1,0 +1,12 @@
+// WS5 throwaway build: the production vite settings that matter for the worker (esbuild target, define),
+// one input (the harness page).
+import { defineConfig } from 'vite';
+import { resolve } from 'path';
+export default defineConfig({
+  root: '.',
+  base: './',
+  publicDir: false,
+  define: { __ASTER_BUILD_ID__: JSON.stringify('ws5-throwaway') },
+  build: { outDir: 'ws5-dist', emptyOutDir: true, rollupOptions: { input: { ws5: resolve(__dirname, 'ws5/index.html') } } },
+  esbuild: { target: 'es2020' },
+});

@@ -1,0 +1,15 @@
+{
+ "delay0ms": {
+  "first": "resolved",
+  "second": "rejected: Porkchop client already has a compute in flight"
+ },
+ "delay100ms": {
+  "first": "resolved",
+  "second": "rejected: Porkchop client already has a compute in flight"
+ },
+ "delay300ms": {
+  "first": "resolved",
+  "second": "rejected: Porkchop client already has a compute in flight"
+ },
+ "afterwards": "ok 20000 cells"
+}

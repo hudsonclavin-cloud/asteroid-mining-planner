@@ -334,7 +334,7 @@ function renderFooter(): VNode {
       // instead of the label overflowing the panel (same B0 marker as above).
       { style: { minWidth: 0 } },
       h('span', { style: { fontWeight: 500, color: '#aaa' } }, footerText(screeningWindowSignal.value)),
-      // L1 measurements (tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md): the
+      // L1 measurements (tools/overnight-2026-08-05/L1_FOOTER_LAYOUT.md, never committed): the
       // loaded label fits a 400px sidebar with 1.25px slack, and a RENDERED
       // leading space (+2.94px) wraps it. inline-block collapses the
       // text-level space at line start (textContent stays correct, width

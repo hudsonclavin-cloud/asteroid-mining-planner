@@ -1,0 +1,184 @@
+## B4-F14  (throwaway clone at e574724, node v24.24.0, 2026-12-19T07:07:42Z)
+
+### 1. baseline e574724: tests/ws2-b4-f14.test.mjs (expect FAIL)
+✖ B4-F14: cache tofMaxDays is the generator grid's last sampled TOF, in both cache copies (9.752667ms)
+✖ B4-F14: the generator writes the last sampled TOF, not the loop bound (0.188386ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.394897
+✖ failing tests:
+test at tests/ws2-b4-f14.test.mjs:13:1
+✖ B4-F14: cache tofMaxDays is the generator grid's last sampled TOF, in both cache copies (9.752667ms)
+  AssertionError [ERR_ASSERTION]: tests/fixtures/v2/lambert-screen-cache.json: tofMaxDays 1826 but the grid's last sample is 1802 (55 TOFs)
+  1826 !== 1802
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b4-f14.test.mjs:18:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1826,
+    expected: 1802,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-b4-f14.test.mjs:22:1
+✖ B4-F14: the generator writes the last sampled TOF, not the loop bound (0.188386ms)
+  AssertionError [ERR_ASSERTION]: generator metadata still writes TOF_MAX_DAYS
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b4-f14.test.mjs:23:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b4-f14.test.mjs tests/v2-screen-cache-provenance.test.mjs src/v2/app/catalog-list/row.test.mjs tests/v2-catalog-threshold-disclosure.test.mjs (expect PASS)
+✔ 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context (2347.474869ms)
+✔ 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3 (0.330475ms)
+✔ non-L0 rows are untouched: 433 (L2) and 99942 (L1) keep their badge and plain C3 (0.400675ms)
+✔ near-zero C3 is a separate geometry flag and coexists with the screening status badge (0.409012ms)
+✔ near-zero catalog disclosure remains byte-identical to the approved wording (0.154406ms)
+✔ near-zero hide state replaces only the rendered value and badge, preserving the low-C3 badge and source value (0.269923ms)
+✔ S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug (0.434277ms)
+✔ the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge (0.483025ms)
+✔ catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details (0.433219ms)
+✔ CK-12 catalog C3 uses the shared three-significant-figure rule across its display range (0.425268ms)
+✔ non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them (0.60041ms)
+✔ N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap (0.512469ms)
+✔ CK-13 renders the cache-derived LOW C3 screening threshold in the catalog legend (2459.876596ms)
+✔ screen cache schema v2 provenance hashes match inputs and shipped cache bytes (141.739135ms)
+✔ B4-F14: cache tofMaxDays is the generator grid's last sampled TOF, in both cache copies (21.240016ms)
+✔ B4-F14: the generator writes the last sampled TOF, not the loop bound (0.162722ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5176.829019
+exit=0
+
+### 3. fix + planted mutant-cache-says-1826: tests/ws2-b4-f14.test.mjs tests/v2-screen-cache-provenance.test.mjs src/v2/app/catalog-list/row.test.mjs tests/v2-catalog-threshold-disclosure.test.mjs (expect FAIL = mutant killed)
+✔ 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context (2494.628907ms)
+✔ 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3 (0.296557ms)
+✔ non-L0 rows are untouched: 433 (L2) and 99942 (L1) keep their badge and plain C3 (0.395668ms)
+✔ near-zero C3 is a separate geometry flag and coexists with the screening status badge (0.441486ms)
+✔ near-zero catalog disclosure remains byte-identical to the approved wording (0.147898ms)
+✔ near-zero hide state replaces only the rendered value and badge, preserving the low-C3 badge and source value (0.185918ms)
+✔ S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug (0.376652ms)
+✔ the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge (0.390674ms)
+✔ catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details (0.239876ms)
+✔ CK-12 catalog C3 uses the shared three-significant-figure rule across its display range (0.773841ms)
+✔ non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them (0.626313ms)
+✔ N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap (0.478897ms)
+✔ CK-13 renders the cache-derived LOW C3 screening threshold in the catalog legend (2177.401492ms)
+✔ screen cache schema v2 provenance hashes match inputs and shipped cache bytes (138.672662ms)
+✖ B4-F14: cache tofMaxDays is the generator grid's last sampled TOF, in both cache copies (11.465816ms)
+✔ B4-F14: the generator writes the last sampled TOF, not the loop bound (0.197962ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5013.739045
+✖ failing tests:
+test at tests/ws2-b4-f14.test.mjs:13:1
+✖ B4-F14: cache tofMaxDays is the generator grid's last sampled TOF, in both cache copies (11.465816ms)
+  AssertionError [ERR_ASSERTION]: tests/fixtures/v2/lambert-screen-cache.json: tofMaxDays 1826 but the grid's last sample is 1802 (55 TOFs)
+  1826 !== 1802
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b4-f14.test.mjs:18:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1826,
+    expected: 1802,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 3. fix + planted mutant-script-writes-bound: tests/ws2-b4-f14.test.mjs tests/v2-screen-cache-provenance.test.mjs src/v2/app/catalog-list/row.test.mjs tests/v2-catalog-threshold-disclosure.test.mjs (expect FAIL = mutant killed)
+✔ 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context (2592.583542ms)
+✔ 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3 (0.40951ms)
+✔ non-L0 rows are untouched: 433 (L2) and 99942 (L1) keep their badge and plain C3 (0.380789ms)
+✔ near-zero C3 is a separate geometry flag and coexists with the screening status badge (0.540942ms)
+✔ near-zero catalog disclosure remains byte-identical to the approved wording (0.17754ms)
+✔ near-zero hide state replaces only the rendered value and badge, preserving the low-C3 badge and source value (0.265224ms)
+✔ S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug (0.455135ms)
+✔ the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge (0.446855ms)
+✔ catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details (0.257107ms)
+✔ CK-12 catalog C3 uses the shared three-significant-figure rule across its display range (0.425927ms)
+✔ non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them (0.675702ms)
+✔ N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap (0.514173ms)
+✔ CK-13 renders the cache-derived LOW C3 screening threshold in the catalog legend (2674.647413ms)
+✖ screen cache schema v2 provenance hashes match inputs and shipped cache bytes (61.644842ms)
+✔ B4-F14: cache tofMaxDays is the generator grid's last sampled TOF, in both cache copies (18.184171ms)
+✖ B4-F14: the generator writes the last sampled TOF, not the loop bound (0.620908ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5555.82666
+✖ failing tests:
+test at tests/v2-screen-cache-provenance.test.mjs:15:1
+✖ screen cache schema v2 provenance hashes match inputs and shipped cache bytes (61.644842ms)
+  AssertionError [ERR_ASSERTION]: precomputeScriptSha256 matches the generator bytes
+  + actual - expected
+  + '4b9258460cc606b33cc31e8032b3588c4eb7308eef8c8c902619075e1ea39820'
+  - 'ea9b759f708773bb3a256e3c4a6fe0834452b9141f6c069a365fcb4ada82fc35'
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-screen-cache-provenance.test.mjs:25:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '4b9258460cc606b33cc31e8032b3588c4eb7308eef8c8c902619075e1ea39820',
+    expected: 'ea9b759f708773bb3a256e3c4a6fe0834452b9141f6c069a365fcb4ada82fc35',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-b4-f14.test.mjs:22:1
+✖ B4-F14: the generator writes the last sampled TOF, not the loop bound (0.620908ms)
+  AssertionError [ERR_ASSERTION]: generator metadata still writes TOF_MAX_DAYS
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b4-f14.test.mjs:23:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY B4-F14 baseline_exit=1 fix_exit=0 mutants: mutant-cache-says-1826=1 mutant-script-writes-bound=1

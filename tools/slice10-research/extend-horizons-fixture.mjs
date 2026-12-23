@@ -6,9 +6,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..', '..');
 const outPath = path.join(
   repoRoot,
-  'tests',
-  'fixtures',
+  'src',
   'v2',
+  'data',
   'horizons-inner-solar-system-2026-2040.json.new',
 );
 

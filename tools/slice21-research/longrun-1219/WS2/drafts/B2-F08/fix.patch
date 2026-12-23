@@ -1,0 +1,15 @@
+diff --git a/tools/slice18-research/MATH_LAYER_AUDIT.md b/tools/slice18-research/MATH_LAYER_AUDIT.md
+index a8301a0..dd85400 100644
+--- a/tools/slice18-research/MATH_LAYER_AUDIT.md
++++ b/tools/slice18-research/MATH_LAYER_AUDIT.md
+@@ -24,6 +24,10 @@ What a clean core does NOT establish: correctness of the v1 `src/physics/` legac
+ - Constants: GM_SUN (2 sites, equal), obliquity 84381.448″, AU, TDB−UTC 69.184 s, C3 colormap anchors 1/1000, feasibility 25 km²/s², radius formula constant 1329, iteration caps (Kepler 50, Householder 35/50), tolerances (1e-12 rad, 1e-8 rtol, 1e-15 hyp2f1b), x²≤0.90 multi-rev limit, hermite cadences.
+ - Unit/frame conversion map: km↔m at the worker boundary and fixture ingestion; JD↔seconds in `units.ts` + `grid-compute.ts:76-78` + app `utcMidnightToJdTdb`; UTC→TDB in one module; **obliquity rotation in exactly two places** — forward in `keplerian.ts:87-95`, inverse in `state-to-elements.mjs` — plus `dla.ts`, which *deliberately* applies none and documents why (OQ-12-1: the pipeline frame is ICRF; applying the rotation there would inject ~23.4° of error — the repo's rejected error class, correctly avoided).
+ 
++  > **ERRATUM (Slice 21 draft, audit B2-F08):** the inventory above is incomplete. Forward ecliptic-to-ICRF rotations exist in three
++  > production files: `core/propagators/keplerian.ts`, `boundary/horizons.ts` and `app/solar-system/runtime.ts`; the inverse is in
++  > `tools/slice7-research/state-to-elements.mjs`. Four sites in total, not two.
++
+ **Not reached (stated per 1.4):** v1 `src/physics/` (superseded); render/store/UI; `feasibility.ts` beyond a read; `frames/transform.ts` provider plumbing (no physical math in it); app-layer ΔV stack beyond locating that payload-at-C3 is sourced-curve interpolation, not a formula; `sampleOrbitEllipse` (render-only). Risk-ordering was: propagator → Lambert → cartesianToElements → unit/frame sites → interpolator → derived quantities → constants.
+ 
+ ---

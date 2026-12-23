@@ -1,0 +1,112 @@
+## B2-F02  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:55:04Z)
+
+### 1. baseline e574724: tests/ws2-b2-f02.test.mjs (expect FAIL)
+✖ B5-F02 (inverted feasibility test): the superseded instruction carries an ERRATUM in its section (0.125811ms)
+✖ B5-F01 (open question on the rotation): the superseded instruction carries an ERRATUM in its section (0.091927ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.576928
+✖ failing tests:
+test at tests/ws2-b2-f02.test.mjs:23:3
+✖ B5-F01 (rotation): the superseded instruction carries an ERRATUM in its section (0.947274ms)
+  AssertionError [ERR_ASSERTION]: no ERRATUM after "So ONE rotation is required"
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f02.test.mjs:23:93)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+test at tests/ws2-b2-f02.test.mjs:23:3
+✖ B5-F02 (inverted feasibility test): the superseded instruction carries an ERRATUM in its section (0.125811ms)
+  AssertionError [ERR_ASSERTION]: no ERRATUM after "If |S| ≤ 1, a direct launch azimuth exists"
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f02.test.mjs:23:93)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+test at tests/ws2-b2-f02.test.mjs:23:3
+✖ B5-F01 (open question on the rotation): the superseded instruction carries an ERRATUM in its section (0.091927ms)
+  AssertionError [ERR_ASSERTION]: no ERRATUM after "Where exactly does the obliquity rotation live"
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f02.test.mjs:23:93)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b2-f02.test.mjs  (expect PASS)
+✔ B5-F01 (rotation): the superseded instruction carries an ERRATUM in its section (0.715127ms)
+✔ B5-F02 (inverted feasibility test): the superseded instruction carries an ERRATUM in its section (0.094592ms)
+✔ B5-F01 (open question on the rotation): the superseded instruction carries an ERRATUM in its section (0.068546ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.048937
+exit=0
+
+### 3. fix + planted mutant-drop-sec4-erratum: tests/ws2-b2-f02.test.mjs  (expect FAIL = mutant killed)
+✔ B5-F01 (rotation): the superseded instruction carries an ERRATUM in its section (0.618966ms)
+✖ B5-F02 (inverted feasibility test): the superseded instruction carries an ERRATUM in its section (0.423537ms)
+✔ B5-F01 (open question on the rotation): the superseded instruction carries an ERRATUM in its section (0.085945ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.138395
+✖ failing tests:
+test at tests/ws2-b2-f02.test.mjs:23:3
+✖ B5-F02 (inverted feasibility test): the superseded instruction carries an ERRATUM in its section (0.423537ms)
+  AssertionError [ERR_ASSERTION]: no ERRATUM after "If |S| ≤ 1, a direct launch azimuth exists"
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f02.test.mjs:23:93)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY B2-F02 baseline_exit=1 fix_exit=0 mutants: mutant-drop-sec4-erratum=1

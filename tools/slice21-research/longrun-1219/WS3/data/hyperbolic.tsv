@@ -1,0 +1,7 @@
+body	e	q_au	cut_at_r_au	nu_limit_deg	nu_asymptote_deg	rule	vertices	worst_sag_km
+2015 D1 (hyperbolic)	1.00354	0.0296644	36.4643	174.184	175.189	adaptive-km-1000 (bisect in true anomaly)	815	994.459
+2015 D1 (hyperbolic)	1.00354	0.0296644	36.4643	174.184	175.189	adaptive-km-100 (bisect in true anomaly)	2617	99.9462
+2015 D1 (hyperbolic)	1.00354	0.0296644	36.4643	174.184	175.189	adaptive-km-30 (bisect in true anomaly)	4813	29.9881
+2015 D1 (hyperbolic)	1.00354	0.0296644	50	174.438	175.189	adaptive-km-1000 (bisect in true anomaly)	855	994.615
+2015 D1 (hyperbolic)	1.00354	0.0296644	50	174.438	175.189	adaptive-km-100 (bisect in true anomaly)	2713	99.8954
+2015 D1 (hyperbolic)	1.00354	0.0296644	50	174.438	175.189	adaptive-km-30 (bisect in true anomaly)	5001	29.985

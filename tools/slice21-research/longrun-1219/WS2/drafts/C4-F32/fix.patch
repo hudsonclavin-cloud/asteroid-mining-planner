@@ -1,0 +1,161 @@
+diff --git a/src/v2/app/solar-system/runtime.ts b/src/v2/app/solar-system/runtime.ts
+index 96a8c79..0523086 100644
+--- a/src/v2/app/solar-system/runtime.ts
++++ b/src/v2/app/solar-system/runtime.ts
+@@ -261,6 +261,50 @@ interface ViewportSize {
+   height: number;
+ }
+ 
++/**
++ * C4-F32: the asteroid pick with its occlusion rule, extracted so it can be tested on real three.js objects.
++ * The nearest asteroid hit (point, mesh or spatial cell) wins unless an opaque body lies at or before it.
++ */
++export interface AsteroidPickSource {
++  readonly points: THREE.Object3D;
++  getRaycastTargets(): readonly THREE.Object3D[];
++  resolveIntersection(intersection: THREE.Intersection): AsteroidBodyId | null;
++  raycastIntersectCellsDetailed(ray: THREE.Ray): { bodyId: AsteroidBodyId; distance: number } | null;
++}
++
++export function pickNearestUnoccludedAsteroid(
++  raycaster: THREE.Raycaster,
++  opaqueTargets: readonly THREE.Object3D[],
++  source: AsteroidPickSource,
++): AsteroidBodyId | null {
++  const occluderDistance = raycaster.intersectObjects([...opaqueTargets], false)[0]?.distance ?? null;
++  let nearestAsteroidBodyId: AsteroidBodyId | null = null;
++  let nearestAsteroidDistance = Number.POSITIVE_INFINITY;
++  const intersections = raycaster.intersectObjects(
++    source.getRaycastTargets().filter((target) => target.visible !== false || target === source.points),
++    false,
++  );
++  for (const intersection of intersections) {
++    const asteroidBodyId = source.resolveIntersection(intersection);
++    if (asteroidBodyId && intersection.distance < nearestAsteroidDistance) {
++      nearestAsteroidBodyId = asteroidBodyId;
++      nearestAsteroidDistance = intersection.distance;
++    }
++  }
++  const cellHit = source.raycastIntersectCellsDetailed(raycaster.ray);
++  if (cellHit && cellHit.distance < nearestAsteroidDistance) {
++    nearestAsteroidBodyId = cellHit.bodyId;
++    nearestAsteroidDistance = cellHit.distance;
++  }
++  if (!nearestAsteroidBodyId) {
++    return null;
++  }
++  if (occluderDistance !== null && occluderDistance <= nearestAsteroidDistance) {
++    return null;
++  }
++  return nearestAsteroidBodyId;
++}
++
+ export function rotateEclipticDirectionToIcrf(direction: Direction3): Direction3 {
+   const cosObliquity = Math.cos(J2000_ECLIPTIC_OBLIQUITY_RAD);
+   const sinObliquity = Math.sin(J2000_ECLIPTIC_OBLIQUITY_RAD);
+@@ -1967,44 +2011,9 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void>
+     );
+   }
+ 
+-  function getNearestOpaqueBodyDistance(): number | null {
+-    const opaqueTargets = [...meshes.values()].filter((mesh) => mesh.visible !== false);
+-    const bodyIntersection = raycaster.intersectObjects(opaqueTargets, false)[0];
+-    return bodyIntersection?.distance ?? null;
+-  }
+-
+   function pickAsteroidAt(clientX: number, clientY: number): AsteroidBodyId | null {
+     updateRaycasterFromClient(clientX, clientY);
+-    const occluderDistance = getNearestOpaqueBodyDistance();
+-    let nearestAsteroidBodyId: AsteroidBodyId | null = null;
+-    let nearestAsteroidDistance = Number.POSITIVE_INFINITY;
+-
+-    const intersections = raycaster.intersectObjects(
+-      asteroidRenderer
+-        .getRaycastTargets()
+-        .filter((target) => target.visible !== false || target === asteroidRenderer.points),
+-      false,
+-    );
+-    for (const intersection of intersections) {
+-      const asteroidBodyId = asteroidRenderer.resolveIntersection(intersection);
+-      if (asteroidBodyId && intersection.distance < nearestAsteroidDistance) {
+-        nearestAsteroidBodyId = asteroidBodyId;
+-        nearestAsteroidDistance = intersection.distance;
+-      }
+-    }
+-    const cellHit = asteroidRenderer.raycastIntersectCellsDetailed(raycaster.ray);
+-    if (cellHit && cellHit.distance < nearestAsteroidDistance) {
+-      nearestAsteroidBodyId = cellHit.bodyId;
+-      nearestAsteroidDistance = cellHit.distance;
+-    }
+-
+-    if (!nearestAsteroidBodyId) {
+-      return null;
+-    }
+-    if (occluderDistance !== null && occluderDistance <= nearestAsteroidDistance) {
+-      return null;
+-    }
+-    return nearestAsteroidBodyId;
++    return pickNearestUnoccludedAsteroid(raycaster, [...meshes.values()].filter((mesh) => mesh.visible !== false), asteroidRenderer);
+   }
+ 
+   const hoverTargets = PLANET_HOVER_TOOLTIP_BODY_IDS
+diff --git a/tests/v2-runtime-display-integrity.test.mjs b/tests/v2-runtime-display-integrity.test.mjs
+index 9ae56bf..eb581fd 100644
+--- a/tests/v2-runtime-display-integrity.test.mjs
++++ b/tests/v2-runtime-display-integrity.test.mjs
+@@ -77,20 +77,22 @@ test('keyboard shortcut guard ignores editable targets and accepts canvas-like t
+   assert.equal(isEditableKeyboardTarget(null), false);
+ });
+ 
++const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1'); // C4-F32: match code, never comments
++
+ test('solar runtime source wires display integrity guards into the live interaction path', () => {
+-  const source = fs.readFileSync(solarRuntimePath, 'utf8');
++  const source = stripComments(fs.readFileSync(solarRuntimePath, 'utf8'));
+ 
+   assert.match(source, /selectBody\(isAsteroidFocusTarget\(bodyId\) \? bodyId : null\);/);
+   assert.match(source, /renderer\.domElement\.addEventListener\('pointercancel', onPointerCancel\);/);
+   assert.match(source, /renderer\.domElement\.addEventListener\('pointerleave', onPointerLeave\);/);
+-  assert.match(source, /const occluderDistance = getNearestOpaqueBodyDistance\(\);/);
++  assert.match(source, /return pickNearestUnoccludedAsteroid\(raycaster, \[\.\.\.meshes\.values\(\)\]\.filter\(\(mesh\) => mesh\.visible !== false\), asteroidRenderer\);/);
+   assert.match(source, /renderer\.setPixelRatio\(window\.devicePixelRatio\);/);
+   assert.match(source, /const viewport = getViewportSizeForMount\(mount\);/);
+ });
+ 
+ test('inner and earth-moon runtimes mirror the corrected display patterns', () => {
+-  const innerSource = fs.readFileSync(innerRuntimePath, 'utf8');
+-  const earthMoonSource = fs.readFileSync(earthMoonRuntimePath, 'utf8');
++  const innerSource = stripComments(fs.readFileSync(innerRuntimePath, 'utf8'));
++  const earthMoonSource = stripComments(fs.readFileSync(earthMoonRuntimePath, 'utf8'));
+ 
+   assert.match(innerSource, /sunLight\.position\.set\(sunLightPosition\.x, sunLightPosition\.y, sunLightPosition\.z\);/);
+   assert.match(innerSource, /sunMesh\.position\.set\(sunRelX, sunRelY, sunRelZ\);/);
+@@ -101,3 +103,28 @@ test('inner and earth-moon runtimes mirror the corrected display patterns', () =
+   assert.match(earthMoonSource, /renderer\.setPixelRatio\(window\.devicePixelRatio\);/);
+   assert.match(earthMoonSource, /isEditableKeyboardTarget\(event\.target\)/);
+ });
++
++test('C4-F32: an opaque body at or before the nearest asteroid hit blocks the pick; one behind it does not', async () => {
++  const { pickNearestUnoccludedAsteroid } = await loadRuntimeModule();
++  const THREE = await import('three');
++  const raycaster = new THREE.Raycaster(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1));
++  const planetAt = (z) => {
++    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8), new THREE.MeshBasicMaterial());
++    mesh.position.set(0, 0, z);
++    mesh.updateMatrixWorld(true);
++    return mesh;
++  };
++  const cellAt = (distance) => ({
++    points: new THREE.Object3D(),
++    getRaycastTargets: () => [],
++    resolveIntersection: () => null,
++    raycastIntersectCellsDetailed: () => ({ bodyId: 'asteroid-433', distance }),
++  });
++  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], cellAt(10)), null, 'planet surface at 4 hides an asteroid at 10');
++  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], cellAt(4)), null, 'a tie goes to the occluder');
++  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], cellAt(3)), 'asteroid-433', 'asteroid in front of the planet is picked');
++  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(+5)], cellAt(10)), 'asteroid-433', 'a planet behind the camera does not occlude');
++  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [], cellAt(10)), 'asteroid-433');
++  const none = { ...cellAt(10), raycastIntersectCellsDetailed: () => null };
++  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], none), null);
++});

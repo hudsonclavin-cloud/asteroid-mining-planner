@@ -1,0 +1,107 @@
+## B2-F11  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:57:40Z)
+
+### 1. baseline e574724: tests/ws2-b2-f11.test.mjs (expect FAIL)
+✔ B2-F11 guard: the target test passes on the unmutated code (1907.690799ms)
+✖ B2-F11 guard: the target test goes red on the planted mutant (1796.150031ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3753.380717
+✖ failing tests:
+test at tests/ws2-b2-f11.test.mjs:30:1
+✖ B2-F11 guard: the target test goes red on the planted mutant (1796.150031ms)
+  AssertionError [ERR_ASSERTION]: target test stayed green on the mutant:
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f11.test.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b2-f11.test.mjs tests/v2-lambert/utc-to-tdb.test.mjs (expect PASS)
+utc-to-tdb.test: PASS
+✔ tests/v2-lambert/utc-to-tdb.test.mjs (1709.518954ms)
+✔ B2-F11 guard: the target test passes on the unmutated code (1836.461959ms)
+✔ B2-F11 guard: the target test goes red on the planted mutant (1852.163513ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5441.150808
+exit=0
+
+### 3. fix + planted mutant-offset-64p184: tests/ws2-b2-f11.test.mjs tests/v2-lambert/utc-to-tdb.test.mjs (expect FAIL = mutant killed)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+AssertionError [ERR_ASSERTION]: utcStringToTdbSeconds("2020-01-01T00:00:00Z") = 631108864.184, expected UTC + 69.184 s
+    at file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-lambert/utc-to-tdb.test.mjs:68:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+Node.js v24.24.0
+✖ tests/v2-lambert/utc-to-tdb.test.mjs (1843.116158ms)
+✖ B2-F11 guard: the target test passes on the unmutated code (1855.000808ms)
+✖ B2-F11 guard: the target test goes red on the planted mutant (0.256271ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3748.354069
+✖ failing tests:
+test at tests/v2-lambert/utc-to-tdb.test.mjs:1:1
+✖ tests/v2-lambert/utc-to-tdb.test.mjs (1843.116158ms)
+  'test failed'
+test at tests/ws2-b2-f11.test.mjs:26:1
+✖ B2-F11 guard: the target test passes on the unmutated code (1855.000808ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f11.test.mjs:28:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-b2-f11.test.mjs:30:1
+✖ B2-F11 guard: the target test goes red on the planted mutant (0.256271ms)
+  Error: mutant anchor not found in src/v2/core/units/utc-to-tdb.ts
+      at withMutant (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f11.test.mjs:17:35)
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f11.test.mjs:31:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+exit=1
+
+SUMMARY B2-F11 baseline_exit=1 fix_exit=0 mutants: mutant-offset-64p184=1

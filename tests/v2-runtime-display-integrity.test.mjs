@@ -77,20 +77,22 @@ test('keyboard shortcut guard ignores editable targets and accepts canvas-like t
   assert.equal(isEditableKeyboardTarget(null), false);
 });
 
+const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1'); // C4-F32: match code, never comments
+
 test('solar runtime source wires display integrity guards into the live interaction path', () => {
-  const source = fs.readFileSync(solarRuntimePath, 'utf8');
+  const source = stripComments(fs.readFileSync(solarRuntimePath, 'utf8'));
 
   assert.match(source, /selectBody\(isAsteroidFocusTarget\(bodyId\) \? bodyId : null\);/);
   assert.match(source, /renderer\.domElement\.addEventListener\('pointercancel', onPointerCancel\);/);
   assert.match(source, /renderer\.domElement\.addEventListener\('pointerleave', onPointerLeave\);/);
-  assert.match(source, /const occluderDistance = getNearestOpaqueBodyDistance\(\);/);
+  assert.match(source, /return pickNearestUnoccludedAsteroid\(raycaster, \[\.\.\.meshes\.values\(\)\]\.filter\(\(mesh\) => mesh\.visible !== false\), asteroidRenderer\);/);
   assert.match(source, /renderer\.setPixelRatio\(window\.devicePixelRatio\);/);
   assert.match(source, /const viewport = getViewportSizeForMount\(mount\);/);
 });
 
 test('inner and earth-moon runtimes mirror the corrected display patterns', () => {
-  const innerSource = fs.readFileSync(innerRuntimePath, 'utf8');
-  const earthMoonSource = fs.readFileSync(earthMoonRuntimePath, 'utf8');
+  const innerSource = stripComments(fs.readFileSync(innerRuntimePath, 'utf8'));
+  const earthMoonSource = stripComments(fs.readFileSync(earthMoonRuntimePath, 'utf8'));
 
   assert.match(innerSource, /sunLight\.position\.set\(sunLightPosition\.x, sunLightPosition\.y, sunLightPosition\.z\);/);
   assert.match(innerSource, /sunMesh\.position\.set\(sunRelX, sunRelY, sunRelZ\);/);
@@ -100,4 +102,29 @@ test('inner and earth-moon runtimes mirror the corrected display patterns', () =
   assert.match(earthMoonSource, /renderer\.domElement\.addEventListener\('pointerleave', onPointerLeave\);/);
   assert.match(earthMoonSource, /renderer\.setPixelRatio\(window\.devicePixelRatio\);/);
   assert.match(earthMoonSource, /isEditableKeyboardTarget\(event\.target\)/);
+});
+
+test('C4-F32: an opaque body at or before the nearest asteroid hit blocks the pick; one behind it does not', async () => {
+  const { pickNearestUnoccludedAsteroid } = await loadRuntimeModule();
+  const THREE = await import('three');
+  const raycaster = new THREE.Raycaster(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1));
+  const planetAt = (z) => {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8), new THREE.MeshBasicMaterial());
+    mesh.position.set(0, 0, z);
+    mesh.updateMatrixWorld(true);
+    return mesh;
+  };
+  const cellAt = (distance) => ({
+    points: new THREE.Object3D(),
+    getRaycastTargets: () => [],
+    resolveIntersection: () => null,
+    raycastIntersectCellsDetailed: () => ({ bodyId: 'asteroid-433', distance }),
+  });
+  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], cellAt(10)), null, 'planet surface at 4 hides an asteroid at 10');
+  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], cellAt(4)), null, 'a tie goes to the occluder');
+  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], cellAt(3)), 'asteroid-433', 'asteroid in front of the planet is picked');
+  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(+5)], cellAt(10)), 'asteroid-433', 'a planet behind the camera does not occlude');
+  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [], cellAt(10)), 'asteroid-433');
+  const none = { ...cellAt(10), raycastIntersectCellsDetailed: () => null };
+  assert.equal(pickNearestUnoccludedAsteroid(raycaster, [planetAt(-5)], none), null);
 });

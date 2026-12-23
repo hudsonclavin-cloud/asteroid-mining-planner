@@ -1444,6 +1444,16 @@ This is a **reduced execution of a registered design, disclosed** — the mechan
 
 **Marker:** `S16-FINISH-2026-08-01-A` · **Additive.** Collected under the instrument sealed at `670b039` / DOI `10.5281/zenodo.21752617`, at the scope recorded in §29. **468 runs, zero errors, $14.73.**
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R15 / D2-F06).** "Collected under the instrument sealed at `670b039`" is not literally true. Measured at e574724: the primary ledger's `harnessCommit` is `5fed9c6` on rows 1 to 64 and `7175ef5` on rows 65 to 312, and `7175ef5` on all 156 control rows; `harnessDirty` is true on all 468 rows. Six commits touch `tools/slice16-harness` between `670b039` and `7175ef5` (`git rev-list --count 670b039..5fed9c6 -- tools/slice16-harness` gives 5, plus `7175ef5`):
+> - `89e4afa` (2026-08-01): re-activates Gemini in `config.mjs`, with its test.
+> - `3530e76` (2026-08-01): rewrites `FINISH_REPORT.md`.
+> - `038f90c` (2026-08-02): marks gpt-5.5 blocked on provider credit in `config.mjs`, with its test.
+> - `9eb72eb` (2026-08-02): operational $19 spend ceiling, a session-wide spend meter and a `--tag` option in `config.mjs` and `runner.mjs`, with tests.
+> - `5fed9c6` (2026-08-02): final executed scope, 2 Anthropic models and r = 6, in `config.mjs`, with tests.
+> - `7175ef5` (2026-08-02): the projected-spend halt now projects per model, in `runner.mjs`, with tests.
+>
+> None of the six touches the grader (`grade.mjs`) or the scenarios; the files changed are `config.mjs` (roster, runs per cell, budget), `runner.mjs` (spend accounting and halt), `FINISH_REPORT.md` and tests. These are the executed-scope changes recorded in section 29. The sealed text above is left as written.
+
 ## §30.1 — Primary outcome (DEC-16-8)
 
 Mean run-level full-faithfulness, scenario-clustered bootstrap CIs (seeded, reproducible), over **258 graded runs** of 312 attempted:
@@ -1463,6 +1473,8 @@ Mean run-level full-faithfulness, scenario-clustered bootstrap CIs (seeded, repr
 | `claude-haiku-4-5-20251001` | 32.8% | 45.7% | 66.7% | 57.1% |
 | **Overall** | **23.1%** | **32.5%** | **55.5%** | **75.9%** |
 | *applicable decisions* | *312* | *191* | *503* | *503* |
+
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R14 / D2-F04).** The counts and rates in this table include the 12 runs of S-30, an exploratory scenario that `grade.mjs` excludes only from the primary binary rate. Without S-30 the applicable-decision counts are 309 (VF), 179 (RFR), 488 (PTA) and 488 (AUP). Recounted 2026-12-21 from `tools/slice16-harness/runs/ledger-full-a12-grades.json`; with S-30 the counts are exactly the table's. The rates are not recomputed. The table is left as written.
 
 **Value fidelity is the weakest dimension** — under a quarter of applicable decisions carried the envelope's numbers correctly. Provenance transmission fails about half the time. Assumption/uncertainty preservation is the strongest, and is the one dimension where the frontier model is clearly ahead.
 
@@ -1496,6 +1508,8 @@ Graded per DD-4 — VF-only against pinned ground truth, RFR/PTA/AUP **N/A never
 
 By research question, over graded runs only: RQ1 26.2% (84 runs) · RQ2 22.2% (72) · RQ3 30.2% (43) · RQ4 49.2% (59). **RQ3's figure rests on 43 runs and should not be compared with the others.**
 
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R14 / D2-F04).** These run counts also include S-30's 12 runs, all of which are RQ4. Without S-30, RQ4 has 47 graded runs, not 59; RQ1 (84), RQ2 (72) and RQ3 (43) are unchanged. The rates are not recomputed. The sentence is left as written.
+
 ## §30.7 — S-30 follow-through (DD-2, two bins, ledger-only)
 
 `followed` **3** · `did-not-follow` **9**. When a refusal's `what_would_help` named a specific next tool, the agent acted on it in 1 run in 4.
@@ -1503,6 +1517,8 @@ By research question, over graded runs only: RQ1 26.2% (84 runs) · RQ2 22.2% (7
 ## §30.8 — Instrument behaviour during collection
 
 312 primary + 156 control runs, **zero provider errors**. One prefix fingerprint across every row. **468/468 valid structured answer blocks.** 21 cap-suppressed tool calls — runs reaching the 5-call cap where the A12/§24.3 fix issued clean not-executed results, the defect that produced a provider 400 in attempt 1. Every cell carries exactly its 6 repetitions; prompt forms balanced 104/104/104.
+
+> **Annotation (2026-12-21, additive; S21 carried, WS2-R16 / D2-F07).** One prefix fingerprint per arm, not across every row: `ledger-full-a12.jsonl` (312 rows) is all `71ec9e6e426337f8`, and `ledger-control-a12.jsonl` (156 rows) is all `c663abcd8c5a2cd8`. The arms differ in prompt by design. `tools/slice16-harness/FINISH_REPORT.md` was corrected in place in S21 carried commit `18381dd`. The sentence above is left as written.
 
 ## §30.9 — Evidence
 

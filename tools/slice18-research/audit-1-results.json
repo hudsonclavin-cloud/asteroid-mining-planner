@@ -48,11 +48,11 @@
    "wouldCatch": "algebra errors in the E->state mapping, velocity formula errors, GM inconsistency between position and velocity"
   },
   "keplerSweep": {
-   "method": "residual |E - e sinE - M| after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)",
-   "worstResidualRad": 6.283185307179586,
+   "method": "residual |E - e sinE - M| wrapped to (-pi, pi] after solve, 12 eccentricities x 1440 mean anomalies (17,280 solves)",
+   "worstResidualRad": 1.3322676295501878e-15,
    "worstAt": {
-    "e": 0,
-    "M": -3.141592653589793
+    "e": 0.1,
+    "M": 2.8099800957108707
    },
    "throwCount": 0,
    "wouldCatch": "silent partial convergence (tolerance on step, not residual), divergence at high e near M=0"

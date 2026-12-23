@@ -1,0 +1,60 @@
+// WS3 UI-R2: build time per orbit for each sampling rule (node, this machine; CPU arithmetic only, no renderer).
+// Today's rule is timed through the product's own sampleOrbitEllipse (compiled from e574724) plus the product's Float32
+// packing (asteroid-renderer.ts / asteroid-orbits.ts: two vertices per segment, Math.fround). The other rules use this
+// file's builder: points in the perifocal plane -> the same perifocal->ecliptic->ICRF rotation -> the same packing.
+// Adaptive rules use the closed-form chord sag (h = (d/p) r(nu_m) (sec(D/2) - 1); see rederive.py) at the midpoint.
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const [, , KEP, BODIES, TABLE, OUT_TSV] = process.argv;
+const { sampleOrbitEllipse } = await import(pathToFileURL(KEP).href);
+const bodies = JSON.parse(fs.readFileSync(BODIES, 'utf8'));
+const rows = fs.readFileSync(TABLE, 'utf8').trim().split('\n').map((l) => l.split('\t')); const H = rows[0]; const c = (n) => H.indexOf(n);
+const OBL = (84381.448 / 3600) * Math.PI / 180; // J2000 obliquity, as the product rotates once (keplerian.ts:148-160)
+function rotator(el) {
+  const cO = Math.cos(el.omRad), sO = Math.sin(el.omRad), cI = Math.cos(el.iRad), sI = Math.sin(el.iRad), cW = Math.cos(el.wRad), sW = Math.sin(el.wRad);
+  const P = [cO * cW - sO * sW * cI, sO * cW + cO * sW * cI, sW * sI]; const Q = [-cO * sW - sO * cW * cI, -sO * sW + cO * cW * cI, cW * sI];
+  const cE = Math.cos(OBL), sE = Math.sin(OBL);
+  return (x, y) => { const ex = P[0] * x + Q[0] * y, ey = P[1] * x + Q[1] * y, ez = P[2] * x + Q[2] * y; return [ex, cE * ey - sE * ez, sE * ey + cE * ez]; };
+}
+const E2nu = (E, e) => 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+const nu2E = (nu, e) => 2 * Math.atan2(Math.sqrt(1 - e) * Math.sin(nu / 2), Math.sqrt(1 + e) * Math.cos(nu / 2));
+function midSag(p, e, n0, n1) { const r = (nu) => p / (1 + e * Math.cos(nu)); const D = n1 - n0; const r0 = r(n0), r1 = r(n1); const ch = Math.sqrt(r0 * r0 + r1 * r1 - 2 * r0 * r1 * Math.cos(D)); const d = (r0 * r1 * Math.sin(D)) / ch; return (d / p) * r((n0 + n1) / 2) * (1 / Math.cos(D / 2) - 1); }
+function pack(el, nus, anchor) {
+  const a = el.aM, e = el.e, p = a * (1 - e * e); const rot = rotator(el); const n = nus.length - 1; const out = new Float32Array(n * 6);
+  let prev = null;
+  for (let k = 0; k <= n; k += 1) { const nu = nus[k]; const r = p / (1 + e * Math.cos(nu)); const v = rot(r * Math.cos(nu), r * Math.sin(nu)); if (anchor) { v[0] -= anchor[0]; v[1] -= anchor[1]; v[2] -= anchor[2]; }
+    if (prev) { const b = (k - 1) * 6; out[b] = Math.fround(prev[0]); out[b + 1] = Math.fround(prev[1]); out[b + 2] = Math.fround(prev[2]); out[b + 3] = Math.fround(v[0]); out[b + 4] = Math.fround(v[1]); out[b + 5] = Math.fround(v[2]); }
+    prev = v; }
+  return out;
+}
+const TWO_PI = 2 * Math.PI;
+function ruleNus(rule, el, nuB, camKm) {
+  const e = el.e, p = el.aM * (1 - e * e) / 1000; // km
+  if (rule.startsWith('E-')) { const N = +rule.slice(2).replace('+body', ''); const v = []; for (let k = 0; k <= N; k += 1) { const E = (TWO_PI * k) / N; v.push(k === N ? TWO_PI : ((E2nu(E, e) % TWO_PI) + TWO_PI) % TWO_PI); } if (rule.endsWith('+body')) { v.push(nuB); v.sort((x, y) => x - y); } return v; }
+  if (rule.startsWith('adaptive-km-')) { const T = +rule.slice(12); const v = [0]; const rec = (E0, E1, dpt) => { const n0 = ((E2nu(E0, e) % TWO_PI) + TWO_PI) % TWO_PI; let n1 = E1 >= TWO_PI ? TWO_PI : ((E2nu(E1, e) % TWO_PI) + TWO_PI) % TWO_PI; if (n1 <= n0) n1 += TWO_PI; if (dpt < 30 && midSag(p, e, n0, n1) > T) { const m = (E0 + E1) / 2; rec(E0, m, dpt + 1); rec(m, E1, dpt + 1); } else v.push(Math.min(n1, TWO_PI)); }; for (let k = 0; k < 16; k += 1) rec((TWO_PI * k) / 16, (TWO_PI * (k + 1)) / 16, 0); v.push(nuB); v.sort((x, y) => x - y); return v; }
+  if (rule === 'adaptive-px-0.5') { const r = (nu) => p / (1 + e * Math.cos(nu)); const bx = r(nuB) * Math.cos(nuB), by = r(nuB) * Math.sin(nuB); const kpp = (dist) => (2 * dist * Math.tan(22.5 * Math.PI / 180)) / 900; const Eb = nu2E(nuB, e); const v = [nuB];
+    const rec = (E0, E1, dpt) => { const n0 = E2nu(E0, e); let n1 = E2nu(E1, e); while (n1 <= n0) n1 += TWO_PI; const nm = (n0 + n1) / 2; const rm = r(nm); const dist = Math.hypot(Math.hypot(rm * Math.cos(nm) - bx, rm * Math.sin(nm) - by), camKm); if (dpt < 40 && midSag(p, e, n0, n1) > 0.5 * kpp(dist)) { const m = (E0 + E1) / 2; rec(E0, m, dpt + 1); rec(m, E1, dpt + 1); } else v.push(n1); };
+    for (let k = 0; k < 16; k += 1) rec(Eb + (TWO_PI * k) / 16, Eb + (TWO_PI * (k + 1)) / 16, 0); return v; } // increasing from nuB to nuB + 2pi
+  throw new Error(rule);
+}
+function bench(fn) { for (let i = 0; i < 20; i += 1) fn(); const per = []; for (let b = 0; b < 5; b += 1) { let n = 0; const t0 = process.hrtime.bigint(); let t; do { fn(); n += 1; t = process.hrtime.bigint(); } while (t - t0 < 60_000_000n); per.push(Number(t - t0) / 1000 / n); } per.sort((x, y) => x - y); return per[2]; }
+// check: this file's builder reproduces the product's vertices for nu-64 (same rotation, same packing)
+const out = [['rule', 'body', 'e', 'vertices_built', 'build_us_median_of_5', 'path', 'packing'].join('\t')];
+let maxDiffM = 0;
+for (const [id, b] of Object.entries(bodies)) {
+  const el = b.elements; const st = rows.slice(1).find((r) => r[c('body')] === b.designation && r[c('zoom')] === 'default focus');
+  const nuB = (+st[c('true_anomaly_deg')] * Math.PI) / 180; const camKm = +st[c('camera_km')];
+  const prod = sampleOrbitEllipse(el, 64); const mine = pack(el, Array.from({ length: 65 }, (_, k) => (TWO_PI * k) / 64), null);
+  for (let k = 0; k < 64; k += 1) { const s = prod[k]; maxDiffM = Math.max(maxDiffM, Math.abs(Math.fround(s.x) - mine[k * 6]), Math.abs(Math.fround(s.y) - mine[k * 6 + 1]), Math.abs(Math.fround(s.z) - mine[k * 6 + 2])); }
+  for (const N of [64, 128, 256, 512]) {
+    const us = bench(() => { const s = sampleOrbitEllipse(el, N); const f = new Float32Array(N * 6); for (let k = 0; k < N; k += 1) { const a = s[k], z = s[k + 1], q = k * 6; f[q] = Math.fround(a.x); f[q + 1] = Math.fround(a.y); f[q + 2] = Math.fround(a.z); f[q + 3] = Math.fround(z.x); f[q + 4] = Math.fround(z.y); f[q + 5] = Math.fround(z.z); } return f; });
+    out.push([`nu-${N}`, b.designation, el.e, N + 1, us.toFixed(1), 'product sampleOrbitEllipse + product packing', 'heliocentric'].join('\t'));
+  }
+  for (const rule of ['E-64', 'E-128', 'E-256', 'E-512', 'E-1024+body', 'E-2048+body', 'E-4096+body', 'E-8192+body', 'adaptive-km-1000', 'adaptive-km-100', 'adaptive-km-30', 'adaptive-px-0.5']) {
+    const anchorKm = null; let nV = 0;
+    const us = bench(() => { const v = ruleNus(rule, el, nuB, camKm); nV = v.length; const rot = rotator(el); const r = el.aM * (1 - el.e * el.e) / (1 + el.e * Math.cos(nuB)); const anchor = rot(r * Math.cos(nuB), r * Math.sin(nuB)); return pack(el, v, anchor); });
+    out.push([rule, b.designation, el.e, nV, us.toFixed(1), 'this bench builder (closed-form sag), state: default focus, recon day 0', 'anchor-relative (body)'].join('\t'));
+  }
+}
+fs.writeFileSync(OUT_TSV, out.join('\n') + '\n');
+console.log('builder vs product nu-64 max |diff| (m, Float32):', maxDiffM);

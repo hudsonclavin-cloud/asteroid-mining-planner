@@ -1,0 +1,51 @@
+// WS3 UI-R2: frame-time cost of drawing 1 and 50 orbit lines per sampling rule. SOFTWARE-RENDERED (headless Chromium,
+// SwiftShader); the laptop re-measures before the fix ships. three r128 from the e574724 install, the product's line
+// form (THREE.LineSegments, two Float32 vertices per segment, LineBasicMaterial transparent, depthWrite false).
+//   node lines-bench.cjs <three.module.js> <out.json>
+const fs = require('fs'); const { launch } = require('./wl.cjs');
+const [, , THREE_JS, OUT] = process.argv;
+const PAGE = `<!doctype html><html><body style="margin:0;background:#000"><script type="module">
+import * as THREE from './three.module.js';
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900);
+document.body.appendChild(renderer.domElement);
+const gl = renderer.getContext();
+const camera = new THREE.PerspectiveCamera(45, 1440 / 900, 1e3, 1e13); camera.position.set(0, -2.5e11, 2.5e11); camera.lookAt(0, 0, 0);
+function orbit(nPoints, seed) {
+  const a = 1.0e11 + (seed % 7) * 1.5e10, e = 0.05 + (seed % 9) * 0.09, w = seed * 0.7, inc = (seed % 5) * 0.08;
+  const pos = new Float32Array((nPoints - 1) * 6); let px, py, pz;
+  for (let k = 0; k < nPoints; k += 1) { const E = (2 * Math.PI * k) / (nPoints - 1); const x0 = a * (Math.cos(E) - e), y0 = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    const x = x0 * Math.cos(w) - y0 * Math.sin(w), y1 = x0 * Math.sin(w) + y0 * Math.cos(w); const y = y1 * Math.cos(inc), z = y1 * Math.sin(inc);
+    if (k > 0) { const b = (k - 1) * 6; pos[b] = px; pos[b + 1] = py; pos[b + 2] = pz; pos[b + 3] = x; pos[b + 4] = y; pos[b + 5] = z; } px = x; py = y; pz = z; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.LineBasicMaterial({ color: 0x8fd18f, opacity: 0.6, transparent: true, depthTest: true, depthWrite: false });
+  const l = new THREE.LineSegments(g, m); l.frustumCulled = false; return l;
+}
+window.bench = async (nPoints, nOrbits, frames) => {
+  const scene = new THREE.Scene(); for (let i = 0; i < nOrbits; i += 1) scene.add(orbit(nPoints, i + 1));
+  const renderMs = []; const frameMs = []; let last = null;
+  await new Promise((res) => { let i = 0; const tick = (now) => { if (last !== null && i > 10) frameMs.push(now - last); last = now;
+    const t0 = performance.now(); renderer.render(scene, camera); gl.finish(); if (i > 10) renderMs.push(performance.now() - t0);
+    i += 1; if (i < frames + 11) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); });
+  scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  const q = (v, p) => { const s = v.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.round(p * (s.length - 1)))]; };
+  return { nPoints, nOrbits, vertices: nOrbits * (nPoints - 1) * 2, renderFinishMsP50: q(renderMs, 0.5), renderFinishMsP95: q(renderMs, 0.95), rafFrameMsP50: q(frameMs, 0.5), rafFrameMsP95: q(frameMs, 0.95) };
+};
+window.ready = true;
+</script></body></html>`;
+(async () => {
+  const { browser, page } = await launch(1);
+  await page.route('http://bench.local/**', (route) => {
+    const u = route.request().url();
+    if (u.endsWith('/three.module.js')) return route.fulfill({ body: fs.readFileSync(THREE_JS), contentType: 'text/javascript' });
+    return route.fulfill({ body: PAGE, contentType: 'text/html' });
+  });
+  await page.goto('http://bench.local/index.html'); await page.waitForFunction(() => window.ready === true);
+  const info = await page.evaluate(() => { const c = document.createElement('canvas').getContext('webgl'); const d = c.getExtension('WEBGL_debug_renderer_info'); return d ? c.getParameter(d.UNMASKED_RENDERER_WEBGL) : c.getParameter(c.RENDERER); });
+  const rules = [['empty scene', 2], ['nu-128 (today, curated or e>=0.35)', 129], ['adaptive-px-0.5 (max seen)', 198], ['E-4096+body', 4098], ['adaptive-km-30 (typical NEA)', 8193], ['adaptive-km-30 (max seen, 2017 UR52)', 54650]];
+  const rows = [];
+  for (let rep = 0; rep < 2; rep += 1) for (const [rule, n] of rules) for (const k of (rule === 'empty scene' ? [0] : [1, 50])) {
+    const r = await page.evaluate(({ n, k }) => window.bench(n, k, 60), { n, k }); rows.push({ rep, rule, ...r }); console.log(rep, rule, k, JSON.stringify(r));
+  }
+  fs.writeFileSync(OUT, JSON.stringify({ renderer: info, chrome: browser.version(), viewport: '1440x900 CSS px, DPR 1, antialias on', rows }, null, 1) + '\n');
+  await browser.close();
+})().catch((e) => { console.error(e); process.exit(1); });
