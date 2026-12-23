@@ -1,0 +1,21 @@
+designation	name	tier	support_boundary	overall_c3	overall_dep	overall_tof_d	supported_c3	supported_dep	supported_tof_d	supported_minus_overall	chip_today	chip_r5	interim_uncertified	regen_uncertified
+99942	99942 Apophis (2004 MN4)	L1	2028-Sep-12 04:11 (Earth)	0.0002	2028-09-14	212	1.0319	2027-04-29	392	1.0317	true	true	true	true
+101955	101955 Bennu (1999 RQ36)	L1	2037-Feb-11 13:28 (Earth)	0.5105	2035-11-15	332	0.5105	2035-11-15	332	0.0000	true	true	false	false
+162173	162173 Ryugu (1999 JU3)	L1	2033-Dec-21 05:53 (Earth)	0.0277	2033-03-10	272	0.0277	2033-03-10	272	0.0000	true	true	false	false
+25143	25143 Itokawa (1998 SF36)	L1	2033-Mar-23 15:55 (Earth)	0.1391	2035-09-27	272	0.8451	2029-08-16	242	0.7060	true	true	true	true
+433	433 Eros (A898 PA)	L2:measured-but-unbounded		1.6244	2032-06-10	272					true	false	true	true
+3200	3200 Phaethon (1983 TB)	L2:unmeasured		0.4975	2040-03-01	272	0.4975	2040-03-01	272	0.0000	true	true	false	false
+65803	65803 Didymos (1996 GT)	L2:unmeasured		2.6213	2026-02-12	362	2.6213	2026-02-12	362	0.0000	true	true	false	false
+4179	4179 Toutatis (1989 AC)	L2:unmeasured		3.0042	2028-03-09	362	3.0042	2028-03-09	362	0.0000	true	true	false	false
+1862	1862 Apollo (1932 HA)	L1	2039-Jul-17 03:57 (Venus)	0.5974	2030-02-21	242	0.5974	2030-02-21	242	0.0000	true	true	false	false
+1566	1566 Icarus (1949 MA)	L2:unmeasured		0.8178	2033-11-03	242	0.8178	2033-11-03	242	0.0000	true	true	false	false
+4660	4660 Nereus (1982 DB)	L1	2031-Mar-02 07:55 (Earth)	0.0722	2030-04-25	302	0.0722	2030-04-25	302	0.0000	true	true	false	false
+1620	1620 Geographos (1951 RA)	L1	2026-Aug-12 08:35 (Earth)	0.8904	2036-11-06	332	7.1199	2026-01-08	212	6.2295	true	true	true	true
+3122	3122 Florence (1981 ET3)	L2:unmeasured		1.1162	2030-11-14	332	1.1162	2030-11-14	332	0.0000	true	true	false	false
+469219	469219 Kamo`oalewa (2016 HO3)	L1	2026-Nov-05 01:45 (Earth)	0.2127	2028-09-14	272	5.1355	2026-02-05	272	4.9228	true	true	true	true
+2024 YR4	(2024 YR4)	L1	2028-Dec-17 12:06 (Earth)	0.0300	2028-02-24	302	0.4853	2028-05-18	212	0.4553	true	true	true	true
+4769	4769 Castalia (1989 PB)	L1	2027-Apr-04 03:42 (Earth)	0.2832	2035-01-04	242	13.1271	2026-07-02	272	12.8439	true	true	true	true
+3552	3552 Don Quixote (1983 SA)	L2:structurally-blind-jupiter-crossing		10.6223	2035-01-18	392					true	false	true	true
+69230	69230 Hermes (1937 UB)	L1	2040-Apr-25 01:03 (Earth)	0.0626	2039-08-25	242	0.0626	2039-08-25	242	0.0000	true	true	false	false
+103P	103P/Hartley 2	L2:structurally-blind-comet		9.4826	2029-01-11	452					true	false	true	true
+341843	341843 (2008 EV5)	L1	2039-Dec-28 16:27 (Earth)	0.2356	2039-03-24	272	0.2356	2039-03-24	272	0.0000	true	true	false	false

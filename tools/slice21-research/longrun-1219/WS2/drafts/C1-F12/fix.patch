@@ -1,0 +1,22 @@
+diff --git a/tests/fixtures/v2/nea-catalog-slice9.spec.md b/tests/fixtures/v2/nea-catalog-slice9.spec.md
+index eb8d84b..5f152af 100644
+--- a/tests/fixtures/v2/nea-catalog-slice9.spec.md
++++ b/tests/fixtures/v2/nea-catalog-slice9.spec.md
+@@ -34,7 +34,7 @@ This fixture is data only. It does not choose renderer, spatial-index, or ui-hud
+   },
+   "propagation": {
+     "method": "keplerian-two-body",
+-    "epochPolicy": "per-body-sbdb-osculating-elements"
++    "epochPolicy": "hybrid-per-body-sbdb-or-horizons-reanchor"
+   },
+   "closeApproachWindow": {
+     "start": "YYYY-MM-DD",
+@@ -77,7 +77,7 @@ This fixture is data only. It does not choose renderer, spatial-index, or ui-hud
+   "pha": false,
+   "H": 10.39,
+   "G": null,
+-  "estimatedRadiusM": 8472.593,
++  "estimatedRadiusM": 14839.899761463936,
+   "anchor": {
+     "epochTdbJd": 2461000.5,
+     "positionKm": [0, 0, 0],

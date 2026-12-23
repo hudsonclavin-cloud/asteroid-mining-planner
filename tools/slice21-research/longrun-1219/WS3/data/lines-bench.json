@@ -1,0 +1,249 @@
+{
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "chrome": "158.0.8127.88",
+ "viewport": "1440x900 CSS px, DPR 1, antialias on",
+ "rows": [
+  {
+   "rep": 0,
+   "rule": "empty scene",
+   "nPoints": 2,
+   "nOrbits": 0,
+   "vertices": 0,
+   "renderFinishMsP50": 0.09999999962747097,
+   "renderFinishMsP95": 0.20000000018626451,
+   "rafFrameMsP50": 16.69999999999999,
+   "rafFrameMsP95": 16.700000000000045
+  },
+  {
+   "rep": 0,
+   "rule": "nu-128 (today, curated or e>=0.35)",
+   "nPoints": 129,
+   "nOrbits": 1,
+   "vertices": 256,
+   "renderFinishMsP50": 0.09999999962747097,
+   "renderFinishMsP95": 0.20000000018626451,
+   "rafFrameMsP50": 16.699999999999818,
+   "rafFrameMsP95": 16.700000000000273
+  },
+  {
+   "rep": 0,
+   "rule": "nu-128 (today, curated or e>=0.35)",
+   "nPoints": 129,
+   "nOrbits": 50,
+   "vertices": 12800,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.39999999944120646,
+   "rafFrameMsP50": 16.699999999999818,
+   "rafFrameMsP95": 33.30000000000018
+  },
+  {
+   "rep": 0,
+   "rule": "adaptive-px-0.5 (max seen)",
+   "nPoints": 198,
+   "nOrbits": 1,
+   "vertices": 394,
+   "renderFinishMsP50": 0.10000000055879354,
+   "renderFinishMsP95": 0.20000000018626451,
+   "rafFrameMsP50": 16.699999999999818,
+   "rafFrameMsP95": 16.700000000000728
+  },
+  {
+   "rep": 0,
+   "rule": "adaptive-px-0.5 (max seen)",
+   "nPoints": 198,
+   "nOrbits": 50,
+   "vertices": 19700,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.2999999998137355,
+   "rafFrameMsP50": 16.699999999999818,
+   "rafFrameMsP95": 33.30000000000018
+  },
+  {
+   "rep": 0,
+   "rule": "E-4096+body",
+   "nPoints": 4098,
+   "nOrbits": 1,
+   "vertices": 8194,
+   "renderFinishMsP50": 0.09999999962747097,
+   "renderFinishMsP95": 0.20000000018626451,
+   "rafFrameMsP50": 16.699999999999818,
+   "rafFrameMsP95": 16.700000000000728
+  },
+  {
+   "rep": 0,
+   "rule": "E-4096+body",
+   "nPoints": 4098,
+   "nOrbits": 50,
+   "vertices": 409700,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.40000000037252903,
+   "rafFrameMsP50": 66.60000000000036,
+   "rafFrameMsP95": 66.70000000000073
+  },
+  {
+   "rep": 0,
+   "rule": "adaptive-km-30 (typical NEA)",
+   "nPoints": 8193,
+   "nOrbits": 1,
+   "vertices": 16384,
+   "renderFinishMsP50": 0,
+   "renderFinishMsP95": 0.20000000018626451,
+   "rafFrameMsP50": 16.700000000000728,
+   "rafFrameMsP95": 16.700000000000728
+  },
+  {
+   "rep": 0,
+   "rule": "adaptive-km-30 (typical NEA)",
+   "nPoints": 8193,
+   "nOrbits": 50,
+   "vertices": 819200,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.30000000074505806,
+   "rafFrameMsP50": 100,
+   "rafFrameMsP95": 100.10000000000218
+  },
+  {
+   "rep": 0,
+   "rule": "adaptive-km-30 (max seen, 2017 UR52)",
+   "nPoints": 54650,
+   "nOrbits": 1,
+   "vertices": 109298,
+   "renderFinishMsP50": 0,
+   "renderFinishMsP95": 0.10000000055879354,
+   "rafFrameMsP50": 16.700000000000728,
+   "rafFrameMsP95": 16.700000000000728
+  },
+  {
+   "rep": 0,
+   "rule": "adaptive-km-30 (max seen, 2017 UR52)",
+   "nPoints": 54650,
+   "nOrbits": 50,
+   "vertices": 5464900,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.5,
+   "rafFrameMsP50": 383.2999999999993,
+   "rafFrameMsP95": 400
+  },
+  {
+   "rep": 1,
+   "rule": "empty scene",
+   "nPoints": 2,
+   "nOrbits": 0,
+   "vertices": 0,
+   "renderFinishMsP50": 0,
+   "renderFinishMsP95": 0.10000000055879354,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.700000000004366
+  },
+  {
+   "rep": 1,
+   "rule": "nu-128 (today, curated or e>=0.35)",
+   "nPoints": 129,
+   "nOrbits": 1,
+   "vertices": 256,
+   "renderFinishMsP50": 0,
+   "renderFinishMsP95": 0.10000000055879354,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.700000000004366
+  },
+  {
+   "rep": 1,
+   "rule": "nu-128 (today, curated or e>=0.35)",
+   "nPoints": 129,
+   "nOrbits": 50,
+   "vertices": 12800,
+   "renderFinishMsP50": 0.10000000055879354,
+   "renderFinishMsP95": 0.2999999998137355,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.799999999995634
+  },
+  {
+   "rep": 1,
+   "rule": "adaptive-px-0.5 (max seen)",
+   "nPoints": 198,
+   "nOrbits": 1,
+   "vertices": 394,
+   "renderFinishMsP50": 0.09999999962747097,
+   "renderFinishMsP95": 0.10000000055879354,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.700000000004366
+  },
+  {
+   "rep": 1,
+   "rule": "adaptive-px-0.5 (max seen)",
+   "nPoints": 198,
+   "nOrbits": 50,
+   "vertices": 19700,
+   "renderFinishMsP50": 0.19999999925494194,
+   "renderFinishMsP95": 0.2999999998137355,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.80000000000291
+  },
+  {
+   "rep": 1,
+   "rule": "E-4096+body",
+   "nPoints": 4098,
+   "nOrbits": 1,
+   "vertices": 8194,
+   "renderFinishMsP50": 0.09999999962747097,
+   "renderFinishMsP95": 0.10000000055879354,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.700000000004366
+  },
+  {
+   "rep": 1,
+   "rule": "E-4096+body",
+   "nPoints": 4098,
+   "nOrbits": 50,
+   "vertices": 409700,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.2999999998137355,
+   "rafFrameMsP50": 66.59999999999854,
+   "rafFrameMsP95": 66.79999999999563
+  },
+  {
+   "rep": 1,
+   "rule": "adaptive-km-30 (typical NEA)",
+   "nPoints": 8193,
+   "nOrbits": 1,
+   "vertices": 16384,
+   "renderFinishMsP50": 0.09999999962747097,
+   "renderFinishMsP95": 0.10000000055879354,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.700000000004366
+  },
+  {
+   "rep": 1,
+   "rule": "adaptive-km-30 (typical NEA)",
+   "nPoints": 8193,
+   "nOrbits": 50,
+   "vertices": 819200,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.40000000037252903,
+   "rafFrameMsP50": 100,
+   "rafFrameMsP95": 100.10000000000582
+  },
+  {
+   "rep": 1,
+   "rule": "adaptive-km-30 (max seen, 2017 UR52)",
+   "nPoints": 54650,
+   "nOrbits": 1,
+   "vertices": 109298,
+   "renderFinishMsP50": 0,
+   "renderFinishMsP95": 0.10000000055879354,
+   "rafFrameMsP50": 16.69999999999709,
+   "rafFrameMsP95": 16.70000000001164
+  },
+  {
+   "rep": 1,
+   "rule": "adaptive-km-30 (max seen, 2017 UR52)",
+   "nPoints": 54650,
+   "nOrbits": 50,
+   "vertices": 5464900,
+   "renderFinishMsP50": 0.20000000018626451,
+   "renderFinishMsP95": 0.39999999944120646,
+   "rafFrameMsP50": 383.29999999998836,
+   "rafFrameMsP95": 399.90000000000873
+  }
+ ]
+}

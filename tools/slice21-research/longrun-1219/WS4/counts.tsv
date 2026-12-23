@@ -1,0 +1,65 @@
+metric	value	definition
+bodies	41906	rows in the regenerated cache (= catalog)
+tier.L0	11	tier artifact (docs/tier-sizing-per-body.json)
+tier.L1	10150	tier artifact (docs/tier-sizing-per-body.json)
+tier.L2:unmeasured	31050	tier artifact (docs/tier-sizing-per-body.json)
+tier.L2:structurally-blind-jupiter-crossing	482	tier artifact (docs/tier-sizing-per-body.json)
+tier.L2:structurally-blind-comet	206	tier artifact (docs/tier-sizing-per-body.json)
+tier.L2:measured-but-unbounded	7	tier artifact (docs/tier-sizing-per-body.json)
+chip_today	41412	LOW C3 chip shown today: status low_departure_c3 and tier not L0 (catalog-list/row.ts)
+chip_r5	39811	LOW C3 chip under R-5: tier not L0 and supportedMinC3 <= 25
+chip_lost_r5	1601	chip today, none under R-5
+chip_lost_r5.L0	0	by tier
+chip_lost_r5.L1	1003	by tier
+chip_lost_r5.L2:unmeasured	0	by tier
+chip_lost_r5.L2:structurally-blind-jupiter-crossing	432	by tier
+chip_lost_r5.L2:structurally-blind-comet	161	by tier
+chip_lost_r5.L2:measured-but-unbounded	5	by tier
+chip_lost_r5.no_supported_window	1150	lost because no cell is supported
+chip_lost_r5.supported_above_25	451	lost because the best supported C3 is above 25
+chip_gained_r5	0	no chip today, chip under R-5 (must be 0)
+no_supported_window	1259	supportedMinC3 null, all bodies
+no_supported_window.L0	11	by tier
+no_supported_window.L1	553	by tier
+no_supported_window.L2:unmeasured	0	by tier
+no_supported_window.L2:structurally-blind-jupiter-crossing	482	by tier
+no_supported_window.L2:structurally-blind-comet	206	by tier
+no_supported_window.L2:measured-but-unbounded	7	by tier
+no_supported_window.non_L0_with_overall	1248	non-L0 bodies that have an overall window but no supported one
+supported_equals_overall_cell	33800	same departure date and TOF
+supported_differs_from_overall	6847	a different cell
+ties_different_cell_same_c3	0	different cell, identical C3 (must be 0)
+interim_evaluated	41895	bodies the MCP's bestWindowEligibility evaluates on today's cache (non-null)
+interim_uncertified	8095	today's cached window fails orbitSupport (S21-R2 interim)
+interim_uncertified.L0	0	by tier
+interim_uncertified.L1	7400	by tier
+interim_uncertified.L2:unmeasured	0	by tier
+interim_uncertified.L2:structurally-blind-jupiter-crossing	482	by tier
+interim_uncertified.L2:structurally-blind-comet	206	by tier
+interim_uncertified.L2:measured-but-unbounded	7	by tier
+regen_uncertified	8095	regenerated: non-L0, overall window exists, supported window absent or a different cell
+regen_uncertified.L0	0	by tier
+regen_uncertified.L1	7400	by tier
+regen_uncertified.L2:unmeasured	0	by tier
+regen_uncertified.L2:structurally-blind-jupiter-crossing	482	by tier
+regen_uncertified.L2:structurally-blind-comet	206	by tier
+regen_uncertified.L2:measured-but-unbounded	7	by tier
+interim_vs_regen_agree	41895	of interim_evaluated, same verdict
+interim_only	0	uncertified by the interim only
+regen_only	0	uncertified by the regenerated window only
+chip_lost_interim	7987	chip today and the interim flags the window: the interim removes the chip
+chip_lost_interim_restored_by_r5	6386	chip removed by the interim, shown again under R-5 (supported C3 <= 25)
+uncertified_with_supported_window	6847	uncertified overall window, but a supported window exists
+uncertified_with_supported_low	6386	... and its C3 is <= 25
+rule_check.supported_cell_passes_orbitSupportPart	40647	production check on every stored supported cell
+rule_check.supported_cell_fails_orbitSupportPart	0	must be 0
+rule_check.overall_verdict_agree	41895	regen_uncertified (by cell) vs bestWindowEligibility on the regenerated row
+rule_check.overall_verdict_disagree	0	must be 0
+route2.bodies	520	second route sample (production orbitSupportPart on every cell)
+route2.agree_overall	520	bit-identical overall window
+route2.agree_supported	520	bit-identical supported window
+original_fields_changed_vs_today	13	bodyId..isCoOrbital vs today: all are minC3 last-bit differences (same cell); see REPORT section 2
+original_fields_changed_r5_vs_f14	0	bodyId..isCoOrbital, R-5 run vs B4-F14-only run (same host): must be 0
+supported_differs.at_grid_edge	741	differing supported cell on the first departure (2026-01-01) or the shortest TOF (182 d)
+supported_differs.at_grid_corner	140	differing supported cell at 2026-01-01 with TOF 182 d
+chip_lost_r5.supported_above_25.at_grid_edge	251	of chip_lost_r5.supported_above_25

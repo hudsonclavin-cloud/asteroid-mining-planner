@@ -1,0 +1,142 @@
+## A2-F14  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:56:37Z)
+
+### 1. baseline e574724: tests/ws2-a2-f14.test.mjs (expect FAIL)
+    'Size does not exempt code from the audit.\n' +
+    '\n' +
+    '## Structure (one dispatch, read-only, output to /tmp)\n' +
+    '\n' +
+    'Three parallel priors review the SAME code with different lenses, then a\n' +
+    'reconciliation pass merges findings. In Claude Code, run the three as\n' +
+    'subagents; in Codex, run them as three sequential passes with the outputs kept\n' +
+    "separate until reconciliation (do not let pass 2 read pass 1's findings —\n" +
+    'independence is the point).\n' +
+    '\n' +
+    '### Lens 1 — Mathematician (paste-ready)\n' +
+    " Re-derive the algorithm independently from its source definition before reading the implementation. Source: <paper / formula / founding-doc DEC>. Write your own derivation first. THEN read the code line by line and compare against your derivation. Report every divergence, including sign conventions, angle ranges, branch selection, units at each boundary, and frame assumptions. For each divergence: verbatim code, your derivation's version, and whether the divergence is a bug or an equivalent formulation (prove equivalence if you claim it).\n" +
+    '\n' +
+    '### Lens 2 — Adversarial reviewer (paste-ready)\n' +
+    " Hunt failure modes the tests do not cover. For each function: enumerate the domain edges (zero-magnitude inputs, values at ±1 for asin/acos arguments, denominators approaching zero, negative discriminants, both roots negative, origin-inside-region cases, branch crossings, convergence limits, NaN/Inf propagation). For each edge: does the code guard it, and what does it return if hit? Check the guard's return value is CORRECT, not just present — a guard that returns the wrong fallback is a bug with a seatbelt on. Report a concrete triggering input for every unguarded or wrongly-guarded edge.\n" +
+    '\n' +
+    '### Lens 3 — Architect (paste-ready)\n' +
+    ' Review the API surface and containment. Does the new code touch audited prior code (it must not — INV-019)? Is the frame/unit decision centralized in one function with the measurement that justifies it cited in a comment, or scattered across call sites? Are types enforcing the contract or is anything passing through `any`? Do both consumers (worker/renderer, solar-system/inner-solar-system) use the same code path, or has a parallel near-copy appeared that will drift?\n' +
+    '\n' +
+    '### Reconciliation\n' +
+    '\n' +
+    'Dedupe the three findings lists into one ranked list: HIGH (wrong answer\n' +
+    "possible in production), MEDIUM (wrong answer on inputs we don't currently\n" +
+    'generate), LOW (style/robustness). For every HIGH and MEDIUM: a **4-generation\n' +
+    'root cause** — why the bug exists, why review missed it, why tests missed it,\n' +
+    "why the process allowed it. (Slice 10's canonical bug was self-reinforcing:\n" +
+    'tests were written against the wrong implementation, so they froze the error.)\n' +
+    '\n' +
+    '## Tolerance bars (state them in the dispatch, per audit)\n' +
+    '\n' +
+    '- Machine precision (~1e-14 relative) where the code should match a reference\n' +
+    '  exactly: closed-form algebra, rotations, single-rev Lambert vs poliastro.\n' +
+    '- A looser bar (e.g. ≤1e-6) only where genuinely justified (multi-rev series\n' +
+    '  convergence), with the justification written into the audit report.\n' +
+    '- External-tool end-to-end comparisons may carry a domain-justified bar\n' +
+    '  (e.g. ≤0.5° for DLA vs another ephemeris stack) — the justification names\n' +
+    '  the sources of legitimate divergence (ephemeris, epoch conventions).\n' +
+    '\n' +
+    '## Non-negotiables\n' +
+    '\n' +
+    '- Read-only; never mutates the repo. Findings go to /tmp, never committed.\n' +
+    '- Runs BEFORE deploy. An audit after deploy is an incident report.\n' +
+    '- Findings are resolved as separate, individually verified fix dispatches —\n' +
+    '  finding → verification → fix commit, traceable — then re-audited if HIGH.\n' +
+    '- Time-boxed. If the audit is sprawling, the scope was wrong: audit one\n' +
+    '  function cluster per dispatch.\n'
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a2-f14.test.mjs:17:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '---\nname: multi-agent-audit\ndescription: "Use before deploying ANY new or modified math-layer code in Aster (Lambert solver, propagators, frame transforms, DLA computation, ΔV models, numerical methods) — the audit runs BEFORE deploy, never after. Also use when Hudson says \'audit this\', \'run the three-prior pattern\', or when a founding-doc phase names a multi-agent audit gate. Contains ready-to-paste lens prompts so the audit is runnable by any model tier plus Codex, without needing top-tier reasoning to reconstruct the pattern."\n---\n\n# Multi-Agent Audit (math layer)\n\nThe single highest-value dispatch type in Aster. Slice 10\'s Dispatch 21 caught\nthe initial-guess middle-branch bug that every existing test had missed\n(because the tests froze the wrong values). Slice 11\'s Dispatches 37–39 audited\nlambertMultiRev to 3.6e-12 against poliastro. The 2026-07-01 Sun-clearance\nclamp audit caught two edge-case bugs (sphere-behind-ray, origin-inside) in\nfreshly written camera math before commit. Run it every time; it pays.\n\n## When it fires\n\nAny change to `src/v2/core/` math (solvers, propagators, frame transforms,\nnew derived quantities like DLA), any new numerical method anywhere, and any\n"small algebra" — the Sun-clearance clamp was ~20 lines and had two real bugs.\nSize does not exempt code from the audit.\n\n## Structure (one dispatch, read-only, output to /tmp)\n\nThree parallel priors review the SAME code with different lenses, then a\nreconciliation pass merges findings. In Claude Code, run the three as\nsubagents; in Codex, run them as three sequential passes with the outputs kept\nseparate until reconciliation (do not let pass 2 read pass 1\'s findings —\nindependence is the point).\n\n### Lens 1 — Mathematician (paste-ready)\n Re-derive the algorithm independently from its source definition before reading the implementation. Source: <paper / formula / founding-doc DEC>. Write your own derivation first. THEN read the code line by line and compare against your derivation. Report every divergence, including sign conventions, angle ranges, branch selection, units at each boundary, and frame assumptions. For each divergence: verbatim code, your derivation\'s version, and whether the divergence is a bug or an equivalent formulation (prove equivalence if you claim it).\n\n### Lens 2 — Adversarial reviewer (paste-ready)\n Hunt failure modes the tests do not cover. For each function: enumerate the domain edges (zero-magnitude inputs, values at ±1 for asin/acos arguments, denominators approaching zero, negative discriminants, both roots negative, origin-inside-region cases, branch crossings, convergence limits, NaN/Inf propagation). For each edge: does the code guard it, and what does it return if hit? Check the guard\'s return value is CORRECT, not just present — a guard that returns the wrong fallback is a bug with a seatbelt on. Report a concrete triggering input for every unguarded or wrongly-guarded edge.\n\n### Lens 3 — Architect (paste-ready)\n Review the API surface and containment. Does the new code touch audited prior code (it must not — INV-019)? Is the frame/unit decision centralized in one function with the measurement that justifies it cited in a comment, or scattered across call sites? Are types enforcing the contract or is anything passing through `any`? Do both consumers (worker/renderer, solar-system/inner-solar-system) use the same code path, or has a parallel near-copy appeared that will drift?\n\n### Reconciliation\n\nDedupe the three findings lists into one ranked list: HIGH (wrong answer\npossible in production), MEDIUM (wrong answer on inputs we don\'t currently\ngenerate), LOW (style/robustness). For every HIGH and MEDIUM: a **4-generation\nroot cause** — why the bug exists, why review missed it, why tests missed it,\nwhy the process allowed it. (Slice 10\'s canonical bug was self-reinforcing:\ntests were written against the wrong implementation, so they froze the error.)\n\n## Tolerance bars (state them in the dispatch, per audit)\n\n- Machine precision (~1e-14 relative) where the code should match a reference\n  exactly: closed-form algebra, rotations, single-rev Lambert vs poliastro.\n- A looser bar (e.g. ≤1e-6) only where genuinely justified (multi-rev series\n  convergence), with the justification written into the audit report.\n- External-tool end-to-end comparisons may carry a domain-justified bar\n  (e.g. ≤0.5° for DLA vs another ephemeris stack) — the justification names\n  the sources of legitimate divergence (ephemeris, epoch conventions).\n\n## Non-negotiables\n\n- Read-only; never mutates the repo. Findings go to /tmp, never committed.\n- Runs BEFORE deploy. An audit after deploy is an incident report.\n- Findings are resolved as separate, individually verified fix dispatches —\n  finding → verification → fix commit, traceable — then re-audited if HIGH.\n- Time-boxed. If the audit is sprawling, the scope was wrong: audit one\n  function cluster per dispatch.\n',
+    expected: /audited\s+prior code \(it must not\s*[—-]\s*INV-019\)/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-a2-f14.test.mjs  (expect PASS)
+✔ A2-F14: INV-019 as founded does not forbid touching audited code (0.712153ms)
+✔ A2-F14: the skill does not cite INV-019 for "must not touch audited prior code" (0.224254ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.603305
+exit=0
+
+### 3. fix + planted mutant-restore-misattribution: tests/ws2-a2-f14.test.mjs  (expect FAIL = mutant killed)
+    'Size does not exempt code from the audit.\n' +
+    '\n' +
+    '## Structure (one dispatch, read-only, output to /tmp)\n' +
+    '\n' +
+    'Three parallel priors review the SAME code with different lenses, then a\n' +
+    'reconciliation pass merges findings. In Claude Code, run the three as\n' +
+    'subagents; in Codex, run them as three sequential passes with the outputs kept\n' +
+    "separate until reconciliation (do not let pass 2 read pass 1's findings —\n" +
+    'independence is the point).\n' +
+    '\n' +
+    '### Lens 1 — Mathematician (paste-ready)\n' +
+    " Re-derive the algorithm independently from its source definition before reading the implementation. Source: <paper / formula / founding-doc DEC>. Write your own derivation first. THEN read the code line by line and compare against your derivation. Report every divergence, including sign conventions, angle ranges, branch selection, units at each boundary, and frame assumptions. For each divergence: verbatim code, your derivation's version, and whether the divergence is a bug or an equivalent formulation (prove equivalence if you claim it).\n" +
+    '\n' +
+    '### Lens 2 — Adversarial reviewer (paste-ready)\n' +
+    " Hunt failure modes the tests do not cover. For each function: enumerate the domain edges (zero-magnitude inputs, values at ±1 for asin/acos arguments, denominators approaching zero, negative discriminants, both roots negative, origin-inside-region cases, branch crossings, convergence limits, NaN/Inf propagation). For each edge: does the code guard it, and what does it return if hit? Check the guard's return value is CORRECT, not just present — a guard that returns the wrong fallback is a bug with a seatbelt on. Report a concrete triggering input for every unguarded or wrongly-guarded edge.\n" +
+    '\n' +
+    '### Lens 3 — Architect (paste-ready)\n' +
+    ' Review the API surface and containment. Does the new code touch audited prior code (it must not — INV-019)? Is the frame/unit decision centralized in one function with the measurement that justifies it cited in a comment, or scattered across call sites? Are types enforcing the contract or is anything passing through `any`? Do both consumers (worker/renderer, solar-system/inner-solar-system) use the same code path, or has a parallel near-copy appeared that will drift?\n' +
+    '\n' +
+    '### Reconciliation\n' +
+    '\n' +
+    'Dedupe the three findings lists into one ranked list: HIGH (wrong answer\n' +
+    "possible in production), MEDIUM (wrong answer on inputs we don't currently\n" +
+    'generate), LOW (style/robustness). For every HIGH and MEDIUM: a **4-generation\n' +
+    'root cause** — why the bug exists, why review missed it, why tests missed it,\n' +
+    "why the process allowed it. (Slice 10's canonical bug was self-reinforcing:\n" +
+    'tests were written against the wrong implementation, so they froze the error.)\n' +
+    '\n' +
+    '## Tolerance bars (state them in the dispatch, per audit)\n' +
+    '\n' +
+    '- Machine precision (~1e-14 relative) where the code should match a reference\n' +
+    '  exactly: closed-form algebra, rotations, single-rev Lambert vs poliastro.\n' +
+    '- A looser bar (e.g. ≤1e-6) only where genuinely justified (multi-rev series\n' +
+    '  convergence), with the justification written into the audit report.\n' +
+    '- External-tool end-to-end comparisons may carry a domain-justified bar\n' +
+    '  (e.g. ≤0.5° for DLA vs another ephemeris stack) — the justification names\n' +
+    '  the sources of legitimate divergence (ephemeris, epoch conventions).\n' +
+    '\n' +
+    '## Non-negotiables\n' +
+    '\n' +
+    '- Read-only; never mutates the repo. Findings go to /tmp, never committed.\n' +
+    '- Runs BEFORE deploy. An audit after deploy is an incident report.\n' +
+    '- Findings are resolved as separate, individually verified fix dispatches —\n' +
+    '  finding → verification → fix commit, traceable — then re-audited if HIGH.\n' +
+    '- Time-boxed. If the audit is sprawling, the scope was wrong: audit one\n' +
+    '  function cluster per dispatch.\n'
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a2-f14.test.mjs:17:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '---\nname: multi-agent-audit\ndescription: "Use before deploying ANY new or modified math-layer code in Aster (Lambert solver, propagators, frame transforms, DLA computation, ΔV models, numerical methods) — the audit runs BEFORE deploy, never after. Also use when Hudson says \'audit this\', \'run the three-prior pattern\', or when a founding-doc phase names a multi-agent audit gate. Contains ready-to-paste lens prompts so the audit is runnable by any model tier plus Codex, without needing top-tier reasoning to reconstruct the pattern."\n---\n\n# Multi-Agent Audit (math layer)\n\nThe single highest-value dispatch type in Aster. Slice 10\'s Dispatch 21 caught\nthe initial-guess middle-branch bug that every existing test had missed\n(because the tests froze the wrong values). Slice 11\'s Dispatches 37–39 audited\nlambertMultiRev to 3.6e-12 against poliastro. The 2026-07-01 Sun-clearance\nclamp audit caught two edge-case bugs (sphere-behind-ray, origin-inside) in\nfreshly written camera math before commit. Run it every time; it pays.\n\n## When it fires\n\nAny change to `src/v2/core/` math (solvers, propagators, frame transforms,\nnew derived quantities like DLA), any new numerical method anywhere, and any\n"small algebra" — the Sun-clearance clamp was ~20 lines and had two real bugs.\nSize does not exempt code from the audit.\n\n## Structure (one dispatch, read-only, output to /tmp)\n\nThree parallel priors review the SAME code with different lenses, then a\nreconciliation pass merges findings. In Claude Code, run the three as\nsubagents; in Codex, run them as three sequential passes with the outputs kept\nseparate until reconciliation (do not let pass 2 read pass 1\'s findings —\nindependence is the point).\n\n### Lens 1 — Mathematician (paste-ready)\n Re-derive the algorithm independently from its source definition before reading the implementation. Source: <paper / formula / founding-doc DEC>. Write your own derivation first. THEN read the code line by line and compare against your derivation. Report every divergence, including sign conventions, angle ranges, branch selection, units at each boundary, and frame assumptions. For each divergence: verbatim code, your derivation\'s version, and whether the divergence is a bug or an equivalent formulation (prove equivalence if you claim it).\n\n### Lens 2 — Adversarial reviewer (paste-ready)\n Hunt failure modes the tests do not cover. For each function: enumerate the domain edges (zero-magnitude inputs, values at ±1 for asin/acos arguments, denominators approaching zero, negative discriminants, both roots negative, origin-inside-region cases, branch crossings, convergence limits, NaN/Inf propagation). For each edge: does the code guard it, and what does it return if hit? Check the guard\'s return value is CORRECT, not just present — a guard that returns the wrong fallback is a bug with a seatbelt on. Report a concrete triggering input for every unguarded or wrongly-guarded edge.\n\n### Lens 3 — Architect (paste-ready)\n Review the API surface and containment. Does the new code touch audited prior code (it must not — INV-019)? Is the frame/unit decision centralized in one function with the measurement that justifies it cited in a comment, or scattered across call sites? Are types enforcing the contract or is anything passing through `any`? Do both consumers (worker/renderer, solar-system/inner-solar-system) use the same code path, or has a parallel near-copy appeared that will drift?\n\n### Reconciliation\n\nDedupe the three findings lists into one ranked list: HIGH (wrong answer\npossible in production), MEDIUM (wrong answer on inputs we don\'t currently\ngenerate), LOW (style/robustness). For every HIGH and MEDIUM: a **4-generation\nroot cause** — why the bug exists, why review missed it, why tests missed it,\nwhy the process allowed it. (Slice 10\'s canonical bug was self-reinforcing:\ntests were written against the wrong implementation, so they froze the error.)\n\n## Tolerance bars (state them in the dispatch, per audit)\n\n- Machine precision (~1e-14 relative) where the code should match a reference\n  exactly: closed-form algebra, rotations, single-rev Lambert vs poliastro.\n- A looser bar (e.g. ≤1e-6) only where genuinely justified (multi-rev series\n  convergence), with the justification written into the audit report.\n- External-tool end-to-end comparisons may carry a domain-justified bar\n  (e.g. ≤0.5° for DLA vs another ephemeris stack) — the justification names\n  the sources of legitimate divergence (ephemeris, epoch conventions).\n\n## Non-negotiables\n\n- Read-only; never mutates the repo. Findings go to /tmp, never committed.\n- Runs BEFORE deploy. An audit after deploy is an incident report.\n- Findings are resolved as separate, individually verified fix dispatches —\n  finding → verification → fix commit, traceable — then re-audited if HIGH.\n- Time-boxed. If the audit is sprawling, the scope was wrong: audit one\n  function cluster per dispatch.\n',
+    expected: /audited\s+prior code \(it must not\s*[—-]\s*INV-019\)/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY A2-F14 baseline_exit=1 fix_exit=0 mutants: mutant-restore-misattribution=1

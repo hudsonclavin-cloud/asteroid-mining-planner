@@ -1,0 +1,4 @@
+file	bytes	sha256	location
+horizons-earth-2026-2060-hybrid.json	4984825	60a900ccb57d4fe037bcede4cdd9f5f275702ed354aff3e01aebca7bd4f0692a	store (not committed): Slice-2 fixture with Earth 2026-01-01..2060-12-31 from WS1 full_earth_2026-2060_1d.json; other five targets unchanged
+porkchop.worker-DJn6-iOJ.js	18634	d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75	/root/s21-longrun-1219-store/ws5/clone/ws5-dist/assets/porkchop.worker-DJn6-iOJ.js
+porkchop.worker-DJn6-iOJ.js	18634	d8deec0f607f6f95945142ca093d4d9bf532476b11e3270edb955182116d5f75	/home/user/asteroid-mining-planner/docs/assets/porkchop.worker-DJn6-iOJ.js

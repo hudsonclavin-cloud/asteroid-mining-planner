@@ -1,0 +1,16 @@
+diff --git a/src/v2/app/solar-system/runtime.ts b/src/v2/app/solar-system/runtime.ts
+index 96a8c79..1e30162 100644
+--- a/src/v2/app/solar-system/runtime.ts
++++ b/src/v2/app/solar-system/runtime.ts
+@@ -359,9 +359,9 @@ function formatAsteroidLabel(asteroid: AsteroidBody): string {
+ }
+ 
+ export const TOP_DOWN_ECLIPTIC_NORMAL_ICRF = rotateEclipticDirectionToIcrf({
+-  x: 0,
++  x: 1,
+   y: 0,
+-  z: 1,
++  z: 0,
+ });
+ 
+ export function getCameraPresetForKey(key: string): CameraPreset | null {

@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-19T08:31:28.200Z",
+ "catalogSize": 41906,
+ "screeningWindow": {
+  "startUtc": "2026-01-01",
+  "endUtc": "2040-12-31"
+ },
+ "departureGridSpacingDays": 7,
+ "tofGridSpacingDays": 30,
+ "tofMinDays": 182,
+ "tofMaxDays": 1802,
+ "feasibleC3MaxKm2S2": 25,
+ "supportedWindowRule": "supportedMinC3* is the best cell that the orbitSupport part of src/v2/porkchop/eligibility.ts passes (L1: arrival before the support boundary); null when no cell passes",
+ "coorbitalCriteria": {
+  "eMax": 0.1,
+  "iMaxRad": 0.08726646259971647,
+  "aDeltaKm": 7479893.535
+ },
+ "totalSolves": 1804638825,
+ "wallTimeSeconds": 1278.666193668,
+ "provenance": {
+  "solverCommit": "45d033fa31091a5f3637f6338161d32aac33e20f",
+  "catalogFixtureSha256": "f88028d2839842299b7aae20644d15fef265b19e3bbca576c5dd0faf7d231418",
+  "horizonsFixtureSha256": "b278dd5567f30266593c49bf4fef203e7570d3613187fd112dc7015109a39c15",
+  "precomputeScriptSha256": "eae130294ba715604844a47e1c86139144efe91f3f1cdafb361de4b40fcdd043",
+  "tierArtifactSha256": "dff569ab5ea0751122bfb37c8f6c472c06658b7cb1d9931e0eba1cbc25974c31",
+  "generator": {
+   "node": "v24.24.0",
+   "platform": "linux",
+   "arch": "x64",
+   "osRelease": "6.18.44-fc-v3140",
+   "treeClean": true
+  }
+ }
+}

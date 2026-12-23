@@ -1,0 +1,274 @@
+## C4-F32  (throwaway clone at e574724, node v24.24.0, 2026-12-19T07:09:25Z)
+
+### 1. baseline e574724: tests/ws2-c4-f32.test.mjs (expect FAIL)
+✔ C4-F32 guard: the target test passes on the unmutated code (3167.816517ms)
+✖ C4-F32 guard: the target test goes red with the occlusion guard disabled (M-C4F32) (3126.570005ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6347.836994
+✖ failing tests:
+test at tests/ws2-c4-f32.test.mjs:33:1
+✖ C4-F32 guard: the target test goes red with the occlusion guard disabled (M-C4F32) (3126.570005ms)
+  AssertionError [ERR_ASSERTION]: target test stayed green on the mutant:
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f32.test.mjs:35:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-c4-f32.test.mjs tests/v2-runtime-display-integrity.test.mjs (expect PASS)
+Failed to load Lambert screen cache: [TypeError: Failed to parse URL from /lambert-screen-cache.json] {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:907:25)
+      at new Request (node:internal/deps/undici/undici:12283:25)
+      at fetch (node:internal/deps/undici/undici:13207:25)
+      at fetch (node:internal/deps/undici/undici:18127:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/boundary/lambert-screen-cache.js:75:32
+      at loadLambertScreenCacheAsync (file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/boundary/lambert-screen-cache.js:81:7)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/app/catalog-list/panel.js:42:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26 {
+    code: 'ERR_INVALID_URL',
+    input: '/lambert-screen-cache.json'
+  }
+}
+Failed to load fidelity tier assignments: [TypeError: Failed to parse URL from /tier-sizing-per-body.json] {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:907:25)
+      at new Request (node:internal/deps/undici/undici:12283:25)
+      at fetch (node:internal/deps/undici/undici:13207:25)
+      at fetch (node:internal/deps/undici/undici:18127:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at loadTierAssignments (file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/boundary/tier-assignments.js:8:28)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/app/catalog-list/panel.js:52:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-runtime-display-integrity.test.mjs:50:39) {
+    code: 'ERR_INVALID_URL',
+    input: '/tier-sizing-per-body.json'
+  }
+}
+✔ sun light fallback preserves true mesh anchor while keeping a stable fallback direction (2835.711161ms)
+✔ viewport sizing falls back cleanly when mount rect is empty (0.173775ms)
+✔ keyboard shortcut guard ignores editable targets and accepts canvas-like targets (0.099779ms)
+✔ solar runtime source wires display integrity guards into the live interaction path (1.010182ms)
+✔ inner and earth-moon runtimes mirror the corrected display patterns (0.30656ms)
+✔ C4-F32: an opaque body at or before the nearest asteroid hit blocks the pick; one behind it does not (4.452699ms)
+✔ C4-F32 guard: the target test passes on the unmutated code (3126.275173ms)
+✔ C4-F32 guard: the target test goes red with the occlusion guard disabled (M-C4F32) (3105.811409ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9166.650276
+exit=0
+
+### 3. fix + planted mutant-call-site-no-occluders: tests/ws2-c4-f32.test.mjs tests/v2-runtime-display-integrity.test.mjs (expect FAIL = mutant killed)
+    '  return {\n' +
+    '    x: direction.x,\n' +
+    '    y: direction.y * cosObliquity - direction.z * sinObliquity,\n' +
+    '    z: direction.y * sinObliquity + direction.z * cosObliquity,\n' +
+    '  };\n' +
+    '}\n' +
+    '\n' +
+    'export function resolveViewportSize(\n' +
+    '  measuredWidth: number,\n' +
+    '  measuredHeight: number,\n' +
+    '  fallbackWidth = window.innerWidth,\n' +
+    '  fallbackHeight = window.innerHeight,\n' +
+    '): ViewportSize {\n' +
+    '  const width = Number.isFinite(measuredWidth) && measuredWidth > 0\n' +
+    '    ? measuredWidth\n' +
+    '    : fallbackWidth;\n' +
+    '  const height = Number.isFinite(measuredHeight) && measuredHeight > 0\n' +
+    '    ? measuredHeight\n' +
+    '    : fallbackHeight;\n' +
+    '  return { width, height };\n' +
+    '}\n' +
+    '\n' +
+    'export function isEditableKeyboardTarget(target: EventTarget | null): boolean {\n' +
+    "  if (!target || typeof target !== 'object') {\n" +
+    '    return false;\n' +
+    '  }\n' +
+    '\n' +
+    '  const candidate = target as {\n' +
+    '    tagName?: unknown;\n' +
+    '    isContentEd'... 68186 more characters
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-runtime-display-integrity.test.mjs:88:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "import * as THREE from 'three';\nimport { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';\nimport {\n  FRAME_GCRS_EARTH,\n  FRAME_HELIO_J2000_ICRF,\n  J2000_ECLIPTIC_OBLIQUITY_RAD,\n  FRAME_JUPITER_J2000_ICRF,\n  FRAME_MARS_J2000_ICRF,\n  FRAME_SATURN_J2000_ICRF,\n  assertCanonicalState,\n  createAsteroidCatalogIndex,\n  configureFrameTransformHooks,\n  interpolateBodyStateSeries,\n  isAsteroidBodyId,\n  resetFrameTransformHooks,\n  transformCanonicalState,\n  type AsteroidBody,\n  type AsteroidBodyId,\n  type CanonicalState,\n} from '../../core/index.js';\nimport { BODY_CONSTANTS } from '../../core/constants/bodies.js';\nimport type { BodyId } from '../../core/constants/bodies.js';\nimport { utcStringToTdbSeconds } from '../../core/units/utc-to-tdb.js';\nimport {\n  ASTEROID_POINTS_MAX_SIZE_PX,\n  ASTEROID_POINTS_MIN_SIZE_PX,\n  AsteroidRenderer,\n  propagateAsteroidBodyState,\n  resolveAliasedPointSizeRange,\n  StarRenderer,\n  sampleCameraOrbitTween,\n  setAsteroidPointsMaxSize,\n  setAsteroidPointsPixelRatio,\n  type CameraOrbitState,\n  type CameraOrbitTween,\n} from '../../render/index.js';\nimport { loadStarCatalog } from '../../boundary/star-catalog-tycho2.js';\nimport { loadTierAssignments, type FidelityTier } from '../../boundary/tier-assignments.js';\nimport {\n  createLambertScreenIndex,\n  loadLambertScreenCacheAsync,\n} from '../../boundary/lambert-screen-cache.js';\nimport { createJupiterOblateMesh } from '../../render/jupiter-oblate.js';\nimport { createMarsOblateMesh } from '../../render/mars-oblate.js';\nimport { createSaturnOblateMesh } from '../../render/saturn-oblate.js';\nimport { createSaturnRingsGroup } from '../../render/saturn-rings.js';\nimport {\n  DEFAULT_MIN_HALO_DIAMETER_PX,\n  HALO_INVISIBLE_MIN_DIAMETER_PX,\n  HaloSystem,\n} from '../../render/halos.js';\nimport { AxisTriad, AXIS_TRIAD_MARGIN_PX, AXIS_TRIAD_SIZE_PX } from '../../render/axis-triad.js';\nimport {\n  ATMOSPHERE_BODY_IDS,\n  ATMOSPHERE_PARAMS,\n  createAtmosphereMesh,\n} from '../../render/atmosphere.js';\nimport { buildEarthMaterial, updateSunDirection } from '../../render/earth-shader.js';\nimport { isPorkchopModalOpen, mountPhaseCOverlay } from '../ui-overlay/index.js';\nimport {\n  readSelectedBody,\n  selectBody,\n  subscribeToBodyLabelsVisible,\n  subscribeToFocusRequests,\n  subscribeToStarfieldDisplay,\n} from '../ui-store/index.js';\nimport { loadSlice9NeaCatalogFixture, loadSolarSystemStatesBrowser } from './loader.js';\nimport { coverageLineText, ephemerisStatusHud, shiftNHelpText } from './ephemeris-status.js';\nimport {\n  buildSlice9RuntimePropagationBodies,\n  isSlice9RuntimeEllipticBody,\n  normalizeSlice9BodyForRuntime,\n} from './slice9-runtime-asteroids.js';\nimport { buildLightTimeReadout, type LightTimeReadout } from './light-time.js';\n\nconst AU_M = 149_597_870_700;\nconst OVERVIEW_ORBIT_RADIUS_M = 7 * AU_M;\nconst JUPITER_SYSTEM_OVERVIEW_RADIUS_M = 5_000_000_000;\nconst MARS_SYSTEM_OVERVIEW_RADIUS_M = 60_000_000;\nconst SATURN_SYSTEM_OVERVIEW_RADIUS_M = 6_000_000_000;\nconst EARTH_FOCUS_RADIUS_M = 400_000_000;\nconst MIN_CAMERA_DISTANCE_M = 1e9;\nconst MAX_CAMERA_DISTANCE_M = 15 * AU_M;\nconst MIN_SUN_CLEARANCE_M = 5e9;\nconst ORBIT_SENSITIVITY = 0.005;\nconst WHEEL_ZOOM_SENSITIVITY = 0.0015;\nconst TIME_SCRUB_STEP_SECONDS = 1800;\nconst FOCUS_TRANSITION_DURATION_MS = 650;\nconst POINTER_CLICK_THRESHOLD_PX = 4;\nconst ASTEROID_POINT_RAYCAST_PIXEL_THRESHOLD = 8;\nconst SLICE9_HYBRID_COARSE_CELL_SIZE_AU = 1;\nconst SLICE9_HYBRID_FINE_CELL_SIZE_AU = 0.25;\nconst SLICE9_HYBRID_DENSITY_TRIGGER = 200;\nexport const MARS_RENDER_TILT_RAD = THREE.MathUtils.degToRad(25.19);\nconst MARS_FOCUS_ORBIT_POLAR_RAD = Math.PI / 3;\nconst SATURN_RENDER_TILT_RAD = THREE.MathUtils.degToRad(26.7);\nconst SATURN_FOCUS_ORBIT_POLAR_RAD = Math.PI / 3;\nexport const ASTEROID_FOCUS_ORBIT_POLAR_RAD = Math.PI / 3;\nconst OVERVIEW_ORBIT_POLAR_RAD = Math.PI / 3;\nexport const TOP_DOWN_PRESET_KEY = 't';\nexport const TOP_DOWN_ORBIT_RADIUS_M = 8 * AU_M;\nexport const TOP_DOWN_PRESET_DURATION_MS = 1_000;\nexport const INTERACTIVE_MIN_ORBIT_POLAR_RAD = 0.001;\nexport const INTERACTIVE_MAX_ORBIT_POLAR_RAD = Math.PI - INTERACTIVE_MIN_ORBIT_POLAR_RAD;\nconst OUTER_SYSTEM_OVERVIEW = 'outer-system-overview' as const;\n\n\n\nconst TEXTURE_BASE_URL = (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';\nconst EARTH_DAY_TEXTURE_URL = `${TEXTURE_BASE_URL}2k_earth_daymap.jpg`;\nconst EARTH_NIGHT_TEXTURE_URL = `${TEXTURE_BASE_URL}2k_earth_nightmap.jpg`;\nconst EARTH_NORMAL_TEXTURE_URL = `${TEXTURE_BASE_URL}2k_earth_normal.jpg`;\nconst EARTH_SPECULAR_TEXTURE_URL = `${TEXTURE_BASE_URL}2k_earth_specular.jpg`;\nconst EARTH_CLOUD_TEXTURE_URL = `${TEXTURE_BASE_URL}2k_earth_clouds.jpg`;\n\nconst BODY_IDS: BodyId[] = [\n  'sun',\n  'mercury',\n  'venus',\n  'earth',\n  'moon',\n  'mars',\n  'phobos',\n  'deimos',\n  'jupiter',\n  'io',\n  'europa',\n  'ganymede',\n  'callisto',\n  'saturn',\n  'titan',\n  'rhea',\n  'iapetus',\n  'tethys',\n  'dione',\n  'mimas',\n  'enceladus',\n];\n\nconst LABELED_BODY_IDS: ReadonlyArray<{ bodyId: BodyId; label: string }> = [\n  { bodyId: 'sun', label: 'Sun' },\n  { bodyId: 'mercury', label: 'Mercury' },\n  { bodyId: 'venus', label: 'Venus' },\n  { bodyId: 'earth', label: 'Earth' },\n  { bodyId: 'mars', label: 'Mars' },\n  { bodyId: 'jupiter', label: 'Jupiter' },\n  { bodyId: 'saturn', label: 'Saturn' },\n];\n\n\nconst FOCUS_KEY_TO_BODY: Record<string, BodyId> = {\n  '1': 'sun',\n  '2': 'mercury',\n  '3': 'venus',\n  '4': 'earth',\n  '5': 'moon',\n  '6': 'mars',\n  m: 'mars',\n  p: 'phobos',\n  x: 'deimos',\n  '7': 'jupiter',\n  '8': 'io',\n  '9': 'europa',\n  '0': 'ganymede',\n  '-': 'callisto',\n  s: 'saturn',\n  k: 'titan',\n  r: 'rhea',\n  i: 'iapetus',\n  y: 'tethys',\n  d: 'dione',\n  n: 'mimas',\n  e: 'enceladus',\n};\n\n\n\n\nexport const FOCUS_BODY_TO_KEYS: ReadonlyMap<BodyId, string> = (() => {\n  const keysByBody = new Map<BodyId, string[]>();\n  for (const [key, bodyId] of Object.entries(FOCUS_KEY_TO_BODY)) {\n    const keys = keysByBody.get(bodyId) ?? [];\n    keys.push(key);\n    keysByBody.set(bodyId, keys);\n  }\n  return new Map(\n    [...keysByBody.entries()].map(([bodyId, keys]) => [bodyId, keys.join(' / ')]),\n  );\n})();\n\ntype FocusTarget = BodyId | AsteroidBodyId | typeof OUTER_SYSTEM_OVERVIEW;\ntype Position3 = CanonicalState['positionM'];\n\nexport interface FocusedAsteroidHudElement {\n  textContent: string;\n  style: {\n    display: string;\n  };\n}\n\nexport interface DateHudElement {\n  textContent: string;\n}\n\nexport interface PlanetHoverTooltipElement {\n  textContent: string;\n  style: {\n    display: string;\n    left: string;\n    top: string;\n  };\n}\n\nconst J2000_TDB_JULIAN_DAY = 2451545;\nconst TDB_MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\nconst TDB_AT_UNIX_EPOCH = utcStringToTdbSeconds('1970-01-01T00:00:00Z');\nconst nowTdbSeconds = (): number =>\n  Date.now() / 1000 + TDB_AT_UNIX_EPOCH;\nconst PLANET_HOVER_TOOLTIP_OFFSET_PX = 12;\nconst PLANET_HOVER_TOOLTIP_THROTTLE_MS = 33;\n\nexport const PLANET_HOVER_TOOLTIP_BODY_IDS: BodyId[] = [\n  'sun',\n  'mercury',\n  'venus',\n  'earth',\n  'mars',\n  'jupiter',\n  'saturn',\n];\n\nexport interface CameraPreset {\n  key: string;\n  focusBody: FocusTarget;\n  orbitState: CameraOrbitState;\n  durationMs: number;\n}\n\nexport interface Direction3 {\n  x: number;\n  y: number;\n  z: number;\n}\n\ninterface ViewportSize {\n  width: number;\n  height: number;\n}\n\n\nexport interface AsteroidPickSource {\n  readonly points: THREE.Object3D;\n  getRaycastTargets(): readonly THREE.Object3D[];\n  resolveIntersection(intersection: THREE.Intersection): AsteroidBodyId | null;\n  raycastIntersectCellsDetailed(ray: THREE.Ray): { bodyId: AsteroidBodyId; distance: number } | null;\n}\n\nexport function pickNearestUnoccludedAsteroid(\n  raycaster: THREE.Raycaster,\n  opaqueTargets: readonly THREE.Object3D[],\n  source: AsteroidPickSource,\n): AsteroidBodyId | null {\n  const occluderDistance = raycaster.intersectObjects([...opaqueTargets], false)[0]?.distance ?? null;\n  let nearestAsteroidBodyId: AsteroidBodyId | null = null;\n  let nearestAsteroidDistance = Number.POSITIVE_INFINITY;\n  const intersections = raycaster.intersectObjects(\n    source.getRaycastTargets().filter((target) => target.visible !== false || target === source.points),\n    false,\n  );\n  for (const intersection of intersections) {\n    const asteroidBodyId = source.resolveIntersection(intersection);\n    if (asteroidBodyId && intersection.distance < nearestAsteroidDistance) {\n      nearestAsteroidBodyId = asteroidBodyId;\n      nearestAsteroidDistance = intersection.distance;\n    }\n  }\n  const cellHit = source.raycastIntersectCellsDetailed(raycaster.ray);\n  if (cellHit && cellHit.distance < nearestAsteroidDistance) {\n    nearestAsteroidBodyId = cellHit.bodyId;\n    nearestAsteroidDistance = cellHit.distance;\n  }\n  if (!nearestAsteroidBodyId) {\n    return null;\n  }\n  if (occluderDistance !== null && occluderDistance <= nearestAsteroidDistance) {\n    return null;\n  }\n  return nearestAsteroidBodyId;\n}\n\nexport function rotateEclipticDirectionToIcrf(direction: Direction3): Direction3 {\n  const cosObliquity = Math.cos(J2000_ECLIPTIC_OBLIQUITY_RAD);\n  const sinObliquity = Math.sin(J2000_ECLIPTIC_OBLIQUITY_RAD);\n  return {\n    x: direction.x,\n    y: direction.y * cosObliquity - direction.z * sinObliquity,\n    z: direction.y * sinObliquity + direction.z * cosObliquity,\n  };\n}\n\nexport function resolveViewportSize(\n  measuredWidth: number,\n  measuredHeight: number,\n  fallbackWidth = window.innerWidth,\n  fallbackHeight = window.innerHeight,\n): ViewportSize {\n  const width = Number.isFinite(measuredWidth) && measuredWidth > 0\n    ? measuredWidth\n    : fallbackWidth;\n  const height = Number.isFinite(measuredHeight) && measuredHeight > 0\n    ? measuredHeight\n    : fallbackHeight;\n  return { width, height };\n}\n\nexport function isEditableKeyboardTarget(target: EventTarget | null): boolean {\n  if (!target || typeof target !== 'object') {\n    return false;\n  }\n\n  const candidate = target as {\n    tagName?: unknown;\n    isContentEd"... 68186 more characters,
+    expected: /return pickNearestUnoccludedAsteroid\(raycaster, \[\.\.\.meshes\.values\(\)\]\.filter\(\(mesh\) => mesh\.visible !== false\), asteroidRenderer\);/,
+    operator: 'match',
+    diff: 'simple'
+  }
+test at tests/ws2-c4-f32.test.mjs:29:1
+✖ C4-F32 guard: the target test passes on the unmutated code (3182.611108ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f32.test.mjs:31:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 3. fix + planted mutant-occluder-infinity: tests/ws2-c4-f32.test.mjs tests/v2-runtime-display-integrity.test.mjs (expect FAIL = mutant killed)
+      at fetch (node:internal/deps/undici/undici:18127:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at loadTierAssignments (file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/boundary/tier-assignments.js:8:28)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/app/catalog-list/panel.js:52:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-runtime-display-integrity.test.mjs:50:39) {
+    code: 'ERR_INVALID_URL',
+    input: '/tier-sizing-per-body.json'
+  }
+}
+✔ sun light fallback preserves true mesh anchor while keeping a stable fallback direction (3181.87522ms)
+✔ viewport sizing falls back cleanly when mount rect is empty (0.199907ms)
+✔ keyboard shortcut guard ignores editable targets and accepts canvas-like targets (0.108934ms)
+✔ solar runtime source wires display integrity guards into the live interaction path (3.645753ms)
+✔ inner and earth-moon runtimes mirror the corrected display patterns (0.324425ms)
+✖ C4-F32: an opaque body at or before the nearest asteroid hit blocks the pick; one behind it does not (1.78557ms)
+✖ C4-F32 guard: the target test passes on the unmutated code (3152.918486ms)
+✔ C4-F32 guard: the target test goes red with the occlusion guard disabled (M-C4F32) (3270.225978ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9709.113872
+✖ failing tests:
+test at tests/v2-runtime-display-integrity.test.mjs:107:1
+✖ C4-F32: an opaque body at or before the nearest asteroid hit blocks the pick; one behind it does not (1.78557ms)
+  AssertionError [ERR_ASSERTION]: planet surface at 4 hides an asteroid at 10
+  + actual - expected
+  + 'asteroid-433'
+  - null
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-runtime-display-integrity.test.mjs:123:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'asteroid-433',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-c4-f32.test.mjs:29:1
+✖ C4-F32 guard: the target test passes on the unmutated code (3152.918486ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f32.test.mjs:31:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 3. fix + planted mutant-strict-less-than: tests/ws2-c4-f32.test.mjs tests/v2-runtime-display-integrity.test.mjs (expect FAIL = mutant killed)
+      at fetch (node:internal/deps/undici/undici:18127:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at loadTierAssignments (file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/boundary/tier-assignments.js:8:28)
+      at file:///root/s21-longrun-1219-store/ws2/clone/.tmp-tests/v2-runtime-display-integrity/app/catalog-list/panel.js:52:1
+      at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+      at async node:internal/modules/esm/loader:647:26
+      at async TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-runtime-display-integrity.test.mjs:50:39) {
+    code: 'ERR_INVALID_URL',
+    input: '/tier-sizing-per-body.json'
+  }
+}
+✔ sun light fallback preserves true mesh anchor while keeping a stable fallback direction (3251.701544ms)
+✔ viewport sizing falls back cleanly when mount rect is empty (3.013768ms)
+✔ keyboard shortcut guard ignores editable targets and accepts canvas-like targets (0.19859ms)
+✔ solar runtime source wires display integrity guards into the live interaction path (0.928311ms)
+✔ inner and earth-moon runtimes mirror the corrected display patterns (0.313846ms)
+✖ C4-F32: an opaque body at or before the nearest asteroid hit blocks the pick; one behind it does not (3.967228ms)
+✖ C4-F32 guard: the target test passes on the unmutated code (3073.444379ms)
+✔ C4-F32 guard: the target test goes red with the occlusion guard disabled (M-C4F32) (3275.691855ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9711.466582
+✖ failing tests:
+test at tests/v2-runtime-display-integrity.test.mjs:107:1
+✖ C4-F32: an opaque body at or before the nearest asteroid hit blocks the pick; one behind it does not (3.967228ms)
+  AssertionError [ERR_ASSERTION]: a tie goes to the occluder
+  + actual - expected
+  + 'asteroid-433'
+  - null
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/v2-runtime-display-integrity.test.mjs:124:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'asteroid-433',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-c4-f32.test.mjs:29:1
+✖ C4-F32 guard: the target test passes on the unmutated code (3073.444379ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c4-f32.test.mjs:31:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY C4-F32 baseline_exit=1 fix_exit=0 mutants: mutant-call-site-no-occluders=1 mutant-occluder-infinity=1 mutant-strict-less-than=1

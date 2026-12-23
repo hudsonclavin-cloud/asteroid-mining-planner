@@ -1,0 +1,13 @@
+diff --git a/src/v2/core/units/utc-to-tdb.ts b/src/v2/core/units/utc-to-tdb.ts
+index 6b5f544..0449416 100644
+--- a/src/v2/core/units/utc-to-tdb.ts
++++ b/src/v2/core/units/utc-to-tdb.ts
+@@ -25,7 +25,7 @@
+ 
+ import { SECONDS_PER_DAY } from '../units.js';
+ 
+-export const TDB_MINUS_UTC_SECONDS = 69.184;
++export const TDB_MINUS_UTC_SECONDS = 64.184;
+ 
+ const UNIX_TO_J2000_DAYS = 10957.5;
+ const UNIX_TO_J2000_SECONDS = UNIX_TO_J2000_DAYS * SECONDS_PER_DAY;

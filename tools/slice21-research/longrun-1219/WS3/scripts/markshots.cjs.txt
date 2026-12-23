@@ -1,0 +1,41 @@
+// WS3 selected-body mark: Bennu selected, paused at the window start (Home = recon day 0), at the recon's 4 zooms,
+// minimum mark 0 (today) / 6 / 10 / 14 CSS px, orbit line on and off. Throwaway copy with the prototype + the recon hook.
+//   node markshots.cjs <url> <outdir>
+const fs = require('fs'); const path = require('path');
+const { launch, openHook, key } = require('./wl.cjs');
+const [, , URL, OUT] = process.argv;
+const BASE = '/asteroid-mining-planner/src/v2';
+const CLIP = { x: 480, y: 210, width: 480, height: 480 }; // the recon's clip (part-a.cjs:39): clear of the sidebar and the HUD
+const ZOOMS = [['default-focus', null], ['0.001AU', 1.495978707e8], ['0.01AU', 1.495978707e9], ['0.1AU', 1.495978707e10]];
+const store = (page, fnBody, arg) => page.evaluate(async ({ base, fnBody, arg }) => { const s = await import(`${base}/app/ui-store/store.ts`); return new Function('s', 'arg', fnBody)(s, arg); }, { base: BASE, fnBody, arg });
+const frames = (page, n) => page.evaluate((n) => new Promise((res) => { let i = 0; const t = () => { i += 1; if (i >= n) res(); else requestAnimationFrame(t); }; requestAnimationFrame(t); }), n);
+const wheel = (page, ratio) => page.evaluate((dy) => { document.querySelector('canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: dy, clientX: 720, clientY: 450, bubbles: true, cancelable: true })); }, Math.log(ratio) / 0.0015);
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const { browser, page, errors } = await launch(2);
+  await openHook(page, URL);
+  await page.waitForTimeout(3000);
+  await store(page, 's.setStarfieldVisible(false); s.setBodyLabelsVisible(false);');
+  await key(page, 'Home'); await page.waitForTimeout(3000);
+  await store(page, 's.selectBody(arg); s.requestFocus();', 'asteroid-101955');
+  await page.waitForTimeout(4000);
+  const log = { url: URL, chrome: browser.version(), shots: [] };
+  for (const [zname, target] of ZOOMS) {
+    if (target !== null) {
+      for (let k = 0; k < 4; k += 1) { const r = (await page.evaluate(() => window.__asterDiag.read())).orbitRadius; if (Math.abs(r / target - 1) < 1e-3) break; await wheel(page, target / r); await page.waitForTimeout(1500); }
+    }
+    const st = await page.evaluate(() => { const d = window.__asterDiag.read(); return { orbitRadius: d.orbitRadius, fov: d.fov, focus: d.currentFocusBody, lag: d.currentTdbSeconds - d.asteroidPositionsEpochTdbSeconds }; });
+    const trueDiamPx = 2 * Math.atan(161.22447352763214 / st.orbitRadius) * (900 / (st.fov * Math.PI / 180));
+    for (const minPx of [0, 6, 10, 14]) for (const orbit of ['line', 'noline']) {
+      await page.evaluate(({ minPx, orbit }) => { window.__asterDiagMarkPx = minPx; window.__asterDiagHideOrbit = orbit === 'noline'; }, { minPx, orbit });
+      await frames(page, 4);
+      const file = `mark-${zname}-min${String(minPx).padStart(2, '0')}-${orbit}.png`;
+      await page.screenshot({ path: path.join(OUT, file), clip: CLIP });
+      log.shots.push({ file, zoom: zname, cameraM: st.orbitRadius, trueDiameterCssPx: trueDiamPx, minMarkCssPx: minPx, orbit, focus: st.focus, positionsLagS: st.lag });
+    }
+    console.log(zname, JSON.stringify(st), 'true diameter px', trueDiamPx.toPrecision(3));
+  }
+  log.errors = errors.slice(0, 5);
+  fs.writeFileSync(path.join(OUT, 'mark-log.json'), JSON.stringify(log, null, 1) + '\n');
+  await browser.close();
+})().catch((e) => { console.error(e); process.exit(1); });

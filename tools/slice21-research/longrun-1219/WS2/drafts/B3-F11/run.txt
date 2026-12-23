@@ -1,0 +1,100 @@
+## B3-F11  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:59:52Z)
+
+### 1. baseline e574724: tests/ws2-b3-f11.test.mjs (expect FAIL)
+✔ B3-F11 guard: the target test passes on the unmutated code (7176.991531ms)
+✖ B3-F11 guard: the target test goes red on the planted mutant (6793.0319ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14019.120115
+✖ failing tests:
+test at tests/ws2-b3-f11.test.mjs:30:1
+✖ B3-F11 guard: the target test goes red on the planted mutant (6793.0319ms)
+  AssertionError [ERR_ASSERTION]: target test stayed green on the mutant:
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b3-f11.test.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b3-f11.test.mjs src/v2/porkchop/colormap.test.mjs (expect PASS)
+✔ c3ToViridisRgb returns anchor colors at key stops and clamps above the ceiling (1655.592279ms)
+✔ c3ToViridisRgb uses monotonic log normalization with a hard floor at C3 <= 1 (1631.641721ms)
+✔ B3-F11: production c3ToViridisRgb is finite, in range and ordered over a log sweep of C3 (1750.533379ms)
+✔ colorForPorkchopCell uses sentinel colors for no_solution and stall (1713.235394ms)
+✔ non-finite C3 values use the existing no-solution colour (1860.273507ms)
+✔ B3-F11 guard: the target test passes on the unmutated code (9094.073128ms)
+✔ B3-F11 guard: the target test goes red on the planted mutant (9119.766651ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26917.087389
+exit=0
+
+### 3. fix + planted mutant-bright-100-250: tests/ws2-b3-f11.test.mjs src/v2/porkchop/colormap.test.mjs (expect FAIL = mutant killed)
+✔ c3ToViridisRgb returns anchor colors at key stops and clamps above the ceiling (1608.021659ms)
+✔ c3ToViridisRgb uses monotonic log normalization with a hard floor at C3 <= 1 (1627.473239ms)
+✖ B3-F11: production c3ToViridisRgb is finite, in range and ordered over a log sweep of C3 (1639.877693ms)
+✔ colorForPorkchopCell uses sentinel colors for no_solution and stall (1812.653445ms)
+✔ non-finite C3 values use the existing no-solution colour (1802.896935ms)
+✖ B3-F11 guard: the target test passes on the unmutated code (9350.887835ms)
+✔ B3-F11 guard: the target test goes red on the planted mutant (8960.264853ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26898.90717
+✖ failing tests:
+test at src/v2/porkchop/colormap.test.mjs:77:1
+✖ B3-F11: production c3ToViridisRgb is finite, in range and ordered over a log sweep of C3 (1639.877693ms)
+  AssertionError [ERR_ASSERTION]: green fell between C3=247.36219916386224 and 251.18864315095797: 253,231,37 -> 126,207,86
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/src/v2/porkchop/colormap.test.mjs:87:22)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+test at tests/ws2-b3-f11.test.mjs:26:1
+✖ B3-F11 guard: the target test passes on the unmutated code (9350.887835ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b3-f11.test.mjs:28:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY B3-F11 baseline_exit=1 fix_exit=0 mutants: mutant-bright-100-250=1

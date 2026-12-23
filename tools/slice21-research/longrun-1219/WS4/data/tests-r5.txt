@@ -1,0 +1,44 @@
+✔ 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context (3077.95726ms)
+✔ 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3 (0.358565ms)
+✔ non-L0 rows are untouched: 433 (L2) and 99942 (L1) keep their badge and plain C3 (0.367259ms)
+✔ near-zero C3 is a separate geometry flag and coexists with the screening status badge (0.426802ms)
+✔ near-zero catalog disclosure remains byte-identical to the approved wording (0.174964ms)
+✔ near-zero hide state replaces only the rendered value and badge, preserving the low-C3 badge and source value (0.220129ms)
+✔ S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug (0.380303ms)
+✔ the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge (0.580868ms)
+✔ catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details (0.283911ms)
+✔ CK-12 catalog C3 uses the shared three-significant-figure rule across its display range (0.423762ms)
+✔ non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them (0.60216ms)
+✔ N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap (0.479172ms)
+✔ CK-13 renders the cache-derived LOW C3 screening threshold in the catalog legend (2604.236798ms)
+✔ a counted window whose best cell arrives before the encounter is never said to arrive after it (4284.726266ms)
+✔ a counted window stays counted when the same departure at another TOF survives (0.729287ms)
+✔ filter on with the best grid energy only in late cells: the text speaks only of cells before the encounter (1.015014ms)
+✔ one window that is too narrow: the headline says it is not wide enough (0.319522ms)
+✔ zero supported cells: segmentWithSupportFilter reports allUnsupportedNoWindow (0.257843ms)
+✔ computeCompareData carries allUnsupportedNoWindow through to the result (1.389072ms)
+✔ that row's threshold cell is a bare dash (0.619427ms)
+✔ mounted compare page: the checkbox flips the URL and the rows (2709.973312ms)
+✔ mounted compare page: the relative floor wording follows the rows, filter on and off (2269.961001ms)
+✔ mounted compare page: filter on with nothing hidden leaves the floor wording unchanged (1548.29874ms)
+✔ C-2 row: the mass note says no window qualifies with the filter on, never "no practical window" (0.844362ms)
+✔ no window even without the filter: the mass note stays "no practical window" (0.666462ms)
+✔ the C-2 wording needs the filter on: a filter-off view shows neither the notice nor the note (0.222314ms)
+✔ mounted compare page: one body the filter trims and one it does not: the method line still carries the floor clause (2327.76604ms)
+✔ mounted compare page, filter off: an Apophis post-boundary best window reads "not certified" and dominates nothing (2156.721422ms)
+✔ mounted compare page: a revealed estimate is hidden again when the rows are recomputed (filter flip) (2236.124208ms)
+✔ RL-3: Compare's mass column header (88.450701ms)
+✔ RL-5: the class filter shows names, and still filters by code (10.601192ms)
+✔ RL-5: an empty result offers Clear filters, which clears the class and the search (0.540948ms)
+✔ RL-5: no Clear filters while the catalog is loading or the tiers failed (0.110419ms)
+✔ RL-6: both numbers are the committed artifact's, and a missing one drops the line (0.56618ms)
+✔ screen cache schema v2 provenance hashes match inputs and shipped cache bytes (138.262648ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27130.717162
+exit 0

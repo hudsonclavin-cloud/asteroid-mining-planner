@@ -1,0 +1,16 @@
+cold {"label":"14 y (today: 2026-01-01..2040-01-01) | default cells 200x100","wallMs":566.3000000007451,"m0ComputeMs":74,"m1ComputeMs":401,"cells":20000,"m0Ok":19866,"m1Ok":11448,"depStepDays":25.693467336683415}
+60 d | default cells 200x100 473 472 509 481 374 ms wall
+1 y | default cells 200x100 628 625 658 583 523 ms wall
+5 y | default cells 200x100 523 483 542 430 421 ms wall
+14 y (today: 2026-01-01..2040-01-01) | default cells 200x100 475 483 585 517 452 ms wall
+15 y | default cells 200x100 476 432 459 503 544 ms wall
+20 y | default cells 200x100 448 485 564 573 570 ms wall
+35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | default cells 200x100 458 492 511 462 540 ms wall
+60 d | today's step, nDep 3 5 5 8 8 6 ms wall
+1 y | today's step, nDep 15 39 34 33 32 47 ms wall
+5 y | today's step, nDep 72 147 188 234 210 158 ms wall
+14 y (today: 2026-01-01..2040-01-01) | today's step, nDep 200 462 594 373 492 554 ms wall
+15 y | today's step, nDep 214 604 661 557 602 654 ms wall
+20 y | today's step, nDep 285 705 713 789 963 756 ms wall
+35 y (2026-01-01..2060-12-30; 2060-12-31 is refused, INV-008) | today's step, nDep 498 1276 1247 1234 1107 1524 ms wall
+today-fixture check 507 503 459 498 492

@@ -1,0 +1,161 @@
+diff --git a/tools/build/precompute-lambert-screen.mjs b/tools/build/precompute-lambert-screen.mjs
+index 8863630..04be510 100644
+--- a/tools/build/precompute-lambert-screen.mjs
++++ b/tools/build/precompute-lambert-screen.mjs
+@@ -73,6 +73,10 @@ const tscResult = spawnSync(
+     path.join(repoRoot, 'src', 'v2', 'core', 'interpolators', 'hermite.ts'),
+     path.join(repoRoot, 'src', 'v2', 'boundary', 'slice9-nea-catalog.ts'),
+     path.join(repoRoot, 'src', 'v2', 'boundary', 'horizons.ts'),
++    // R-5: the support boundary and the eligibility check, compiled from the same sources the
++    // planner, Compare and the MCP use.
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'support-boundary.ts'),
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'eligibility.ts'),
+   ],
+   { cwd: repoRoot, encoding: 'utf8' },
+ );
+@@ -90,6 +94,8 @@ const { utcStringToTdbSeconds, TDB_MINUS_UTC_SECONDS } = await importJs('core/un
+ const { interpolateBodyStateSeries } = await importJs('core/interpolators/hermite.js');
+ const { ingestSlice9Fixture } = await importJs('boundary/slice9-nea-catalog.js');
+ const { ingestSlice2Fixture } = await importJs('boundary/horizons.js');
++const { supportBoundaryFor } = await importJs('porkchop/support-boundary.js');
++const { isFailing, orbitSupportPart } = await importJs('porkchop/eligibility.js');
+ 
+ const SECONDS_PER_DAY = 86_400;
+ const MU_SUN = 1.32712440018e11; // km^3/s^2
+@@ -165,9 +171,12 @@ const HORIZONS_FIXTURE = path.join(
+   'horizons-inner-solar-system-2026-2040.json',
+ );
+ const NEA_FIXTURE = path.join(repoRoot, 'tests', 'fixtures', 'v2', 'nea-catalog-slice9.json');
++// R-5: the per-body tier artifact that carries each L1 body's support boundary.
++const TIER_ARTIFACT = path.join(repoRoot, 'tools', 'slice18-research', 'tier-sizing-per-body.json');
+ const SCRIPT_BYTES = fs.readFileSync(__filename);
+ const HORIZONS_BYTES = fs.readFileSync(HORIZONS_FIXTURE);
+ const NEA_BYTES = fs.readFileSync(NEA_FIXTURE);
++const TIER_BYTES = fs.readFileSync(TIER_ARTIFACT);
+ const gitHeadResult = spawnSync('git', ['rev-parse', 'HEAD'], {
+   cwd: repoRoot,
+   encoding: 'utf8',
+@@ -181,12 +190,24 @@ const solverCommit = gitHeadResult.stdout.trim();
+ const catalogFixtureSha256 = sha256Buffer(NEA_BYTES);
+ const horizonsFixtureSha256 = sha256Buffer(HORIZONS_BYTES);
+ const precomputeScriptSha256 = sha256Buffer(SCRIPT_BYTES);
++const tierArtifactSha256 = sha256Buffer(TIER_BYTES);
+ 
+ console.log('Precomputing Earth states at all departure dates...');
+ const horizonsRaw = JSON.parse(HORIZONS_BYTES.toString('utf8'));
+ const horizonsStates = ingestSlice2Fixture(horizonsRaw);
+ const earthSeries = horizonsStates.earth.map((sample) => sample.state);
+ const departureDateStrings = departureTdbs.map((t) => tdbToUtcDateString(t));
++// R-5: each departure as the cell tools build it from its date (UTC midnight, TT-TDB 69.184 s),
++// so a cell's arrival here is the arrival the eligibility check reads.
++const J2000_TDB_JULIAN_DATE = 2_451_545.0;
++const departureJdTdbs = departureDateStrings.map((date) => {
++  const utcSecondsSinceUnix = Date.parse(`${date}T00:00:00Z`) / 1000;
++  return J2000_TDB_JULIAN_DATE + (utcSecondsSinceUnix - UNIX_TO_J2000_SECONDS + TDB_MINUS_UTC_SECONDS) / SECONDS_PER_DAY;
++});
++const maxDepJdDiffDays = Math.max(
++  ...departureTdbs.map((t, i) => Math.abs(departureJdTdbs[i] - (J2000_TDB_JULIAN_DATE + t / SECONDS_PER_DAY))),
++);
++console.log(`  Departure JD (from date) vs grid TDB: max |diff| ${maxDepJdDiffDays} d`);
+ const earthStates = departureTdbs.map((t) => {
+   const earth = interpolateBodyStateSeries('earth', earthSeries, t);
+   return {
+@@ -202,6 +223,20 @@ const canonicalCatalog = ingestSlice9Fixture(catalogRaw);
+ const bodies = Object.values(canonicalCatalog.asteroids);
+ console.log(`  Catalog size: ${bodies.length}`);
+ 
++// R-5: which cells of a body the eligibility check's orbitSupport part passes. For an L1 body
++// with a boundary the answer depends on the cell (arrival before the encounter); for every other
++// record it does not, so one call to orbitSupportPart decides it for all cells.
++const tierRecords = JSON.parse(TIER_BYTES.toString('utf8')).records;
++const PROBE_CELL = { status: 'ok', depJD: J2000_TDB_JULIAN_DATE, tofDays: 0 };
++function supportRuleFor(tier) {
++  const boundary = supportBoundaryFor(tier);
++  if (tier !== undefined && tier.tier === 'L1' && boundary !== undefined) {
++    return { kind: 'before', encounterJd: boundary.encounterJd };
++  }
++  return isFailing(orbitSupportPart(tier, PROBE_CELL)) ? { kind: 'none' } : { kind: 'all' };
++}
++const supportRuleCounts = { all: 0, before: 0, none: 0, noTierRecord: 0 };
++
+ const tempBodiesPath = path.join(tempOutDir, 'lambert-screen-bodies.json');
+ const bodyStream = fs.createWriteStream(tempBodiesPath, {
+   encoding: 'utf8',
+@@ -232,6 +267,15 @@ for (const body of bodies) {
+   let minC3 = Number.POSITIVE_INFINITY;
+   let minC3Date = null;
+   let minC3TofDays = null;
++  const tier = tierRecords[body.designation];
++  if (tier === undefined) {
++    supportRuleCounts.noTierRecord += 1;
++  }
++  const supportRule = supportRuleFor(tier);
++  supportRuleCounts[supportRule.kind] += 1;
++  let supportedMinC3 = Number.POSITIVE_INFINITY;
++  let supportedMinC3Date = null;
++  let supportedMinC3TofDays = null;
+   let propagatorFailed = false;
+   let lambertFailed = false;
+   let anyOk = false;
+@@ -239,6 +283,7 @@ for (const body of bodies) {
+   for (let depIdx = 0; depIdx < departureTdbs.length; depIdx += 1) {
+     const depTdb = departureTdbs[depIdx];
+     const earth = earthStates[depIdx];
++    const depJd = departureJdTdbs[depIdx];
+ 
+     for (let tofIdx = 0; tofIdx < tofSecondsList.length; tofIdx += 1) {
+       const tofSeconds = tofSecondsList[tofIdx];
+@@ -277,6 +322,16 @@ for (const body of bodies) {
+         minC3Date = departureDateStrings[depIdx];
+         minC3TofDays = tofDays;
+       }
++      // R-5: the same comparison over supported cells only. 'before' is isArrivalAfterEncounter
++      // negated: arrival (depJD + tofDays) strictly before the encounter.
++      const supported =
++        supportRule.kind === 'all' ||
++        (supportRule.kind === 'before' && depJd + tofDays < supportRule.encounterJd);
++      if (supported && c3 < supportedMinC3) {
++        supportedMinC3 = c3;
++        supportedMinC3Date = departureDateStrings[depIdx];
++        supportedMinC3TofDays = tofDays;
++      }
+     }
+   }
+ 
+@@ -298,6 +353,10 @@ for (const body of bodies) {
+     minC3Date: anyOk ? minC3Date : null,
+     minC3TofDays: anyOk ? minC3TofDays : null,
+     isCoOrbital,
++    // R-5: the best window whose arrival the eligibility check supports; null when there is none.
++    supportedMinC3: supportedMinC3Date !== null ? supportedMinC3 : null,
++    supportedMinC3Date,
++    supportedMinC3TofDays,
+   };
+ 
+   if (firstBodyWritten) {
+@@ -349,6 +408,7 @@ for (const [status, count] of Object.entries(byStatus)) {
+   console.log(`  ${status.padEnd(28)} ${count} (${((100 * count) / bodies.length).toFixed(2)}%)`);
+ }
+ console.log(`Co-orbital bodies tagged: ${coOrbitalCount}`);
++console.log(`Support rule per body: ${JSON.stringify(supportRuleCounts)}`);
+ 
+ if (coOrbitalCount !== 130) {
+   console.error(`Co-orbital count mismatch: expected 130 from OQ-7, received ${coOrbitalCount}`);
+@@ -367,6 +427,9 @@ const cache = {
+     // B4-F14: the last TOF actually sampled (182 + 30k <= 1826 stops at 1802), not the loop bound.
+     tofMaxDays: tofDaysList[tofDaysList.length - 1],
+     feasibleC3MaxKm2S2: FEASIBLE_C3_MAX,
++    supportedWindowRule:
++      'supportedMinC3* is the best cell that the orbitSupport part of src/v2/porkchop/eligibility.ts passes ' +
++      '(L1: arrival before the support boundary); null when no cell passes',
+     coorbitalCriteria: {
+       eMax: COORBITAL_E_MAX,
+       iMaxRad: COORBITAL_I_MAX_RAD,
+@@ -379,6 +442,7 @@ const cache = {
+       catalogFixtureSha256,
+       horizonsFixtureSha256,
+       precomputeScriptSha256,
++      tierArtifactSha256,
+       generator: {
+         node: process.version,
+         platform: process.platform,

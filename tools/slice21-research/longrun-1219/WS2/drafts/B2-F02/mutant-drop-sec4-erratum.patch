@@ -1,0 +1,14 @@
+diff --git a/tools/slice12-research/DLA_RESEARCH_SUMMARY.md b/tools/slice12-research/DLA_RESEARCH_SUMMARY.md
+index 332f3f7..134ca7f 100644
+--- a/tools/slice12-research/DLA_RESEARCH_SUMMARY.md
++++ b/tools/slice12-research/DLA_RESEARCH_SUMMARY.md
+@@ -58,9 +58,6 @@ Pre-research captured for a future DLA / launch-feasibility porkchop overlay, de
+ 
+ - S = cos(DLA) / cos(φ). If |S| ≤ 1, a direct launch azimuth exists: A = arcsin(S). If |S| > 1 (equivalently |DLA| < |φ|), no direct solution — dogleg required.
+ 
+-  > **ERRATUM (Slice 21 draft, audit B2-F02/B5-F02):** This check carries the same inversion as section 1's
+-  > erratum: low |DLA| is the reachable side, not the infeasible one. The shipped feasibility model is the
+-  > sourced band model of SLICE_12_FOUNDING.md OQ-12-2 + AMD-12-1. Do not cite this line.
+ 
+ ---
+ 

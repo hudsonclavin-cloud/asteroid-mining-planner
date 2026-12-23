@@ -1,0 +1,47 @@
+diff --git a/src/v2/render/asteroid-renderer.ts b/src/v2/render/asteroid-renderer.ts
+index 9082824..24c70aa 100644
+--- a/src/v2/render/asteroid-renderer.ts
++++ b/src/v2/render/asteroid-renderer.ts
+@@ -85,6 +85,20 @@ export function computeApparentDiameterPx(
+   return 2 * Math.atan(radiusM / distanceM) * (viewportHeightPx / fovRad);
+ }
+ 
++// Slice 21 UI-R2 (prototype): the selected body is drawn no smaller than this many CSS px across. Below that size the
++// mark is not to scale, and the HUD must say so.
++export const SELECTED_ASTEROID_MIN_DIAMETER_PX = 10;
++
++// Radius that makes a sphere at distanceM subtend minDiameterPx: the inverse of computeApparentDiameterPx.
++export function minimumMarkRadiusM(
++  distanceM: number,
++  viewportHeightPx: number,
++  fovRad: number,
++  minDiameterPx: number,
++): number {
++  return distanceM * Math.tan((minDiameterPx * fovRad) / (2 * viewportHeightPx));
++}
++
+ export function classifyAsteroidRenderMode(
+   apparentDiameterPx: number,
+   previousMode: AsteroidRenderMode | null,
+@@ -412,6 +426,21 @@ export class AsteroidRenderer {
+         focusedRenderMode = nextMode;
+       }
+ 
++      // UI-R2 prototype: a selected body smaller than the minimum is drawn by the focused mesh at the minimum size,
++      // not by the instanced cells (it would otherwise be a sub-pixel true-size sphere).
++      const minMarkDiameterPx = SELECTED_ASTEROID_MIN_DIAMETER_PX;
++      if (asteroid.bodyId === this.focusedAsteroidBodyId && minMarkDiameterPx > 0 && apparentDiameterPx < minMarkDiameterPx) {
++        this.focusedMesh.position.copy(world);
++        this.focusedMesh.scale.setScalar(Math.max(
++          asteroid.estimatedRadiusM,
++          minimumMarkRadiusM(distM, viewport.height, fovRad, minMarkDiameterPx),
++        ));
++        this.focusedMesh.visible = true;
++        this.focusedMeshBodyId = asteroid.bodyId;
++        hasFocusedMesh = true;
++        continue;
++      }
++
+       if (nextMode === 'points') {
+         const pointBase = pointCount * 3;
+         const sourceBase = asteroidIndex * 3;

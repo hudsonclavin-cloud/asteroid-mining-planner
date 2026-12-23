@@ -1,0 +1,801 @@
+{
+  "inputs": {
+    "todaySha256": "961bd7af7d6dfdea6936b10882302f750860f6d0534d7b425db685e28ac55469",
+    "f14Sha256": "189167f3f9e73f20c9f724b7552953d0b2bd04f2c1ed6a0861899d49a0d917bc",
+    "r5Sha256": "56f8199e5ea8d6291d1aa71cb4395b039d38e06123daef22fb9e10052d4fe226",
+    "tierArtifactSha256": "dff569ab5ea0751122bfb37c8f6c472c06658b7cb1d9931e0eba1cbc25974c31",
+    "mcpSupportSourceSha256": "dff569ab5ea0751122bfb37c8f6c472c06658b7cb1d9931e0eba1cbc25974c31"
+  },
+  "b4f14": {
+    "metadataDiff": [
+      {
+        "key": "generatedAt",
+        "from": "2026-11-17T22:57:02.088Z",
+        "to": "2026-12-19T08:30:09.387Z"
+      },
+      {
+        "key": "tofMaxDays",
+        "from": 1826,
+        "to": 1802
+      },
+      {
+        "key": "wallTimeSeconds",
+        "from": 2222.1609335,
+        "to": 1199.808880269
+      },
+      {
+        "key": "provenance.solverCommit",
+        "from": "d3f20885adcd8c0074bcf1423b28e09354fedb69",
+        "to": "99753e245b96f414d4dace98251cc1d551750a96"
+      },
+      {
+        "key": "provenance.precomputeScriptSha256",
+        "from": "60f3a3fca9728d4f0bfc83d97a8ea1b686ffda3baf471a806b4a3ea7c14daa37",
+        "to": "0bac569321849276a9174c4769fd483e18c4eb2e553c02c2838ba2ab331ec45c"
+      },
+      {
+        "key": "provenance.generator.node",
+        "from": "v26.7.0",
+        "to": "v24.24.0"
+      },
+      {
+        "key": "provenance.generator.platform",
+        "from": "win32",
+        "to": "linux"
+      },
+      {
+        "key": "provenance.generator.osRelease",
+        "from": "10.0.26200",
+        "to": "6.18.44-fc-v3140"
+      }
+    ],
+    "bodiesSectionByteIdentical": false,
+    "bodyCount": 41906
+  },
+  "r5": {
+    "metadataDiff": [
+      {
+        "key": "generatedAt",
+        "from": "2026-12-19T08:30:09.387Z",
+        "to": "2026-12-19T08:31:28.200Z"
+      },
+      {
+        "key": "wallTimeSeconds",
+        "from": 1199.808880269,
+        "to": 1278.666193668
+      },
+      {
+        "key": "provenance.solverCommit",
+        "from": "99753e245b96f414d4dace98251cc1d551750a96",
+        "to": "45d033fa31091a5f3637f6338161d32aac33e20f"
+      },
+      {
+        "key": "provenance.precomputeScriptSha256",
+        "from": "0bac569321849276a9174c4769fd483e18c4eb2e553c02c2838ba2ab331ec45c",
+        "to": "eae130294ba715604844a47e1c86139144efe91f3f1cdafb361de4b40fcdd043"
+      },
+      {
+        "key": "provenance.tierArtifactSha256",
+        "from": null,
+        "to": "dff569ab5ea0751122bfb37c8f6c472c06658b7cb1d9931e0eba1cbc25974c31"
+      },
+      {
+        "key": "supportedWindowRule",
+        "from": null,
+        "to": "supportedMinC3* is the best cell that the orbitSupport part of src/v2/porkchop/eligibility.ts passes (L1: arrival before the support boundary); null when no cell passes"
+      }
+    ],
+    "originalFieldMismatches": 0,
+    "origMismatchExamples": [],
+    "addedBodyFields": [
+      "supportedMinC3",
+      "supportedMinC3Date",
+      "supportedMinC3TofDays"
+    ],
+    "originalFieldMismatchesVsToday": 13
+  },
+  "ruleChecks": {
+    "supportedCellPassesReal": 40647,
+    "supportedCellFailsReal": 0,
+    "overallVerdictAgree": 41895,
+    "overallVerdictDisagree": 0
+  },
+  "ruleDisagreements": [],
+  "counts": {
+    "bodies": 41906,
+    "tiers": {
+      "L2:measured-but-unbounded": 7,
+      "L2:unmeasured": 31050,
+      "L1": 10150,
+      "L2:structurally-blind-jupiter-crossing": 482,
+      "L0": 11,
+      "L2:structurally-blind-comet": 206
+    },
+    "chipToday": 41412,
+    "chipR5": 39811,
+    "chipLostR5": 1601,
+    "chipLostR5ByCat": {
+      "L2:measured-but-unbounded": 5,
+      "L1": 1003,
+      "L2:structurally-blind-jupiter-crossing": 432,
+      "L2:structurally-blind-comet": 161
+    },
+    "chipLostR5NoSupported": 1150,
+    "chipLostR5SupportedAbove": 451,
+    "chipGainedR5": 0,
+    "noSupportedWindow": 1259,
+    "noSupportedWindowByCat": {
+      "L2:measured-but-unbounded": 7,
+      "L1": 553,
+      "L2:structurally-blind-jupiter-crossing": 482,
+      "L0": 11,
+      "L2:structurally-blind-comet": 206
+    },
+    "noSupportedWindowNonL0WithOverall": 1248,
+    "l1NoSupported": 553,
+    "interimEvaluated": 41895,
+    "interimUncertified": 8095,
+    "interimUncertifiedByCat": {
+      "L2:measured-but-unbounded": 7,
+      "L1": 7400,
+      "L2:structurally-blind-jupiter-crossing": 482,
+      "L2:structurally-blind-comet": 206
+    },
+    "regenUncertified": 8095,
+    "regenUncertifiedByCat": {
+      "L2:measured-but-unbounded": 7,
+      "L1": 7400,
+      "L2:structurally-blind-jupiter-crossing": 482,
+      "L2:structurally-blind-comet": 206
+    },
+    "interimVsRegenAgree": 41895,
+    "interimOnly": 0,
+    "regenOnly": 0,
+    "chipLostInterim": 7987,
+    "chipLostInterimRestoredByR5": 6386,
+    "uncertifiedWithSupportedWindow": 6847,
+    "uncertifiedWithSupportedLow": 6386,
+    "supportedEqualsOverallCell": 33800,
+    "supportedDiffersFromOverall": 6847,
+    "tiesDifferentCellSameC3": 0
+  },
+  "delta": {
+    "allWithBoth": {
+      "all": {
+        "n": 40647,
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p90": 1.0119222740499292,
+        "p95": 4.1702057478618295,
+        "p99": 24.45896601320362,
+        "max": 1878.3500364895397,
+        "mean": 2.2871483311127414
+      },
+      "positive": {
+        "n": 6847,
+        "min": 0.00009337091551824689,
+        "p25": 0.46514984879943033,
+        "p50": 1.5471495300056173,
+        "p75": 5.482976082054428,
+        "p90": 14.195118917446177,
+        "p95": 29.269700874200954,
+        "p99": 249.60457777659258,
+        "max": 1878.3500364895397,
+        "mean": 13.577584082771958
+      },
+      "hist": [
+        {
+          "label": "= 0",
+          "n": 33800
+        },
+        {
+          "label": "(0, 0.1]",
+          "n": 550
+        },
+        {
+          "label": "(0.1, 1]",
+          "n": 2206
+        },
+        {
+          "label": "(1, 5]",
+          "n": 2281
+        },
+        {
+          "label": "(5, 10]",
+          "n": 793
+        },
+        {
+          "label": "(10, 25]",
+          "n": 621
+        },
+        {
+          "label": "(25, 100]",
+          "n": 239
+        },
+        {
+          "label": "> 100",
+          "n": 157
+        }
+      ],
+      "negative": 0
+    },
+    "L1": {
+      "all": {
+        "n": 9597,
+        "min": 0,
+        "p25": 0,
+        "p50": 0.6085643199089672,
+        "p75": 3.1349196946920235,
+        "p90": 10.549521724896122,
+        "p95": 20.765845114103396,
+        "p99": 203.62648432389108,
+        "max": 1878.3500364895397,
+        "mean": 9.686956154500322
+      },
+      "positive": {
+        "n": 6847,
+        "min": 0.00009337091551824689,
+        "p25": 0.46514984879943033,
+        "p50": 1.5471495300056173,
+        "p75": 5.482976082054428,
+        "p90": 14.195118917446177,
+        "p95": 29.269700874200954,
+        "p99": 249.60457777659258,
+        "max": 1878.3500364895397,
+        "mean": 13.577584082771958
+      },
+      "hist": [
+        {
+          "label": "= 0",
+          "n": 2750
+        },
+        {
+          "label": "(0, 0.1]",
+          "n": 550
+        },
+        {
+          "label": "(0.1, 1]",
+          "n": 2206
+        },
+        {
+          "label": "(1, 5]",
+          "n": 2281
+        },
+        {
+          "label": "(5, 10]",
+          "n": 793
+        },
+        {
+          "label": "(10, 25]",
+          "n": 621
+        },
+        {
+          "label": "(25, 100]",
+          "n": 239
+        },
+        {
+          "label": "> 100",
+          "n": 157
+        }
+      ],
+      "negative": 0
+    },
+    "uncertified": {
+      "all": {
+        "n": 6847,
+        "min": 0.00009337091551824689,
+        "p25": 0.46514984879943033,
+        "p50": 1.5471495300056173,
+        "p75": 5.482976082054428,
+        "p90": 14.195118917446177,
+        "p95": 29.269700874200954,
+        "p99": 249.60457777659258,
+        "max": 1878.3500364895397,
+        "mean": 13.577584082771958
+      },
+      "positive": {
+        "n": 6847,
+        "min": 0.00009337091551824689,
+        "p25": 0.46514984879943033,
+        "p50": 1.5471495300056173,
+        "p75": 5.482976082054428,
+        "p90": 14.195118917446177,
+        "p95": 29.269700874200954,
+        "p99": 249.60457777659258,
+        "max": 1878.3500364895397,
+        "mean": 13.577584082771958
+      },
+      "hist": [
+        {
+          "label": "= 0",
+          "n": 0
+        },
+        {
+          "label": "(0, 0.1]",
+          "n": 550
+        },
+        {
+          "label": "(0.1, 1]",
+          "n": 2206
+        },
+        {
+          "label": "(1, 5]",
+          "n": 2281
+        },
+        {
+          "label": "(5, 10]",
+          "n": 793
+        },
+        {
+          "label": "(10, 25]",
+          "n": 621
+        },
+        {
+          "label": "(25, 100]",
+          "n": 239
+        },
+        {
+          "label": "> 100",
+          "n": 157
+        }
+      ],
+      "negative": 0
+    }
+  },
+  "examples": [
+    {
+      "des": "99942",
+      "name": "99942 Apophis (2004 MN4)",
+      "tier": "L1",
+      "boundary": "2028-Sep-12 04:11 (Earth)",
+      "overall": {
+        "c3": 0.00020641346871491306,
+        "dep": "2028-09-14",
+        "tof": 212
+      },
+      "supported": {
+        "c3": 1.0319213878600328,
+        "dep": "2027-04-29",
+        "tof": 392
+      },
+      "delta": 1.0317149743913179,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "101955",
+      "name": "101955 Bennu (1999 RQ36)",
+      "tier": "L1",
+      "boundary": "2037-Feb-11 13:28 (Earth)",
+      "overall": {
+        "c3": 0.5104500008818239,
+        "dep": "2035-11-15",
+        "tof": 332
+      },
+      "supported": {
+        "c3": 0.5104500008818239,
+        "dep": "2035-11-15",
+        "tof": 332
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "162173",
+      "name": "162173 Ryugu (1999 JU3)",
+      "tier": "L1",
+      "boundary": "2033-Dec-21 05:53 (Earth)",
+      "overall": {
+        "c3": 0.0277439297338302,
+        "dep": "2033-03-10",
+        "tof": 272
+      },
+      "supported": {
+        "c3": 0.0277439297338302,
+        "dep": "2033-03-10",
+        "tof": 272
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "25143",
+      "name": "25143 Itokawa (1998 SF36)",
+      "tier": "L1",
+      "boundary": "2033-Mar-23 15:55 (Earth)",
+      "overall": {
+        "c3": 0.13911943221238826,
+        "dep": "2035-09-27",
+        "tof": 272
+      },
+      "supported": {
+        "c3": 0.8451222692753019,
+        "dep": "2029-08-16",
+        "tof": 242
+      },
+      "delta": 0.7060028370629137,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "433",
+      "name": "433 Eros (A898 PA)",
+      "tier": "L2:measured-but-unbounded",
+      "boundary": "",
+      "overall": {
+        "c3": 1.6244339770173506,
+        "dep": "2032-06-10",
+        "tof": 272
+      },
+      "supported": null,
+      "delta": null,
+      "chipToday": true,
+      "chipR5": false,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "3200",
+      "name": "3200 Phaethon (1983 TB)",
+      "tier": "L2:unmeasured",
+      "boundary": "",
+      "overall": {
+        "c3": 0.4974644875994752,
+        "dep": "2040-03-01",
+        "tof": 272
+      },
+      "supported": {
+        "c3": 0.4974644875994752,
+        "dep": "2040-03-01",
+        "tof": 272
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "65803",
+      "name": "65803 Didymos (1996 GT)",
+      "tier": "L2:unmeasured",
+      "boundary": "",
+      "overall": {
+        "c3": 2.6212881780917696,
+        "dep": "2026-02-12",
+        "tof": 362
+      },
+      "supported": {
+        "c3": 2.6212881780917696,
+        "dep": "2026-02-12",
+        "tof": 362
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "4179",
+      "name": "4179 Toutatis (1989 AC)",
+      "tier": "L2:unmeasured",
+      "boundary": "",
+      "overall": {
+        "c3": 3.0041542959309795,
+        "dep": "2028-03-09",
+        "tof": 362
+      },
+      "supported": {
+        "c3": 3.0041542959309795,
+        "dep": "2028-03-09",
+        "tof": 362
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "1862",
+      "name": "1862 Apollo (1932 HA)",
+      "tier": "L1",
+      "boundary": "2039-Jul-17 03:57 (Venus)",
+      "overall": {
+        "c3": 0.5973846136947264,
+        "dep": "2030-02-21",
+        "tof": 242
+      },
+      "supported": {
+        "c3": 0.5973846136947264,
+        "dep": "2030-02-21",
+        "tof": 242
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "1566",
+      "name": "1566 Icarus (1949 MA)",
+      "tier": "L2:unmeasured",
+      "boundary": "",
+      "overall": {
+        "c3": 0.8177753036670058,
+        "dep": "2033-11-03",
+        "tof": 242
+      },
+      "supported": {
+        "c3": 0.8177753036670058,
+        "dep": "2033-11-03",
+        "tof": 242
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "4660",
+      "name": "4660 Nereus (1982 DB)",
+      "tier": "L1",
+      "boundary": "2031-Mar-02 07:55 (Earth)",
+      "overall": {
+        "c3": 0.07221581064807177,
+        "dep": "2030-04-25",
+        "tof": 302
+      },
+      "supported": {
+        "c3": 0.07221581064807177,
+        "dep": "2030-04-25",
+        "tof": 302
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "1620",
+      "name": "1620 Geographos (1951 RA)",
+      "tier": "L1",
+      "boundary": "2026-Aug-12 08:35 (Earth)",
+      "overall": {
+        "c3": 0.8903872393712298,
+        "dep": "2036-11-06",
+        "tof": 332
+      },
+      "supported": {
+        "c3": 7.119920083113291,
+        "dep": "2026-01-08",
+        "tof": 212
+      },
+      "delta": 6.229532843742061,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "3122",
+      "name": "3122 Florence (1981 ET3)",
+      "tier": "L2:unmeasured",
+      "boundary": "",
+      "overall": {
+        "c3": 1.116154087606227,
+        "dep": "2030-11-14",
+        "tof": 332
+      },
+      "supported": {
+        "c3": 1.116154087606227,
+        "dep": "2030-11-14",
+        "tof": 332
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "469219",
+      "name": "469219 Kamo`oalewa (2016 HO3)",
+      "tier": "L1",
+      "boundary": "2026-Nov-05 01:45 (Earth)",
+      "overall": {
+        "c3": 0.21273647266834056,
+        "dep": "2028-09-14",
+        "tof": 272
+      },
+      "supported": {
+        "c3": 5.135497490334163,
+        "dep": "2026-02-05",
+        "tof": 272
+      },
+      "delta": 4.922761017665822,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "2024 YR4",
+      "name": "(2024 YR4)",
+      "tier": "L1",
+      "boundary": "2028-Dec-17 12:06 (Earth)",
+      "overall": {
+        "c3": 0.030038577431598327,
+        "dep": "2028-02-24",
+        "tof": 302
+      },
+      "supported": {
+        "c3": 0.4853148409932813,
+        "dep": "2028-05-18",
+        "tof": 212
+      },
+      "delta": 0.455276263561683,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "4769",
+      "name": "4769 Castalia (1989 PB)",
+      "tier": "L1",
+      "boundary": "2027-Apr-04 03:42 (Earth)",
+      "overall": {
+        "c3": 0.2831863250145619,
+        "dep": "2035-01-04",
+        "tof": 242
+      },
+      "supported": {
+        "c3": 13.127093162904723,
+        "dep": "2026-07-02",
+        "tof": 272
+      },
+      "delta": 12.843906837890161,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "3552",
+      "name": "3552 Don Quixote (1983 SA)",
+      "tier": "L2:structurally-blind-jupiter-crossing",
+      "boundary": "",
+      "overall": {
+        "c3": 10.622312100196652,
+        "dep": "2035-01-18",
+        "tof": 392
+      },
+      "supported": null,
+      "delta": null,
+      "chipToday": true,
+      "chipR5": false,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "69230",
+      "name": "69230 Hermes (1937 UB)",
+      "tier": "L1",
+      "boundary": "2040-Apr-25 01:03 (Earth)",
+      "overall": {
+        "c3": 0.06262840429500426,
+        "dep": "2039-08-25",
+        "tof": 242
+      },
+      "supported": {
+        "c3": 0.06262840429500426,
+        "dep": "2039-08-25",
+        "tof": 242
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    },
+    {
+      "des": "103P",
+      "name": "103P/Hartley 2",
+      "tier": "L2:structurally-blind-comet",
+      "boundary": "",
+      "overall": {
+        "c3": 9.482611922469983,
+        "dep": "2029-01-11",
+        "tof": 452
+      },
+      "supported": null,
+      "delta": null,
+      "chipToday": true,
+      "chipR5": false,
+      "interimUncertified": true,
+      "regenUncertified": true
+    },
+    {
+      "des": "341843",
+      "name": "341843 (2008 EV5)",
+      "tier": "L1",
+      "boundary": "2039-Dec-28 16:27 (Earth)",
+      "overall": {
+        "c3": 0.23560243105774942,
+        "dep": "2039-03-24",
+        "tof": 272
+      },
+      "supported": {
+        "c3": 0.23560243105774942,
+        "dep": "2039-03-24",
+        "tof": 272
+      },
+      "delta": 0,
+      "chipToday": true,
+      "chipR5": true,
+      "interimUncertified": false,
+      "regenUncertified": false
+    }
+  ],
+  "sizes": {
+    "today": {
+      "raw": 8081586,
+      "gzip6": 1112999,
+      "gzip9": 1054003,
+      "brotli11": 760328
+    },
+    "f14": {
+      "raw": 8081595,
+      "gzip6": 1113000,
+      "gzip9": 1054006,
+      "brotli11": 760410
+    },
+    "r5": {
+      "raw": 12152381,
+      "gzip6": 1568330,
+      "gzip9": 1492652,
+      "brotli11": 1008361
+    },
+    "r5OmitWhenSame_estimate": {
+      "raw": 8847558,
+      "gzip6": 1264279,
+      "gzip9": 1200481,
+      "brotli11": 877944
+    }
+  },
+  "runs": {
+    "f14": {
+      "start": "2026-12-19T08:10:06Z",
+      "end": "2026-12-19T08:30:09Z",
+      "time": "real 1203.421 s, user 1198.424 s, sys 4.756 s",
+      "exit": "0",
+      "wallTimeSecondsInCache": 1199.808880269,
+      "totalSolves": 1804638825
+    },
+    "r5": {
+      "start": "2026-12-19T08:10:06Z",
+      "end": "2026-12-19T08:31:28Z",
+      "time": "real 1282.231 s, user 1314.867 s, sys 4.090 s",
+      "exit": "0",
+      "wallTimeSecondsInCache": 1278.666193668,
+      "totalSolves": 1804638825
+    }
+  }
+}

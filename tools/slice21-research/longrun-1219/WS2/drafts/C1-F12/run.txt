@@ -1,0 +1,96 @@
+## C1-F12  (throwaway clone at e574724, node v24.24.0, 2026-12-19T07:02:11Z)
+
+### 1. baseline e574724: tests/ws2-c1-f12.test.mjs (expect FAIL)
+✖ C1-F12: the spec's epochPolicy is the fixture's (1.452295ms)
+✖ C1-F12: the spec's example radius follows the albedo-0.14 formula for its H (as the fixture does) (0.275741ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 294.357695
+✖ failing tests:
+test at tests/ws2-c1-f12.test.mjs:12:1
+✖ C1-F12: the spec's epochPolicy is the fixture's (1.452295ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  + 'per-body-sbdb-osculating-elements'
+  - 'hybrid-per-body-sbdb-or-horizons-reanchor'
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c1-f12.test.mjs:15:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'per-body-sbdb-osculating-elements',
+    expected: 'hybrid-per-body-sbdb-or-horizons-reanchor',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-c1-f12.test.mjs:17:1
+✖ C1-F12: the spec's example radius follows the albedo-0.14 formula for its H (as the fixture does) (0.275741ms)
+  AssertionError [ERR_ASSERTION]: spec: H=10.39 -> 8472.593 m; formula 14839.899761463936 m
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c1-f12.test.mjs:20:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-c1-f12.test.mjs  (expect PASS)
+✔ C1-F12: the spec's epochPolicy is the fixture's (0.708831ms)
+✔ C1-F12: the spec's example radius follows the albedo-0.14 formula for its H (as the fixture does) (0.280721ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 278.763055
+exit=0
+
+### 3. fix + planted mutant-old-radius: tests/ws2-c1-f12.test.mjs  (expect FAIL = mutant killed)
+✔ C1-F12: the spec's epochPolicy is the fixture's (0.738849ms)
+✖ C1-F12: the spec's example radius follows the albedo-0.14 formula for its H (as the fixture does) (0.632059ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.843972
+✖ failing tests:
+test at tests/ws2-c1-f12.test.mjs:17:1
+✖ C1-F12: the spec's example radius follows the albedo-0.14 formula for its H (as the fixture does) (0.632059ms)
+  AssertionError [ERR_ASSERTION]: spec: H=10.39 -> 8472.593 m; formula 14839.899761463936 m
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-c1-f12.test.mjs:20:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY C1-F12 baseline_exit=1 fix_exit=0 mutants: mutant-old-radius=1

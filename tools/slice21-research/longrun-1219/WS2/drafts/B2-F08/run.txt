@@ -1,0 +1,94 @@
+## B2-F08  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:55:32Z)
+
+### 1. baseline e574724: tests/ws2-b2-f08.test.mjs (expect FAIL)
+✖ B2-F08: the audit does not state "exactly two places" unless the code has one forward site (1.173516ms)
+✖ B2-F08: every forward rotation site in the code is named in the audit (0.229427ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.3725
+✖ failing tests:
+test at tests/ws2-b2-f08.test.mjs:14:1
+✖ B2-F08: the audit does not state "exactly two places" unless the code has one forward site (1.173516ms)
+  AssertionError [ERR_ASSERTION]: audit says exactly two places (one forward); code has 3 forward sites: src/v2/app/solar-system/runtime.ts, src/v2/boundary/horizons.ts, src/v2/core/propagators/keplerian.ts
+  3 !== 1
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f08.test.mjs:16:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+test at tests/ws2-b2-f08.test.mjs:19:1
+✖ B2-F08: every forward rotation site in the code is named in the audit (0.229427ms)
+  AssertionError [ERR_ASSERTION]: src/v2/app/solar-system/runtime.ts not named in MATH_LAYER_AUDIT.md
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f08.test.mjs:20:35)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b2-f08.test.mjs  (expect PASS)
+✔ B2-F08: the audit does not state "exactly two places" unless the code has one forward site (0.602854ms)
+✔ B2-F08: every forward rotation site in the code is named in the audit (0.261173ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.567875
+exit=0
+
+### 3. fix + planted mutant-drop-horizons-site: tests/ws2-b2-f08.test.mjs  (expect FAIL = mutant killed)
+✔ B2-F08: the audit does not state "exactly two places" unless the code has one forward site (0.604062ms)
+✖ B2-F08: every forward rotation site in the code is named in the audit (0.657825ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.15498
+✖ failing tests:
+test at tests/ws2-b2-f08.test.mjs:19:1
+✖ B2-F08: every forward rotation site in the code is named in the audit (0.657825ms)
+  AssertionError [ERR_ASSERTION]: src/v2/boundary/horizons.ts not named in MATH_LAYER_AUDIT.md
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b2-f08.test.mjs:20:35)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY B2-F08 baseline_exit=1 fix_exit=0 mutants: mutant-drop-horizons-site=1

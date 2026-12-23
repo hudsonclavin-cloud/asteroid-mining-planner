@@ -1,0 +1,74 @@
+## B5-F21  (throwaway clone at e574724, node v24.24.0, 2026-12-19T07:02:23Z)
+
+### 1. baseline e574724: tests/ws2-b5-f21.test.mjs (expect FAIL)
+✖ B5-F21: the header cites no capture file outside the repository (1.045189ms)
+✔ B5-F21: the cited capture commit and SLICE_14_FOUNDING.md:142's ed56f32 carry the same launch-vehicles.ts (7.228724ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.688117
+✖ failing tests:
+test at tests/ws2-b5-f21.test.mjs:12:1
+✖ B5-F21: the header cites no capture file outside the repository (1.045189ms)
+  AssertionError [ERR_ASSERTION]: header cites /tmp/golden-probe-out.txt, which is not in the repository
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b5-f21.test.mjs:13:64)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-b5-f21.test.mjs  (expect PASS)
+✔ B5-F21: the header cites no capture file outside the repository (0.565988ms)
+✔ B5-F21: the cited capture commit and SLICE_14_FOUNDING.md:142's ed56f32 carry the same launch-vehicles.ts (6.583778ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.745064
+exit=0
+
+### 3. fix + planted mutant-restore-tmp-path: tests/ws2-b5-f21.test.mjs  (expect FAIL = mutant killed)
+✖ B5-F21: the header cites no capture file outside the repository (0.998261ms)
+✔ B5-F21: the cited capture commit and SLICE_14_FOUNDING.md:142's ed56f32 carry the same launch-vehicles.ts (6.907406ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.806107
+✖ failing tests:
+test at tests/ws2-b5-f21.test.mjs:12:1
+✖ B5-F21: the header cites no capture file outside the repository (0.998261ms)
+  AssertionError [ERR_ASSERTION]: header cites /tmp/golden-probe-out.txt, which is not in the repository
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-b5-f21.test.mjs:13:64)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY B5-F21 baseline_exit=1 fix_exit=0 mutants: mutant-restore-tmp-path=1

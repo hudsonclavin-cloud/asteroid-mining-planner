@@ -1,0 +1,13 @@
+diff --git a/src/v2/app/solar-system/runtime.ts b/src/v2/app/solar-system/runtime.ts
+index 0523086..62852a2 100644
+--- a/src/v2/app/solar-system/runtime.ts
++++ b/src/v2/app/solar-system/runtime.ts
+@@ -2013,7 +2013,7 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void>
+ 
+   function pickAsteroidAt(clientX: number, clientY: number): AsteroidBodyId | null {
+     updateRaycasterFromClient(clientX, clientY);
+-    return pickNearestUnoccludedAsteroid(raycaster, [...meshes.values()].filter((mesh) => mesh.visible !== false), asteroidRenderer);
++    return pickNearestUnoccludedAsteroid(raycaster, [], asteroidRenderer); // return pickNearestUnoccludedAsteroid(raycaster, [...meshes.values()].filter((mesh) => mesh.visible !== false), asteroidRenderer);
+   }
+ 
+   const hoverTargets = PLANET_HOVER_TOOLTIP_BODY_IDS

@@ -1,0 +1,32 @@
+✖ screen cache schema v2 provenance hashes match inputs and shipped cache bytes (45.618339ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.774897
+
+✖ failing tests:
+
+test at tests/v2-screen-cache-provenance.test.mjs:15:1
+✖ screen cache schema v2 provenance hashes match inputs and shipped cache bytes (45.618339ms)
+  AssertionError [ERR_ASSERTION]: precomputeScriptSha256 matches the generator bytes
+  + actual - expected
+  
+  + 'eae130294ba715604844a47e1c86139144efe91f3f1cdafb361de4b40fcdd043'
+  - '60f3a3fca9728d4f0bfc83d97a8ea1b686ffda3baf471a806b4a3ea7c14daa37'
+  
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws4/clone-r5/tests/v2-screen-cache-provenance.test.mjs:25:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'eae130294ba715604844a47e1c86139144efe91f3f1cdafb361de4b40fcdd043',
+    expected: '60f3a3fca9728d4f0bfc83d97a8ea1b686ffda3baf471a806b4a3ea7c14daa37',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

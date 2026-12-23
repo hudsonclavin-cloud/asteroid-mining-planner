@@ -1,0 +1,215 @@
+// WS4 analysis: B4-F14 and R-5 effects, chip counts, supported-minus-overall distribution,
+// interim (MCP bestWindowEligibility on today's cached window) vs regenerated supported window,
+// reconciliation inputs, sizes, and an independent second route for a body sample.
+//
+// usage: node analyze.mjs <repo> <ws4dir> <outdir>
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+
+const [repo, ws4, outDir] = process.argv.slice(2);
+fs.mkdirSync(outDir, { recursive: true });
+const compiled = path.join(ws4, 'compiled');
+const imp = (rel) => import(pathToFileURL(path.join(compiled, rel)).href);
+const sha = (b) => createHash('sha256').update(b).digest('hex');
+
+const { orbitSupportPart, isFailing, isNotAValidTarget } = await imp('porkchop/eligibility.js');
+
+// --- The MCP's bestWindowEligibility, transpiled verbatim from mcp/src/tools/best-window.ts. Its one
+// runtime import from compute-shared.ts (utcMidnightToJdTdb) is transpiled verbatim from that file.
+const require = createRequire(path.join(repo, 'package.json'));
+const ts = require('typescript');
+const shimDir = path.join(ws4, 'mcp-shim');
+fs.rmSync(shimDir, { recursive: true, force: true });
+fs.mkdirSync(shimDir, { recursive: true });
+const csSrc = fs.readFileSync(path.join(repo, 'mcp/src/tools/compute-shared.ts'), 'utf8');
+const fnMatch = csSrc.match(/export function utcMidnightToJdTdb\(utcDate: string\): number \{[\s\S]*?\n\}\n/);
+if (!fnMatch) throw new Error('utcMidnightToJdTdb not found');
+const unitsUrl = pathToFileURL(path.join(compiled, 'core/units.js')).href;
+const shimTs = `import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '${unitsUrl}';\n${fnMatch[0]}`;
+fs.writeFileSync(path.join(shimDir, 'compute-shared.mjs'),
+  ts.transpileModule(shimTs, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText);
+const bwSrc = fs.readFileSync(path.join(repo, 'mcp/src/tools/best-window.ts'), 'utf8');
+let bwJs = ts.transpileModule(bwSrc, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+const eligUrl = pathToFileURL(path.join(compiled, 'porkchop/eligibility.js')).href;
+const n1 = bwJs.split("'../../../src/v2/porkchop/eligibility.js'").length - 1;
+const n2 = bwJs.split("'./compute-shared.js'").length - 1;
+if (n1 !== 1 || n2 !== 1) throw new Error(`best-window import rewrite: ${n1} ${n2}`);
+bwJs = bwJs.replace("'../../../src/v2/porkchop/eligibility.js'", `'${eligUrl}'`)
+  .replace("'./compute-shared.js'", `'${pathToFileURL(path.join(shimDir, 'compute-shared.mjs')).href}'`);
+fs.writeFileSync(path.join(shimDir, 'best-window.mjs'), bwJs);
+const { bestWindowEligibility } = await import(pathToFileURL(path.join(shimDir, 'best-window.mjs')).href);
+const { utcMidnightToJdTdb } = await import(pathToFileURL(path.join(shimDir, 'compute-shared.mjs')).href);
+
+// --- Inputs
+const readCache = (p) => { const b = fs.readFileSync(p); return { bytes: b, json: JSON.parse(b.toString('utf8')) }; };
+const today = readCache(path.join(repo, 'docs/lambert-screen-cache.json'));
+const f14 = readCache(path.join(ws4, 'clone-f14/tests/fixtures/v2/lambert-screen-cache.json'));
+const r5 = readCache(path.join(ws4, 'clone-r5/tests/fixtures/v2/lambert-screen-cache.json'));
+const tierBytes = fs.readFileSync(path.join(repo, 'docs/tier-sizing-per-body.json'));
+const tiers = JSON.parse(tierBytes.toString('utf8')).records;
+const mcpSupport = JSON.parse(fs.readFileSync(path.join(repo, 'mcp/data/tier-support.json'), 'utf8'));
+const mcpTiers = mcpSupport.records;
+const catalog = JSON.parse(fs.readFileSync(path.join(repo, 'tests/fixtures/v2/nea-catalog-slice9.json'), 'utf8'));
+const nameByDes = new Map(Object.values(catalog.asteroids).map((b) => [b.designation, b.name]));
+const C3MAX = today.json.metadata.feasibleC3MaxKm2S2;
+
+const R = { inputs: {
+  todaySha256: sha(today.bytes), f14Sha256: sha(f14.bytes), r5Sha256: sha(r5.bytes),
+  tierArtifactSha256: sha(tierBytes), mcpSupportSourceSha256: mcpSupport.source.sha256,
+} };
+
+// --- B4-F14 effect: f14 vs today
+const ORIG = ['bodyId', 'spkId', 'designation', 'status', 'minC3', 'minC3Date', 'minC3TofDays', 'isCoOrbital'];
+function metaDiff(a, b, prefix = '') {
+  const out = [];
+  const keys = new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})]);
+  for (const k of keys) {
+    const va = a?.[k], vb = b?.[k];
+    if (va && vb && typeof va === 'object' && typeof vb === 'object') out.push(...metaDiff(va, vb, `${prefix}${k}.`));
+    else if (JSON.stringify(va) !== JSON.stringify(vb)) out.push({ key: `${prefix}${k}`, from: va ?? null, to: vb ?? null });
+  }
+  return out;
+}
+const bodiesSection = (bytes) => { const s = bytes.toString('utf8'); return s.slice(s.indexOf(',"bodies":')); };
+R.b4f14 = {
+  metadataDiff: metaDiff(today.json.metadata, f14.json.metadata),
+  bodiesSectionByteIdentical: bodiesSection(today.bytes) === bodiesSection(f14.bytes),
+  bodyCount: f14.json.bodies.length,
+};
+// --- R-5 effect: r5 vs f14
+let origFieldMismatch = 0;
+const origMismatchExamples = [];
+for (let i = 0; i < r5.json.bodies.length; i += 1) {
+  const a = f14.json.bodies[i], b = r5.json.bodies[i];
+  for (const k of ORIG) if (a[k] !== b[k]) { origFieldMismatch += 1; if (origMismatchExamples.length < 5) origMismatchExamples.push({ des: a.designation, k, a: a[k], b: b[k] }); }
+}
+R.r5 = {
+  metadataDiff: metaDiff(f14.json.metadata, r5.json.metadata),
+  originalFieldMismatches: origFieldMismatch, origMismatchExamples,
+  addedBodyFields: Object.keys(r5.json.bodies[0]).filter((k) => !ORIG.includes(k)),
+};
+// today vs r5 overall fields
+let todayVsR5 = 0;
+for (let i = 0; i < r5.json.bodies.length; i += 1) for (const k of ORIG) if (today.json.bodies[i][k] !== r5.json.bodies[i][k]) todayVsR5 += 1;
+R.r5.originalFieldMismatchesVsToday = todayVsR5;
+
+// --- Per-body classification
+const catOf = (t) => (t.tier === 'L0' ? 'L0' : t.tier === 'L1' ? 'L1' : `L2:${t.subReason}`);
+const sameCell = (b) => b.supportedMinC3Date === b.minC3Date && b.supportedMinC3TofDays === b.minC3TofDays;
+const rows = [];
+let ruleChecks = { supportedCellPassesReal: 0, supportedCellFailsReal: 0, overallVerdictAgree: 0, overallVerdictDisagree: 0 };
+const ruleDisagreements = [];
+for (let i = 0; i < r5.json.bodies.length; i += 1) {
+  const b = r5.json.bodies[i];
+  const old = today.json.bodies[i];
+  if (old.bodyId !== b.bodyId) throw new Error('order mismatch');
+  const t = tiers[b.designation];
+  const cat = catOf(t);
+  const l0 = t.tier === 'L0';
+  const chipToday = old.status === 'low_departure_c3' && !l0;
+  const hasSupported = b.supportedMinC3 !== null;
+  const chipR5 = !l0 && hasSupported && b.supportedMinC3 <= C3MAX;
+  const interim = bestWindowEligibility(mcpTiers[b.designation], old); // null = not evaluated
+  const interimUncertified = interim !== null && interim.eligible === false;
+  const regenEval = bestWindowEligibility(mcpTiers[b.designation], b); // same function on the regenerated overall window
+  const regenUncertifiedByCell = !l0 && b.minC3Date !== null && !(hasSupported && sameCell(b));
+  const regenUncertifiedByCheck = regenEval !== null && regenEval.eligible === false;
+  // The generator's rule vs the production check, on the two stored cells.
+  if (hasSupported) {
+    const cell = { status: 'ok', depJD: utcMidnightToJdTdb(b.supportedMinC3Date), tofDays: b.supportedMinC3TofDays };
+    if (isFailing(orbitSupportPart(t, cell))) { ruleChecks.supportedCellFailsReal += 1; ruleDisagreements.push({ des: b.designation, what: 'supported cell fails' }); }
+    else ruleChecks.supportedCellPassesReal += 1;
+  }
+  if (!l0 && b.minC3Date !== null) {
+    if (regenUncertifiedByCell === regenUncertifiedByCheck) ruleChecks.overallVerdictAgree += 1;
+    else { ruleChecks.overallVerdictDisagree += 1; ruleDisagreements.push({ des: b.designation, what: 'overall verdict', regenUncertifiedByCell, regenUncertifiedByCheck }); }
+  }
+  rows.push({ b, old, t, cat, l0, chipToday, chipR5, hasSupported, interim, interimUncertified,
+    regenUncertified: regenUncertifiedByCell, delta: hasSupported && b.minC3 !== null ? b.supportedMinC3 - b.minC3 : null });
+}
+R.ruleChecks = ruleChecks;
+R.ruleDisagreements = ruleDisagreements.slice(0, 20);
+
+const count = (f) => rows.filter(f).length;
+const byCat = (f) => { const m = {}; for (const r of rows) if (f(r)) m[r.cat] = (m[r.cat] ?? 0) + 1; return m; };
+R.counts = {
+  bodies: rows.length,
+  tiers: byCat(() => true),
+  chipToday: count((r) => r.chipToday),
+  chipR5: count((r) => r.chipR5),
+  chipLostR5: count((r) => r.chipToday && !r.chipR5),
+  chipLostR5ByCat: byCat((r) => r.chipToday && !r.chipR5),
+  chipLostR5NoSupported: count((r) => r.chipToday && !r.chipR5 && !r.hasSupported),
+  chipLostR5SupportedAbove: count((r) => r.chipToday && !r.chipR5 && r.hasSupported),
+  chipGainedR5: count((r) => !r.chipToday && r.chipR5),
+  noSupportedWindow: count((r) => !r.hasSupported),
+  noSupportedWindowByCat: byCat((r) => !r.hasSupported),
+  noSupportedWindowNonL0WithOverall: count((r) => !r.l0 && !r.hasSupported && r.b.minC3 !== null),
+  l1NoSupported: count((r) => r.cat === 'L1' && !r.hasSupported),
+  interimEvaluated: count((r) => r.interim !== null),
+  interimUncertified: count((r) => r.interimUncertified),
+  interimUncertifiedByCat: byCat((r) => r.interimUncertified),
+  regenUncertified: count((r) => r.regenUncertified),
+  regenUncertifiedByCat: byCat((r) => r.regenUncertified),
+  interimVsRegenAgree: count((r) => r.interim !== null && r.interimUncertified === r.regenUncertified),
+  interimOnly: count((r) => r.interimUncertified && !r.regenUncertified),
+  regenOnly: count((r) => !r.interimUncertified && r.regenUncertified),
+  chipLostInterim: count((r) => r.chipToday && r.interimUncertified),
+  chipLostInterimRestoredByR5: count((r) => r.chipToday && r.interimUncertified && r.chipR5),
+  uncertifiedWithSupportedWindow: count((r) => r.regenUncertified && r.hasSupported),
+  uncertifiedWithSupportedLow: count((r) => r.regenUncertified && r.hasSupported && r.b.supportedMinC3 <= C3MAX),
+  supportedEqualsOverallCell: count((r) => r.hasSupported && sameCell(r.b)),
+  supportedDiffersFromOverall: count((r) => r.hasSupported && !sameCell(r.b)),
+  tiesDifferentCellSameC3: count((r) => r.hasSupported && !sameCell(r.b) && r.delta === 0),
+};
+
+// --- Distribution of supported - overall (bodies with both)
+const pct = (arr, p) => { if (!arr.length) return null; const i = (arr.length - 1) * p; const lo = Math.floor(i), hi = Math.ceil(i); return arr[lo] + (arr[hi] - arr[lo]) * (i - lo); };
+function dist(sel) {
+  const d = rows.filter(sel).map((r) => r.delta).sort((a, b) => a - b);
+  const pos = d.filter((x) => x > 0);
+  const bins = [[0, 0, '= 0'], [0, 0.1, '(0, 0.1]'], [0.1, 1, '(0.1, 1]'], [1, 5, '(1, 5]'], [5, 10, '(5, 10]'], [10, 25, '(10, 25]'], [25, 100, '(25, 100]'], [100, Infinity, '> 100']];
+  const hist = bins.map(([lo, hi, label]) => ({ label, n: label === '= 0' ? d.filter((x) => x === 0).length : d.filter((x) => x > lo && x <= hi).length }));
+  const q = (arr) => ({ n: arr.length, min: arr[0] ?? null, p25: pct(arr, 0.25), p50: pct(arr, 0.5), p75: pct(arr, 0.75), p90: pct(arr, 0.9), p95: pct(arr, 0.95), p99: pct(arr, 0.99), max: arr[arr.length - 1] ?? null, mean: arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : null });
+  return { all: q(d), positive: q(pos), hist, negative: d.filter((x) => x < 0).length };
+}
+R.delta = { allWithBoth: dist((r) => r.delta !== null), L1: dist((r) => r.delta !== null && r.cat === 'L1'), uncertified: dist((r) => r.delta !== null && r.regenUncertified) };
+
+// --- Named examples
+const NAMED = ['99942', '101955', '162173', '25143', '433', '3200', '65803', '4179', '1862', '1566', '4660', '1620', '3122', '469219', '2024 YR4', '4769', '3552', '69230', '103P', '341843'];
+R.examples = NAMED.map((des) => {
+  const r = rows.find((x) => x.b.designation === des);
+  if (!r) return { des, missing: true };
+  const b = r.b;
+  return {
+    des, name: nameByDes.get(des) ?? des, tier: r.cat,
+    boundary: r.t.encounter ? `${r.t.encounter.cd} (${r.t.encounter.body})` : '',
+    overall: { c3: b.minC3, dep: b.minC3Date, tof: b.minC3TofDays },
+    supported: b.supportedMinC3 === null ? null : { c3: b.supportedMinC3, dep: b.supportedMinC3Date, tof: b.supportedMinC3TofDays },
+    delta: r.delta, chipToday: r.chipToday, chipR5: r.chipR5, interimUncertified: r.interimUncertified, regenUncertified: r.regenUncertified,
+  };
+});
+
+// --- Sizes
+const size = (bytes) => ({ raw: bytes.length, gzip6: zlib.gzipSync(bytes).length, gzip9: zlib.gzipSync(bytes, { level: 9 }).length, brotli11: zlib.brotliCompressSync(bytes).length });
+// Alternative encoding estimate: the supported fields omitted when the supported cell is the overall cell.
+const alt = JSON.parse(r5.bytes.toString('utf8'));
+for (const b of alt.bodies) if (b.supportedMinC3 !== null && sameCell(b)) { delete b.supportedMinC3; delete b.supportedMinC3Date; delete b.supportedMinC3TofDays; }
+const altBytes = Buffer.from(`${JSON.stringify({ metadata: alt.metadata }).slice(0, -1)},"bodies":[\n${alt.bodies.map((b) => JSON.stringify(b)).join(',\n')}\n]}\n`);
+R.sizes = { today: size(today.bytes), f14: size(f14.bytes), r5: size(r5.bytes), r5OmitWhenSame_estimate: size(altBytes) };
+
+// --- Wall times
+const rd = (f) => { try { return fs.readFileSync(path.join(ws4, f), 'utf8').trim(); } catch { return null; } };
+R.runs = Object.fromEntries(['f14', 'r5'].map((n) => [n, { start: rd(`run-${n}.start`), end: rd(`run-${n}.end`), time: rd(`run-${n}.time`), exit: rd(`run-${n}.exit`),
+  wallTimeSecondsInCache: (n === 'f14' ? f14 : r5).json.metadata.wallTimeSeconds, totalSolves: (n === 'f14' ? f14 : r5).json.metadata.totalSolves }]));
+
+fs.writeFileSync(path.join(outDir, 'analysis.json'), `${JSON.stringify(R, null, 2)}\n`);
+// Per-body comparison table for the store (not committed).
+const lines = ['designation\ttier\tstatus\tminC3\tminC3Date\tminC3TofDays\tsupportedMinC3\tsupportedMinC3Date\tsupportedMinC3TofDays\tdelta\tchipToday\tchipR5\tinterimUncertified\tregenUncertified'];
+for (const r of rows) lines.push([r.b.designation, r.cat, r.b.status, r.b.minC3, r.b.minC3Date, r.b.minC3TofDays, r.b.supportedMinC3, r.b.supportedMinC3Date, r.b.supportedMinC3TofDays, r.delta, r.chipToday, r.chipR5, r.interimUncertified, r.regenUncertified].join('\t'));
+fs.writeFileSync(path.join(outDir, 'per-body.tsv'), `${lines.join('\n')}\n`);
+console.log(JSON.stringify({ counts: R.counts, ruleChecks: R.ruleChecks, b4f14: R.b4f14, r5: R.r5, sizes: R.sizes }, null, 1));

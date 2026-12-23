@@ -1,0 +1,11 @@
+#!/bin/bash
+# usage: run.sh <name>  (runs in $S/ws4/clone-<name>)
+set -u
+W=/root/s21-longrun-1219-store/ws4
+cd "$W/clone-$1" || exit 2
+date -u +%FT%TZ > "$W/run-$1.start"
+date +%s.%N > "$W/run-$1.start.epoch"
+TIMEFORMAT='real %R s, user %U s, sys %S s'
+{ time node tools/build/precompute-lambert-screen.mjs > "$W/run-$1.log" 2> "$W/run-$1.err"; echo $? > "$W/run-$1.exit"; } 2> "$W/run-$1.time"
+date +%s.%N > "$W/run-$1.end.epoch"
+date -u +%FT%TZ > "$W/run-$1.end"

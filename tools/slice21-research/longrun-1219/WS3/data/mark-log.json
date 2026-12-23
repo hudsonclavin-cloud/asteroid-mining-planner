@@ -1,0 +1,327 @@
+{
+ "url": "http://localhost:5176/asteroid-mining-planner/v2/solar-system/",
+ "chrome": "158.0.8127.88",
+ "shots": [
+  {
+   "file": "mark-default-focus-min00-line.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 0,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-default-focus-min00-noline.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 0,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-default-focus-min06-line.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 6,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-default-focus-min06-noline.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 6,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-default-focus-min10-line.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 10,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-default-focus-min10-noline.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 10,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-default-focus-min14-line.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 14,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-default-focus-min14-noline.png",
+   "zoom": "default-focus",
+   "cameraM": 5161.224473527632,
+   "trueDiameterCssPx": 71.56812557128703,
+   "minMarkCssPx": 14,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min00-line.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 0,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min00-noline.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 0,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min06-line.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 6,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min06-noline.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 6,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min10-line.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 10,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min10-noline.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 10,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min14-line.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 14,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.001AU-min14-noline.png",
+   "zoom": "0.001AU",
+   "cameraM": 149597870.7000001,
+   "trueDiameterCssPx": 0.002469950098654287,
+   "minMarkCssPx": 14,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min00-line.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 0,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min00-noline.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 0,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min06-line.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 6,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min06-noline.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 6,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min10-line.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 10,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min10-noline.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 10,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min14-line.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 14,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.01AU-min14-noline.png",
+   "zoom": "0.01AU",
+   "cameraM": 1495978707,
+   "trueDiameterCssPx": 0.0002469950098655235,
+   "minMarkCssPx": 14,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min00-line.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 0,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min00-noline.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 0,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min06-line.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 6,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min06-noline.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 6,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min10-line.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 10,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min10-noline.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 10,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min14-line.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 14,
+   "orbit": "line",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  },
+  {
+   "file": "mark-0.1AU-min14-noline.png",
+   "zoom": "0.1AU",
+   "cameraM": 14959787070.000002,
+   "trueDiameterCssPx": 0.000024699500986552446,
+   "minMarkCssPx": 14,
+   "orbit": "noline",
+   "focus": "asteroid-101955",
+   "positionsLagS": 0
+  }
+ ],
+ "errors": []
+}

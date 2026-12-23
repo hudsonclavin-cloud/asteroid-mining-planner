@@ -1,0 +1,88 @@
+population	statistic	value
+allWithBoth	all.n	40647
+allWithBoth	all.min	0
+allWithBoth	all.p25	0
+allWithBoth	all.p50	0
+allWithBoth	all.p75	0
+allWithBoth	all.p90	1.0119222740499292
+allWithBoth	all.p95	4.1702057478618295
+allWithBoth	all.p99	24.45896601320362
+allWithBoth	all.max	1878.3500364895397
+allWithBoth	all.mean	2.2871483311127414
+allWithBoth	positive.n	6847
+allWithBoth	positive.min	0.00009337091551824689
+allWithBoth	positive.p25	0.46514984879943033
+allWithBoth	positive.p50	1.5471495300056173
+allWithBoth	positive.p75	5.482976082054428
+allWithBoth	positive.p90	14.195118917446177
+allWithBoth	positive.p95	29.269700874200954
+allWithBoth	positive.p99	249.60457777659258
+allWithBoth	positive.max	1878.3500364895397
+allWithBoth	positive.mean	13.577584082771958
+allWithBoth	hist = 0	33800
+allWithBoth	hist (0, 0.1]	550
+allWithBoth	hist (0.1, 1]	2206
+allWithBoth	hist (1, 5]	2281
+allWithBoth	hist (5, 10]	793
+allWithBoth	hist (10, 25]	621
+allWithBoth	hist (25, 100]	239
+allWithBoth	hist > 100	157
+allWithBoth	negative (must be 0)	0
+L1	all.n	9597
+L1	all.min	0
+L1	all.p25	0
+L1	all.p50	0.6085643199089672
+L1	all.p75	3.1349196946920235
+L1	all.p90	10.549521724896122
+L1	all.p95	20.765845114103396
+L1	all.p99	203.62648432389108
+L1	all.max	1878.3500364895397
+L1	all.mean	9.686956154500322
+L1	positive.n	6847
+L1	positive.min	0.00009337091551824689
+L1	positive.p25	0.46514984879943033
+L1	positive.p50	1.5471495300056173
+L1	positive.p75	5.482976082054428
+L1	positive.p90	14.195118917446177
+L1	positive.p95	29.269700874200954
+L1	positive.p99	249.60457777659258
+L1	positive.max	1878.3500364895397
+L1	positive.mean	13.577584082771958
+L1	hist = 0	2750
+L1	hist (0, 0.1]	550
+L1	hist (0.1, 1]	2206
+L1	hist (1, 5]	2281
+L1	hist (5, 10]	793
+L1	hist (10, 25]	621
+L1	hist (25, 100]	239
+L1	hist > 100	157
+L1	negative (must be 0)	0
+uncertified	all.n	6847
+uncertified	all.min	0.00009337091551824689
+uncertified	all.p25	0.46514984879943033
+uncertified	all.p50	1.5471495300056173
+uncertified	all.p75	5.482976082054428
+uncertified	all.p90	14.195118917446177
+uncertified	all.p95	29.269700874200954
+uncertified	all.p99	249.60457777659258
+uncertified	all.max	1878.3500364895397
+uncertified	all.mean	13.577584082771958
+uncertified	positive.n	6847
+uncertified	positive.min	0.00009337091551824689
+uncertified	positive.p25	0.46514984879943033
+uncertified	positive.p50	1.5471495300056173
+uncertified	positive.p75	5.482976082054428
+uncertified	positive.p90	14.195118917446177
+uncertified	positive.p95	29.269700874200954
+uncertified	positive.p99	249.60457777659258
+uncertified	positive.max	1878.3500364895397
+uncertified	positive.mean	13.577584082771958
+uncertified	hist = 0	0
+uncertified	hist (0, 0.1]	550
+uncertified	hist (0.1, 1]	2206
+uncertified	hist (1, 5]	2281
+uncertified	hist (5, 10]	793
+uncertified	hist (10, 25]	621
+uncertified	hist (25, 100]	239
+uncertified	hist > 100	157
+uncertified	negative (must be 0)	0

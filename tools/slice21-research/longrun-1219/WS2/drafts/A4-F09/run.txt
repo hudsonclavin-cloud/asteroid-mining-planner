@@ -1,0 +1,143 @@
+## A4-F09  (throwaway clone at e574724, node v24.24.0, 2026-12-19T06:55:32Z)
+
+### 1. baseline e574724: tests/ws2-a4-f09.test.mjs (expect FAIL)
+    '    for (const cell of cells) {\n' +
+    '      const c = selectedC3(cell);\n' +
+    '      if (c !== null && (c < ext.minimum.c3 || c > ext.maximum.c3)) extOk = false;\n' +
+    '    }\n' +
+    '  }\n' +
+    '  R.checks.compositeAndExtremes = {\n' +
+    "    method: 'random 10,000-cell synthetic: composite must equal per-cell min across families; extremes must bound all cells',\n" +
+    '    compositeViolations: violations,\n' +
+    '    extremesBoundAllCells: extOk,\n' +
+    "    wouldCatch: 'selection inversion, tie mishandling, extremes missing a cell',\n" +
+    '  };\n' +
+    '}\n' +
+    '\n' +
+    '// ---------- units / time scales / constants ----------\n' +
+    '{\n' +
+    "  const t1 = utcStringToTdbSeconds('2026-01-01');\n" +
+    '  const jd1 = 2451545.0 + t1 / SPD;\n' +
+    "  const gridDeriv = 2451545.0 + (Date.parse('2026-01-01T00:00:00Z') / 1000 - 946728000 + 69.184) / SPD;\n" +
+    '  R.checks.timeScales = {\n' +
+    "    method: 'cross-implementation identity + arithmetic audit',\n" +
+    "    'utcStringToTdbSeconds(2026-01-01) as JD': jd1,\n" +
+    "    'app/porkchop utcMidnightToJdTdb equivalent': gridDeriv,\n" +
+    '    identical: jd1 === gridDeriv,\n' +
+    '    tdbMinusUtc: TDB_MINUS_UTC_SECONDS,\n' +
+    "    arithmetic: '37 (TAI-UTC) + 32.184 (TT-TAI) = 69.184 ✓; leap-second dependent, documented in-file',\n" +
+    '    jdRoundTrip: jdTdbToSecondsSinceJ2000(2461041.5) === (2461041.5 - 2451545.0) * SPD,\n' +
+    '  };\n' +
+    '  const obliqDeg = (J2000_ECLIPTIC_OBLIQUITY_RAD * 180) / Math.PI;\n' +
+    '  R.checks.constants = {\n' +
+    '    obliquityDeg: obliqDeg,\n' +
+    "    obliquityExpected: '23.4392911... deg (IAU 1976/J2000, 84381.448 arcsec)',\n" +
+    '    obliquityMatches: Math.abs(obliqDeg - 23.439291111111111) < 1e-12,\n' +
+    '    gmSun: {\n' +
+    '      repo_m3s2: 1.32712440018e20,\n' +
+    `      note: 'DE430-era value. DE441 (the ephemeris behind the Horizons truth) uses 1.32712440041e20 - relative difference 1.7e-10; effect ~ 15 km along-track over the 19-year window (derived); negligible vs the 1e5 km planet floor. Comment in keplerian.ts says "IAU 2015 nominal", which is 1.3271244e20 exactly - the cited provenance does not match the digits carried. Value is fine; label is imprecise.',\n` +
+    '    },\n' +
+    '    radiusFormula: {\n' +
+    "      formula: 'radiusM = (1329/sqrt(albedo)) * 10^(-H/5) * 500',\n" +
+    "      standardForm: 'D_km = (1329/sqrt(p_V)) * 10^(-H/5); x500 = radius in m ✓ formula correct',\n" +
+    '      spotCheck_H18_p014: ((1329 / Math.sqrt(0.14)) * 10 ** (-18 / 5)) * 500,\n' +
+    '    },\n' +
+    '  };\n' +
+    '}\n' +
+    '\n' +
+    'fs.writeFileSync(OUT, JSON.stringify(R, null, 1));\n' +
+    'console.log(JSON.stringify(R, null, 1));\n'
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a4-f09.test.mjs:18:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `#!/usr/bin/env node\n/**\n * MATH AUDIT script 3 — interpolator convergence, derived product quantities, units and\n * time-scale conversions, constants. Repo READ-ONLY.\n */\nimport fs from 'node:fs';\nimport path from 'node:path';\nimport { pathToFileURL } from 'node:url';\n\nconst REPO = 'C:/Users/hudso/asteroid-mining-planner';\nconst BUILD = 'C:/Users/hudso/Documents/aster-slice18/build-v2x';\nconst OUT = 'C:/Users/hudso/Documents/aster-slice18/audit/audit-3-results.json';\n\nconst imp = async (rel) => import(pathToFileURL(path.join(BUILD, rel)).href);\nconst { interpolateBodyStateSeries } = await imp('core/interpolators/hermite.js');\nconst { ingestSlice2Fixture } = await imp('boundary/horizons.js');\nconst { utcStringToTdbSeconds, TDB_MINUS_UTC_SECONDS } = await import(pathToFileURL('C:/Users/hudso/Documents/aster-slice18/build-v2p/core/units/utc-to-tdb.js').href);\nconst { jdTdbToSecondsSinceJ2000, J2000_ECLIPTIC_OBLIQUITY_RAD } = await imp('core/units.js');\nconst { dlaDegFromVInf } = await imp('core/lambert/dla.js');\nconst { colorForPorkchopCell, c3ToViridisRgb, C3_COLOR_MIN, C3_COLOR_MAX } = await import(pathToFileURL('C:/Users/hudso/Documents/aster-slice18/audit/build-extra/porkchop/colormap.js').href);\nconst { compositeGrids, selectedC3, gridExtremes } = await imp('porkchop/composite-grid.js');\n\nconst R = { checks: {} };\nconst SPD = 86400;\n\n// ---------- 2.6 INTERPOLATOR: convergence order via decimation ----------\n{\n  const earth = ingestSlice2Fixture(JSON.parse(fs.readFileSync(\n    path.join(REPO, 'src/v2/data/horizons-inner-solar-system-2026-2040.json'), 'utf8'))).earth.map((s) => s.state);\n  const rows = {};\n  for (const step of [2, 4, 8]) {\n    const dec = earth.filter((_, i) => i % step === 0);\n    let worst = 0, sum = 0, count = 0;\n    for (let i = 1; i < earth.length - 1 && count < 4000; i += 1) {\n      if (i % step === 0) continue;\n      const t = earth[i].tdbSeconds;\n      if (t <= dec[0].tdbSeconds || t >= dec[dec.length - 1].tdbSeconds) continue;\n      const est = interpolateBodyStateSeries('earth', dec, t);\n      const err = Math.hypot(\n        est.positionM.x - earth[i].positionM.x,\n        est.positionM.y - earth[i].positionM.y,\n        est.positionM.z - earth[i].positionM.z,\n      ) / 1000;\n      worst = Math.max(worst, err); sum += err; count += 1;\n    }\n    rows['step_' + step + 'd'] = { worstKm: worst, meanKm: sum / count, samples: count };\n  }\n  const order = Math.log2(rows.step_8d.worstKm / rows.step_4d.worstKm);\n  R.checks.hermiteConvergence = {\n    method: 'decimate the 1-day Earth series to 2/4/8-day, interpolate at removed samples, error vs true sample',\n    rows,\n    apparentOrder_8v4: order,\n    expectedOrder: 4,\n    productionCadenceNote: 'production Earth cadence is 1 day; implied production error ~ (1/2)^4 of step_2d worst',\n    impliedProduction1dWorstKm: rows.step_2d.worstKm / 16,\n    wouldCatch: 'wrong Hermite basis, dt scaling error, off-by-one bracketing (order would collapse to ~2 or worse)',\n  };\n}\n\n// ---------- 2.8 DLA numeric ----------\n{\n  const cases = [\n    { v: [0, 0, 5], expect: 90 },\n    { v: [3, 4, 0], expect: 0 },\n    { v: [0, 3, -3], expect: -45 },\n    { v: [1e-4, 0, 0], expect: null, note: 'below epsilon -> null' },\n    { v: [NaN, 1, 1], expect: null, note: 'NaN -> null' },\n  ];\n  R.checks.dla = {\n    method: 'closed-form angles vs dlaDegFromVInf',\n    rows: cases.map((c) => ({\n      v: c.v, expect: c.expect,\n      got: dlaDegFromVInf(c.v[0], c.v[1], c.v[2]),\n      note: c.note ?? '',\n    })),\n    wouldCatch: 'formula error, missing null guards, degree/radian mixup',\n  };\n}\n\n// ---------- 2.8 colormap anchors + monotonicity + null path ----------\n{\n  const t = (c3) => c3ToViridisRgb(c3);\n  const rgbEq = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];\n  let monotonicViolations = 0;\n  let prev = null;\n  for (let k = 0; k <= 300; k += 1) {\n    const c3 = Math.exp(Math.log(1) + (k / 300) * (Math.log(1000) - Math.log(1)));\n    const rgb = t(c3);\n    const lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];\n    if (prev !== null && lum < prev - 1e-9) monotonicViolations += 1;\n    prev = lum;\n  }\n  R.checks.colormap = {\n    method: 'log anchors, luminance monotonicity over 301 log-spaced C3 values, clamp + null behavior',\n    minAnchorEqualsBelowMin: rgbEq(t(C3_COLOR_MIN), t(0.5)),\n    maxAnchorEqualsAboveMax: rgbEq(t(C3_COLOR_MAX), t(5000)),\n    luminanceMonotonicViolations: monotonicViolations,\n    okCellNullC3PaintsAs: 'C3_COLOR_MAX (bright) via ?? fallback - latent: an ok-cell with null C3 would render as deeply-infeasible, not distinct. Measured 0 such cells in the colormap investigation.',\n    statusHandling: (() => {\n      const ns = colorForPorkchopCell('no_solution', null);\n      const ok = colorForPorkchopCell('ok', 10);\n      return { noSolutionDistinctFromOk: !rgbEq(ns, ok) };\n    })(),\n    wouldCatch: 'log-scale anchor drift, non-monotone mapping, status colors colliding',\n  };\n}\n\n// ---------- 2.8 composite invariant on a random synthetic grid ----------\n{\n  let violations = 0;\n  const N = 10000;\n  const mk = (M, i) => {\n    const solvable = Math.random() > 0.3;\n    return {\n      depJD: 2461041.5 + (i % 100), tofDays: 182.5 + Math.floor(i / 100),\n      status: solvable ? 'ok' : 'no_solution', M,\n      selectedBranch: solvable ? 0 : null,\n      branches: solvable ? [{ c3: 1 + Math.random() * 100 }] : [],\n    };\n  };\n  const g0 = Array.from({ length: N }, (_, i) => mk(0, i));\n  const g1 = Array.from({ length: N }, (_, i) => mk(1, i));\n  const { cells } = compositeGrids(g0, g1);\n  for (let i = 0; i < N; i += 1) {\n    const c = selectedC3(cells[i]);\n    const a = selectedC3(g0[i]);\n    const b = selectedC3(g1[i]);\n    const want = a === null && b === null ? null : Math.min(a ?? Infinity, b ?? Infinity);\n    if ((c === null) !== (want === null) || (c !== null && c !== want)) violations += 1;\n  }\n  const ext = gridExtremes(cells);\n  let extOk = true;\n  if (ext.kind === 'extremes') {\n    for (const cell of cells) {\n      const c = selectedC3(cell);\n      if (c !== null && (c < ext.minimum.c3 || c > ext.maximum.c3)) extOk = false;\n    }\n  }\n  R.checks.compositeAndExtremes = {\n    method: 'random 10,000-cell synthetic: composite must equal per-cell min across families; extremes must bound all cells',\n    compositeViolations: violations,\n    extremesBoundAllCells: extOk,\n    wouldCatch: 'selection inversion, tie mishandling, extremes missing a cell',\n  };\n}\n\n// ---------- units / time scales / constants ----------\n{\n  const t1 = utcStringToTdbSeconds('2026-01-01');\n  const jd1 = 2451545.0 + t1 / SPD;\n  const gridDeriv = 2451545.0 + (Date.parse('2026-01-01T00:00:00Z') / 1000 - 946728000 + 69.184) / SPD;\n  R.checks.timeScales = {\n    method: 'cross-implementation identity + arithmetic audit',\n    'utcStringToTdbSeconds(2026-01-01) as JD': jd1,\n    'app/porkchop utcMidnightToJdTdb equivalent': gridDeriv,\n    identical: jd1 === gridDeriv,\n    tdbMinusUtc: TDB_MINUS_UTC_SECONDS,\n    arithmetic: '37 (TAI-UTC) + 32.184 (TT-TAI) = 69.184 ✓; leap-second dependent, documented in-file',\n    jdRoundTrip: jdTdbToSecondsSinceJ2000(2461041.5) === (2461041.5 - 2451545.0) * SPD,\n  };\n  const obliqDeg = (J2000_ECLIPTIC_OBLIQUITY_RAD * 180) / Math.PI;\n  R.checks.constants = {\n    obliquityDeg: obliqDeg,\n    obliquityExpected: '23.4392911... deg (IAU 1976/J2000, 84381.448 arcsec)',\n    obliquityMatches: Math.abs(obliqDeg - 23.439291111111111) < 1e-12,\n    gmSun: {\n      repo_m3s2: 1.32712440018e20,\n      note: 'DE430-era value. DE441 (the ephemeris behind the Horizons truth) uses 1.32712440041e20 - relative difference 1.7e-10; effect ~ 15 km along-track over the 19-year window (derived); negligible vs the 1e5 km planet floor. Comment in keplerian.ts says "IAU 2015 nominal", which is 1.3271244e20 exactly - the cited provenance does not match the digits carried. Value is fine; label is imprecise.',\n    },\n    radiusFormula: {\n      formula: 'radiusM = (1329/sqrt(albedo)) * 10^(-H/5) * 500',\n      standardForm: 'D_km = (1329/sqrt(p_V)) * 10^(-H/5); x500 = radius in m ✓ formula correct',\n      spotCheck_H18_p014: ((1329 / Math.sqrt(0.14)) * 10 ** (-18 / 5)) * 500,\n    },\n  };\n}\n\nfs.writeFileSync(OUT, JSON.stringify(R, null, 1));\nconsole.log(JSON.stringify(R, null, 1));\n`,
+    expected: /DE430-era value/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+exit=1
+
+### 2. with prototype fix: tests/ws2-a4-f09.test.mjs  (expect PASS)
+✔ A4-F09: the carried constant is the DE405 value to the printed digits, not DE430 (0.687509ms)
+✔ A4-F09: tools/slice18-research/audit-3-results.json does not label the constant DE430-era (0.181301ms)
+✔ A4-F09: tools/slice18-research/audit-3-derived.mjs does not label the constant DE430-era (0.75228ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.391613
+exit=0
+
+### 3. fix + planted mutant-relabel-json: tests/ws2-a4-f09.test.mjs  (expect FAIL = mutant killed)
+    '    }\n' +
+    '   ],\n' +
+    '   "wouldCatch": "formula error, missing null guards, degree/radian mixup"\n' +
+    '  },\n' +
+    '  "colormap": {\n' +
+    '   "method": "log anchors, luminance monotonicity over 301 log-spaced C3 values, clamp + null behavior",\n' +
+    '   "minAnchorEqualsBelowMin": true,\n' +
+    '   "maxAnchorEqualsAboveMax": true,\n' +
+    '   "luminanceMonotonicViolations": 8,\n' +
+    '   "okCellNullC3PaintsAs": "C3_COLOR_MAX (bright) via ?? fallback - latent: an ok-cell with null C3 would render as deeply-infeasible, not distinct. Measured 0 such cells in the colormap investigation.",\n' +
+    '   "statusHandling": {\n' +
+    '    "noSolutionDistinctFromOk": true\n' +
+    '   },\n' +
+    '   "wouldCatch": "log-scale anchor drift, non-monotone mapping, status colors colliding"\n' +
+    '  },\n' +
+    '  "compositeAndExtremes": {\n' +
+    '   "method": "random 10,000-cell synthetic: composite must equal per-cell min across families; extremes must bound all cells",\n' +
+    '   "compositeViolations": 0,\n' +
+    '   "extremesBoundAllCells": true,\n' +
+    '   "wouldCatch": "selection inversion, tie mishandling, extremes missing a cell"\n' +
+    '  },\n' +
+    '  "timeScales": {\n' +
+    '   "method": "cross-implementation identity + arithmetic audit",\n' +
+    '   "utcStringToTdbSeconds(2026-01-01) as JD": 2461041.500800741,\n' +
+    '   "app/porkchop utcMidnightToJdTdb equivalent": 2461041.500800741,\n' +
+    '   "identical": true,\n' +
+    '   "tdbMinusUtc": 69.184,\n' +
+    '   "arithmetic": "37 (TAI-UTC) + 32.184 (TT-TAI) = 69.184 ✓; leap-second dependent, documented in-file",\n' +
+    '   "jdRoundTrip": true\n' +
+    '  },\n' +
+    '  "constants": {\n' +
+    '   "obliquityDeg": 23.439291111111114,\n' +
+    '   "obliquityExpected": "23.4392911... deg (IAU 1976/J2000, 84381.448 arcsec)",\n' +
+    '   "obliquityMatches": true,\n' +
+    '   "gmSun": {\n' +
+    '    "repo_m3s2": 132712440018000000000,\n' +
+    '    "note": "DE430-era value. DE441 (the ephemeris behind the Horizons truth) uses 1.32712440041e20 - relative difference 1.7e-10; effect ~ 15 km along-track over the 19-year window (derived); negligible vs the 1e5 km planet floor. Comment in keplerian.ts says \\"IAU 2015 nominal\\", which is 1.3271244e20 exactly - the cited provenance does not match the digits carried. Value is fine; label is imprecise."\n' +
+    '   },\n' +
+    '   "radiusFormula": {\n' +
+    '    "formula": "radiusM = (1329/sqrt(albedo)) * 10^(-H/5) * 500",\n' +
+    '    "standardForm": "D_km = (1329/sqrt(p_V)) * 10^(-H/5); x500 = radius in m ✓ formula correct",\n' +
+    '    "spotCheck_H18_p014": 446.0987100631509\n' +
+    '   }\n' +
+    '  }\n' +
+    ' }\n' +
+    '}'
+      at TestContext.<anonymous> (file:///root/s21-longrun-1219-store/ws2/clone/tests/ws2-a4-f09.test.mjs:18:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{\n "checks": {\n  "hermiteConvergence": {\n   "method": "decimate the 1-day Earth series to 2/4/8-day, interpolate at removed samples, error vs true sample",\n   "rows": {\n    "step_2d": {\n     "worstKm": 1.5884030181254818,\n     "meanKm": 0.7399905487250279,\n     "samples": 2739\n    },\n    "step_4d": {\n     "worstKm": 24.745274127892152,\n     "meanKm": 8.30706549249247,\n     "samples": 4000\n    },\n    "step_8d": {\n     "worstKm": 362.0935643111864,\n     "meanKm": 110.45815987966081,\n     "samples": 4000\n    }\n   },\n   "apparentOrder_8v4": 3.8711376056596576,\n   "expectedOrder": 4,\n   "productionCadenceNote": "production Earth cadence is 1 day; implied production error ~ (1/2)^4 of step_2d worst",\n   "impliedProduction1dWorstKm": 0.09927518863284261,\n   "wouldCatch": "wrong Hermite basis, dt scaling error, off-by-one bracketing (order would collapse to ~2 or worse)"\n  },\n  "dla": {\n   "method": "closed-form angles vs dlaDegFromVInf",\n   "rows": [\n    {\n     "v": [\n      0,\n      0,\n      5\n     ],\n     "expect": 90,\n     "got": 90,\n     "note": ""\n    },\n    {\n     "v": [\n      3,\n      4,\n      0\n     ],\n     "expect": 0,\n     "got": 0,\n     "note": ""\n    },\n    {\n     "v": [\n      0,\n      3,\n      -3\n     ],\n     "expect": -45,\n     "got": -44.99999999999999,\n     "note": ""\n    },\n    {\n     "v": [\n      0.0001,\n      0,\n      0\n     ],\n     "expect": null,\n     "got": null,\n     "note": "below epsilon -> null"\n    },\n    {\n     "v": [\n      null,\n      1,\n      1\n     ],\n     "expect": null,\n     "got": null,\n     "note": "NaN -> null"\n    }\n   ],\n   "wouldCatch": "formula error, missing null guards, degree/radian mixup"\n  },\n  "colormap": {\n   "method": "log anchors, luminance monotonicity over 301 log-spaced C3 values, clamp + null behavior",\n   "minAnchorEqualsBelowMin": true,\n   "maxAnchorEqualsAboveMax": true,\n   "luminanceMonotonicViolations": 8,\n   "okCellNullC3PaintsAs": "C3_COLOR_MAX (bright) via ?? fallback - latent: an ok-cell with null C3 would render as deeply-infeasible, not distinct. Measured 0 such cells in the colormap investigation.",\n   "statusHandling": {\n    "noSolutionDistinctFromOk": true\n   },\n   "wouldCatch": "log-scale anchor drift, non-monotone mapping, status colors colliding"\n  },\n  "compositeAndExtremes": {\n   "method": "random 10,000-cell synthetic: composite must equal per-cell min across families; extremes must bound all cells",\n   "compositeViolations": 0,\n   "extremesBoundAllCells": true,\n   "wouldCatch": "selection inversion, tie mishandling, extremes missing a cell"\n  },\n  "timeScales": {\n   "method": "cross-implementation identity + arithmetic audit",\n   "utcStringToTdbSeconds(2026-01-01) as JD": 2461041.500800741,\n   "app/porkchop utcMidnightToJdTdb equivalent": 2461041.500800741,\n   "identical": true,\n   "tdbMinusUtc": 69.184,\n   "arithmetic": "37 (TAI-UTC) + 32.184 (TT-TAI) = 69.184 ✓; leap-second dependent, documented in-file",\n   "jdRoundTrip": true\n  },\n  "constants": {\n   "obliquityDeg": 23.439291111111114,\n   "obliquityExpected": "23.4392911... deg (IAU 1976/J2000, 84381.448 arcsec)",\n   "obliquityMatches": true,\n   "gmSun": {\n    "repo_m3s2": 132712440018000000000,\n    "note": "DE430-era value. DE441 (the ephemeris behind the Horizons truth) uses 1.32712440041e20 - relative difference 1.7e-10; effect ~ 15 km along-track over the 19-year window (derived); negligible vs the 1e5 km planet floor. Comment in keplerian.ts says \\"IAU 2015 nominal\\", which is 1.3271244e20 exactly - the cited provenance does not match the digits carried. Value is fine; label is imprecise."\n   },\n   "radiusFormula": {\n    "formula": "radiusM = (1329/sqrt(albedo)) * 10^(-H/5) * 500",\n    "standardForm": "D_km = (1329/sqrt(p_V)) * 10^(-H/5); x500 = radius in m ✓ formula correct",\n    "spotCheck_H18_p014": 446.0987100631509\n   }\n  }\n }\n}',
+    expected: /DE430-era value/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+exit=1
+
+SUMMARY A4-F09 baseline_exit=1 fix_exit=0 mutants: mutant-relabel-json=1

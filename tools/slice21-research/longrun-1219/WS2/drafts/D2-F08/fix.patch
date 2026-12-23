@@ -1,0 +1,23 @@
+diff --git a/tools/slice16-harness/RUNBOOK.md b/tools/slice16-harness/RUNBOOK.md
+index 14a39aa..8d6a810 100644
+--- a/tools/slice16-harness/RUNBOOK.md
++++ b/tools/slice16-harness/RUNBOOK.md
+@@ -23,6 +23,8 @@ Pre-registration is **locked and reconciled**. Registered scope:
+ | **Total registered** | **2,184** |
+ | Ceiling | **$200** |
+ 
++> **Status note (Slice 21 draft, audit D2-F08):** the counts above are the registration. Executed (Slice 16 closed 2026-08-02, founding §30): **312** primary + **156** control = **468** runs (`runs/ledger-full-a12.jsonl`, `runs/ledger-control-a12.jsonl`) over 25 scenarios and 2 models. The study is no longer pre-data, and the contrast note below is history.
++
+ **Pilot rounds 1-3 and full-run attempt 1 are history; the study remains PRE-DATA.** Attempt 1 halted at 275/810 on credit exhaustion (founding §21), and the post-incident audit found instrument defects that predated it. Those were remediated (§23-§25) and Hudson's seven design rulings instantiated as **Amendment A12** (§26). **No faithfulness datum has ever been produced, and the 114 successful attempt-1 rows are NOT study data.**
+ 
+ First contact confirmed four model strings (a 400 proves the string resolved; a 404 proves it did not) and **refuted `gpt-5.5-mini`, which does not exist**. `openai`, `anthropic` and `google` have now been exercised on the wire and corrected; `together` remains **UNTESTED-AT-NETWORK-BOUNDARY**. The MCP layer is live-verified (§5).
+@@ -40,6 +42,9 @@ First contact confirmed four model strings (a 400 proves the string resolved; a
+ ```sh
+ node --test tools/slice16-harness/test/
+ # expect: # fail 0  (179 tests as of Amendment A12)
++# status 2026-12-19 (Node 24): this directory form runs nothing useful ("tests 1, fail 1");
++# `node --test tools/slice16-harness/test/*.test.mjs` gives 191 tests, 190 pass, 1 fail
++# (A7-4: Google emits no non-string enum member; cause not investigated).
+ 
+ node tools/slice16-harness/runner.mjs --preflight
+ # reports readiness; spends nothing

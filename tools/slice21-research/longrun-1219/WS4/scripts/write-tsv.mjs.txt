@@ -1,0 +1,87 @@
+// WS4: counts.tsv, examples.tsv, delta-distribution.tsv, sizes.tsv, route2.tsv from analysis.json and route2.json.
+// usage: node write-tsv.mjs <analysis.json> <route2.json> <outdir>
+import fs from 'node:fs';
+import path from 'node:path';
+const [aPath, r2Path, outDir] = process.argv.slice(2);
+const A = JSON.parse(fs.readFileSync(aPath, 'utf8'));
+const R2 = JSON.parse(fs.readFileSync(r2Path, 'utf8'));
+fs.mkdirSync(outDir, { recursive: true });
+const w = (name, rows) => fs.writeFileSync(path.join(outDir, name), `${rows.map((r) => r.join('\t')).join('\n')}\n`);
+const c = A.counts;
+const cats = ['L0', 'L1', 'L2:unmeasured', 'L2:structurally-blind-jupiter-crossing', 'L2:structurally-blind-comet', 'L2:measured-but-unbounded'];
+const rows = [['metric', 'value', 'definition']];
+const add = (m, v, d) => rows.push([m, v ?? 0, d]);
+add('bodies', c.bodies, 'rows in the regenerated cache (= catalog)');
+for (const k of cats) add(`tier.${k}`, c.tiers[k], 'tier artifact (docs/tier-sizing-per-body.json)');
+add('chip_today', c.chipToday, "LOW C3 chip shown today: status low_departure_c3 and tier not L0 (catalog-list/row.ts)");
+add('chip_r5', c.chipR5, 'LOW C3 chip under R-5: tier not L0 and supportedMinC3 <= 25');
+add('chip_lost_r5', c.chipLostR5, 'chip today, none under R-5');
+for (const k of cats) add(`chip_lost_r5.${k}`, c.chipLostR5ByCat[k], 'by tier');
+add('chip_lost_r5.no_supported_window', c.chipLostR5NoSupported, 'lost because no cell is supported');
+add('chip_lost_r5.supported_above_25', c.chipLostR5SupportedAbove, 'lost because the best supported C3 is above 25');
+add('chip_gained_r5', c.chipGainedR5, 'no chip today, chip under R-5 (must be 0)');
+add('no_supported_window', c.noSupportedWindow, 'supportedMinC3 null, all bodies');
+for (const k of cats) add(`no_supported_window.${k}`, c.noSupportedWindowByCat[k], 'by tier');
+add('no_supported_window.non_L0_with_overall', c.noSupportedWindowNonL0WithOverall, 'non-L0 bodies that have an overall window but no supported one');
+add('supported_equals_overall_cell', c.supportedEqualsOverallCell, 'same departure date and TOF');
+add('supported_differs_from_overall', c.supportedDiffersFromOverall, 'a different cell');
+add('ties_different_cell_same_c3', c.tiesDifferentCellSameC3, 'different cell, identical C3 (must be 0)');
+add('interim_evaluated', c.interimEvaluated, "bodies the MCP's bestWindowEligibility evaluates on today's cache (non-null)");
+add('interim_uncertified', c.interimUncertified, "today's cached window fails orbitSupport (S21-R2 interim)");
+for (const k of cats) add(`interim_uncertified.${k}`, c.interimUncertifiedByCat[k], 'by tier');
+add('regen_uncertified', c.regenUncertified, 'regenerated: non-L0, overall window exists, supported window absent or a different cell');
+for (const k of cats) add(`regen_uncertified.${k}`, c.regenUncertifiedByCat[k], 'by tier');
+add('interim_vs_regen_agree', c.interimVsRegenAgree, 'of interim_evaluated, same verdict');
+add('interim_only', c.interimOnly, 'uncertified by the interim only');
+add('regen_only', c.regenOnly, 'uncertified by the regenerated window only');
+add('chip_lost_interim', c.chipLostInterim, 'chip today and the interim flags the window: the interim removes the chip');
+add('chip_lost_interim_restored_by_r5', c.chipLostInterimRestoredByR5, 'chip removed by the interim, shown again under R-5 (supported C3 <= 25)');
+add('uncertified_with_supported_window', c.uncertifiedWithSupportedWindow, 'uncertified overall window, but a supported window exists');
+add('uncertified_with_supported_low', c.uncertifiedWithSupportedLow, '... and its C3 is <= 25');
+add('rule_check.supported_cell_passes_orbitSupportPart', A.ruleChecks.supportedCellPassesReal, 'production check on every stored supported cell');
+add('rule_check.supported_cell_fails_orbitSupportPart', A.ruleChecks.supportedCellFailsReal, 'must be 0');
+add('rule_check.overall_verdict_agree', A.ruleChecks.overallVerdictAgree, 'regen_uncertified (by cell) vs bestWindowEligibility on the regenerated row');
+add('rule_check.overall_verdict_disagree', A.ruleChecks.overallVerdictDisagree, 'must be 0');
+add('route2.bodies', R2.summary.n, 'second route sample (production orbitSupportPart on every cell)');
+add('route2.agree_overall', R2.summary.agreeOverall, 'bit-identical overall window');
+add('route2.agree_supported', R2.summary.agreeSupported, 'bit-identical supported window');
+add('original_fields_changed_vs_today', A.r5.originalFieldMismatchesVsToday, 'bodyId..isCoOrbital vs today: all are minC3 last-bit differences (same cell); see REPORT section 2');
+add('original_fields_changed_r5_vs_f14', A.r5.originalFieldMismatches, 'bodyId..isCoOrbital, R-5 run vs B4-F14-only run (same host): must be 0');
+// Grid-edge counts from the per-body table.
+const pb = fs.readFileSync(path.join(path.dirname(aPath), 'per-body.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t'));
+const H = { minC3Date: 4, minC3TofDays: 5, sup: 6, supDate: 7, supTof: 8, chipToday: 10, chipR5: 11 };
+const hasSup = (r) => r[H.sup] !== '' && r[H.sup] !== 'null';
+const differs = (r) => hasSup(r) && (r[H.supDate] !== r[H.minC3Date] || r[H.supTof] !== r[H.minC3TofDays]);
+const edge = (r) => r[H.supDate] === '2026-01-01' || r[H.supTof] === '182';
+const corner = (r) => r[H.supDate] === '2026-01-01' && r[H.supTof] === '182';
+add('supported_differs.at_grid_edge', pb.filter((r) => differs(r) && edge(r)).length, 'differing supported cell on the first departure (2026-01-01) or the shortest TOF (182 d)');
+add('supported_differs.at_grid_corner', pb.filter((r) => differs(r) && corner(r)).length, 'differing supported cell at 2026-01-01 with TOF 182 d');
+add('chip_lost_r5.supported_above_25.at_grid_edge', pb.filter((r) => r[H.chipToday] === 'true' && r[H.chipR5] === 'false' && hasSup(r) && edge(r)).length, 'of chip_lost_r5.supported_above_25');
+w('counts.tsv', rows);
+
+const ex = [['designation', 'name', 'tier', 'support_boundary', 'overall_c3', 'overall_dep', 'overall_tof_d', 'supported_c3', 'supported_dep', 'supported_tof_d', 'supported_minus_overall', 'chip_today', 'chip_r5', 'interim_uncertified', 'regen_uncertified']];
+const f = (x, d = 4) => (x === null || x === undefined ? '' : Number(x).toFixed(d));
+for (const e of A.examples) {
+  if (e.missing) { ex.push([e.des, 'not in catalog']); continue; }
+  ex.push([e.des, e.name, e.tier, e.boundary, f(e.overall.c3), e.overall.dep ?? '', e.overall.tof ?? '', f(e.supported?.c3), e.supported?.dep ?? '', e.supported?.tof ?? '', f(e.delta), e.chipToday, e.chipR5, e.interimUncertified, e.regenUncertified]);
+}
+w('examples.tsv', ex);
+
+const dd = [['population', 'statistic', 'value']];
+for (const [pop, d] of Object.entries(A.delta)) {
+  for (const [k, v] of Object.entries(d.all)) dd.push([pop, `all.${k}`, v]);
+  for (const [k, v] of Object.entries(d.positive)) dd.push([pop, `positive.${k}`, v]);
+  for (const h of d.hist) dd.push([pop, `hist ${h.label}`, h.n]);
+  dd.push([pop, 'negative (must be 0)', d.negative]);
+}
+w('delta-distribution.tsv', dd);
+
+const sz = [['file', 'raw_bytes', 'gzip6_bytes', 'gzip9_bytes', 'brotli11_bytes', 'note']];
+const notes = { today: 'docs/lambert-screen-cache.json at e574724', f14: 'regenerated, B4-F14 only', r5: 'regenerated, B4-F14 + R-5', r5OmitWhenSame_estimate: 'estimate: R-5 with the supported fields omitted when they equal the overall cell' };
+for (const [k, s] of Object.entries(A.sizes)) sz.push([k, s.raw, s.gzip6, s.gzip9, s.brotli11, notes[k]]);
+w('sizes.tsv', sz);
+
+const r2 = [['designation', 'tier', 'subReason', 'cells', 'cells_supported', 'agree_overall', 'agree_supported', 'supported_c3', 'supported_dep', 'supported_tof_d']];
+for (const r of R2.results) r2.push([r.des, r.tier, r.subReason, r.cellsChecked, r.cellsSupported, r.agreeOverall, r.agreeSupported, r.generator.sup ?? '', r.generator.supDate ?? '', r.generator.supTof ?? '']);
+w('route2.tsv', r2);
+console.log('written');

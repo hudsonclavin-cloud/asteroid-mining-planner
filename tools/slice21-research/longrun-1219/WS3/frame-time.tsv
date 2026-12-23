@@ -1,0 +1,12 @@
+label	rule	orbits_drawn	points_per_orbit	vertices_drawn	raf_frame_ms_p50_run1	raf_frame_ms_p95_run1	raf_frame_ms_p50_run2	raf_frame_ms_p95_run2
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	empty scene	0	2	0	16.7	16.7	16.7	16.7
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	nu-128 (today, curated or e>=0.35)	1	129	256	16.7	16.7	16.7	16.7
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	nu-128 (today, curated or e>=0.35)	50	129	12800	16.7	33.3	16.7	16.8
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	adaptive-px-0.5 (max seen)	1	198	394	16.7	16.7	16.7	16.7
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	adaptive-px-0.5 (max seen)	50	198	19700	16.7	33.3	16.7	16.8
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	E-4096+body	1	4098	8194	16.7	16.7	16.7	16.7
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	E-4096+body	50	4098	409700	66.6	66.7	66.6	66.8
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	adaptive-km-30 (typical NEA)	1	8193	16384	16.7	16.7	16.7	16.7
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	adaptive-km-30 (typical NEA)	50	8193	819200	100.0	100.1	100.0	100.1
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	adaptive-km-30 (max seen, 2017 UR52)	1	54650	109298	16.7	16.7	16.7	16.7
+SOFTWARE-RENDERED (SwiftShader), 1440x900, three r128 LineSegments	adaptive-km-30 (max seen, 2017 UR52)	50	54650	5464900	383.3	400.0	383.3	399.9
