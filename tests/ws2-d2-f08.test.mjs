@@ -18,7 +18,7 @@ test('D2-F08: the "expect: # fail 0" line is annotated with the suite\'s current
   const dir = path.join(repoRoot, 'tools/slice16-harness/test');
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.test.mjs')).map((f) => path.join(dir, f));
   const env = { ...process.env }; delete env.NODE_TEST_CONTEXT;
-  const r = spawnSync(process.execPath, ['--test', ...files], { cwd: repoRoot, encoding: 'utf8', env, timeout: 300_000 });
+  const r = spawnSync(process.execPath, ['--test', '--test-reporter=spec', ...files], { cwd: repoRoot, encoding: 'utf8', env, timeout: 300_000 });
   const tests = Number(r.stdout.match(/ℹ tests (\d+)/)[1]), fail = Number(r.stdout.match(/ℹ fail (\d+)/)[1]);
   if (tests !== 179 || fail !== 0) assert.ok(runbook.includes(`${tests} tests`) && runbook.includes(`${fail} fail`), `suite today: ${tests} tests, ${fail} fail; RUNBOOK still says 179 tests, fail 0`);
 });
