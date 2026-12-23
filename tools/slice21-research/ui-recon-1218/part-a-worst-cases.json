@@ -1,0 +1,57 @@
+[
+  {
+    "file": "A1-eros-day13.75-0.01au.png",
+    "bodyId": "asteroid-433",
+    "dateOps": [{ "key": "Home", "n": 1 }, { "key": "ArrowRight", "n": 660 }],
+    "waitMs": 40000,
+    "targetCameraM": 1495978707,
+    "offsetCssPx": 0,
+    "notes": [
+      "433 Eros, scrub day 13.75, camera 0.01 AU (1,378 km per px). Yellow cross = where Eros is.",
+      "Nothing is drawn at the cross: the body is a true-size sphere, 0.02 px wide here.",
+      "Nearest point of its own orbit line: 231 px = 410,990 km away (both routes agree to 0.1 px).",
+      "Line = 64 straight chords; Eros sits mid-chord, where the true ellipse bulges out."
+    ]
+  },
+  {
+    "file": "A2-phaethon-day137.5-0.01au.png",
+    "bodyId": "asteroid-3200",
+    "dateOps": [{ "key": "End", "n": 1 }, { "key": "ArrowLeft", "n": 600 }],
+    "waitMs": 40000,
+    "targetCameraM": 1495978707,
+    "offsetCssPx": 0,
+    "notes": [
+      "3200 Phaethon (e = 0.89), scrub day 137.5, camera 0.01 AU. Yellow cross = where Phaethon is.",
+      "Nearest point of its own orbit line: 281 px = 878,731 km away.",
+      "128 chords spaced evenly in true anomaly: far from the Sun each chord is very long,",
+      "so the polygon cuts far inside the true ellipse (worst case on this orbit: 955,787 km)."
+    ]
+  },
+  {
+    "file": "A3-bennu-day150-0.001au.png",
+    "bodyId": "asteroid-101955",
+    "dateOps": [{ "key": "End", "n": 1 }],
+    "waitMs": 2500,
+    "targetCameraM": 149597870.7,
+    "offsetCssPx": 0,
+    "notes": [
+      "101955 Bennu, scrub day 150, camera 0.001 AU (138 km per px). Yellow cross = where Bennu is.",
+      "Nearest point of its own orbit line: 213 px = 74,836 km away.",
+      "No other asteroid is drawn: the far clip plane is 10 x the camera distance (V2).",
+      "Bennu's line has 64 chords (it is not flagged curated and e < 0.35)."
+    ]
+  },
+  {
+    "file": "A4-2015A3-day0-0.1au.png",
+    "bodyId": "asteroid-2015 A3",
+    "dateOps": [{ "key": "Home", "n": 1 }],
+    "waitMs": 2500,
+    "targetCameraM": 14959787070,
+    "offsetCssPx": 0,
+    "notes": [
+      "2015 A3 (a = 7.4 AU, e = 0.84, i = 172.5 deg), scrub day 0, camera 0.1 AU (13,775 km per px).",
+      "Yellow cross = where the body is. Nearest point of its own orbit line: 221 px = 3,276,411 km away.",
+      "Even zoomed out to 0.1 AU the body is visibly off its line: the worst sag on this orbit is 3.9 million km."
+    ]
+  }
+]
