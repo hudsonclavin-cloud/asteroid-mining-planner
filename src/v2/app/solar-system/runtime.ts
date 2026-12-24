@@ -305,6 +305,25 @@ export function pickNearestUnoccludedAsteroid(
   return nearestAsteroidBodyId;
 }
 
+/**
+ * UI-R1 (Slice 21): the asteroid worker holds at most one propagation request at a time. While one is in flight the
+ * runtime only records the newest wanted target; when the reply lands, that newest target (if it moved) is sent.
+ * Returns the target to send now, or null to send nothing.
+ */
+export function nextAsteroidPropagationTarget(state: {
+  readonly pendingRequestId: number;
+  readonly positionsEpochTdbSeconds: number;
+  readonly wantedTdbSeconds: number | null;
+}): number | null {
+  if (state.pendingRequestId >= 0) {
+    return null;
+  }
+  if (state.wantedTdbSeconds === null || state.wantedTdbSeconds === state.positionsEpochTdbSeconds) {
+    return null;
+  }
+  return state.wantedTdbSeconds;
+}
+
 export function rotateEclipticDirectionToIcrf(direction: Direction3): Direction3 {
   const cosObliquity = Math.cos(J2000_ECLIPTIC_OBLIQUITY_RAD);
   const sinObliquity = Math.sin(J2000_ECLIPTIC_OBLIQUITY_RAD);
@@ -1407,6 +1426,8 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
   let asteroidWorkerRequestId = 0;
   let asteroidPendingWorkerRequestId = -1;
   let asteroidRequestedTdbSeconds: number | null = null;
+  // UI-R1: the newest target asked for, including while a request is in flight.
+  let asteroidWantedTdbSeconds: number | null = null;
   let asteroidPropagationRevision = 0;
   let asteroidCanonicalPositionsM = buildAsteroidCanonicalPositions(asteroidBodies, timeMin);
   let asteroidPositionsEpochTdbSeconds = timeMin;
@@ -1446,7 +1467,16 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
       asteroidPendingWorkerRequestId = -1;
       asteroidPropagationRevision += 1;
       updateVisibleState();
+      // UI-R1: on a reply, send the newest target (if it moved while this request was in flight).
+      if (asteroidWantedTdbSeconds !== null) {
+        requestAsteroidPropagation(asteroidWantedTdbSeconds);
+      }
     }
+  };
+  // UI-R1: a pass that throws sends no reply. With one request in flight that would stop every later request, so the
+  // slot is freed here; asteroidRequestedTdbSeconds stays set, so the target that failed is not sent again each frame.
+  asteroidWorker.onerror = () => {
+    asteroidPendingWorkerRequestId = -1;
   };
   asteroidWorker.postMessage({
     type: 'init',
@@ -1567,20 +1597,24 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
       return;
     }
 
-    if (targetTdbSeconds === asteroidPositionsEpochTdbSeconds && asteroidPendingWorkerRequestId < 0) {
-      return;
-    }
-    if (targetTdbSeconds === asteroidRequestedTdbSeconds) {
+    // UI-R1: no new request while one is pending; the newest target is remembered and sent on the reply.
+    asteroidWantedTdbSeconds = targetTdbSeconds;
+    const sendTdbSeconds = nextAsteroidPropagationTarget({
+      pendingRequestId: asteroidPendingWorkerRequestId,
+      positionsEpochTdbSeconds: asteroidPositionsEpochTdbSeconds,
+      wantedTdbSeconds: asteroidWantedTdbSeconds,
+    });
+    if (sendTdbSeconds === null || sendTdbSeconds === asteroidRequestedTdbSeconds) {
       return;
     }
 
     asteroidWorkerRequestId += 1;
     asteroidPendingWorkerRequestId = asteroidWorkerRequestId;
-    asteroidRequestedTdbSeconds = targetTdbSeconds;
+    asteroidRequestedTdbSeconds = sendTdbSeconds;
     asteroidWorker.postMessage({
       type: 'propagate',
       requestId: asteroidWorkerRequestId,
-      targetTdbSeconds,
+      targetTdbSeconds: sendTdbSeconds,
     });
   }
 
