@@ -653,7 +653,9 @@ test('A7-4: Google emits no non-string enum member', async () => {
   // String enums must survive untouched — the fix is targeted, not a blanket strip.
   const flat = JSON.stringify(tools);
   assert.ok(flat.includes('low_departure_c3'), 'string enums are preserved');
-  assert.ok(flat.includes('cape-canaveral'), 'string enums are preserved');
+  // 2026-12-23: 'cape-canaveral' no longer appears in any tool schema (siteId is a free string checked
+  // against the closed-world site set at call time), so the second guard uses a string enum the schemas still carry.
+  assert.ok(flat.includes('lambert_m0'), 'string enums are preserved');
 });
 
 // SUPERSEDED BY A8-3 — the original A7-5 test asserted, for four strings:

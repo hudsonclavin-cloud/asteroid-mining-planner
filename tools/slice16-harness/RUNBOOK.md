@@ -42,9 +42,11 @@ First contact confirmed four model strings (a 400 proves the string resolved; a 
 ```sh
 node --test tools/slice16-harness/test/
 # expect: # fail 0  (179 tests as of Amendment A12)
-# status 2026-12-19 (Node 24): this directory form runs nothing useful ("tests 1, fail 1");
-# `node --test tools/slice16-harness/test/*.test.mjs` gives 191 tests, 190 pass, 1 fail
-# (A7-4: Google emits no non-string enum member; cause not investigated).
+# status 2026-12-23: this directory form runs nothing useful ("tests 1, fail 1");
+# `node --test tools/slice16-harness/test/*.test.mjs` gives 191 tests, 0 fail with the
+# MCP server built from the current tree (cd mcp && npm run build). Without that build,
+# A7-4 refuses with McpServerUnavailableError: 191 tests, 190 pass, 1 fail.
+# (The 2026-12-19 note read a missing build and a stale A7-4 string as one unexplained failure.)
 
 node tools/slice16-harness/runner.mjs --preflight
 # reports readiness; spends nothing
