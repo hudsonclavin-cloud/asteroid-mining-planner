@@ -14,15 +14,15 @@ import {
   getAsteroidPointColorWithScreening,
 } from './asteroid-points-shader.js';
 import {
-  ASTEROID_ORBIT_HIGH_DETAIL_SEGMENTS,
-  ASTEROID_ORBIT_MAIN_BELT_SEGMENTS,
+  AdaptiveOrbitLines,
   ASTEROID_ORBIT_BASE_OPACITY,
   createAsteroidOrbitBatch,
   createFocusedAsteroidOrbitLine,
+  getAsteroidOrbitSegmentCount,
   type AsteroidOrbitBatch,
-  type AsteroidOrbitRange,
+  type OrbitLineSource,
+  type OrbitLineView,
 } from './asteroid-orbits.js';
-import { sampleOrbitEllipse } from '../core/propagators/keplerian.js';
 
 export const ASTEROID_POINTS_TO_INSTANCE_EXIT_DIAMETER_PX = 1.5;
 export const ASTEROID_POINTS_TO_INSTANCE_ENTER_DIAMETER_PX = 2;
@@ -183,7 +183,10 @@ export class AsteroidRenderer {
   private focusedMeshBodyId: AsteroidBodyId | null = null;
   private selectedMarkFloor: SelectedAsteroidMarkFloor | null = null;
   private focusedOrbitLine: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial> | null = null;
+  private focusedOrbitVertices: AdaptiveOrbitLines | null = null;
   private focusedOrbitBodyId: AsteroidBodyId | null = null;
+  private readonly orbitBatchBodyIds: readonly AsteroidBodyId[];
+  private readonly orbitBatchVertices: AdaptiveOrbitLines;
 
   constructor(asteroids: readonly AsteroidBody[], options: AsteroidRendererOptions = {}) {
     if (asteroids.length === 0) {
@@ -193,8 +196,15 @@ export class AsteroidRenderer {
     this.asteroids = asteroids.slice();
     this.screeningIndex = options.screeningIndex ?? null;
     this.root.name = 'asteroid-renderer-root';
-    this.orbitBatch = createAsteroidOrbitBatch(
-      this.asteroids.filter((asteroid) => asteroid.hasOrbitLine ?? hasOrbitLineForBody(asteroid.H)),
+    const orbitBatchAsteroids = this.asteroids.filter(
+      (asteroid) => asteroid.hasOrbitLine ?? hasOrbitLineForBody(asteroid.H),
+    );
+    this.orbitBatch = createAsteroidOrbitBatch(orbitBatchAsteroids);
+    this.orbitBatchBodyIds = orbitBatchAsteroids.map((asteroid) => asteroid.bodyId);
+    this.orbitBatchVertices = new AdaptiveOrbitLines(
+      this.orbitBatch.geometry,
+      orbitBatchAsteroids.map(orbitLineSourceFor),
+      'pairs',
     );
     this.orbitBatch.lineSegments.frustumCulled = false;
     this.root.add(this.orbitBatch.lineSegments);
@@ -271,6 +281,14 @@ export class AsteroidRenderer {
 
   getFocusedOrbitBodyId(): AsteroidBodyId | null {
     return this.focusedOrbitBodyId;
+  }
+
+  /** How often each orbit geometry was rebuilt; focused is null while no focused line is drawn. */
+  getOrbitLineBuildCounts(): { batch: number; focused: number | null } {
+    return {
+      batch: this.orbitBatchVertices.getBuildCount(),
+      focused: this.focusedOrbitVertices?.getBuildCount() ?? null,
+    };
   }
 
   get instancedMesh(): THREE.InstancedMesh<THREE.SphereGeometry, THREE.MeshLambertMaterial> {
@@ -514,7 +532,15 @@ export class AsteroidRenderer {
       this.focusedMeshBodyId = null;
     }
 
-    this.orbitBatch.lineSegments.position.set(-anchorPositionM.x, -anchorPositionM.y, -anchorPositionM.z);
+    // Orbit vertices are stored relative to the anchor, which is the scene origin, so the line objects stay at (0, 0, 0).
+    const orbitView: OrbitLineView = {
+      anchorPositionM,
+      cameraPositionM: camera.position,
+      cameraNearM: camera.near,
+      fovRad,
+      aspect: camera.aspect,
+      viewportHeightPx: viewport.height,
+    };
     const orbitOpacity =
       focusedRenderMode === 'mesh'
         ? ASTEROID_ORBIT_BASE_OPACITY * (1 - clamp01(
@@ -524,25 +550,36 @@ export class AsteroidRenderer {
         : ASTEROID_ORBIT_BASE_OPACITY;
     this.orbitBatch.material.opacity = orbitOpacity;
     this.orbitBatch.lineSegments.visible = orbitOpacity > 0;
+    if (this.orbitBatch.lineSegments.visible) {
+      this.orbitBatchVertices.update(
+        this.orbitBatchBodyIds.map((bodyId) => this.canonicalPositionByBodyId.get(bodyId)!),
+        orbitView,
+      );
+    }
 
     if (this.focusedAsteroidBodyId !== this.focusedOrbitBodyId) {
       this.disposeFocusedOrbitLine();
       if (this.focusedAsteroidBodyId) {
         const asteroid = this.asteroidById.get(this.focusedAsteroidBodyId)!;
-        const range = this.orbitBatch.rangesByBodyId.get(this.focusedAsteroidBodyId)
-          ?? buildFocusedOrbitRange(asteroid);
-        const focusedScreen = this.screeningIndex?.byBodyId.get(asteroid.bodyId) ?? null;
-        const focusedOrbitColor = getAsteroidPointColorWithScreening(asteroid, focusedScreen);
-        this.focusedOrbitLine = createFocusedAsteroidOrbitLine(asteroid, range, focusedOrbitColor);
-        this.focusedOrbitLine.frustumCulled = false;
-        this.root.add(this.focusedOrbitLine);
+        // A hyperbolic body has no closed orbit to draw.
+        if (asteroid.elements.e < 1) {
+          const focusedScreen = this.screeningIndex?.byBodyId.get(asteroid.bodyId) ?? null;
+          const focusedOrbitColor = getAsteroidPointColorWithScreening(asteroid, focusedScreen);
+          this.focusedOrbitLine = createFocusedAsteroidOrbitLine(asteroid, focusedOrbitColor);
+          this.focusedOrbitLine.frustumCulled = false;
+          this.focusedOrbitVertices = new AdaptiveOrbitLines(
+            this.focusedOrbitLine.geometry,
+            [orbitLineSourceFor(asteroid)],
+            'strip',
+          );
+          this.root.add(this.focusedOrbitLine);
+        }
         this.focusedOrbitBodyId = this.focusedAsteroidBodyId;
       }
     }
 
-    if (this.focusedOrbitLine) {
-      this.focusedOrbitLine.position.set(-anchorPositionM.x, -anchorPositionM.y, -anchorPositionM.z);
-      this.focusedOrbitLine.visible = true;
+    if (this.focusedOrbitVertices && this.focusedOrbitBodyId) {
+      this.focusedOrbitVertices.update([this.canonicalPositionByBodyId.get(this.focusedOrbitBodyId)!], orbitView);
     }
 
     this.root.updateMatrixWorld(true);
@@ -569,6 +606,7 @@ export class AsteroidRenderer {
     this.focusedOrbitLine.geometry.dispose();
     this.focusedOrbitLine.material.dispose();
     this.focusedOrbitLine = null;
+    this.focusedOrbitVertices = null;
     this.focusedOrbitBodyId = null;
   }
 }
@@ -580,16 +618,6 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-function buildFocusedOrbitRange(asteroid: AsteroidBody): AsteroidOrbitRange {
-  const segmentCount = asteroid.isCuratedNea || asteroid.elements.e >= 0.35
-    ? ASTEROID_ORBIT_HIGH_DETAIL_SEGMENTS
-    : ASTEROID_ORBIT_MAIN_BELT_SEGMENTS;
-  const samples = sampleOrbitEllipse(asteroid.elements, segmentCount);
-  return {
-    bodyId: asteroid.bodyId,
-    vertexOffset: 0,
-    vertexCount: segmentCount * 2,
-    segmentCount,
-    samples,
-  };
+function orbitLineSourceFor(asteroid: AsteroidBody): OrbitLineSource {
+  return { elements: asteroid.elements, minSegments: getAsteroidOrbitSegmentCount(asteroid) };
 }
