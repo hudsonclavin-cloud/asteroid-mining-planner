@@ -76,6 +76,7 @@ export {
 
 export type {
   AsteroidRenderMode,
+  SelectedAsteroidMarkFloor,
   AsteroidRendererUpdateInput,
   AsteroidRendererViewport,
 } from './asteroid-renderer.js';
@@ -89,6 +90,7 @@ export {
   classifyAsteroidRenderMode,
   computeApparentDiameterPx,
   propagateAsteroidBodyState,
+  SELECTED_ASTEROID_MIN_DIAMETER_PX,
 } from './asteroid-renderer.js';
 
 export type { SpatialGridCellIndex } from './spatial-grid.js';

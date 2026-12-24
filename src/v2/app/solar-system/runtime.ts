@@ -27,12 +27,14 @@ import {
   AsteroidRenderer,
   propagateAsteroidBodyState,
   resolveAliasedPointSizeRange,
+  SELECTED_ASTEROID_MIN_DIAMETER_PX,
   StarRenderer,
   sampleCameraOrbitTween,
   setAsteroidPointsMaxSize,
   setAsteroidPointsPixelRatio,
   type CameraOrbitState,
   type CameraOrbitTween,
+  type SelectedAsteroidMarkFloor,
 } from '../../render/index.js';
 import { loadStarCatalog } from '../../boundary/star-catalog-tycho2.js';
 import { loadTierAssignments, type FidelityTier } from '../../boundary/tier-assignments.js';
@@ -322,6 +324,22 @@ export function nextAsteroidPropagationTarget(state: {
     return null;
   }
   return state.wantedTdbSeconds;
+}
+
+/**
+ * S21 UI-R2: the end of the focus readout while the selected asteroid is drawn at its minimum size; empty otherwise.
+ * The true size is written without an exponent, with as many digits as it takes not to read as the minimum itself.
+ */
+export function selectedMarkReadoutSuffix(floor: SelectedAsteroidMarkFloor | null): string {
+  if (floor === null) {
+    return '';
+  }
+  const minPx = String(floor.minDiameterPx);
+  let truePx = minPx;
+  for (let digits = 2; digits <= 17 && truePx === minPx; digits += 1) {
+    truePx = floor.trueDiameterPx.toLocaleString('en-US', { maximumSignificantDigits: digits });
+  }
+  return ` \u00b7 shown ${minPx} px, not to scale (true size ${truePx} px)`;
 }
 
 export function rotateEclipticDirectionToIcrf(direction: Direction3): Direction3 {
@@ -1090,7 +1108,7 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
   honestyChips.style.pointerEvents = 'none';
   const chipLines = [
     'Scale — distances true scale (1 unit = 1 m); planet, moon and Sun radii true scale; asteroid radii estimated from brightness',
-    `Markers — bodies smaller than ${HALO_INVISIBLE_MIN_DIAMETER_PX} px on screen get a marker floored at ${DEFAULT_MIN_HALO_DIAMETER_PX} px (Saturn moons use a scaled floor); far-field asteroid points floor at ${ASTEROID_POINTS_MIN_SIZE_PX} px — markers are visibility aids, not sizes`,
+    `Markers \u2014 bodies smaller than ${HALO_INVISIBLE_MIN_DIAMETER_PX} px on screen get a marker floored at ${DEFAULT_MIN_HALO_DIAMETER_PX} px (Saturn moons use a scaled floor); far-field asteroid points floor at ${ASTEROID_POINTS_MIN_SIZE_PX} px; the selected asteroid is drawn at least ${SELECTED_ASTEROID_MIN_DIAMETER_PX} px across \u2014 markers are visibility aids, not sizes`,
     'Frame — heliocentric J2000 equatorial (ICRF); +Z is celestial north. The top-down view looks down the ecliptic pole; the axes stay equatorial',
   ];
   for (const lineText of chipLines) {
@@ -1961,7 +1979,8 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
     // B2 T2-3: target + camera distance. orbitRadius is the camera's distance
     // to the focus anchor in meters (scene units are meters — B2-1 recon).
     focusReadoutLine.textContent =
-      `Focus ${describeFocusTarget(activeFocusBody)} · camera ${formatCameraDistance(orbitRadius)}`;
+      `Focus ${describeFocusTarget(activeFocusBody)} \u00b7 camera ${formatCameraDistance(orbitRadius)}`
+      + selectedMarkReadoutSuffix(asteroidRenderer.getSelectedMarkFloor());
 
     document.title = `Aster V2 — Solar System — ${formatTdbDateLabel(currentTdbSeconds)}`;
   }

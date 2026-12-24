@@ -85,6 +85,40 @@ export function computeApparentDiameterPx(
   return 2 * Math.atan(radiusM / distanceM) * (viewportHeightPx / fovRad);
 }
 
+// S21 UI-R2: the selected asteroid is drawn no smaller than this many CSS px across. While the floor is active the mark
+// is not to scale, and the focus readout says so. The scale chip and the readout both read this constant (INV-026).
+export const SELECTED_ASTEROID_MIN_DIAMETER_PX = 10;
+
+/**
+ * On-screen diameter in CSS px of a small sphere at the view centre, by the camera's perspective projection. The page
+ * states this number, so it is the projection and not computeApparentDiameterPx: that one spreads the field of view
+ * evenly over the pixels and reads about 5% high at the centre of a 45 degree view.
+ */
+export function projectedDiameterPx(
+  radiusM: number,
+  distanceM: number,
+  viewportHeightPx: number,
+  fovRad: number,
+): number {
+  return (radiusM / distanceM) * (viewportHeightPx / Math.tan(fovRad / 2));
+}
+
+/** Radius that makes a sphere at distanceM project to minDiameterPx: the inverse of projectedDiameterPx. */
+export function minimumMarkRadiusM(
+  distanceM: number,
+  viewportHeightPx: number,
+  fovRad: number,
+  minDiameterPx: number,
+): number {
+  return (distanceM * minDiameterPx * Math.tan(fovRad / 2)) / viewportHeightPx;
+}
+
+/** The selected asteroid's mark while it is drawn at the minimum size instead of its true size. */
+export interface SelectedAsteroidMarkFloor {
+  readonly minDiameterPx: number;
+  readonly trueDiameterPx: number;
+}
+
 export function classifyAsteroidRenderMode(
   apparentDiameterPx: number,
   previousMode: AsteroidRenderMode | null,
@@ -147,6 +181,7 @@ export class AsteroidRenderer {
   } | null;
   private focusedAsteroidBodyId: AsteroidBodyId | null = null;
   private focusedMeshBodyId: AsteroidBodyId | null = null;
+  private selectedMarkFloor: SelectedAsteroidMarkFloor | null = null;
   private focusedOrbitLine: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial> | null = null;
   private focusedOrbitBodyId: AsteroidBodyId | null = null;
 
@@ -227,6 +262,11 @@ export class AsteroidRenderer {
 
   getFocusedMeshBodyId(): AsteroidBodyId | null {
     return this.focusedMeshBodyId;
+  }
+
+  /** Non-null only while the last update drew the selected asteroid at the minimum on-screen size. */
+  getSelectedMarkFloor(): SelectedAsteroidMarkFloor | null {
+    return this.selectedMarkFloor;
   }
 
   getFocusedOrbitBodyId(): AsteroidBodyId | null {
@@ -358,6 +398,7 @@ export class AsteroidRenderer {
     const instancedBodyIndices: number[] = [];
     this.pointBodyIds.length = 0;
     this.instancedBodyIds.length = 0;
+    this.selectedMarkFloor = null;
 
     if (canonicalPositionsM && canonicalPositionsM.length !== this.asteroids.length) {
       throw new Error(
@@ -410,6 +451,24 @@ export class AsteroidRenderer {
       if (asteroid.bodyId === this.focusedAsteroidBodyId) {
         focusedApparentDiameterPx = apparentDiameterPx;
         focusedRenderMode = nextMode;
+
+        // S21 UI-R2: below the floor the focused mesh draws the selected body at the minimum size. The instanced cells
+        // would draw it as a true-size sphere, far below one pixel at most zooms.
+        const trueDiameterPx = projectedDiameterPx(asteroid.estimatedRadiusM, distM, viewport.height, fovRad);
+        if (trueDiameterPx < SELECTED_ASTEROID_MIN_DIAMETER_PX) {
+          this.focusedMesh.position.copy(world);
+          this.focusedMesh.scale.setScalar(
+            minimumMarkRadiusM(distM, viewport.height, fovRad, SELECTED_ASTEROID_MIN_DIAMETER_PX),
+          );
+          this.focusedMesh.visible = true;
+          this.focusedMeshBodyId = asteroid.bodyId;
+          hasFocusedMesh = true;
+          this.selectedMarkFloor = {
+            minDiameterPx: SELECTED_ASTEROID_MIN_DIAMETER_PX,
+            trueDiameterPx,
+          };
+          continue;
+        }
       }
 
       if (nextMode === 'points') {
