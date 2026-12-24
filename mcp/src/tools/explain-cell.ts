@@ -207,10 +207,9 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
   };
   const dlaDeg = dlaDegFromVInf(vInfComponents.x, vInfComponents.y, vInfComponents.z);
 
-  if (vehicle) {
-    if (buildOneWayMissionCost(vehicle, selectedBranch.c3, selectedBranch.vInfArr) === null) {
-      return curveDomainRefusal('explain_cell', vehicle, selectedBranch.c3);
-    }
+  const missionCost = vehicle ? buildOneWayMissionCost(vehicle, selectedBranch.c3, selectedBranch.vInfArr) : null;
+  if (vehicle && missionCost === null) {
+    return curveDomainRefusal('explain_cell', vehicle, selectedBranch.c3);
   }
 
   const provenance = baseComputeProvenance({
@@ -295,13 +294,9 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
     'Margin policy: deterministic 5% margin on deterministic maneuver lines only; stationkeeping is not margined.'
   ];
 
-  if (vehicle) {
+  if (vehicle && missionCost !== null) {
     const domain = vehicleCurveDomain(vehicle);
     const payload = payloadAtC3(vehicle, selectedBranch.c3);
-    const missionCost = buildOneWayMissionCost(vehicle, selectedBranch.c3, selectedBranch.vInfArr);
-    if (missionCost === null) {
-      return curveDomainRefusal('explain_cell', vehicle, selectedBranch.c3);
-    }
 
     stages.push({
       stage: 'vehicle',
@@ -356,12 +351,11 @@ export async function runExplainCell(args: z.output<typeof explainCellInputSchem
 
   // S20 Front E1: the one eligibility check. Without a vehicle the pairing and the launch curve
   // are 'n/a'; with one, a curve failure has already been refused above (today's meaning).
-  const missionCostForCheck = vehicle ? buildOneWayMissionCost(vehicle, selectedBranch.c3, selectedBranch.vInfArr) : null;
   const eligibility = checkEligibility({
     tier,
     cell,
-    ...(vehicle && missionCostForCheck !== null
-      ? { launch: { vehicle, result: missionCostForCheck.deliveredMassKg } }
+    ...(vehicle && missionCost !== null
+      ? { launch: { vehicle, result: missionCost.deliveredMassKg } }
       : {}),
     ...(vehicle && site ? { siteName: site.name } : {})
   });
