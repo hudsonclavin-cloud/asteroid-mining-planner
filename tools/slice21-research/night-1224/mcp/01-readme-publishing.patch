@@ -1,0 +1,13 @@
+diff --git a/mcp/README.md b/mcp/README.md
+index 6ce94fb..d3d06a3 100644
+--- a/mcp/README.md
++++ b/mcp/README.md
+@@ -39,7 +39,7 @@ One eligibility check, shared with Aster's planner and Compare pages, now decide
+ 
+ ## Publishing
+ 
+-Restore the two eval files `npm run eval` rewrites (`git checkout -- mcp/eval/slice15-eval-report.json mcp/eval/slice15-eval-summary.md`) before `npm publish`: the publish gate refuses a dirty tree.
++`npm publish` first runs the publish gate: the clean-tree check, the build, the eval and its pass assertion. The gate restores the two eval files itself when only `generatedAt` or `origin` changed, and any other change in them fails the publish. After running `npm run eval` by hand, restore them (`git checkout -- mcp/eval/slice15-eval-report.json mcp/eval/slice15-eval-summary.md`), because the gate refuses a dirty tree.
+ 
+ ## Resources (4)
+ 
