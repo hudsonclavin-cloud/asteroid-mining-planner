@@ -38,7 +38,7 @@ export const dlaFeasibilityInputSchema = z.object({
   designation: z.string().trim().min(1),
   departureDate: z.string().regex(utcDateSchemaPattern()),
   tofDays: z.number().positive(),
-  M: z.union([z.literal(0), z.literal(1), z.literal(2)]).default(0),
+  M: z.literal([0, 1, 2]).default(0),
   siteId: z.string().trim().min(1).optional()
 });
 

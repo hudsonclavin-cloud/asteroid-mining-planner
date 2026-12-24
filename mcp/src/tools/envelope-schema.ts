@@ -37,7 +37,9 @@ export const evidenceEnvelopeOutputSchema = z.object({
   envelope_version: z.literal('1'),
   tool: z.string(),
   as_of: z.string().optional(),
-  value: z.unknown().nullable(),
+  // Optional so that the advertised JSON schema stays the one 0.2.0 published: zod 4 lists a bare
+  // z.unknown() under `required`, zod 3 did not. Every envelope the server builds carries `value`.
+  value: z.unknown().nullable().optional(),
   confidence: confidenceSchema,
   provenance: z.array(sourceRefSchema),
   assumptions: z.array(z.string()),
