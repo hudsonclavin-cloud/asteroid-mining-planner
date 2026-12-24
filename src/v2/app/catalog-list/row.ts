@@ -7,6 +7,8 @@ import {
   isNearZeroC3Degenerate,
   nearZeroC3HiddenNotice,
 } from '../../porkchop/near-zero-c3.js';
+import { isBestWindowNotCertified } from '../../porkchop/best-window-support.js';
+import { EL6_NOT_CERTIFIED_CHIP } from '../../porkchop/eligibility-copy.js';
 import { fullTierDisclosure, legendLineFor } from '../../porkchop/tier-disclosure.js';
 import { requestFocus, selectBody, selectedBodySignal } from '../ui-store/index.js';
 import { CATALOG_LIST_ROW_HEIGHT_PX, type CatalogListRowData } from './types.js';
@@ -23,9 +25,13 @@ export interface CatalogRowRenderOptions {
  * S18 Item 3: an L0 body does not exist (verified impact / disintegration) or
  * cannot be propagated, so a LOW C3 / HIGH C3 badge would grade a transfer
  * that cannot happen. Only the two QUALITY statuses are suppressed; 'prop
- * fail' and 'unconv.' are not quality claims and stay. Non-L0 rows untouched.
+ * fail' and 'unconv.' are not quality claims and stay. Outside L0, only a LOW C3
+ * badge on a window the eligibility check refuses is suppressed (S21-R2).
  */
-function isSuppressedQualityBadge(data: CatalogListRowData): boolean {
+function isSuppressedQualityBadge(data: CatalogListRowData, notCertified: boolean): boolean {
+  if (notCertified && data.screen.status === 'low_departure_c3') {
+    return true;
+  }
   return (
     data.tier.tier === 'L0' &&
     (data.screen.status === 'low_departure_c3' || data.screen.status === 'high_departure_c3')
@@ -61,6 +67,8 @@ export function renderRow(
     data.screen.isNearZeroC3Degenerate ?? isNearZeroC3Degenerate(data.screen.minC3);
   const hideNearZeroC3 = options.hideNearZeroC3 === true && nearZeroC3Flagged;
   const hiddenNotice = nearZeroC3HiddenNotice(options.nearZeroC3HiddenCount ?? 1);
+  const notCertified = isBestWindowNotCertified(data.tier, data.screen);
+  const tierDisclosure = fullTierDisclosure(data.tier) ?? legendLineFor(data.tier.tier);
   // S18 Item 3: keep the number (a real two-body result) but read it as context,
   // not as a grade. A null C3 already renders '—' and needs no context.
   const deEmphasizeC3 = data.tier.tier === 'L0' && data.screen.minC3 !== null;
@@ -163,7 +171,7 @@ export function renderRow(
               maxWidth: '100%',
             },
           },
-          isSuppressedQualityBadge(data)
+          isSuppressedQualityBadge(data, notCertified)
             ? null
             : StatusBadge({ status: data.screen.status }),
           NearZeroC3Badge({ flagged: nearZeroC3Flagged && !hideNearZeroC3 }),
@@ -182,7 +190,7 @@ export function renderRow(
             label: data.tier.tier,
             // S18 Item 5: the FULL disclosure sentence (values from the committed
             // artifact), never the slug; the legend line if a value is missing.
-            title: fullTierDisclosure(data.tier) ?? legendLineFor(data.tier.tier),
+            title: tierDisclosure,
           }),
         ),
       ),
@@ -239,6 +247,8 @@ export function renderRow(
                 marginTop: '4px',
                 color: '#aaa',
                 fontSize: '11px',
+                // The flag can take a third line in the 320px sidebar; the row's height is fixed.
+                ...(notCertified ? { lineHeight: 1.1, marginTop: '2px' } : {}),
               },
             },
             h('span', null, `${data.orbitClass}${data.screen.isCoOrbital ? ' · co-orbital' : ''}`),
@@ -251,6 +261,15 @@ export function renderRow(
                     C3Value({ value: data.screen.minC3, unit: 'km²/s²', grid: c3GridDescriptor, refusal: '—', prefix: 'C3' }),
                     ` · ${C3_FAMILY_CONTEXT}`,
                   ],
+              // S21-R2: the flag beside a refused window's C3; the reason is on hover. It never
+              // breaks between its two words.
+              notCertified
+                ? h(
+                    'span',
+                    { style: { whiteSpace: 'nowrap', marginLeft: '6px' } },
+                    StatusBadge({ status: 'not_certified', label: EL6_NOT_CERTIFIED_CHIP, title: tierDisclosure, compact: true }),
+                  )
+                : null,
             ),
           ),
     ),
