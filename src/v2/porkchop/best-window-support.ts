@@ -1,6 +1,6 @@
 // S21-R2 (a), the catalog honesty interim: does a body's cached best window pass the
 // orbitSupport part of the eligibility check? The site's own copy of the MCP's
-// `bestWindowEligibility` (mcp/src/tools/best-window.ts); the site does not import from mcp/.
+// `bestWindowEligibility` (the MCP's best-window.ts); the site does not import from mcp/.
 // tests/v2-best-window-support.test.mjs holds the two equal over every committed body.
 //
 // Pure module: no app/ or view imports.
