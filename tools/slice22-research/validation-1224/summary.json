@@ -1,0 +1,141 @@
+{
+ "queue": {
+  "total": 200,
+  "done": 198,
+  "failed": 2,
+  "todo": 0
+ },
+ "failed": [
+  {
+   "des": "24P",
+   "stratum": "structurally-blind-comet",
+   "reason": "ambiguous designation: 12 records, 0 with epoch-yr 2023 (catalog element epoch JD 2460190.5)"
+  },
+  {
+   "des": "73P-B",
+   "stratum": "structurally-blind-comet",
+   "reason": "ambiguous designation: 28 records, 20 with epoch-yr 2006 (catalog element epoch JD 2453880.5)"
+  }
+ ],
+ "resolvedByApparition": [
+  {
+   "des": "67P",
+   "reason": "apparition record 90000703 (epoch-yr 2015) of 9"
+  }
+ ],
+ "requests": {
+  "n": 201,
+  "refusals": 0,
+  "p50_s": 3.606,
+  "p95_s": 3.7,
+  "max_s": 4.361,
+  "mean_s": 3.490855721393037,
+  "cycle_p50_s": 4.714,
+  "cycle_mean_s": 4.602144999999999,
+  "wall_s": 920.429,
+  "requestsPerBody": 1.005
+ },
+ "projection41906": {
+  "at_p50_plus_1p1s_gap_h": 54.78045444444444,
+  "at_measured_mean_cycle_h": 53.57152454722222,
+  "at_measured_mean_cycle_and_requests_per_body_h": 53.83938216995833
+ },
+ "sameSide": [
+  {
+   "spacing_d": 14,
+   "bodies": 40,
+   "uncoveredSamples": 0,
+   "bodiesWithUncovered": 0
+  },
+  {
+   "spacing_d": 28,
+   "bodies": 40,
+   "uncoveredSamples": 0,
+   "bodiesWithUncovered": 0
+  },
+  {
+   "spacing_d": 56,
+   "bodies": 40,
+   "uncoveredSamples": 0,
+   "bodiesWithUncovered": 0
+  },
+  {
+   "spacing_d": 91,
+   "bodies": 40,
+   "uncoveredSamples": 8,
+   "bodiesWithUncovered": 1
+  },
+  {
+   "spacing_d": 182,
+   "bodies": 40,
+   "uncoveredSamples": 8,
+   "bodiesWithUncovered": 1
+  },
+  {
+   "spacing_d": 364,
+   "bodies": 40,
+   "uncoveredSamples": 8,
+   "bodiesWithUncovered": 1
+  }
+ ],
+ "truthBytes": {
+  "responses": 201,
+  "rawTotal": 45994403,
+  "gzTotal": 14637056,
+  "rawPerBody": 232294.96464646465,
+  "gzPerBody": 73924.52525252526
+ },
+ "phaseB": {
+  "bodies": 41706,
+  "hours_at_mean_cycle": 53.58242907412499,
+  "rawTruthGB": 9.688093795545454,
+  "gzTruthGB": 3.0830962501818187
+ },
+ "control3": [
+  {
+   "des": "433",
+   "records": 1044,
+   "fixtureRecords": 1044,
+   "identicalRecords": 1044,
+   "epochsAligned": true,
+   "maxPosDiffKm": 0,
+   "maxPosDiffAtJd": null,
+   "maxVelDiffKmS": 0,
+   "solutionNow": "JPL#659",
+   "solutionFixture": "JPL#659"
+  },
+  {
+   "des": "2010 KD",
+   "records": 1044,
+   "fixtureRecords": 1044,
+   "identicalRecords": 1044,
+   "epochsAligned": true,
+   "maxPosDiffKm": 0,
+   "maxPosDiffAtJd": null,
+   "maxVelDiffKmS": 0,
+   "solutionNow": "JPL#19",
+   "solutionFixture": "JPL#19"
+  },
+  {
+   "des": "99942",
+   "records": 1044,
+   "fixtureRecords": 1044,
+   "identicalRecords": 1044,
+   "epochsAligned": true,
+   "maxPosDiffKm": 0,
+   "maxPosDiffAtJd": null,
+   "maxVelDiffKmS": 0,
+   "solutionNow": "JPL#220",
+   "solutionFixture": "JPL#220"
+  }
+ ],
+ "solutionDates": {
+  "bodies": 198,
+  "after_2026_05_01": 21,
+  "noSolutionLine": 0
+ },
+ "controls": {
+  "anchorSelfMaxKm": 0.0000046120478069289665,
+  "anchorSelfPass": true
+ }
+}
