@@ -1,0 +1,11 @@
+control	detail
+file	copy of raw/full_earth_2026-2060_1d.txt.gz, first digit of X in the 2461406.5 (2027-Jan-01) record: -2.540615081997716E+07 -> -3.540615081997716E+07, re-gzipped; manifest unchanged
+night-checks exit	1 (expected non-zero)
+check:integrity	FAIL
+check:counts	PASS
+check:overlap	FAIL
+check:interp	PASS
+check:shaVs1219	counted
+check:seconds	counted
+check:bytes	counted
+overlap earth	earth	5479	5478	1	NO

@@ -1,0 +1,8 @@
+check	result	detail
+integrity	PASS	{"responses":142,"failing":0,"pass":true}
+counts	PASS	{"failing":0,"pass":true}
+overlap	PASS	{"failing":0,"pass":true}
+interp	PASS	{"failing":0,"pass":true}
+shaVs1219	counted	{"equal":0,"different":142,"noRow":0}
+seconds	counted	{"n":142,"p50":3.335,"p95":4.229,"max":5.947,"total":403.1}
+bytes	counted	{"raw":104596853,"gz":29923402,"largestGz":854845}

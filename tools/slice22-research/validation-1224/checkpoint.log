@@ -1,0 +1,217 @@
+2026-12-24T08:18:48.328Z	todo=200	done=0	failed=0	elapsed_s=0	start
+2026-12-24T08:18:49.770Z	todo=199	done=1	failed=0	elapsed_s=1	476601 done
+2026-12-24T08:18:54.651Z	todo=198	done=2	failed=0	elapsed_s=6	2022 WV4 done
+2026-12-24T08:18:59.441Z	todo=197	done=3	failed=0	elapsed_s=11	2021 EF done
+2026-12-24T08:19:04.199Z	todo=196	done=4	failed=0	elapsed_s=16	2006 MY1 done
+2026-12-24T08:19:08.970Z	todo=195	done=5	failed=0	elapsed_s=21	2018 BN5 done
+2026-12-24T08:19:13.685Z	todo=194	done=6	failed=0	elapsed_s=25	1996 TC1 done
+2026-12-24T08:19:18.428Z	todo=193	done=7	failed=0	elapsed_s=30	2008 EN6 done
+2026-12-24T08:19:20.088Z	todo=192	done=8	failed=0	elapsed_s=32	265661 done
+2026-12-24T08:19:23.203Z	todo=191	done=9	failed=0	elapsed_s=35	2018 QU done
+2026-12-24T08:19:27.943Z	todo=190	done=10	failed=0	elapsed_s=40	2020 MS done
+2026-12-24T08:19:32.528Z	todo=189	done=11	failed=0	elapsed_s=44	9202 done
+2026-12-24T08:19:37.225Z	todo=188	done=12	failed=0	elapsed_s=49	2020 TH7 done
+2026-12-24T08:19:41.939Z	todo=187	done=13	failed=0	elapsed_s=54	2021 UK3 done
+2026-12-24T08:19:46.631Z	todo=186	done=14	failed=0	elapsed_s=58	2022 SD38 done
+2026-12-24T08:19:48.359Z	todo=186	done=14	failed=0	elapsed_s=60	heartbeat
+2026-12-24T08:19:49.064Z	todo=185	done=15	failed=0	elapsed_s=61	2019 SG3 done
+2026-12-24T08:19:51.347Z	todo=184	done=16	failed=0	elapsed_s=63	2021 LW8 done
+2026-12-24T08:19:56.057Z	todo=183	done=17	failed=0	elapsed_s=68	2022 DV4 done
+2026-12-24T08:20:00.769Z	todo=182	done=18	failed=0	elapsed_s=72	2021 CH6 done
+2026-12-24T08:20:05.498Z	todo=181	done=19	failed=0	elapsed_s=77	2017 BD6 done
+2026-12-24T08:20:10.087Z	todo=180	done=20	failed=0	elapsed_s=82	315508 done
+2026-12-24T08:20:14.842Z	todo=179	done=21	failed=0	elapsed_s=87	2019 RB2 done
+2026-12-24T08:20:19.528Z	todo=178	done=22	failed=0	elapsed_s=91	2020 GP1 done
+2026-12-24T08:20:24.272Z	todo=177	done=23	failed=0	elapsed_s=96	2023 SC3 done
+2026-12-24T08:20:29.014Z	todo=176	done=24	failed=0	elapsed_s=101	2013 CU82 done
+2026-12-24T08:20:33.713Z	todo=175	done=25	failed=0	elapsed_s=105	2024 GM done
+2026-12-24T08:20:38.287Z	todo=174	done=26	failed=0	elapsed_s=110	388838 done
+2026-12-24T08:20:42.997Z	todo=173	done=27	failed=0	elapsed_s=115	2017 BD30 done
+2026-12-24T08:20:47.701Z	todo=172	done=28	failed=0	elapsed_s=119	2013 UU1 done
+2026-12-24T08:20:48.374Z	todo=172	done=28	failed=0	elapsed_s=120	heartbeat
+2026-12-24T08:20:52.421Z	todo=171	done=29	failed=0	elapsed_s=124	2017 VQ14 done
+2026-12-24T08:20:57.176Z	todo=170	done=30	failed=0	elapsed_s=129	2012 LH11 done
+2026-12-24T08:21:01.871Z	todo=169	done=31	failed=0	elapsed_s=134	2025 EZ3 done
+2026-12-24T08:21:06.543Z	todo=168	done=32	failed=0	elapsed_s=138	2023 UT done
+2026-12-24T08:21:11.271Z	todo=167	done=33	failed=0	elapsed_s=143	2023 SY done
+2026-12-24T08:21:15.951Z	todo=166	done=34	failed=0	elapsed_s=148	2022 CE1 done
+2026-12-24T08:21:20.618Z	todo=165	done=35	failed=0	elapsed_s=152	2024 YJ8 done
+2026-12-24T08:21:25.903Z	todo=164	done=36	failed=0	elapsed_s=158	2016 FL13 done
+2026-12-24T08:21:30.778Z	todo=163	done=37	failed=0	elapsed_s=162	2024 WR3 done
+2026-12-24T08:21:35.560Z	todo=162	done=38	failed=0	elapsed_s=167	2020 XQ2 done
+2026-12-24T08:21:40.362Z	todo=161	done=39	failed=0	elapsed_s=172	2019 AS13 done
+2026-12-24T08:21:45.143Z	todo=160	done=40	failed=0	elapsed_s=177	2021 DY1 done
+2026-12-24T08:21:48.389Z	todo=160	done=40	failed=0	elapsed_s=180	heartbeat
+2026-12-24T08:21:49.061Z	todo=159	done=41	failed=0	elapsed_s=181	38091 done
+2026-12-24T08:21:53.822Z	todo=158	done=42	failed=0	elapsed_s=185	2021 PM23 done
+2026-12-24T08:21:58.619Z	todo=157	done=43	failed=0	elapsed_s=190	1998 LE done
+2026-12-24T08:22:03.707Z	todo=156	done=44	failed=0	elapsed_s=195	2019 AW3 done
+2026-12-24T08:22:08.544Z	todo=155	done=45	failed=0	elapsed_s=200	2018 LD16 done
+2026-12-24T08:22:13.274Z	todo=154	done=46	failed=0	elapsed_s=205	2024 KM done
+2026-12-24T08:22:18.100Z	todo=153	done=47	failed=0	elapsed_s=210	2017 UP1 done
+2026-12-24T08:22:22.820Z	todo=152	done=48	failed=0	elapsed_s=214	2016 CD32 done
+2026-12-24T08:22:27.562Z	todo=151	done=49	failed=0	elapsed_s=219	2012 QP17 done
+2026-12-24T08:22:33.283Z	todo=150	done=50	failed=0	elapsed_s=225	2016 WR48 done
+2026-12-24T08:22:38.044Z	todo=149	done=51	failed=0	elapsed_s=230	2025 HP3 done
+2026-12-24T08:22:42.770Z	todo=148	done=52	failed=0	elapsed_s=234	2010 XB73 done
+2026-12-24T08:22:47.452Z	todo=147	done=53	failed=0	elapsed_s=239	2021 GG13 done
+2026-12-24T08:22:48.392Z	todo=147	done=53	failed=0	elapsed_s=240	heartbeat
+2026-12-24T08:22:52.131Z	todo=146	done=54	failed=0	elapsed_s=244	2020 SK5 done
+2026-12-24T08:22:56.852Z	todo=145	done=55	failed=0	elapsed_s=249	2008 JW2 done
+2026-12-24T08:23:01.597Z	todo=144	done=56	failed=0	elapsed_s=253	2008 SH82 done
+2026-12-24T08:23:06.304Z	todo=143	done=57	failed=0	elapsed_s=258	2002 XS90 done
+2026-12-24T08:23:10.991Z	todo=142	done=58	failed=0	elapsed_s=263	2018 MB5 done
+2026-12-24T08:23:15.729Z	todo=141	done=59	failed=0	elapsed_s=267	2025 KW7 done
+2026-12-24T08:23:20.532Z	todo=140	done=60	failed=0	elapsed_s=272	2003 CQ20 done
+2026-12-24T08:23:25.243Z	todo=139	done=61	failed=0	elapsed_s=277	2019 JO3 done
+2026-12-24T08:23:29.957Z	todo=138	done=62	failed=0	elapsed_s=282	2025 CN2 done
+2026-12-24T08:23:34.551Z	todo=137	done=63	failed=0	elapsed_s=286	35107 done
+2026-12-24T08:23:39.285Z	todo=136	done=64	failed=0	elapsed_s=291	2023 EV2 done
+2026-12-24T08:23:44.002Z	todo=135	done=65	failed=0	elapsed_s=296	2024 LU done
+2026-12-24T08:23:48.395Z	todo=135	done=65	failed=0	elapsed_s=300	heartbeat
+2026-12-24T08:23:48.705Z	todo=134	done=66	failed=0	elapsed_s=300	2023 FS11 done
+2026-12-24T08:23:53.440Z	todo=133	done=67	failed=0	elapsed_s=305	2001 WN15 done
+2026-12-24T08:23:58.157Z	todo=132	done=68	failed=0	elapsed_s=310	2004 DK1 done
+2026-12-24T08:24:02.937Z	todo=131	done=69	failed=0	elapsed_s=315	2018 GG5 done
+2026-12-24T08:24:07.737Z	todo=130	done=70	failed=0	elapsed_s=319	2017 FP2 done
+2026-12-24T08:24:12.435Z	todo=129	done=71	failed=0	elapsed_s=324	2024 MR1 done
+2026-12-24T08:24:17.001Z	todo=128	done=72	failed=0	elapsed_s=329	304088 done
+2026-12-24T08:24:21.696Z	todo=127	done=73	failed=0	elapsed_s=333	2024 AL done
+2026-12-24T08:24:26.388Z	todo=126	done=74	failed=0	elapsed_s=338	2025 OV20 done
+2026-12-24T08:24:31.111Z	todo=125	done=75	failed=0	elapsed_s=343	2014 KS40 done
+2026-12-24T08:24:35.702Z	todo=124	done=76	failed=0	elapsed_s=347	523816 done
+2026-12-24T08:24:40.444Z	todo=123	done=77	failed=0	elapsed_s=352	2012 TX78 done
+2026-12-24T08:24:45.175Z	todo=122	done=78	failed=0	elapsed_s=357	2007 YU56 done
+2026-12-24T08:24:48.397Z	todo=122	done=78	failed=0	elapsed_s=360	heartbeat
+2026-12-24T08:24:49.092Z	todo=121	done=79	failed=0	elapsed_s=361	2023 NN done
+2026-12-24T08:24:53.657Z	todo=120	done=80	failed=0	elapsed_s=365	231134 done
+2026-12-24T08:24:58.379Z	todo=119	done=81	failed=0	elapsed_s=370	2006 SK450 done
+2026-12-24T08:25:03.074Z	todo=118	done=82	failed=0	elapsed_s=375	2025 WW4 done
+2026-12-24T08:25:07.776Z	todo=117	done=83	failed=0	elapsed_s=379	2026 FH1 done
+2026-12-24T08:25:12.469Z	todo=116	done=84	failed=0	elapsed_s=384	2022 SC9 done
+2026-12-24T08:25:17.231Z	todo=115	done=85	failed=0	elapsed_s=389	2026 DS done
+2026-12-24T08:25:21.962Z	todo=114	done=86	failed=0	elapsed_s=394	2017 BF3 done
+2026-12-24T08:25:26.649Z	todo=113	done=87	failed=0	elapsed_s=398	2019 BF5 done
+2026-12-24T08:25:31.382Z	todo=112	done=88	failed=0	elapsed_s=403	2020 AE1 done
+2026-12-24T08:25:36.112Z	todo=111	done=89	failed=0	elapsed_s=408	2025 MB1 done
+2026-12-24T08:25:40.808Z	todo=110	done=90	failed=0	elapsed_s=412	1997 XS2 done
+2026-12-24T08:25:45.520Z	todo=109	done=91	failed=0	elapsed_s=417	2022 YW2 done
+2026-12-24T08:25:48.404Z	todo=109	done=91	failed=0	elapsed_s=420	heartbeat
+2026-12-24T08:25:48.959Z	todo=108	done=92	failed=0	elapsed_s=421	162635 done
+2026-12-24T08:25:53.678Z	todo=107	done=93	failed=0	elapsed_s=425	2014 NE64 done
+2026-12-24T08:25:58.378Z	todo=106	done=94	failed=0	elapsed_s=430	2019 SK4 done
+2026-12-24T08:26:03.088Z	todo=105	done=95	failed=0	elapsed_s=435	2025 TM11 done
+2026-12-24T08:26:07.803Z	todo=104	done=96	failed=0	elapsed_s=439	2014 TW32 done
+2026-12-24T08:26:12.538Z	todo=103	done=97	failed=0	elapsed_s=444	2016 UO41 done
+2026-12-24T08:26:17.267Z	todo=102	done=98	failed=0	elapsed_s=449	2017 VL13 done
+2026-12-24T08:26:21.945Z	todo=101	done=99	failed=0	elapsed_s=454	2024 JA done
+2026-12-24T08:26:26.682Z	todo=100	done=100	failed=0	elapsed_s=458	2024 BX done
+2026-12-24T08:26:31.395Z	todo=99	done=101	failed=0	elapsed_s=463	2025 CT done
+2026-12-24T08:26:36.201Z	todo=98	done=102	failed=0	elapsed_s=468	2021 WZ3 done
+2026-12-24T08:26:40.896Z	todo=97	done=103	failed=0	elapsed_s=473	2022 YC2 done
+2026-12-24T08:26:45.632Z	todo=96	done=104	failed=0	elapsed_s=477	2022 VE2 done
+2026-12-24T08:26:48.411Z	todo=96	done=104	failed=0	elapsed_s=480	heartbeat
+2026-12-24T08:26:48.968Z	todo=95	done=105	failed=0	elapsed_s=481	620080 done
+2026-12-24T08:26:53.697Z	todo=94	done=106	failed=0	elapsed_s=485	2023 JQ6 done
+2026-12-24T08:26:58.381Z	todo=93	done=107	failed=0	elapsed_s=490	2020 HP4 done
+2026-12-24T08:27:03.107Z	todo=92	done=108	failed=0	elapsed_s=495	2021 TC21 done
+2026-12-24T08:27:07.873Z	todo=91	done=109	failed=0	elapsed_s=500	2019 WS2 done
+2026-12-24T08:27:12.592Z	todo=90	done=110	failed=0	elapsed_s=504	2016 EW27 done
+2026-12-24T08:27:17.314Z	todo=89	done=111	failed=0	elapsed_s=509	2022 SZ7 done
+2026-12-24T08:27:22.034Z	todo=88	done=112	failed=0	elapsed_s=514	2023 RL6 done
+2026-12-24T08:27:26.769Z	todo=87	done=113	failed=0	elapsed_s=518	2004 JO20 done
+2026-12-24T08:27:31.494Z	todo=86	done=114	failed=0	elapsed_s=523	2015 JF done
+2026-12-24T08:27:36.208Z	todo=85	done=115	failed=0	elapsed_s=528	2026 FC1 done
+2026-12-24T08:27:40.960Z	todo=84	done=116	failed=0	elapsed_s=533	2021 SZ4 done
+2026-12-24T08:27:45.700Z	todo=83	done=117	failed=0	elapsed_s=537	2018 RA3 done
+2026-12-24T08:27:48.415Z	todo=83	done=117	failed=0	elapsed_s=540	heartbeat
+2026-12-24T08:27:49.136Z	todo=82	done=118	failed=0	elapsed_s=541	2016 AU193 done
+2026-12-24T08:27:53.840Z	todo=81	done=119	failed=0	elapsed_s=546	2023 EH done
+2026-12-24T08:27:58.566Z	todo=80	done=120	failed=0	elapsed_s=550	2020 WU2 done
+2026-12-24T08:28:03.265Z	todo=79	done=121	failed=0	elapsed_s=555	2023 FK2 done
+2026-12-24T08:28:07.985Z	todo=78	done=122	failed=0	elapsed_s=560	2009 HE21 done
+2026-12-24T08:28:12.682Z	todo=77	done=123	failed=0	elapsed_s=564	2019 JU7 done
+2026-12-24T08:28:17.382Z	todo=76	done=124	failed=0	elapsed_s=569	2023 QT4 done
+2026-12-24T08:28:22.105Z	todo=75	done=125	failed=0	elapsed_s=574	2016 RW40 done
+2026-12-24T08:28:26.815Z	todo=74	done=126	failed=0	elapsed_s=578	2005 WP3 done
+2026-12-24T08:28:31.511Z	todo=73	done=127	failed=0	elapsed_s=583	2021 PB17 done
+2026-12-24T08:28:36.103Z	todo=72	done=128	failed=0	elapsed_s=588	444584 done
+2026-12-24T08:28:40.674Z	todo=71	done=129	failed=0	elapsed_s=592	436724 done
+2026-12-24T08:28:45.390Z	todo=70	done=130	failed=0	elapsed_s=597	2016 US31 done
+2026-12-24T08:28:48.431Z	todo=70	done=130	failed=0	elapsed_s=600	heartbeat
+2026-12-24T08:28:49.126Z	todo=69	done=131	failed=0	elapsed_s=601	2023 RG15 done
+2026-12-24T08:28:53.714Z	todo=68	done=132	failed=0	elapsed_s=605	851471 done
+2026-12-24T08:28:58.422Z	todo=67	done=133	failed=0	elapsed_s=610	2024 PZ done
+2026-12-24T08:29:03.150Z	todo=66	done=134	failed=0	elapsed_s=615	2023 TQ1 done
+2026-12-24T08:29:07.877Z	todo=65	done=135	failed=0	elapsed_s=620	2010 SJ13 done
+2026-12-24T08:29:12.591Z	todo=64	done=136	failed=0	elapsed_s=624	2016 TQ done
+2026-12-24T08:29:17.329Z	todo=63	done=137	failed=0	elapsed_s=629	2025 TQ5 done
+2026-12-24T08:29:22.087Z	todo=62	done=138	failed=0	elapsed_s=634	2021 CF1 done
+2026-12-24T08:29:26.791Z	todo=61	done=139	failed=0	elapsed_s=638	2025 TM done
+2026-12-24T08:29:31.510Z	todo=60	done=140	failed=0	elapsed_s=643	2020 FE4 done
+2026-12-24T08:29:36.246Z	todo=59	done=141	failed=0	elapsed_s=648	2022 LJ done
+2026-12-24T08:29:40.935Z	todo=58	done=142	failed=0	elapsed_s=653	2022 CE done
+2026-12-24T08:29:45.628Z	todo=57	done=143	failed=0	elapsed_s=657	2022 ML done
+2026-12-24T08:29:48.445Z	todo=57	done=143	failed=0	elapsed_s=660	heartbeat
+2026-12-24T08:29:49.130Z	todo=56	done=144	failed=0	elapsed_s=661	2025 SP20 done
+2026-12-24T08:29:53.854Z	todo=55	done=145	failed=0	elapsed_s=666	2022 KA4 done
+2026-12-24T08:29:58.597Z	todo=54	done=146	failed=0	elapsed_s=670	2015 VP66 done
+2026-12-24T08:30:03.311Z	todo=53	done=147	failed=0	elapsed_s=675	2012 UU68 done
+2026-12-24T08:30:08.007Z	todo=52	done=148	failed=0	elapsed_s=680	2019 KE3 done
+2026-12-24T08:30:12.727Z	todo=51	done=149	failed=0	elapsed_s=684	2022 CT4 done
+2026-12-24T08:30:17.447Z	todo=50	done=150	failed=0	elapsed_s=689	2017 EL done
+2026-12-24T08:30:22.174Z	todo=49	done=151	failed=0	elapsed_s=694	2012 BB124 done
+2026-12-24T08:30:26.889Z	todo=48	done=152	failed=0	elapsed_s=699	2026 DP done
+2026-12-24T08:30:31.595Z	todo=47	done=153	failed=0	elapsed_s=703	2023 BQ7 done
+2026-12-24T08:30:36.331Z	todo=46	done=154	failed=0	elapsed_s=708	2016 YH done
+2026-12-24T08:30:41.053Z	todo=45	done=155	failed=0	elapsed_s=713	2019 QQ done
+2026-12-24T08:30:45.616Z	todo=44	done=156	failed=0	elapsed_s=717	341843 done
+2026-12-24T08:30:48.456Z	todo=44	done=156	failed=0	elapsed_s=720	heartbeat
+2026-12-24T08:30:49.154Z	todo=43	done=157	failed=0	elapsed_s=721	2020 RY2 done
+2026-12-24T08:30:53.857Z	todo=42	done=158	failed=0	elapsed_s=726	2023 OL1 done
+2026-12-24T08:30:58.572Z	todo=41	done=159	failed=0	elapsed_s=730	2024 SB5 done
+2026-12-24T08:31:03.322Z	todo=40	done=160	failed=0	elapsed_s=735	2008 PR9 done
+2026-12-24T08:31:08.004Z	todo=39	done=161	failed=0	elapsed_s=740	2021 LR3 done
+2026-12-24T08:31:12.696Z	todo=38	done=162	failed=0	elapsed_s=744	2024 TE3 done
+2026-12-24T08:31:17.411Z	todo=37	done=163	failed=0	elapsed_s=749	2019 DY1 done
+2026-12-24T08:31:22.102Z	todo=36	done=164	failed=0	elapsed_s=754	2020 OC done
+2026-12-24T08:31:26.895Z	todo=35	done=165	failed=0	elapsed_s=759	2022 JA1 done
+2026-12-24T08:31:31.694Z	todo=34	done=166	failed=0	elapsed_s=763	2018 SP2 done
+2026-12-24T08:31:36.260Z	todo=33	done=167	failed=0	elapsed_s=768	468452 done
+2026-12-24T08:31:40.985Z	todo=32	done=168	failed=0	elapsed_s=773	2008 GU20 done
+2026-12-24T08:31:45.759Z	todo=31	done=169	failed=0	elapsed_s=777	2024 HC done
+2026-12-24T08:31:48.464Z	todo=31	done=169	failed=0	elapsed_s=780	heartbeat
+2026-12-24T08:31:49.158Z	todo=30	done=170	failed=0	elapsed_s=781	2025 YE1 done
+2026-12-24T08:31:53.884Z	todo=29	done=171	failed=0	elapsed_s=786	2022 OT2 done
+2026-12-24T08:31:58.580Z	todo=28	done=172	failed=0	elapsed_s=790	2003 RS1 done
+2026-12-24T08:32:03.293Z	todo=27	done=173	failed=0	elapsed_s=795	2019 UQ5 done
+2026-12-24T08:32:08.017Z	todo=26	done=174	failed=0	elapsed_s=800	2020 JX1 done
+2026-12-24T08:32:12.717Z	todo=25	done=175	failed=0	elapsed_s=804	2025 AZ3 done
+2026-12-24T08:32:17.277Z	todo=24	done=176	failed=0	elapsed_s=809	390725 done
+2026-12-24T08:32:21.840Z	todo=23	done=177	failed=0	elapsed_s=814	524471 done
+2026-12-24T08:32:26.545Z	todo=22	done=178	failed=0	elapsed_s=818	2017 FL127 done
+2026-12-24T08:32:31.274Z	todo=21	done=179	failed=0	elapsed_s=823	2015 KP157 done
+2026-12-24T08:32:36.003Z	todo=20	done=180	failed=0	elapsed_s=828	2002 EN7 done
+2026-12-24T08:32:40.732Z	todo=19	done=181	failed=0	elapsed_s=832	2023 HS2 done
+2026-12-24T08:32:45.332Z	todo=18	done=182	failed=0	elapsed_s=837	661492 done
+2026-12-24T08:32:48.479Z	todo=18	done=182	failed=0	elapsed_s=840	heartbeat
+2026-12-24T08:32:49.214Z	todo=17	done=183	failed=0	elapsed_s=841	2021 NL done
+2026-12-24T08:32:53.911Z	todo=16	done=184	failed=0	elapsed_s=846	2022 WV2 done
+2026-12-24T08:32:58.641Z	todo=15	done=185	failed=0	elapsed_s=850	2019 YG7 done
+2026-12-24T08:33:03.535Z	todo=14	done=186	failed=0	elapsed_s=855	2005 YC done
+2026-12-24T08:33:08.267Z	todo=13	done=187	failed=0	elapsed_s=860	2017 CA33 done
+2026-12-24T08:33:13.007Z	todo=12	done=188	failed=0	elapsed_s=865	2005 TC done
+2026-12-24T08:33:17.710Z	todo=11	done=189	failed=0	elapsed_s=869	2026 CW4 done
+2026-12-24T08:33:22.429Z	todo=10	done=190	failed=0	elapsed_s=874	2022 KL8 done
+2026-12-24T08:33:27.149Z	todo=9	done=191	failed=0	elapsed_s=879	2021 N1 done
+2026-12-24T08:33:31.866Z	todo=8	done=192	failed=0	elapsed_s=884	405P done
+2026-12-24T08:33:36.623Z	todo=7	done=193	failed=0	elapsed_s=888	141P-H done
+2026-12-24T08:33:45.476Z	todo=6	done=194	failed=0	elapsed_s=897	67P done
+2026-12-24T08:33:48.480Z	todo=6	done=194	failed=0	elapsed_s=900	heartbeat
+2026-12-24T08:33:49.207Z	todo=5	done=195	failed=0	elapsed_s=901	73P-BS done
+2026-12-24T08:33:53.911Z	todo=4	done=196	failed=0	elapsed_s=906	384P done
+2026-12-24T08:33:58.696Z	todo=3	done=197	failed=0	elapsed_s=910	162P done
+2026-12-24T08:34:02.979Z	todo=2	done=197	failed=1	elapsed_s=915	24P failed: ambiguous designation: 12 records, 0 with epoch-yr 2023 (catalog element epoch JD 2460190.5)
+2026-12-24T08:34:07.732Z	todo=1	done=198	failed=1	elapsed_s=919	73P-AN done
+2026-12-24T08:34:12.022Z	todo=0	done=198	failed=2	elapsed_s=924	73P-B failed: ambiguous designation: 28 records, 20 with epoch-yr 2006 (catalog element epoch JD 2453880.5)
+2026-12-24T08:34:12.023Z	todo=0	done=198	failed=2	elapsed_s=924	queue finished

@@ -1,0 +1,11 @@
+body	chosen_step	chosen_step_h	worst_km_2027	worst_km_2043	worst_km_2059	next_coarser	next_coarser_worst_km_max	synthesis_1km_step_d	pass_1d	ephem_target_source	ephem_center_source
+sun	16d	384	0.1928	0.1782	0.1838	32d	2.125		yes	DE441	DE441
+mercury	6h	6	0.07836	0.07838	0.07838	12h	1.254	0.47	NO	DE441	DE441
+venus	1d	24	0.1818	0.1818	0.1818	2d	2.908	1.53	yes	DE441	DE441
+earth	1d	24	0.09072	0.09287	0.09903	2d	1.577	1.78	yes	DE441	DE441
+moon	12h	12	0.3128	0.3162	0.3171	1d	5.056	0.67	NO	DE441	DE441
+mars	2d	48	0.1302	0.1399	0.1335	4d	2.224	3.27	yes	mar099	DE441
+jupiter	6h	6	0.03465	0.03469	0.03472	12h	0.5277		NO	jup365_merged	jup365_merged
+saturn	1d	24	0.2249	0.2258	0.2132	2d	1.995		yes	sat441l	DE441
+uranus	1d	24	0.3590	0.3771	0.3770	2d	4.126		yes	ura184_merged	ura184_merged
+neptune	1d	24	0.3193	0.3222	0.3229	2d	3.848		yes	nep098_merged	nep098_merged
