@@ -1,0 +1,54 @@
+npm run verify in tw/ws1-proof (a second fresh clone, git clone --no-hardlinks, detached at 125cdc51395ac2b161da9423b30d9b26ec13ec4a), alone on the machine.
+Host vm, v22.24.0, 2026-12-25.
+
+== summary written by ws1work/scripts/verify-proof.sh ==
+before: HEAD 125cdc51395ac2b161da9423b30d9b26ec13ec4a dirty-lines 0
+INVALID: this run was pinned to one CPU core (taskset -c 3) beside a browser batch; two files hit the 120 s per-test timeout (v2-compare-filter-ui, v2-porkchop-filter-ui). Stopped at 22:16Z and rerun unpinned.
+before: HEAD 125cdc51395ac2b161da9423b30d9b26ec13ec4a dirty-lines 0
+before exit 0 2026-12-25T23:26:46Z
+applied 0001
+applied 0002
+applied 0003
+applied 0004
+after exit 0 2026-12-25T23:40:28Z
+
+== BEFORE (unmodified 125cdc5): head and FINAL SUMMARY of logs/ws1-proof-verify-before.log ==
+node -v: v22.24.0
+WARNING: Node v22.24.0 differs from CI's 24 (.nvmrc); results may differ from CI.
+Discovered 174 test files (per-file watchdog: 180000 ms):
+================ FINAL SUMMARY ================
+files discovered:    174
+files passed:        174
+files failed:        0
+files LOAD-TIMEOUT:  0
+tests passed:        748
+tests failed:        0
+wall clock:          741.5s
+accounting:          174 == 174 + 0 + 0 OK
+
+== AFTER (0001, 0002, 0003, 0004 applied with git apply): head and FINAL SUMMARY of logs/ws1-proof-verify-after.log ==
+node -v: v22.24.0
+WARNING: Node v22.24.0 differs from CI's 24 (.nvmrc); results may differ from CI.
+Discovered 177 test files (per-file watchdog: 180000 ms):
+================ FINAL SUMMARY ================
+files discovered:    177
+files passed:        177
+files failed:        0
+files LOAD-TIMEOUT:  0
+tests passed:        760
+tests failed:        0
+wall clock:          819.2s
+accounting:          177 == 177 + 0 + 0 OK
+
+== test files in AFTER that are not in BEFORE ==
+> tests/v2-render-asteroid-cell-mesh-reuse.test.mjs
+> tests/v2-render-asteroid-cell-rebuild.test.mjs
+> tests/v2-render-slice9-partition-order.test.mjs
+
+== git status of the clone after the run ==
+ M src/v2/app/solar-system/runtime.ts
+ M src/v2/render/asteroid-cell-renderer.ts
+ M src/v2/render/slice9-spatial-partition.ts
+?? tests/v2-render-asteroid-cell-mesh-reuse.test.mjs
+?? tests/v2-render-asteroid-cell-rebuild.test.mjs
+?? tests/v2-render-slice9-partition-order.test.mjs

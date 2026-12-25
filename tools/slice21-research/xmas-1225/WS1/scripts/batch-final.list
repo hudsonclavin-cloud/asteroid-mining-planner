@@ -1,0 +1,13 @@
+# The exact patch files, applied in fresh clones and built.
+# ws1-proof-uir1 = 125cdc5 + reference/ui-r1-port + 0001 + 0002 + reference/0003 + 0004
+# ws1-patchset   = 125cdc5 + 0001 + 0002 + 0003 + 0004 (no UI-R1)
+ws1-proof-uir1  final-uir1  live    1440x900  0
+ws1-proof-uir1  final-uir1  live    1440x900  300
+ws1-proof-uir1  final-uir1  paused  1440x900  0
+ws1-proof-uir1  final-uir1  scrub   1440x900  0
+ws1-patchset    final-main  live    1440x900  0
+ws1-patchset    final-main  live    1440x900  300
+ws1-patchset    final-main  scrub   1440x900  0
+ws1-main        main-r3     paused  1440x900  0
+ws1-main        main-r3     live    1440x900  300
+ws1-bad         bad-r3      live    1440x900  0

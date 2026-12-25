@@ -1,0 +1,49 @@
+{
+ "clone": "/root/aster-xmas-1225-A/tw/ws1-main",
+ "node": "v22.24.0",
+ "catalogBodies": 41906,
+ "runtimeBodies": 41906,
+ "bodiesWithEccentricityOneOrMore": [
+  {
+   "designation": "2015 D1",
+   "name": "C/2015 D1 (SOHO)",
+   "e": 1.003535566834499,
+   "aKm": -1255166219.5433092,
+   "H": null,
+   "estimatedRadiusM": null
+  }
+ ],
+ "whatTheRuntimeDoes": [
+  {
+   "designation": "2015 D1",
+   "name": "C/2015 D1 (SOHO)",
+   "catalogIndex": 41890,
+   "e": 1.003535566834499,
+   "aAu": -8.390267947465574,
+   "ellipticByProductTest": false,
+   "runtimeH": 99,
+   "runtimeRadiusM": 250,
+   "hasOrbitLine": false,
+   "inOrbitLineBatch": false,
+   "distanceFromSunAu": 36.464301456703204,
+   "movedIn20YearsM": 0,
+   "equalsAnchorPosition": true
+  }
+ ],
+ "control": {
+  "designation": "433",
+  "name": "433 Eros (A898 PA)",
+  "catalogIndex": 0,
+  "e": 0.22288929294611265,
+  "aAu": 1.4582466091853679,
+  "ellipticByProductTest": true,
+  "runtimeH": 10.39,
+  "runtimeRadiusM": 14839.899761463936,
+  "hasOrbitLine": true,
+  "inOrbitLineBatch": true,
+  "distanceFromSunAu": 1.7820395983094115,
+  "movedIn20YearsM": 365747647433.46545,
+  "equalsAnchorPosition": false
+ },
+ "controlOk": true
+}

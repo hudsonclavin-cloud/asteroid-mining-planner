@@ -1,0 +1,145 @@
+{
+ "note": "Mutants for the WS1 patch set (P1 membership check, P2 mesh reuse). Each 'find' text must occur exactly once in the patched file.",
+ "mutants": [
+  {
+   "name": "M1-never-rebuilds",
+   "rule": "P1: a body that left its leaf cell forces a rebuild",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "      this.hybridMembership === null ||\n      slice9HybridMembershipChanged(this.hybridMembership, positionsM, METERS_PER_KILOMETER)",
+   "replace": "      this.hybridMembership === null",
+   "tests": [
+    "tests/v2-render-asteroid-cell-rebuild.test.mjs"
+   ]
+  },
+  {
+   "name": "M2-always-rebuilds",
+   "rule": "P1: no membership change, no rebuild",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "(revisionChanged && this.hybridMembershipChanged(propagatedPositionsM))",
+   "replace": "revisionChanged",
+   "tests": [
+    "tests/v2-render-asteroid-cell-rebuild.test.mjs"
+   ]
+  },
+  {
+   "name": "M3-fine-index-ignored",
+   "rule": "P1: a fine-cell change inside a sub-partitioned cell is a membership change",
+   "file": "src/v2/render/slice9-spatial-partition.ts",
+   "find": "    if (localIndex[offset] < 0) {\n      continue;\n    }",
+   "replace": "    if (localIndex[offset] < 0 || localIndex[offset] >= 0) {\n      continue;\n    }",
+   "tests": [
+    "tests/v2-render-asteroid-cell-rebuild.test.mjs"
+   ]
+  },
+  {
+   "name": "M4-coarse-z-ignored",
+   "rule": "P1: a coarse-cell change on any axis is a membership change",
+   "file": "src/v2/render/slice9-spatial-partition.ts",
+   "find": "      coarseY !== coarseIndex[offset + 1] ||\n      coarseZ !== coarseIndex[offset + 2]\n",
+   "replace": "      coarseY !== coarseIndex[offset + 1]\n",
+   "tests": [
+    "tests/v2-render-asteroid-cell-rebuild.test.mjs"
+   ]
+  },
+  {
+   "name": "M5-positions-not-copied-without-rebuild",
+   "rule": "P1: a skipped rebuild still moves the bodies (picking uses the new positions)",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "      } else {\n        for (let bodyIndex = 0; bodyIndex < propagatedPositionsM.length; bodyIndex += 1) {\n          this.lastCanonicalPositionsM[bodyIndex].copy(propagatedPositionsM[bodyIndex]);\n        }\n      }",
+   "replace": "      }",
+   "tests": [
+    "tests/v2-render-asteroid-cell-rebuild.test.mjs"
+   ]
+  },
+  {
+   "name": "M6-membership-not-refreshed-after-rebuild",
+   "rule": "P1: the recorded membership is the one of the last rebuild",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "    this.hybridMembership = slice9HybridMembershipOf(hybrid);",
+   "replace": "    this.hybridMembership = this.hybridMembership ?? slice9HybridMembershipOf(hybrid);",
+   "tests": [
+    "tests/v2-render-asteroid-cell-rebuild.test.mjs"
+   ]
+  },
+  {
+   "name": "M7-trigger-fine-index-kept-for-sparse-cells",
+   "rule": "P1: a fine-wall crossing in a sparse cell is not a membership change",
+   "file": "src/v2/render/slice9-spatial-partition.ts",
+   "find": "  const localIndex = new Int32Array(totalBodies * 3).fill(-1);",
+   "replace": "  const localIndex = new Int32Array(totalBodies * 3).fill(0);",
+   "tests": [
+    "tests/v2-render-asteroid-cell-rebuild.test.mjs"
+   ]
+  },
+  {
+   "name": "M8-dropped-mesh-not-disposed",
+   "rule": "P2: the mesh of a leaf that is gone is disposed",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "      this.root.remove(staleMesh);\n      staleMesh.dispose();",
+   "replace": "      this.root.remove(staleMesh);",
+   "tests": [
+    "tests/v2-render-asteroid-cell-mesh-reuse.test.mjs"
+   ]
+  },
+  {
+   "name": "M9-dropped-mesh-left-in-scene",
+   "rule": "P2: the mesh of a leaf that is gone leaves the scene",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "      this.root.remove(staleMesh);\n      staleMesh.dispose();",
+   "replace": "      staleMesh.dispose();",
+   "tests": [
+    "tests/v2-render-asteroid-cell-mesh-reuse.test.mjs"
+   ]
+  },
+  {
+   "name": "M10-capacity-check-removed",
+   "rule": "P2: a reused mesh has room for the leaf's bodies",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "const reuse = reusable !== undefined && reusable.instanceMatrix.count >= leafCell.bodyIndices.length;",
+   "replace": "const reuse = reusable !== undefined;",
+   "tests": [
+    "tests/v2-render-asteroid-cell-mesh-reuse.test.mjs"
+   ]
+  },
+  {
+   "name": "M11-never-reuses",
+   "rule": "P2: a leaf that survives keeps its mesh",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "const reuse = reusable !== undefined && reusable.instanceMatrix.count >= leafCell.bodyIndices.length;",
+   "replace": "const reuse = false;",
+   "tests": [
+    "tests/v2-render-asteroid-cell-mesh-reuse.test.mjs"
+   ]
+  },
+  {
+   "name": "M12-dispose-keeps-cell-meshes",
+   "rule": "P2: dispose() releases every cell mesh",
+   "file": "src/v2/render/asteroid-cell-renderer.ts",
+   "find": "      this.root.remove(cell.mesh);\n      cell.mesh.dispose();",
+   "replace": "      this.root.remove(cell.mesh);",
+   "tests": [
+    "tests/v2-render-asteroid-cell-mesh-reuse.test.mjs"
+   ]
+  },
+  {
+   "name": "M13-collator-not-numeric",
+   "rule": "P5: cell keys are ordered numerically, as before",
+   "file": "src/v2/render/slice9-spatial-partition.ts",
+   "find": "const CELL_KEY_COLLATOR = new Intl.Collator('en', { numeric: true });",
+   "replace": "const CELL_KEY_COLLATOR = new Intl.Collator('en');",
+   "tests": [
+    "tests/v2-render-slice9-partition-order.test.mjs"
+   ]
+  },
+  {
+   "name": "M14-code-unit-order",
+   "rule": "P5: cell keys are ordered by the locale collation, as before",
+   "file": "src/v2/render/slice9-spatial-partition.ts",
+   "find": "  return CELL_KEY_COLLATOR.compare(left, right);",
+   "replace": "  return left < right ? -1 : left > right ? 1 : 0;",
+   "tests": [
+    "tests/v2-render-slice9-partition-order.test.mjs"
+   ]
+  }
+ ]
+}

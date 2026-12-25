@@ -1,0 +1,15 @@
+file	label	build_commit	seconds	view	replies_accepted	heap_start_mb	heap_end_mb	heap_change_mb	cdp_heap_start_mb	cdp_heap_end_mb	gl_buffers_created_start	gl_buffers_created_end	gl_buffers_deleted_end	gl_buffers_live_end	gl_bufferdata_start_mb	gl_bufferdata_end_mb	visible_cells_p50
+memory/bad-live-1440-d0.json	bad	5bb7e9a	600	default	2491	132.3	129.4	-2.9	106.6	107.1	58	58	0	58	2.9	2.9	n/a
+memory/final-uir1-live-1440-d0.json	final-uir1	1c122d5	600	default	8331	118.7	120.3	1.6	107.4	108.8	58	58	0	58	2.9	2.9	n/a
+memory/p1-live-1440-d0.json	p1	d07878c	600	default	5310	116.4	118.1	1.6	106.5	108.2	58	58	0	58	2.9	2.9	n/a
+memory/p2-live-1440-d0.json	p2	6f8ce45	600	default	3076	123.0	126.6	3.6	105.8	107.0	58	58	0	58	2.9	2.9	n/a
+memory/p3-live-1440-d0.json	p3	ac44b91	600	default	3359	116.1	116.9	0.8	105.8	108.0	58	58	0	58	2.9	2.9	n/a
+memory-instanced/bad-diag-live-1440-d0.json	bad-diag	b914282	180	focused	1339	130.8	131.4	0.7	108.7	108.6	128	1473	0	1473	3.1	7.5	1
+memory-instanced/bad-live-1440-d0.json	bad	5bb7e9a	180	focused	1373	132.8	129.9	-2.9	107.0	107.9	127	1506	0	1506	3.1	7.6	n/a
+memory-instanced/final-uir1-live-1440-d0.json	final-uir1	1c122d5	180	focused	4494	118.6	119.4	0.9	107.5	109.7	68	68	0	68	2.9	2.9	n/a
+memory-instanced/p1-live-1440-d0.json	p1	d07878c	180	focused	3602	118.1	118.7	0.6	107.5	108.8	69	73	0	73	2.9	2.9	n/a
+memory-instanced/p123-diag-live-1440-d0.json	p123-diag	dc421ce	180	focused	4521	119.2	120.9	1.6	107.6	110.6	68	68	0	68	2.9	2.9	1
+memory-instanced/p2-live-1440-d0.json	p2	6f8ce45	180	focused	1433	124.1	124.4	0.3	108.0	108.7	68	68	0	68	2.9	2.9	n/a
+memory-instanced/p3-live-1440-d0.json	p3	ac44b91	180	focused	1454	117.0	117.5	0.5	107.0	107.4	130	1588	0	1588	3.1	7.9	n/a
+memory-instanced/probe-w2000.json	bad-diag-probe-w2000	b914282	15	focused	107	131.1	131.0	-0.1	108.1	107.5	162	274	0	274	3.2	3.6	1
+memory-instanced/probe-w800.json	bad-diag-probe-w800	b914282	15	focused	101	131.5	131.4	-0.1	107.8	109.6	123	230	0	230	3.1	3.4	1

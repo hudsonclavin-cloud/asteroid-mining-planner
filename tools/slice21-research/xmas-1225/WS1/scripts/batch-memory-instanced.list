@@ -1,0 +1,10 @@
+# The one view in which asteroid cells reach the GPU: an asteroid focused from its catalog row, then zoomed out
+# (wheel 800) so that it is under 32 px and drawn as an instanced cell. Run with XMAS_SECONDS=180.
+# The two -diag clones also report how many cells are drawn (visibleCells).
+ws1-bad         bad         live  1440x900  0  --heap --focus-row Bennu --wheel 800
+ws1-p1          p1          live  1440x900  0  --heap --focus-row Bennu --wheel 800
+ws1-p2          p2          live  1440x900  0  --heap --focus-row Bennu --wheel 800
+ws1-p3          p3          live  1440x900  0  --heap --focus-row Bennu --wheel 800
+ws1-proof-uir1  final-uir1  live  1440x900  0  --heap --focus-row Bennu --wheel 800
+ws1-bad-diag    bad-diag    live  1440x900  0  --heap --focus-row Bennu --wheel 800 --diag
+ws1-p123-diag   p123-diag   live  1440x900  0  --heap --focus-row Bennu --wheel 800 --diag

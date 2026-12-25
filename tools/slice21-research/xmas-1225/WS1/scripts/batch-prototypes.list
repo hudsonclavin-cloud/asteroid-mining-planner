@@ -1,0 +1,25 @@
+# clone      label        mode    viewport  delay
+ws1-p1       p1           live    1440x900  0
+ws1-p3       p3           live    1440x900  0
+ws1-p13      p13          live    1440x900  0
+ws1-p123     p123         live    1440x900  0
+ws1-p2       p2           live    1440x900  0
+ws1-bad      bad-r2       live    1440x900  0
+ws1-main     main-r2      live    1440x900  0
+ws1-p1       p1           live    1440x900  300
+ws1-p3       p3           live    1440x900  300
+ws1-p13      p13          live    1440x900  300
+ws1-p123     p123         live    1440x900  300
+ws1-bad      bad-r2       live    1440x900  300
+ws1-main     main-r2      live    1440x900  300
+ws1-p1       p1           paused  1440x900  0
+ws1-p13      p13          paused  1440x900  0
+ws1-p123     p123         paused  1440x900  0
+ws1-main     main-r2      paused  1440x900  0
+ws1-bad      bad-r2       paused  1440x900  0
+ws1-p13      p13          live    640x400   0
+ws1-p123     p123         live    640x400   0
+ws1-p13      p13          live    640x400   300
+ws1-p123     p123         live    640x400   300
+ws1-p13      p13          paused  640x400   0
+ws1-main     main-r2      paused  640x400   0

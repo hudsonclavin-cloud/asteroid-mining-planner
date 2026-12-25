@@ -1,0 +1,17 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply after 0002 (textually independent of 0001 and 0002). WS1 P3 for a tree WITHOUT UI-R1 (main): the propagate-result handler no longer calls updateVisibleState(). No protected path. For a tree with UI-R1 use reference/0003-p3-on-ui-r1-port.patch instead.
+diff --git a/src/v2/app/solar-system/runtime.ts b/src/v2/app/solar-system/runtime.ts
+index 0523086..ca4bc52 100644
+--- a/src/v2/app/solar-system/runtime.ts
++++ b/src/v2/app/solar-system/runtime.ts
+@@ -1444,8 +1444,10 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void>
+       asteroidPositionsEpochTdbSeconds = message.targetTdbSeconds;
+       asteroidRequestedTdbSeconds = null;
+       asteroidPendingWorkerRequestId = -1;
++      // The reply only records the new positions and marks them with a new revision. The next animation frame
++      // applies them: renderFrame calls updateVisibleState() once per frame, and a second full update here, inside
++      // the message handler, doubled the work of that frame.
+       asteroidPropagationRevision += 1;
+-      updateVisibleState();
+     }
+   };
+   asteroidWorker.postMessage({

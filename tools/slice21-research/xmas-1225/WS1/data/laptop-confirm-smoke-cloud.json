@@ -1,0 +1,532 @@
+{
+ "runs": [
+  {
+   "label": "candidate",
+   "mode": "live",
+   "seconds": 20,
+   "viewport": "1440x900",
+   "delayRepliesMs": 0,
+   "outcome": "ok",
+   "readyMs": 2337,
+   "errors": [],
+   "host": {
+    "hostname": "vm",
+    "platform": "linux 6.18.44-fc-v5705",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "node": "v22.24.0"
+   },
+   "browser": {
+    "channel": "bundled-chromium",
+    "version": "159.0.8154.112",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "softwareRendered": true
+   },
+   "build": {
+    "kind": "production (vite build)",
+    "commit": "1c122d5099ef993e1ddf025216a040225a0a0291",
+    "dirty": false,
+    "bundle": [
+     "solarSystemV2-DtMyX7Th.js"
+    ]
+   },
+   "frames": {
+    "count": 308,
+    "p50": 66.69999999999709,
+    "p95": 66.80000000000109,
+    "max": 100,
+    "mean": 64.98668831168834,
+    "fps": 15.387766725453265
+   },
+   "longtasks": {
+    "count": 308,
+    "p50": 63,
+    "p95": 70,
+    "max": 92,
+    "mean": 63.83766233766234,
+    "totalMs": 19662
+   },
+   "worker": {
+    "requests": 309,
+    "replies": 309,
+    "accepted": 309,
+    "acceptedPerSecond": 15.45,
+    "acceptedGapMs": {
+     "count": 308,
+     "p50": 64.19999999925494,
+     "p95": 71.20000000111759,
+     "max": 92.79999999888241,
+     "mean": 64.9649350649387
+    },
+    "handlerMs": {
+     "count": 309,
+     "p50": 0.40000000037252903,
+     "p95": 0.599999999627471,
+     "max": 1.400000000372529,
+     "mean": 0.4236245954885452
+    },
+    "rejectedHandlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    }
+   },
+   "lagSeconds": {
+    "count": 309,
+    "p50": 0.11989986896514893,
+    "p95": 0.14079976081848145,
+    "max": 0.17779982089996338,
+    "mean": 0.12114005682923647
+   },
+   "heapStart": null,
+   "heapEnd": null,
+   "title": "Aster V2 — Solar System — 2026 Dec 25 23:13 TDB",
+   "focusedRow": null,
+   "scrubMs": null,
+   "diag": null
+  },
+  {
+   "label": "candidate",
+   "mode": "paused",
+   "seconds": 20,
+   "viewport": "1440x900",
+   "delayRepliesMs": 0,
+   "outcome": "ok",
+   "readyMs": 2404,
+   "errors": [],
+   "host": {
+    "hostname": "vm",
+    "platform": "linux 6.18.44-fc-v5705",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "node": "v22.24.0"
+   },
+   "browser": {
+    "channel": "bundled-chromium",
+    "version": "159.0.8154.112",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "softwareRendered": true
+   },
+   "build": {
+    "kind": "production (vite build)",
+    "commit": "1c122d5099ef993e1ddf025216a040225a0a0291",
+    "dirty": false,
+    "bundle": [
+     "solarSystemV2-DtMyX7Th.js"
+    ]
+   },
+   "frames": {
+    "count": 301,
+    "p50": 66.69999999999891,
+    "p95": 83.30000000000291,
+    "max": 100.10000000000036,
+    "mean": 66.44285714285715,
+    "fps": 15.050526768436898
+   },
+   "longtasks": {
+    "count": 303,
+    "p50": 65,
+    "p95": 74,
+    "max": 94,
+    "mean": 65.88118811881188,
+    "totalMs": 19962
+   },
+   "worker": {
+    "requests": 0,
+    "replies": 0,
+    "accepted": 0,
+    "acceptedPerSecond": 0,
+    "acceptedGapMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    },
+    "handlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    },
+    "rejectedHandlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    }
+   },
+   "lagSeconds": null,
+   "heapStart": null,
+   "heapEnd": null,
+   "title": "Aster V2 — Solar System — 2026 Dec 25 23:13 TDB",
+   "focusedRow": null,
+   "scrubMs": null,
+   "diag": null
+  },
+  {
+   "label": "main",
+   "mode": "live",
+   "seconds": 20,
+   "viewport": "1440x900",
+   "delayRepliesMs": 0,
+   "outcome": "ok",
+   "readyMs": 2875,
+   "errors": [],
+   "host": {
+    "hostname": "vm",
+    "platform": "linux 6.18.44-fc-v5705",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "node": "v22.24.0"
+   },
+   "browser": {
+    "channel": "bundled-chromium",
+    "version": "159.0.8154.112",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "softwareRendered": true
+   },
+   "build": {
+    "kind": "production (vite build)",
+    "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+    "dirty": false,
+    "bundle": [
+     "solarSystemV2-KHEreXlx.js"
+    ]
+   },
+   "frames": {
+    "count": 106,
+    "p50": 183.29999999999927,
+    "p95": 250.10000000000218,
+    "max": 366.6999999999989,
+    "mean": 187.72924528301883,
+    "fps": 5.3268205414260805
+   },
+   "longtasks": {
+    "count": 216,
+    "p50": 85,
+    "p95": 127,
+    "max": 258,
+    "mean": 88.82407407407408,
+    "totalMs": 19186
+   },
+   "worker": {
+    "requests": 107,
+    "replies": 108,
+    "accepted": 108,
+    "acceptedPerSecond": 5.4,
+    "acceptedGapMs": {
+     "count": 107,
+     "p50": 180,
+     "p95": 259.7000000011176,
+     "max": 363.19999999925494,
+     "mean": 187.36261682243688
+    },
+    "handlerMs": {
+     "count": 108,
+     "p50": 88.60000000149012,
+     "p95": 137.60000000149012,
+     "max": 258.69999999925494,
+     "mean": 98.88055555548311
+    },
+    "rejectedHandlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    }
+   },
+   "lagSeconds": {
+    "count": 107,
+    "p50": 0.24810004234313965,
+    "p95": 0.3360999822616577,
+    "max": 0.4519001245498657,
+    "mean": 0.2587785041220834
+   },
+   "heapStart": null,
+   "heapEnd": null,
+   "title": "Aster V2 — Solar System — 2026 Dec 25 23:14 TDB",
+   "focusedRow": null,
+   "scrubMs": null,
+   "diag": null
+  },
+  {
+   "label": "main",
+   "mode": "paused",
+   "seconds": 20,
+   "viewport": "1440x900",
+   "delayRepliesMs": 0,
+   "outcome": "ok",
+   "readyMs": 2968,
+   "errors": [],
+   "host": {
+    "hostname": "vm",
+    "platform": "linux 6.18.44-fc-v5705",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "node": "v22.24.0"
+   },
+   "browser": {
+    "channel": "bundled-chromium",
+    "version": "159.0.8154.112",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "softwareRendered": true
+   },
+   "build": {
+    "kind": "production (vite build)",
+    "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+    "dirty": false,
+    "bundle": [
+     "solarSystemV2-KHEreXlx.js"
+    ]
+   },
+   "frames": {
+    "count": 302,
+    "p50": 66.69999999999891,
+    "p95": 83.30000000000291,
+    "max": 100.10000000000036,
+    "mean": 66.27781456953645,
+    "fps": 15.088005035996382
+   },
+   "longtasks": {
+    "count": 303,
+    "p50": 64,
+    "p95": 81,
+    "max": 91,
+    "mean": 65.6996699669967,
+    "totalMs": 19907
+   },
+   "worker": {
+    "requests": 0,
+    "replies": 0,
+    "accepted": 0,
+    "acceptedPerSecond": 0,
+    "acceptedGapMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    },
+    "handlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    },
+    "rejectedHandlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    }
+   },
+   "lagSeconds": null,
+   "heapStart": null,
+   "heapEnd": null,
+   "title": "Aster V2 — Solar System — 2026 Dec 25 23:14 TDB",
+   "focusedRow": null,
+   "scrubMs": null,
+   "diag": null
+  },
+  {
+   "label": "bad",
+   "mode": "live",
+   "seconds": 20,
+   "viewport": "1440x900",
+   "delayRepliesMs": 0,
+   "outcome": "ok",
+   "readyMs": 2876,
+   "errors": [],
+   "host": {
+    "hostname": "vm",
+    "platform": "linux 6.18.44-fc-v5705",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "node": "v22.24.0"
+   },
+   "browser": {
+    "channel": "bundled-chromium",
+    "version": "159.0.8154.112",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "softwareRendered": true
+   },
+   "build": {
+    "kind": "production (vite build)",
+    "commit": "5bb7e9a34b8d5cbcf2dd1ffddc47ffc49b7e20d4",
+    "dirty": false,
+    "bundle": [
+     "solarSystemV2-BZMvOYAT.js"
+    ]
+   },
+   "frames": {
+    "count": 118,
+    "p50": 166.6999999999971,
+    "p95": 216.59999999999854,
+    "max": 283.39999999999964,
+    "mean": 169.76694915254237,
+    "fps": 5.890428054411581
+   },
+   "longtasks": {
+    "count": 236,
+    "p50": 81,
+    "p95": 113,
+    "max": 202,
+    "mean": 82.36864406779661,
+    "totalMs": 19439
+   },
+   "worker": {
+    "requests": 119,
+    "replies": 119,
+    "accepted": 119,
+    "acceptedPerSecond": 5.95,
+    "acceptedGapMs": {
+     "count": 118,
+     "p50": 165.60000000149012,
+     "p95": 224.59999999962747,
+     "max": 293.40000000037253,
+     "mean": 169.7355932203453
+    },
+    "handlerMs": {
+     "count": 119,
+     "p50": 92.89999999850988,
+     "p95": 128,
+     "max": 202.2999999988824,
+     "mean": 96.56218487387444
+    },
+    "rejectedHandlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    }
+   },
+   "lagSeconds": {
+    "count": 119,
+    "p50": 0.3227999210357666,
+    "p95": 0.4050999879837036,
+    "max": 0.4632999897003174,
+    "mean": 0.3309839833684328
+   },
+   "heapStart": null,
+   "heapEnd": null,
+   "title": "Aster V2 — Solar System — 2026 Dec 25 23:15 TDB",
+   "focusedRow": null,
+   "scrubMs": null,
+   "diag": null
+  },
+  {
+   "label": "bad",
+   "mode": "paused",
+   "seconds": 20,
+   "viewport": "1440x900",
+   "delayRepliesMs": 0,
+   "outcome": "ok",
+   "readyMs": 2912,
+   "errors": [],
+   "host": {
+    "hostname": "vm",
+    "platform": "linux 6.18.44-fc-v5705",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "node": "v22.24.0"
+   },
+   "browser": {
+    "channel": "bundled-chromium",
+    "version": "159.0.8154.112",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "softwareRendered": true
+   },
+   "build": {
+    "kind": "production (vite build)",
+    "commit": "5bb7e9a34b8d5cbcf2dd1ffddc47ffc49b7e20d4",
+    "dirty": false,
+    "bundle": [
+     "solarSystemV2-BZMvOYAT.js"
+    ]
+   },
+   "frames": {
+    "count": 282,
+    "p50": 66.70000000000073,
+    "p95": 99.89999999999782,
+    "max": 200,
+    "mean": 70.85992907801422,
+    "fps": 14.11234830476667
+   },
+   "longtasks": {
+    "count": 283,
+    "p50": 67,
+    "p95": 89,
+    "max": 208,
+    "mean": 70.26855123674912,
+    "totalMs": 19886
+   },
+   "worker": {
+    "requests": 0,
+    "replies": 0,
+    "accepted": 0,
+    "acceptedPerSecond": 0,
+    "acceptedGapMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    },
+    "handlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    },
+    "rejectedHandlerMs": {
+     "count": 0,
+     "p50": null,
+     "p95": null,
+     "max": null,
+     "mean": null
+    }
+   },
+   "lagSeconds": null,
+   "heapStart": null,
+   "heapEnd": null,
+   "title": "Aster V2 — Solar System — 2026 Dec 25 23:15 TDB",
+   "focusedRow": null,
+   "scrubMs": null,
+   "diag": null
+  }
+ ],
+ "verdicts": [
+  {
+   "threshold": "LIVE frame p50 equals main LIVE frame p50",
+   "candidate": 66.69999999999709,
+   "reference": 183.29999999999927,
+   "state": "faster",
+   "note": "difference -116.6 ms; \"equal\" here means within 5% or 1 ms; smallest p50 seen 66.7 ms; main accepted 108 replies in LIVE on this machine, so main LIVE is not the frozen state Night B saw"
+  },
+  {
+   "threshold": "LIVE frame p95 at most 2 x main LIVE frame p95",
+   "candidate": 66.80000000000109,
+   "reference": 500.20000000000437,
+   "state": "met",
+   "note": ""
+  },
+  {
+   "threshold": "script time in the reply handler at most 8 ms p95",
+   "candidate": 0.599999999627471,
+   "reference": 8,
+   "state": "met",
+   "note": "over 309 accepted replies; the frame after a reply also does work, see the paused comparison"
+  }
+ ],
+ "proposedThresholdsOnly": true
+}

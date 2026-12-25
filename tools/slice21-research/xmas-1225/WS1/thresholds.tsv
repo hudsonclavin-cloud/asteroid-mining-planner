@@ -1,0 +1,11 @@
+proposed_threshold	candidate_case	candidate_ms	reference_case	reference_ms	candidate_minus_reference_ms	note
+LIVE frame p50 equal to main's	candidate LIVE, natural reply cadence	83.3	main LIVE with replies 300 ms late (accepts 0 replies, the laptop state of main)	83.3	0.0	candidate accepted 748 replies; main accepted 0
+LIVE frame p50 equal to main's	candidate LIVE, natural reply cadence	83.3	main paused	83.4	-0.1	
+LIVE frame p50 equal to main's	candidate LIVE, natural reply cadence	83.3	candidate paused	83.3	0.0	
+LIVE frame p50 equal to main's	candidate LIVE, replies 300 ms late	66.7	main LIVE with replies 300 ms late	83.3	-16.6	candidate accepted 128 replies
+LIVE frame p50 equal to main's	candidate LIVE, natural reply cadence	83.3	main LIVE, natural cadence on THIS host (main accepts every reply here and is itself slow; other batch)	183.3	-100.0	main accepted 319 replies
+LIVE frame p95 at most twice main's p95	candidate LIVE, natural reply cadence	100.1	2 x main LIVE with replies 300 ms late	200.2	-100.1	
+LIVE frame p95 at most twice main's p95	candidate LIVE, replies 300 ms late	100.0	2 x main LIVE with replies 300 ms late	200.2	-100.2	
+script time to apply one reply at most 8 ms p95	candidate: message handler, p95	0.6	proposed limit	8.0	-7.4	n = 748; p50 0.5
+script time to apply one reply at most 8 ms p95	unfixed: message handler, p95	157.2	proposed limit	8.0	149.2	n = 284; p50 111.8 (known bad)
+script time to apply one reply at most 8 ms p95	P1+P2+P3 (instrumented): extra update time of the frame that applies a reply, p50 against paused p50	1.0	proposed limit, less the handler	8.0		frame update after a reply p50 20.4 p95 28.1 (n 662); paused p50 19.4 p95 26.3 (n 651)

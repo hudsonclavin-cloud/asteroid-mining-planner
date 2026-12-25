@@ -1,0 +1,157 @@
+{
+ "label": "bad-diag",
+ "mode": "paused",
+ "seconds": 60,
+ "viewport": "1440x900",
+ "delayRepliesMs": 0,
+ "outcome": "ok",
+ "readyMs": 3949,
+ "errors": [],
+ "host": {
+  "hostname": "vm",
+  "platform": "linux 6.18.44-fc-v5705",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "node": "v22.24.0"
+ },
+ "browser": {
+  "channel": "bundled-chromium",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "softwareRendered": true
+ },
+ "build": {
+  "kind": "production (vite build)",
+  "commit": "b9142828c6427f68c55cc95190d895c3110ab1d1",
+  "dirty": false,
+  "bundle": [
+   "solarSystemV2-BjDjZNl3.js"
+  ]
+ },
+ "frames": {
+  "count": 654,
+  "p50": 83.40000000000146,
+  "p95": 116.69999999999891,
+  "max": 166.6999999999971,
+  "mean": 91.71391437308874,
+  "fps": 10.903470938248676
+ },
+ "longtasks": {
+  "count": 654,
+  "p50": 89,
+  "p95": 117,
+  "max": 155,
+  "mean": 91.10397553516819,
+  "totalMs": 59582
+ },
+ "worker": {
+  "requests": 0,
+  "replies": 0,
+  "accepted": 0,
+  "acceptedPerSecond": 0,
+  "acceptedGapMs": {
+   "count": 0,
+   "p50": null,
+   "p95": null,
+   "max": null,
+   "mean": null
+  },
+  "handlerMs": {
+   "count": 0,
+   "p50": null,
+   "p95": null,
+   "max": null,
+   "mean": null
+  },
+  "rejectedHandlerMs": {
+   "count": 0,
+   "p50": null,
+   "p95": null,
+   "max": null,
+   "mean": null
+  }
+ },
+ "lagSeconds": null,
+ "heapStart": null,
+ "heapEnd": null,
+ "title": "Aster V2 — Solar System — 2026 Dec 25 21:23 TDB",
+ "scrubMs": null,
+ "diag": {
+  "mode": "on",
+  "acceptedReplies": 0,
+  "replyPieces": {},
+  "framesAfterReply": {},
+  "framesNoReply": {
+   "updateMs": {
+    "count": 655,
+    "p50": 20,
+    "p95": 28.799999999813735,
+    "max": 43.90000000037253,
+    "mean": 21.158473282452416
+   },
+   "renderMs": {
+    "count": 655,
+    "p50": 1.099999999627471,
+    "p95": 1.5,
+    "max": 2.099999999627471,
+    "mean": 1.1287022900774735
+   },
+   "calls": {
+    "count": 655,
+    "p50": 22,
+    "p95": 22,
+    "max": 22,
+    "mean": 22
+   },
+   "geometries": {
+    "count": 655,
+    "p50": 17,
+    "p95": 17,
+    "max": 17,
+    "mean": 17
+   },
+   "matrixLoopMs": {
+    "count": 655,
+    "p50": 1.7999999998137355,
+    "p95": 2.400000000372529,
+    "max": 3.7000000001862645,
+    "mean": 1.7890076335789706
+   },
+   "visibleBodies": {
+    "count": 655,
+    "p50": 0,
+    "p95": 0,
+    "max": 0,
+    "mean": 0
+   },
+   "visibleCells": {
+    "count": 655,
+    "p50": 0,
+    "p95": 0,
+    "max": 0,
+    "mean": 0
+   },
+   "pointsLoopMs": {
+    "count": 655,
+    "p50": 16.100000000558794,
+    "p95": 24.299999999813735,
+    "max": 37.299999999813735,
+    "mean": 17.14641221375667
+   },
+   "cellUpdateMs": {
+    "count": 655,
+    "p50": 2.2999999998137355,
+    "p95": 3.099999999627471,
+    "max": 4.7000000001862645,
+    "mean": 2.319694656484853
+   },
+   "asteroidUpdateMs": {
+    "count": 655,
+    "p50": 18.800000000745058,
+    "p95": 27.200000000186265,
+    "max": 42.19999999925494,
+    "mean": 19.963969465666487
+   }
+  },
+  "leafChangesPerReply": []
+ }
+}

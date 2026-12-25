@@ -1,0 +1,73 @@
+{
+ "host": {
+  "hostname": "vm",
+  "platform": "linux 6.18.44-fc-v5705",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "node": "v22.24.0"
+ },
+ "clone": "/root/aster-xmas-1225-A/tw/ws1-bad",
+ "commit": "5bb7e9a34b8d5cbcf2dd1ffddc47ffc49b7e20d4",
+ "bodies": 41906,
+ "replies": 240,
+ "stepSeconds": 0.2,
+ "view": "default",
+ "stats": {
+  "totalCells": 2947,
+  "occupiedCells": 2947,
+  "visibleCells": 0,
+  "visibleBodies": 0
+ },
+ "pointBodies": 41906,
+ "instancedBodies": 0,
+ "unfixed": {
+  "copyMs": {
+   "count": 240,
+   "p50": 0.4446330000064336,
+   "p95": 0.529499999998734,
+   "max": 2.1401859999996304,
+   "mean": 0.4554894208326099
+  },
+  "updateMs": {
+   "count": 240,
+   "p50": 105.43134999999893,
+   "p95": 148.4274959999966,
+   "max": 184.03353500000958,
+   "mean": 111.37398046250006
+  },
+  "totalMs": {
+   "count": 240,
+   "p50": 105.89205299999594,
+   "p95": 148.96737099999154,
+   "max": 184.54885600000853,
+   "mean": 111.82946988333266
+  }
+ },
+ "idleUpdateMs": {
+  "count": 240,
+  "p50": 29.196220999991056,
+  "p95": 41.42034300000523,
+  "max": 62.214772999999695,
+  "mean": 29.171513691666675
+ },
+ "checkI_bumpOnlyMs": {
+  "count": 240,
+  "p50": 106.51753800000006,
+  "p95": 149.44048400000065,
+  "max": 178.33046299999842,
+  "mean": 112.53637427083328
+ },
+ "checkII_skipRebuildMs": {
+  "count": 240,
+  "p50": 22.630741000000853,
+  "p95": 39.48279499999626,
+  "max": 49.38297600000078,
+  "mean": 25.806017058332955
+ },
+ "pieces": null,
+ "control": {
+  "good_idle_p50": 29.196220999991056,
+  "bad_unfixed_p50": 105.89205299999594,
+  "separates": true
+ }
+}
