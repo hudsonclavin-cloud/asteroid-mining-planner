@@ -1484,7 +1484,7 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
       asteroidRequestedTdbSeconds = null;
       asteroidPendingWorkerRequestId = -1;
       asteroidPropagationRevision += 1;
-      updateVisibleState();
+      // The next frame draws these positions; drawing here as well would be a second full pass per frame.
       // UI-R1: on a reply, send the newest target (if it moved while this request was in flight).
       if (asteroidWantedTdbSeconds !== null) {
         requestAsteroidPropagation(asteroidWantedTdbSeconds);
