@@ -1,0 +1,10 @@
+{
+ "clone": "/root/aster-xmas-1225-A/tw/ws1-main",
+ "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+ "srcDirty": false,
+ "entries": [
+  "boundary/horizons.ts",
+  "porkchop/earth-index.ts"
+ ],
+ "node": "v22.24.0"
+}

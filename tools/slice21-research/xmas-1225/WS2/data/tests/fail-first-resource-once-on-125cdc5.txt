@@ -1,0 +1,13 @@
+not ok 1 - the NEA catalog is fetched once when two parts of a page load it
+    the catalog was fetched 3 times: file:///root/aster-xmas-1225-A/tw/ws2-loader/tests/fixtures/v2/nea-catalog-slice9.json, file:///root/aster-xmas-1225-A/tw/ws2-loader/
+  name: 'AssertionError'
+not ok 2 - the tier table is fetched once when two parts of a page load it
+    the tier table was fetched 3 times
+  name: 'AssertionError'
+not ok 3 - a failed load is not remembered: the next call fetches again and succeeds
+  name: 'AssertionError'
+not ok 4 - two different resources are two fetches, and a new fetch implementation starts clean
+  name: 'AssertionError'
+# tests 4
+# pass 0
+# fail 4

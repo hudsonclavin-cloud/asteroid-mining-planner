@@ -1,0 +1,10 @@
+solar-system: 27 requests, 84.4 MB (uncompressed file bytes), fetched more than once: none
+porkchop: 15 requests, 64.5 MB (uncompressed file bytes), fetched more than once: none
+porkchop-body: 15 requests, 64.5 MB (uncompressed file bytes), fetched more than once: none
+compare: 7 requests, 0.1 MB (uncompressed file bytes), fetched more than once: none
+compare-bodies: 14 requests, 72.5 MB (uncompressed file bytes), fetched more than once: none
+about: 5 requests, 0.0 MB (uncompressed file bytes), fetched more than once: none
+earth-moon: 28 requests, 84.4 MB (uncompressed file bytes), fetched more than once: none
+inner-solar-system: 28 requests, 84.4 MB (uncompressed file bytes), fetched more than once: none
+v2-index: 28 requests, 84.4 MB (uncompressed file bytes), fetched more than once: none
+root: 28 requests, 84.4 MB (uncompressed file bytes), fetched more than once: none

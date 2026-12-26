@@ -43,18 +43,17 @@ Consequences of the three ABSENT branches (details in `PARKED.md`):
 
 ## State
 
-Updated 2026-12-25T23:45Z.
+Updated 2026-12-26T01:31Z.
 
-- Stream: WS1 finished; this checkpoint is written just before its commit (`research(s21): xmas-1225 WS1 ...`), the first commit of the run. Next stream: WS2.
-- Done in WS1: everything in the stream's "Done when" (see `WS1/REPORT.md`). Parked: L1, L2, L3, the literal UI-R1 test file, and the note that the known-bad case is a reconstruction (`PARKED.md`).
-- Verify counts: Phase 0 baseline in the run clone 174 files / 748 tests / 0 failed. Proof clone `tw/ws1-proof`: before 174 / 748 / 0, after the four WS1 patches 177 / 760 / 0.
-- Deviation at 22:16Z: the before/after verify of the patch set was first started pinned to ONE core (`taskset -c 3`) beside a browser batch. Two test files then hit the runner's 120 s per-test timeout (`v2-compare-filter-ui`, `v2-porkchop-filter-ui`; both pass in the 4-core runs). That run was stopped, its log kept as `<store>/logs/ws1-proof-verify-before.INVALID-single-core.log`, and it is not evidence. The counts above are from the rerun, alone on the machine (23:14Z to 23:40Z).
-- Last command: `<store>/ws1work/scripts/verify-proof.sh` (finished 23:40Z, exit 0 both times).
-- Next command: `<store>/ws1work/scripts/runcommit.sh <message file> tools/slice21-research/xmas-1225` (the commit procedure of rule 7.12), then re-read dispatch lines 213 to 226 and start WS2 with a copy of the 2026-12-19 fetcher under `WS2/scripts/`.
-- Files written since the last commit: everything under `tools/slice21-research/xmas-1225/` (there is no earlier commit on this branch).
+- Stream: WS2 finished, being committed. WS1 is committed (`89ee3c6`). Next: WS3 (departure date-range control).
+- WS2 result: 10 of 10 bodies under 0.5 km at every midpoint 2026-2060; four encodings sized; request logs of every built page; loader patch set `WS2/patches/0001..0004` (verify before 174 files / 748 tests / 0 failed, after 176 / 759 / 0 in a fresh clone; 17 of 17 mutants killed); disclosure inventory; audit map. Parked: P-WS2-1 to P-WS2-4.
+- Last command: `bash <store>/ws2work/scripts/verify-proof2.sh` (after exit 0 at 01:27:06Z); `node WS2/scripts/payload-table.mjs ...`.
+- Next commands, in order: commit WS2 (`bash <store>/ws1work/scripts/runcommit.sh <message file> tools/slice21-research/xmas-1225`); re-read dispatch section 8 WS3; reader inventory of `GRID_PARAMS` and the grid-span constants at 125cdc5; prototype clone `tw/ws3-range` from `tw/ws2-loader` (so the 2060 Earth data is there).
+- Files written since the last commit: none once the WS2 commit lands.
 - Background jobs: none.
-- Throwaway clones (store, never committed), all from 125cdc5: `tw/ws1-main` (unmodified), `tw/ws1-bad` (UI-R1 port, 5bb7e9a), `tw/ws1-bad-diag` (b914282), `tw/ws1-stack` (bad + P1 43fc30c + P2 babf180 + P3 e850bb4), `tw/ws1-p1` (d07878c), `tw/ws1-p2` (6f8ce45), `tw/ws1-p3` (ac44b91), `tw/ws1-p13` (5bb4f30), `tw/ws1-p123` (d895b47), `tw/ws1-p123-diag` (dc421ce), `tw/ws1-patchset` (main + P1 21e8112 + P2 9351998 + P3 cd64471 + P5 b33549b), `tw/ws1-proof` (fresh, patches applied by `git apply`, verify counts), `tw/ws1-proof-uir1` (fresh, UI-R1 port + patches, 1c122d5).
+- Store, WS2: raw JPL bodies `jpl/raw/*.gz` (236 files), grid per body `ws2work/grid/`, chunk files `ws2work/chunks/`, compiled product code `ws2work/compiled-main/`, verify logs `logs/ws2-proof*`.
+- Throwaway clones for WS2: `tw/ws2-loader` (prototype, head 4faf42e, built at 9531e10's source), `tw/ws2-loader-bad` (known-bad control), `tw/ws2-proof2` (proof clone, patches applied, verify green). WS1's clones remain.
 
 ## JPL ledger
 
-Kept in the store at `jpl/ledger.tsv` and copied into the final report. Sent so far: 2 (both Phase 0 reachability).
+Kept in the store at `jpl/ledger.tsv` and copied into the final report. Sent so far: 238 (2 Phase 0 reachability; WS2: 1 format probe, 112 grid, 112 midpoints, 1 control, 10 off-midpoint). Ceiling for the run: 1,000.

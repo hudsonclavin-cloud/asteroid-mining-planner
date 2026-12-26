@@ -1,0 +1,15 @@
+# fail-first: the two new test files of the WS2 loader patch set, run on unmodified 125cdc5 (clone tw/ws2-proof, product files untouched, only the test files copied in). 2026-12-26T01:00:43Z node v22.24.0
+# AssertionError [ERR_ASSERTION]: error TS6053: File '/root/aster-xmas-1225-A/tw/ws2-proof/src/v2/boundary/ephemeris-chunks.ts' not found.
+not ok 1 - tests/v2-ephemeris-chunks.test.mjs
+  error: 'test failed'
+not ok 2 - the NEA catalog is fetched once when two parts of a page load it
+  error: |-
+not ok 3 - the tier table is fetched once when two parts of a page load it
+  error: |-
+not ok 4 - a failed load is not remembered: the next call fetches again and succeeds
+  error: |-
+not ok 5 - two different resources are two fetches, and a new fetch implementation starts clean
+  error: |-
+# tests 5
+# pass 0
+# fail 5

@@ -1,0 +1,236 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply first. WS2 loader, part 1: loadOnce (src/v2/boundary/resource-once.ts); the NEA catalog loader and the tier-table loader share one fetch per page load; adds tests/v2-resource-once.test.mjs (4 tests, all fail on the base).
+diff --git a/src/v2/boundary/resource-once.ts b/src/v2/boundary/resource-once.ts
+new file mode 100644
+index 0000000..5c105be
+--- /dev/null
++++ b/src/v2/boundary/resource-once.ts
+@@ -0,0 +1,37 @@
++/**
++ * One fetch per resource per page load.
++ *
++ * Several parts of one page ask for the same large file (the catalog list and the 3D scene both read the NEA
++ * catalog; the list panel and the scene both read the tier table). Each loader used to call fetch on its own, so
++ * the browser downloaded and parsed the file once per caller. loadOnce gives every caller the same promise.
++ *
++ * The cache belongs to the fetch implementation in force: a page has one, so it has one cache for its lifetime;
++ * code that swaps globalThis.fetch (tests) starts clean without a reset hook. A load that fails is forgotten, so
++ * a later call can try again instead of receiving the old failure.
++ */
++const scopes = new WeakMap<object, Map<string, Promise<unknown>>>();
++
++export function loadOnce<T>(key: string, load: () => Promise<T>): Promise<T> {
++  const scope = (globalThis as { fetch?: unknown }).fetch;
++  if (typeof scope !== 'function') {
++    return load();
++  }
++  let byKey = scopes.get(scope);
++  if (!byKey) {
++    byKey = new Map();
++    scopes.set(scope, byKey);
++  }
++  const existing = byKey.get(key) as Promise<T> | undefined;
++  if (existing) {
++    return existing;
++  }
++  const started = load();
++  const cache = byKey;
++  cache.set(key, started);
++  started.catch(() => {
++    if (cache.get(key) === started) {
++      cache.delete(key);
++    }
++  });
++  return started;
++}
+diff --git a/src/v2/boundary/slice9-nea-catalog.ts b/src/v2/boundary/slice9-nea-catalog.ts
+index d238e36..3d14614 100644
+--- a/src/v2/boundary/slice9-nea-catalog.ts
++++ b/src/v2/boundary/slice9-nea-catalog.ts
+@@ -13,6 +13,7 @@ import {
+   type CanonicalState,
+   type FrameId,
+ } from '../core/index.js';
++import { loadOnce } from './resource-once.js';
+ 
+ export type Slice9Inv014Tier = 'visualization-tier' | 'planning-tier' | 'not-kepler-safe';
+ export type Slice9AnchorSource = 'sbdb' | 'horizons-reanchor' | 'stale-unanchored';
+@@ -485,12 +486,14 @@ export function ingestSlice9Fixture(fixture: Slice9Fixture): Slice9CanonicalFixt
+   };
+ }
+ 
+-export async function loadSlice9NeaCatalogFixture(): Promise<Slice9CanonicalFixture> {
+-  const response = await fetch(slice9NeaCatalogFixtureUrl);
+-  if (!response.ok) {
+-    throw new Error(`Failed to load Slice 9 NEA catalog fixture: ${response.status} ${response.statusText}`);
+-  }
++export function loadSlice9NeaCatalogFixture(): Promise<Slice9CanonicalFixture> {
++  return loadOnce(String(slice9NeaCatalogFixtureUrl), async () => {
++    const response = await fetch(slice9NeaCatalogFixtureUrl);
++    if (!response.ok) {
++      throw new Error(`Failed to load Slice 9 NEA catalog fixture: ${response.status} ${response.statusText}`);
++    }
+ 
+-  const fixture = await response.json() as Slice9Fixture;
+-  return ingestSlice9Fixture(fixture);
++    const fixture = await response.json() as Slice9Fixture;
++    return ingestSlice9Fixture(fixture);
++  });
+ }
+diff --git a/src/v2/boundary/tier-assignments.ts b/src/v2/boundary/tier-assignments.ts
+index 5ab3c8a..2dffc4e 100644
+--- a/src/v2/boundary/tier-assignments.ts
++++ b/src/v2/boundary/tier-assignments.ts
+@@ -1,3 +1,5 @@
++import { loadOnce } from './resource-once.js';
++
+ /** Front C fidelity-tier assignments, loaded from the committed per-body artifact. */
+ export type FidelityTier = 'L0' | 'L1' | 'L2';
+ 
+@@ -53,16 +55,18 @@ function resolveTierAssignmentsUrl(): string {
+   return base.endsWith('/') ? `${base}${TIER_FILENAME}` : `${base}/${TIER_FILENAME}`;
+ }
+ 
+-export async function loadTierAssignments(): Promise<ReadonlyMap<string, TierAssignment>> {
++export function loadTierAssignments(): Promise<ReadonlyMap<string, TierAssignment>> {
+   const url = resolveTierAssignmentsUrl();
+-  const response = await fetch(url);
+-  if (!response.ok) {
+-    throw new Error(`Failed to load fidelity tier assignments: ${response.status} ${response.statusText}`);
+-  }
+-  const artifact = (await response.json()) as TierArtifact;
+-  const entries = Object.entries(artifact.records ?? {});
+-  if (entries.length !== 41_906) {
+-    throw new Error(`Fidelity tier artifact count mismatch: expected 41906, got ${entries.length}`);
+-  }
+-  return new Map(entries);
++  return loadOnce(url, async () => {
++    const response = await fetch(url);
++    if (!response.ok) {
++      throw new Error(`Failed to load fidelity tier assignments: ${response.status} ${response.statusText}`);
++    }
++    const artifact = (await response.json()) as TierArtifact;
++    const entries = Object.entries(artifact.records ?? {});
++    if (entries.length !== 41_906) {
++      throw new Error(`Fidelity tier artifact count mismatch: expected 41906, got ${entries.length}`);
++    }
++    return new Map(entries);
++  });
+ }
+diff --git a/tests/v2-resource-once.test.mjs b/tests/v2-resource-once.test.mjs
+new file mode 100644
+index 0000000..c87a536
+--- /dev/null
++++ b/tests/v2-resource-once.test.mjs
+@@ -0,0 +1,112 @@
++// One fetch per resource per page load (Slice 21 LOCK-7).
++// The 3D page reads the NEA catalog from two places (the scene and the mission overlay) and the tier table from
++// two places (the scene and the catalog list panel). These tests call the real loaders the way one page load
++// does and count the fetches the loaders make.
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import test from 'node:test';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { runTsc } from './helpers/run-tsc.mjs';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const repoRoot = path.resolve(__dirname, '..');
++const outDir = path.join(repoRoot, '.tmp-tests', 'v2-resource-once');
++
++fs.rmSync(outDir, { recursive: true, force: true });
++fs.mkdirSync(outDir, { recursive: true });
++const tsc = runTsc(
++  [
++    '--pretty', 'false',
++    '--outDir', outDir,
++    '--rootDir', path.join(repoRoot, 'src', 'v2'),
++    '--module', 'NodeNext',
++    '--target', 'ES2020',
++    '--moduleResolution', 'NodeNext',
++    '--isolatedModules', 'true',
++    '--skipLibCheck', 'true',
++    path.join(repoRoot, 'src', 'v2', 'boundary', 'slice9-nea-catalog.ts'),
++    path.join(repoRoot, 'src', 'v2', 'boundary', 'tier-assignments.ts'),
++  ],
++  { cwd: repoRoot, encoding: 'utf8' },
++);
++assert.equal(tsc.status, 0, tsc.stdout || tsc.stderr);
++
++const load = (relative) => import(pathToFileURL(path.join(outDir, relative)).href);
++const catalogJson = fs.readFileSync(path.join(repoRoot, 'tests', 'fixtures', 'v2', 'nea-catalog-slice9.json'), 'utf8');
++const tierJson = JSON.stringify({
++  records: Object.fromEntries(Array.from({ length: 41_906 }, (_, i) => [`body-${i}`, { tier: 'L0' }])),
++});
++
++/** Installs a counting fetch for the duration of fn. respond(url, callNumber) returns the body text, or a status. */
++async function withFetch(respond, fn) {
++  const original = globalThis.fetch;
++  const calls = [];
++  globalThis.fetch = async (input) => {
++    const url = String(input);
++    calls.push(url);
++    const answer = respond(url, calls.filter((u) => u === url).length);
++    if (typeof answer === 'number') {
++      return { ok: false, status: answer, statusText: 'refused by the test', async json() { throw new Error('no body'); } };
++    }
++    return { ok: true, status: 200, statusText: 'OK', async json() { return JSON.parse(answer); } };
++  };
++  try {
++    return await fn(calls);
++  } finally {
++    globalThis.fetch = original;
++  }
++}
++
++test('the NEA catalog is fetched once when two parts of a page load it', async () => {
++  const { loadSlice9NeaCatalogFixture } = await load('boundary/slice9-nea-catalog.js');
++  await withFetch(() => catalogJson, async (calls) => {
++    // The scene and the mission overlay start their loads in the same tick; a third reader arrives later.
++    const [scene, overlay] = await Promise.all([loadSlice9NeaCatalogFixture(), loadSlice9NeaCatalogFixture()]);
++    const later = await loadSlice9NeaCatalogFixture();
++    assert.equal(calls.length, 1, `the catalog was fetched ${calls.length} times: ${calls.join(', ')}`);
++    assert.equal(Object.keys(scene.asteroids).length, 41_906);
++    assert.equal(overlay, scene, 'both readers receive the same parsed catalog');
++    assert.equal(later, scene);
++  });
++});
++
++test('the tier table is fetched once when two parts of a page load it', async () => {
++  const { loadTierAssignments } = await load('boundary/tier-assignments.js');
++  await withFetch(() => tierJson, async (calls) => {
++    const [scene, panel] = await Promise.all([loadTierAssignments(), loadTierAssignments()]);
++    const later = await loadTierAssignments();
++    assert.equal(calls.length, 1, `the tier table was fetched ${calls.length} times`);
++    assert.equal(scene.size, 41_906);
++    assert.equal(panel, scene);
++    assert.equal(later, scene);
++  });
++});
++
++test('a failed load is not remembered: the next call fetches again and succeeds', async () => {
++  const { loadTierAssignments } = await load('boundary/tier-assignments.js');
++  await withFetch((url, callNumber) => (callNumber === 1 ? 503 : tierJson), async (calls) => {
++    await assert.rejects(loadTierAssignments(), /503/);
++    const tiers = await loadTierAssignments();
++    assert.equal(tiers.size, 41_906);
++    assert.equal(calls.length, 2, 'one failed fetch, then one successful fetch');
++    await loadTierAssignments();
++    assert.equal(calls.length, 2, 'the successful load is then shared');
++  });
++});
++
++test('two different resources are two fetches, and a new fetch implementation starts clean', async () => {
++  const { loadTierAssignments } = await load('boundary/tier-assignments.js');
++  const { loadSlice9NeaCatalogFixture } = await load('boundary/slice9-nea-catalog.js');
++  await withFetch((url) => (url.includes('tier-sizing-per-body') ? tierJson : catalogJson), async (calls) => {
++    await Promise.all([loadTierAssignments(), loadSlice9NeaCatalogFixture(), loadTierAssignments()]);
++    assert.equal(calls.length, 2);
++    assert.equal(calls.filter((url) => url.includes('tier-sizing-per-body')).length, 1);
++    assert.equal(calls.filter((url) => url.includes('nea-catalog-slice9')).length, 1);
++  });
++  // A second "page" (another fetch implementation) does not inherit the first one's responses.
++  await withFetch(() => tierJson, async (calls) => {
++    await loadTierAssignments();
++    assert.equal(calls.length, 1);
++  });
++});
