@@ -29,6 +29,8 @@ export interface AsteroidCellStats {
 }
 
 export interface AsteroidCellRendererOptions {
+  /** Clock for the rebuild interval; a test passes its own. */
+  readonly nowMs?: () => number;
   readonly partitionStrategy?: 'slice8-uniform' | 'slice9-hybrid';
   readonly slice9HybridConfig?: {
     readonly coarseCellSizeAu: number;
@@ -120,6 +122,11 @@ function intersectRaySphereDistanceM(
   return nearDistance >= 0 ? nearDistance : farDistance;
 }
 
+/** Rebuild the hybrid partition once this share of the bodies has left the cell it was put in... */
+const HYBRID_MAX_STRAY_FRACTION = 0.02;
+/** ...and at most this often, so a fast scrub does not pay for a rebuild on every reply. */
+const HYBRID_MIN_REBUILD_INTERVAL_MS = 1000;
+
 export class AsteroidCellRenderer {
   private readonly asteroids: readonly AsteroidBody[];
   private readonly partitionStrategy: 'slice8-uniform' | 'slice9-hybrid';
@@ -150,6 +157,11 @@ export class AsteroidCellRenderer {
   private visibleCells = 0;
   private visibleBodies = 0;
   private lastPartitionRevision: number | null = null;
+  private readonly cellByBodyIndex: AsteroidCellEntry[];
+  private readonly strayed: Uint8Array;
+  private strayCount = 0;
+  private lastRebuildMs = Number.NEGATIVE_INFINITY;
+  private readonly nowMs: () => number;
 
   constructor(catalogBodies: readonly AsteroidBody[], options: AsteroidCellRendererOptions = {}) {
     if (catalogBodies.length === 0) {
@@ -157,6 +169,9 @@ export class AsteroidCellRenderer {
     }
 
     this.asteroids = catalogBodies.slice();
+    this.cellByBodyIndex = new Array(catalogBodies.length);
+    this.strayed = new Uint8Array(catalogBodies.length);
+    this.nowMs = options.nowMs ?? (() => performance.now());
     this.partitionStrategy = options.partitionStrategy ?? 'slice8-uniform';
     this.slice9HybridConfig = this.partitionStrategy === 'slice9-hybrid'
       ? {
@@ -205,11 +220,15 @@ export class AsteroidCellRenderer {
     const hasRevision = typeof partitionRevision === 'number';
     const revisionChanged = hasRevision && partitionRevision !== this.lastPartitionRevision;
     if (this.partitionStrategy === 'slice9-hybrid') {
-      if (revisionChanged || this.occupiedCells.length === 0) {
+      if (this.occupiedCells.length === 0) {
         this.rebuildCells(propagatedPositionsM);
       } else {
-        for (let bodyIndex = 0; bodyIndex < propagatedPositionsM.length; bodyIndex += 1) {
-          this.lastCanonicalPositionsM[bodyIndex].copy(propagatedPositionsM[bodyIndex]);
+        if (revisionChanged || !hasRevision) {
+          this.absorbMoves(propagatedPositionsM);
+        }
+        if (this.strayCount > this.asteroids.length * HYBRID_MAX_STRAY_FRACTION
+          && this.nowMs() - this.lastRebuildMs >= HYBRID_MIN_REBUILD_INTERVAL_MS) {
+          this.rebuildCells(propagatedPositionsM);
         }
       }
     } else if (revisionChanged || this.assignmentsChanged(propagatedPositionsM)) {
@@ -519,9 +538,32 @@ export class AsteroidCellRenderer {
     }
   }
 
+  /**
+   * New positions without a new partition. A body that has left its cell stays in it, and the cell's bounds grow to
+   * hold it, so culling and picking stay exact; only their efficiency falls, and a rebuild restores it.
+   */
+  private absorbMoves(positionsM: readonly THREE.Vector3[]): void {
+    for (let bodyIndex = 0; bodyIndex < positionsM.length; bodyIndex += 1) {
+      const position = positionsM[bodyIndex];
+      this.lastCanonicalPositionsM[bodyIndex].copy(position);
+      const cell = this.cellByBodyIndex[bodyIndex];
+      if (!cell.boundsCanonicalM.containsPoint(position)) {
+        cell.boundsCanonicalM.expandByPoint(position);
+        if (this.strayed[bodyIndex] === 0) {
+          this.strayed[bodyIndex] = 1;
+          this.strayCount += 1;
+        }
+      }
+    }
+  }
+
   private rebuildSlice9HybridCells(positionsM: readonly THREE.Vector3[]): void {
+    this.lastRebuildMs = this.nowMs();
+    this.strayed.fill(0);
+    this.strayCount = 0;
     for (const cell of this.occupiedCells) {
       this.root.remove(cell.mesh);
+      cell.mesh.dispose();
     }
     this.cellsByKey.clear();
     this.occupiedCells.length = 0;
@@ -572,6 +614,7 @@ export class AsteroidCellRenderer {
       };
       for (const bodyIndex of leafCell.bodyIndices) {
         this.cellKeyByBodyIndex[bodyIndex] = leafCell.key;
+        this.cellByBodyIndex[bodyIndex] = cell;
       }
       this.cellsByKey.set(cell.key, cell);
       this.occupiedCells.push(cell);
