@@ -9,7 +9,7 @@ for k,n in [('sun_km','Sun only'),('r3_km','+ planets, Moon, relativity'),('r4_k
     v=[float(r[k]) for r in b]; print(f'  {n:32s}{cnt(v):32s}{st.median(v):.4g} km')
 g=[abs(float(r['r4_second_integrator_km'])-float(r['r4_km']))/float(r['r4_km']) for r in b if r['r4_second_integrator_km']]
 print(f'  second integrator, {len(g)} bodies: largest difference {max(g):.2%} of the error')
-nm=[l.rstrip('\n').split('\t') for l in open(d+'names.tsv')]; ind={}
+nm=[l.rstrip('\n').split('\t') for l in open(d+'names.tsv') if not l.startswith('designation\t')]; ind={}
 print('\nIndependent integrator (independent.c; no large asteroids)')
 for m,n in [('0','no push term'),('1','JPL push term'),('2','known-bad: indirect term sign'),('3','known-bad: no relativity'),('1-loose','JPL push term, tolerance x10')]:
     r=[l.split('\t') for l in open(f'{d}independent-{m}.tsv')]; assert len(r)==198 and [int(x[0]) for x in r]==list(range(198)); ind[m]=r; v=[float(x[1]) for x in r]; print(f'  {n:32s}{cnt(v):32s}{st.median(v):.4g} km')
