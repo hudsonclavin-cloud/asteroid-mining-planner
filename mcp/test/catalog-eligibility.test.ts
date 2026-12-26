@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { bestWindowEligibility } from '../src/tools/best-window.js';
-import { loadCatalogContext } from '../src/tools/catalog-shared.js';
+import { l0Designations, loadCatalogContext } from '../src/tools/catalog-shared.js';
 import { loadSupportData } from '../src/tools/eligibility-shared.js';
 import { runExplainCell } from '../src/tools/explain-cell.js';
 import { utcMidnightToJdTdb } from '../src/tools/compute-shared.js';
@@ -137,6 +137,27 @@ test('R1: an L0 body keeps its V3 behaviour and the field is null for it, in bot
   }
   const row = await searchRow('2018 LA');
   assert.equal(row.bestWindowEligibility, null);
+});
+
+// S21-R9: bestWindowEligibility is read from the support data, so every answer that can carry it names it.
+test('0.2.1: get_body and search_bodies list support-data in provenance once, for L0 and non-L0 answers alike', async () => {
+  type Answer = { provenance: Array<{ id?: string }> };
+  const ids = (answer: unknown) => (answer as Answer).provenance.map((entry) => entry.id);
+  const expected = ['catalog-boundary', 'screen-cache-boundary', 'support-data'];
+  for (const designation of ['99942', '2020 FK3', '433', '2018 LA']) {
+    assert.deepEqual(ids((await handler(registerGetBodyTool)({ designation })).structuredContent), expected, designation);
+    assert.deepEqual(ids((await handler(registerSearchBodiesTool)({ query: designation, limit: 50 })).structuredContent), expected, designation);
+  }
+  // A refusal reads no support data and names none.
+  assert.deepEqual(ids((await handler(registerGetBodyTool)({ designation: 'no such body' })).structuredContent), expected.slice(0, 2));
+});
+
+// S21-R9: get_body and search_bodies ask for this set on every call.
+test('0.2.1: the L0 set is built once and holds exactly the L0 records', async () => {
+  const support = await loadSupportData();
+  const first = await l0Designations();
+  assert.equal(await l0Designations(), first, 'the same Set, not a rebuilt one');
+  assert.deepEqual([...first].sort(), [...support].filter(([, tier]) => tier.tier === 'L0').map(([designation]) => designation).sort());
 });
 
 test('R1: a body with no screen row or no cached window has no verdict', async () => {

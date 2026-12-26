@@ -692,6 +692,17 @@ Written by the executing Claude Code session (`S21_NIGHT_C_CARRIED_2026-12-24`, 
 - **For Hudson.** The site has no LOW C3 filter today. One reading the cache's status would list 7,987 not-certified rows among 41,422. The 3D view still colours those bodies by the cache's status; S21-R2 covers the list only.
 - **Verification.** `npm run verify`: 175 files, 756 tests, 0 failures (baseline at `125cdc5`: 174 files, 748 tests, 0 failures). The first run failed one test, `tests/ws2-a4-f12.test.mjs`: a comment of this branch cited an `mcp/` path that the guard reads as a dead `tools/` path. `b741627` rewords the comment. The bundles were built before it; a fresh build differs from them only in the porkchop bundle's build id and file name.
 
+## Record 2026-12-24 — MCP 0.2.1, three of four parts (branch `s21-mcp-021`)
+
+Written by the executing Claude Code session (`S21_NIGHT_C_CARRIED_2026-12-24`, Part 2; host HUD, Node v26.7.0). This record is the newer one where it differs from the records above. `mcp/package.json` still says 0.2.0; npm is untouched.
+
+- **zod (`b2539c4`).** `^3` to `^4.6.7`, which clears GHSA-mrhx-c7xc-m3w5; `npm audit` in `mcp/` reports 0 vulnerabilities. The output schemas of all 7 tools are equivalent to 0.2.0's. Two visible side effects: the text of invalid-argument errors is zod 4's, and the advertised input schemas drop `additionalProperties: false` and gain a `maximum` on two grid fields. An extra argument is accepted and ignored, as before.
+- **Provenance (`baccd77`).** `get_body` and `search_bodies` name `support-data` for every answer built from it, not for L0 answers alone.
+- **Performance (`2638d00`).** `explain_cell` computes the mission cost once; the L0 set is built once.
+- **Output comparison.** Of 85 recorded answers, 61 are identical (eval P1 to P7 and P9 among them), 14 differ only by the `support-data` entry (P8 and P10 among them), and 10 are the zod effects above (`tools/list` and nine invalid-argument errors). MCP tests 83/83; eval 10/10 after each commit.
+- **Parked: the README's Publishing section, and the version bump that waits for it.** The section tells the publisher to restore the eval files by hand, which the publish gate now does itself. No document gives the replacement text, so it needs Hudson's wording. A proposed text, the bump and the commands are in `tools/slice21-research/night-1224/mcp/PARKED.md`.
+- **Verification.** `npm run verify`: 174 files, 748 tests, 0 failures, the same as the baseline at `125cdc5`.
+
 ## Record 2026-12-25 — the catalog gate, two rulings and the Night A evidence (branch `s21-night-a-land`)
 
 Written by Nova. This record is the newer one where it differs from the records above.

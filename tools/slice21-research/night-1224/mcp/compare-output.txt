@@ -1,0 +1,11 @@
+same 61 incl. eval P1, eval P2, eval P3, eval P4, eval P5, eval P6, eval P7, eval P9
+onlySupport 14 eval P8 ; eval P10 ; get_body 99942 ; get_body 433 ; get_body 2020 FK3 ; get_body 3552 ; get_body 1862 ; search {} ; search {"query":"99942"} ; search {"query":"zzzz"} ; search {"orbitClass":"ATE","limit":5} ; search {"screeningStatus":"high_departure_c3","limit":200} ; search {"limit":3,"cursor":"100"} ; bad get_body{"designation":"99942","extra":1}
+other 10 tools/list ; bad explain_cell{"designation":"99942","departureDate":"2028-09-14","tofDays":-1,"M":0} ; bad explain_cell{"designation":"99942","departureDate":"2028-09-14","tofDays":212,"M":5} ; bad explain_cell{"designation":"99942","departureDate":"x","tofDays":212,"M":0} ; bad get_body{} ; bad get_body{"designation":" "} ; bad search_bodies{"limit":0} ; bad search_bodies{"limit":"a"} ; bad search_bodies{"screeningStatus":"x"} ; bad search_bodies{"cursor":"x"}
+
+search_bodies output schema equal: true | rest equal: true | input equal: false {"anyOf":[{},{"type":"null"}]} {"anyOf":[{},{"type":"null"}]}
+get_body output schema equal: true | rest equal: true | input equal: false {"anyOf":[{},{"type":"null"}]} {"anyOf":[{},{"type":"null"}]}
+porkchop_scan output schema equal: true | rest equal: true | input equal: false {"anyOf":[{},{"type":"null"}]} {"anyOf":[{},{"type":"null"}]}
+explain_cell output schema equal: true | rest equal: true | input equal: false {"anyOf":[{},{"type":"null"}]} {"anyOf":[{},{"type":"null"}]}
+dla_feasibility output schema equal: true | rest equal: true | input equal: false {"anyOf":[{},{"type":"null"}]} {"anyOf":[{},{"type":"null"}]}
+estimate_mission_cost output schema equal: true | rest equal: true | input equal: false {"anyOf":[{},{"type":"null"}]} {"anyOf":[{},{"type":"null"}]}
+get_validation_report output schema equal: true | rest equal: true | input equal: false {"anyOf":[{},{"type":"null"}]} {"anyOf":[{},{"type":"null"}]}
