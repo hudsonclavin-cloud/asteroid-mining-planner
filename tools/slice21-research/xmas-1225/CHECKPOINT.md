@@ -46,12 +46,12 @@ Consequences of the three ABSENT branches (details in `PARKED.md`):
 
 ## State
 
-Updated 2026-12-26T16:55Z (clock read by the script that wrote this).
+Updated 2026-12-26T16:56Z (clock read by the script that wrote this).
 
 - Stream: all six streams finished. WS6 is in the commit that holds this file.
-- Step: delivery (dispatch section 9): final `REPORT.md`, commit, bundle, bundle check, scope proofs.
-- Last command: `sh tools/slice22-research/xmas-1225/scripts/run-all.sh` in a copy (12 tables byte-identical).
-- Next command: write `tools/slice21-research/xmas-1225/REPORT.md`; `git bundle create <store>/s21-xmas-1225.bundle origin/main..research/s21-xmas-1225`.
+- Step: delivery. The final `REPORT.md` is in the commit that holds this file; then the bundle, its check and the scope proofs.
+- Last command: commit of WS6 (`e110c53`).
+- Next command: `git bundle create <store>/s21-xmas-1225.bundle origin/main..research/s21-xmas-1225`, `git bundle verify`, sha256, scope proofs, final message. No push.
 - Files written since the last commit: none after this commit.
 - Background jobs: none. The session was idle from 2026-12-26 10:09Z to 16:51Z.
 - JPL requests in the whole run: 260 (WS6 sent none).
