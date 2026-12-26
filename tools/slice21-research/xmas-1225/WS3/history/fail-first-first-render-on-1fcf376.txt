@@ -1,0 +1,18 @@
+ok 1 - no from and no to: the page computes the grid it always did, prints the labels it always did and leaves the URL alone
+ok 2 - from and to in the URL: the grid is recomputed over that range and every label states it; nothing states the default
+ok 3 - refused, after the data: no grid is computed, the reason and its dates are stated, and Reset returns the default page
+ok 4 - refused, before the data: no grid is computed, the reason and its dates are stated, and Reset returns the default page
+ok 5 - refused, span under 60 days: no grid is computed, the reason and its dates are stated, and Reset returns the default page
+ok 6 - refused, from not before to: no grid is computed, the reason and its dates are stated, and Reset returns the default page
+ok 7 - refused, malformed date: no grid is computed, the reason and its dates are stated, and Reset returns the default page
+ok 8 - the inputs: a valid change recomputes and writes the URL; a refused change states its reason and changes nothing that is computed
+ok 9 - a pinned cell outside a new range is cleared with its reason; one inside it stays pinned on the new grid
+ok 10 - a new range during a running compute supersedes it: no refusal, the replaced result is never shown, and its M=1 is never sent
+not ok 11 - the first render after a range change shows nothing computed for the earlier range, before any effect has run
+  error: |-
+  expected: false
+  actual: true
+ok 12 - the guided tour runs on the default range only
+# tests 12
+# pass 11
+# fail 1

@@ -1,0 +1,268 @@
+{
+ "run": {
+  "script": "sweep-curve.mjs",
+  "measuredAtUtc": "2026-12-26T04:12:15.210Z",
+  "host": "vm",
+  "cpus": 4,
+  "platform": "linux 6.18.44-fc-v5705",
+  "node": "v22.24.0",
+  "buildDir": "/root/aster-xmas-1225-A/tw/ws3-on-ws2",
+  "build": {
+   "stamped": true,
+   "commit": "d52a43b281eb82509b3e2fe61ee3953432b8cbfe",
+   "commitShort": "d52a43b",
+   "branch": "ws3-on-ws2",
+   "uncommittedSourceLines": 0,
+   "deliberateChange": "",
+   "builtAtUtc": "2026-12-26T03:47:36Z",
+   "host": "vm",
+   "node": "v22.24.0",
+   "command": "npm run build",
+   "log": "/root/aster-xmas-1225-A/logs/ws3-on-ws2-build-4.log",
+   "docsFiles": 73,
+   "docsSha256OfSortedFileHashes": "0f04422a4a2a570a0c6a6b37cfff1825060ea83953dc8736c4e18e60e719c5ca"
+  },
+  "served": "production build (vite build), served from docs/ under /asteroid-mining-planner/, cache disabled",
+  "timing": "CLOUD-RELATIVE (cloud host, software renderer)",
+  "browser": "chromium 159.0.8154.112",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36"
+ },
+ "clone": "/root/aster-xmas-1225-A/tw/ws3-on-ws2",
+ "browser": "159.0.8154.112",
+ "pages": [
+  {
+   "body": "99942",
+   "range": "D1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 32,
+    "controlPoints": 32,
+    "on215": 29,
+    "on150": 29,
+    "off215": 6,
+    "off150": 11,
+    "brightControlPoints": [
+     [
+      17.5,
+      319,
+      241
+     ],
+     [
+      22.5,
+      326.7,
+      237
+     ],
+     [
+      27.5,
+      334.5,
+      242
+     ],
+     [
+      47.5,
+      365.4,
+      241
+     ],
+     [
+      52.5,
+      373.2,
+      240
+     ],
+     [
+      62.5,
+      388.6,
+      238
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 32,
+    "controlPoints": 32,
+    "on215": 32,
+    "on150": 32,
+    "off215": 6,
+    "off150": 14,
+    "brightControlPoints": [
+     [
+      17.5,
+      319,
+      241
+     ],
+     [
+      22.5,
+      326.7,
+      237
+     ],
+     [
+      27.5,
+      334.5,
+      242
+     ],
+     [
+      47.5,
+      365.4,
+      241
+     ],
+     [
+      52.5,
+      373.2,
+      248
+     ],
+     [
+      62.5,
+      388.6,
+      238
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "99942",
+   "range": "D5-whole-coverage-to-2060",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 13,
+    "controlPoints": 13,
+    "on215": 12,
+    "on150": 12,
+    "off215": 3,
+    "off150": 5,
+    "brightControlPoints": [
+     [
+      7.5,
+      315.1,
+      250
+     ],
+     [
+      12.5,
+      334.5,
+      237
+     ],
+     [
+      22.5,
+      373.2,
+      240
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 13,
+    "controlPoints": 13,
+    "on215": 13,
+    "on150": 13,
+    "off215": 3,
+    "off150": 5,
+    "brightControlPoints": [
+     [
+      7.5,
+      315.1,
+      250
+     ],
+     [
+      12.5,
+      334.5,
+      248
+     ],
+     [
+      22.5,
+      373.2,
+      248
+     ]
+    ]
+   },
+   "verdict": "MISMATCH"
+  },
+  {
+   "body": "101955",
+   "range": "D1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 48,
+    "on150": 54,
+    "off215": 3,
+    "off150": 20,
+    "brightControlPoints": [
+     [
+      617.5,
+      321.7,
+      241
+     ],
+     [
+      627.5,
+      337.1,
+      248
+     ],
+     [
+      632.5,
+      344.9,
+      218
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 64,
+    "on150": 64,
+    "off215": 2,
+    "off150": 29,
+    "brightControlPoints": [
+     [
+      617.5,
+      321.7,
+      241
+     ],
+     [
+      627.5,
+      337.1,
+      248
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "101955",
+   "range": "D5-whole-coverage-to-2060",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 26,
+    "controlPoints": 26,
+    "on215": 12,
+    "on150": 18,
+    "off215": 1,
+    "off150": 5,
+    "brightControlPoints": [
+     [
+      252.5,
+      337.1,
+      239
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 26,
+    "controlPoints": 26,
+    "on215": 24,
+    "on150": 26,
+    "off215": 1,
+    "off150": 12,
+    "brightControlPoints": [
+     [
+      252.5,
+      337.1,
+      239
+     ]
+    ]
+   },
+   "verdict": "match"
+  }
+ ]
+}

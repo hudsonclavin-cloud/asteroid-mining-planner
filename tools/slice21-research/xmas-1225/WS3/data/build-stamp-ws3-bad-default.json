@@ -1,0 +1,4 @@
+{"commit": "5978c11cbcd5f141554a0ea70a9bff5cef4997fd", "commitShort": "5978c11", "branch": "HEAD",
+ "uncommittedSourceLines": 1, "deliberateChange": "M32: the default range ends on another date",
+ "builtAtUtc": "2026-12-26T03:51:54Z", "host": "vm", "node": "v22.24.0", "command": "npm run build", "log": "/root/aster-xmas-1225-A/logs/ws3-bad-default-build.log",
+ "docsFiles": 57, "docsSha256OfSortedFileHashes": "752dc6c3c4a9decb15cf874c05e8ec63cfc88dd6691be5ec3a59413b13090795"}

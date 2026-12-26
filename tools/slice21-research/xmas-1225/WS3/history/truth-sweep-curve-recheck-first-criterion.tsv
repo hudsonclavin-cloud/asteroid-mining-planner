@@ -1,0 +1,36 @@
+body	range	outcome	columns	on_line_dla_on_215	on_line_dla_on_150	on_line_dla_off_215	on_line_dla_off_150	moved_40px_dla_off_150	verdict (dla off, 150: on >= 0.6 and moved <= 0.2)
+99942	R1-default	settled	32	0.906	0.906	1.000	1.000	0.438	MISMATCH
+99942	R3-first-60-days	settled	200	0.865	1.000	0.865	1.000	0.500	MISMATCH
+99942	R5-whole-coverage	settled	30	0.933	0.933	1.000	1.000	0.267	MISMATCH
+99942	R6-six-years	settled	2	1.000	1.000	1.000	1.000	0.000	match
+101955	R1-default	settled	64	0.750	0.844	1.000	1.000	0.453	MISMATCH
+101955	R5-whole-coverage	settled	59	0.712	0.864	1.000	1.000	0.373	MISMATCH
+101955	R6-six-years	settled	74	0.865	0.959	1.000	1.000	0.527	MISMATCH
+25143	R1-default	settled	64	0.734	0.859	1.000	1.000	0.297	MISMATCH
+25143	R2-two-years	settled	200	0.740	0.825	0.990	1.000	0.225	MISMATCH
+25143	R5-whole-coverage	settled	60	0.783	0.850	1.000	1.000	0.267	MISMATCH
+25143	R6-six-years	settled	144	0.771	0.854	1.000	1.000	0.306	MISMATCH
+162173	R1-default	settled	64	0.703	0.813	1.000	1.000	0.344	MISMATCH
+162173	R2-two-years	settled	200	0.820	0.910	0.980	1.000	0.425	MISMATCH
+162173	R5-whole-coverage	settled	60	0.650	0.817	1.000	1.000	0.367	MISMATCH
+162173	R6-six-years	settled	143	0.783	0.916	0.993	0.993	0.364	MISMATCH
+469219	R1-default	settled	5	0.600	0.600	1.000	1.000	0.400	MISMATCH
+469219	R3-first-60-days	settled	200	0.140	0.765	0.810	1.000	0.495	MISMATCH
+469219	R5-whole-coverage	settled	5	0.800	0.800	1.000	1.000	0.400	MISMATCH
+2017 LD	R4-last-60-days	settled	200	0.830	1.000	0.830	1.000	0.510	MISMATCH
+2017 LD	R5-whole-coverage	settled	8	1.000	1.000	1.000	1.000	0.625	MISMATCH
+2062	R1-default	settled	64	0.703	0.828	1.000	1.000	0.406	MISMATCH
+2062	R2-two-years	settled	106	0.708	0.802	0.972	0.991	0.198	match
+2062	R5-whole-coverage	settled	60	0.700	0.850	1.000	1.000	0.517	MISMATCH
+2062	R6-six-years	settled	93	0.710	0.849	1.000	1.000	0.366	MISMATCH
+4947	R1-default	settled	64	0.984	1.000	1.000	1.000	0.359	MISMATCH
+4947	R2-two-years	settled	80	0.975	0.988	0.975	0.988	0.150	match
+4947	R5-whole-coverage	settled	60	0.967	0.983	1.000	1.000	0.250	MISMATCH
+4947	R6-six-years	settled	84	0.976	0.976	1.000	1.000	0.250	MISMATCH
+2008 DB	R1-default	settled	63	0.873	0.905	1.000	1.000	0.381	MISMATCH
+2008 DB	R2-two-years	settled	200	0.750	0.825	0.985	1.000	0.190	match
+2008 DB	R5-whole-coverage	settled	60	0.917	0.933	1.000	1.000	0.317	MISMATCH
+2008 DB	R6-six-years	settled	126	0.865	0.944	1.000	1.000	0.341	MISMATCH
+2020 CD3	R1-default	settled	12	0.917	1.000	1.000	1.000	0.583	MISMATCH
+2020 CD3	R4-last-60-days	settled	200	0.835	1.000	0.835	1.000	0.510	MISMATCH
+2020 CD3	R5-whole-coverage	settled	24	0.958	1.000	1.000	1.000	0.667	MISMATCH

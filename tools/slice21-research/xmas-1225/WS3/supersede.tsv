@@ -1,0 +1,21 @@
+build	commit	deliberate_change	case	trials	settled	refused	other_result_in_document	other_result_at_a_frame	previous_grid_in_document	previous_grid_at_a_frame	previous_grid_frame_span_max_ms	p50_ms	p95_ms	max_ms	page_errors	file
+prototype 5978c11	5978c11	(none)	single change	12	12	0	0	0	0	0		270.7	296.6	296.6	0	supersede-prototype.json
+prototype 5978c11	5978c11	(none)	second change 0 ms after the first	12	12	0	0	0	0	0		266.4	286.4	286.4	0	supersede-prototype.json
+prototype 5978c11	5978c11	(none)	second change 50 ms after the first	12	12	0	0	0	0	0		425.5	491.7	491.7	0	supersede-prototype.json
+prototype 5978c11	5978c11	(none)	second change 150 ms after the first	12	12	0	0	0	0	0		365.8	403.8	403.8	0	supersede-prototype.json
+prototype 5978c11	5978c11	(none)	second change 400 ms after the first	12	12	0	0	0	0	0		265.2	302.5	302.5	0	supersede-prototype.json
+known-bad M24 no queue	5978c11	M24: no queue in the serial client	single change	12	12	0	0	0	0	0		283.5	298.6	298.6	0	supersede-known-bad-no-queue.json
+known-bad M24 no queue	5978c11	M24: no queue in the serial client	second change 0 ms after the first	12	12	0	0	0	0	0		264.2	324.1	324.1	0	supersede-known-bad-no-queue.json
+known-bad M24 no queue	5978c11	M24: no queue in the serial client	second change 50 ms after the first	12	0	12	0	0	0	0					0	supersede-known-bad-no-queue.json
+known-bad M24 no queue	5978c11	M24: no queue in the serial client	second change 150 ms after the first	12	0	12	0	0	0	0					0	supersede-known-bad-no-queue.json
+known-bad M24 no queue	5978c11	M24: no queue in the serial client	second change 400 ms after the first	12	12	0	0	0	0	0		249.2	276.0	276.0	0	supersede-known-bad-no-queue.json
+known-bad M22+M36 replaced result applied	5978c11	M22 + M36: superseded result applied and cells untagged	single change	12	12	0	0	0	12	12	0.0	261.8	294.1	294.1	0	supersede-known-bad-stale.json
+known-bad M22+M36 replaced result applied	5978c11	M22 + M36: superseded result applied and cells untagged	second change 0 ms after the first	12	12	0	0	0	11	11	0.0	274.9	291.7	291.7	0	supersede-known-bad-stale.json
+known-bad M22+M36 replaced result applied	5978c11	M22 + M36: superseded result applied and cells untagged	second change 50 ms after the first	12	12	0	12	12	0	0		471.2	503.8	503.8	0	supersede-known-bad-stale.json
+known-bad M22+M36 replaced result applied	5978c11	M22 + M36: superseded result applied and cells untagged	second change 150 ms after the first	12	12	0	12	12	0	0		359.4	396.2	396.2	0	supersede-known-bad-stale.json
+known-bad M22+M36 replaced result applied	5978c11	M22 + M36: superseded result applied and cells untagged	second change 400 ms after the first	12	12	0	0	0	12	12	0.0	279.7	335.2	335.2	0	supersede-known-bad-stale.json
+known-bad M36 earlier grid kept	5978c11	M36: cells untagged	single change	12	12	0	0	0	12	12	0.0	285.4	304.0	304.0	0	supersede-known-bad-old-grid.json
+known-bad M36 earlier grid kept	5978c11	M36: cells untagged	second change 0 ms after the first	12	12	0	0	0	11	11	0.0	292.3	337.2	337.2	0	supersede-known-bad-old-grid.json
+known-bad M36 earlier grid kept	5978c11	M36: cells untagged	second change 50 ms after the first	12	12	0	0	0	0	0		291.2	330.2	330.2	0	supersede-known-bad-old-grid.json
+known-bad M36 earlier grid kept	5978c11	M36: cells untagged	second change 150 ms after the first	12	12	0	0	0	0	0		349.1	410.4	410.4	0	supersede-known-bad-old-grid.json
+known-bad M36 earlier grid kept	5978c11	M36: cells untagged	second change 400 ms after the first	12	12	0	0	0	12	12	0.0	254.7	285.8	285.8	0	supersede-known-bad-old-grid.json

@@ -1,0 +1,8 @@
+comparison	page	verdict	text_lines_base	text_lines_prototype	lines_removed	lines_added	added_lines_that_are_not_tokens	numbers_in_base_text	numbers_identical_after_token_lines	remaining_lines_in_same_order	canvases	canvases_identical	first_removed_or_non_token
+base vs prototype	solar-system	same	128	128	0	0	0	176	true	true	1 / 1	true	
+base vs prototype	porkchop	same	176	180	0	4	0	245	true	true	1 / 1	true	
+base vs prototype	porkchop-99942	same	98	102	0	4	0	182	true	true	1 / 1	true	
+base vs prototype	porkchop-101955	same	98	102	0	4	0	177	true	true	1 / 1	true	
+base vs prototype	compare-2	same	71	71	0	0	0	180	true	true	0 / 0	true	
+base vs prototype	compare-default	same	3	3	0	0	0	2	true	true	0 / 0	true	
+base vs prototype	about	same	76	76	0	0	0	44	true	true	0 / 0	true	

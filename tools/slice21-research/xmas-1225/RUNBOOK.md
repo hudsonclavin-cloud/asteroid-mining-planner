@@ -75,3 +75,40 @@ npm run verify
 ```
 
 To regenerate the chunk files of patch 0003 instead of applying them: apply 0001 and 0002, commit, then `node tools/ephemeris-chunks/build-chunks.mjs <folder of per-body grid JSON> sun,venus,earth,mars` in that clone; the output must equal the patch's files byte for byte (`manifest.json` lists each sha256).
+
+## WS3 (`tools/slice21-research/xmas-1225/WS3/scripts/`)
+
+All commands run from that folder. `<store>` as above. `<pw>` is the Playwright folder (`XMAS_PW_DIR`). `<proto>` is a throwaway clone with the three WS3 patches applied and committed; `<base>` is a clone of 125cdc5 with `npm ci` done and `npm --prefix mcp run build` done (the second route reads `mcp/dist`). Build every clone that a browser script reads with `build-stamped.sh`, so the output names the commit it measured.
+
+| Script | One command | What it does |
+|---|---|---|
+| `build-stamped.sh` | `bash build-stamped.sh <clone> <build log> [--mutated "<what>"]` | `npm run build` in a throwaway clone and a stamp beside `docs/` (commit, host, Node, sha256 of the built files). Refuses a clone with uncommitted source unless the deliberate change is named (known-bad builds). |
+| `lib-run-info.mjs` | (library) | What every measurement records about itself: host, Node, browser, renderer string, the build stamp. |
+| `reader-hits.mjs` | `node reader-hits.mjs <base> <out.tsv>` | Step 1, raw search: 35 names by form (identifier, property, object key, string literal, type member) over product code and, separately, tests. Known-good and known-bad names in the same run. |
+| `reader-inventory.py` | `python3 reader-inventory.py <out.tsv>` | Step 1, the curated table (38 rows). |
+| `guard-search.mjs` | `node guard-search.mjs <compiled departure-range.js>` | Searches 20 years of dates for one the date check accepts and the calendar does not (how the unreachable guard of the first mutant run was shown unreachable). |
+| `make-patches.sh` | `bash make-patches.sh <proto> <out folder> <scratch clone path>` | The three patch files from the prototype's committed history, each with its base in the first line. |
+| `verify-proof.sh` | `bash verify-proof.sh <store> <patch folder> <proto>` | Rule 7.3: fresh clone at the base, verify before, `git apply --check` and apply 0001 to 0003, tree compared with the prototype head, verify after. Run it alone on the machine (about 30 minutes). |
+| `make-index.py` | `python3 make-index.py <patch folder> <proof summary> <proto>` | `patches/INDEX.tsv`; refuses unless the proof summary shows the same three files checked and applied. |
+| `sweep-plan.json`, `sweep-plan-2060.json` | (data) | Bodies, ranges and probe cells of the two sweeps. |
+| `sweep-recompute.mjs` | `node sweep-recompute.mjs <base> sweep-plan.json <expected.json>` | Step 3, second route: every expected label, extreme, contour crossing, curve point and pinned cell, recomputed with the MCP package's compiled code. |
+| `sweep-read.mjs` | `XMAS_PW_DIR=<pw> node sweep-read.mjs <built proto> <expected.json> <read.json>` | Step 3: opens each page and reads every label, the plot's pixels and five pinned cells. Decides nothing. |
+| `sweep-compare.mjs` | `node sweep-compare.mjs <expected.json> <read.json> <prefix> [--control rotate]` | Step 3: the comparison. Writes `<prefix>-checks.tsv` and `<prefix>-by-label.tsv`. `--control rotate` compares each page with the next range (must mismatch). |
+| `sweep-groups.py` | `python3 sweep-groups.py <prefix>` | The by-label table summed into the report's label groups. |
+| `sweep-curve.mjs` | `XMAS_PW_DIR=<pw> node sweep-curve.mjs <built proto> <expected.json> <out.json> <out.tsv>` | Step 3, recheck of the encounter curve with the DLA contours off; records which control points were bright. |
+| `curve-probe.mjs` | `XMAS_PW_DIR=<pw> node curve-probe.mjs <built clone> "<query>" <y> <out.png>` | Diagnostic picture of one plot. |
+| `sweep-cost.mjs` | `node sweep-cost.mjs <read.json> <out.tsv>` | Settle time per range (the "every span costs about the same" re-check). |
+| `bounds-demo.mjs` | `XMAS_PW_DIR=<pw> node bounds-demo.mjs <built clone> "<label>" <out.json>` | Step 2: ten probes of the bounds and refusals; the last valid date is read from the page, not passed in. Run on the 2040 build and on the 2060 build. |
+| `bounds-demo-table.mjs` | `node bounds-demo-table.mjs <out.tsv> <json> <json>` | One row per probe and build. |
+| `supersede.mjs` | `XMAS_PW_DIR=<pw> node supersede.mjs <built clone> <out.json> [--repeats 12] [--label name]` | Step 2: superseding in a real browser, classified by value at every DOM change and animation frame. Run alone on the machine. |
+| `supersede-table.mjs` | `node supersede-table.mjs <out.tsv> <json> ...` | One row per build and case. |
+| `default-pages-read.mjs` | `XMAS_PW_DIR=<pw> node default-pages-read.mjs <built clone> sweep-plan.json <out.json>` | Step 4: the default page of 15 bodies, on load and with five cells pinned (text and canvas hashes). |
+| `default-page.mjs` | `node default-page.mjs <base.json> <prototype.json> <prefix> [--control <known-bad.json>]` | Step 4: lines removed, lines added, token-only, numbers, canvases. Reads the output of `default-pages-read.mjs` or of `WS2/scripts/page-numbers.mjs`. |
+| `layout.mjs` | `XMAS_PW_DIR=<pw> node layout.mjs <built proto> <built base> <out folder>` | Step 5: 8 states at 382, 1024 and 1440 px; fit, overlap, cut text, page width; screenshots; token widths; a known-bad 900 px line. |
+| `copy-tokens.py` | `python3 copy-tokens.py <layout folder> <out.tsv>` | The token list with widths read from the layout measurement. |
+| `make-mutants.py` | `python3 make-mutants.py <proto> mutants-ws3.json` | The 43 mutants; stops unless every anchor occurs exactly once at the prototype's head. |
+| `mutants.mjs` | `node mutants.mjs <proto> mutants-ws3.json --out <file.tsv>` | Step 6: control on the unmutated clone, then each mutant must make a named test fail. |
+| `collect-ws3.sh` | `bash collect-ws3.sh <store> <run clone>` | How this folder was assembled from the work folder. |
+| `explore.mjs`, `pick-bodies.mjs` | (exploratory) | Used to choose the sample bodies and to look at one page; not part of any result. |
+
+Known-bad builds used by WS3 (each is the prototype head with one or two mutants of `mutants-ws3.json` applied by hand and built with `--mutated`): no queue (M24), replaced result applied (M22 + M36), earlier grid kept (M36), default date changed (M32).

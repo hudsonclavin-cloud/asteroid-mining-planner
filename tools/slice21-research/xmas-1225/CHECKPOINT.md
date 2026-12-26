@@ -40,19 +40,20 @@ Consequences of the three ABSENT branches (details in `PARKED.md`):
 1. 2026-12-25 ~19:49Z: the first commit in throwaway clone `tw/ws1-bad` was made with `--no-verify`. That breaks rule 7.12 and AGENTS.md section 2. It was undone within the minute (`git reset --soft HEAD~1`) and redone through the repository hook with a written `.dispatch-scope`. Nothing from that clone is on the run branch. Every later throwaway commit goes through `scripts/twcommit.sh`-style hook commits.
 2. The variable that points at Playwright is named `XMAS_PW_DIR`, not `ASTER_PLAYWRIGHT_DIR` as in `sweep.mjs`, to stay clear of the "no `ASTER_*` override variable" rule.
 3. 2026-12-25 21:50Z to 22:16Z: the first before/after verify of the WS1 patch set ran pinned to one CPU core beside a browser batch; two test files hit the runner's 120 s limit. The run was stopped and is not evidence. No `ASTER_*` variable was used to stretch the limit. The rerun, alone on the machine, is the evidence (174 / 748 before, 177 / 760 after, 0 failed).
+4. 2026-12-26 02:38Z to 03:28Z: `CHECKPOINT.md` was not updated for about 50 minutes (rule 7.11 says every 5 minutes of work). Nothing was lost; the gap is stated here rather than back-filled. A second gap, 03:27Z to 03:50Z, about 23 minutes, during the final rebuilds.
 
 ## State
 
-Updated 2026-12-26T01:31Z.
+Updated 2026-12-26T05:04Z (clock read by the script that wrote this).
 
-- Stream: WS2 finished, being committed. WS1 is committed (`89ee3c6`). Next: WS3 (departure date-range control).
-- WS2 result: 10 of 10 bodies under 0.5 km at every midpoint 2026-2060; four encodings sized; request logs of every built page; loader patch set `WS2/patches/0001..0004` (verify before 174 files / 748 tests / 0 failed, after 176 / 759 / 0 in a fresh clone; 17 of 17 mutants killed); disclosure inventory; audit map. Parked: P-WS2-1 to P-WS2-4.
-- Last command: `bash <store>/ws2work/scripts/verify-proof2.sh` (after exit 0 at 01:27:06Z); `node WS2/scripts/payload-table.mjs ...`.
-- Next commands, in order: commit WS2 (`bash <store>/ws1work/scripts/runcommit.sh <message file> tools/slice21-research/xmas-1225`); re-read dispatch section 8 WS3; reader inventory of `GRID_PARAMS` and the grid-span constants at 125cdc5; prototype clone `tw/ws3-range` from `tw/ws2-loader` (so the 2060 Earth data is there).
-- Files written since the last commit: none once the WS2 commit lands.
+- Stream: WS3 (departure date-range control) is complete and being committed. WS1 `89ee3c6`, WS2 `2205892` committed.
+- WS3 result: three patches on 125cdc5 (prototype head `5978c11` in `<store>/tw/ws3-range`); fresh-clone proof `<store>/tw/ws3-proof`: verify 174 files / 748 tests / 0 failed before, 177 / 774 / 0 after; golden-numbers test 11 of 11 on both sides; mutants 43 of 43 killed; truth sweep 8,923 checks with 1 measuring-limit mismatch; default page 85 states and 7 pages unchanged in numbers and canvases; bounds 2040-12-30 and 2060-12-30 read from the data.
+- Parked in WS3: P-WS3-1 to P-WS3-6 (`PARKED.md`). JPL requests so far in the run: 238 (WS3 sent none).
+- Last command: `runcommit.sh <message> tools/slice21-research/xmas-1225` (the WS3 commit).
+- Next: WS4 (slice-end kit). Re-read `<store>/dispatch.md` lines 245 to 252. Step 1 first: throwaway clone `<store>/tw/ws4-regen` at 125cdc5, apply `longrun-1219/WS4/patches/b4f14-guard.patch` then `r5.patch` (the second applies only after the first: checked), add the grid-edge rule of LOCK-10, regenerate (about 20 minutes, alone on the machine), second route over 500 bodies.
+- Facts already read for WS4: at 125cdc5 the generator writes `tofMaxDays: 1826` while its loop stops at 1802 (B4-F14 still OPEN); the script's sha256 is 60f3a3fc... and `recon-0c/dispositions.tsv` row B4-F15 says FIXED-SINCE; `tests/v2-screen-cache-provenance.test.mjs` already compares the live script bytes; `longrun-1219/WS2/ruling-rows.md` holds 16 NEEDS-RULING rows and neither B4-F14 nor B4-F15 is among them; MCP package version is 0.2.0 on main; the rolling window ends 2027-05-14 (`tools/slice21-research/sky-roll/MANIFEST.md`).
+- Files written since the last commit (run clone): none after the WS3 commit lands.
 - Background jobs: none.
-- Store, WS2: raw JPL bodies `jpl/raw/*.gz` (236 files), grid per body `ws2work/grid/`, chunk files `ws2work/chunks/`, compiled product code `ws2work/compiled-main/`, verify logs `logs/ws2-proof*`.
-- Throwaway clones for WS2: `tw/ws2-loader` (prototype, head 4faf42e, built at 9531e10's source), `tw/ws2-loader-bad` (known-bad control), `tw/ws2-proof2` (proof clone, patches applied, verify green). WS1's clones remain.
 
 ## JPL ledger
 

@@ -78,3 +78,48 @@ Only `s21-catalog-interim` exists on the remote. `s21-ui-fixes`, `s21-mcp-021` a
 - Condition: the live site is `*.github.io`, which this run may not touch (dispatch 7.6, 7.7 and the refused-host rule). The size table therefore gives raw, gzip and brotli bytes side by side and does not say which one a visitor gets.
 - Why it matters: [Likely] GitHub Pages compresses `.json` and `.js` and does not compress `application/octet-stream`. If so, an Earth chunk set costs a visitor its raw 613,904 bytes, not its gzip 432,509, while the same data as JSON would cost its gzip 736,065: binary still wins, by less.
 - Unpark, on Hudson's laptop after any `.bin` file is on the site (the star catalog `assets/star-catalog-tycho2-mag75-*.bin` is one today): `curl -sI -H "Accept-Encoding: br, gzip" <url of the .bin> | findstr /i "content-encoding content-length"`. No `content-encoding` line means the raw column applies.
+
+## WS3
+
+### P-WS3-1. LOCK-9's "plus or minus 12.9 d" against the page's own half step (tripwire b: two texts disagree)
+
+- What: the number the LOCK-9 line states on the default grid.
+- Dispatch text (LOCK-9, R-3): "every "lowest C3" on the planner, Compare and the MCP states the departure step and that the date is accurate only to half a step (plus or minus 12.9 d on the default grid)."
+- Measured: the default grid is 2026-01-01 to 2040-01-01 over 200 columns, so its step is 5,113 / 199 = 25.693 d and half of it is 12.847 d. The prototype's line on the default page reads `[[COPY-LOCK9-01]] step=25.693 d half=12.847 d` (`WS3/default-page-15-bodies-prototype-added-lines.tsv`, 84 of 84 states with a grid). To one decimal 12.847 prints as 12.8; 12.9 is what rounding up gives (and also half of the rounded step, 25.7 / 2 = 12.85, rounded again).
+- Why it matters: the line is an accuracy statement. Rounding to nearest understates it by 0.047 d; a test that pins "12.9" would fail against a formatter that rounds to nearest.
+- Not guessed around: the prototype prints three decimals as a placeholder and its test checks the two numbers, not a wording.
+- Unpark: a ruling on the rounding (up, nearest, or more decimals), together with B12 (decimals of the step and of the C3 beside it). Check after any change: `node --test tests/v2-lowest-c3-accuracy.test.mjs` in a clone with patch 0003.
+
+### P-WS3-2. "The default URL byte-identical" once a control exists (tripwire d: needs a ruling)
+
+- What: the criterion for the default page.
+- Dispatch text (LOCK-8): "`from`/`to` in the URL; the default URL byte-identical." The brief: "with no `from`/`to` the page is byte-for-byte today's page".
+- Measured: the control is on the default page too, so the page's text gains three token lines (two input labels and the button), and patch 0003 adds the LOCK-9 line. Nothing else differs: 85 page states and 7 pages, 0 lines removed, every number and every canvas identical (`WS3/default-page-15-bodies-prototype.tsv`, `WS3/default-page-seven-prototype.tsv`). The page's HTML bytes are not identical and cannot be.
+- Unpark: a ruling that "identical" means: no existing line removed or changed, numbers and plot pixels identical, added text limited to the listed tokens. The command that checks exactly that: `node WS3/scripts/default-page.mjs <base.json> <prototype.json> <prefix> --control <known-bad.json>`.
+
+### P-WS3-3. LOCK-9 on Compare (tripwire d)
+
+- What: LOCK-9 names three surfaces. WS3 prototypes the porkchop page; WS4 step 2 drafts the MCP fields; Compare is in neither.
+- Measured: Compare's lowest C3 comes from its own grid, 731 by 100 cells with a 7.0 d step and one transfer family (inventory rows R19, R20; carried item B3), so its half step is 3.5 d and not 12.847 d. LOCK-1 keeps Compare ranges out of this slice, and a LOCK-9 line on Compare is new wording.
+- Unpark: a copy token for Compare's lowest-C3 line and a ruling on whether B3 (two different lowest C3 for one body) is stated beside it. WS4 step 4 lists the strings.
+
+### P-WS3-4. The default page's return leg once Earth data reaches 2060 (tripwire d)
+
+- What: whether the default URL may show different return-leg numbers when the porkchop page is given Earth data past 2040-12-31.
+- Dispatch texts: LOCK-6 "all ten bodies to 2060-12-31. A cell whose arrival falls past the data is refused and counted." LOCK-7 "Each page fetches only the bodies and years it draws; the porkchop page fetches Earth only." LOCK-8 "the default URL byte-identical."
+- Measured (`WS3/default-page-15-bodies-2060.tsv`): on a build where the porkchop page loads Earth to 2060, the default URL is identical to the base on load (15 of 15 bodies) and with a pin in column 0 or 37 (28 of 28), and different with a pin in column 100, 163 or 199 (42 of 42). The plot is identical in all 85 states. The paired return leg changes because returns that arrive after 2040-12-31 stop being refused. WS2's loader patch set alone keeps the page on the 2040 span and is identical in 85 of 85 (`WS3/default-page-15-bodies-ws2-loader.tsv`).
+- Why it matters: the three locks cannot all hold as written for the return leg. Either the return leg uses the longer data (the default page's numbers behind late pins change, in the reader's favour) or the default page keeps a 2040-12-31 return horizon.
+- Unpark: a ruling on which Earth years the return leg may use on the default URL. Check: `XMAS_PW_DIR=<pw> node WS3/scripts/default-pages-read.mjs <built clone> WS3/scripts/sweep-plan.json <out.json>` on the base and on the build, then `default-page.mjs`.
+
+### P-WS3-5. Browsers other than Chromium (tripwire a: an input is absent)
+
+- What: how the two date inputs render and behave in Safari, Firefox and on touch screens.
+- Condition: this host has one browser, Chromium 159.0.8154.112 with a software renderer. A date input is drawn by the browser: its width, its picker and what it does with a typed invalid date differ between engines.
+- Measured here only: fit, overlap and cut text at 382, 1024 and 1440 px in Chromium (`WS3/layout/layout.tsv`).
+- Unpark, on Hudson's laptop with the three WS3 patches applied in a throwaway clone and built: `XMAS_PW_DIR=<playwright folder> node WS3/scripts/layout.mjs <built prototype> <built base> <out folder>` after changing `chromium` to `webkit` and to `firefox` on the script's launch line, and one look at a real phone.
+
+### P-WS3-6. The catalog footer's "the porkchop grid ends 2040-01-01" (tripwire d, LOCK-15: no wording in this run)
+
+- What: `src/v2/app/catalog-list/honesty-disclosure.ts:30-35` prints "Patched-conic screen — cached departures through 2040-12-31; the porkchop grid ends 2040-01-01." (pinned by `tests/v2-derived-span-labels.test.mjs:58-60`).
+- Measured: once the span is page state the second half is true of the default range only; the control accepts departures to 2040-12-30 today and to 2060-12-30 with WS2's data (`WS3/bounds-demo.tsv`).
+- Unpark: wording for token `[[COPY-WS3-12]]` (not written, not in the patches) and the change of the pinning test with it.

@@ -1,0 +1,4 @@
+{"commit": "5978c11cbcd5f141554a0ea70a9bff5cef4997fd", "commitShort": "5978c11", "branch": "HEAD",
+ "uncommittedSourceLines": 1, "deliberateChange": "M24: no queue in the serial client",
+ "builtAtUtc": "2026-12-26T03:47:41Z", "host": "vm", "node": "v22.24.0", "command": "npm run build", "log": "/root/aster-xmas-1225-A/logs/ws3-bad-noqueue-build.log",
+ "docsFiles": 57, "docsSha256OfSortedFileHashes": "0f430adc515de572080caf5bbc5cfd7134409a5cf1f3f6c6fe9bdd9b2bf9d730"}
