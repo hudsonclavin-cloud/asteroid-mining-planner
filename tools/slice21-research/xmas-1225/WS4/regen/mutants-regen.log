@@ -1,0 +1,35 @@
+control: unmutated 097b4c2 -> pass (9 passed, 0 failed)
+G01-edge-first-column-ignored: KILLED (6 passed, 2 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G02-edge-last-column-off-by-one: KILLED (6 passed, 2 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G03-edge-shortest-tof-ignored: KILLED (6 passed, 2 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G04-edge-longest-tof-off-by-one: KILLED (7 passed, 1 failed) not ok 4 - on a grid cut to three time-of-flight rows, a supported best in the longest row is on the edge
+G05-edge-flag-false-instead-of-null: KILLED (6 passed, 2 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G06-edge-index-not-recorded: KILLED (6 passed, 2 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G07-every-solved-cell-counts-as-supported: KILLED (5 passed, 3 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G08-before-rule-flipped: KILLED (5 passed, 3 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G09-l1-boundary-ignored: KILLED (5 passed, 3 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G10-unsupported-record-treated-as-supported: KILLED (6 passed, 2 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G11-supported-date-from-the-overall-best: KILLED (5 passed, 3 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G12-supported-tof-from-the-overall-best: KILLED (5 passed, 3 failed) not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+G13-tof-max-is-the-loop-bound: KILLED (5 passed, 3 failed) not ok 4 - on a grid cut to three time-of-flight rows, a supported best in the longest row is on the edge
+G14-tier-hash-of-another-file: KILLED (7 passed, 1 failed) not ok 6 - the metadata states the grid that was sampled, the inputs that were read and where it was made
+G15-host-not-recorded: KILLED (7 passed, 1 failed) not ok 6 - the metadata states the grid that was sampled, the inputs that were read and where it was made
+G16-subset-may-name-the-cache: KILLED (7 passed, 1 failed) not ok 2 - a subset run that names the cache as its output is refused
+G17-subset-writes-the-cache: KILLED (2 passed, 6 failed) not ok 1 - a subset run writes the named bodies to the named file and leaves the cache alone
+G18-subset-computes-other-bodies: KILLED (5 passed, 3 failed) not ok 1 - a subset run writes the named bodies to the named file and leaves the cache alone
+G19-row-limit-allowed-in-a-full-run: KILLED (7 passed, 1 failed) not ok 5 - the row limit is refused outside a subset run and for a count that is not a whole number of at least one
+G20-row-limit-of-zero-accepted: KILLED (7 passed, 1 failed) not ok 5 - the row limit is refused outside a subset run and for a count that is not a whole number of at least one
+G21-row-limit-fraction-accepted: KILLED (7 passed, 1 failed) not ok 5 - the row limit is refused outside a subset run and for a count that is not a whole number of at least one
+G22-row-limit-keeps-one-row-more: KILLED (7 passed, 1 failed) not ok 4 - on a grid cut to three time-of-flight rows, a supported best in the longest row is on the edge
+G23-row-limit-not-stated: KILLED (7 passed, 1 failed) not ok 4 - on a grid cut to three time-of-flight rows, a supported best in the longest row is on the edge
+D01-cache-says-tof-1826: KILLED (6 passed, 2 failed) not ok 7 - the committed cache holds every body to the supported-window rules
+D02-cache-edge-flag-flipped: KILLED (6 passed, 2 failed) not ok 7 - the committed cache holds every body to the supported-window rules
+D03-cache-supported-below-overall: KILLED (6 passed, 2 failed) not ok 7 - the committed cache holds every body to the supported-window rules
+D04-cache-date-without-a-value: KILLED (6 passed, 2 failed) not ok 7 - the committed cache holds every body to the supported-window rules
+D05-cache-window-moved-one-cell: KILLED (7 passed, 1 failed) not ok 8 - the committed cache rows of the sampled bodies are what the generator writes for them
+D06-cache-tier-hash-wrong: KILLED (7 passed, 1 failed) not ok 7 - the committed cache holds every body to the supported-window rules
+D07-cache-host-missing: KILLED (7 passed, 1 failed) not ok 7 - the committed cache holds every body to the supported-window rules
+D08-cache-row-without-the-new-fields: KILLED (6 passed, 2 failed) not ok 7 - the committed cache holds every body to the supported-window rules
+P01-script-changed-without-the-cache: KILLED (0 passed, 1 failed) not ok 1 - screen cache schema v2 provenance hashes match inputs and shipped cache bytes
+P02-shipped-copy-differs: KILLED (0 passed, 1 failed) not ok 1 - screen cache schema v2 provenance hashes match inputs and shipped cache bytes
+clone clean after the run: true; mutants 33, survived 0, not applied 0

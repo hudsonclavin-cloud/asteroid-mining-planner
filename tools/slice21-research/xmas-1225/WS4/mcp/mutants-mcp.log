@@ -1,0 +1,23 @@
+control: unmutated 8aef97d -> pass (9 passed, 0 failed)
+C01-absent-fields-reported-as-none: KILLED (8 passed, 1 failed) not ok 1 - a row from a cache made before the supported window says not_computed, never none
+C02-null-fields-reported-as-not-computed: KILLED (8 passed, 1 failed) not ok 2 - a row whose four supported fields are null says none
+C03-missing-edge-flag-accepted: DOES NOT BUILD (not a test kill) (NaN passed, NaN failed) BUILD FAILED: src/tools/supported-window.ts(56,5): error TS2322: Type 'boolean | null | undefined' is not assignable to type 'boolean | null'.
+C04-missing-date-accepted: DOES NOT BUILD (not a test kill) (NaN passed, NaN failed) BUILD FAILED: src/tools/supported-window.ts(53,5): error TS2322: Type 'string | null | undefined' is not assignable to type 'string | null'.
+C05-edge-flag-inverted: KILLED (8 passed, 1 failed) not ok 3 - a row with a supported window returns it with units, confidence and source, and its edge flag
+C06-supported-c3-without-its-source: KILLED (8 passed, 1 failed) not ok 3 - a row with a supported window returns it with units, confidence and source, and its edge flag
+C07-supported-c3-wrong-unit: KILLED (8 passed, 1 failed) not ok 3 - a row with a supported window returns it with units, confidence and source, and its edge flag
+C08-supported-date-from-the-overall-window: KILLED (8 passed, 1 failed) not ok 3 - a row with a supported window returns it with units, confidence and source, and its edge flag
+C09-supported-tof-from-the-overall-window: KILLED (8 passed, 1 failed) not ok 3 - a row with a supported window returns it with units, confidence and source, and its edge flag
+C10-half-step-is-the-whole-step: KILLED (6 passed, 3 failed) not ok 5 - the date resolution is the departure step and half of it, and null when there is no step
+C11-zero-step-accepted: KILLED (8 passed, 1 failed) not ok 5 - the date resolution is the departure step and half of it, and null when there is no step
+C12-step-divides-by-the-column-count: KILLED (7 passed, 2 failed) not ok 5 - the date resolution is the departure step and half of it, and null when there is no step
+C13-one-column-gives-a-step: KILLED (8 passed, 1 failed) not ok 5 - the date resolution is the departure step and half of it, and null when there is no step
+C14-get-body-without-the-supported-window: KILLED (8 passed, 1 failed) not ok 6 - get_body adds both fields beside bestWindowEligibility and they are the cache row's own values
+C15-get-body-l0-gets-a-window: KILLED (8 passed, 1 failed) not ok 7 - an L0 body gets null for both added fields, as it does for bestWindowEligibility
+C16-get-body-l0-gets-a-resolution: KILLED (8 passed, 1 failed) not ok 7 - an L0 body gets null for both added fields, as it does for bestWindowEligibility
+C17-get-body-resolution-from-the-tof-step: KILLED (8 passed, 1 failed) not ok 6 - get_body adds both fields beside bestWindowEligibility and they are the cache row's own values
+C18-search-without-the-supported-window: KILLED (8 passed, 1 failed) not ok 8 - search_bodies adds both fields to every result row
+C19-search-resolution-from-the-tof-step: KILLED (8 passed, 1 failed) not ok 8 - search_bodies adds both fields to every result row
+C20-scan-step-from-the-tof-columns: KILLED (8 passed, 1 failed) not ok 9 - porkchop_scan states the departure step of the grid it ran, and null for a single column
+C21-scan-without-the-resolution: KILLED (8 passed, 1 failed) not ok 9 - porkchop_scan states the departure step of the grid it ran, and null for a single column
+clone clean after the run: true; mutants 21, survived 0, not applied 2

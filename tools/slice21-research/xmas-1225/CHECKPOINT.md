@@ -42,18 +42,20 @@ Consequences of the three ABSENT branches (details in `PARKED.md`):
 3. 2026-12-25 21:50Z to 22:16Z: the first before/after verify of the WS1 patch set ran pinned to one CPU core beside a browser batch; two test files hit the runner's 120 s limit. The run was stopped and is not evidence. No `ASTER_*` variable was used to stretch the limit. The rerun, alone on the machine, is the evidence (174 / 748 before, 177 / 760 after, 0 failed).
 4. 2026-12-26 02:38Z to 03:28Z: `CHECKPOINT.md` was not updated for about 50 minutes (rule 7.11 says every 5 minutes of work). Nothing was lost; the gap is stated here rather than back-filled. A second gap, 03:27Z to 03:50Z, about 23 minutes, during the final rebuilds.
 
+5. 2026-12-26 05:04Z: the message of the WS3 commit `0e78c8c` says "26 tests failed first". The measured figure is 25 of 26: the last test added (a compute error is shown for the range that failed) has no fail-first record; its rule is held by mutant M42. `WS3/REPORT.md` section 8 states it correctly. A commit message cannot be corrected (rule 7.12: never `--amend`), so the correction is recorded here and in the final report.
+
 ## State
 
-Updated 2026-12-26T05:04Z (clock read by the script that wrote this).
+Updated 2026-12-26T07:42Z (clock read by the script that wrote this).
 
-- Stream: WS3 (departure date-range control) is complete and being committed. WS1 `89ee3c6`, WS2 `2205892` committed.
-- WS3 result: three patches on 125cdc5 (prototype head `5978c11` in `<store>/tw/ws3-range`); fresh-clone proof `<store>/tw/ws3-proof`: verify 174 files / 748 tests / 0 failed before, 177 / 774 / 0 after; golden-numbers test 11 of 11 on both sides; mutants 43 of 43 killed; truth sweep 8,923 checks with 1 measuring-limit mismatch; default page 85 states and 7 pages unchanged in numbers and canvases; bounds 2040-12-30 and 2060-12-30 read from the data.
-- Parked in WS3: P-WS3-1 to P-WS3-6 (`PARKED.md`). JPL requests so far in the run: 238 (WS3 sent none).
-- Last command: `runcommit.sh <message> tools/slice21-research/xmas-1225` (the WS3 commit).
-- Next: WS4 (slice-end kit). Re-read `<store>/dispatch.md` lines 245 to 252. Step 1 first: throwaway clone `<store>/tw/ws4-regen` at 125cdc5, apply `longrun-1219/WS4/patches/b4f14-guard.patch` then `r5.patch` (the second applies only after the first: checked), add the grid-edge rule of LOCK-10, regenerate (about 20 minutes, alone on the machine), second route over 500 bodies.
-- Facts already read for WS4: at 125cdc5 the generator writes `tofMaxDays: 1826` while its loop stops at 1802 (B4-F14 still OPEN); the script's sha256 is 60f3a3fc... and `recon-0c/dispositions.tsv` row B4-F15 says FIXED-SINCE; `tests/v2-screen-cache-provenance.test.mjs` already compares the live script bytes; `longrun-1219/WS2/ruling-rows.md` holds 16 NEEDS-RULING rows and neither B4-F14 nor B4-F15 is among them; MCP package version is 0.2.0 on main; the rolling window ends 2027-05-14 (`tools/slice21-research/sky-roll/MANIFEST.md`).
-- Files written since the last commit (run clone): none after the WS3 commit lands.
-- Background jobs: none.
+- **Stream:** WS4 (slice-end kit) finished; this checkpoint goes into its commit. WS1, WS2, WS3 committed (`89ee3c6`, `2205892`, `0e78c8c`).
+- **Done in WS4:** regeneration twice (rows identical), counts, size table, second route by four routes, 33 mutants; MCP 0.3.0 on main with four answer diffs, 24 mutants; refresh job drafted, run with JPL (22 requests) and replayed, 34 mutants, verify on the rolled tree (exit 1: 2 tests in one file); copy inventory (44 strings) with hand review and 8 tokens; four patches proved in fresh clones (verify 174/748 before; 175/756, 174/748, 177/773 after).
+- **Last command:** `sh $S/ws1work/scripts/runcommit.sh <message> tools/slice21-research/xmas-1225` (the WS4 commit).
+- **Next command:** WS5: `python3 $S/ws5work/scripts/make-mutants-catalog-interim.py $S/tw/ws5-catalog <spec>` then `node WS4/scripts/mutants.mjs $S/tw/ws5-catalog <spec> --out <tsv>`; then `npm run verify` once on the unmutated tip (`d43c813`), alone. `s21-ui-fixes` and `s21-mcp-021` are ABSENT and get a PARKED entry each.
+- **Files written since the last commit:** none after the WS4 commit.
+- **Background jobs:** none.
+- **JPL requests so far:** 260 of 1,000.
+- **Prepared ahead while WS4's verify chain held the machine (no measurement ran):** the WS5 mutant list (`$S/ws5work/`), and a reading of WS6's inputs.
 
 ## JPL ledger
 

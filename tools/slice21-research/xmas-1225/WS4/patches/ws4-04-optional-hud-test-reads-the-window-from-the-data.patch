@@ -1,0 +1,59 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). WS4 step 3, OPTIONAL and NEEDS A RULING: changes an EXISTING test (tests/v2-ephemeris-hud.test.mjs) so that it reads the rolling window from the data instead of naming its dates. Apply: git apply <file>.
+diff --git a/tests/v2-ephemeris-hud.test.mjs b/tests/v2-ephemeris-hud.test.mjs
+index f526a81..f6a574d 100644
+--- a/tests/v2-ephemeris-hud.test.mjs
++++ b/tests/v2-ephemeris-hud.test.mjs
+@@ -45,20 +45,27 @@ function coverageFromRollingFixtures() {
+ }
+ 
+ const coverage = coverageFromRollingFixtures();
++// The window the data must cover is the one the roll recorded; a roll changes the record, not this test.
++const recordedWindow = JSON.parse(
++  fs.readFileSync(path.join(repoRoot, 'tools', 'slice21-research', 'sky-roll', 'provenance.json'), 'utf8'),
++).window;
++const endDate = recordedWindow.endDate;
+ 
+ test('tracking one day past coverage mounts NOT LIVE and the exact clamped-date warning', async () => {
+   const { ephemerisStatusHud } = await loadModule();
+-  assert.equal(coverage.coverageStartDate, '2026-12-15');
+-  assert.equal(coverage.coverageEndDate, '2027-05-14');
++  assert.match(recordedWindow.startDate, /^\d{4}-\d{2}-\d{2}$/);
++  assert.match(endDate, /^\d{4}-\d{2}-\d{2}$/);
++  assert.equal(coverage.coverageStartDate, recordedWindow.startDate);
++  assert.equal(coverage.coverageEndDate, endDate);
+   const hud = ephemerisStatusHud({
+     ...coverage,
+     tracking: true,
+     wallClockTdbSeconds: coverage.timeMax + 1,
+   });
+-  assert.equal(hud.trackingText, 'NOT LIVE \u00b7 clamped to 2027-05-14 TDB');
++  assert.equal(hud.trackingText, `NOT LIVE \u00b7 clamped to ${endDate} TDB`);
+   assert.equal(
+     hud.warningText,
+-    "Current time is past this view's ephemeris coverage (ends 2027-05-14 TDB). Positions are shown for 2027-05-14, not now.",
++    `Current time is past this view's ephemeris coverage (ends ${endDate} TDB). Positions are shown for ${endDate}, not now.`,
+   );
+   assert.doesNotMatch(hud.trackingText, /LIVE$/);
+ });
+@@ -111,7 +118,7 @@ test('coverage line gains a refresh-due notice in the last 14 days of coverage o
+   const base = `View ephemeris coverage ${coverage.coverageStartDate} – ${coverage.coverageEndDate} TDB`;
+ 
+   const tenDaysBefore = ephemerisStatusHud({ ...secondsCoverage, wallClockTdbSeconds: secondsCoverage.timeMax - 10 * day });
+-  assert.equal(tenDaysBefore.coverageText, `${base} (coverage ends 2027-05-14 TDB \u2014 refresh due)`);
++  assert.equal(tenDaysBefore.coverageText, `${base} (coverage ends ${endDate} TDB \u2014 refresh due)`);
+   assert.equal(tenDaysBefore.trackingText, 'LIVE');
+ 
+   const thirtyDaysBefore = ephemerisStatusHud({ ...secondsCoverage, wallClockTdbSeconds: secondsCoverage.timeMax - 30 * day });
+@@ -119,10 +126,10 @@ test('coverage line gains a refresh-due notice in the last 14 days of coverage o
+   assert.doesNotMatch(thirtyDaysBefore.coverageText, /refresh due/);
+ 
+   const afterEnd = ephemerisStatusHud({ ...secondsCoverage, wallClockTdbSeconds: secondsCoverage.timeMax + day });
+-  assert.equal(afterEnd.trackingText, 'NOT LIVE · clamped to 2027-05-14 TDB');
++  assert.equal(afterEnd.trackingText, `NOT LIVE · clamped to ${endDate} TDB`);
+   assert.equal(
+     afterEnd.warningText,
+-    "Current time is past this view's ephemeris coverage (ends 2027-05-14 TDB). Positions are shown for 2027-05-14, not now.",
++    `Current time is past this view's ephemeris coverage (ends ${endDate} TDB). Positions are shown for ${endDate}, not now.`,
+   );
+   assert.equal(afterEnd.coverageText, base);
+ });

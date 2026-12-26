@@ -1,0 +1,23 @@
+answer	added	removed	changed
+initialize	0	0	0
+tools/list	0	0	0
+eval P1	0	0	0
+eval P2	0	0	0
+eval P3	0	0	0
+eval P4	0	0	0
+eval P5	0	0	0
+eval P6	0	0	0
+eval P7	0	0	0
+eval P8	0	0	2
+eval P9	0	0	0
+eval P10	0	0	14
+extra get_body 101955	0	0	2
+extra get_body 433	0	0	2
+extra get_body 21088 (edge)	0	0	2
+extra get_body 2015 D1 (L0)	0	0	0
+extra search_bodies limit 25	0	0	54
+extra porkchop_scan 101955	0	0	0
+extra porkchop_scan 99942 with ineligible	0	0	0
+extra explain_cell 101955	0	0	0
+extra estimate_mission_cost 101955	0	0	0
+extra dla_feasibility 101955	0	0	0

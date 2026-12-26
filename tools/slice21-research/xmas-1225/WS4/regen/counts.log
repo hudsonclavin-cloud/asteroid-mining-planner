@@ -1,0 +1,81 @@
+file.bytes_raw	13531238
+file.bytes_gzip9	1509312
+file.bytes_brotli11	1034941
+file.sha256	66a2dbf68a77948ea4aa7d12ae3806298001f99b0bd2b6555cb1f2dc6a0d3dac
+committed.bytes_raw	8081586
+committed.bytes_gzip9	1054003
+committed.sha256	961bd7af7d6dfdea6936b10882302f750860f6d0534d7b425db685e28ac55469
+generation.wall_seconds	1827.436700588
+generation.total_solves	1804638825
+generation.host	vm
+generation.node	v22.24.0
+generation.commit	84fe3133ccbda787d01d4cd4a275cb84ffb82bb7
+generation.tree_clean	true
+grid.departures	783
+grid.tof_max_days	1802
+bodies	41906
+existing.displayed_fields_different	0
+existing.minC3_bit_identical	40165
+existing.minC3_max_relative_difference	1.5201325162332427e-13
+tier.L0	11
+tier.L1	10150
+tier.L2:measured-but-unbounded	7
+tier.L2:structurally-blind-comet	206
+tier.L2:structurally-blind-jupiter-crossing	482
+tier.L2:unmeasured	31050
+chip_today	41412
+chip_r5	39811
+chip_lock10	37078
+chip_lost	4334
+chip_lost_r5	1601
+chip_lost_r5.no_supported_window	1150
+chip_lost_r5.supported_above_threshold	451
+chip_lost_r5.L1	1003
+chip_lost_r5.L2:measured-but-unbounded	5
+chip_lost_r5.L2:structurally-blind-comet	161
+chip_lost_r5.L2:structurally-blind-jupiter-crossing	432
+chip_lost_edge	2733
+chip_lost_edge.L1	647
+chip_lost_edge.L2:unmeasured	2086
+chip_gained	0
+edge.flagged	3026
+edge.flagged_not_L0	3026
+edge.flagged.first_departure	604
+edge.flagged.last_departure	138
+edge.flagged.shortest_TOF	2433
+edge.flagged.longest_TOF	0
+edge.flagged.corner	149
+edge.flagged.at_or_below_threshold	2733
+edge.flagged.supported_is_overall_cell	2285
+edge.flagged.L1	900
+edge.flagged.L2:unmeasured	2126
+edge.flag_disagrees_with_cell	0
+edge.overall_best_on_edge	2936
+edge.overall_on_edge_supported_not	429
+edge.no_headline	4274
+no_supported_window	1259
+no_supported_window.L0	11
+no_supported_window.L1	553
+no_supported_window.L2:measured-but-unbounded	7
+no_supported_window.L2:structurally-blind-comet	206
+no_supported_window.L2:structurally-blind-jupiter-crossing	482
+no_supported_window.non_L0_with_overall	1248
+no_supported_window.no_overall_either	1
+supported_equals_overall_cell	33800
+supported_differs_from_overall	6847
+supported_below_overall	0
+uncertified_overall	8095
+lead.l1_with_supported_window	9597
+lead.supported_best_next_to_support_boundary	4491
+lead.next_to_boundary_and_on_edge	401
+control.1219.chip_today	41412 against 41412: equal
+control.1219.chip_r5	39811 against 39811: equal
+control.1219.chip_lost_r5	1601 against 1601: equal
+control.1219.chip_lost_r5.no_supported_window	1150 against 1150: equal
+control.1219.chip_lost_r5.supported_above_threshold	451 against 451: equal
+control.1219.no_supported_window	1259 against 1259: equal
+control.1219.no_supported_window.non_L0_with_overall	1248 against 1248: equal
+control.1219.supported_equals_overall_cell	33800 against 33800: equal
+control.1219.supported_differs_from_overall	6847 against 6847: equal
+control.1219.uncertified_overall	8095 against 8095: equal
+control.1219.bodies	41906 against 41906: equal

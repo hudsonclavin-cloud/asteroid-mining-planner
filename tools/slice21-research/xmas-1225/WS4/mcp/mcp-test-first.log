@@ -1,0 +1,583 @@
+
+> aster-mission-mcp@0.3.0 test
+> npm run build && node --test dist/mcp/test/*.js
+
+
+> aster-mission-mcp@0.3.0 build
+> tsc -p .
+
+
+> aster-mission-mcp@0.3.0 postbuild
+> node scripts/bake-provenance.mjs
+
+TAP version 13
+# Subtest: U1: the span section records the resolved mismatch, and the server accepts the span it names
+ok 1 - U1: the span section records the resolved mismatch, and the server accepts the span it names
+  ---
+  duration_ms: 1563.336248
+  type: 'test'
+  ...
+# Subtest: U2: explain_cell names the RED site verdict it carries; estimate_mission_cost keeps EL-10
+ok 2 - U2: explain_cell names the RED site verdict it carries; estimate_mission_cost keeps EL-10
+  ---
+  duration_ms: 319.001781
+  type: 'test'
+  ...
+# Subtest: U3′: every L0 refusal speaks for this server; the planner keeps its own sentences
+ok 3 - U3′: every L0 refusal speaks for this server; the planner keeps its own sentences
+  ---
+  duration_ms: 587.074898
+  type: 'test'
+  ...
+# Subtest: U4a and V2: at a RED cell dla_feasibility keeps the site verdict among the values when eligible, under diagnostics when not
+ok 4 - U4a and V2: at a RED cell dla_feasibility keeps the site verdict among the values when eligible, under diagnostics when not
+  ---
+  duration_ms: 245.765543
+  type: 'test'
+  ...
+# Subtest: V2: dla_feasibility at a through-Sun cell with a siteId carries no site verdict, among the values or under diagnostics
+ok 5 - V2: dla_feasibility at a through-Sun cell with a siteId carries no site verdict, among the values or under diagnostics
+  ---
+  duration_ms: 131.35248
+  type: 'test'
+  ...
+# Subtest: U5: the disclosure claim is about cell-tool answers that return a value, and no others
+ok 6 - U5: the disclosure claim is about cell-tool answers that return a value, and no others
+  ---
+  duration_ms: 335.938345
+  type: 'test'
+  ...
+# Subtest: U6: the L0 bullet promises a reason that says why, not one that names the body
+ok 7 - U6: the L0 bullet promises a reason that says why, not one that names the body
+  ---
+  duration_ms: 108.201057
+  type: 'test'
+  ...
+# Subtest: U7: every answer of the three single-cell tools carries the eligibility check, except a refusal
+ok 8 - U7: every answer of the three single-cell tools carries the eligibility check, except a refusal
+  ---
+  duration_ms: 1395.258064
+  type: 'test'
+  ...
+# Subtest: U8′: as_of is on estimate_mission_cost answers that use a curve and on curve-domain refusals
+ok 9 - U8′: as_of is on estimate_mission_cost answers that use a curve and on curve-domain refusals
+  ---
+  duration_ms: 558.195327
+  type: 'test'
+  ...
+# Subtest: U9: the dv-stack-model resource names the card and the stack the planner shows today
+ok 10 - U9: the dv-stack-model resource names the card and the stack the planner shows today
+  ---
+  duration_ms: 7.972706
+  type: 'test'
+  ...
+# Subtest: V3: get_body lists an L0 body with its screening fields null, and says why
+not ok 11 - V3: get_body lists an L0 body with its screening fields null, and says why
+  ---
+  duration_ms: 19.389984
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-mcp/mcp/dist/mcp/test/agent-text.test.js:238:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        grid: null,
+        isCoOrbital: null,
+        minC3: null,
+        minC3Date: null,
+    +   minC3DateResolution: null,
+        minC3TofDays: null,
+        nearZeroC3: null,
+        screeningStatus: null,
+    +   supportedWindow: null
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    screeningStatus: ~
+    minC3: ~
+    nearZeroC3: ~
+    grid: ~
+    minC3Date: ~
+    minC3TofDays: ~
+    isCoOrbital: ~
+  actual:
+    screeningStatus: ~
+    minC3: ~
+    nearZeroC3: ~
+    grid: ~
+    minC3Date: ~
+    minC3TofDays: ~
+    isCoOrbital: ~
+    supportedWindow: ~
+    minC3DateResolution: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-mcp/mcp/dist/mcp/test/agent-text.test.js:242:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: V3: search_bodies lists an L0 body with its screening fields null, and says why
+ok 12 - V3: search_bodies lists an L0 body with its screening fields null, and says why
+  ---
+  duration_ms: 42.758399
+  type: 'test'
+  ...
+# Subtest: V3: a screeningStatus filter never matches an L0 body
+ok 13 - V3: a screeningStatus filter never matches an L0 body
+  ---
+  duration_ms: 198.115156
+  type: 'test'
+  ...
+# Subtest: V3: a body that is not L0 is unchanged
+ok 14 - V3: a body that is not L0 is unchanged
+  ---
+  duration_ms: 39.579207
+  type: 'test'
+  ...
+# Subtest: R1: 99942 Apophis is not eligible at its cached window, with the reason explain_cell gives at that cell
+ok 15 - R1: 99942 Apophis is not eligible at its cached window, with the reason explain_cell gives at that cell
+  ---
+  duration_ms: 1491.71635
+  type: 'test'
+  ...
+# Subtest: R1: an L1 body whose cached window departs and arrives before its boundary is eligible
+ok 16 - R1: an L1 body whose cached window departs and arrives before its boundary is eligible
+  ---
+  duration_ms: 28.635325
+  type: 'test'
+  ...
+# Subtest: R1: an L2 quiet body is eligible; an L2 Jupiter-crossing body is not
+ok 17 - R1: an L2 quiet body is eligible; an L2 Jupiter-crossing body is not
+  ---
+  duration_ms: 119.988235
+  type: 'test'
+  ...
+# Subtest: R1: a search_bodies row carries the same field as get_body for the same body
+ok 18 - R1: a search_bodies row carries the same field as get_body for the same body
+  ---
+  duration_ms: 365.949419
+  type: 'test'
+  ...
+# Subtest: R1: an L0 body keeps its V3 behaviour and the field is null for it, in both tools
+ok 19 - R1: an L0 body keeps its V3 behaviour and the field is null for it, in both tools
+  ---
+  duration_ms: 270.718646
+  type: 'test'
+  ...
+# Subtest: R1: a body with no screen row or no cached window has no verdict
+ok 20 - R1: a body with no screen row or no cached window has no verdict
+  ---
+  duration_ms: 0.641339
+  type: 'test'
+  ...
+# Subtest: V4: the README says what bestWindowEligibility reports, right after the L0 bullet
+ok 21 - V4: the README says what bestWindowEligibility reports, right after the L0 bullet
+  ---
+  duration_ms: 0.401543
+  type: 'test'
+  ...
+# lambertMultiRev: no solution for M=2; T=1.9170882632140862 < T_min=7.76697003688255
+# Subtest: T12 explain_cell lambert stage matches the pinned fixture
+ok 22 - T12 explain_cell lambert stage matches the pinned fixture
+  ---
+  duration_ms: 1332.885334
+  type: 'test'
+  ...
+# Subtest: T13 explain_cell infeasible M2 inputs return feasible:false without refusal
+ok 23 - T13 explain_cell infeasible M2 inputs return feasible:false without refusal
+  ---
+  duration_ms: 126.67791
+  type: 'test'
+  ...
+# lambertMultiRev: no solution for M=2; T=1.9170882632140862 < T_min=7.76697003688255
+# lambertMultiRev: no solution for M=2; T=5.912531907155782 < T_min=7.7696096447953575
+# lambertMultiRev: no solution for M=2; T=1.9177218704956875 < T_min=7.766986124032619
+# lambertMultiRev: no solution for M=2; T=5.913233155270918 < T_min=7.769632897487077
+# lambertMultiRev: no solution for M=2; T=1.9183491683791196 < T_min=7.767002151525529
+# lambertMultiRev: no solution for M=2; T=5.913909039453559 < T_min=7.76965639720028
+# lambertMultiRev: no solution for M=2; T=1.9189701161509702 < T_min=7.7670181175768835
+# lambertMultiRev: no solution for M=2; T=5.914559521363041 < T_min=7.769680144085124
+# lambertMultiRev: no solution for M=2; T=1.9195846740334972 < T_min=7.767034020414845
+# lambertMultiRev: no solution for M=2; T=5.91518456661526 < T_min=7.769704138250383
+# Subtest: T14 explain_cell returns out_of_envelope when vehicle curve domain is exceeded
+ok 24 - T14 explain_cell returns out_of_envelope when vehicle curve domain is exceeded
+  ---
+  duration_ms: 92.280452
+  type: 'test'
+  ...
+# Subtest: T15 porkchop_scan tiny grid reports coverage, sorted best cells, and infeasible counts
+ok 25 - T15 porkchop_scan tiny grid reports coverage, sorted best cells, and infeasible counts
+  ---
+  duration_ms: 101.782599
+  type: 'test'
+  ...
+# Subtest: DEC-19-1 catalog envelopes carry the structured near-zero-C3 field without changing minC3
+ok 26 - DEC-19-1 catalog envelopes carry the structured near-zero-C3 field without changing minC3
+  ---
+  duration_ms: 22.521055
+  type: 'test'
+  ...
+# Subtest: T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields without changing C3
+ok 27 - T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields without changing C3
+  ---
+  duration_ms: 670.438462
+  type: 'test'
+  ...
+# Subtest: T16 porkchop_scan grid cap is an input error and ephemeris miss is an out_of_envelope refusal
+ok 28 - T16 porkchop_scan grid cap is an input error and ephemeris miss is an out_of_envelope refusal
+  ---
+  duration_ms: 109.640044
+  type: 'test'
+  ...
+# Subtest: derived Earth span exposes the first and last accepted UTC midnights
+ok 29 - derived Earth span exposes the first and last accepted UTC midnights
+  ---
+  duration_ms: 0.365529
+  type: 'test'
+  ...
+# Subtest: T17 every explain_cell quantity leaf carries confidence and resolving sourceIds
+ok 30 - T17 every explain_cell quantity leaf carries confidence and resolving sourceIds
+  ---
+  duration_ms: 112.204703
+  type: 'test'
+  ...
+# Subtest: T18 dla_feasibility returns a DLA quantity and RED sites as values, not refusals
+ok 31 - T18 dla_feasibility returns a DLA quantity and RED sites as values, not refusals
+  ---
+  duration_ms: 96.341539
+  type: 'test'
+  ...
+# Subtest: T19 dla_feasibility unknown siteId refuses not_found naming the valid ids and dates beyond 2040 refuse out_of_envelope
+ok 32 - T19 dla_feasibility unknown siteId refuses not_found naming the valid ids and dates beyond 2040 refuse out_of_envelope
+  ---
+  duration_ms: 201.753016
+  type: 'test'
+  ...
+# Subtest: T19b dla_feasibility margin comes from core: P9 anchor gives -17.868682593370664 exactly
+ok 33 - T19b dla_feasibility margin comes from core: P9 anchor gives -17.868682593370664 exactly
+  ---
+  duration_ms: 126.960914
+  type: 'test'
+  ...
+# Subtest: T20 estimate_mission_cost happy path keeps measured payload leaves and assumed top-level confidence
+ok 34 - T20 estimate_mission_cost happy path keeps measured payload leaves and assumed top-level confidence
+  ---
+  duration_ms: 135.941607
+  type: 'test'
+  ...
+# Subtest: T21 estimate_mission_cost refuses out_of_envelope beyond a vehicle curve domain
+ok 35 - T21 estimate_mission_cost refuses out_of_envelope beyond a vehicle curve domain
+  ---
+  duration_ms: 156.948806
+  type: 'test'
+  ...
+# Subtest: T21b estimate_mission_cost unknown well-formed ids return structured refusals
+ok 36 - T21b estimate_mission_cost unknown well-formed ids return structured refusals
+  ---
+  duration_ms: 260.650085
+  type: 'test'
+  ...
+# Subtest: T22 estimate_mission_cost flags RED selected sites with the mass math under diagnostics
+ok 37 - T22 estimate_mission_cost flags RED selected sites with the mass math under diagnostics
+  ---
+  duration_ms: 116.89464
+  type: 'test'
+  ...
+# Subtest: T23 get_validation_report(all) keeps all class labels distinct and sourceIds resolvable
+ok 38 - T23 get_validation_report(all) keeps all class labels distinct and sourceIds resolvable
+  ---
+  duration_ms: 47.556733
+  type: 'test'
+  ...
+# Subtest: T24 get_validation_report figures match the committed artifacts
+ok 39 - T24 get_validation_report figures match the committed artifacts
+  ---
+  duration_ms: 41.549573
+  type: 'test'
+  ...
+# Subtest: one-way mission cost refuses a non-finite C3 by throwing, never as a curve-domain null
+ok 40 - one-way mission cost refuses a non-finite C3 by throwing, never as a curve-domain null
+  ---
+  duration_ms: 0.397116
+  type: 'test'
+  ...
+# Subtest: E1: the RECON §3c Apophis cell is feasible:false with EL-1, and its mass, 2,013.98 kg, under diagnostics
+ok 41 - E1: the RECON §3c Apophis cell is feasible:false with EL-1, and its mass, 2,013.98 kg, under diagnostics
+  ---
+  duration_ms: 1607.57586
+  type: 'test'
+  ...
+# Subtest: E1: an eligible cell keeps feasible:true and reports every part
+ok 42 - E1: an eligible cell keeps feasible:true and reports every part
+  ---
+  duration_ms: 417.709568
+  type: 'test'
+  ...
+# Subtest: E1: Falcon Heavy at Vandenberg SFB is unverified (EL-3); at Cape Canaveral it is verified
+ok 43 - E1: Falcon Heavy at Vandenberg SFB is unverified (EL-3); at Cape Canaveral it is verified
+  ---
+  duration_ms: 379.827925
+  type: 'test'
+  ...
+# Subtest: E1: 433 Eros (L2 measured but unbounded) is ineligible with EL-2
+ok 44 - E1: 433 Eros (L2 measured but unbounded) is ineligible with EL-2
+  ---
+  duration_ms: 201.369862
+  type: 'test'
+  ...
+# Subtest: E1: L0 bodies are refused by every cell tool, by name with EL-4; 2015 D1 never throws
+ok 45 - E1: L0 bodies are refused by every cell tool, by name with EL-4; 2015 D1 never throws
+  ---
+  duration_ms: 469.353293
+  type: 'test'
+  ...
+# Subtest: E1: porkchop_scan leaves ineligible cells out by default and counts them; includeIneligible:true includes them
+ok 46 - E1: porkchop_scan leaves ineligible cells out by default and counts them; includeIneligible:true includes them
+  ---
+  duration_ms: 215.697893
+  type: 'test'
+  ...
+# Subtest: E1-01: an included ineligible scan cell puts its computed values under diagnostics, with its reason
+ok 47 - E1-01: an included ineligible scan cell puts its computed values under diagnostics, with its reason
+  ---
+  duration_ms: 211.366968
+  type: 'test'
+  ...
+# Subtest: E1-01: summary.bestCell is the best eligible cell, never an ineligible one, with includeIneligible true or false
+ok 48 - E1-01: summary.bestCell is the best eligible cell, never an ineligible one, with includeIneligible true or false
+  ---
+  duration_ms: 205.832641
+  type: 'test'
+  ...
+# Subtest: E1-01: with no eligible cell, summary.bestCell is null (opt-in or not)
+ok 49 - E1-01: with no eligible cell, summary.bestCell is null (opt-in or not)
+  ---
+  duration_ms: 206.761734
+  type: 'test'
+  ...
+# Subtest: E1-17: a RED launch-geometry cell returns feasible:false, the mass under diagnostics, and the planner's RED headline
+ok 50 - E1-17: a RED launch-geometry cell returns feasible:false, the mass under diagnostics, and the planner's RED headline
+  ---
+  duration_ms: 317.794522
+  type: 'test'
+  ...
+# Subtest: E1-17: with no vehicle, a RED site alone makes explain_cell feasible:false (the planner headline does not depend on the vehicle)
+ok 51 - E1-17: with no vehicle, a RED site alone makes explain_cell feasible:false (the planner headline does not depend on the vehicle)
+  ---
+  duration_ms: 174.062569
+  type: 'test'
+  ...
+# Subtest: E1-10: reason is the failing part's own sentence; with orbit and pairing both failing, orbit comes first
+ok 52 - E1-10: reason is the failing part's own sentence; with orbit and pairing both failing, orbit comes first
+  ---
+  duration_ms: 202.804059
+  type: 'test'
+  ...
+# Subtest: E1-10: an unsolved through-Sun cell reports the through-Sun sentence, not the no-branch one
+ok 53 - E1-10: an unsolved through-Sun cell reports the through-Sun sentence, not the no-branch one
+  ---
+  duration_ms: 299.683141
+  type: 'test'
+  ...
+# Subtest: E1-05: an ineligible dla_feasibility and explain_cell keep dla, vInfDep, sites and stages off the top level
+ok 54 - E1-05: an ineligible dla_feasibility and explain_cell keep dla, vInfDep, sites and stages off the top level
+  ---
+  duration_ms: 302.541423
+  type: 'test'
+  ...
+# Subtest: E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDisclosure; no other body does
+ok 55 - E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDisclosure; no other body does
+  ---
+  duration_ms: 1179.991394
+  type: 'test'
+  ...
+# Subtest: A4: an unsolved explain_cell returns its stages under diagnostics, never at the top level
+ok 56 - A4: an unsolved explain_cell returns its stages under diagnostics, never at the top level
+  ---
+  duration_ms: 201.308804
+  type: 'test'
+  ...
+# Subtest: A5: when the solver failed, launchCurve is n/a in every tool that reports it; the pairing is still checked
+ok 57 - A5: when the solver failed, launchCurve is n/a in every tool that reports it; the pairing is still checked
+  ---
+  duration_ms: 307.455454
+  type: 'test'
+  ...
+# Subtest: A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d, Cape Canaveral)
+ok 58 - A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d, Cape Canaveral)
+  ---
+  duration_ms: 899.799153
+  type: 'test'
+  ...
+# Subtest: A3: at a cell both RED and ineligible, every site tool reports the eligibility sentence
+ok 59 - A3: at a cell both RED and ineligible, every site tool reports the eligibility sentence
+  ---
+  duration_ms: 406.576419
+  type: 'test'
+  ...
+# Subtest: L3: dla_feasibility carries C8 once at a RED site, eligible or not, and nowhere else
+ok 60 - L3: dla_feasibility carries C8 once at a RED site, eligible or not, and nowhere else
+  ---
+  duration_ms: 458.992459
+  type: 'test'
+  ...
+# Subtest: T1 (as U4a) and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"
+ok 61 - T1 (as U4a) and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"
+  ---
+  duration_ms: 0.490979
+  type: 'test'
+  ...
+# Subtest: quantity rejects non-finite values and empty units
+ok 62 - quantity rejects non-finite values and empty units
+  ---
+  duration_ms: 1.111947
+  type: 'test'
+  ...
+# Subtest: makeEnvelope computes weakest-link confidence and envelope version
+ok 63 - makeEnvelope computes weakest-link confidence and envelope version
+  ---
+  duration_ms: 1.424074
+  type: 'test'
+  ...
+# Subtest: makeEnvelope rejects null value and empty provenance
+ok 64 - makeEnvelope rejects null value and empty provenance
+  ---
+  duration_ms: 0.118549
+  type: 'test'
+  ...
+# Subtest: makeEnvelope rejects non-finite numbers anywhere in the value path
+ok 65 - makeEnvelope rejects non-finite numbers anywhere in the value path
+  ---
+  duration_ms: 0.109678
+  type: 'test'
+  ...
+# Subtest: mixed-provenance envelopes require quantity leaf confidence and sourceIds
+ok 66 - mixed-provenance envelopes require quantity leaf confidence and sourceIds
+  ---
+  duration_ms: 0.171166
+  type: 'test'
+  ...
+# Subtest: validateLeafRefs reports dangling source ids
+ok 67 - validateLeafRefs reports dangling source ids
+  ---
+  duration_ms: 0.139041
+  type: 'test'
+  ...
+# Subtest: makeEnvelope rejects dangling source ids
+ok 68 - makeEnvelope rejects dangling source ids
+  ---
+  duration_ms: 0.119037
+  type: 'test'
+  ...
+# Subtest: refuse returns value null and rejects invalid refusal codes
+ok 69 - refuse returns value null and rejects invalid refusal codes
+  ---
+  duration_ms: 0.12108
+  type: 'test'
+  ...
+# Subtest: infeasibility is a value not a refusal (DEC-15-4 convention g)
+ok 70 - infeasibility is a value not a refusal (DEC-15-4 convention g)
+  ---
+  duration_ms: 0.244067
+  type: 'test'
+  ...
+# Subtest: confidenceMin orders assumed below derived below measured
+ok 71 - confidenceMin orders assumed below derived below measured
+  ---
+  duration_ms: 0.241378
+  type: 'test'
+  ...
+# Subtest: R2: prepublishOnly runs the gate script, and the gate runs clean-tree, build, eval, assert, restore in that order
+ok 72 - R2: prepublishOnly runs the gate script, and the gate runs clean-tree, build, eval, assert, restore in that order
+  ---
+  duration_ms: 3.002425
+  type: 'test'
+  ...
+# Subtest: R2: a report diff with only generatedAt and origin changed is restored
+ok 73 - R2: a report diff with only generatedAt and origin changed is restored
+  ---
+  duration_ms: 0.73405
+  type: 'test'
+  ...
+# Subtest: R2: a report diff with an answer changed fails the publish
+ok 74 - R2: a report diff with an answer changed fails the publish
+  ---
+  duration_ms: 0.54624
+  type: 'test'
+  ...
+# Subtest: R2: a summary diff beyond its Generated and Origin lines fails the publish
+ok 75 - R2: a summary diff beyond its Generated and Origin lines fails the publish
+  ---
+  duration_ms: 0.342675
+  type: 'test'
+  ...
+# Subtest: R2: a report that is not JSON fails the publish
+ok 76 - R2: a report that is not JSON fails the publish
+  ---
+  duration_ms: 0.17158
+  type: 'test'
+  ...
+# Subtest: baked provenance exists with package commit and bake timestamp
+ok 77 - baked provenance exists with package commit and bake timestamp
+  ---
+  duration_ms: 9.697325
+  type: 'test'
+  ...
+# Subtest: initialize reports serverInfo.version as the package.json version
+ok 78 - initialize reports serverInfo.version as the package.json version
+  ---
+  duration_ms: 165.380716
+  type: 'test'
+  ...
+# Subtest: the support data records the sha256 of docs/tier-sizing-per-body.json and equals a fresh trim of it
+ok 79 - the support data records the sha256 of docs/tier-sizing-per-body.json and equals a fresh trim of it
+  ---
+  duration_ms: 259.151223
+  type: 'test'
+  ...
+# Subtest: the generator refuses an untracked file and a modified tracked file, and writes only from a clean tree
+ok 80 - the generator refuses an untracked file and a modified tracked file, and writes only from a clean tree
+  ---
+  duration_ms: 167.2126
+  type: 'test'
+  ...
+# node:fs:440
+#     return binding.readFileUtf8(path, stringToFlags(options.flag));
+#                    ^
+# Error: ENOENT: no such file or directory, open 'tests/fixtures/v2/lambert-screen-cache.json'
+#     at readFileSync (node:fs:440:20)
+#     at file:///root/aster-xmas-1225-A/tw/ws4-mcp/mcp/dist/mcp/test/supported-window.test.js:17:26
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+#   errno: -2,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: 'tests/fixtures/v2/lambert-screen-cache.json'
+# }
+# Node.js v22.24.0
+# Subtest: dist/mcp/test/supported-window.test.js
+not ok 10 - dist/mcp/test/supported-window.test.js
+  ---
+  duration_ms: 97.826016
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-mcp/mcp/dist/mcp/test/supported-window.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 79
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11160.134309

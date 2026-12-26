@@ -1,0 +1,36 @@
+control: unmutated 4aefa3f -> pass (25 passed, 0 failed)
+F01-user-agent-without-version: KILLED (9 passed, 1 failed) not ok 1 - the User-Agent names the application, its version and the repository, and no address
+F02-user-agent-without-repository: KILLED (9 passed, 1 failed) not ok 1 - the User-Agent names the application, its version and the repository, and no address
+F03-requests-run-in-parallel: KILLED (9 passed, 1 failed) not ok 2 - five calls made at once reach the server one at a time, in order
+F04-server-error-not-retried: KILLED (8 passed, 2 failed) not ok 3 - a 503 is retried after 10 s and 30 s, and the good answer is returned
+F05-429-not-retried: KILLED (9 passed, 1 failed) not ok 5 - HTTP 429 waits for Retry-After when it is longer than the step, and never more than ten minutes
+F06-404-retried: KILLED (9 passed, 1 failed) not ok 6 - a 404 is an answer, not an outage: it is not retried
+F07-gives-up-one-attempt-early: KILLED (8 passed, 2 failed) not ok 4 - a server that stays down is asked five times in all, then its last answer is handed back
+F08-back-off-does-not-grow: KILLED (7 passed, 3 failed) not ok 3 - a 503 is retried after 10 s and 30 s, and the good answer is returned
+F09-retry-after-ignored: KILLED (9 passed, 1 failed) not ok 5 - HTTP 429 waits for Retry-After when it is longer than the step, and never more than ten minutes
+F10-retry-after-not-capped: KILLED (9 passed, 1 failed) not ok 5 - HTTP 429 waits for Retry-After when it is longer than the step, and never more than ten minutes
+F11-network-error-not-retried: KILLED (9 passed, 1 failed) not ok 7 - a host that cannot be reached is retried with the same waits and then the call rejects
+F12-minimum-interval-ignored: KILLED (9 passed, 1 failed) not ok 8 - with a minimum interval, the second request waits out the remainder
+F13-replay-sends-a-request: KILLED (9 passed, 1 failed) not ok 9 - a recording holds the raw body, its sha256, the URL and the time; a replay returns it and sends nothing
+F14-replay-accepts-a-changed-body: KILLED (9 passed, 1 failed) not ok 9 - a recording holds the raw body, its sha256, the URL and the time; a replay returns it and sends nothing
+F15-nothing-recorded: KILLED (9 passed, 1 failed) not ok 9 - a recording holds the raw body, its sha256, the URL and the time; a replay returns it and sends nothing
+F16-only-filter-ignored: KILLED (9 passed, 1 failed) not ok 10 - --only limits a fetcher to the named output files
+K01-exactly-60-days-fails: KILLED (5 passed, 2 failed) not ok 3 - exactly 60 days left passes; one second less fails
+K02-minimum-is-59: KILLED (4 passed, 3 failed) not ok 1 - the minimum is 60 days and the four rolling files are the ones checked
+K03-latest-series-ends-coverage: KILLED (6 passed, 1 failed) not ok 6 - one series that ends early ends the coverage for all
+K04-tdb-read-as-utc: KILLED (6 passed, 1 failed) not ok 2 - the end of coverage is the last sample of the data: the recorded window end at 00:00 TDB, in UTC
+K05-days-rounded-to-nearest: KILLED (6 passed, 1 failed) not ok 4 - the command exits 0 on the line and 1 one second past it, and says which
+K06-check-always-exits-0: KILLED (6 passed, 1 failed) not ok 4 - the command exits 0 on the line and 1 one second past it, and says which
+K07-unreadable-clock-accepted: KILLED (6 passed, 1 failed) not ok 5 - a clock that cannot be read fails the check instead of passing it
+W01-window-is-150-days: KILLED (6 passed, 2 failed) not ok 1 - the window is 151 days inclusive and starts the day before the run
+W02-window-starts-today: KILLED (6 passed, 2 failed) not ok 1 - the window is 151 days inclusive and starts the day before the run
+W03-window-end-off-by-one: KILLED (6 passed, 2 failed) not ok 1 - the window is 151 days inclusive and starts the day before the run
+W04-impossible-date-accepted: KILLED (7 passed, 1 failed) not ok 3 - a date that does not exist is refused
+W05-first-sample-not-checked: KILLED (7 passed, 1 failed) not ok 6 - a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number
+W06-last-sample-not-checked: KILLED (7 passed, 1 failed) not ok 6 - a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number
+W07-sample-count-not-checked: KILLED (7 passed, 1 failed) not ok 7 - a series resampled at twice the step keeps its ends and its even spacing, and is refused for its sample count
+W08-uneven-spacing-accepted: KILLED (7 passed, 1 failed) not ok 8 - a lost sample in the middle is caught even when the count is not compared
+W09-non-finite-sample-accepted: KILLED (7 passed, 1 failed) not ok 6 - a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number
+W10-other-bodies-accepted: KILLED (7 passed, 1 failed) not ok 6 - a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number
+W11-other-frame-accepted: KILLED (7 passed, 1 failed) not ok 6 - a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number
+clone clean after the run: true; mutants 34, survived 0, not applied 0

@@ -1,0 +1,7 @@
+window 2027-01-25 to 2027-06-24 TDB (151 days), commit ba41668, aster-mission-planner/0.1.0 (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)
+node tools/slice2-research/fetch-horizons.mjs 2027-01-25 2027-06-24 --only=daily-sun.json,daily-mercury.json,daily-venus.json,daily-earth.json,daily-moon.json,daily-mars.json
+tools/slice2-research/fetch-horizons.mjs  failed (exit 1):
+fetching sun 1d: https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%40ssb&EPHEM_TYPE=VECTORS&REF_SYSTEM=ICRF&REF_PLANE=FRAME&TIME_TYPE=TDB&OUT_UNITS=KM-S&VEC_TABLE=2&START_TIME=2027-01-25&STOP_TIME=2027-06-24&STEP_SIZE=1d
+Horizons replay: no recorded response for https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%40ssb&EPHEM_TYPE=VECTORS&REF_SYSTEM=ICRF&REF_PLANE=FRAME&TIME_TYPE=TDB&OUT_UNITS=KM-S&VEC_TABLE=2&START_TIME=2027-01-25&STOP_TIME=2027-06-24&STEP_SIZE=1d in /root/aster-xmas-1225-A/jpl/ws4-refresh
+
+exit 1

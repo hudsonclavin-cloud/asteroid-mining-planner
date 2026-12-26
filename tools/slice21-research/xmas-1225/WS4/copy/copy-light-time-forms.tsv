@@ -1,0 +1,11 @@
+form	chars	text_px	content_width_px_at_382	font_px	white_space	lines_about	chars_fit_one_line	text
+value, no tier (1 au)	43	310.7	344	12	normal	1	47	Light time from Earth: 8.3 min (1.0 AU ÷ c)
+value under a minute	41	296.2	344	12	normal	1	47	Light time from Earth: 59 s (0.12 AU ÷ c)
+value, tier L1	136	982.5	344	12	normal	3	47	Light time from Earth: 12 min (1.4 AU ÷ c) — Fidelity tier L1 applies; a close-approach support boundary may invalidate later positions.
+value, tier L2	116	838.1	344	12	normal	3	47	Light time from Earth: 12 min (1.4 AU ÷ c) — Fidelity tier L2 applies; screening error is not measured or certified.
+value, tier L2, far (30 au)	119	859.7	344	12	normal	3	47	Light time from Earth: 2.5e+2 min (30 AU ÷ c) — Fidelity tier L2 applies; screening error is not measured or certified.
+refusal: no selection	28	202.3	344	12	normal	1	47	Light time: — (no selection)
+refusal: PROP FAIL	25	180.6	344	12	normal	1	47	Light time: — (PROP FAIL)
+refusal: L0	18	130	344	12	normal	1	47	Light time: — (L0)
+refusal: non-finite distance	35	252.9	344	12	normal	1	47	Light time: — (non-finite distance)
+refusal: invalid distance	32	231.2	344	12	normal	1	47	Light time: — (invalid distance)

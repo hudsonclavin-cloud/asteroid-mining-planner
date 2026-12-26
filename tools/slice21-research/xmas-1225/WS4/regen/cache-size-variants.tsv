@@ -1,0 +1,7 @@
+variant	what	bytes_raw	bytes_gzip9	bytes_brotli11	json_parse_ms_median_of_7	raw_vs_committed	gzip_vs_committed
+committed	the cache on origin/main (no supported window)	8081586	1054003	760328	15.9	0.0 %	0.0 %
+A	as generated: four fields on every body row	13531238	1509312	1034941	20.4	67.4 %	43.2 %
+B	four fields only where the supported window is not the best overall; elsewhere one flag and the edge flag	11105198	1219903	901336	18.1	37.4 %	15.7 %
+C	as B, and one flag instead of four nulls where there is no supported window	10994406	1217437	901939	17.9	36.0 %	15.5 %
+D	control: variant A re-serialised by this script (layout only)	13531237	1509310	1034998	19.9	67.4 %	43.2 %
+# host vm, Node v22.24.0; bodies 41906; same window 33800; round-trip of B and C checked, lossy control refused

@@ -123,3 +123,41 @@ Only `s21-catalog-interim` exists on the remote. `s21-ui-fixes`, `s21-mcp-021` a
 - What: `src/v2/app/catalog-list/honesty-disclosure.ts:30-35` prints "Patched-conic screen — cached departures through 2040-12-31; the porkchop grid ends 2040-01-01." (pinned by `tests/v2-derived-span-labels.test.mjs:58-60`).
 - Measured: once the span is page state the second half is true of the default range only; the control accepts departures to 2040-12-30 today and to 2060-12-30 with WS2's data (`WS3/bounds-demo.tsv`).
 - Unpark: wording for token `[[COPY-WS3-12]]` (not written, not in the patches) and the change of the pinning test with it.
+
+## WS4
+
+### P-WS4-1. "`minC3` within 1e-12 relative" by the product's grid kernel (tripwire f: two routes disagree beyond the stated tolerance)
+
+- What: the dispatch expects the second route to give displayed values exact and `minC3` within 1e-12 relative.
+- Condition (measured, 508 bodies, `WS4/regen/route2-summary.tsv`): a separately written loop over the generator's primitives agrees within 8.2e-16 on 508 of 508. The product's grid kernel (`src/v2/porkchop/grid-compute.ts`) gives displayed values exact on 508 of 508 and `minC3` beyond 1e-12 on 439 (p50 7.0e-12, p95 8.7e-11, max 1.2e-9 relative; max 9.0e-9 km²/s²).
+- Cause, measured: the kernel takes each departure time through a Julian date; a double holds a Julian date near 2,464,000 to about 4e-5 s, and the departure moves by 1.4e-5 s. The separate loop with that one change reproduces the kernel's numbers bit for bit on 1,016 of 1,016 values (`WS4/regen/route2-primitives-jd-500.json`, key `againstRoute`). The kernel's own Lambert routine is not the cause: swapped for the generator's, every value stays bit-equal.
+- Why it matters: nothing a user sees changes (six decimals). A bit-for-bit comparison of a planner grid against the cache can never match.
+- Unpark: Hudson or Nova accepts the measured cause and states the tolerance per route (the kernel route passes at 1e-8 relative), or asks for the kernel's time arithmetic to be changed, which is product code outside this run. Command: `node route2.mjs primitives-jd <base clone> <cache> 500 20261226 <out.json> <out.tsv> --against <kernel route json>`.
+
+### P-WS4-2. The two workflow files never ran (tripwire a: the environment cannot run them)
+
+- What: `.github/workflows/refresh-rolling-sky.yml` and `rolling-coverage.yml` of patch `ws4-03`.
+- Condition: a research run cannot push a branch or start a workflow. The script the monthly job runs, the commit lines of its last step, verify, the golden check and the coverage check were all run locally (`WS4/refresh/`); `git push` and `gh pr create` were not.
+- Unverified, exactly: the ten lines of `WS4/REPORT.md` section 4 ("What stays unverified, exactly"), first among them whether a person closing and reopening the bot's pull request starts CI.
+- Unpark: one `workflow_dispatch` run of each file after they land, and one close-and-reopen of the first bot pull request.
+
+### P-WS4-3. LOCK-12 "opens a PR and never pushes" (tripwire b: the text contradicts what the action needs)
+
+- Text 1 (LOCK-12 and S21-R6a): "regenerates the rolling window, runs verify and the golden check inside the job, opens a PR and never pushes".
+- Text 2 (what GitHub needs): a pull request compares two branches of the remote; the job's commit has to be pushed to a branch before `gh pr create` can name it.
+- The draft: pushes exactly one new branch per run, `bot/rolling-sky-<window start>`, never `main`, never a force push; `permissions: contents: write` as S21-R6a itself lists.
+- Unpark: a ruling that "never pushes" means "never pushes to `main`", or another way to open the pull request.
+
+### P-WS4-4. The refresh job fails its own verify on rolled data (tripwire d: needs a ruling)
+
+- What: `tests/v2-ephemeris-hud.test.mjs` names the rolling window's dates as literals in seven places; every past roll edited it by hand.
+- Condition (measured): on the tree the job produces, `npm run verify` fails in that one file (`WS4/REPORT.md` section 4, `WS4/data/proof-verify-summary.txt`).
+- Three ways out: patch `ws4-04` (the test reads the window from the provenance record; it changes an existing test, so it is not applied by default); the job rewrites the literals each month; the job opens its pull request with verify red.
+- Unpark: Hudson or Nova picks one.
+
+### P-WS4-5. `s21-mcp-021` was not on the remote (tripwire a: an input is absent)
+
+- What: LOCK-13's prototype was to be made on `s21-mcp-021` "if fetched, otherwise on main (stated)".
+- Condition: the branch was absent at Phase 0. The MCP 0.3.0 patch is on `125cdc5`.
+- Consequence: the 0.2.1 changes are not under it; in particular the null-DLA fix (WS2-R13 of the 2026-12-19 run) is not in this patch, and the patch may not apply cleanly on top of 0.2.1 where both touch `mcp/src/tools/catalog-shared.ts` or `porkchop-scan.ts`.
+- Unpark: fetch the branch, `git apply --check WS4/patches/ws4-02-mcp-0.3.0-added-fields.patch` on its tip, then `node WS4/scripts/mcp-answers.mjs` on both and `diff-answers.mjs`.

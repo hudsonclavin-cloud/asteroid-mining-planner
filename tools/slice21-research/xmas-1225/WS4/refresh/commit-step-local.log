@@ -1,0 +1,6 @@
+Switched to a new branch 'bot/rolling-sky-2026-12-25'
+[bot/rolling-sky-2026-12-25 1461ddf] data(v2): roll solar-system ephemeris window to 2026-12-25..2027-05-24 TDB (monthly refresh job)
+ 5 files changed, 18922 insertions(+), 18919 deletions(-)
+SKIPPED HERE (never run in this research run): git push origin bot/rolling-sky-2026-12-25
+SKIPPED HERE (never run in this research run): gh pr create ...
+exit 0

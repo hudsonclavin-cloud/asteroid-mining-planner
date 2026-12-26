@@ -1,0 +1,5 @@
+mutant	rule	file	tests	outcome	tests_passed	tests_failed	first_failing_test	seconds
+(none: unmutated clone)	known-good control		dist/mcp/test/supported-window.test.js	PASS (control ok)	9	0		4.5
+C22-incomplete-window-reported-as-none	an incomplete supported window is an error, not a guess	mcp/src/tools/supported-window.ts	dist/mcp/test/supported-window.test.js	KILLED	8	1	not ok 4 - a row with only part of a supported window is an error, not a guess	4.8
+C23-any-null-field-means-none	none needs all four fields null	mcp/src/tools/supported-window.ts	dist/mcp/test/supported-window.test.js	KILLED	8	1	not ok 4 - a row with only part of a supported window is an error, not a guess	4.7
+C24-any-absent-field-means-not-computed	not_computed needs all four fields absent	mcp/src/tools/supported-window.ts	dist/mcp/test/supported-window.test.js	KILLED	8	1	not ok 4 - a row with only part of a supported window is an error, not a guess	4.4

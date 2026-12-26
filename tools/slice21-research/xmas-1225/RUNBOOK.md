@@ -112,3 +112,29 @@ All commands run from that folder. `<store>` as above. `<pw>` is the Playwright 
 | `explore.mjs`, `pick-bodies.mjs` | (exploratory) | Used to choose the sample bodies and to look at one page; not part of any result. |
 
 Known-bad builds used by WS3 (each is the prototype head with one or two mutants of `mutants-ws3.json` applied by hand and built with `--mutated`): no queue (M24), replaced result applied (M22 + M36), earlier grid kept (M36), default date changed (M32).
+
+## WS4 (`tools/slice21-research/xmas-1225/WS4/scripts/`)
+
+`<store>` is the run's store folder; `<tw>` a throwaway clone made with `git clone --no-hardlinks`. Scripts that import `../../WS1/scripts/lib-serve.mjs` must be run from this folder. Nothing here writes into the run clone or the canonical tree.
+
+| Script | One command | What it does |
+|---|---|---|
+| `apply-ws4-generator.py`, `apply-ws4-generator-2.py` | `python3 apply-ws4-generator.py <tw>` then `python3 apply-ws4-generator-2.py <tw>` | How the generator was edited after `git apply` of the two 2026-12-19 patches: supported window, edge flag, last sampled time of flight, host, subset mode; then the subset-only row limit. Asserted anchors. History: the patch `ws4-01` is the result. |
+| (the generator itself) | `node tools/build/precompute-lambert-screen.mjs` in `<tw>` with a clean tree | The full regeneration: 30 minutes on one core here. Subset: add `--only 99942,433 --out <file>`; three-row grid: add `--tof-rows 3`. |
+| `counts.mjs` | `node counts.mjs <regenerated cache> <committed cache> <tier artifact> <1219 counts.tsv or -> <out dir>` | The counts of section 2.4, the per-body lists, the comparison of existing fields, and the control against the 2026-12-19 counts (exit 1 on any difference). |
+| `cache-size-variants.mjs` | `node cache-size-variants.mjs <regenerated cache> <committed cache> <out.tsv>` | Bytes raw, gzip, brotli and parse time of the cache as generated and of two compact encodings; checks that they round-trip and that a lossy one is refused. |
+| `route2.mjs` | `node route2.mjs <primitives|kernel|kernel-izzo|primitives-jd> <base clone with mcp built> <cache> 500 20261226 <out.json> <out.tsv> [designation ...] [--against <other route json>]` | The second route. Reports displayed values and the 1e-12 tolerance apart; three known-bad rows in every run. |
+| `kernel-probe.mjs` | `node kernel-probe.mjs <base clone with mcp built>` | Four cells of 101955: both Lambert routines side by side, and the kernel's inputs against the generator's arithmetic. |
+| `make-mutants-regen.py` | `python3 make-mutants-regen.py <tw with the regenerated cache committed> <out.json>` | The 33 regeneration mutants (generator, cache, provenance test). |
+| `mutants.mjs` | `node mutants.mjs <tw> <spec.json> --out <file.tsv>` | Control on the unmutated clone, then one text replacement per mutant, the named tests, restore. Spec keys `build`, `testCwd`, `restore`. A mutant that does not build is not a kill. Exit 2 when anything survived. |
+| `apply-ws4-mcp.py` | `python3 apply-ws4-mcp.py <tw> ../prototype-files/mcp` | How the MCP 0.3.0 prototype was made. History: the patch `ws4-02` is the result. |
+| `mcp-answers.mjs` | `node mcp-answers.mjs <clone with mcp built> <out.json> --extra mcp-extra-calls.json` | Records `initialize`, `tools/list`, the ten eval pairs and ten more calls from the server over its JSON-RPC line. |
+| `diff-answers.mjs` | `node diff-answers.mjs <before.json> <after.json> <out.tsv> [--allow <regex>]...` | Every added, removed and changed path between two recordings; exit 1 on a removal or a change outside `--allow`. |
+| `mutants-mcp.json` | `node mutants.mjs <tw with the MCP patch> mutants-mcp.json --out <file.tsv>` | The MCP mutants (build step and eval-file restore in the spec). |
+| `apply-ws4-refresh.py`, `apply-ws4-hud-test.py` | `python3 apply-ws4-refresh.py <tw> ../prototype-files/refresh`; `python3 apply-ws4-hud-test.py <tw>` | How the refresh draft and the optional HUD-test edit were made. History: patches `ws4-03` and `ws4-04`. |
+| (the refresh script) | in `<tw>` with patch `ws4-03`, clean tree: `NODE_USE_ENV_PROXY=1 HORIZONS_RECORD_DIR=<dir> node tools/build/refresh-rolling-sky.mjs`; without JPL: `HORIZONS_REPLAY_DIR=<WS4/refresh/jpl> node tools/build/refresh-rolling-sky.mjs --today 2026-12-26` | The monthly job's path. With `HORIZONS_RECORD_DIR` each raw body is stored gzip with sha256, URL and UTC time; with `HORIZONS_REPLAY_DIR` responses come from such a recording and nothing is sent. Both are variables of the draft's own fetcher, not `ASTER_*` overrides. `NODE_USE_ENV_PROXY=1` lets Node's `fetch` use the container's proxy. 22 requests. `--keep-intermediates` keeps the downloaded files. |
+| (the coverage check) | `node tools/build/check-rolling-coverage.mjs [--now <ISO time>]` | Exit 1 when the rolling data has fewer than 60 days left. |
+| `mutants-refresh.json` | `node mutants.mjs <tw with patch ws4-03> mutants-refresh.json --out <file.tsv>` | The 34 refresh-job mutants. |
+| `copy-scan.mjs` | `XMAS_PW_DIR=<playwright folder> node copy-scan.mjs <built clone> <out dir> --width 382` | 17 page states at 382 px; every text, title and aria-label matched against the four groups; matcher control in the same run; the light-time forms table. |
+| `copy-inventory.mjs` | `node copy-inventory.mjs <clone> <out dir>/copy-scan.json <out dir>` | Joins each string to its source line and to the tests that pin it; known-good and known-bad control. |
+| `proof-chain.sh` | `sh proof-chain.sh` (paths inside are this run's store) | The five full verify runs of section 6, one after another, with nothing else running. |

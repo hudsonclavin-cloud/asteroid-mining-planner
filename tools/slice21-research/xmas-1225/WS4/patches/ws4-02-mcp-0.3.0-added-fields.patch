@@ -1,0 +1,364 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). WS4 step 2 (LOCK-13, S21-R9): MCP 0.3.0 adds supportedWindow and minC3DateResolution; no existing field, description or text changes. Prototyped on main (s21-mcp-021 was not fetched). Apply: git apply <file>.
+diff --git a/mcp/package-lock.json b/mcp/package-lock.json
+index 500690f..065758a 100644
+--- a/mcp/package-lock.json
++++ b/mcp/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "aster-mission-mcp",
+-  "version": "0.2.0",
++  "version": "0.3.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "aster-mission-mcp",
+-      "version": "0.2.0",
++      "version": "0.3.0",
+       "license": "MIT",
+       "dependencies": {
+         "@modelcontextprotocol/sdk": "1.32.2",
+diff --git a/mcp/package.json b/mcp/package.json
+index 3301643..4fbfcb8 100644
+--- a/mcp/package.json
++++ b/mcp/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "aster-mission-mcp",
+-  "version": "0.2.0",
++  "version": "0.3.0",
+   "description": "Evidence-carrying MCP server for validated asteroid mission planning.",
+   "type": "module",
+   "main": "dist/mcp/src/index.js",
+diff --git a/mcp/src/tools/catalog-shared.ts b/mcp/src/tools/catalog-shared.ts
+index 5125f24..73052d4 100644
+--- a/mcp/src/tools/catalog-shared.ts
++++ b/mcp/src/tools/catalog-shared.ts
+@@ -20,6 +20,7 @@ import { quantity, type SourceRef } from '../envelope/index.js';
+ import { gitCommitForPath, readRepoJson } from '../resources/repo.js';
+ import { loadSupportData } from './eligibility-shared.js';
+ import type { BestWindowEligibility } from './best-window.js';
++import { dateResolutionField, supportedWindowField, type DateResolutionField, type SupportedWindowField } from './supported-window.js';
+ import { nearZeroC3EnvelopeField } from './near-zero-c3.js';
+ 
+ export const CATALOG_FIXTURE_PATH = 'tests/fixtures/v2/nea-catalog-slice9.json';
+@@ -67,10 +68,16 @@ export interface BodySummary {
+   grid: CachedC3Grid;
+   /** Whether the cached best window passes orbitSupport (R1); null for an L0 body or a body with no window. */
+   bestWindowEligibility: BestWindowEligibility | null;
++  /** 0.3.0 (R-5, LOCK-10): the best supported window of the cache; null for an L0 body. */
++  supportedWindow: SupportedWindowField | null;
++  /** 0.3.0 (R-3, LOCK-9): the departure step behind minC3's date and half of it; null for an L0 body. */
++  minC3DateResolution: DateResolutionField | null;
+ }
+ 
+ /** An L0 body's summary: listed, with every screen-cache field null (V3). */
+-export type L0BodySummary = Omit<BodySummary, 'screeningStatus' | 'minC3' | 'nearZeroC3' | 'grid'> & {
++export type L0BodySummary = Omit<BodySummary, 'screeningStatus' | 'minC3' | 'nearZeroC3' | 'grid' | 'supportedWindow' | 'minC3DateResolution'> & {
++  supportedWindow: null;
++  minC3DateResolution: null;
+   screeningStatus: null;
+   minC3: null;
+   nearZeroC3: null;
+@@ -136,7 +143,9 @@ export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, gr
+       minC3: null,
+       nearZeroC3: null,
+       grid: null,
+-      bestWindowEligibility: null
++      bestWindowEligibility: null,
++      supportedWindow: null,
++      minC3DateResolution: null
+     };
+   }
+   return {
+@@ -155,7 +164,9 @@ export function bodySummary(body: Slice9NeaBody, screen: LambertScreenResult, gr
+         }),
+     nearZeroC3: nearZeroC3EnvelopeField(screen.minC3),
+     grid,
+-    bestWindowEligibility: windowEligibility
++    bestWindowEligibility: windowEligibility,
++    supportedWindow: supportedWindowField(screen),
++    minC3DateResolution: dateResolutionField(grid.departureStepDays, 'screen-cache-boundary')
+   };
+ }
+ 
+@@ -260,7 +271,10 @@ export function fullBodyRecord(
+           }),
+       isCoOrbital: screen.isCoOrbital
+     },
+-    bestWindowEligibility: windowEligibility
++    bestWindowEligibility: windowEligibility,
++    // 0.3.0, beside bestWindowEligibility and null in the same cases: an L0 body, or a body with no screen row.
++    supportedWindow: screen === null || l0 ? null : supportedWindowField(screen),
++    minC3DateResolution: screen === null || l0 ? null : dateResolutionField(grid.departureStepDays, 'screen-cache-boundary')
+   };
+ }
+ 
+diff --git a/mcp/src/tools/porkchop-scan.ts b/mcp/src/tools/porkchop-scan.ts
+index bce1b0d..a429179 100644
+--- a/mcp/src/tools/porkchop-scan.ts
++++ b/mcp/src/tools/porkchop-scan.ts
+@@ -24,6 +24,7 @@ import {
+   withinEarthSpan
+ } from './compute-shared.js';
+ import { checkEligibility } from '../../../src/v2/porkchop/eligibility.js';
++import { dateResolutionField, requestedDepartureStepDays } from './supported-window.js';
+ import {
+   eligibilityFields,
+   ineligibleReason,
+@@ -237,7 +238,12 @@ export async function runPorkchopScan(scanArgs: PorkchopScanArgs) {
+           sourceIds: ['grid-compute']
+         }),
+         ineligibleIncluded: args.includeIneligible,
+-        bestCell: bestEligible
++        bestCell: bestEligible,
++        // 0.3.0 (R-3, LOCK-9): the departure step of this grid and half of it; null for one departure column.
++        minC3DateResolution: dateResolutionField(
++          requestedDepartureStepDays(args.departureStart, args.departureEnd, args.gridDeparture),
++          'grid-compute'
++        )
+       },
+       bestCells: feasible.slice(0, args.topN),
+       ...tierDisclosureField(tier)
+diff --git a/mcp/src/tools/supported-window.ts b/mcp/src/tools/supported-window.ts
+new file mode 100644
+index 0000000..4d660f2
+--- /dev/null
++++ b/mcp/src/tools/supported-window.ts
+@@ -0,0 +1,74 @@
++// MCP 0.3.0 (S21-R9, LOCK-13): two added fields beside every cached "lowest C3", and nothing changed.
++//
++//   supportedWindow       S21 R-5 / LOCK-10: the best window the orbit supports, as the regenerated screening cache
++//                         stores it, with whether it sits on the grid's edge.
++//   minC3DateResolution   S21 R-3 / LOCK-9: the departure step of the grid the minimum was read from, and half of
++//                         it: the date of a grid minimum is known only to half a step.
++//
++// Three outcomes are kept apart for the supported window: the cache was made before it stored one (not_computed),
++// the cache says no cell is supported (none), and a window.
++
++import type { LambertScreenResult } from '../../../src/v2/boundary/lambert-screen-cache.js';
++import { quantity } from '../envelope/index.js';
++
++type Quantity = ReturnType<typeof quantity>;
++
++export type SupportedWindowState = 'window' | 'none' | 'not_computed';
++
++export interface SupportedWindowField {
++  readonly state: SupportedWindowState;
++  readonly minC3: Quantity | null;
++  readonly minC3Date: string | null;
++  readonly minC3TofDays: Quantity | null;
++  /** LOCK-10: true when the window is in the first or last departure column or flight-time row of the grid. */
++  readonly atGridEdge: boolean | null;
++}
++
++export interface DateResolutionField {
++  readonly departureStepDays: Quantity;
++  readonly halfStepDays: Quantity;
++}
++
++const EMPTY = { minC3: null, minC3Date: null, minC3TofDays: null, atGridEdge: null } as const;
++
++export function supportedWindowField(screen: LambertScreenResult): SupportedWindowField {
++  const parts = [screen.supportedMinC3, screen.supportedMinC3Date, screen.supportedMinC3TofDays, screen.supportedMinC3AtGridEdge];
++  if (parts.every((part) => part === undefined)) {
++    return { state: 'not_computed', ...EMPTY };
++  }
++  if (parts.every((part) => part === null)) {
++    return { state: 'none', ...EMPTY };
++  }
++  const { supportedMinC3, supportedMinC3Date, supportedMinC3TofDays, supportedMinC3AtGridEdge } = screen;
++  if (
++    typeof supportedMinC3 !== 'number' ||
++    typeof supportedMinC3Date !== 'string' ||
++    typeof supportedMinC3TofDays !== 'number' ||
++    typeof supportedMinC3AtGridEdge !== 'boolean'
++  ) {
++    throw new Error(`Screen cache row ${screen.designation} has an incomplete supported window`);
++  }
++  return {
++    state: 'window',
++    minC3: quantity(supportedMinC3, 'km^2/s^2', { confidence: 'derived', sourceIds: ['screen-cache-boundary'] }),
++    minC3Date: supportedMinC3Date,
++    minC3TofDays: quantity(supportedMinC3TofDays, 'days', { confidence: 'derived', sourceIds: ['screen-cache-boundary'] }),
++    atGridEdge: supportedMinC3AtGridEdge
++  };
++}
++
++/** Null when the grid has no step: one departure column, or a step that is not a positive finite number. */
++export function dateResolutionField(departureStepDays: number, sourceId: string): DateResolutionField | null {
++  if (!Number.isFinite(departureStepDays) || departureStepDays <= 0) {
++    return null;
++  }
++  return {
++    departureStepDays: quantity(departureStepDays, 'days', { confidence: 'derived', sourceIds: [sourceId] }),
++    halfStepDays: quantity(departureStepDays / 2, 'days', { confidence: 'derived', sourceIds: [sourceId] })
++  };
++}
++
++/** The departure step of a requested grid: its span over its columns less one; NaN for one column. */
++export function requestedDepartureStepDays(departureStartUtc: string, departureEndUtc: string, nDep: number): number {
++  return nDep > 1 ? (Date.parse(departureEndUtc) - Date.parse(departureStartUtc)) / 86_400_000 / (nDep - 1) : Number.NaN;
++}
+diff --git a/mcp/test/supported-window.test.ts b/mcp/test/supported-window.test.ts
+new file mode 100644
+index 0000000..c842558
+--- /dev/null
++++ b/mcp/test/supported-window.test.ts
+@@ -0,0 +1,136 @@
++// MCP 0.3.0 (S21-R9, LOCK-13): get_body and search_bodies add the cache's best supported window (R-5, LOCK-10) and
++// the departure step behind the cached minimum's date (R-3, LOCK-9); porkchop_scan adds the step of its own grid.
++// Added fields only: catalog-eligibility.test.ts and compute-tools.test.ts still hold every earlier field.
++
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import test from 'node:test';
++
++import type { LambertScreenResult } from '../../src/v2/boundary/lambert-screen-cache.js';
++import { runPorkchopScan } from '../src/tools/porkchop-scan.js';
++import { registerGetBodyTool } from '../src/tools/get-body.js';
++import { registerSearchBodiesTool } from '../src/tools/search-bodies.js';
++import { dateResolutionField, requestedDepartureStepDays, supportedWindowField } from '../src/tools/supported-window.js';
++
++type Handler = (args: Record<string, unknown>) => Promise<{ structuredContent: Record<string, unknown> }>;
++
++function handler(register: (server: never) => void): Handler {
++  let found: Handler | null = null;
++  register({ registerTool: (_name: string, _config: unknown, run: Handler) => { found = run; } } as never);
++  assert.ok(found);
++  return found;
++}
++
++interface CacheRow extends LambertScreenResult { }
++// From dist/mcp/test/ the repository root is four levels up.
++const cache = JSON.parse(readFileSync(new URL('../../../../tests/fixtures/v2/lambert-screen-cache.json', import.meta.url), 'utf8')) as {
++  metadata: { departureGridSpacingDays: number };
++  bodies: CacheRow[];
++};
++const rowOf = (designation: string): CacheRow => {
++  const row = cache.bodies.find((body) => body.designation === designation);
++  assert.ok(row, `${designation} is in the screening cache`);
++  return row;
++};
++
++const baseRow: LambertScreenResult = {
++  bodyId: 'asteroid-test', spkId: 1, designation: 'TEST', status: 'low_departure_c3',
++  minC3: 0.5, minC3Date: '2028-09-14', minC3TofDays: 212, isCoOrbital: false, isNearZeroC3Degenerate: false
++};
++
++test('a row from a cache made before the supported window says not_computed, never none', () => {
++  assert.deepEqual(supportedWindowField(baseRow), { state: 'not_computed', minC3: null, minC3Date: null, minC3TofDays: null, atGridEdge: null });
++});
++
++test('a row whose four supported fields are null says none', () => {
++  const row = { ...baseRow, supportedMinC3: null, supportedMinC3Date: null, supportedMinC3TofDays: null, supportedMinC3AtGridEdge: null };
++  assert.deepEqual(supportedWindowField(row), { state: 'none', minC3: null, minC3Date: null, minC3TofDays: null, atGridEdge: null });
++});
++
++test('a row with a supported window returns it with units, confidence and source, and its edge flag', () => {
++  const row = { ...baseRow, supportedMinC3: 1.25, supportedMinC3Date: '2027-04-29', supportedMinC3TofDays: 392, supportedMinC3AtGridEdge: false };
++  const field = supportedWindowField(row);
++  assert.equal(field.state, 'window');
++  assert.equal(field.minC3?.value, 1.25);
++  assert.equal(field.minC3?.units, 'km^2/s^2');
++  assert.equal(field.minC3?.confidence, 'derived');
++  assert.deepEqual(field.minC3?.sourceIds, ['screen-cache-boundary']);
++  assert.equal(field.minC3Date, '2027-04-29');
++  assert.equal(field.minC3TofDays?.value, 392);
++  assert.equal(field.minC3TofDays?.units, 'days');
++  assert.equal(field.atGridEdge, false);
++  assert.equal(supportedWindowField({ ...row, supportedMinC3AtGridEdge: true }).atGridEdge, true);
++});
++
++test('a row with only part of a supported window is an error, not a guess', () => {
++  assert.throws(() => supportedWindowField({ ...baseRow, supportedMinC3: 1.25, supportedMinC3Date: null, supportedMinC3TofDays: null, supportedMinC3AtGridEdge: null }), /incomplete supported window/);
++  assert.throws(() => supportedWindowField({ ...baseRow, supportedMinC3: null, supportedMinC3Date: null, supportedMinC3TofDays: null }), /incomplete supported window/);
++  assert.throws(() => supportedWindowField({ ...baseRow, supportedMinC3: 1.25, supportedMinC3Date: '2027-04-29', supportedMinC3TofDays: 392 }), /incomplete supported window/);
++});
++
++test('the date resolution is the departure step and half of it, and null when there is no step', () => {
++  const field = dateResolutionField(7, 'screen-cache-boundary');
++  assert.equal(field?.departureStepDays.value, 7);
++  assert.equal(field?.departureStepDays.units, 'days');
++  assert.equal(field?.halfStepDays.value, 3.5);
++  assert.equal(field?.halfStepDays.units, 'days');
++  assert.deepEqual(field?.halfStepDays.sourceIds, ['screen-cache-boundary']);
++  assert.equal(dateResolutionField(Number.NaN, 'grid-compute'), null);
++  assert.equal(dateResolutionField(0, 'grid-compute'), null);
++  // the planner's default grid: 2026-01-01 to 2040-01-01 over 200 columns
++  const step = requestedDepartureStepDays('2026-01-01', '2040-01-01', 200);
++  assert.ok(Math.abs(step - 5113 / 199) < 1e-12);
++  assert.ok(Math.abs((dateResolutionField(step, 'grid-compute')?.halfStepDays.value ?? 0) - 5113 / 398) < 1e-12);
++  assert.ok(Number.isNaN(requestedDepartureStepDays('2026-01-01', '2040-01-01', 1)));
++});
++
++test('get_body adds both fields beside bestWindowEligibility and they are the cache row\'s own values', async () => {
++  const getBody = handler(registerGetBodyTool);
++  for (const designation of ['99942', '101955', '433', '21088']) {
++    const row = rowOf(designation);
++    const value = (await getBody({ designation })).structuredContent.value as { screening: Record<string, unknown>; supportedWindow: unknown; minC3DateResolution: unknown };
++    assert.deepEqual(value.supportedWindow, supportedWindowField(row), designation);
++    const resolution = value.minC3DateResolution as { departureStepDays: { value: number }; halfStepDays: { value: number } };
++    assert.equal(resolution.departureStepDays.value, cache.metadata.departureGridSpacingDays, designation);
++    assert.equal(resolution.halfStepDays.value, cache.metadata.departureGridSpacingDays / 2, designation);
++    // the screening object is exactly what it was: nothing is added inside it
++    assert.deepEqual(Object.keys(value.screening).sort(), ['grid', 'isCoOrbital', 'minC3', 'minC3Date', 'minC3TofDays', 'nearZeroC3', 'screeningStatus']);
++    assert.equal(value.screening.minC3Date, row.minC3Date);
++  }
++});
++
++test('an L0 body gets null for both added fields, as it does for bestWindowEligibility', async () => {
++  const getBody = handler(registerGetBodyTool);
++  const value = (await getBody({ designation: '2015 D1' })).structuredContent.value as { screening: Record<string, unknown>; supportedWindow: unknown; minC3DateResolution: unknown; bestWindowEligibility: unknown };
++  assert.equal(value.supportedWindow, null);
++  assert.equal(value.minC3DateResolution, null);
++  assert.equal(value.bestWindowEligibility, null);
++  assert.equal(value.screening.minC3, null);
++});
++
++test('search_bodies adds both fields to every result row', async () => {
++  const search = handler(registerSearchBodiesTool);
++  const value = (await search({ limit: 5 })).structuredContent.value as { results: Array<Record<string, unknown>> };
++  assert.equal(value.results.length, 5);
++  for (const result of value.results) {
++    const row = rowOf(result.designation as string);
++    assert.deepEqual(result.supportedWindow, supportedWindowField(row), String(result.designation));
++    assert.deepEqual(result.minC3DateResolution, dateResolutionField(cache.metadata.departureGridSpacingDays, 'screen-cache-boundary'));
++    assert.ok('bestWindowEligibility' in result && 'minC3' in result && 'grid' in result);
++  }
++});
++
++test('porkchop_scan states the departure step of the grid it ran, and null for a single column', async () => {
++  const args = { designation: '101955', departureStart: '2035-09-01', departureEnd: '2035-12-10', tofMinDays: 300, tofMaxDays: 360, M: 0 as const, gridDeparture: 11, gridTof: 3, topN: 3, includeIneligible: false };
++  const envelope = await runPorkchopScan(args);
++  const summary = (envelope.value as { summary: Record<string, unknown> }).summary;
++  const resolution = summary.minC3DateResolution as { departureStepDays: { value: number; units: string; sourceIds: string[] }; halfStepDays: { value: number } };
++  assert.equal(resolution.departureStepDays.value, 10);
++  assert.equal(resolution.departureStepDays.units, 'days');
++  assert.deepEqual(resolution.departureStepDays.sourceIds, ['grid-compute']);
++  assert.equal(resolution.halfStepDays.value, 5);
++  assert.ok('bestCell' in summary && 'feasibleCells' in summary);
++
++  const oneColumn = await runPorkchopScan({ ...args, gridDeparture: 1 });
++  assert.equal(((oneColumn.value as { summary: Record<string, unknown> }).summary).minC3DateResolution, null);
++});
+diff --git a/src/v2/boundary/lambert-screen-cache.ts b/src/v2/boundary/lambert-screen-cache.ts
+index 045d4a9..150187a 100644
+--- a/src/v2/boundary/lambert-screen-cache.ts
++++ b/src/v2/boundary/lambert-screen-cache.ts
+@@ -48,6 +48,15 @@ export interface LambertScreenResult {
+   minC3TofDays: number | null;
+   isCoOrbital: boolean;
+   isNearZeroC3Degenerate: boolean;
++  /**
++   * S21 R-5: the best window the orbit supports. Absent in a cache generated before the regeneration that
++   * stores it; null when no cell is supported.
++   */
++  supportedMinC3?: number | null;
++  supportedMinC3Date?: string | null;
++  supportedMinC3TofDays?: number | null;
++  /** LOCK-10: whether that window is on the grid's edge; null when there is no supported window. */
++  supportedMinC3AtGridEdge?: boolean | null;
+ }
+ 
+ export interface LambertScreenCacheMetadata {

@@ -1,0 +1,696 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). WS4 step 1 (LOCK-10, LOCK-11, B4-F14): generator writes the best supported window, the grid-edge flag, the last sampled time of flight, the host; subset mode; one test file. Does NOT contain the regenerated cache (13.5 MB): see WS4/data and WS4/REPORT.md section 1. Apply: git apply <file>.
+diff --git a/tests/v2-screen-cache-supported-window.test.mjs b/tests/v2-screen-cache-supported-window.test.mjs
+new file mode 100644
+index 0000000..316e6fa
+--- /dev/null
++++ b/tests/v2-screen-cache-supported-window.test.mjs
+@@ -0,0 +1,371 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { createHash } from 'node:crypto';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import test from 'node:test';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { runTsc } from './helpers/run-tsc.mjs';
++
++// S21 R-5 and LOCK-10: the screening cache stores, beside the best window overall, the best window the orbit
++// supports, and says when that window sits on the grid's edge. B4-F14: the cache states the last time of flight it
++// sampled. These tests run the generator itself on a few bodies (its subset mode) and compare what it writes with a
++// recomputation written here, then hold the committed cache to the same rules.
++
++const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const generatorPath = path.join(repoRoot, 'tools', 'build', 'precompute-lambert-screen.mjs');
++const fixturePath = path.join(repoRoot, 'tests', 'fixtures', 'v2', 'lambert-screen-cache.json');
++const tierArtifactPath = path.join(repoRoot, 'tools', 'slice18-research', 'tier-sizing-per-body.json');
++const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-screen-cache-supported-window');
++
++// One body per case the rules distinguish:
++//   99942     its best window overall arrives after the 2029 encounter; the supported best is another cell
++//   101955    the supported best is the best overall
++//   433       no cell is supported
++//   2015 D1   the orbit cannot be propagated: no window at all
++//   21088     the supported best is in the first departure column
++//   2368      the supported best is in the last departure column
++//   1863      the supported best is in the shortest time-of-flight row
++//   52760     the best overall departs BEFORE the supported best: when the supported best is found, the best
++//             overall so far is already another cell
++// No body of the catalog has its best window in the longest time-of-flight row (0 of 41,906), so that edge is
++// tested on a grid cut to its first three rows (THREE_ROW_SAMPLE).
++const SAMPLE = ['99942', '101955', '433', '2015 D1', '21088', '2368', '1863', '52760'];
++const ON_THE_EDGE = ['21088', '2368', '1863'];
++// On the three-row grid: 99942's supported best is in the longest row and in no edge column; 21088's is in the
++// middle row and in no edge column.
++const THREE_ROW_SAMPLE = ['99942', '21088', '52760'];
++
++const DAY_S = 86_400;
++const DAY_MS = 86_400_000;
++const MU_SUN = 1.32712440018e11;
++const J2000_TDB_JULIAN_DATE = 2_451_545.0;
++const RELATIVE_TOLERANCE = 1e-12;
++
++const sha256File = (filePath) => createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
++
++function runGenerator(designations, outPath, extraArguments = []) {
++  return spawnSync(process.execPath, [generatorPath, '--only', designations.join(','), '--out', outPath, ...extraArguments], {
++    cwd: repoRoot,
++    encoding: 'utf8',
++    timeout: 110_000,
++  });
++}
++
++let subsetPromise = null;
++/** The generator's own output for the sample, computed once. */
++function subsetOutput() {
++  if (subsetPromise === null) {
++    subsetPromise = (async () => {
++      fs.mkdirSync(tempOutDir, { recursive: true });
++      const outPath = path.join(tempOutDir, 'subset.json');
++      fs.rmSync(outPath, { force: true });
++      const result = runGenerator(SAMPLE, outPath);
++      assert.equal(result.status, 0, `the subset run failed: ${(result.stderr || result.stdout || '').slice(0, 600)}`);
++      return JSON.parse(fs.readFileSync(outPath, 'utf8'));
++    })();
++  }
++  return subsetPromise;
++}
++
++let primitivesPromise = null;
++function loadPrimitives() {
++  if (primitivesPromise === null) {
++    primitivesPromise = (async () => {
++      const compiledDir = path.join(tempOutDir, 'compiled');
++      fs.rmSync(compiledDir, { recursive: true, force: true });
++      fs.mkdirSync(compiledDir, { recursive: true });
++      const source = (...parts) => path.join(repoRoot, 'src', 'v2', ...parts);
++      const result = runTsc([
++        '--pretty', 'false',
++        '--outDir', compiledDir,
++        '--rootDir', source(),
++        '--module', 'NodeNext',
++        '--target', 'ES2020',
++        '--moduleResolution', 'NodeNext',
++        '--isolatedModules', 'true',
++        source('core', 'lambert', 'izzo.ts'),
++        source('core', 'propagators', 'keplerian.ts'),
++        source('core', 'units', 'utc-to-tdb.ts'),
++        source('core', 'interpolators', 'hermite.ts'),
++        source('boundary', 'slice9-nea-catalog.ts'),
++        source('boundary', 'horizons.ts'),
++        source('porkchop', 'eligibility.ts'),
++      ], { cwd: repoRoot, encoding: 'utf8' });
++      assert.equal(result.status, 0, result.stderr || result.stdout || 'tsc failed');
++      const load = (...parts) => import(pathToFileURL(path.join(compiledDir, ...parts)).href);
++      const { lambert } = await load('core', 'lambert', 'izzo.js');
++      const { propagateKeplerianStateVectors } = await load('core', 'propagators', 'keplerian.js');
++      const { utcStringToTdbSeconds } = await load('core', 'units', 'utc-to-tdb.js');
++      const { interpolateBodyStateSeries } = await load('core', 'interpolators', 'hermite.js');
++      const { ingestSlice9Fixture } = await load('boundary', 'slice9-nea-catalog.js');
++      const { ingestSlice2Fixture } = await load('boundary', 'horizons.js');
++      const { orbitSupportPart, isFailing } = await load('porkchop', 'eligibility.js');
++      const horizons = ingestSlice2Fixture(JSON.parse(fs.readFileSync(
++        path.join(repoRoot, 'src', 'v2', 'data', 'horizons-inner-solar-system-2026-2040.json'), 'utf8')));
++      const catalog = ingestSlice9Fixture(JSON.parse(fs.readFileSync(
++        path.join(repoRoot, 'tests', 'fixtures', 'v2', 'nea-catalog-slice9.json'), 'utf8')));
++      return {
++        lambert,
++        propagateKeplerianStateVectors,
++        utcStringToTdbSeconds,
++        interpolateBodyStateSeries,
++        orbitSupportPart,
++        isFailing,
++        earthSeries: horizons.earth.map((sample) => sample.state),
++        bodies: Object.values(catalog.asteroids),
++        tiers: JSON.parse(fs.readFileSync(tierArtifactPath, 'utf8')).records,
++      };
++    })();
++  }
++  return primitivesPromise;
++}
++
++/** The departure dates and times of flight the metadata states, by calendar arithmetic. */
++function statedGrid(metadata) {
++  const startMs = Date.parse(`${metadata.screeningWindow.startUtc}T00:00:00Z`);
++  const endMs = Date.parse(`${metadata.screeningWindow.endUtc}T00:00:00Z`);
++  const dates = [];
++  for (let ms = startMs; ms <= endMs; ms += metadata.departureGridSpacingDays * DAY_MS) {
++    dates.push(new Date(ms).toISOString().slice(0, 10));
++  }
++  const tofs = [];
++  for (let d = metadata.tofMinDays; d <= metadata.tofMaxDays; d += metadata.tofGridSpacingDays) {
++    tofs.push(d);
++  }
++  return { dates, tofs };
++}
++
++/** The best window and the best supported window of one body, by a loop written here. */
++async function recompute(designation, metadata) {
++  const p = await loadPrimitives();
++  const body = p.bodies.find((candidate) => candidate.designation === designation);
++  assert.ok(body, `${designation} is in the catalog`);
++  const tier = p.tiers[designation];
++  const { dates, tofs } = statedGrid(metadata);
++  const out = {
++    minC3: null, minC3Date: null, minC3TofDays: null,
++    supportedMinC3: null, supportedMinC3Date: null, supportedMinC3TofDays: null, supportedMinC3AtGridEdge: null,
++  };
++  let best = Infinity;
++  let bestSupported = Infinity;
++  dates.forEach((date, i) => {
++    const departureTdb = p.utcStringToTdbSeconds(date);
++    const earth = p.interpolateBodyStateSeries('earth', p.earthSeries, departureTdb);
++    const depJD = J2000_TDB_JULIAN_DATE + departureTdb / DAY_S;
++    tofs.forEach((tofDays, j) => {
++      let target;
++      try {
++        target = p.propagateKeplerianStateVectors(body.elements, departureTdb + tofDays * DAY_S);
++      } catch {
++        return;
++      }
++      const solved = p.lambert(
++        MU_SUN,
++        [earth.positionM.x / 1000, earth.positionM.y / 1000, earth.positionM.z / 1000],
++        [target.positionM.x / 1000, target.positionM.y / 1000, target.positionM.z / 1000],
++        tofDays * DAY_S,
++      );
++      if (!solved.ok) {
++        return;
++      }
++      const vInf = Math.hypot(
++        solved.v1[0] - earth.velocityMps.x / 1000,
++        solved.v1[1] - earth.velocityMps.y / 1000,
++        solved.v1[2] - earth.velocityMps.z / 1000,
++      );
++      const c3 = vInf * vInf;
++      if (c3 < best) {
++        best = c3;
++        Object.assign(out, { minC3: c3, minC3Date: date, minC3TofDays: tofDays });
++      }
++      const supported = !p.isFailing(p.orbitSupportPart(tier, { status: 'ok', depJD, tofDays }));
++      if (supported && c3 < bestSupported) {
++        bestSupported = c3;
++        Object.assign(out, {
++          supportedMinC3: c3,
++          supportedMinC3Date: date,
++          supportedMinC3TofDays: tofDays,
++          supportedMinC3AtGridEdge: i === 0 || i === dates.length - 1 || j === 0 || j === tofs.length - 1,
++        });
++      }
++    });
++  });
++  return out;
++}
++
++function assertSameWindow(actual, expected, label) {
++  for (const key of ['minC3Date', 'minC3TofDays', 'supportedMinC3Date', 'supportedMinC3TofDays', 'supportedMinC3AtGridEdge']) {
++    assert.equal(actual[key], expected[key], `${label}: ${key}`);
++  }
++  for (const key of ['minC3', 'supportedMinC3']) {
++    if (expected[key] === null || actual[key] === null) {
++      assert.equal(actual[key], expected[key], `${label}: ${key}`);
++    } else {
++      const relative = Math.abs(actual[key] - expected[key]) / Math.abs(expected[key]);
++      assert.ok(relative <= RELATIVE_TOLERANCE, `${label}: ${key} ${actual[key]} against ${expected[key]} (relative ${relative})`);
++    }
++  }
++}
++
++test('a subset run writes the named bodies to the named file and leaves the cache alone', async () => {
++  const before = sha256File(fixturePath);
++  const subset = await subsetOutput();
++  assert.deepEqual(subset.bodies.map((body) => body.designation), SAMPLE);
++  assert.deepEqual(subset.metadata.subsetOf, SAMPLE);
++  assert.equal(sha256File(fixturePath), before, 'the cache is untouched by a subset run');
++});
++
++test('a subset run that names the cache as its output is refused', () => {
++  const bytes = fs.readFileSync(fixturePath);
++  try {
++    const result = runGenerator(['433'], fixturePath);
++    assert.notEqual(result.status, 0, 'the run must be refused');
++    assert.ok(fs.readFileSync(fixturePath).equals(bytes), 'the cache bytes are unchanged');
++  } finally {
++    if (!fs.readFileSync(fixturePath).equals(bytes)) {
++      fs.writeFileSync(fixturePath, bytes);
++    }
++  }
++});
++
++test('the generator writes the best window and the best supported window that a separate loop finds', async () => {
++  const subset = await subsetOutput();
++  const flags = new Set();
++  for (const row of subset.bodies) {
++    const expected = await recompute(row.designation, subset.metadata);
++    assertSameWindow(row, expected, row.designation);
++    flags.add(String(row.supportedMinC3AtGridEdge));
++    if (row.supportedMinC3 !== null) {
++      assert.ok(row.supportedMinC3 >= row.minC3, `${row.designation}: the supported best is not below the best overall`);
++    }
++  }
++  // The sample must show every case, or the comparison above proves less than it reads.
++  assert.deepEqual([...flags].sort(), ['false', 'null', 'true'], 'the sample has a window on the edge, one inside and a body with none');
++  for (const designation of ON_THE_EDGE) {
++    const row = subset.bodies.find((candidate) => candidate.designation === designation);
++    assert.equal(row.supportedMinC3AtGridEdge, true, `${designation}: its supported best is on the grid's edge`);
++  }
++  assert.equal(subset.bodies.find((row) => row.designation === '101955').supportedMinC3AtGridEdge, false);
++  const apophis = subset.bodies.find((row) => row.designation === '99942');
++  assert.notEqual(apophis.supportedMinC3Date, apophis.minC3Date, '99942: the supported best is another cell than the best overall');
++  assert.ok(apophis.supportedMinC3 > apophis.minC3);
++  const earlierOverall = subset.bodies.find((row) => row.designation === '52760');
++  assert.ok(earlierOverall.minC3Date < earlierOverall.supportedMinC3Date, '52760: the best overall departs before the supported best');
++  assert.notEqual(earlierOverall.minC3TofDays, earlierOverall.supportedMinC3TofDays, '52760: and has another time of flight');
++  const unpropagated = subset.bodies.find((row) => row.designation === '2015 D1');
++  assert.equal(unpropagated.minC3, null);
++  assert.equal(unpropagated.supportedMinC3, null);
++});
++
++test('on a grid cut to three time-of-flight rows, a supported best in the longest row is on the edge', async () => {
++  fs.mkdirSync(tempOutDir, { recursive: true });
++  const outPath = path.join(tempOutDir, 'three-rows.json');
++  fs.rmSync(outPath, { force: true });
++  const result = runGenerator(THREE_ROW_SAMPLE, outPath, ['--tof-rows', '3']);
++  assert.equal(result.status, 0, `the three-row run failed: ${(result.stderr || result.stdout || '').slice(0, 600)}`);
++  const { metadata, bodies } = JSON.parse(fs.readFileSync(outPath, 'utf8'));
++  assert.equal(metadata.subsetTofRows, 3, 'the artifact says its time-of-flight grid was cut');
++  assert.equal(metadata.tofMaxDays, metadata.tofMinDays + 2 * metadata.tofGridSpacingDays, 'three rows: the last one is two steps after the first');
++  const { dates } = statedGrid(metadata);
++  for (const row of bodies) {
++    assertSameWindow(row, await recompute(row.designation, metadata), `${row.designation} on three rows`);
++  }
++  const inLongestRow = bodies.find((row) => row.designation === '99942');
++  assert.equal(inLongestRow.supportedMinC3TofDays, metadata.tofMaxDays, '99942: the supported best is in the longest row kept');
++  assert.ok(inLongestRow.supportedMinC3Date !== dates[0] && inLongestRow.supportedMinC3Date !== dates[dates.length - 1], '99942: and in no edge column');
++  assert.equal(inLongestRow.supportedMinC3AtGridEdge, true, '99942: so the longest row alone puts it on the edge');
++  const inMiddleRow = bodies.find((row) => row.designation === '21088');
++  assert.equal(inMiddleRow.supportedMinC3TofDays, metadata.tofMinDays + metadata.tofGridSpacingDays, '21088: the supported best is in the middle row');
++  assert.ok(inMiddleRow.supportedMinC3Date !== dates[0] && inMiddleRow.supportedMinC3Date !== dates[dates.length - 1], '21088: and in no edge column');
++  assert.equal(inMiddleRow.supportedMinC3AtGridEdge, false, '21088: so it is not on the edge');
++});
++
++test('the row limit is refused outside a subset run and for a count that is not a whole number of at least one', () => {
++  const before = sha256File(fixturePath);
++  // A full run would take half an hour and write the cache: it must be refused at once. The time limit is a net.
++  const full = spawnSync(process.execPath, [generatorPath, '--tof-rows', '3'], { cwd: repoRoot, encoding: 'utf8', timeout: 20_000 });
++  assert.equal(full.status, 1, 'a full run with --tof-rows exits 1');
++  assert.match(full.stderr, /--tof-rows <n> is for subset runs only/);
++  fs.mkdirSync(tempOutDir, { recursive: true });
++  for (const count of ['0', '-1', '2.5', 'three', '']) {
++    const outPath = path.join(tempOutDir, 'refused-rows.json');
++    fs.rmSync(outPath, { force: true });
++    const result = runGenerator(['433'], outPath, ['--tof-rows', count]);
++    assert.equal(result.status, 1, `--tof-rows ${JSON.stringify(count)} exits 1`);
++    assert.match(result.stderr, /--tof-rows <n> is for subset runs only/, `--tof-rows ${JSON.stringify(count)}`);
++    assert.equal(fs.existsSync(outPath), false, `--tof-rows ${JSON.stringify(count)} writes nothing`);
++  }
++  assert.equal(sha256File(fixturePath), before, 'the cache is untouched');
++});
++
++test('the metadata states the grid that was sampled, the inputs that were read and where it was made', async () => {
++  const { metadata } = await subsetOutput();
++  assert.equal(
++    (metadata.tofMaxDays - metadata.tofMinDays) % metadata.tofGridSpacingDays,
++    0,
++    `tofMaxDays ${metadata.tofMaxDays} is not a time of flight the grid samples (${metadata.tofMinDays} + k x ${metadata.tofGridSpacingDays})`,
++  );
++  assert.equal(metadata.provenance.precomputeScriptSha256, sha256File(generatorPath));
++  assert.equal(metadata.provenance.tierArtifactSha256, sha256File(tierArtifactPath));
++  assert.equal(metadata.provenance.generator.host, os.hostname());
++  assert.equal(metadata.provenance.generator.node, process.version);
++  const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).stdout.trim();
++  assert.equal(metadata.provenance.solverCommit, head);
++});
++
++test('the committed cache holds every body to the supported-window rules', () => {
++  const cache = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
++  const { metadata, bodies } = cache;
++  assert.equal(metadata.subsetOf, undefined, 'the committed cache is a full run');
++  assert.equal(bodies.length, metadata.catalogSize);
++  assert.equal((metadata.tofMaxDays - metadata.tofMinDays) % metadata.tofGridSpacingDays, 0, 'tofMaxDays is a sampled time of flight');
++  assert.equal(metadata.provenance.tierArtifactSha256, sha256File(tierArtifactPath), 'tierArtifactSha256 matches the tier artifact bytes');
++  assert.equal(typeof metadata.provenance.generator.host, 'string');
++  assert.ok(metadata.provenance.generator.host.length > 0, 'the cache names the host that made it');
++  const { dates, tofs } = statedGrid(metadata);
++  const firstDate = dates[0];
++  const lastDate = dates[dates.length - 1];
++  let withSupported = 0;
++  let onEdge = 0;
++  for (const row of bodies) {
++    for (const key of ['supportedMinC3', 'supportedMinC3Date', 'supportedMinC3TofDays', 'supportedMinC3AtGridEdge']) {
++      assert.ok(Object.hasOwn(row, key), `${row.designation}: ${key} is present`);
++    }
++    const hasSupported = row.supportedMinC3 !== null;
++    assert.equal(row.supportedMinC3Date !== null, hasSupported, `${row.designation}: date and value go together`);
++    assert.equal(row.supportedMinC3TofDays !== null, hasSupported, `${row.designation}: time of flight and value go together`);
++    assert.equal(row.supportedMinC3AtGridEdge !== null, hasSupported, `${row.designation}: the edge flag is null exactly when there is no supported window`);
++    if (!hasSupported) {
++      continue;
++    }
++    withSupported += 1;
++    assert.notEqual(row.minC3, null, `${row.designation}: a supported window needs a solved grid`);
++    assert.ok(row.supportedMinC3 >= row.minC3, `${row.designation}: supported best ${row.supportedMinC3} below best overall ${row.minC3}`);
++    if (row.supportedMinC3Date === row.minC3Date && row.supportedMinC3TofDays === row.minC3TofDays) {
++      assert.equal(row.supportedMinC3, row.minC3, `${row.designation}: one cell, one value`);
++    }
++    const edge =
++      row.supportedMinC3Date === firstDate ||
++      row.supportedMinC3Date === lastDate ||
++      row.supportedMinC3TofDays === tofs[0] ||
++      row.supportedMinC3TofDays === tofs[tofs.length - 1];
++    assert.equal(row.supportedMinC3AtGridEdge, edge, `${row.designation}: the edge flag against the cell's own date and time of flight`);
++    onEdge += edge ? 1 : 0;
++  }
++  assert.ok(withSupported > 0 && withSupported < bodies.length, 'some bodies have a supported window and some have none');
++  assert.ok(onEdge > 0 && onEdge < withSupported, 'some supported windows are on the edge and some are not');
++});
++
++test('the committed cache rows of the sampled bodies are what the generator writes for them', async () => {
++  const subset = await subsetOutput();
++  const cache = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
++  for (const fresh of subset.bodies) {
++    const stored = cache.bodies.find((row) => row.designation === fresh.designation);
++    assert.ok(stored, `${fresh.designation} is in the cache`);
++    assert.equal(stored.status, fresh.status, `${fresh.designation}: status`);
++    assertSameWindow(stored, fresh, `${fresh.designation} in the cache`);
++  }
++  assert.equal(cache.metadata.tofMaxDays, subset.metadata.tofMaxDays, 'the cache states the generator\'s last sampled time of flight');
++});
+diff --git a/tools/build/precompute-lambert-screen.mjs b/tools/build/precompute-lambert-screen.mjs
+index c817ffa..de9624c 100644
+--- a/tools/build/precompute-lambert-screen.mjs
++++ b/tools/build/precompute-lambert-screen.mjs
+@@ -8,6 +8,9 @@
+  *   - status: low_departure_c3 / high_departure_c3 / lambert_unconvergeable / propagator_failed
+  *   - minC3: best departure C3 across the (departure x TOF) grid, full f64 precision
+  *   - isCoOrbital: INV-016 amendment flag
++ *   - supportedMinC3, supportedMinC3Date, supportedMinC3TofDays: the best cell that the orbitSupport part of
++ *     src/v2/porkchop/eligibility.ts passes (R-5); null when no cell passes
++ *   - supportedMinC3AtGridEdge: that cell is on the grid's edge (LOCK-10); null when there is none
+  *
+  * Provenance: cache metadata records SHA256 hashes of all input fixtures and this
+  * script itself, plus the git HEAD commit at generation time. Consumers can verify
+@@ -19,6 +22,11 @@
+  * Run:
+  *   node tools/build/precompute-lambert-screen.mjs
+  *
++ * Subset run, for tests (never writes the fixture):
++ *   node tools/build/precompute-lambert-screen.mjs --only <designation,designation> --out <file> [--tof-rows <n>]
++ *   --tof-rows keeps the first n rows of the time-of-flight grid (subset runs only), so that a test can put a
++ *   best window in the grid's longest row; metadata.tofMaxDays then states the last row kept.
++ *
+  * Expected runtime:
+  *   30-60 minutes single-threaded, based on OQ-2 measured solve rates.
+  */
+@@ -35,6 +43,35 @@ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = path.dirname(__filename);
+ const repoRoot = path.resolve(__dirname, '..', '..');
+ 
++// Subset mode, for tests: --only <designation,designation,...> --out <file>. It computes only the named bodies
++// with the same loop and writes <file>. It never writes the fixture, so it may run from a tree with changes.
++function argumentValue(name) {
++  const index = process.argv.indexOf(name);
++  return index === -1 ? null : (process.argv[index + 1] ?? '');
++}
++const onlyArgument = argumentValue('--only');
++const outArgument = argumentValue('--out');
++if ((onlyArgument === null) !== (outArgument === null) || onlyArgument === '' || outArgument === '') {
++  console.error('--only <designations> and --out <file> go together, each with a value');
++  process.exit(1);
++}
++const SUBSET_DESIGNATIONS = onlyArgument === null ? null : onlyArgument.split(',');
++const tofRowsArgument = argumentValue('--tof-rows');
++const SUBSET_TOF_ROWS = tofRowsArgument === null ? null : Number(tofRowsArgument);
++if (tofRowsArgument !== null && (SUBSET_DESIGNATIONS === null || !Number.isInteger(SUBSET_TOF_ROWS) || SUBSET_TOF_ROWS < 1)) {
++  console.error('--tof-rows <n> is for subset runs only and takes a whole number of rows, at least 1');
++  process.exit(1);
++}
++const FIXTURE_OUT_PATH = path.join(repoRoot, 'tests', 'fixtures', 'v2', 'lambert-screen-cache.json');
++const SUBSET_OUT_PATH = outArgument === null ? null : path.resolve(outArgument);
++if (
++  SUBSET_OUT_PATH !== null &&
++  (SUBSET_OUT_PATH === FIXTURE_OUT_PATH || SUBSET_OUT_PATH === path.join(repoRoot, 'docs', 'lambert-screen-cache.json'))
++) {
++  console.error('A subset run must not write the cache or its shipped copy');
++  process.exit(1);
++}
++
+ const gitStatusResult = spawnSync('git', ['status', '--porcelain'], {
+   cwd: repoRoot,
+   encoding: 'utf8',
+@@ -44,13 +81,18 @@ if (gitStatusResult.status !== 0) {
+   console.error(gitStatusResult.stderr || gitStatusResult.stdout);
+   process.exit(1);
+ }
+-if (gitStatusResult.stdout.trim() !== '') {
++const treeClean = gitStatusResult.stdout.trim() === '';
++if (!treeClean && SUBSET_DESIGNATIONS === null) {
+   console.error('Refusing to generate Lambert screen cache from a dirty tree:');
+   console.error(gitStatusResult.stdout);
+   process.exit(1);
+ }
+ 
+-const tempOutDir = path.join(repoRoot, '.tmp-tests', 'lambert-screen-precompute');
++const tempOutDir = path.join(
++  repoRoot,
++  '.tmp-tests',
++  SUBSET_DESIGNATIONS === null ? 'lambert-screen-precompute' : `lambert-screen-precompute-subset-${process.pid}`,
++);
+ fs.rmSync(tempOutDir, { recursive: true, force: true });
+ fs.mkdirSync(tempOutDir, { recursive: true });
+ 
+@@ -73,6 +115,10 @@ const tscResult = spawnSync(
+     path.join(repoRoot, 'src', 'v2', 'core', 'interpolators', 'hermite.ts'),
+     path.join(repoRoot, 'src', 'v2', 'boundary', 'slice9-nea-catalog.ts'),
+     path.join(repoRoot, 'src', 'v2', 'boundary', 'horizons.ts'),
++    // R-5: the support boundary and the eligibility check, compiled from the same sources the
++    // planner, Compare and the MCP use.
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'support-boundary.ts'),
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'eligibility.ts'),
+   ],
+   { cwd: repoRoot, encoding: 'utf8' },
+ );
+@@ -90,6 +136,8 @@ const { utcStringToTdbSeconds, TDB_MINUS_UTC_SECONDS } = await importJs('core/un
+ const { interpolateBodyStateSeries } = await importJs('core/interpolators/hermite.js');
+ const { ingestSlice9Fixture } = await importJs('boundary/slice9-nea-catalog.js');
+ const { ingestSlice2Fixture } = await importJs('boundary/horizons.js');
++const { supportBoundaryFor } = await importJs('porkchop/support-boundary.js');
++const { isFailing, orbitSupportPart } = await importJs('porkchop/eligibility.js');
+ 
+ const SECONDS_PER_DAY = 86_400;
+ const MU_SUN = 1.32712440018e11; // km^3/s^2
+@@ -149,6 +197,9 @@ for (let t = startTdb; t <= endTdb; t += DEPARTURE_GRID_SPACING_DAYS * SECONDS_P
+ const tofDaysList = [];
+ const tofSecondsList = [];
+ for (let d = TOF_MIN_DAYS; d <= TOF_MAX_DAYS; d += TOF_GRID_SPACING_DAYS) {
++  if (SUBSET_TOF_ROWS !== null && tofDaysList.length === SUBSET_TOF_ROWS) {
++    break;
++  }
+   tofDaysList.push(d);
+   tofSecondsList.push(d * SECONDS_PER_DAY);
+ }
+@@ -165,9 +216,12 @@ const HORIZONS_FIXTURE = path.join(
+   'horizons-inner-solar-system-2026-2040.json',
+ );
+ const NEA_FIXTURE = path.join(repoRoot, 'tests', 'fixtures', 'v2', 'nea-catalog-slice9.json');
++// R-5: the per-body tier artifact that carries each L1 body's support boundary.
++const TIER_ARTIFACT = path.join(repoRoot, 'tools', 'slice18-research', 'tier-sizing-per-body.json');
+ const SCRIPT_BYTES = fs.readFileSync(__filename);
+ const HORIZONS_BYTES = fs.readFileSync(HORIZONS_FIXTURE);
+ const NEA_BYTES = fs.readFileSync(NEA_FIXTURE);
++const TIER_BYTES = fs.readFileSync(TIER_ARTIFACT);
+ const gitHeadResult = spawnSync('git', ['rev-parse', 'HEAD'], {
+   cwd: repoRoot,
+   encoding: 'utf8',
+@@ -181,12 +235,24 @@ const solverCommit = gitHeadResult.stdout.trim();
+ const catalogFixtureSha256 = sha256Buffer(NEA_BYTES);
+ const horizonsFixtureSha256 = sha256Buffer(HORIZONS_BYTES);
+ const precomputeScriptSha256 = sha256Buffer(SCRIPT_BYTES);
++const tierArtifactSha256 = sha256Buffer(TIER_BYTES);
+ 
+ console.log('Precomputing Earth states at all departure dates...');
+ const horizonsRaw = JSON.parse(HORIZONS_BYTES.toString('utf8'));
+ const horizonsStates = ingestSlice2Fixture(horizonsRaw);
+ const earthSeries = horizonsStates.earth.map((sample) => sample.state);
+ const departureDateStrings = departureTdbs.map((t) => tdbToUtcDateString(t));
++// R-5: each departure as the cell tools build it from its date (UTC midnight, TT-TDB 69.184 s),
++// so a cell's arrival here is the arrival the eligibility check reads.
++const J2000_TDB_JULIAN_DATE = 2_451_545.0;
++const departureJdTdbs = departureDateStrings.map((date) => {
++  const utcSecondsSinceUnix = Date.parse(`${date}T00:00:00Z`) / 1000;
++  return J2000_TDB_JULIAN_DATE + (utcSecondsSinceUnix - UNIX_TO_J2000_SECONDS + TDB_MINUS_UTC_SECONDS) / SECONDS_PER_DAY;
++});
++const maxDepJdDiffDays = Math.max(
++  ...departureTdbs.map((t, i) => Math.abs(departureJdTdbs[i] - (J2000_TDB_JULIAN_DATE + t / SECONDS_PER_DAY))),
++);
++console.log(`  Departure JD (from date) vs grid TDB: max |diff| ${maxDepJdDiffDays} d`);
+ const earthStates = departureTdbs.map((t) => {
+   const earth = interpolateBodyStateSeries('earth', earthSeries, t);
+   return {
+@@ -199,9 +265,34 @@ console.log(`  Precomputed ${earthStates.length} Earth states`);
+ console.log('Loading catalog...');
+ const catalogRaw = JSON.parse(NEA_BYTES.toString('utf8'));
+ const canonicalCatalog = ingestSlice9Fixture(catalogRaw);
+-const bodies = Object.values(canonicalCatalog.asteroids);
++const catalogBodies = Object.values(canonicalCatalog.asteroids);
++const bodies =
++  SUBSET_DESIGNATIONS === null
++    ? catalogBodies
++    : SUBSET_DESIGNATIONS.map((designation) => {
++        const found = catalogBodies.find((candidate) => candidate.designation === designation);
++        if (found === undefined) {
++          console.error(`--only names a designation that is not in the catalog: ${designation}`);
++          process.exit(1);
++        }
++        return found;
++      });
+ console.log(`  Catalog size: ${bodies.length}`);
+ 
++// R-5: which cells of a body the eligibility check's orbitSupport part passes. For an L1 body
++// with a boundary the answer depends on the cell (arrival before the encounter); for every other
++// record it does not, so one call to orbitSupportPart decides it for all cells.
++const tierRecords = JSON.parse(TIER_BYTES.toString('utf8')).records;
++const PROBE_CELL = { status: 'ok', depJD: J2000_TDB_JULIAN_DATE, tofDays: 0 };
++function supportRuleFor(tier) {
++  const boundary = supportBoundaryFor(tier);
++  if (tier !== undefined && tier.tier === 'L1' && boundary !== undefined) {
++    return { kind: 'before', encounterJd: boundary.encounterJd };
++  }
++  return isFailing(orbitSupportPart(tier, PROBE_CELL)) ? { kind: 'none' } : { kind: 'all' };
++}
++const supportRuleCounts = { all: 0, before: 0, none: 0, noTierRecord: 0 };
++
+ const tempBodiesPath = path.join(tempOutDir, 'lambert-screen-bodies.json');
+ const bodyStream = fs.createWriteStream(tempBodiesPath, {
+   encoding: 'utf8',
+@@ -232,6 +323,17 @@ for (const body of bodies) {
+   let minC3 = Number.POSITIVE_INFINITY;
+   let minC3Date = null;
+   let minC3TofDays = null;
++  const tier = tierRecords[body.designation];
++  if (tier === undefined) {
++    supportRuleCounts.noTierRecord += 1;
++  }
++  const supportRule = supportRuleFor(tier);
++  supportRuleCounts[supportRule.kind] += 1;
++  let supportedMinC3 = Number.POSITIVE_INFINITY;
++  let supportedMinC3Date = null;
++  let supportedMinC3TofDays = null;
++  let supportedMinC3DepIdx = -1;
++  let supportedMinC3TofIdx = -1;
+   let propagatorFailed = false;
+   let lambertFailed = false;
+   let anyOk = false;
+@@ -239,6 +341,7 @@ for (const body of bodies) {
+   for (let depIdx = 0; depIdx < departureTdbs.length; depIdx += 1) {
+     const depTdb = departureTdbs[depIdx];
+     const earth = earthStates[depIdx];
++    const depJd = departureJdTdbs[depIdx];
+ 
+     for (let tofIdx = 0; tofIdx < tofSecondsList.length; tofIdx += 1) {
+       const tofSeconds = tofSecondsList[tofIdx];
+@@ -277,6 +380,18 @@ for (const body of bodies) {
+         minC3Date = departureDateStrings[depIdx];
+         minC3TofDays = tofDays;
+       }
++      // R-5: the same comparison over supported cells only. 'before' is isArrivalAfterEncounter
++      // negated: arrival (depJD + tofDays) strictly before the encounter.
++      const supported =
++        supportRule.kind === 'all' ||
++        (supportRule.kind === 'before' && depJd + tofDays < supportRule.encounterJd);
++      if (supported && c3 < supportedMinC3) {
++        supportedMinC3 = c3;
++        supportedMinC3Date = departureDateStrings[depIdx];
++        supportedMinC3TofDays = tofDays;
++        supportedMinC3DepIdx = depIdx;
++        supportedMinC3TofIdx = tofIdx;
++      }
+     }
+   }
+ 
+@@ -298,6 +413,19 @@ for (const body of bodies) {
+     minC3Date: anyOk ? minC3Date : null,
+     minC3TofDays: anyOk ? minC3TofDays : null,
+     isCoOrbital,
++    // R-5: the best window whose arrival the eligibility check supports; null when there is none.
++    supportedMinC3: supportedMinC3Date !== null ? supportedMinC3 : null,
++    supportedMinC3Date,
++    supportedMinC3TofDays,
++    // LOCK-10: the best supported cell sits on the grid's edge (first or last departure column, first or last
++    // time-of-flight row), so the true minimum may lie outside the grid; null when there is no supported cell.
++    supportedMinC3AtGridEdge:
++      supportedMinC3Date !== null
++        ? supportedMinC3DepIdx === 0 ||
++          supportedMinC3DepIdx === departureTdbs.length - 1 ||
++          supportedMinC3TofIdx === 0 ||
++          supportedMinC3TofIdx === tofSecondsList.length - 1
++        : null,
+   };
+ 
+   if (firstBodyWritten) {
+@@ -349,8 +477,9 @@ for (const [status, count] of Object.entries(byStatus)) {
+   console.log(`  ${status.padEnd(28)} ${count} (${((100 * count) / bodies.length).toFixed(2)}%)`);
+ }
+ console.log(`Co-orbital bodies tagged: ${coOrbitalCount}`);
++console.log(`Support rule per body: ${JSON.stringify(supportRuleCounts)}`);
+ 
+-if (coOrbitalCount !== 130) {
++if (SUBSET_DESIGNATIONS === null && coOrbitalCount !== 130) {
+   console.error(`Co-orbital count mismatch: expected 130 from OQ-7, received ${coOrbitalCount}`);
+   process.exit(1);
+ }
+@@ -358,14 +487,23 @@ if (coOrbitalCount !== 130) {
+ const cache = {
+   metadata: {
+     schemaVersion: 2,
++    ...(SUBSET_DESIGNATIONS === null ? {} : { subsetOf: SUBSET_DESIGNATIONS }),
++    ...(SUBSET_TOF_ROWS === null ? {} : { subsetTofRows: SUBSET_TOF_ROWS }),
+     generatedAt: new Date().toISOString(),
+     catalogSize: bodies.length,
+     screeningWindow: { startUtc: SCREENING_START_UTC, endUtc: SCREENING_END_UTC },
+     departureGridSpacingDays: DEPARTURE_GRID_SPACING_DAYS,
+     tofGridSpacingDays: TOF_GRID_SPACING_DAYS,
+     tofMinDays: TOF_MIN_DAYS,
+-    tofMaxDays: TOF_MAX_DAYS,
++    // B4-F14: the last TOF actually sampled (182 + 30k <= 1826 stops at 1802), not the loop bound.
++    tofMaxDays: tofDaysList[tofDaysList.length - 1],
+     feasibleC3MaxKm2S2: FEASIBLE_C3_MAX,
++    gridEdgeRule:
++      'supportedMinC3AtGridEdge is true when the best supported cell is in the first or last departure column or ' +
++      'the first or last time-of-flight row of this grid; null when no cell is supported',
++    supportedWindowRule:
++      'supportedMinC3* is the best cell that the orbitSupport part of src/v2/porkchop/eligibility.ts passes ' +
++      '(L1: arrival before the support boundary); null when no cell passes',
+     coorbitalCriteria: {
+       eMax: COORBITAL_E_MAX,
+       iMaxRad: COORBITAL_I_MAX_RAD,
+@@ -378,18 +516,20 @@ const cache = {
+       catalogFixtureSha256,
+       horizonsFixtureSha256,
+       precomputeScriptSha256,
++      tierArtifactSha256,
+       generator: {
+         node: process.version,
+         platform: process.platform,
+         arch: process.arch,
+         osRelease: os.release(),
+-        treeClean: true,
++        host: os.hostname(),
++        treeClean,
+       },
+     },
+   },
+ };
+ 
+-const outPath = path.join(repoRoot, 'tests', 'fixtures', 'v2', 'lambert-screen-cache.json');
++const outPath = SUBSET_OUT_PATH ?? FIXTURE_OUT_PATH;
+ const outStream = fs.createWriteStream(outPath, {
+   encoding: 'utf8',
+   highWaterMark: 1 << 20,
+@@ -408,3 +548,6 @@ await new Promise((resolve, reject) => {
+ });
+ const sizeKb = (fs.statSync(outPath).size / 1024).toFixed(0);
+ console.log(`\nCache written: ${path.relative(repoRoot, outPath)} (${sizeKb} KB)`);
++if (SUBSET_DESIGNATIONS !== null) {
++  fs.rmSync(tempOutDir, { recursive: true, force: true });
++}
