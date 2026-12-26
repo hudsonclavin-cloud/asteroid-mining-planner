@@ -155,7 +155,9 @@ export class AsteroidRenderer {
   readonly cellRenderer: AsteroidCellRenderer;
   readonly focusedGeometry: THREE.SphereGeometry;
   readonly focusedMaterial: THREE.MeshLambertMaterial;
-  readonly focusedMesh: THREE.Mesh<THREE.SphereGeometry, THREE.MeshLambertMaterial>;
+  /** Same colour, unlit: the floor mark is not to scale, so it is not shaded either and stays visible from the night side. */
+  readonly focusedFloorMaterial: THREE.MeshBasicMaterial;
+  readonly focusedMesh: THREE.Mesh<THREE.SphereGeometry, THREE.MeshLambertMaterial | THREE.MeshBasicMaterial>;
 
   private readonly asteroids: readonly AsteroidBody[];
   private readonly asteroidById = new Map<AsteroidBodyId, AsteroidBody>();
@@ -253,7 +255,11 @@ export class AsteroidRenderer {
     this.focusedMaterial = new THREE.MeshLambertMaterial({
       color: ASTEROID_CURATED_NEA_COLOR_HEX,
     });
-    this.focusedMesh = new THREE.Mesh(this.focusedGeometry, this.focusedMaterial);
+    this.focusedFloorMaterial = new THREE.MeshBasicMaterial({ color: ASTEROID_CURATED_NEA_COLOR_HEX });
+    this.focusedMesh = new THREE.Mesh<THREE.SphereGeometry, THREE.MeshLambertMaterial | THREE.MeshBasicMaterial>(
+      this.focusedGeometry,
+      this.focusedMaterial,
+    );
     this.focusedMesh.name = 'asteroid-focused-mesh';
     this.focusedMesh.visible = false;
     this.root.add(this.focusedMesh);
@@ -478,6 +484,7 @@ export class AsteroidRenderer {
           this.focusedMesh.scale.setScalar(
             minimumMarkRadiusM(distM, viewport.height, fovRad, SELECTED_ASTEROID_MIN_DIAMETER_PX),
           );
+          this.focusedMesh.material = this.focusedFloorMaterial;
           this.focusedMesh.visible = true;
           this.focusedMeshBodyId = asteroid.bodyId;
           hasFocusedMesh = true;
@@ -513,6 +520,7 @@ export class AsteroidRenderer {
 
       this.focusedMesh.position.copy(world);
       this.focusedMesh.scale.setScalar(asteroid.estimatedRadiusM);
+      this.focusedMesh.material = this.focusedMaterial;
       this.focusedMesh.visible = true;
       this.focusedMeshBodyId = asteroid.bodyId;
       hasFocusedMesh = true;
@@ -594,6 +602,7 @@ export class AsteroidRenderer {
     this.cellRenderer.dispose();
     this.focusedGeometry.dispose();
     this.focusedMaterial.dispose();
+    this.focusedFloorMaterial.dispose();
   }
 
   private disposeFocusedOrbitLine(): void {
