@@ -1,0 +1,49 @@
+# Full catalog pull: JPL positions for all 41,906 bodies
+
+Written by Nova, 2026-12-26, on Hudson's go (ruling 2 of 2026-12-24, given 2026-12-26). Slice 22 pre-research: evidence, not product. Nothing on the site changes.
+
+## Run it
+
+    node tools/slice22-research/full-pull-1226/run.mjs
+
+The same command starts it and resumes it. `--status` shows progress from a second window. `--verify` re-hashes every stored file. No `npm ci` is needed: plain Node, no packages.
+
+## What it does
+
+One JPL Horizons request per body: heliocentric ICRF state vectors, TDB, every 7 days from 2026-01-01 to 2060-12-27 (1,827 epochs). The request shape and the header checks are those of Night A (`../validation-1224/`), which measured 198 of 200 sampled bodies this way.
+
+| Choice | Why |
+|---|---|
+| To 2060, not 2046 | Slice 21 extends the planets to 2060. A pull that stopped at 2046 would have to be repeated. The first 1,044 epochs are exactly Night A's. |
+| Lowest cached C3 first | If the run stops early, the bodies people look at first are already done. |
+| 0.25 s between requests (Night A: 1.1 s) | JPL's API terms ask for one request at a time and give no spacing. Night A's requests took 3.5 s on average and did not depend on the size of the answer, so the pause was the only part we control. |
+| One request at a time | JPL's terms: "You agree to submit only one API request at a time (no simultaneous requests)." A second copy refuses to start. |
+
+## Where the data goes
+
+`aster-truth-full` in the home folder, outside the repository: about 5 GB in 41,906 files [estimate: 74 kB per body on Night A, scaled to 1,827 epochs].
+
+- `batches/001` to `batches/084`: 500 bodies each. `<body>.txt.gz` is JPL's answer as received; `journal.tsv` has one line per body (time, sha256 of the raw and gzipped file, sha256 of the data block alone, JPL's solution id and date, element epoch, target name, note).
+- `SEALED.json`: the checkpoint. Written when a batch is complete, its journal has been re-read from disk, and every file in it has been re-hashed.
+- `control.json`: 433 Eros against the committed truth (`tests/fixtures/v2/nea-drift-truth-2026-2046.json`), checked before the first body.
+- `run.log`, `sessions.jsonl` (each start: time, host, Node, commit), `order.json`, `COMPLETE.json` at the end.
+
+The journals and seals go into git when the run is done. The raw answers do not.
+
+## When something goes wrong
+
+| Event | What happens |
+|---|---|
+| Crash, reboot, closed window, dead battery | Run the command again. At most one body is asked for twice. |
+| No network, or a Wi-Fi sign-in page | It waits and tries again, up to 5 minutes apart, for as long as it takes. |
+| JPL busy (HTTP 429 or 5xx) | It waits 1 minute, doubling up to 30. |
+| HTTP 401 or 403, ten bad answers in a row, the control off, the disk nearly full | It stops and says why. |
+| JPL has no path for a body (for example one that hit the Earth) | Recorded as failed with JPL's own sentence; the run goes on. |
+
+Comets with several apparitions: Night A's rule first (the one record whose year is the catalog epoch's year), then the exact designation with the nearest year. The choice is in the journal note.
+
+## Tested, and not tested
+
+`selftest.mjs` runs everything against a fake JPL on this machine: 35 checks, all passing (Linux, Node v22.23.5). It includes the 198 real Night A answers, repeated hard kills, a torn journal line, a flipped bit, and a count of overlapping requests (never more than one). Four planted faults (no lock, torn lines kept, short answers accepted, a worker that outlives its parent) each fail it.
+
+Not tested here, because this was written where JPL is unreachable: a real request with the 2060 end date, and the Windows stay-awake call. The first shows in the first minute of the run (the control). For the second, set sleep to Never while plugged in.
