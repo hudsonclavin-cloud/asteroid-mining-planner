@@ -1,0 +1,524 @@
+{
+ "note": "WS5: s21-catalog-interim (d43c813) against 125cdc5; every changed source hunk.",
+ "build": "npm run typecheck:v2",
+ "mutants": [
+  {
+   "name": "B01-unreadable-date-not-refused",
+   "kind": "early return",
+   "rule": "an unreadable date is an error",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 19,
+   "find": "  if (!Number.isFinite(utcMillis)) {",
+   "replace": "  if (false) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B02-readable-date-refused",
+   "kind": "boolean condition",
+   "rule": "a readable date is accepted",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 19,
+   "find": "  if (!Number.isFinite(utcMillis)) {",
+   "replace": "  if (Number.isFinite(utcMillis)) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B03-tdb-offset-subtracted",
+   "kind": "boundary constant",
+   "rule": "TDB is 69.184 s ahead of UTC",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 22,
+   "find": "- UNIX_TO_J2000_SECONDS + TDB_MINUS_UTC_SECONDS;",
+   "replace": "- UNIX_TO_J2000_SECONDS - TDB_MINUS_UTC_SECONDS;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B04-tdb-offset-zero",
+   "kind": "boundary constant",
+   "rule": "TDB is 69.184 s ahead of UTC",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 14,
+   "find": "const TDB_MINUS_UTC_SECONDS = 69.184;",
+   "replace": "const TDB_MINUS_UTC_SECONDS = 0;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B05-j2000-at-midnight",
+   "kind": "boundary constant",
+   "rule": "J2000 is 2000-01-01 12:00, 946,728,000 s after the Unix epoch",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 13,
+   "find": "const UNIX_TO_J2000_SECONDS = 946_728_000;",
+   "replace": "const UNIX_TO_J2000_SECONDS = 946_684_800;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B06-departure-one-day-late",
+   "kind": "boundary constant",
+   "rule": "the departure is UTC midnight of the cached date",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 23,
+   "find": "  return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;",
+   "replace": "  return J2000_TDB_JULIAN_DATE + 1 + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B07-l0-body-judged",
+   "kind": "boolean condition",
+   "rule": "an L0 body has no window to judge",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 34,
+   "find": "  if (isNotAValidTarget(tier) || screen.minC3Date === null || screen.minC3TofDays === null) {",
+   "replace": "  if (screen.minC3Date === null || screen.minC3TofDays === null) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B08-missing-flight-time-only",
+   "kind": "comparison",
+   "rule": "a row without a departure date has no window to judge",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 34,
+   "find": "  if (isNotAValidTarget(tier) || screen.minC3Date === null || screen.minC3TofDays === null) {",
+   "replace": "  if (isNotAValidTarget(tier) || screen.minC3TofDays === null) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B09-missing-date-only",
+   "kind": "comparison",
+   "rule": "a row without a flight time has no window to judge",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 34,
+   "find": "  if (isNotAValidTarget(tier) || screen.minC3Date === null || screen.minC3TofDays === null) {",
+   "replace": "  if (isNotAValidTarget(tier) || screen.minC3Date === null) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B10-all-three-required",
+   "kind": "boolean condition",
+   "rule": "any one of the three gives null",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 34,
+   "find": "  if (isNotAValidTarget(tier) || screen.minC3Date === null || screen.minC3TofDays === null) {",
+   "replace": "  if (isNotAValidTarget(tier) && screen.minC3Date === null && screen.minC3TofDays === null) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B11-date-comparison-negated",
+   "kind": "comparison",
+   "rule": "a row WITH a departure date is judged",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 34,
+   "find": "  if (isNotAValidTarget(tier) || screen.minC3Date === null || screen.minC3TofDays === null) {",
+   "replace": "  if (isNotAValidTarget(tier) || screen.minC3Date !== null || screen.minC3TofDays === null) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B12-flight-time-comparison-negated",
+   "kind": "comparison",
+   "rule": "a row WITH a flight time is judged",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 34,
+   "find": "  if (isNotAValidTarget(tier) || screen.minC3Date === null || screen.minC3TofDays === null) {",
+   "replace": "  if (isNotAValidTarget(tier) || screen.minC3Date === null || screen.minC3TofDays !== null) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B13-no-window-reads-as-not-applicable",
+   "kind": "early return",
+   "rule": "no window to judge gives null, not a part",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 35,
+   "find": "    return null;\n  }\n  return orbitSupportPart(",
+   "replace": "    return 'n/a';\n  }\n  return orbitSupportPart(",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B14-judged-at-departure",
+   "kind": "boundary constant",
+   "rule": "the window is judged at its arrival",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 40,
+   "find": "    tofDays: screen.minC3TofDays,",
+   "replace": "    tofDays: 0,",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B15-verdict-always-false",
+   "kind": "boolean condition",
+   "rule": "the verdict (Nova's reference check)",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 50,
+   "find": "  return support !== null && isFailing(support);",
+   "replace": "  return false;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B16-verdict-always-true",
+   "kind": "boolean condition",
+   "rule": "the verdict",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 50,
+   "find": "  return support !== null && isFailing(support);",
+   "replace": "  return true;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B17-every-judged-window-refused",
+   "kind": "boolean condition",
+   "rule": "only a failing part is not certified",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 50,
+   "find": "  return support !== null && isFailing(support);",
+   "replace": "  return support !== null;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "B18-failing-negated",
+   "kind": "boolean condition",
+   "rule": "only a failing part is not certified",
+   "file": "src/v2/porkchop/best-window-support.ts",
+   "line": 50,
+   "find": "  return support !== null && isFailing(support);",
+   "replace": "  return support !== null && !isFailing(support);",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R01-high-badge-suppressed-too",
+   "kind": "boolean condition",
+   "rule": "only the LOW C3 badge of a refused window is suppressed",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if (notCertified) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R02-every-low-badge-suppressed",
+   "kind": "boolean condition",
+   "rule": "a certified window keeps its LOW C3 badge",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if (data.screen.status === 'low_departure_c3') {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R03-status-comparison-negated",
+   "kind": "comparison",
+   "rule": "only the LOW C3 badge of a refused window is suppressed",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if (notCertified && data.screen.status !== 'low_departure_c3') {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R04-or-instead-of-and",
+   "kind": "boolean condition",
+   "rule": "both conditions are needed",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if (notCertified || data.screen.status === 'low_departure_c3') {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R05-refused-window-keeps-the-badge",
+   "kind": "early return",
+   "rule": "a refused window loses the LOW C3 badge",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if (false && notCertified) {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R06-high-status-instead-of-low",
+   "kind": "boundary constant",
+   "rule": "the suppressed badge is the LOW one",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if (notCertified && data.screen.status === 'high_departure_c3') {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R07-row-never-flagged",
+   "kind": "boolean condition",
+   "rule": "the row asks the verdict",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 70,
+   "find": "  const notCertified = isBestWindowNotCertified(data.tier, data.screen);",
+   "replace": "  const notCertified = isBestWindowNotCertified(data.tier, data.screen) && false;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R08-row-always-flagged",
+   "kind": "boolean condition",
+   "rule": "the row asks the verdict",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 70,
+   "find": "  const notCertified = isBestWindowNotCertified(data.tier, data.screen);",
+   "replace": "  const notCertified = isBestWindowNotCertified(data.tier, data.screen) || true;",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R09-badge-rule-not-told",
+   "kind": "boolean condition",
+   "rule": "the badge rule receives the verdict",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 174,
+   "find": "          isSuppressedQualityBadge(data, notCertified)",
+   "replace": "          isSuppressedQualityBadge(data, false)",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R10-tight-lines-on-certified-rows",
+   "kind": "boolean condition",
+   "rule": "only a flagged row gets the tighter lines",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 251,
+   "find": "                ...(notCertified ? { lineHeight: 1.1, marginTop: '2px' } : {}),",
+   "replace": "                ...(!notCertified ? { lineHeight: 1.1, marginTop: '2px' } : {}),",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R11-flagged-row-not-tightened",
+   "kind": "boolean condition",
+   "rule": "a flagged row gets the tighter lines (the flag can take a third line in a fixed-height row)",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 251,
+   "find": "                ...(notCertified ? { lineHeight: 1.1, marginTop: '2px' } : {}),",
+   "replace": "                ...(notCertified && false ? { lineHeight: 1.1, marginTop: '2px' } : {}),",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R12-flag-on-certified-rows",
+   "kind": "boolean condition",
+   "rule": "the flag is shown for a refused window only",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 266,
+   "find": "              notCertified\n                ? h(",
+   "replace": "              !notCertified\n                ? h(",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R13-flag-never-shown",
+   "kind": "boolean condition",
+   "rule": "a refused window shows the flag",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 266,
+   "find": "              notCertified\n                ? h(",
+   "replace": "              notCertified && false\n                ? h(",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R14-flag-without-hover-reason",
+   "kind": "boundary constant",
+   "rule": "the flag's hover text is the tier sentence",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 270,
+   "find": "StatusBadge({ status: 'not_certified', label: EL6_NOT_CERTIFIED_CHIP, title: tierDisclosure, compact: true }),",
+   "replace": "StatusBadge({ status: 'not_certified', label: EL6_NOT_CERTIFIED_CHIP, compact: true }),",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R15-flag-not-compact",
+   "kind": "boundary constant",
+   "rule": "the flag is the compact badge",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 270,
+   "find": "StatusBadge({ status: 'not_certified', label: EL6_NOT_CERTIFIED_CHIP, title: tierDisclosure, compact: true }),",
+   "replace": "StatusBadge({ status: 'not_certified', label: EL6_NOT_CERTIFIED_CHIP, title: tierDisclosure, compact: false }),",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R16-flag-with-another-label",
+   "kind": "boundary constant",
+   "rule": "the flag's text is the existing EL-6 chip text",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 270,
+   "find": "StatusBadge({ status: 'not_certified', label: EL6_NOT_CERTIFIED_CHIP, title: tierDisclosure, compact: true }),",
+   "replace": "StatusBadge({ status: 'not_certified', label: EL6_NOT_CERTIFIED_CHIP + ' ', title: tierDisclosure, compact: true }),",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R17-flag-may-break-between-words",
+   "kind": "boundary constant",
+   "rule": "the flag never breaks between its two words",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 269,
+   "find": "{ style: { whiteSpace: 'nowrap', marginLeft: '6px' } },",
+   "replace": "{ style: { marginLeft: '6px' } },",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R18-legend-line-always",
+   "kind": "boolean condition",
+   "rule": "the hover text is the full tier sentence when the record has its values",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 71,
+   "find": "  const tierDisclosure = fullTierDisclosure(data.tier) ?? legendLineFor(data.tier.tier);",
+   "replace": "  const tierDisclosure = legendLineFor(data.tier.tier);",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  },
+  {
+   "name": "R19-no-legend-fallback",
+   "kind": "boolean condition",
+   "rule": "the hover text falls back to the legend line",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 71,
+   "find": "  const tierDisclosure = fullTierDisclosure(data.tier) ?? legendLineFor(data.tier.tier);",
+   "replace": "  const tierDisclosure = fullTierDisclosure(data.tier) ?? '';",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ]
+  }
+ ]
+}

@@ -161,3 +161,25 @@ Only `s21-catalog-interim` exists on the remote. `s21-ui-fixes`, `s21-mcp-021` a
 - Condition: the branch was absent at Phase 0. The MCP 0.3.0 patch is on `125cdc5`.
 - Consequence: the 0.2.1 changes are not under it; in particular the null-DLA fix (WS2-R13 of the 2026-12-19 run) is not in this patch, and the patch may not apply cleanly on top of 0.2.1 where both touch `mcp/src/tools/catalog-shared.ts` or `porkchop-scan.ts`.
 - Unpark: fetch the branch, `git apply --check WS4/patches/ws4-02-mcp-0.3.0-added-fields.patch` on its tip, then `node WS4/scripts/mcp-answers.mjs` on both and `diff-answers.mjs`.
+
+## WS5
+
+### P-WS5-1. Mutation survey of `s21-ui-fixes` (tripwire a: an input is absent)
+
+- What: WS5 asks for one table per fetched branch of `s21-ui-fixes`, `s21-catalog-interim` and `s21-mcp-021`.
+- Condition: `s21-ui-fixes` has no remote ref (Phase 0, the `git ls-remote` output at the top of this file) and no bundle is on this host. ABSENT.
+- Unpark: the branch pushed or handed over as a bundle; then `python3 WS5/scripts/make-mutants-catalog-interim.py` is the model for its mutant list (one mutant per comparison, boolean condition, boundary constant and early return in each changed source hunk against `125cdc5`), and `node WS5/scripts/mutants.mjs <clone> <spec>` runs it.
+
+### P-WS5-2. Mutation survey of `s21-mcp-021` (tripwire a: an input is absent)
+
+- What: the same, for the MCP 0.2.1 branch.
+- Condition: `s21-mcp-021` has no remote ref and no bundle is on this host. ABSENT. The branch `s21-catalog-interim` names it in its `STATUS.md` ("MCP 0.2.1, three of four parts done, not published"), so it exists somewhere this run cannot reach.
+- Unpark: as P-WS5-1. The MCP's tests are compiled, so its spec needs `build` and `testCwd` (see `WS4/scripts/mutants-mcp.json` for the form).
+
+### P-WS5-3. Whether a flagged catalog row fits its 76 px height at a 382 px window (tripwire f: two routes disagree)
+
+- What: the branch's own record says of its layout sweep "no flagged row overflows" at 382, 1024 and 1440 px. This run's browser, on the same build and the same rule (`row.scrollHeight <= row.clientHeight + 1`), finds 31 of 225 sampled flagged rows not fitting at 382 px, by up to 9 px, with the flag's lower edge up to 7.5 px below the row's lower edge. At 1150 px both agree: every row fits.
+- Both texts. Branch `STATUS.md` (host HUD, installed Chrome, 2026-12-24): "Every row measured in headless Chrome at 382, 1024 and 1440 px (`tools/slice21-research/night-1224/catalog/`): no flagged row overflows. G1 passed 45/45. Still there from `main`: at 382 px, 1,661 unflagged rows with long names overflow the fixed 76 px row height." This run (`WS5/layout/layout-summary.tsv`, host vm, Chromium 159, 2026-12-26): tip, 382 px, 225 flagged rows measured, 31 not fitting.
+- Condition: the page's font is `system-ui, -apple-system, sans-serif`, so each machine draws the rows with its own font. On this machine that is Inter (`fc-match system-ui`), which is wider than the Windows font of the branch's sweep: here the chips of the Apophis row take two lines where the branch's screenshot shows one. The two measurements are both right for their font. Neither is a phone: 382 px is a phone width, and a phone brings its own system font. CLOUD-RELATIVE.
+- What is not known: whether the rows fit on an iPhone or an Android phone. Nothing in this run or on the branch measures that.
+- Unpark: `node WS5/scripts/layout-flag-rows.mjs <built docs> tip --out <file> --widths 382` on the laptop and, better, the branch's own `sweep.mjs` in a browser set to a phone's font; or one look at the Apophis row on a real phone. Whether a wider font must fit is Hudson's ruling (item 2 of the WS5 report).

@@ -138,3 +138,18 @@ Known-bad builds used by WS3 (each is the prototype head with one or two mutants
 | `copy-scan.mjs` | `XMAS_PW_DIR=<playwright folder> node copy-scan.mjs <built clone> <out dir> --width 382` | 17 page states at 382 px; every text, title and aria-label matched against the four groups; matcher control in the same run; the light-time forms table. |
 | `copy-inventory.mjs` | `node copy-inventory.mjs <clone> <out dir>/copy-scan.json <out dir>` | Joins each string to its source line and to the tests that pin it; known-good and known-bad control. |
 | `proof-chain.sh` | `sh proof-chain.sh` (paths inside are this run's store) | The five full verify runs of section 6, one after another, with nothing else running. |
+
+## WS5 (`tools/slice21-research/xmas-1225/WS5/scripts/`)
+
+`<tw>` is a throwaway clone of the branch `s21-catalog-interim` at its tip `d43c813`, made with `git clone --no-hardlinks`, with `node_modules` in place. Nothing here writes into the run clone or the canonical tree. The browser scripts need `XMAS_PW_DIR` (the Playwright package folder, outside the repository) and import `../../WS1/scripts/lib-serve.mjs`.
+
+| Script | One command | What it does |
+|---|---|---|
+| `make-mutants-catalog-interim.py` | `python3 make-mutants-catalog-interim.py <tw> <spec.json>` | Writes the mutant list: one mutant per comparison, boolean condition, boundary constant and early return in the two source files the branch changes against `125cdc5` (39 entries: 37 plus two that restate a mutant the compiler refused). Each anchor must occur exactly once; the line number goes into the list. |
+| `mutants.mjs` | `node mutants.mjs <tw> <spec.json> --out <file.tsv>` | Applies each mutant, runs the project typecheck (a mutant the compiler refuses is not a kill), runs the three test files, names every failing test, restores the file. Control: the unmutated clone must pass first. A test run is stopped after 300 s. With `proposedTests` in the list it tells apart "killed by the branch's own tests" and "killed only by a proposed test". Exit 0 when no mutant survives every test. |
+| `apply-ws5-proposed-tests.py` | `python3 apply-ws5-proposed-tests.py <tw>` | Appends the four proposed tests to the branch's two test files (the same change as `patches/ws5-01-catalog-interim-proposed-tests.patch`). |
+| `layout-flag-rows.mjs` | `XMAS_PW_DIR=<playwright> node layout-flag-rows.mjs <built docs dir> <label> --out <file.json> [--widths 382,1150] [--steps 60]` | Opens the 3D page's catalog list from a built site and measures every row it renders while sweeping the list: the layout gate's fit rule, overflow in px, lines of the second line, the flag's box. Known-good and known-bad in the same run. Exit 2 when a control fails. |
+| `layout-all.sh` | `XMAS_PW_DIR=<playwright> sh layout-all.sh <store>` | The five builds as run: base (`tw/ws1-main/docs`), the tip, and the three layout mutants, each built with `npm run build` in `<store>/tw/ws5-layout` and undone afterwards. The paths are the store's. |
+| `layout-compare.mjs` | `node layout-compare.mjs <folder with layout-<label>.json> --out <folder>` | Writes `layout-summary.tsv` (one line per build and width) and `layout-transitions.tsv` (the same rows in two builds: base to tip, tip to each mutant). |
+| `layout-shot.mjs` | `XMAS_PW_DIR=<playwright> node layout-shot.mjs <built docs dir> <out.png> <search text> <width> --json <file>` | One screenshot of the catalog panel after a search, with the row's boxes and the declared font family. |
+| `proof-chain-ws5.sh` | `sh proof-chain-ws5.sh` (paths inside are this run's store) | The full verify on the unmutated branch tip, then `git apply --check`, the patch, and the full verify again, in one fresh clone, with nothing else running. |

@@ -1,0 +1,3 @@
+mutant	rule	file	tests	outcome	tests_passed	tests_failed	first_failing_test	seconds
+(none: unmutated clone)	known-good control		tests/v2-best-window-support.test.mjs src/v2/app/catalog-list/row.test.mjs tests/v2-a11y-floor.test.mjs	PASS (control ok)	22	0		7.8
+B18-failing-negated	only a failing part is not certified	src/v2/porkchop/best-window-support.ts	tests/v2-best-window-support.test.mjs src/v2/app/catalog-list/row.test.mjs tests/v2-a11y-floor.test.mjs	KILLED	11	11	not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3	13.5

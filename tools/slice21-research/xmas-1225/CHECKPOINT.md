@@ -46,16 +46,15 @@ Consequences of the three ABSENT branches (details in `PARKED.md`):
 
 ## State
 
-Updated 2026-12-26T07:42Z (clock read by the script that wrote this).
+Updated 2026-12-26T09:29Z (clock read by the script that wrote this).
 
-- **Stream:** WS4 (slice-end kit) finished; this checkpoint goes into its commit. WS1, WS2, WS3 committed (`89ee3c6`, `2205892`, `0e78c8c`).
-- **Done in WS4:** regeneration twice (rows identical), counts, size table, second route by four routes, 33 mutants; MCP 0.3.0 on main with four answer diffs, 24 mutants; refresh job drafted, run with JPL (22 requests) and replayed, 34 mutants, verify on the rolled tree (exit 1: 2 tests in one file); copy inventory (44 strings) with hand review and 8 tokens; four patches proved in fresh clones (verify 174/748 before; 175/756, 174/748, 177/773 after).
-- **Last command:** `sh $S/ws1work/scripts/runcommit.sh <message> tools/slice21-research/xmas-1225` (the WS4 commit).
-- **Next command:** WS5: `python3 $S/ws5work/scripts/make-mutants-catalog-interim.py $S/tw/ws5-catalog <spec>` then `node WS4/scripts/mutants.mjs $S/tw/ws5-catalog <spec> --out <tsv>`; then `npm run verify` once on the unmutated tip (`d43c813`), alone. `s21-ui-fixes` and `s21-mcp-021` are ABSENT and get a PARKED entry each.
-- **Files written since the last commit:** none after the WS4 commit.
+- **Stream:** WS5 (mutation survey) finished; this checkpoint goes into its commit. WS1 to WS4 committed (`89ee3c6`, `2205892`, `0e78c8c`, `148f9ef`).
+- **Done in WS5:** 39 mutants on `s21-catalog-interim` (`d43c813`): 33 killed by the branch's own tests, 4 survived (B04, R11, R15, R17), 2 refused by the compiler. One patch with four proposed tests on the branch tip, proved in a fresh clone (verify 175 files / 756 tests before, 175 / 760 after, 0 failed). Browser measurement of the flagged rows on five builds. `s21-ui-fixes` and `s21-mcp-021` parked as ABSENT; the 382 px font question parked (P-WS5-3).
+- **Last command:** `sh $S/ws1work/scripts/runcommit.sh <message> tools/slice21-research/xmas-1225` (the WS5 commit).
+- **Next command:** WS6 in `tools/slice22-research/xmas-1225/`: re-read the dispatch's WS6 section; read the truth fixture, the WS2 ten-body data and the repository's stored `gm_de440.tpc`; write the integrator and its controls; the Sun-only control against `NEA_DRIFT_MEASUREMENT.md` first.
+- **Files written since the last commit:** none after the WS5 commit.
 - **Background jobs:** none.
-- **JPL requests so far:** 260 of 1,000.
-- **Prepared ahead while WS4's verify chain held the machine (no measurement ran):** the WS5 mutant list (`$S/ws5work/`), and a reading of WS6's inputs.
+- **JPL requests so far:** 260 of 1,000 (WS5 sent none).
 
 ## JPL ledger
 

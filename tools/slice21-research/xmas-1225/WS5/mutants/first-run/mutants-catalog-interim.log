@@ -1,0 +1,39 @@
+control: unmutated d43c813 -> pass (22 passed, 0 failed)
+B01-unreadable-date-not-refused: KILLED (21 passed, 1 failed) not ok 22 - no window to judge gives null, and an unreadable date is an error, not a pass
+B02-readable-date-refused: KILLED (5 passed, 17 failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+B03-tdb-offset-subtracted: KILLED (19 passed, 3 failed) not ok 13 - S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge
+B04-tdb-offset-zero: SURVIVED (22 passed, 0 failed) 
+B05-j2000-at-midnight: KILLED (18 passed, 4 failed) not ok 13 - S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge
+B06-departure-one-day-late: KILLED (18 passed, 4 failed) not ok 13 - S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge
+B07-l0-body-judged: KILLED (19 passed, 3 failed) not ok 19 - parity: the site verdict equals the MCP bestWindowEligibility for all 41,906 bodies
+B08-missing-flight-time-only: KILLED (18 passed, 1 failed) not ok 3 - tests/v2-best-window-support.test.mjs
+B09-missing-date-only: KILLED (18 passed, 1 failed) not ok 3 - tests/v2-best-window-support.test.mjs
+B10-all-three-required: KILLED (17 passed, 2 failed) not ok 8 - the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge
+B11-date-comparison-negated: KILLED (13 passed, 6 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+B12-flight-time-comparison-negated: KILLED (13 passed, 6 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+B13-no-window-reads-as-not-applicable: KILLED (19 passed, 3 failed) not ok 19 - parity: the site verdict equals the MCP bestWindowEligibility for all 41,906 bodies
+B14-judged-at-departure: KILLED (18 passed, 4 failed) not ok 13 - S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge
+B15-verdict-always-false: KILLED (14 passed, 8 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+B16-verdict-always-true: KILLED (12 passed, 10 failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+B17-every-judged-window-refused: KILLED (13 passed, 9 failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+B18-failing-negated: KILLED (NaN passed, NaN failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+R01-high-badge-suppressed-too: KILLED (21 passed, 1 failed) not ok 13 - S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge
+R02-every-low-badge-suppressed: DOES NOT BUILD (not a test kill) (NaN passed, NaN failed) BUILD FAILED: src/v2/app/catalog-list/row.ts(37,6): error TS2367: This comparison appears to be unintentional because the types '"high_departure_c3" | "lambert_unconvergeable" | "propagator_failed"' a
+R03-status-comparison-negated: KILLED (19 passed, 3 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R04-or-instead-of-and: DOES NOT BUILD (not a test kill) (NaN passed, NaN failed) BUILD FAILED: src/v2/app/catalog-list/row.ts(37,6): error TS2367: This comparison appears to be unintentional because the types '"high_departure_c3" | "lambert_unconvergeable" | "propagator_failed"' a
+R05-refused-window-keeps-the-badge: KILLED (19 passed, 3 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R06-high-status-instead-of-low: KILLED (19 passed, 3 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R07-row-never-flagged: KILLED (17 passed, 5 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R08-row-always-flagged: KILLED (15 passed, 7 failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+R09-badge-rule-not-told: KILLED (19 passed, 3 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R10-tight-lines-on-certified-rows: KILLED (21 passed, 1 failed) not ok 16 - S21-R2: a certified row (2020 FK3) says exactly what it said before
+R11-flagged-row-not-tightened: SURVIVED (22 passed, 0 failed) 
+R12-flag-on-certified-rows: KILLED (16 passed, 6 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R13-flag-never-shown: KILLED (17 passed, 5 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R14-flag-without-hover-reason: KILLED (20 passed, 2 failed) not ok 14 - S21-R2: the flag sits in the C3 element, keeps the number, and its hover text is the tier sentence
+R15-flag-not-compact: SURVIVED (22 passed, 0 failed) 
+R16-flag-with-another-label: KILLED (17 passed, 5 failed) not ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+R17-flag-may-break-between-words: SURVIVED (22 passed, 0 failed) 
+R18-legend-line-always: KILLED (20 passed, 2 failed) not ok 7 - S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug
+R19-no-legend-fallback: KILLED (21 passed, 1 failed) not ok 15 - S21-R2: when the tier record lacks a value its sentence needs, the flag hovers the legend line
+clone clean after the run: true; mutants 37, survived 4, not applied 2

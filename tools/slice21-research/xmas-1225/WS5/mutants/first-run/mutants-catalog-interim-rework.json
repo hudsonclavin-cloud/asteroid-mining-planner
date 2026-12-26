@@ -1,0 +1,36 @@
+{
+ "note": "WS5: s21-catalog-interim (d43c813) against 125cdc5; every changed source hunk.",
+ "build": "npm run typecheck:v2",
+ "mutants": [
+  {
+   "name": "R02b-every-low-badge-suppressed",
+   "kind": "boolean condition",
+   "rule": "a certified window keeps its LOW C3 badge",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if ((data.screen.status as string) === 'low_departure_c3') {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ],
+   "note": "same change as the mutant without the b, written with a cast so that the compiler does not reject it for the comparison two lines below"
+  },
+  {
+   "name": "R04b-or-instead-of-and",
+   "kind": "boolean condition",
+   "rule": "both conditions are needed",
+   "file": "src/v2/app/catalog-list/row.ts",
+   "line": 32,
+   "find": "  if (notCertified && data.screen.status === 'low_departure_c3') {",
+   "replace": "  if (notCertified || (data.screen.status as string) === 'low_departure_c3') {",
+   "tests": [
+    "tests/v2-best-window-support.test.mjs",
+    "src/v2/app/catalog-list/row.test.mjs",
+    "tests/v2-a11y-floor.test.mjs"
+   ],
+   "note": "same change as the mutant without the b, written with a cast so that the compiler does not reject it for the comparison two lines below"
+  }
+ ]
+}
