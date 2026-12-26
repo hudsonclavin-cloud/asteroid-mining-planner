@@ -183,3 +183,23 @@ Only `s21-catalog-interim` exists on the remote. `s21-ui-fixes`, `s21-mcp-021` a
 - Condition: the page's font is `system-ui, -apple-system, sans-serif`, so each machine draws the rows with its own font. On this machine that is Inter (`fc-match system-ui`), which is wider than the Windows font of the branch's sweep: here the chips of the Apophis row take two lines where the branch's screenshot shows one. The two measurements are both right for their font. Neither is a phone: 382 px is a phone width, and a phone brings its own system font. CLOUD-RELATIVE.
 - What is not known: whether the rows fit on an iPhone or an Android phone. Nothing in this run or on the branch measures that.
 - Unpark: `node WS5/scripts/layout-flag-rows.mjs <built docs> tip --out <file> --widths 382` on the laptop and, better, the branch's own `sweep.mjs` in a browser set to a phone's font; or one look at the Apophis row on a real phone. Whether a wider font must fit is Hudson's ruling (item 2 of the WS5 report).
+
+## WS6
+
+### P-WS6-1. The 198-body truth set (tripwire a: an input is absent)
+
+- What: the ladder on the 198 sampled bodies of 2026-12-24. It is the one measurement that would settle the full-catalog question.
+- Condition: `research/s21-night-1224` is not on the remote and no bundle of it is on this host. ABSENT. The number quoted from it (195 of 198 within 100,000 km) was not checked here.
+- Unpark: fetch the branch, point `loadTruth` in `scripts/lib.mjs` at its truth file (same record form), run `scripts/ladder.mjs`. No new JPL request.
+
+### P-WS6-2. Non-gravitational terms for the comets and Apophis (tripwire a)
+
+- What: rung 5 for 12P, 3D, 323P, and the same term for Apophis.
+- Condition: neither the truth fixture nor `nea-catalog-slice9.json` stores A1, A2, A3 or the model. Getting them is one JPL request per body, which LOCK-14 rules out in this run.
+- Unpark: a ruling that allows four requests (one per body); the force term is already in `scripts/lib.mjs` (`nongrav`, inverse-square form only; comets need JPL's own distance law).
+
+### P-WS6-3. Three of JPL's 16 large asteroids have no stored state (tripwire a)
+
+- What: 65 Cybele, 87 Sylvia, 107 Camilla in rung 4.
+- Condition: their masses are in the stored kernel, their states are in no repository file. They are 3.7% of the 16 masses' sum.
+- Unpark: three states from JPL, if a ruling wants them. [Likely] no body here changes class because of them.

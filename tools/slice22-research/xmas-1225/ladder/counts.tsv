@@ -1,0 +1,33 @@
+rung	rung_name	band	bodies	measure	under_1e5_km	under_1e4_km	under_1e3_km	p50_km	p95_km	largest_km
+1	sun_only	nea	17	max over the window	0	0	0	9528143.0	287679285.4	325800622.4
+1	sun_only	nea	17	at 1 year	14	1	0	45281.9	169974.5	320434.2
+1	sun_only	nea	17	at 5 years	4	0	0	933909.1	78603262.7	314792885.4
+1	sun_only	nea	17	at the last sample (19.99 years)	0	0	0	9219944.1	192789259.6	307746129.0
+1	sun_only	comet	3	max over the window	0	0	0	21377855.9	370816620.6	409643150.0
+1	sun_only	comet	3	at 1 year	2	0	0	78681.4	2291139.6	2536968.3
+1	sun_only	comet	3	at 5 years	0	0	0	2339308.4	10521127.9	11430219.0
+1	sun_only	comet	3	at the last sample (19.99 years)	0	0	0	9244843.0	324095086.5	359078446.9
+2	plus_planets_and_moon	nea	17	max over the window	13	12	7	1642.6	9359580.3	35763225.7
+2	plus_planets_and_moon	nea	17	at 1 year	17	17	16	49.0	694.3	2918.7
+2	plus_planets_and_moon	nea	17	at 5 years	16	15	14	304.6	616421.5	3013768.5
+2	plus_planets_and_moon	nea	17	at the last sample (19.99 years)	13	13	8	1021.9	7947786.8	28704258.0
+2	plus_planets_and_moon	comet	3	max over the window	1	1	1	866150.6	5278573.3	5768842.5
+2	plus_planets_and_moon	comet	3	at 1 year	3	3	3	1.8	4.6	4.9
+2	plus_planets_and_moon	comet	3	at 5 years	3	2	2	106.4	16359.4	18165.3
+2	plus_planets_and_moon	comet	3	at the last sample (19.99 years)	1	1	1	300982.3	1220610.0	1322790.9
+3	plus_solar_relativity	nea	17	max over the window	16	15	14	13.3	38021.6	145446.3
+3	plus_solar_relativity	nea	17	at 1 year	17	17	17	0.3	1.9	3.0
+3	plus_solar_relativity	nea	17	at 5 years	17	16	16	2.4	2811.0	13977.1
+3	plus_solar_relativity	nea	17	at the last sample (19.99 years)	16	15	14	11.0	32053.4	115605.3
+3	plus_solar_relativity	comet	3	max over the window	1	1	1	866874.9	5281887.1	5772444.0
+3	plus_solar_relativity	comet	3	at 1 year	3	3	3	0.2	2.0	2.2
+3	plus_solar_relativity	comet	3	at 5 years	3	2	2	29.3	15953.1	17722.4
+3	plus_solar_relativity	comet	3	at the last sample (19.99 years)	1	1	1	301167.7	1220890.1	1323081.5
+4	plus_13_large_asteroids	nea	17	max over the window	16	15	14	7.6	37286.7	129649.4
+4	plus_13_large_asteroids	nea	17	at 1 year	17	17	17	0.3	1.9	3.0
+4	plus_13_large_asteroids	nea	17	at 5 years	17	16	16	1.6	2502.2	12474.3
+4	plus_13_large_asteroids	nea	17	at the last sample (19.99 years)	16	15	14	5.0	31970.6	103069.3
+4	plus_13_large_asteroids	comet	3	max over the window	1	1	1	866701.5	5282054.3	5772649.1
+4	plus_13_large_asteroids	comet	3	at 1 year	3	3	3	0.1	1.9	2.1
+4	plus_13_large_asteroids	comet	3	at 5 years	3	2	2	28.7	15954.1	17723.6
+4	plus_13_large_asteroids	comet	3	at the last sample (19.99 years)	1	1	1	301106.4	1220921.8	1323123.5

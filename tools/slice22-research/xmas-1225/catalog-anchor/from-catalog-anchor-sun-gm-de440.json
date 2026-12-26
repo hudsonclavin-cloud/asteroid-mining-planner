@@ -1,0 +1,217 @@
+{
+ "sunGm": "DE440 kernel (sensitivity)",
+ "host": {
+  "host": "vm",
+  "node": "v22.24.0",
+  "platform": "linux x64"
+ },
+ "compiledFrom": {
+  "clone": "/root/aster-xmas-1225-A/tw/ws3-mcp",
+  "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+  "srcDirty": false,
+  "entries": [
+   "core/propagators/keplerian.ts",
+   "core/constants/physical.ts",
+   "core/constants/bodies.ts",
+   "core/units.ts"
+  ],
+  "node": "v22.24.0"
+ },
+ "route": "GBS extrapolation, tolerance 1e-14 (primary)",
+ "catalogFile": "tests/fixtures/v2/nea-catalog-slice9.json",
+ "catalogBodies": 41906,
+ "catalogAnchorSources": {
+  "horizons-reanchor": 41539,
+  "stale-unanchored": 58,
+  "sbdb": 309
+ },
+ "bodies": [
+  {
+   "body": "433",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 2.8371577103198864e-7,
+   "storedMinusTruthMmS": 0.000006491699912608356,
+   "maxKmFromCatalogState": 0.8037674472216492,
+   "maxKmKnownGood": 0.7983807403133149,
+   "maxKmKnownBad": 2673044.3442890598
+  },
+  {
+   "body": "99942",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 0.00003356909255583553,
+   "storedMinusTruthMmS": 0.0007806582773348946,
+   "maxKmFromCatalogState": 158231.21220578405,
+   "maxKmKnownGood": 156348.75453547298,
+   "maxKmKnownBad": 324364694.91115004
+  },
+  {
+   "body": "105140",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 3.562867544946822,
+   "storedMinusTruthMmS": 0.7035374461749186,
+   "maxKmFromCatalogState": 27.805304205518414,
+   "maxKmKnownGood": 0.9583811407387052,
+   "maxKmKnownBad": 8414737.693425383
+  },
+  {
+   "body": "163693",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 7.440235734611577e-7,
+   "storedMinusTruthMmS": 0.000015927066340891038,
+   "maxKmFromCatalogState": 0.5343992625292229,
+   "maxKmKnownGood": 0.5186259817624416,
+   "maxKmKnownBad": 4179334.0533488765
+  },
+  {
+   "body": "1979 XB",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 1.3698992139247726e-7,
+   "storedMinusTruthMmS": 0.000003392044928305011,
+   "maxKmFromCatalogState": 3.0057351403486616,
+   "maxKmKnownGood": 2.9897919273001126,
+   "maxKmKnownBad": 4504683.6030686265
+  },
+  {
+   "body": "2017 UR52",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 9.610960183499514e-7,
+   "storedMinusTruthMmS": 0.00000510429894087095,
+   "maxKmFromCatalogState": 4.711395132690577,
+   "maxKmKnownGood": 4.714561276721178,
+   "maxKmKnownBad": 770843.3414952967
+  },
+  {
+   "body": "2025 VP",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 1.8966081829902314e-7,
+   "storedMinusTruthMmS": 0.000002801123942654978,
+   "maxKmFromCatalogState": 1.6120029705781955,
+   "maxKmKnownGood": 1.6127281949468537,
+   "maxKmKnownBad": 3481201.0529814633
+  },
+  {
+   "body": "2022 BG4",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 7.644745909202492e-7,
+   "storedMinusTruthMmS": 0.0000055320886533252685,
+   "maxKmFromCatalogState": 2.264919243502513,
+   "maxKmKnownGood": 2.26671778988031,
+   "maxKmKnownBad": 734524.7419199026
+  },
+  {
+   "body": "2014 PP69",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 0.0000010460572704544214,
+   "storedMinusTruthMmS": 0.000004950953392442344,
+   "maxKmFromCatalogState": 3.9107949400282487,
+   "maxKmKnownGood": 3.9129281610995528,
+   "maxKmKnownBad": 509388.95843007637
+  },
+  {
+   "body": "2021 CG6",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 0.0000017342416710797688,
+   "storedMinusTruthMmS": 0.00003899358587479524,
+   "maxKmFromCatalogState": 2.1854126882910547,
+   "maxKmKnownGood": 2.212814921047868,
+   "maxKmKnownBad": 4342152.902934339
+  },
+  {
+   "body": "2010 KD",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 9.996002811937585e-8,
+   "storedMinusTruthMmS": 0.0000020074412080244437,
+   "maxKmFromCatalogState": 0.7880986875928443,
+   "maxKmKnownGood": 0.7909082031571557,
+   "maxKmKnownBad": 2758665.063615041
+  },
+  {
+   "body": "2019 SE9",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 2.4586915969848633e-7,
+   "storedMinusTruthMmS": 0.000005280750672288116,
+   "maxKmFromCatalogState": 0.6764199912666435,
+   "maxKmKnownGood": 0.6672363228679641,
+   "maxKmKnownBad": 3645070.216233348
+  },
+  {
+   "body": "2024 BB8",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 6.143906154658885e-8,
+   "storedMinusTruthMmS": 0.0000018839887409273788,
+   "maxKmFromCatalogState": 0.7964696906651437,
+   "maxKmKnownGood": 0.7930753730907785,
+   "maxKmKnownBad": 2703238.1147416537
+  },
+  {
+   "body": "2025 KP4",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 8.429369702178807e-8,
+   "storedMinusTruthMmS": 0.000001209964714651862,
+   "maxKmFromCatalogState": 2.727618973377369,
+   "maxKmKnownGood": 2.3406920894957546,
+   "maxKmKnownBad": 9931573.25905307
+  },
+  {
+   "body": "2012 UE34",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 3.0737736864860243e-7,
+   "storedMinusTruthMmS": 0.000006200841128848183,
+   "maxKmFromCatalogState": 2361.5517828657366,
+   "maxKmKnownGood": 2360.1754855757245,
+   "maxKmKnownBad": 308485515.63782233
+  },
+  {
+   "body": "2025 HH",
+   "band": "nea",
+   "anchorSource": "horizons-reanchor",
+   "anchorEpoch": 2461161.5,
+   "storedMinusTruthKm": 1.341104507446289e-7,
+   "storedMinusTruthMmS": 0.000004062475360930386,
+   "maxKmFromCatalogState": 282.0362955286497,
+   "maxKmKnownGood": 281.4195063911446,
+   "maxKmKnownBad": 14863608.522816427
+  },
+  {
+   "body": "2026 BX8",
+   "band": "nea",
+   "anchorSource": "sbdb",
+   "anchorEpoch": 2461072.5,
+   "storedMinusTruthKm": 0.0016785299804985606,
+   "storedMinusTruthMmS": 0.0027346906330689056,
+   "maxKmFromCatalogState": 14.270029992672747,
+   "maxKmKnownGood": 14.97478024324192,
+   "maxKmKnownBad": 5460625.523679873
+  }
+ ]
+}

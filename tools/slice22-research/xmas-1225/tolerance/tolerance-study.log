@@ -1,0 +1,9 @@
+gbs tol 1e-11 k 7      worst against Kepler 2.77e+2 km (2025 KP4); worst energy drift 4.5e-9; worst closure 7.7e+2 km; force calls per body 23846; 3.7 ms per body
+gbs tol 1e-12 k 7      worst against Kepler 6.10e+1 km (323P); worst energy drift 1.2e-9; worst closure 6.1e+1 km; force calls per body 26866; 2.1 ms per body
+gbs tol 1e-13 k 7      worst against Kepler 3.56e+0 km (323P); worst energy drift 5.5e-11; worst closure 1.9e+0 km; force calls per body 29723; 2.0 ms per body
+gbs tol 1e-14 k 7      worst against Kepler 7.29e-1 km (323P); worst energy drift 1.9e-11; worst closure 1.3e-1 km; force calls per body 32451; 2.1 ms per body
+gbs tol 1e-15 k 7      worst against Kepler 2.65e-1 km (2025 KP4); worst energy drift 5.3e-12; worst closure 5.2e-1 km; force calls per body 36378; 2.7 ms per body
+dopri5 tol 1e-12       worst against Kepler 2.38e+1 km (323P); worst energy drift 3.0e-10; worst closure 1.9e+1 km; force calls per body 40365; 4.6 ms per body
+dopri5 tol 1e-13       worst against Kepler 2.41e+0 km (323P); worst energy drift 3.0e-11; worst closure 2.0e+0 km; force calls per body 60906; 4.2 ms per body
+dopri5 tol 1e-14       worst against Kepler 2.39e-1 km (323P); worst energy drift 3.0e-12; worst closure 2.0e-1 km; force calls per body 93466; 6.3 ms per body
+dopri5 tol 1e-15       worst against Kepler 2.34e-2 km (323P); worst energy drift 3.0e-13; worst closure 2.0e-2 km; force calls per body 145107; 8.4 ms per body

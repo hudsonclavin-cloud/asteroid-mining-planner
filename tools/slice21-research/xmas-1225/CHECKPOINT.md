@@ -46,15 +46,15 @@ Consequences of the three ABSENT branches (details in `PARKED.md`):
 
 ## State
 
-Updated 2026-12-26T09:29Z (clock read by the script that wrote this).
+Updated 2026-12-26T16:55Z (clock read by the script that wrote this).
 
-- **Stream:** WS5 (mutation survey) finished; this checkpoint goes into its commit. WS1 to WS4 committed (`89ee3c6`, `2205892`, `0e78c8c`, `148f9ef`).
-- **Done in WS5:** 39 mutants on `s21-catalog-interim` (`d43c813`): 33 killed by the branch's own tests, 4 survived (B04, R11, R15, R17), 2 refused by the compiler. One patch with four proposed tests on the branch tip, proved in a fresh clone (verify 175 files / 756 tests before, 175 / 760 after, 0 failed). Browser measurement of the flagged rows on five builds. `s21-ui-fixes` and `s21-mcp-021` parked as ABSENT; the 382 px font question parked (P-WS5-3).
-- **Last command:** `sh $S/ws1work/scripts/runcommit.sh <message> tools/slice21-research/xmas-1225` (the WS5 commit).
-- **Next command:** WS6 in `tools/slice22-research/xmas-1225/`: re-read the dispatch's WS6 section; read the truth fixture, the WS2 ten-body data and the repository's stored `gm_de440.tpc`; write the integrator and its controls; the Sun-only control against `NEA_DRIFT_MEASUREMENT.md` first.
-- **Files written since the last commit:** none after the WS5 commit.
-- **Background jobs:** none.
-- **JPL requests so far:** 260 of 1,000 (WS5 sent none).
+- Stream: all six streams finished. WS6 is in the commit that holds this file.
+- Step: delivery (dispatch section 9): final `REPORT.md`, commit, bundle, bundle check, scope proofs.
+- Last command: `sh tools/slice22-research/xmas-1225/scripts/run-all.sh` in a copy (12 tables byte-identical).
+- Next command: write `tools/slice21-research/xmas-1225/REPORT.md`; `git bundle create <store>/s21-xmas-1225.bundle origin/main..research/s21-xmas-1225`.
+- Files written since the last commit: none after this commit.
+- Background jobs: none. The session was idle from 2026-12-26 10:09Z to 16:51Z.
+- JPL requests in the whole run: 260 (WS6 sent none).
 
 ## JPL ledger
 

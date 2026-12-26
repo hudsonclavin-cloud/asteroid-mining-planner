@@ -1,0 +1,235 @@
+{
+ "host": {
+  "host": "vm",
+  "node": "v22.24.0",
+  "platform": "linux x64"
+ },
+ "compiledFrom": {
+  "clone": "/root/aster-xmas-1225-A/tw/ws3-mcp",
+  "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+  "srcDirty": false,
+  "entries": [
+   "core/propagators/keplerian.ts",
+   "core/constants/physical.ts",
+   "core/constants/bodies.ts",
+   "core/units.ts"
+  ],
+  "node": "v22.24.0"
+ },
+ "gmSunKm3S2": 132712440018,
+ "anchor": {
+  "index": 17,
+  "jd": 2461160.5
+ },
+ "sampleIndex": {
+  "bwd_to_2026-01-01": {
+   "index": 0,
+   "date": "2026-01-01"
+  },
+  "plus_1y": {
+   "index": 69,
+   "date": "2027-04-29"
+  },
+  "plus_5y": {
+   "index": 278,
+   "date": "2031-05-01"
+  },
+  "plus_10y": {
+   "index": 539,
+   "date": "2036-05-01"
+  },
+  "at_2040-12-27": {
+   "index": 782,
+   "date": "2040-12-27"
+  },
+  "at_last_sample": {
+   "index": 1043,
+   "date": "2045-12-28"
+  }
+ },
+ "bodies": {
+  "433": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.000040636635920182244,
+   "maxKeplerAgainstDopri5Km": 0.0002752364514756223,
+   "knownBadGmTimes1p000001Km": 47284.606598180384
+  },
+  "99942": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.0009038905913599832,
+   "maxKeplerAgainstDopri5Km": 0.0008543421975228544,
+   "knownBadGmTimes1p000001Km": 37190.42030685095
+  },
+  "105140": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.06383480317774798,
+   "maxKeplerAgainstDopri5Km": 0.005174644010012765,
+   "knownBadGmTimes1p000001Km": 94569.48039019688
+  },
+  "163693": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.0036412167327441645,
+   "maxKeplerAgainstDopri5Km": 0.0037473792178885504,
+   "knownBadGmTimes1p000001Km": 56477.65911732089
+  },
+  "1979 XB": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.0005156616079431752,
+   "maxKeplerAgainstDopri5Km": 0.00037959608217893694,
+   "knownBadGmTimes1p000001Km": 72688.75955024529
+  },
+  "2017 UR52": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.00024231738879185998,
+   "maxKeplerAgainstDopri5Km": 0.00024231738879185998,
+   "knownBadGmTimes1p000001Km": 1300.3837908586563
+  },
+  "12P": {
+   "band": "comet",
+   "maxKeplerAgainstGbsKm": 0.0000032186508178710938,
+   "maxKeplerAgainstDopri5Km": 0.0000027392209274950164,
+   "knownBadGmTimes1p000001Km": 6835.044508048777
+  },
+  "2025 VP": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.000003642137661158114,
+   "maxKeplerAgainstDopri5Km": 0.000006828309770402759,
+   "knownBadGmTimes1p000001Km": 57498.00222436261
+  },
+  "2022 BG4": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.0000038577894765137484,
+   "maxKeplerAgainstDopri5Km": 0.0000038577894765137484,
+   "knownBadGmTimes1p000001Km": 7087.1640797852115
+  },
+  "2014 PP69": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.00001577531260459258,
+   "maxKeplerAgainstDopri5Km": 0.00001577531260459258,
+   "knownBadGmTimes1p000001Km": 1472.0270821553197
+  },
+  "2021 CG6": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.0024313019078004367,
+   "maxKeplerAgainstDopri5Km": 0.00038006081667344625,
+   "knownBadGmTimes1p000001Km": 20386.27175122312
+  },
+  "2010 KD": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.00003669653155500814,
+   "maxKeplerAgainstDopri5Km": 0.0005023236421263939,
+   "knownBadGmTimes1p000001Km": 35533.45477722899
+  },
+  "2019 SE9": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.0000417554596916608,
+   "maxKeplerAgainstDopri5Km": 0.0006662092802899307,
+   "knownBadGmTimes1p000001Km": 33011.387911028694
+  },
+  "2024 BB8": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.000016766408877215727,
+   "maxKeplerAgainstDopri5Km": 0.00027137324097793557,
+   "knownBadGmTimes1p000001Km": 27874.13462272496
+  },
+  "2025 KP4": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.774895851803761,
+   "maxKeplerAgainstDopri5Km": 0.01101218862122859,
+   "knownBadGmTimes1p000001Km": 45387.26784006031
+  },
+  "3D": {
+   "band": "comet",
+   "maxKeplerAgainstGbsKm": 0.0006352944760740894,
+   "maxKeplerAgainstDopri5Km": 0.00009568182856574879,
+   "knownBadGmTimes1p000001Km": 43406.409655364034
+  },
+  "323P": {
+   "band": "comet",
+   "maxKeplerAgainstGbsKm": 10.469514521391167,
+   "maxKeplerAgainstDopri5Km": 0.013577142057532373,
+   "knownBadGmTimes1p000001Km": 61153.41726670059
+  },
+  "2012 UE34": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.000013288109972425482,
+   "maxKeplerAgainstDopri5Km": 0.0002973204111554595,
+   "knownBadGmTimes1p000001Km": 43324.939385605714
+  },
+  "2025 HH": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.0005461451637237732,
+   "maxKeplerAgainstDopri5Km": 0.001418376214006015,
+   "knownBadGmTimes1p000001Km": 35072.82264558927
+  },
+  "2026 BX8": {
+   "band": "nea",
+   "maxKeplerAgainstGbsKm": 0.029016950083220604,
+   "maxKeplerAgainstDopri5Km": 0.0005920832458366417,
+   "knownBadGmTimes1p000001Km": 95400.17619207689
+  }
+ },
+ "result": {
+  "sanityAtFirstRecordWorstKm": 0.00008939854264305048,
+  "documentCellsNea": 119,
+  "matchAsPrinted": 117,
+  "withinOneUnit": 2,
+  "differ": 0,
+  "maxMonthCells": 17,
+  "maxMonthMatches": 17,
+  "notExact": [
+   {
+    "body": "433",
+    "column": "at_2040-12-27",
+    "document": "263k",
+    "here": 262463.8262098253
+   },
+   {
+    "body": "2025 KP4",
+    "column": "max",
+    "document": "10.6M (2045-03)",
+    "here": 10548864.43163341
+   }
+  ],
+  "routeNAgainstTheDocument": {
+   "gbs": {
+    "unlikeK": 0,
+    "matches as printed": 117,
+    "within one unit of the last printed digit": 2
+   },
+   "dopri5": {
+    "unlikeK": 0,
+    "matches as printed": 117,
+    "within one unit of the last printed digit": 2
+   },
+   "bad": {
+    "DIFFERS": 67,
+    "matches as printed": 39,
+    "within one unit of the last printed digit": 13
+   }
+  },
+  "routeNAgainstRouteK": {
+   "what": "largest distance between the numerical Sun-only integration and the repository's analytic Kepler propagation, all 20 bodies, every truth epoch (a value, not a bar)",
+   "gbsTol": 1e-13,
+   "dopri5Tol": 1e-15,
+   "worstGbsKm": 10.469514521391167,
+   "worstGbsBody": "323P",
+   "worstDopri5Km": 0.013577142057532373,
+   "bodiesOverOneMetreGbs": [
+    "105140 0.0638 km",
+    "163693 0.00364 km",
+    "2021 CG6 0.00243 km",
+    "2025 KP4 0.775 km",
+    "323P 10.5 km",
+    "2026 BX8 0.0290 km"
+   ]
+  },
+  "knownBad": {
+   "what": "route N with the Sun's GM raised by one part in a million, graded against the same document cells",
+   "cellsThatDiffer": 67,
+   "smallestOfTheBodiesMaximaAgainstKeplerKm": 1300.3837908586563,
+   "caught": true
+  },
+  "controlPasses": true
+ }
+}

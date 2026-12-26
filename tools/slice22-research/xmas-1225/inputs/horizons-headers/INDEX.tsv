@@ -1,0 +1,11 @@
+body	ws2_pull_id	fetched_utc	sha256_of_the_whole_stored_response	header_file	header_bytes
+sun	full_sun_2026-2060_1d	2026-12-25T23:46:43.991Z	1caa1efdde240871dd95beeb2601986fab66dc4e818547a10a48ed02d05a8fae	inputs/horizons-headers/sun.txt	2764
+mercury	full_mercury_2026_6h	2026-12-25T23:46:45.978Z	899e2071084165c9baad96dc47a2e6c35c59bc1d2ce71e402cbf5fb58e69282a	inputs/horizons-headers/mercury.txt	2799
+venus	full_venus_2026-2060_1d	2026-12-25T23:47:41.973Z	22e0827cb9a9da5e959a2a38376466db47001c71877ed97d59b04b366341b710	inputs/horizons-headers/venus.txt	2789
+earth	full_earth_2026-2060_1d	2026-12-25T23:47:44.055Z	2440e6baba33ae5960988bf97a97538b86e177c6106ffb06ccd6e90c35f89ee8	inputs/horizons-headers/earth.txt	3355
+moon	full_moon_2026_12h	2026-12-25T23:47:46.056Z	fd2671d466840df5c36187be2a86dc153be557f0f8ba28d33f61ad09e666dde6	inputs/horizons-headers/moon.txt	3039
+mars	full_mars_2026-2060_1d	2026-12-25T23:48:40.150Z	414fd49a73b0c5cecfb1cf83c4ee6473dcbf1fec860f14139ba89c2d4a41d958	inputs/horizons-headers/mars.txt	2897
+jupiter	full_jupiter_2026_6h	2026-12-25T23:48:42.152Z	8f9ecf375fc55bf79275911d4ee75e007879894370b0ad3132d4b41e72f41783	inputs/horizons-headers/jupiter.txt	2861
+saturn	full_saturn_2026-2060_1d	2026-12-25T23:49:38.565Z	3867b7cf64983f5cdac5484e5747cc21d9d7a414372e24a3e615a5a0e76d90cc	inputs/horizons-headers/saturn.txt	2826
+uranus	full_uranus_2026-2060_1d	2026-12-25T23:49:40.554Z	f512a01f7aa2ca17da151395630977cd3b0ebe0ab2de998ba5f357b4f1f82d27	inputs/horizons-headers/uranus.txt	2826
+neptune	full_neptune_2026-2060_1d	2026-12-25T23:49:42.554Z	0583caac8752d0a893067b669958cbbe412f2fae8a8b804a966751e8db0c91fb	inputs/horizons-headers/neptune.txt	2824

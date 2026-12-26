@@ -1,0 +1,14 @@
+body	model	fitted_on	a1_radial_km_s2	a2_along_track_km_s2	a1_au_d2	a2_au_d2	max_km_through_2029-04-12	km_at_2029-04-19	km_at_2030-04-18	max_km_whole_window	km_at_last_sample
+99942	repository Sun GM, no extra term	nothing	0.0000e+0	0.0000e+0	0.0000e+0	0.0000e+0	4.7899	37.566	8685.165	129649.442	103069.293
+99942	repository Sun GM, two fitted numbers	samples before the encounter	9.0993e-15	-5.8155e-16	4.5405e-13	-2.9019e-14	0.0171	30.208	2678.652	40358.140	31869.438
+99942	DE440 Sun GM, no extra term	nothing	0.0000e+0	0.0000e+0	0.0000e+0	0.0000e+0	5.7691	71.578	16874.467	252135.796	200204.991
+99942	DE440 Sun GM, two fitted numbers	samples before the encounter	1.0139e-14	-5.8155e-16	5.0596e-13	-2.9019e-14	0.0171	30.208	2678.649	40358.096	31869.404
+99942	DE440 Sun GM and Earth J2, no extra term	nothing	0.0000e+0	0.0000e+0	0.0000e+0	0.0000e+0	5.7691	88.937	19530.493	292320.404	231876.782
+99942	DE440 Sun GM and Earth J2, two fitted numbers	samples before the encounter	1.0139e-14	-5.8155e-16	5.0596e-13	-2.9019e-14	0.0171	0.057	12.451	186.652	148.147
+99942	repository Sun GM and Earth J2, no extra term	nothing	0.0000e+0	0.0000e+0	0.0000e+0	0.0000e+0	4.7899	52.146	11339.902	169826.543	134760.795
+99942	repository Sun GM and Earth J2, two fitted numbers	samples before the encounter	9.0993e-15	-5.8155e-16	4.5405e-13	-2.9019e-14	0.0171	0.057	12.505	187.455	148.785
+433	DE440 Sun GM, no extra term (control body)	nothing	0.0000e+0	0.0000e+0	0.0000e+0	0.0000e+0	0.0178	0.011	0.019	0.381	0.252
+433	DE440 Sun GM, two fitted numbers (control body)	samples before 2029-04-12	-3.6269e-18	1.5385e-18	-1.8098e-16	7.6769e-17	0.0160	0.015	0.010	0.145	0.144
+2010 KD	DE440 Sun GM, no extra term (control body)	nothing	0.0000e+0	0.0000e+0	0.0000e+0	0.0000e+0	0.0872	0.082	0.114	0.789	0.649
+2010 KD	DE440 Sun GM, two fitted numbers (control body)	samples before 2029-04-12	7.0032e-17	-1.2859e-18	3.4946e-15	-6.4168e-17	0.0074	0.005	0.019	0.657	0.567
+99942	DE440 Sun GM and Earth J2, fitted a2 with its sign flipped (known-bad)	samples before the encounter, then a2 negated	1.0139e-14	5.8155e-16	5.0596e-13	2.9019e-14	20.8951	539.774	120534.787	1800452.800	1437004.133

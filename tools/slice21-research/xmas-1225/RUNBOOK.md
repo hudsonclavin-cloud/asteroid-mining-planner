@@ -153,3 +153,24 @@ Known-bad builds used by WS3 (each is the prototype head with one or two mutants
 | `layout-compare.mjs` | `node layout-compare.mjs <folder with layout-<label>.json> --out <folder>` | Writes `layout-summary.tsv` (one line per build and width) and `layout-transitions.tsv` (the same rows in two builds: base to tip, tip to each mutant). |
 | `layout-shot.mjs` | `XMAS_PW_DIR=<playwright> node layout-shot.mjs <built docs dir> <out.png> <search text> <width> --json <file>` | One screenshot of the catalog panel after a search, with the row's boxes and the declared font family. |
 | `proof-chain-ws5.sh` | `sh proof-chain-ws5.sh` (paths inside are this run's store) | The full verify on the unmutated branch tip, then `git apply --check`, the patch, and the full verify again, in one fresh clone, with nothing else running. |
+
+## WS6 (`tools/slice22-research/xmas-1225/scripts/`)
+
+`<repo>` is a clean clone at `125cdc5` with `node_modules`, `<run>` is this branch's clone (for WS2's ten-body data), `<build>` is a folder outside both for the compiled product modules. No script here sends a network request. Every script below takes `--repo <repo> --product <build> --run <run> --out <folder>` unless its line says otherwise.
+
+| Script | One command | What it does |
+|---|---|---|
+| `run-all.sh` | `sh run-all.sh <repo> <run> <build>` | The whole stream in order, 71 s here. Stops if the control does not pass. |
+| `constants.mjs` | `node constants.mjs --repo <repo> --product <build> --ws6 <WS6 folder> > constants.tsv` | Every constant used, with the file it was read from. |
+| `control-two-body.mjs` | `node control-two-body.mjs --repo <repo> --product <build> --out <folder>` | Step 1: the document's 119 cells by the repository's code and by both integrators; known-bad. Exit 1 if it fails. |
+| `tolerance-study.mjs` | `node tolerance-study.mjs --repo <repo> --product <build> --out <folder>` | Both integrators at several tolerances against exact two-body: error, energy drift, closure, force calls. |
+| `ladder.mjs` | `node ladder.mjs ...` | Steps 2 to 5: rungs 1 to 4, second routes, closure, known-good, known-bad, counts, cost. |
+| `tables.mjs` | `node tables.mjs --repo <repo> --out <ladder folder>` | Apophis, close approaches, years within each distance, from the ladder's per-epoch table. |
+| `nearest-planet.mjs` | `node nearest-planet.mjs ...` | Smallest distance of each body to the Sun and each perturber at the weekly samples. |
+| `sensitivity.mjs` | `node sensitivity.mjs ... --earth-j2 0.00108262545` | One change at a time to rung 4 (or 3): Sun GM, planet GM, interpolation, Moon, oblateness, asteroids, Mercury. |
+| `residual-rtn.mjs` | `node residual-rtn.mjs ... --bodies "99942,323P" [--gm-sun de440]` | The distance from JPL split into radial, along-track and normal parts. |
+| `nongrav-fit.mjs` | `node nongrav-fit.mjs ... --earth-j2 0.00108262545` | The Apophis diagnostic: two numbers fitted before the 2029 pass, tested after it. |
+| `from-catalog-anchor.mjs` | `node from-catalog-anchor.mjs ... [--gm-sun de440]` | The same comparison started from the catalog's stored states. |
+| `anchored-two-body.mjs` | `node anchored-two-body.mjs --repo <repo> --product <build> --out <folder>` | The 91-day anchored two-body method on the same 20 bodies. |
+| `catalog-run.mjs` | `node catalog-run.mjs ... --shard 0 --of 4` (one process per shard) | NOT run on the catalog, only on 17 bodies with `--designations`. Integrates every stored body and lists its closest passes. About 0.6 h of one core [Likely]. |
+| `lib.mjs`, `lib-ladder.mjs` | (imported) | Loaders, interpolation, force model, both integrators; model builder. |

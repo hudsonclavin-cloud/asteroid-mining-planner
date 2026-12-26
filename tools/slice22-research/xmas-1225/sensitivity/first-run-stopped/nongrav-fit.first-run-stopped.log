@@ -1,0 +1,12 @@
+99942     repository Sun GM, no extra term               a1 0.00e+0 a2 0.00e+0 au/d^2 | to 2029-04-12 4.79 km | week after 37.6 | 2030-04 8690 | max 130000 | end 103000
+99942     repository Sun GM, two fitted numbers          a1 4.54e-13 a2 -2.90e-14 au/d^2 | to 2029-04-12 0.0171 km | week after 30.2 | 2030-04 2680 | max 40400 | end 31900
+99942     DE440 Sun GM, no extra term                    a1 0.00e+0 a2 0.00e+0 au/d^2 | to 2029-04-12 5.77 km | week after 71.6 | 2030-04 16900 | max 252000 | end 200000
+99942     DE440 Sun GM, two fitted numbers               a1 5.06e-13 a2 -2.90e-14 au/d^2 | to 2029-04-12 0.0171 km | week after 30.2 | 2030-04 2680 | max 40400 | end 31900
+99942     DE440 Sun GM and Earth J2, no extra term       a1 0.00e+0 a2 0.00e+0 au/d^2 | to 2029-04-12 5.77 km | week after 88.9 | 2030-04 19500 | max 292000 | end 232000
+99942     DE440 Sun GM and Earth J2, two fitted numbers  a1 5.06e-13 a2 -2.90e-14 au/d^2 | to 2029-04-12 0.0171 km | week after 0.0572 | 2030-04 12.5 | max 187 | end 148
+99942     repository Sun GM and Earth J2, no extra term  a1 0.00e+0 a2 0.00e+0 au/d^2 | to 2029-04-12 4.79 km | week after 52.1 | 2030-04 11300 | max 170000 | end 135000
+99942     repository Sun GM and Earth J2, two fitted numbers a1 4.54e-13 a2 -2.90e-14 au/d^2 | to 2029-04-12 0.0171 km | week after 0.0574 | 2030-04 12.5 | max 187 | end 149
+433       DE440 Sun GM, no extra term (control body)     a1 0.00e+0 a2 0.00e+0 au/d^2 | to 2029-04-12 0.0178 km | week after 0.0107 | 2030-04 0.0187 | max 0.381 | end 0.252
+433       DE440 Sun GM, two fitted numbers (control body) a1 -1.81e-16 a2 7.68e-17 au/d^2 | to 2029-04-12 0.016 km | week after 0.0147 | 2030-04 0.00986 | max 0.145 | end 0.144
+2010 KD   DE440 Sun GM, no extra term (control body)     a1 0.00e+0 a2 0.00e+0 au/d^2 | to 2029-04-12 0.0872 km | week after 0.082 | 2030-04 0.114 | max 0.789 | end 0.649
+2010 KD   DE440 Sun GM, two fitted numbers (control body) a1 3.49e-15 a2 -6.42e-17 au/d^2 | to 2029-04-12 0.0074 km | week after 0.00474 | 2030-04 0.0186 | max 0.657 | end 0.567

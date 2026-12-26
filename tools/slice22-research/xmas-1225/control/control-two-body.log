@@ -1,0 +1,9 @@
+sanity at the first record, worst: 8.94e-5 km (the document says 8.9e-5 km)
+route K (repository Kepler), document cells for the 17 NEAs: 119; match as printed 117; within one unit of the last digit 2; differ 0; month of the maximum 17 of 17
+  not exact: 433 at_2040-12-27: document 263k, here 262464 km
+  not exact: 2025 KP4 max: document 10.6M (2045-03), here 10548900 km
+route N (gbs): match as printed 117; within one unit 2; differ 0; cells graded unlike route K 0
+route N (dopri5): match as printed 117; within one unit 2; differ 0; cells graded unlike route K 0
+route N against route K, largest distance: GBS 1.05e+1 km (323P), DOPRI5 1.36e-2 km; over one metre with GBS: 105140 0.0638 km, 163693 0.00364 km, 2021 CG6 0.00243 km, 2025 KP4 0.775 km, 323P 10.5 km, 2026 BX8 0.0290 km
+known-bad (GM x 1.000001): 67 of 119 cells differ from the document -> caught
+CONTROL PASSES

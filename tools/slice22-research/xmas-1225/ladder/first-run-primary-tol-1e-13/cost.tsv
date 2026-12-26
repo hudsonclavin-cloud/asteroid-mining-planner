@@ -1,0 +1,5 @@
+rung	rung_name	bodies	ms_per_body_year_p50	ms_per_body_year_p95	ms_per_body_year_max	ms_per_body_year_mean	force_calls_per_body_mean	projected_hours_41906_bodies_20_years_one_core_from_the_mean	projected_hours_from_the_slowest_body
+1	sun_only	20	0.0714	0.1495	0.1537	0.0718	29723	0.017	0.036
+2	plus_planets_and_moon	20	0.6238	1.2495	1.3922	0.7005	34674	0.163	0.324
+3	plus_solar_relativity	20	0.6002	1.2601	1.4033	0.6959	34679	0.162	0.327
+4	plus_13_large_asteroids	20	1.3632	2.8370	3.1356	1.5731	34679	0.366	0.730
