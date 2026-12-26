@@ -47,3 +47,31 @@ Comets with several apparitions: Night A's rule first (the one record whose year
 `selftest.mjs` runs everything against a fake JPL on this machine: 35 checks, all passing (Linux, Node v22.23.5). It includes the 198 real Night A answers, repeated hard kills, a torn journal line, a flipped bit, and a count of overlapping requests (never more than one). Four planted faults (no lock, torn lines kept, short answers accepted, a worker that outlives its parent) each fail it.
 
 Not tested here, because this was written where JPL is unreachable: a real request with the 2060 end date, and the Windows stay-awake call. The first shows in the first minute of the run (the control). For the second, set sleep to Never while plugged in.
+
+## Measuring the finished pull (added 2026-12-26)
+
+    node tools/slice22-research/full-pull-1226/measure.mjs
+
+Offline: it sends no request, and it only reads the store. It re-hashes and reads every answer, then measures how far each method ends up from JPL. Results go to `Downloads\s22-measure`: one small file per checkpoint, plus copies of the journals. The same command goes on where it stopped. Half the processor's threads by default (`--workers N`).
+
+| Column | Meaning |
+|---|---|
+| `int20_km`, `int35_km` | Largest distance from JPL to 2045-12-28 and to 2060-12-27, integrating from JPL's first state (2026-01-01) with the planets, the Moon, 13 large asteroids, relativity and JPL's own push terms |
+| `nopush20_km`, `nopush35_km` | The same without the push terms, for bodies that have them |
+| `snap20_km` | Today's site: two-body motion from the catalog's stored state, to 2045 |
+| `anchor91_20_km`, `anchor91_35_km` | Two-body motion restarted from JPL every 91 days |
+| `stale_km` | Distance between the catalog's stored state and JPL's current orbit at the stored state's own date |
+| `earth_km` and the others | Closest pass to each planet found while integrating |
+
+`measure-lib.mjs` is a JavaScript port of `../integrator-198-1226/independent.c` with the large asteroids added. `rk853.json` holds the Dormand-Prince coefficients as SciPy prints them. Solar radiation pressure (`AMRAT`) uses 1361 W/m2 and full absorption; JPL's exact convention was not checked, so treat bodies with a nonzero `AMRAT` as unproven.
+
+**Checked before use, on Night A's 198 bodies** (Linux, Node v22.23.5):
+
+- Integrator: 197 of 198 under 1,000 km. Against the burn's integrator on the same bodies the largest distances differ by 0.17 km at the median. 67P, a comet: 0.9 km.
+- Stale orbits: 2010 XB73 1.782e8 km, 2008 JW2 7.12e6 km, 2021 N1 1.81e6 km. Night A reported 1.79e8, 7.1e6 and 1.8e6 by its own route, one day away from the stored date.
+- Restart every 91 days: 195 of 198 under 100,000 km, as Night A.
+- One altered character in an answer: `hash_ok` false. A missing file and a torn file: reported as errors, exit code 1. Stopping and starting again: only the missing checkpoint runs.
+- Planted physics faults, bodies under 1,000 km (197 when right): push sign flipped 193, planets' pull on the Sun with the wrong sign 0, Moon misplaced 0, comet delay ignored 196.
+- 2046 to 2060: a made-up 1,827-week answer with a 5 km error in its last week gives `int35_km` 5.000 on that date.
+
+Not tested: Windows.
