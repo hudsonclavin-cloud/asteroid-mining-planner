@@ -173,9 +173,11 @@ test('2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context i
   assert.ok(!texts.some((text) => text.includes(CONTEXT)));
 });
 
-test('non-L0 rows are untouched: 433 (L2) and 99942 (L1) keep their badge and plain C3', async () => {
+// S21-R2 (2026-12-16) took the LOW C3 badge off rows whose window the eligibility check refuses, 433 and
+// 99942 among them; the rows here are certified ones.
+test('certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3', async () => {
   const modules = await loadModules();
-  for (const [designation, orbitClass] of [['433', 'AMO'], ['99942', 'ATE']]) {
+  for (const [designation, orbitClass] of [['2020 FK3', 'APO'], ['1862', 'APO']]) {
     const data = committedRow(modules, designation, orbitClass);
     assert.notEqual(data.tier.tier, 'L0');
     const texts = collectTexts(modules.renderRow(data, 0));
@@ -193,7 +195,11 @@ test('near-zero C3 is a separate geometry flag and coexists with the screening s
   assert.equal(apophis.screen.minC3, 0.00020641346871491306);
   assert.ok(apophisTexts.includes('near-zero C3'));
   assert.ok(apophisTexts.includes('close approach — see caveat'));
-  assert.ok(apophisTexts.includes('low C3'));
+  assert.ok(!apophisTexts.includes('low C3'), 'S21-R2: a refused window wears no LOW C3 badge');
+  assert.ok(apophisTexts.includes('not certified'));
+  // A certified near-zero row still carries both badges.
+  const dk36Texts = collectTexts(modules.renderRow(committedRow(modules, '1998 DK36', 'IEO'), 0));
+  assert.ok(dk36Texts.includes('near-zero C3') && dk36Texts.includes('low C3'));
   assert.ok(apophisTexts.some((text) => text.includes(`C3 ${modules.formatC3(apophis.screen.minC3)} km`)));
   const nearZeroTitle = apophisTitles.find((title) => title.includes('This flag is triggered because this value is below'));
   assert.ok(nearZeroTitle);
@@ -226,7 +232,7 @@ test('near-zero catalog disclosure remains byte-identical to the approved wordin
   );
 });
 
-test('near-zero hide state replaces only the rendered value and badge, preserving the low-C3 badge and source value', async () => {
+test('near-zero hide state replaces only the rendered value and badge, preserving the screening verdict and source value', async () => {
   const modules = await loadModules();
   const data = committedRow(modules, '99942', 'ATE');
   const hiddenTexts = collectTexts(
@@ -234,7 +240,11 @@ test('near-zero hide state replaces only the rendered value and badge, preservin
   );
   assert.ok(hiddenTexts.includes('near-zero-C3 window hidden (7)'));
   assert.ok(!hiddenTexts.includes('near-zero C3'));
-  assert.ok(hiddenTexts.includes('low C3'));
+  assert.ok(hiddenTexts.includes('not certified') && !hiddenTexts.includes('low C3'));
+  const certifiedHidden = collectTexts(
+    modules.renderRow(committedRow(modules, '1998 DK36', 'IEO'), 0, { hideNearZeroC3: true, nearZeroC3HiddenCount: 7 }),
+  );
+  assert.ok(certifiedHidden.includes('low C3') && !certifiedHidden.includes('not certified'));
   assert.ok(!hiddenTexts.some((text) => text.includes(`C3 ${modules.formatC3(data.screen.minC3)}`)));
   assert.equal(data.screen.minC3, 0.00020641346871491306);
 });
@@ -381,4 +391,71 @@ test('N2: the name element is never squeezed by its chips: a non-zero floor, no 
   for (const chip of ['low C3', 'near-zero C3', 'close approach \u2014 see caveat']) {
     assert.ok(dk36.includes(chip), `1998 DK36 carries the ${chip} chip, so the case is the squeezed one`);
   }
+});
+
+// S21-R2 (a): a cached best window the eligibility check refuses is flagged beside its C3 and loses the
+// LOW C3 badge; the HIGH badge stays. tests/v2-best-window-support.test.mjs holds the verdict itself
+// equal to the MCP's. These tests say what the row shows for it.
+test('S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge', async () => {
+  const modules = await loadModules();
+  let flagged = 0;
+  let lostLow = 0;
+  let keptHigh = 0;
+  let unflaggedWrong = 0;
+  for (const screen of modules.screens.values()) {
+    const tier = modules.tiers[screen.designation];
+    const texts = collectTexts(modules.renderRow(committedRow(modules, screen.designation, 'APO'), 0));
+    const low = texts.includes('low C3');
+    const high = texts.includes('high C3');
+    if (texts.includes('not certified')) {
+      flagged += 1;
+      if (screen.status === 'low_departure_c3' && !low) lostLow += 1;
+      if (screen.status === 'high_departure_c3' && high) keptHigh += 1;
+    } else if (tier.tier !== 'L0' && (low !== (screen.status === 'low_departure_c3') || high !== (screen.status === 'high_departure_c3'))) {
+      unflaggedWrong += 1;
+    }
+  }
+  assert.deepEqual({ flagged, lostLow, keptHigh, unflaggedWrong }, { flagged: 8_095, lostLow: 7_987, keptHigh: 108, unflaggedWrong: 0 });
+});
+
+test('S21-R2: the flag sits in the C3 element, keeps the number, and its hover text is the tier sentence', async () => {
+  const modules = await loadModules();
+  for (const [designation, orbitClass, reason] of [
+    ['99942', 'ATE', /^Screening for this object is supported through 2028-09-12\. A close approach to Earth/],
+    ['2000 SG344', 'ATE', /^Screening for this object is supported through /],
+    ['3552', 'AMO', /^Aster cannot bound the screening error for this object\. Its orbit reaches /],
+    ['433', 'AMO', /^Aster measured the screening error for this object, but it exceeds/],
+  ]) {
+    const data = committedRow(modules, designation, orbitClass);
+    const tree = modules.renderRow(data, 0);
+    const c3 = findNode(tree, (node) => node.type === 'span' && /^C3 /.test(textOfNode(node)));
+    assert.ok(c3, `${designation}: the C3 element`);
+    assert.equal(
+      textOfNode(c3),
+      `C3 ${modules.formatC3(data.screen.minC3)} km\u00B2/s\u00B2 (cached screen: 7 d \u00D7 30 d steps) \u00B7 single-revolution (M=0)not certified`,
+    );
+    const chip = findNode(c3, (node) => node.type === 'span' && node.props.title !== undefined && textOfNode(node) === 'not certified');
+    assert.ok(chip, `${designation}: the flag carries hover text`);
+    assert.match(chip.props.title, reason);
+  }
+});
+
+test('S21-R2: when the tier record lacks a value its sentence needs, the flag hovers the legend line', async () => {
+  const modules = await loadModules();
+  const data = committedRow(modules, '3552', 'AMO');
+  const { Q, ...withoutReach } = data.tier;
+  assert.ok(Q > 0);
+  const chip = findNode(modules.renderRow({ ...data, tier: withoutReach }, 0), (node) => node.type === 'span' && node.props.title !== undefined && textOfNode(node) === 'not certified');
+  assert.equal(chip.props.title, 'L2 \u2014 measured, exceeds certified bound / not measured');
+});
+
+test('S21-R2: a certified row (2020 FK3) says exactly what it said before', async () => {
+  const modules = await loadModules();
+  const tree = modules.renderRow(committedRow(modules, '2020 FK3', 'APO'), 0);
+  assert.deepEqual(collectTexts(tree), [
+    '2020 FK3', 'low C3', 'L2', 'APO',
+    'C3 0.590 km\u00B2/s\u00B2 (cached screen: 7 d \u00D7 30 d steps)', ' \u00B7 single-revolution (M=0)',
+  ]);
+  const line = findNode(tree, (node) => node.type === 'div' && node.props.style?.marginTop !== undefined);
+  assert.deepEqual(line.props.style, { display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '4px', color: '#aaa', fontSize: '11px' });
 });

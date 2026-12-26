@@ -47,7 +47,7 @@ export function registerGetBodyTool(server: McpServer): void {
       return toolResult(makeEnvelope({
         tool: 'get_body',
         value: fullBodyRecord(body, screen ?? null, context.screeningGrid, l0, windowEligibility),
-        provenance: l0 ? [...context.provenance, supportDataProvenance()] : context.provenance,
+        provenance: [...context.provenance, supportDataProvenance()],
         assumptions: [
           'Physical-parameter confidence is assumed because the Slice 9 catalog boundary does not distinguish measured/derived/assumed per field.',
           'screeningStatus is the existing Lambert screen-cache status joined by bodyId; missing screen rows are returned as null rather than inferred.',

@@ -1,0 +1,152 @@
+{
+ "summary": [
+  {
+   "body": "sun",
+   "step_h": 24,
+   "rows": 12784,
+   "expected": 12784,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 0,
+   "seamsIdentical": 0,
+   "sources": [
+    "DE441|DE441"
+   ]
+  },
+  {
+   "body": "mercury",
+   "step_h": 6,
+   "rows": 51133,
+   "expected": 51133,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 34,
+   "seamsIdentical": 34,
+   "sources": [
+    "DE441|DE441"
+   ]
+  },
+  {
+   "body": "venus",
+   "step_h": 24,
+   "rows": 12784,
+   "expected": 12784,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 0,
+   "seamsIdentical": 0,
+   "sources": [
+    "DE441|DE441"
+   ]
+  },
+  {
+   "body": "earth",
+   "step_h": 24,
+   "rows": 12784,
+   "expected": 12784,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 0,
+   "seamsIdentical": 0,
+   "sources": [
+    "DE441|DE441"
+   ]
+  },
+  {
+   "body": "moon",
+   "step_h": 12,
+   "rows": 25567,
+   "expected": 25567,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 34,
+   "seamsIdentical": 34,
+   "sources": [
+    "DE441|DE441"
+   ]
+  },
+  {
+   "body": "mars",
+   "step_h": 24,
+   "rows": 12784,
+   "expected": 12784,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 0,
+   "seamsIdentical": 0,
+   "sources": [
+    "mar099|DE441"
+   ]
+  },
+  {
+   "body": "jupiter",
+   "step_h": 6,
+   "rows": 51133,
+   "expected": 51133,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 34,
+   "seamsIdentical": 34,
+   "sources": [
+    "jup365_merged|jup365_merged"
+   ]
+  },
+  {
+   "body": "saturn",
+   "step_h": 24,
+   "rows": 12784,
+   "expected": 12784,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 0,
+   "seamsIdentical": 0,
+   "sources": [
+    "sat441l|DE441"
+   ]
+  },
+  {
+   "body": "uranus",
+   "step_h": 24,
+   "rows": 12784,
+   "expected": 12784,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 0,
+   "seamsIdentical": 0,
+   "sources": [
+    "ura184_merged|ura184_merged"
+   ]
+  },
+  {
+   "body": "neptune",
+   "step_h": 24,
+   "rows": 12784,
+   "expected": 12784,
+   "first": 2461041.5,
+   "last": 2473824.5,
+   "maxSpacingDev": 0,
+   "seams": 0,
+   "seamsIdentical": 0,
+   "sources": [
+    "nep098_merged|nep098_merged"
+   ]
+  }
+ ],
+ "byteIdentity": {
+  "committed_bytes": 7214102,
+  "committed_sha256": "b278dd5567f30266593c49bf4fef203e7570d3613187fd112dc7015109a39c15",
+  "rebuilt_bytes": 7214102,
+  "rebuilt_sha256": "b278dd5567f30266593c49bf4fef203e7570d3613187fd112dc7015109a39c15",
+  "identical": true
+ },
+ "seamsNonIdentical": []
+}

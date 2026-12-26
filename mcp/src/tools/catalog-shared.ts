@@ -43,9 +43,14 @@ export const L0_SCREENING_ASSUMPTION =
 
 /** Whether a designation is an L0 body (the tier the eligibility check refuses by name). */
 export async function l0Designations(): Promise<ReadonlySet<string>> {
-  const support = await loadSupportData();
-  return new Set([...support].filter(([, tier]) => isNotAValidTarget(tier)).map(([designation]) => designation));
+  l0Promise ??= loadSupportData().then(
+    (support) => new Set([...support].filter(([, tier]) => isNotAValidTarget(tier)).map(([designation]) => designation))
+  );
+  return l0Promise;
 }
+
+/** Built once: the support data is loaded once and never changes while the server runs. */
+let l0Promise: Promise<ReadonlySet<string>> | null = null;
 
 export interface CatalogContext {
   catalog: Slice9CanonicalFixture;

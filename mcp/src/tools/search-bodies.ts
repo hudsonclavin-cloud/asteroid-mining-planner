@@ -89,7 +89,7 @@ export function registerSearchBodiesTool(server: McpServer): void {
           coverage,
           nextCursor: offset + results.length < allMatches.length ? String(offset + results.length) : null
         },
-        provenance: l0Listed ? [...context.provenance, supportDataProvenance()] : context.provenance,
+        provenance: [...context.provenance, supportDataProvenance()],
         assumptions: [
           'screeningStatus is the existing Lambert screen-cache status joined by bodyId; the Slice 9 catalog record itself stores inv014Tier, not a traffic-light color field.',
           ...(l0Listed ? [L0_SCREENING_ASSUMPTION] : [])

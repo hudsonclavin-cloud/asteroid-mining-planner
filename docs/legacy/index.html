@@ -37,29 +37,6 @@
   This is the original 2026 prototype, frozen. Its economic and value figures are unsourced and known to be wrong. The current tool is here:
   <a href="../v2/solar-system/" style="color:#fbbf24;font-weight:700;">current tool</a>.
 </div>
-<!-- S21: layout offset for the banner above. The toolbar, and everything placed against the top of the page around it,
-     moves down by the banner's rendered height, so nothing new overlaps the toolbar. -->
-<style>
-  #toolbar { top: var(--legacy-banner-height, 0px) !important; }
-  #earth-hud { top: calc(14px + var(--legacy-banner-height, 0px)) !important; }
-  #dv-display { top: calc(40px + var(--legacy-banner-height, 0px)) !important; }
-  #honesty-banner { top: calc(48px + var(--legacy-banner-height, 0px)) !important; }
-  #btn-toggle-filters { top: calc(56px + var(--legacy-banner-height, 0px)) !important; }
-  #left-panel, #right-panel {
-    top: calc(48px + var(--legacy-banner-height, 0px)) !important;
-    height: calc(100vh - 108px - var(--legacy-banner-height, 0px)) !important;
-  }
-</style>
-<script>
-  (function () {
-    var banner = document.getElementById('slice-19-5-legacy-banner');
-    function applyOffset() {
-      document.documentElement.style.setProperty('--legacy-banner-height', banner.getBoundingClientRect().height + 'px');
-    }
-    applyOffset();
-    new ResizeObserver(applyOffset).observe(banner);
-  })();
-</script>
 
 <a href="/asteroid-mining-planner/v2/solar-system/" target="_self"
    style="position:fixed;top:12px;right:12px;padding:6px 12px;

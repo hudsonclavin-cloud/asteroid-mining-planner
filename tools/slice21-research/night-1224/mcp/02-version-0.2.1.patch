@@ -1,0 +1,31 @@
+diff --git a/mcp/package-lock.json b/mcp/package-lock.json
+index 980c82c..867418e 100644
+--- a/mcp/package-lock.json
++++ b/mcp/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "aster-mission-mcp",
+-  "version": "0.2.0",
++  "version": "0.2.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "aster-mission-mcp",
+-      "version": "0.2.0",
++      "version": "0.2.1",
+       "license": "MIT",
+       "dependencies": {
+         "@modelcontextprotocol/sdk": "1.32.2",
+diff --git a/mcp/package.json b/mcp/package.json
+index 02dc70c..188b41d 100644
+--- a/mcp/package.json
++++ b/mcp/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "aster-mission-mcp",
+-  "version": "0.2.0",
++  "version": "0.2.1",
+   "description": "Evidence-carrying MCP server for validated asteroid mission planning.",
+   "type": "module",
+   "main": "dist/mcp/src/index.js",

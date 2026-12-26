@@ -39,7 +39,7 @@ export const porkchopScanInputSchema = z.object({
   departureEnd: z.string().regex(utcDateSchemaPattern()),
   tofMinDays: z.number().positive(),
   tofMaxDays: z.number().positive(),
-  M: z.union([z.literal(0), z.literal(1), z.literal(2)]).default(0),
+  M: z.literal([0, 1, 2]).default(0),
   gridDeparture: z.number().int().positive().default(DEFAULT_GRID_DEPARTURE),
   gridTof: z.number().int().positive().default(DEFAULT_GRID_TOF),
   topN: z.number().int().min(1).max(50).default(DEFAULT_TOP_N),

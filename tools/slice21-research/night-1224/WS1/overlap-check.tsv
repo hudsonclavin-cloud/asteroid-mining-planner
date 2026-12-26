@@ -1,0 +1,8 @@
+body	fixture_records	identical	differing	ok
+sun	5479	5479	0	yes
+mercury	5479	5479	0	yes
+venus	5479	5479	0	yes
+earth	5479	5479	0	yes
+moon	5479	5479	0	yes
+mars	5479	5479	0	yes
+byte_identity				yes

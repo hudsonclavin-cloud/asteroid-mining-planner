@@ -1,0 +1,2166 @@
+{
+ "generatedAtUtc": "2026-12-24T08:13:11.575Z",
+ "node": "v26.7.0",
+ "mode": "fixture",
+ "bodies": [
+  {
+   "des": "433",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "AMO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.289278365010197,
+    "fwd_1y_km": 22590.759977552203,
+    "fwd_5y_km": 69523.28488048373,
+    "fwd_10y_km": 241082.7927909414,
+    "at_2040_12_27_km": 265448.5847376156,
+    "at_last_record_km": 269854.18252183317,
+    "max_km": 626356.9652757826,
+    "max_at": "2045-06-29",
+    "first_record_km": 1258.3678693520992
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 54.69293597365379,
+     "max_at": "2034-05-18",
+     "p99_km": 50.01136809544816,
+     "median_km": 16.14259229232978,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.035178920097874e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 215.0256116740812,
+     "max_at": "2034-04-27",
+     "p99_km": 178.28515745940598,
+     "median_km": 22.46685997280086,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.035178920097874e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 865.8655567703212,
+     "max_at": "2034-05-11",
+     "p99_km": 569.58197726345,
+     "median_km": 78.19690626536845,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.340001940579655e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 1895.0675277526718,
+     "max_at": "2034-05-11",
+     "p99_km": 1461.270273307601,
+     "median_km": 188.64702688909966,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.424104548454671e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 9332.179997893156,
+     "max_at": "2034-03-23",
+     "p99_km": 5471.410179088133,
+     "median_km": 829.9442085178018,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.394737454289548e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 37521.36370484616,
+     "max_at": "2044-06-09",
+     "p99_km": 23706.17393614234,
+     "median_km": 3024.9787208792154,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.394737454289548e-7
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "99942",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "ATE",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [
+    2462026.674559462,
+    2462240.407091969
+   ],
+   "a": {
+    "at_jd2461160_5_km": 0.15005319727582767,
+    "fwd_1y_km": 47763.324470897634,
+    "fwd_5y_km": 292055679.0984949,
+    "fwd_10y_km": 129997164.64067985,
+    "at_2040_12_27_km": 71417926.63153154,
+    "at_last_record_km": 307836587.44043857,
+    "max_km": 325803835.96986693,
+    "max_at": "2042-08-14",
+    "first_record_km": 2189.0426650157833
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 458101.24556011707,
+     "max_at": "2029-04-12",
+     "p99_km": 448.1383782693177,
+     "median_km": 15.390587860535641,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000010816693277065876
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 2107853.825178872,
+     "max_at": "2029-04-05",
+     "p99_km": 1010.4994217882537,
+     "median_km": 21.060093764169626,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000010816693277065876
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 17701.79414193159,
+     "max_at": "2029-04-12",
+     "p99_km": 2436.2764979490535,
+     "median_km": 74.35525082427634,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000010024007923166252
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 5965734.513473016,
+     "max_at": "2029-05-10",
+     "p99_km": 11113.955721043032,
+     "median_km": 179.20091678929478,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.636569568378473e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 3727331.5636994573,
+     "max_at": "2029-03-29",
+     "p99_km": 11047.449934794535,
+     "median_km": 651.9255719981279,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.867066121879229e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 16865559.40950554,
+     "max_at": "2029-06-21",
+     "p99_km": 100164.46631692754,
+     "median_km": 2448.771629293465,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.867066121879229e-7
+    }
+   },
+   "bSameSide": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 8554.71616033802,
+     "max_at": "2029-04-12",
+     "p99_km": 448.1383782693177,
+     "median_km": 15.390587860535641,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000010816693277065876
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 17701.79414193159,
+     "max_at": "2029-04-12",
+     "p99_km": 1010.4994217882537,
+     "median_km": 21.060093764169626,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000010816693277065876
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 17701.79414193159,
+     "max_at": "2029-04-12",
+     "p99_km": 2436.2764979490535,
+     "median_km": 74.35525082427634,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000010024007923166252
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 19204.484551612153,
+     "max_at": "2029-04-19",
+     "p99_km": 8029.432147892626,
+     "median_km": 179.20091678929478,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.636569568378473e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 32989.27403368495,
+     "max_at": "2029-04-12",
+     "p99_km": 10569.647755593327,
+     "median_km": 651.9255719981279,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.867066121879229e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 100164.46631692754,
+     "max_at": "2044-06-09",
+     "p99_km": 59975.99585824447,
+     "median_km": 2448.771629293465,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.867066121879229e-7
+    }
+   }
+  },
+  {
+   "des": "105140",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "ATE",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 3.5104915058643997,
+    "fwd_1y_km": 26630.095431287584,
+    "fwd_5y_km": 43913.2834612829,
+    "fwd_10y_km": 78917.20938169798,
+    "at_2040_12_27_km": 78549.4400518509,
+    "at_last_record_km": 104935.06887120593,
+    "max_km": 1050229.6656076824,
+    "max_at": "2043-12-10",
+    "first_record_km": 3585.816222043402
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 55.1105466210108,
+     "max_at": "2029-11-22",
+     "p99_km": 35.058476429332565,
+     "median_km": 14.640861784173175,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.172750943067068e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 239.92917436693077,
+     "max_at": "2045-12-28",
+     "p99_km": 128.82585674221147,
+     "median_km": 18.477959964432724,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.933724740488322e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 578.1954912860223,
+     "max_at": "2033-11-24",
+     "p99_km": 433.5820298071965,
+     "median_km": 66.39283225722595,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.380028979986628e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 1321.4508948224693,
+     "max_at": "2033-11-10",
+     "p99_km": 1031.8743649705093,
+     "median_km": 147.36014619532565,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.726276256785901e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 7594.7818441196,
+     "max_at": "2035-03-15",
+     "p99_km": 4461.309989165111,
+     "median_km": 553.504208406684,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.726276256785901e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 28622.1880153635,
+     "max_at": "2033-06-16",
+     "p99_km": 18829.310669748953,
+     "median_km": 2309.2063313110157,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.2213531059623473e-7
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "163693",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "IEO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [
+    2464753.293656019
+   ],
+   "a": {
+    "at_jd2461160_5_km": 0.14937898477578263,
+    "fwd_1y_km": 8910.810823688316,
+    "fwd_5y_km": 356086.9466737173,
+    "fwd_10y_km": 919652.9740978389,
+    "at_2040_12_27_km": 1807014.705040467,
+    "at_last_record_km": 1642453.2054533702,
+    "max_km": 2831742.845634773,
+    "max_at": "2045-08-03",
+    "first_record_km": 3074.950455254873
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 299.05610753787204,
+     "max_at": "2036-02-21",
+     "p99_km": 128.91748696638703,
+     "median_km": 11.66504451147232,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.9792766459358027e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 1026.6342945763636,
+     "max_at": "2036-10-09",
+     "p99_km": 211.2329886940079,
+     "median_km": 17.53268639001008,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.9792766459358027e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1762.8224285628426,
+     "max_at": "2036-03-06",
+     "p99_km": 683.2385452065615,
+     "median_km": 58.80944525737052,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.9792766459358027e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 6070.975379961449,
+     "max_at": "2036-02-07",
+     "p99_km": 1728.4898291819666,
+     "median_km": 131.50405127906876,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.9690353341655844e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 10500.906368311966,
+     "max_at": "2037-03-19",
+     "p99_km": 6612.236865194979,
+     "median_km": 500.6966013698237,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.595166742837993e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 91397.85270778983,
+     "max_at": "2036-06-19",
+     "p99_km": 41337.52323775449,
+     "median_km": 2071.2397941321306,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.595166742837993e-7
+    }
+   },
+   "bSameSide": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 299.05610753787204,
+     "max_at": "2036-02-21",
+     "p99_km": 128.91748696638703,
+     "median_km": 11.66504451147232,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.9792766459358027e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 1026.6342945763636,
+     "max_at": "2036-10-09",
+     "p99_km": 211.2329886940079,
+     "median_km": 17.53268639001008,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.9792766459358027e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1463.5928174813803,
+     "max_at": "2036-03-06",
+     "p99_km": 683.2385452065615,
+     "median_km": 58.80944525737052,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.9792766459358027e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 3810.7105767642493,
+     "max_at": "2036-10-30",
+     "p99_km": 1591.4536790749835,
+     "median_km": 131.50405127906876,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.9690353341655844e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 10500.906368311966,
+     "max_at": "2037-03-19",
+     "p99_km": 6612.236865194979,
+     "median_km": 500.6966013698237,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.595166742837993e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 163276.24100032548,
+     "max_at": "2036-03-06",
+     "p99_km": 110690.7250569818,
+     "median_km": 2071.2397941321306,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.595166742837993e-7
+    }
+   }
+  },
+  {
+   "des": "1979 XB",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "APO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.27583474108419426,
+    "fwd_1y_km": 16240.982765169103,
+    "fwd_5y_km": 432525.40161880554,
+    "fwd_10y_km": 2835548.480735875,
+    "at_2040_12_27_km": 4924381.040419044,
+    "at_last_record_km": 11443972.964691076,
+    "max_km": 26761151.283658646,
+    "max_at": "2043-03-26",
+    "first_record_km": 5142.433879251623
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 143.99084978650967,
+     "max_at": "2033-06-02",
+     "p99_km": 96.49555375880557,
+     "median_km": 23.805618788119787,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 9.884312124119401e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 640.3263079822643,
+     "max_at": "2033-05-26",
+     "p99_km": 384.19882827287637,
+     "median_km": 37.42342817904871,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 9.884312124119401e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1543.3702036236393,
+     "max_at": "2045-03-30",
+     "p99_km": 1360.5685766401537,
+     "median_km": 113.80286848324005,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.556173574898e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 3501.162446919653,
+     "max_at": "2033-05-12",
+     "p99_km": 3309.0735270410246,
+     "median_km": 306.32414268820224,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.524975025884988e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 16202.967837098786,
+     "max_at": "2045-03-09",
+     "p99_km": 12848.62915093694,
+     "median_km": 1196.8005631099943,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.524975025884988e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 62849.19831325604,
+     "max_at": "2044-06-09",
+     "p99_km": 49100.36274442504,
+     "median_km": 4198.3922308748115,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.708380911575296e-7
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2017 UR52",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "AMO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.7880683186711369,
+    "fwd_1y_km": 90924.83450209204,
+    "fwd_5y_km": 1870395.2536102328,
+    "fwd_10y_km": 3941419.608323723,
+    "at_2040_12_27_km": 4363489.9113492025,
+    "at_last_record_km": 8035259.182609512,
+    "max_km": 8035259.182609512,
+    "max_at": "2045-12-28",
+    "first_record_km": 11099.866425445214
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 50.38490476087643,
+     "max_at": "2034-10-05",
+     "p99_km": 49.013820825926814,
+     "median_km": 38.27052298320611,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000752677598718954
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 366.4621280912874,
+     "max_at": "2045-12-28",
+     "p99_km": 194.16800683936017,
+     "median_km": 42.1570376960469,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0004945535269650781
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 783.3906424219958,
+     "max_at": "2044-06-23",
+     "p99_km": 732.2866592353098,
+     "median_km": 164.63989890589352,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0004945535269650781
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 1780.6468997674533,
+     "max_at": "2034-11-02",
+     "p99_km": 1656.729456834606,
+     "median_km": 436.2631134896375,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000752677598718954
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 7842.684523170301,
+     "max_at": "2045-09-07",
+     "p99_km": 7184.132957862747,
+     "median_km": 1661.65131523137,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000752677598718954
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 30793.848350385793,
+     "max_at": "2045-06-08",
+     "p99_km": 26844.93447391228,
+     "median_km": 6502.662418763432,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000316746328132457
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "12P",
+   "group": "comet",
+   "records": 1044,
+   "orbitClass": "HTC",
+   "anchorSource": "stale-unanchored",
+   "catalogElementEpochJd": 2460211.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 294523.9537571486,
+    "fwd_1y_km": 671212.8128263005,
+    "fwd_5y_km": 2845575.638930578,
+    "fwd_10y_km": 3383934.3350216937,
+    "at_2040_12_27_km": 4735555.939110866,
+    "at_last_record_km": 7042094.977901975,
+    "max_km": 7042094.977901975,
+    "max_at": "2045-12-28",
+    "first_record_km": 206705.9701370424
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 50.49913352515673,
+     "max_at": "2044-06-30",
+     "p99_km": 49.50114781434897,
+     "median_km": 39.049817174769565,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00002065350396388512
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 366.28498937749976,
+     "max_at": "2045-12-28",
+     "p99_km": 194.8166863562444,
+     "median_km": 42.68622898208411,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00002065350396388512
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 807.7062199442801,
+     "max_at": "2044-06-23",
+     "p99_km": 740.5805175395858,
+     "median_km": 169.59954313975348,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00002065350396388512
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 1775.045073136996,
+     "max_at": "2044-07-21",
+     "p99_km": 1683.0407177316324,
+     "median_km": 427.8170467755858,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000015011853119241252
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 7871.388594712844,
+     "max_at": "2045-09-07",
+     "p99_km": 7205.965639553352,
+     "median_km": 1737.4695659627328,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000010785641227977298
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 31038.62133414957,
+     "max_at": "2045-06-08",
+     "p99_km": 27347.431634342436,
+     "median_km": 6574.061320338928,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000008215068413743996
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2025 VP",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "APO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.37651555447898494,
+    "fwd_1y_km": 61113.31724622149,
+    "fwd_5y_km": 3230067.810042019,
+    "fwd_10y_km": 10214217.02887296,
+    "at_2040_12_27_km": 19770280.21337858,
+    "at_last_record_km": 41946869.249454126,
+    "max_km": 41946869.249454126,
+    "max_at": "2045-12-28",
+    "first_record_km": 4606.684758216371
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 68.82015979454158,
+     "max_at": "2028-03-16",
+     "p99_km": 67.75896989720773,
+     "median_km": 39.630925753600245,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006192288650837734
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 343.4272909834839,
+     "max_at": "2045-12-28",
+     "p99_km": 245.8225542094112,
+     "median_km": 45.28664688377047,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006192288650837734
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1087.8650317476047,
+     "max_at": "2028-03-23",
+     "p99_km": 862.4936661660414,
+     "median_km": 178.27965716985003,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00000489339250368447
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 2471.2983291065852,
+     "max_at": "2028-02-17",
+     "p99_km": 1973.3166251276896,
+     "median_km": 461.1449254269045,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006192288650837734
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 10496.889414930185,
+     "max_at": "2028-03-30",
+     "p99_km": 8219.295616454207,
+     "median_km": 1709.3138743185327,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006192288650837734
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 41217.59423212717,
+     "max_at": "2028-06-22",
+     "p99_km": 32064.003422155176,
+     "median_km": 6376.916844670807,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006192288650837734
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2022 BG4",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "AMO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.8786028675547681,
+    "fwd_1y_km": 109352.66718601815,
+    "fwd_5y_km": 2795953.7832088037,
+    "fwd_10y_km": 7690632.856782193,
+    "at_2040_12_27_km": 13302566.782454044,
+    "at_last_record_km": 28065301.380189538,
+    "max_km": 28065301.380189538,
+    "max_at": "2045-12-28",
+    "first_record_km": 12050.830648833495
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 56.696096065536196,
+     "max_at": "2041-03-14",
+     "p99_km": 55.226324767938614,
+     "median_km": 40.854859261943574,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000007674720076931353
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 320.4607840690218,
+     "max_at": "2045-12-28",
+     "p99_km": 211.04018906826389,
+     "median_km": 45.033207073735404,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000007674720076931353
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 887.6434236068762,
+     "max_at": "2041-04-04",
+     "p99_km": 795.3124092315079,
+     "median_km": 179.99235103795837,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000007674720076931353
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 2030.5066054207996,
+     "max_at": "2041-04-25",
+     "p99_km": 1823.3287706064527,
+     "median_km": 472.0572557705385,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006956984997298519
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 9109.18443138062,
+     "max_at": "2041-03-14",
+     "p99_km": 7528.896504244549,
+     "median_km": 1794.400173983623,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006956984997298519
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 32146.167624838585,
+     "max_at": "2041-06-13",
+     "p99_km": 28854.31452163473,
+     "median_km": 6883.615202018656,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000006956984997298519
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2014 PP69",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "AMO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.81485386550852,
+    "fwd_1y_km": 94420.91355415281,
+    "fwd_5y_km": 1934362.379228667,
+    "fwd_10y_km": 3994098.515100408,
+    "at_2040_12_27_km": 4693074.2793137105,
+    "at_last_record_km": 8675914.277858531,
+    "max_km": 8675914.277858531,
+    "max_at": "2045-12-28",
+    "first_record_km": 11485.749017050139
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 50.1843094625596,
+     "max_at": "2034-10-05",
+     "p99_km": 49.32677310704805,
+     "median_km": 38.197657409899115,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000189242635174478
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 363.46893590591304,
+     "max_at": "2045-12-28",
+     "p99_km": 193.7093382892879,
+     "median_km": 42.02185075229479,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000189242635174478
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 772.8333367959531,
+     "max_at": "2044-06-23",
+     "p99_km": 730.792223845513,
+     "median_km": 165.55968573498419,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000189242635174478
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 1773.9180934555989,
+     "max_at": "2038-01-28",
+     "p99_km": 1654.4410414535078,
+     "median_km": 437.7559550075327,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000189242635174478
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 7775.980508624674,
+     "max_at": "2045-09-07",
+     "p99_km": 7115.930102491497,
+     "median_km": 1662.2239851131742,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000189242635174478
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 30493.01188352909,
+     "max_at": "2045-06-08",
+     "p99_km": 27276.518867698593,
+     "median_km": 6486.405309145984,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000189242635174478
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2021 CG6",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "APO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 2.5791053053036346,
+    "fwd_1y_km": 351621.04949347524,
+    "fwd_5y_km": 718923.7141178712,
+    "fwd_10y_km": 592656.4210410534,
+    "at_2040_12_27_km": 1716484.2503335108,
+    "at_last_record_km": 5430632.830170109,
+    "max_km": 5430632.830170109,
+    "max_at": "2045-12-28",
+    "first_record_km": 36254.03480782132
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 130.85906598058395,
+     "max_at": "2026-07-23",
+     "p99_km": 127.49964672972466,
+     "median_km": 23.81273529454641,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000001138842630641788
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 522.8316232305763,
+     "max_at": "2026-07-30",
+     "p99_km": 492.38481934230884,
+     "median_km": 30.061901809004535,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000001138842630641788
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 2091.6627182304733,
+     "max_at": "2026-07-16",
+     "p99_km": 1218.3117200172073,
+     "median_km": 106.27959122159287,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.940696716308594e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 4665.129297724442,
+     "max_at": "2026-08-13",
+     "p99_km": 3172.7007975205584,
+     "median_km": 272.1230786073192,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.643957979841933e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 21256.227543459536,
+     "max_at": "2026-04-02",
+     "p99_km": 12775.519923908025,
+     "median_km": 1017.8651308846934,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.643957979841933e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 75198.68199352626,
+     "max_at": "2026-06-25",
+     "p99_km": 50677.482841013894,
+     "median_km": 3658.118645912003,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 8.643957979841933e-7
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2010 KD",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "AMO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.30028315246760534,
+    "fwd_1y_km": 19059.569502862636,
+    "fwd_5y_km": 205212.44010730946,
+    "fwd_10y_km": 142118.82134928173,
+    "at_2040_12_27_km": 67424.41733524708,
+    "at_last_record_km": 247347.939423139,
+    "max_km": 464977.66737202293,
+    "max_at": "2032-04-01",
+    "first_record_km": 3102.6743136808523
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 46.08769491047948,
+     "max_at": "2045-06-15",
+     "p99_km": 42.9413570092597,
+     "median_km": 16.43584183448509,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.240367663654627e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 237.91842389437787,
+     "max_at": "2045-12-28",
+     "p99_km": 153.42397298474893,
+     "median_km": 21.63985370055174,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.068585679440186e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 730.4847831664845,
+     "max_at": "2045-05-25",
+     "p99_km": 507.80314646472044,
+     "median_km": 77.8190026643771,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 5.068585679440186e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 1668.216226178332,
+     "max_at": "2045-07-20",
+     "p99_km": 1249.3932846162163,
+     "median_km": 186.74853643869125,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.7426910587667074e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 6679.905186455049,
+     "max_at": "2045-08-31",
+     "p99_km": 5132.691905821081,
+     "median_km": 732.308546622242,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.9133580321099086e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 31051.163698104483,
+     "max_at": "2032-06-24",
+     "p99_km": 18530.47824639557,
+     "median_km": 2647.5227943310215,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.9133580321099086e-7
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2019 SE9",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "APO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [
+    2467523.810044073
+   ],
+   "a": {
+    "at_jd2461160_5_km": 0.6882597098484462,
+    "fwd_1y_km": 100152.6314891833,
+    "fwd_5y_km": 908927.0836765065,
+    "fwd_10y_km": 1681382.8516161654,
+    "at_2040_12_27_km": 1609177.2498135767,
+    "at_last_record_km": 6672179.446574056,
+    "max_km": 6672179.446574056,
+    "max_at": "2045-12-28",
+    "first_record_km": 7659.947050166067
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 2758.098254460009,
+     "max_at": "2043-09-24",
+     "p99_km": 376.9046193753981,
+     "median_km": 16.942651399297244,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.77863451012265e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 8094.0635131098215,
+     "max_at": "2043-10-01",
+     "p99_km": 1183.5645444581016,
+     "median_km": 21.70163552660013,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.77863451012265e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 35237.479981382094,
+     "max_at": "2043-09-17",
+     "p99_km": 1746.6597777825348,
+     "median_km": 76.91546358980104,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.487740830422111e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 61288.4215708752,
+     "max_at": "2043-10-22",
+     "p99_km": 4712.008720556348,
+     "median_km": 187.83061754691983,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.300048299977714e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 96801.62183216661,
+     "max_at": "2043-09-10",
+     "p99_km": 8821.74152841853,
+     "median_km": 741.0222756194339,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.309722471159735e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 762748.9229363897,
+     "max_at": "2043-06-11",
+     "p99_km": 191290.37634471495,
+     "median_km": 2914.57143460655,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.309722471159735e-7
+    }
+   },
+   "bSameSide": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 2758.098254460009,
+     "max_at": "2043-09-24",
+     "p99_km": 376.9046193753981,
+     "median_km": 16.942651399297244,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.77863451012265e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 8079.365325198021,
+     "max_at": "2043-10-01",
+     "p99_km": 1183.5645444581016,
+     "median_km": 21.70163552660013,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.77863451012265e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 28992.2710810328,
+     "max_at": "2043-10-01",
+     "p99_km": 1746.6597777825348,
+     "median_km": 76.91546358980104,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.487740830422111e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 21020.047864789733,
+     "max_at": "2043-10-08",
+     "p99_km": 4712.008720556348,
+     "median_km": 187.83061754691983,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 7.300048299977714e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 61336.226917742795,
+     "max_at": "2043-10-01",
+     "p99_km": 8821.74152841853,
+     "median_km": 741.0222756194339,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.309722471159735e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 80288.55532267992,
+     "max_at": "2043-10-01",
+     "p99_km": 26963.85378849131,
+     "median_km": 2914.57143460655,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.309722471159735e-7
+    }
+   }
+  },
+  {
+   "des": "2024 BB8",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "AMO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.30047861427504113,
+    "fwd_1y_km": 55347.025712681774,
+    "fwd_5y_km": 233095.7251685708,
+    "fwd_10y_km": 963243.7518359091,
+    "at_2040_12_27_km": 2355420.7480281806,
+    "at_last_record_km": 4486475.16658312,
+    "max_km": 5718406.462590123,
+    "max_at": "2045-07-20",
+    "first_record_km": 3688.5445648570194
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 152.0761935076057,
+     "max_at": "2043-12-17",
+     "p99_km": 53.97272236700558,
+     "median_km": 17.50491106931149,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.750077994409874e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 430.59526919220235,
+     "max_at": "2043-12-24",
+     "p99_km": 144.94369419663218,
+     "median_km": 24.39046672221608,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.750077994409874e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1236.55682026871,
+     "max_at": "2043-12-31",
+     "p99_km": 553.6994903500054,
+     "median_km": 82.19393415862373,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.118668823293271e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 4521.423523569988,
+     "max_at": "2044-01-21",
+     "p99_km": 1515.4952614165663,
+     "median_km": 194.10690507054122,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 6.524258637127171e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 14490.463878461422,
+     "max_at": "2044-03-03",
+     "p99_km": 6344.065284746718,
+     "median_km": 718.2331978158069,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.9227147642040803e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 45564.01107072834,
+     "max_at": "2044-06-02",
+     "p99_km": 27588.9113762958,
+     "median_km": 2927.792013820332,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.6164108215306987e-7
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2025 KP4",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "ATE",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 0.2633988332318099,
+    "fwd_1y_km": 10700.855123822123,
+    "fwd_5y_km": 30894.45727461025,
+    "fwd_10y_km": 1203755.19925259,
+    "at_2040_12_27_km": 1066489.3523221225,
+    "at_last_record_km": 9409890.611371836,
+    "max_km": 10560893.826546518,
+    "max_at": "2045-03-09",
+    "first_record_km": 5884.3359076514635
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 165.74163900680804,
+     "max_at": "2045-02-09",
+     "p99_km": 89.58280930399312,
+     "median_km": 16.077469440357035,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.6576558375620204e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 441.66047879869046,
+     "max_at": "2033-03-31",
+     "p99_km": 258.4632494026703,
+     "median_km": 22.854499732790323,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.6000924826959166e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1384.774163771803,
+     "max_at": "2031-06-12",
+     "p99_km": 765.791357159676,
+     "median_km": 73.28516246582524,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.6000924826959166e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 2593.0754183000668,
+     "max_at": "2031-08-07",
+     "p99_km": 1504.94496923936,
+     "median_km": 186.04600748952478,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.8027167782708537e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 14447.752321493703,
+     "max_at": "2031-09-18",
+     "p99_km": 9228.845977296889,
+     "median_km": 720.6422634511694,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.1574994475270944e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 80545.46448734794,
+     "max_at": "2044-05-19",
+     "p99_km": 29837.652988998245,
+     "median_km": 2491.0714189251976,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 2.893282151065409e-7
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "3D",
+   "group": "comet",
+   "records": 1044,
+   "orbitClass": "JFC",
+   "anchorSource": "stale-unanchored",
+   "catalogElementEpochJd": 2390520.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 195886164.92062446,
+    "fwd_1y_km": 100998641.13228425,
+    "fwd_5y_km": 183954223.36147133,
+    "fwd_10y_km": 55886025.91212092,
+    "at_2040_12_27_km": 71891686.46478027,
+    "at_last_record_km": 234009089.47768718,
+    "max_km": 389690855.4327136,
+    "max_at": "2032-02-19",
+    "first_record_km": 253342299.89055187
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 103.78489087227624,
+     "max_at": "2044-01-14",
+     "p99_km": 102.39876057906329,
+     "median_km": 28.58568968305262,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000020727081357705684
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 414.1599590693982,
+     "max_at": "2044-01-21",
+     "p99_km": 341.92946475646755,
+     "median_km": 35.169810380447124,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000019388122953952647
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1657.2004297707172,
+     "max_at": "2044-01-07",
+     "p99_km": 933.2497518397566,
+     "median_km": 127.64505956896181,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000019388122953952647
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 3725.297516877565,
+     "max_at": "2044-01-21",
+     "p99_km": 2588.312669362663,
+     "median_km": 324.6187033973546,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000019388122953952647
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 16161.357293384157,
+     "max_at": "2043-09-10",
+     "p99_km": 10233.21374871748,
+     "median_km": 1192.5559165855286,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000019388122953952647
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 61247.268889878054,
+     "max_at": "2044-06-02",
+     "p99_km": 40338.43422077909,
+     "median_km": 4489.427642672583,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000019388122953952647
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "323P",
+   "group": "comet",
+   "records": 1044,
+   "orbitClass": "JFC",
+   "anchorSource": "stale-unanchored",
+   "catalogElementEpochJd": 2459276.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 949377.4122842058,
+    "fwd_1y_km": 8035607.44763008,
+    "fwd_5y_km": 8150395.8085105065,
+    "fwd_10y_km": 42568779.09613324,
+    "at_2040_12_27_km": 101569273.39443108,
+    "at_last_record_km": 313370904.3195656,
+    "max_km": 409199382.9965506,
+    "max_at": "2045-12-07",
+    "first_record_km": 1268034.2145684024
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 12606.79277729441,
+     "max_at": "2026-12-10",
+     "p99_km": 7517.576570725154,
+     "median_km": 29.118296855426,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000005326201153281953
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 48225.283552085595,
+     "max_at": "2026-11-19",
+     "p99_km": 12390.271737041212,
+     "median_km": 52.41175305002906,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.000004696490484908163
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 179616.43351734424,
+     "max_at": "2026-11-05",
+     "p99_km": 42226.82741961737,
+     "median_km": 185.25261166708972,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00000340386361139634
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 417474.23991578,
+     "max_at": "2026-11-19",
+     "p99_km": 99958.61614836947,
+     "median_km": 437.10938523883607,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00000340386361139634
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 1689101.7464336283,
+     "max_at": "2026-10-01",
+     "p99_km": 540868.6074736621,
+     "median_km": 1562.2216475272883,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00000340386361139634
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 4755916.881834639,
+     "max_at": "2026-07-02",
+     "p99_km": 2469619.882964424,
+     "median_km": 5966.079655534515,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.00000340386361139634
+    }
+   },
+   "bSameSide": null
+  },
+  {
+   "des": "2012 UE34",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "APO",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [
+    2461402.1758882,
+    2466617.621246215
+   ],
+   "a": {
+    "at_jd2461160_5_km": 0.18060595515767228,
+    "fwd_1y_km": 86527.88919916662,
+    "fwd_5y_km": 1533293.1115521204,
+    "fwd_10y_km": 6673818.865929248,
+    "at_2040_12_27_km": 14317004.309469221,
+    "at_last_record_km": 164384087.44116288,
+    "max_km": 164384087.44116288,
+    "max_at": "2045-12-28",
+    "first_record_km": 2275.1331129411624
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 9187.603973208687,
+     "max_at": "2041-03-28",
+     "p99_km": 446.759228022584,
+     "median_km": 15.528460733469243,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.0219766798781575e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 302383.55341056065,
+     "max_at": "2041-04-11",
+     "p99_km": 754.6489822046873,
+     "median_km": 21.127760350237573,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.0219766798781575e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 432542.30383099004,
+     "max_at": "2041-04-04",
+     "p99_km": 3050.5640903623557,
+     "median_km": 74.65330853818074,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.0219766798781575e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 1771485.0358609674,
+     "max_at": "2041-04-25",
+     "p99_km": 6326.4357078034745,
+     "median_km": 184.44889794253933,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.8143771100551494e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 2684556.6578393374,
+     "max_at": "2041-03-14",
+     "p99_km": 14490.230408617981,
+     "median_km": 701.4590543423318,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.628669876422262e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 7780352.356949128,
+     "max_at": "2041-06-06",
+     "p99_km": 60630.387498689604,
+     "median_km": 2524.7118729604344,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.147153818680806e-7
+    }
+   },
+   "bSameSide": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 9187.603973208687,
+     "max_at": "2041-03-28",
+     "p99_km": 446.759228022584,
+     "median_km": 15.528460733469243,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.0219766798781575e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 24957.634606688487,
+     "max_at": "2041-03-21",
+     "p99_km": 754.6489822046873,
+     "median_km": 21.127760350237573,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.0219766798781575e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 16404.411146395847,
+     "max_at": "2041-04-11",
+     "p99_km": 3050.5640903623557,
+     "median_km": 74.65330853818074,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.0219766798781575e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 30610.715707542407,
+     "max_at": "2041-04-11",
+     "p99_km": 6559.742996450503,
+     "median_km": 187.77919153136094,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.8143771100551494e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 39399.56656690817,
+     "max_at": "2041-04-04",
+     "p99_km": 15264.31468204341,
+     "median_km": 703.3977616142411,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.628669876422262e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 78952.72104878165,
+     "max_at": "2041-04-11",
+     "p99_km": 40003.760381209664,
+     "median_km": 2549.2098255303367,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.147153818680806e-7
+    }
+   }
+  },
+  {
+   "des": "2025 HH",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "ATE",
+   "anchorSource": "horizons-reanchor",
+   "catalogElementEpochJd": 2461161.5,
+   "encounterBoundariesJd": [
+    2463387.598465278,
+    2468088.516345066
+   ],
+   "a": {
+    "at_jd2461160_5_km": 0.12222883835894319,
+    "fwd_1y_km": 65416.82015516274,
+    "fwd_5y_km": 82080.04710162492,
+    "fwd_10y_km": 1185338.8879110205,
+    "at_2040_12_27_km": 3775680.8383807587,
+    "at_last_record_km": 18367404.709820326,
+    "max_km": 18367404.709820326,
+    "max_at": "2045-12-28",
+    "first_record_km": 3070.0373972967777
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 5049.1875435272805,
+     "max_at": "2045-04-20",
+     "p99_km": 223.9903161739107,
+     "median_km": 13.531524951566313,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.235705853567092e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 342888.2213622159,
+     "max_at": "2045-04-13",
+     "p99_km": 620.7129676788131,
+     "median_km": 19.687669763597988,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.6593274594876266e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 1275125.2759625367,
+     "max_at": "2045-03-30",
+     "p99_km": 1662.1354701298987,
+     "median_km": 64.22987601908362,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.1442862519635545e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 145664.66414926952,
+     "max_at": "2045-04-20",
+     "p99_km": 3323.398542074714,
+     "median_km": 160.61251086265716,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.877166459339168e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 2613534.3845657227,
+     "max_at": "2045-03-09",
+     "p99_km": 21469.992921672394,
+     "median_km": 587.5755994376317,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.642602493142973e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 2853802.425217676,
+     "max_at": "2045-06-01",
+     "p99_km": 62733.20479233567,
+     "median_km": 2283.025122985059,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.642602493142973e-7
+    }
+   },
+   "bSameSide": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 5049.1875435272805,
+     "max_at": "2045-04-20",
+     "p99_km": 223.9903161739107,
+     "median_km": 13.531524951566313,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 4.235705853567092e-7
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 5049.1875435272805,
+     "max_at": "2045-04-20",
+     "p99_km": 652.9756935913911,
+     "median_km": 19.687669763597988,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.6593274594876266e-7
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 9127.02751728127,
+     "max_at": "2045-04-13",
+     "p99_km": 1958.5062035713988,
+     "median_km": 64.22987601908362,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.1442862519635545e-7
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 15921.397078421604,
+     "max_at": "2045-04-20",
+     "p99_km": 4124.015811164691,
+     "median_km": 160.61251086265716,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.877166459339168e-7
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 43822.23386498916,
+     "max_at": "2035-03-22",
+     "p99_km": 15939.158713447188,
+     "median_km": 587.5755994376317,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.642602493142973e-7
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 79906.40569665915,
+     "max_at": "2039-06-16",
+     "p99_km": 37644.35367410572,
+     "median_km": 2283.025122985059,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 3.642602493142973e-7
+    }
+   }
+  },
+  {
+   "des": "2026 BX8",
+   "group": "nea",
+   "records": 1044,
+   "orbitClass": "APO",
+   "anchorSource": "sbdb",
+   "catalogElementEpochJd": 2461072.5,
+   "encounterBoundariesJd": [],
+   "a": {
+    "at_jd2461160_5_km": 3672.068465576498,
+    "fwd_1y_km": 193422.14734229984,
+    "fwd_5y_km": 15858013.654532535,
+    "fwd_10y_km": 38953603.902409256,
+    "at_2040_12_27_km": 68136613.97025771,
+    "at_last_record_km": 72301911.07086411,
+    "max_km": 270418956.90447766,
+    "max_at": "2044-12-01",
+    "first_record_km": 2269.1134707642227
+   },
+   "b": {
+    "14": {
+     "spacing_d": 14,
+     "anchors": 522,
+     "max_km": 855.9094449345441,
+     "max_at": "2029-02-15",
+     "p99_km": 821.4477742850207,
+     "median_km": 29.056415061230965,
+     "heldout": 522,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000018677195331535924
+    },
+    "28": {
+     "spacing_d": 28,
+     "anchors": 261,
+     "max_km": 3422.543172554678,
+     "max_at": "2029-02-08",
+     "p99_km": 2610.4389263009602,
+     "median_km": 57.184838947467945,
+     "heldout": 783,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000018677195331535924
+    },
+    "56": {
+     "spacing_d": 56,
+     "anchors": 131,
+     "max_km": 13491.190509638467,
+     "max_at": "2029-02-22",
+     "p99_km": 7392.3780793719125,
+     "median_km": 171.5672918765097,
+     "heldout": 913,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000018677195331535924
+    },
+    "91": {
+     "spacing_d": 91,
+     "anchors": 81,
+     "max_km": 30201.705688747854,
+     "max_at": "2029-02-15",
+     "p99_km": 19615.841245923315,
+     "median_km": 416.41320669869185,
+     "heldout": 963,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000015256234987621977
+    },
+    "182": {
+     "spacing_d": 182,
+     "anchors": 41,
+     "max_km": 122812.37467207816,
+     "max_at": "2028-09-28",
+     "p99_km": 69087.56644513759,
+     "median_km": 1507.204654669515,
+     "heldout": 1003,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000015256234987621977
+    },
+    "364": {
+     "spacing_d": 364,
+     "anchors": 21,
+     "max_km": 500587.8794992128,
+     "max_at": "2029-06-21",
+     "p99_km": 324287.0099419614,
+     "median_km": 5590.7059487923,
+     "heldout": 1023,
+     "uncovered": 0,
+     "anchor_self_max_km": 0.0000015256234987621977
+    }
+   },
+   "bSameSide": null
+  }
+ ],
+ "controls": {
+  "anchorSelfMaxKm": 0.000752677598718954,
+  "anchorSelfPass": true,
+  "single433": {
+   "at_anchor_km": 2.57235611122172e-7,
+   "plus364d_km": 22736.443096350944,
+   "max_km": 620080.5592872206,
+   "max_at": "2045-06-29",
+   "expected": "22.7k km at +364 d; max 620k km on 2045-06-29",
+   "pass": true
+  }
+ },
+ "noNetworkProof": {
+  "p433_91": {
+   "max_km": "1895.068",
+   "at": "2034-05-11",
+   "expected": "1895.068 on 2034-05-11"
+  },
+  "p99942_14": {
+   "max_km": "458101.246",
+   "at": "2029-04-12",
+   "expected": "458101.246 on 2029-04-12"
+  },
+  "nea91": {
+   "n": 17,
+   "median_of_max_km": 3501.162446919653,
+   "under_1e5": 14,
+   "expected": "n 17, median 3.50k, 14 under 1e5"
+  },
+  "pass": true
+ }
+}
