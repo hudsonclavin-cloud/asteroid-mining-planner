@@ -27,12 +27,14 @@ import {
   AsteroidRenderer,
   propagateAsteroidBodyState,
   resolveAliasedPointSizeRange,
+  SELECTED_ASTEROID_MIN_DIAMETER_PX,
   StarRenderer,
   sampleCameraOrbitTween,
   setAsteroidPointsMaxSize,
   setAsteroidPointsPixelRatio,
   type CameraOrbitState,
   type CameraOrbitTween,
+  type SelectedAsteroidMarkFloor,
 } from '../../render/index.js';
 import { loadStarCatalog } from '../../boundary/star-catalog-tycho2.js';
 import { loadTierAssignments, type FidelityTier } from '../../boundary/tier-assignments.js';
@@ -303,6 +305,41 @@ export function pickNearestUnoccludedAsteroid(
     return null;
   }
   return nearestAsteroidBodyId;
+}
+
+/**
+ * UI-R1 (Slice 21): the asteroid worker holds at most one propagation request at a time. While one is in flight the
+ * runtime only records the newest wanted target; when the reply lands, that newest target (if it moved) is sent.
+ * Returns the target to send now, or null to send nothing.
+ */
+export function nextAsteroidPropagationTarget(state: {
+  readonly pendingRequestId: number;
+  readonly positionsEpochTdbSeconds: number;
+  readonly wantedTdbSeconds: number | null;
+}): number | null {
+  if (state.pendingRequestId >= 0) {
+    return null;
+  }
+  if (state.wantedTdbSeconds === null || state.wantedTdbSeconds === state.positionsEpochTdbSeconds) {
+    return null;
+  }
+  return state.wantedTdbSeconds;
+}
+
+/**
+ * S21 UI-R2: the end of the focus readout while the selected asteroid is drawn at its minimum size; empty otherwise.
+ * The true size is written without an exponent, with as many digits as it takes not to read as the minimum itself.
+ */
+export function selectedMarkReadoutSuffix(floor: SelectedAsteroidMarkFloor | null): string {
+  if (floor === null) {
+    return '';
+  }
+  const minPx = String(floor.minDiameterPx);
+  let truePx = minPx;
+  for (let digits = 2; digits <= 17 && truePx === minPx; digits += 1) {
+    truePx = floor.trueDiameterPx.toLocaleString('en-US', { maximumSignificantDigits: digits });
+  }
+  return ` \u00b7 shown ${minPx} px, not to scale (true size ${truePx} px)`;
 }
 
 export function rotateEclipticDirectionToIcrf(direction: Direction3): Direction3 {
@@ -1071,7 +1108,7 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
   honestyChips.style.pointerEvents = 'none';
   const chipLines = [
     'Scale — distances true scale (1 unit = 1 m); planet, moon and Sun radii true scale; asteroid radii estimated from brightness',
-    `Markers — bodies smaller than ${HALO_INVISIBLE_MIN_DIAMETER_PX} px on screen get a marker floored at ${DEFAULT_MIN_HALO_DIAMETER_PX} px (Saturn moons use a scaled floor); far-field asteroid points floor at ${ASTEROID_POINTS_MIN_SIZE_PX} px — markers are visibility aids, not sizes`,
+    `Markers \u2014 bodies smaller than ${HALO_INVISIBLE_MIN_DIAMETER_PX} px on screen get a marker floored at ${DEFAULT_MIN_HALO_DIAMETER_PX} px (Saturn moons use a scaled floor); far-field asteroid points floor at ${ASTEROID_POINTS_MIN_SIZE_PX} px; the selected asteroid is drawn at least ${SELECTED_ASTEROID_MIN_DIAMETER_PX} px across \u2014 markers are visibility aids, not sizes`,
     'Frame — heliocentric J2000 equatorial (ICRF); +Z is celestial north. The top-down view looks down the ecliptic pole; the axes stay equatorial',
   ];
   for (const lineText of chipLines) {
@@ -1407,6 +1444,8 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
   let asteroidWorkerRequestId = 0;
   let asteroidPendingWorkerRequestId = -1;
   let asteroidRequestedTdbSeconds: number | null = null;
+  // UI-R1: the newest target asked for, including while a request is in flight.
+  let asteroidWantedTdbSeconds: number | null = null;
   let asteroidPropagationRevision = 0;
   let asteroidCanonicalPositionsM = buildAsteroidCanonicalPositions(asteroidBodies, timeMin);
   let asteroidPositionsEpochTdbSeconds = timeMin;
@@ -1445,8 +1484,17 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
       asteroidRequestedTdbSeconds = null;
       asteroidPendingWorkerRequestId = -1;
       asteroidPropagationRevision += 1;
-      updateVisibleState();
+      // The next frame draws these positions; drawing here as well would be a second full pass per frame.
+      // UI-R1: on a reply, send the newest target (if it moved while this request was in flight).
+      if (asteroidWantedTdbSeconds !== null) {
+        requestAsteroidPropagation(asteroidWantedTdbSeconds);
+      }
     }
+  };
+  // UI-R1: a pass that throws sends no reply. With one request in flight that would stop every later request, so the
+  // slot is freed here; asteroidRequestedTdbSeconds stays set, so the target that failed is not sent again each frame.
+  asteroidWorker.onerror = () => {
+    asteroidPendingWorkerRequestId = -1;
   };
   asteroidWorker.postMessage({
     type: 'init',
@@ -1567,20 +1615,24 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
       return;
     }
 
-    if (targetTdbSeconds === asteroidPositionsEpochTdbSeconds && asteroidPendingWorkerRequestId < 0) {
-      return;
-    }
-    if (targetTdbSeconds === asteroidRequestedTdbSeconds) {
+    // UI-R1: no new request while one is pending; the newest target is remembered and sent on the reply.
+    asteroidWantedTdbSeconds = targetTdbSeconds;
+    const sendTdbSeconds = nextAsteroidPropagationTarget({
+      pendingRequestId: asteroidPendingWorkerRequestId,
+      positionsEpochTdbSeconds: asteroidPositionsEpochTdbSeconds,
+      wantedTdbSeconds: asteroidWantedTdbSeconds,
+    });
+    if (sendTdbSeconds === null || sendTdbSeconds === asteroidRequestedTdbSeconds) {
       return;
     }
 
     asteroidWorkerRequestId += 1;
     asteroidPendingWorkerRequestId = asteroidWorkerRequestId;
-    asteroidRequestedTdbSeconds = targetTdbSeconds;
+    asteroidRequestedTdbSeconds = sendTdbSeconds;
     asteroidWorker.postMessage({
       type: 'propagate',
       requestId: asteroidWorkerRequestId,
-      targetTdbSeconds,
+      targetTdbSeconds: sendTdbSeconds,
     });
   }
 
@@ -1927,7 +1979,8 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
     // B2 T2-3: target + camera distance. orbitRadius is the camera's distance
     // to the focus anchor in meters (scene units are meters — B2-1 recon).
     focusReadoutLine.textContent =
-      `Focus ${describeFocusTarget(activeFocusBody)} · camera ${formatCameraDistance(orbitRadius)}`;
+      `Focus ${describeFocusTarget(activeFocusBody)} \u00b7 camera ${formatCameraDistance(orbitRadius)}`
+      + selectedMarkReadoutSuffix(asteroidRenderer.getSelectedMarkFloor());
 
     document.title = `Aster V2 — Solar System — ${formatTdbDateLabel(currentTdbSeconds)}`;
   }

@@ -14,15 +14,15 @@ import {
   getAsteroidPointColorWithScreening,
 } from './asteroid-points-shader.js';
 import {
-  ASTEROID_ORBIT_HIGH_DETAIL_SEGMENTS,
-  ASTEROID_ORBIT_MAIN_BELT_SEGMENTS,
+  AdaptiveOrbitLines,
   ASTEROID_ORBIT_BASE_OPACITY,
   createAsteroidOrbitBatch,
   createFocusedAsteroidOrbitLine,
+  getAsteroidOrbitSegmentCount,
   type AsteroidOrbitBatch,
-  type AsteroidOrbitRange,
+  type OrbitLineSource,
+  type OrbitLineView,
 } from './asteroid-orbits.js';
-import { sampleOrbitEllipse } from '../core/propagators/keplerian.js';
 
 export const ASTEROID_POINTS_TO_INSTANCE_EXIT_DIAMETER_PX = 1.5;
 export const ASTEROID_POINTS_TO_INSTANCE_ENTER_DIAMETER_PX = 2;
@@ -85,6 +85,40 @@ export function computeApparentDiameterPx(
   return 2 * Math.atan(radiusM / distanceM) * (viewportHeightPx / fovRad);
 }
 
+// S21 UI-R2: the selected asteroid is drawn no smaller than this many CSS px across. While the floor is active the mark
+// is not to scale, and the focus readout says so. The scale chip and the readout both read this constant (INV-026).
+export const SELECTED_ASTEROID_MIN_DIAMETER_PX = 10;
+
+/**
+ * On-screen diameter in CSS px of a small sphere at the view centre, by the camera's perspective projection. The page
+ * states this number, so it is the projection and not computeApparentDiameterPx: that one spreads the field of view
+ * evenly over the pixels and reads about 5% high at the centre of a 45 degree view.
+ */
+export function projectedDiameterPx(
+  radiusM: number,
+  distanceM: number,
+  viewportHeightPx: number,
+  fovRad: number,
+): number {
+  return (radiusM / distanceM) * (viewportHeightPx / Math.tan(fovRad / 2));
+}
+
+/** Radius that makes a sphere at distanceM project to minDiameterPx: the inverse of projectedDiameterPx. */
+export function minimumMarkRadiusM(
+  distanceM: number,
+  viewportHeightPx: number,
+  fovRad: number,
+  minDiameterPx: number,
+): number {
+  return (distanceM * minDiameterPx * Math.tan(fovRad / 2)) / viewportHeightPx;
+}
+
+/** The selected asteroid's mark while it is drawn at the minimum size instead of its true size. */
+export interface SelectedAsteroidMarkFloor {
+  readonly minDiameterPx: number;
+  readonly trueDiameterPx: number;
+}
+
 export function classifyAsteroidRenderMode(
   apparentDiameterPx: number,
   previousMode: AsteroidRenderMode | null,
@@ -121,7 +155,9 @@ export class AsteroidRenderer {
   readonly cellRenderer: AsteroidCellRenderer;
   readonly focusedGeometry: THREE.SphereGeometry;
   readonly focusedMaterial: THREE.MeshLambertMaterial;
-  readonly focusedMesh: THREE.Mesh<THREE.SphereGeometry, THREE.MeshLambertMaterial>;
+  /** Same colour, unlit: the floor mark is not to scale, so it is not shaded either and stays visible from the night side. */
+  readonly focusedFloorMaterial: THREE.MeshBasicMaterial;
+  readonly focusedMesh: THREE.Mesh<THREE.SphereGeometry, THREE.MeshLambertMaterial | THREE.MeshBasicMaterial>;
 
   private readonly asteroids: readonly AsteroidBody[];
   private readonly asteroidById = new Map<AsteroidBodyId, AsteroidBody>();
@@ -147,8 +183,12 @@ export class AsteroidRenderer {
   } | null;
   private focusedAsteroidBodyId: AsteroidBodyId | null = null;
   private focusedMeshBodyId: AsteroidBodyId | null = null;
+  private selectedMarkFloor: SelectedAsteroidMarkFloor | null = null;
   private focusedOrbitLine: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial> | null = null;
+  private focusedOrbitVertices: AdaptiveOrbitLines | null = null;
   private focusedOrbitBodyId: AsteroidBodyId | null = null;
+  private readonly orbitBatchBodyIds: readonly AsteroidBodyId[];
+  private readonly orbitBatchVertices: AdaptiveOrbitLines;
 
   constructor(asteroids: readonly AsteroidBody[], options: AsteroidRendererOptions = {}) {
     if (asteroids.length === 0) {
@@ -158,8 +198,15 @@ export class AsteroidRenderer {
     this.asteroids = asteroids.slice();
     this.screeningIndex = options.screeningIndex ?? null;
     this.root.name = 'asteroid-renderer-root';
-    this.orbitBatch = createAsteroidOrbitBatch(
-      this.asteroids.filter((asteroid) => asteroid.hasOrbitLine ?? hasOrbitLineForBody(asteroid.H)),
+    const orbitBatchAsteroids = this.asteroids.filter(
+      (asteroid) => asteroid.hasOrbitLine ?? hasOrbitLineForBody(asteroid.H),
+    );
+    this.orbitBatch = createAsteroidOrbitBatch(orbitBatchAsteroids);
+    this.orbitBatchBodyIds = orbitBatchAsteroids.map((asteroid) => asteroid.bodyId);
+    this.orbitBatchVertices = new AdaptiveOrbitLines(
+      this.orbitBatch.geometry,
+      orbitBatchAsteroids.map(orbitLineSourceFor),
+      'pairs',
     );
     this.orbitBatch.lineSegments.frustumCulled = false;
     this.root.add(this.orbitBatch.lineSegments);
@@ -208,7 +255,11 @@ export class AsteroidRenderer {
     this.focusedMaterial = new THREE.MeshLambertMaterial({
       color: ASTEROID_CURATED_NEA_COLOR_HEX,
     });
-    this.focusedMesh = new THREE.Mesh(this.focusedGeometry, this.focusedMaterial);
+    this.focusedFloorMaterial = new THREE.MeshBasicMaterial({ color: ASTEROID_CURATED_NEA_COLOR_HEX });
+    this.focusedMesh = new THREE.Mesh<THREE.SphereGeometry, THREE.MeshLambertMaterial | THREE.MeshBasicMaterial>(
+      this.focusedGeometry,
+      this.focusedMaterial,
+    );
     this.focusedMesh.name = 'asteroid-focused-mesh';
     this.focusedMesh.visible = false;
     this.root.add(this.focusedMesh);
@@ -229,8 +280,21 @@ export class AsteroidRenderer {
     return this.focusedMeshBodyId;
   }
 
+  /** Non-null only while the last update drew the selected asteroid at the minimum on-screen size. */
+  getSelectedMarkFloor(): SelectedAsteroidMarkFloor | null {
+    return this.selectedMarkFloor;
+  }
+
   getFocusedOrbitBodyId(): AsteroidBodyId | null {
     return this.focusedOrbitBodyId;
+  }
+
+  /** How often each orbit geometry was rebuilt; focused is null while no focused line is drawn. */
+  getOrbitLineBuildCounts(): { batch: number; focused: number | null } {
+    return {
+      batch: this.orbitBatchVertices.getBuildCount(),
+      focused: this.focusedOrbitVertices?.getBuildCount() ?? null,
+    };
   }
 
   get instancedMesh(): THREE.InstancedMesh<THREE.SphereGeometry, THREE.MeshLambertMaterial> {
@@ -358,6 +422,7 @@ export class AsteroidRenderer {
     const instancedBodyIndices: number[] = [];
     this.pointBodyIds.length = 0;
     this.instancedBodyIds.length = 0;
+    this.selectedMarkFloor = null;
 
     if (canonicalPositionsM && canonicalPositionsM.length !== this.asteroids.length) {
       throw new Error(
@@ -410,6 +475,25 @@ export class AsteroidRenderer {
       if (asteroid.bodyId === this.focusedAsteroidBodyId) {
         focusedApparentDiameterPx = apparentDiameterPx;
         focusedRenderMode = nextMode;
+
+        // S21 UI-R2: below the floor the focused mesh draws the selected body at the minimum size. The instanced cells
+        // would draw it as a true-size sphere, far below one pixel at most zooms.
+        const trueDiameterPx = projectedDiameterPx(asteroid.estimatedRadiusM, distM, viewport.height, fovRad);
+        if (trueDiameterPx < SELECTED_ASTEROID_MIN_DIAMETER_PX) {
+          this.focusedMesh.position.copy(world);
+          this.focusedMesh.scale.setScalar(
+            minimumMarkRadiusM(distM, viewport.height, fovRad, SELECTED_ASTEROID_MIN_DIAMETER_PX),
+          );
+          this.focusedMesh.material = this.focusedFloorMaterial;
+          this.focusedMesh.visible = true;
+          this.focusedMeshBodyId = asteroid.bodyId;
+          hasFocusedMesh = true;
+          this.selectedMarkFloor = {
+            minDiameterPx: SELECTED_ASTEROID_MIN_DIAMETER_PX,
+            trueDiameterPx,
+          };
+          continue;
+        }
       }
 
       if (nextMode === 'points') {
@@ -436,6 +520,7 @@ export class AsteroidRenderer {
 
       this.focusedMesh.position.copy(world);
       this.focusedMesh.scale.setScalar(asteroid.estimatedRadiusM);
+      this.focusedMesh.material = this.focusedMaterial;
       this.focusedMesh.visible = true;
       this.focusedMeshBodyId = asteroid.bodyId;
       hasFocusedMesh = true;
@@ -455,7 +540,15 @@ export class AsteroidRenderer {
       this.focusedMeshBodyId = null;
     }
 
-    this.orbitBatch.lineSegments.position.set(-anchorPositionM.x, -anchorPositionM.y, -anchorPositionM.z);
+    // Orbit vertices are stored relative to the anchor, which is the scene origin, so the line objects stay at (0, 0, 0).
+    const orbitView: OrbitLineView = {
+      anchorPositionM,
+      cameraPositionM: camera.position,
+      cameraNearM: camera.near,
+      fovRad,
+      aspect: camera.aspect,
+      viewportHeightPx: viewport.height,
+    };
     const orbitOpacity =
       focusedRenderMode === 'mesh'
         ? ASTEROID_ORBIT_BASE_OPACITY * (1 - clamp01(
@@ -465,25 +558,36 @@ export class AsteroidRenderer {
         : ASTEROID_ORBIT_BASE_OPACITY;
     this.orbitBatch.material.opacity = orbitOpacity;
     this.orbitBatch.lineSegments.visible = orbitOpacity > 0;
+    if (this.orbitBatch.lineSegments.visible) {
+      this.orbitBatchVertices.update(
+        this.orbitBatchBodyIds.map((bodyId) => this.canonicalPositionByBodyId.get(bodyId)!),
+        orbitView,
+      );
+    }
 
     if (this.focusedAsteroidBodyId !== this.focusedOrbitBodyId) {
       this.disposeFocusedOrbitLine();
       if (this.focusedAsteroidBodyId) {
         const asteroid = this.asteroidById.get(this.focusedAsteroidBodyId)!;
-        const range = this.orbitBatch.rangesByBodyId.get(this.focusedAsteroidBodyId)
-          ?? buildFocusedOrbitRange(asteroid);
-        const focusedScreen = this.screeningIndex?.byBodyId.get(asteroid.bodyId) ?? null;
-        const focusedOrbitColor = getAsteroidPointColorWithScreening(asteroid, focusedScreen);
-        this.focusedOrbitLine = createFocusedAsteroidOrbitLine(asteroid, range, focusedOrbitColor);
-        this.focusedOrbitLine.frustumCulled = false;
-        this.root.add(this.focusedOrbitLine);
+        // A hyperbolic body has no closed orbit to draw.
+        if (asteroid.elements.e < 1) {
+          const focusedScreen = this.screeningIndex?.byBodyId.get(asteroid.bodyId) ?? null;
+          const focusedOrbitColor = getAsteroidPointColorWithScreening(asteroid, focusedScreen);
+          this.focusedOrbitLine = createFocusedAsteroidOrbitLine(asteroid, focusedOrbitColor);
+          this.focusedOrbitLine.frustumCulled = false;
+          this.focusedOrbitVertices = new AdaptiveOrbitLines(
+            this.focusedOrbitLine.geometry,
+            [orbitLineSourceFor(asteroid)],
+            'strip',
+          );
+          this.root.add(this.focusedOrbitLine);
+        }
         this.focusedOrbitBodyId = this.focusedAsteroidBodyId;
       }
     }
 
-    if (this.focusedOrbitLine) {
-      this.focusedOrbitLine.position.set(-anchorPositionM.x, -anchorPositionM.y, -anchorPositionM.z);
-      this.focusedOrbitLine.visible = true;
+    if (this.focusedOrbitVertices && this.focusedOrbitBodyId) {
+      this.focusedOrbitVertices.update([this.canonicalPositionByBodyId.get(this.focusedOrbitBodyId)!], orbitView);
     }
 
     this.root.updateMatrixWorld(true);
@@ -498,6 +602,7 @@ export class AsteroidRenderer {
     this.cellRenderer.dispose();
     this.focusedGeometry.dispose();
     this.focusedMaterial.dispose();
+    this.focusedFloorMaterial.dispose();
   }
 
   private disposeFocusedOrbitLine(): void {
@@ -510,6 +615,7 @@ export class AsteroidRenderer {
     this.focusedOrbitLine.geometry.dispose();
     this.focusedOrbitLine.material.dispose();
     this.focusedOrbitLine = null;
+    this.focusedOrbitVertices = null;
     this.focusedOrbitBodyId = null;
   }
 }
@@ -521,16 +627,6 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-function buildFocusedOrbitRange(asteroid: AsteroidBody): AsteroidOrbitRange {
-  const segmentCount = asteroid.isCuratedNea || asteroid.elements.e >= 0.35
-    ? ASTEROID_ORBIT_HIGH_DETAIL_SEGMENTS
-    : ASTEROID_ORBIT_MAIN_BELT_SEGMENTS;
-  const samples = sampleOrbitEllipse(asteroid.elements, segmentCount);
-  return {
-    bodyId: asteroid.bodyId,
-    vertexOffset: 0,
-    vertexCount: segmentCount * 2,
-    segmentCount,
-    samples,
-  };
+function orbitLineSourceFor(asteroid: AsteroidBody): OrbitLineSource {
+  return { elements: asteroid.elements, minSegments: getAsteroidOrbitSegmentCount(asteroid) };
 }
