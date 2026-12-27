@@ -1,0 +1,38 @@
+Bodies: 41906; measured 41891; without JPL data 15; errors 0. L0 2, L1 10150, L2 31739
+Control 1: published best C3 reproduced within 1e-8 for 41890 of 41890; worst 2.12e-09
+Control 2: 835276895 arcs flown; bodies with a miss over 100 km: 468462 3.71e+09 km, 2009 YU6 4.32e+09 km, 2023 AR1 5.75e+09 km, 2015 D1 1.01e+05 km (the checker, not the solver: see README)
+
+All
+  Best C3 shown against the true best, screening grid, launches to 2040: n 41890, median 0.0283, 90% under 0.387, 99% under 2.29, largest 534
+  The exact cell shown, shown against true: n 41890, median 0.032, 90% under 0.939, 99% under 48.4, largest 2.52e+03
+  True best launch date: within 7 d 79.8%, over 30 d away 11.6%, over a year 5.9%
+  C3 at or below 25: right 41387, shown but not true 22, true but not shown 14
+  No supported return for the best supported cell: today 6803 of 41891 (16.2%); with JPL positions and Earth data to 2060 0
+
+L1
+  Best C3 shown against the true best, screening grid, launches to 2040: n 10150, median 0.0125, 90% under 0.159, 99% under 0.937, largest 7.37
+  The exact cell shown, shown against true: n 10150, median 0.0139, 90% under 0.324, 99% under 12.2, largest 1.75e+03
+  True best launch date: within 7 d 78.1%, over 30 d away 13.5%, over a year 7.5%
+  C3 at or below 25: right 10131, shown but not true 1, true but not shown 0
+  No supported return for the best supported cell: today 3763 of 10150 (37.1%); with JPL positions and Earth data to 2060 0
+
+L2
+  Best C3 shown against the true best, screening grid, launches to 2040: n 31739, median 0.0368, 90% under 0.474, 99% under 2.64, largest 534
+  The exact cell shown, shown against true: n 31739, median 0.0412, 90% under 1.25, 99% under 65.6, largest 2.52e+03
+  True best launch date: within 7 d 80.3%, over 30 d away 11.0%, over a year 5.4%
+  C3 at or below 25: right 31255, shown but not true 21, true but not shown 14
+  No supported return for the best supported cell: today 3039 of 31739 (9.6%); with JPL positions and Earth data to 2060 0
+
+Return leg, same leg with JPL positions: departure v-infinity error km/s: n 35065, median 0.0054, 90% under 0.0523, 99% under 1.02, largest 63.1
+  entry speed error km/s: n 35065, median 0.00556, 90% under 0.0666, 99% under 0.897, largest 34.6
+Grid step alone, JPL positions: best on the 7 d x 30 d grid above the best on the 1 d x 10 d grid: n 41891, median 0.11, 90% under 0.748, 99% under 2.34, largest 50
+Flights under 182 d, which the screening grid leaves out: better by more than 1 for 1170 bodies; 84 of them come to 25 or below only that way
+
+Cells with C3 of 50 or below (site or JPL), share within 0.1 and 1 km2/s2 of the JPL value, and share off by more than 10
+  L0 after its encounter: 889 cells, 0.0%, 0.0%, 100.0%
+  L1 after its encounter: 41597315 cells, 12.8%, 44.9%, 17.4%
+    within 1, by arrival year: 2026 97%, 2027 97%, 2028 94%, 2029 91%, 2030 87%, 2031 84%, 2032 80%, 2033 76%, 2034 72%, 2035 69%, 2036 65%, 2037 62%, 2038 59%, 2039 56%, 2040 53%, 2041 50%, 2042 48%, 2043 45%, 2044 43%, 2045 41%, 2046 39%, 2047 37%, 2048 35%, 2049 33%, 2050 32%, 2051 31%, 2052 30%, 2053 29%, 2054 27%, 2055 26%, 2056 26%, 2057 25%, 2058 24%, 2059 23%, 2060 22%
+  L1 supported: 4712424 cells, 71.7%, 96.4%, 0.3%
+    within 1, by arrival year: 2026 100%, 2027 100%, 2028 99%, 2029 99%, 2030 98%, 2031 97%, 2032 96%, 2033 95%, 2034 93%, 2035 92%, 2036 91%, 2037 89%, 2038 87%, 2039 87%, 2040 85%, 2041 83%, 2042 84%, 2043 86%, 2044 85%, 2045 90%
+  L2 supported: 75218680 cells, 22.8%, 59.3%, 11.9%
+    within 1, by arrival year: 2026 99%, 2027 99%, 2028 96%, 2029 93%, 2030 91%, 2031 89%, 2032 86%, 2033 83%, 2034 81%, 2035 77%, 2036 75%, 2037 72%, 2038 69%, 2039 67%, 2040 65%, 2041 62%, 2042 60%, 2043 58%, 2044 56%, 2045 54%, 2046 52%, 2047 50%, 2048 49%, 2049 47%, 2050 45%, 2051 44%, 2052 42%, 2053 41%, 2054 40%, 2055 38%, 2056 37%, 2057 36%, 2058 35%, 2059 34%, 2060 33%

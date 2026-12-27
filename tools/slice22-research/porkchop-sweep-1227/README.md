@@ -50,3 +50,34 @@ changed source file stops the run before it starts.
 `b_useful` planner cells where either value is 50 or below; `b_within_01`, `b_within_1` of those, the two agree to 0.1 and 1.
 `r_*_dv` asteroid-departure v-infinity in km/s, `r_*_entry` entry speed at 125 km. `hist` counts part A's cells at C3 50 or
 below by tier, support, arrival year from 2026, and error (0.01, 0.1, 1, 3, 10 km2/s2, above).
+
+## The run (added 2026-12-27)
+
+Hudson's laptop (HUD, Intel Core Ultra 7 255H, Node v26.7.0, commit `2f5237e`), 8 workers, 4,824 s, 57,160,565,699 solves,
+168 checkpoints, 41,906 bodies, 0 errors. `results/` holds its output unchanged; `summarize.py` writes `results/SUMMARY.txt`.
+
+**Both controls hold, with one correction to the checker.** Control 1: 41,890 of 41,890, worst 2.1e-9. Control 2: four bodies
+show a miss over 100 km. All four are failures of the checking routine, not of the site's solver:
+
+| Body | Miss reported | Same arc, Runge-Kutta | Same arc, repaired routine |
+|---|---|---|---|
+| 2023 AR1 | 5.75e9 km | 0.54 km | 0.54 km |
+| 2009 YU6 | 4.32e9 km | 0.38 km | 0.37 km |
+| 468462 | 3.71e9 km | 0.31 km | 0.31 km |
+| 2015 D1 (e > 1) | 1.0e5 km | 4 km | 0.33 km |
+
+The arcs were rebuilt in the cloud with integrated positions, which reproduce the reported misses. Cause: Newton's method
+cycled between two points and ran out of its 100 steps. `sweep.mjs` now halves the bracket when Newton does not close in; the
+run used the version at `2f5237e`. The same routine fills in the days between JPL's weekly records, so the old and the new
+version were compared there: 41,906 bodies, 1,826 weeks each, 153,040,712 calls, no difference over 1 m. The results stand.
+
+**What it says** (leads until a Slice 22 audit repeats it):
+
+- The best C3 a body shows holds up: 90% within 0.39 km2/s2 of the true best, and "25 or below" is right for all but 36 bodies.
+- Single cells do not. The error grows with the arrival year: of the L2 cells at C3 50 or below, 99% are within 1 km2/s2 in 2026,
+  65% in 2040 and 33% in 2060. L2 carries no warning on the site. L1 before its encounter holds at 96% overall.
+- Out-of-date stored orbits are not the main cause: L2 bodies whose stored orbit is right to 1,000 km have 79% of their planner
+  cells within 1, the 761 others 58%.
+- No supported return for the page's best supported cell: 37.1% of L1 bodies (Slice 20 measured 38 of 100). With JPL's positions
+  and Earth data to 2060: none of 41,891.
+- The step of the screening grid costs more than the positions do: median 0.11 against 0.03 km2/s2 on the best C3.
