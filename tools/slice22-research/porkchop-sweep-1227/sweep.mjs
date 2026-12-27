@@ -52,11 +52,12 @@ function fly(s, dt, out) {
   const x = s[0]; const y = s[1]; const z = s[2]; const vx = s[3]; const vy = s[4]; const vz = s[5]; const r0 = Math.sqrt(x * x + y * y + z * z); const al = 2 / r0 - (vx * vx + vy * vy + vz * vz) / GM; const sm = Math.sqrt(GM); const sg = (x * vx + y * vy + z * vz) / sm; const sdt = sm * dt;
   if (dt === 0) { for (let k = 0; k < 6; k += 1) out[k] = s[k]; return; }
   const hx = y * vz - z * vy; const hy = z * vx - x * vz; const hz = x * vy - y * vx; const p = (hx * hx + hy * hy + hz * hz) / GM; const far = sdt / (p / (1 + Math.sqrt(Math.max(0, 1 - p * al)))); // time over the smallest distance: no solution lies beyond it
-  let lo = Math.min(0, far); let hi = Math.max(0, far); let X = al > 0 ? sdt * al : sdt / r0; if (!(X > lo && X < hi)) X = (lo + hi) / 2; let c = 0; let ss = 0; let r = r0; let zz = 0;
-  for (let n = 0; n < 100; n += 1) {
+  let lo = Math.min(0, far); let hi = Math.max(0, far); let X = al > 0 ? sdt * al : sdt / r0; if (!(X > lo && X < hi)) X = (lo + hi) / 2; let c = 0; let ss = 0; let r = r0; let zz = 0; let d1 = hi - lo; let d2 = d1;
+  // The bracket is halved whenever Newton does not close in. Without that, 3 of 835 million arcs cycled (2026-12-27).
+  for (let n = 0; n < 400; n += 1) {
     zz = al * X * X; if (zz > 1e-3) { const q = Math.sqrt(zz); c = (1 - Math.cos(q)) / zz; ss = (q - Math.sin(q)) / (q * zz); } else if (zz < -1e-3) { const q = Math.sqrt(-zz); c = (1 - Math.cosh(q)) / zz; ss = (Math.sinh(q) - q) / (-zz * q); } else { c = 1 / 2 - zz / 24 + zz * zz / 720; ss = 1 / 6 - zz / 120 + zz * zz / 5040; }
     const F = sg * X * X * c + (1 - al * r0) * X * X * X * ss + r0 * X - sdt; r = sg * X * (1 - zz * ss) + (1 - al * r0) * X * X * c + r0; if (F > 0 || (!Number.isFinite(F) && dt > 0)) hi = X; else lo = X;
-    let nx = X - F / r; if (!(nx > lo && nx < hi)) nx = (lo + hi) / 2; if (Math.abs(nx - X) <= 1e-13 * Math.max(1, Math.abs(X))) { X = nx; break; } X = nx;
+    let nx = X - F / r; const st = Math.abs(nx - X); if (!(nx > lo && nx < hi) || (st > d2 / 2 && st > 1e-9 * Math.max(1, Math.abs(X)))) nx = (lo + hi) / 2; d2 = d1; d1 = Math.abs(nx - X); if (Math.abs(nx - X) <= 1e-13 * Math.max(1, Math.abs(X))) { X = nx; break; } X = nx;
   }
   zz = al * X * X; const f = 1 - X * X / r0 * c; const g = dt - X * X * X / sm * ss; out[0] = f * x + g * vx; out[1] = f * y + g * vy; out[2] = f * z + g * vz;
   const R = Math.sqrt(out[0] * out[0] + out[1] * out[1] + out[2] * out[2]); const fd = sm / (R * r0) * X * (zz * ss - 1); const gd = 1 - X * X / R * c; out[3] = fd * x + gd * vx; out[4] = fd * y + gd * vy; out[5] = fd * z + gd * vz;
