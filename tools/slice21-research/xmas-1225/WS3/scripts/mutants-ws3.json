@@ -1,0 +1,448 @@
+{
+ "note": "WS3 mutants. Each is one exact text replacement in the prototype (tw/ws3-range at its last commit); the named test files must fail.",
+ "mutants": [
+  {
+   "name": "M01-span-sentence-from-constant",
+   "rule": "every label from the live range: the sentence under the title",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "  return grid === GRID_PARAMS ? PORKCHOP_DEPARTURE_SPAN_LABEL : `${range.fromUtc}–${range.toUtc}`;",
+   "replace": "  return PORKCHOP_DEPARTURE_SPAN_LABEL;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M02-sampling-grid-label-from-constant",
+   "rule": "every label from the live range: the Sampling grid line",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "  return grid === GRID_PARAMS ? PORKCHOP_GRID_LABEL : formatJdC3GridLabel(grid);",
+   "replace": "  return PORKCHOP_GRID_LABEL;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M03-stack-row-label-from-constant",
+   "rule": "every label from the live range: the Pinned C3 row of the delta-V stack",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "  const liveGridLabel = gridParams === null ? PORKCHOP_GRID_LABEL : gridLabelFor(gridParams);",
+   "replace": "  const liveGridLabel = PORKCHOP_GRID_LABEL;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M04-lock9-step-from-default-grid",
+   "rule": "LOCK-9: the step stated with the lowest C3 is the grid's on screen",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "  return grid.nDep <= 1 ? 0 : (grid.depEndJD - grid.depStartJD) / (grid.nDep - 1);\n}\n\nfunction formatNumber",
+   "replace": "  return grid.nDep <= 1 ? 0 : 5113 / 199;\n}\n\nfunction formatNumber",
+   "tests": [
+    "tests/v2-lowest-c3-accuracy.test.mjs"
+   ]
+  },
+  {
+   "name": "M05-lock9-half-not-halved",
+   "rule": "LOCK-9: half a step is half the step",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "half=${(departureStepDays(props.gridParams) / 2).toFixed(3)} d",
+   "replace": "half=${departureStepDays(props.gridParams).toFixed(3)} d",
+   "tests": [
+    "tests/v2-lowest-c3-accuracy.test.mjs"
+   ]
+  },
+  {
+   "name": "M06-plot-ignores-the-range",
+   "rule": "recompute: the plot computes the range in effect",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "        gridParams,\n        M: 1,",
+   "replace": "        gridParams: GRID_PARAMS,\n        M: 1,",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M07-grid-ignores-the-to-date",
+   "rule": "recompute: both ends of the grid come from the range",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "    depEndJD: range.depEndJD,\n    tofMinDays",
+   "replace": "    depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),\n    tofMinDays",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M08-cell-count-follows-the-range",
+   "rule": "time of flight and cell counts stay fixed (recompute, never crop)",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "    nDep: fixed.nDep,\n    nTof: fixed.nTof,\n  };",
+   "replace": "    nDep: Math.max(2, Math.round((range.depEndJD - range.depStartJD) / 25.693467336683415) + 1),\n    nTof: fixed.nTof,\n  };",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M09-refusal-after-data-bypassed",
+   "rule": "refused: a date after the data",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  if (toIsDate && utcMidnightToJdTdb(toText) > coverage.lastSampleJdTdb) {\n    refusals.push({ reason: 'after-data', param: 'to' });\n  }",
+   "replace": "",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M10-refusal-before-data-bypassed",
+   "rule": "refused: a date before the data",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  if (fromIsDate && utcMidnightToJdTdb(fromText) < coverage.firstSampleJdTdb) {\n    refusals.push({ reason: 'before-data', param: 'from' });\n  }",
+   "replace": "",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M11-refusal-span-minimum-bypassed",
+   "rule": "refused: a span under 60 days",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  if (spanDays !== null && spanDays > 0 && spanDays < MIN_DEPARTURE_SPAN_DAYS) {\n    refusals.push({ reason: 'span-under-minimum', param: 'both' });\n  }",
+   "replace": "",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M12-refusal-order-bypassed",
+   "rule": "refused: from not before to",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  if (spanDays !== null && spanDays <= 0) {\n    refusals.push({ reason: 'from-not-before-to', param: 'both' });\n  }",
+   "replace": "",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M13-refusal-malformed-bypassed",
+   "rule": "refused: a malformed date (2031-02-30 is not a date)",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  return Number.isFinite(utcMillis) && new Date(utcMillis).toISOString().slice(0, 10) === text;",
+   "replace": "  return Number.isFinite(utcMillis);",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M14-span-minimum-is-59",
+   "rule": "the minimum span is 60 days",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "export const MIN_DEPARTURE_SPAN_DAYS = 60;",
+   "replace": "export const MIN_DEPARTURE_SPAN_DAYS = 59;",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M15-equal-dates-accepted",
+   "rule": "from must be before to: equal dates are refused",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  if (spanDays !== null && spanDays <= 0) {",
+   "replace": "  if (spanDays !== null && spanDays < 0) {",
+   "tests": [
+    "tests/v2-departure-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M16-bounds-from-the-constant",
+   "rule": "the bounds come from the loaded data, not from a constant",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "    lastDateUtc: renderedLast,",
+   "replace": "    lastDateUtc: '2040-12-30',",
+   "tests": [
+    "tests/v2-departure-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M17-last-date-one-day-late",
+   "rule": "the last valid date is the last UTC midnight inside the data",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "    lastDateUtc: renderedLast,",
+   "replace": "    lastDateUtc: shiftUtcDate(renderedLast, 1),",
+   "tests": [
+    "tests/v2-departure-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M33-last-date-one-day-early",
+   "rule": "the last valid date is the last UTC midnight inside the data",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "    lastDateUtc: renderedLast,",
+   "replace": "    lastDateUtc: shiftUtcDate(renderedLast, -1),",
+   "tests": [
+    "tests/v2-departure-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M34-first-date-not-moved-forward",
+   "rule": "the first valid date is the first UTC midnight inside the data",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "    firstDateUtc: utcMidnightToJdTdb(renderedFirst) < firstSampleJdTdb ? shiftUtcDate(renderedFirst, 1) : renderedFirst,",
+   "replace": "    firstDateUtc: renderedFirst,",
+   "tests": [
+    "tests/v2-departure-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M35-refused-edit-withdraws-the-pin-note",
+   "rule": "a refused edit changes nothing on screen, the cleared-pin reason included",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "    setRangeRequest(next);\n  }, [rangeCoverage]);",
+   "replace": "    setPinClearedByRange(null);\n    setRangeRequest(next);\n  }, [rangeCoverage]);",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M18-after-data-check-against-the-default-end",
+   "rule": "the bounds come from the loaded data, not from a constant",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  if (toIsDate && utcMidnightToJdTdb(toText) > coverage.lastSampleJdTdb) {",
+   "replace": "  if (toIsDate && utcMidnightToJdTdb(toText) > utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC)) {",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M19-refused-url-falls-back-to-the-default-grid",
+   "rule": "a refused range computes nothing (no clamp, no fallback)",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "  const rangeInEffect = rangeResolution === null ? null : lastAcceptedRange.current;",
+   "replace": "  const rangeInEffect = rangeResolution === null ? null : (lastAcceptedRange.current ?? { fromUtc: PORKCHOP_DEPARTURE_START_UTC, toUtc: PORKCHOP_DEPARTURE_END_UTC, depStartJD: GRID_PARAMS.depStartJD, depEndJD: GRID_PARAMS.depEndJD, spanDays: 5113, isDefault: true });",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M20-refused-edit-rewrites-the-url",
+   "rule": "a refused edit leaves the URL on the range in effect",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "    if (resolution !== null && resolution.kind === 'range') {\n      // The URL names the range in effect; the default range is the URL without `from` and `to`.\n      const urlRequest = resolution.range.isDefault\n        ? DEFAULT_DEPARTURE_RANGE_REQUEST\n        : { from: resolution.range.fromUtc, to: resolution.range.toUtc };",
+   "replace": "    if (resolution !== null) {\n      const urlRequest = next;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M21-reset-leaves-from-and-to-in-the-url",
+   "rule": "Reset returns the URL to its default form",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "    .filter((pair) => pair !== '' && pairKey(pair) !== DEPARTURE_FROM_PARAM && pairKey(pair) !== DEPARTURE_TO_PARAM);",
+   "replace": "    .filter((pair) => pair !== '' && (request.from === null || (pairKey(pair) !== DEPARTURE_FROM_PARAM && pairKey(pair) !== DEPARTURE_TO_PARAM)));",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M22-superseded-result-applied",
+   "rule": "a superseded compute's result is never applied after a newer request",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "    return () => {\n      cancelled = true;\n    };\n  }, [props.client, props.bodyId, props.bodyElements, props.gridParams, props.M, familyToggleEnabled, m1ContourLayerEnabled, propagation]);",
+   "replace": "    return () => {\n      void cancelled;\n    };\n  }, [props.client, props.bodyId, props.bodyElements, props.gridParams, props.M, familyToggleEnabled, m1ContourLayerEnabled, propagation]);",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M23-superseded-pair-still-sends-M1",
+   "rule": "a superseded pair stops after the message in flight",
+   "file": "src/v2/porkchop/dual-m-compute.ts",
+   "find": "  if (isCurrent !== undefined && !isCurrent()) {",
+   "replace": "  if (false) {",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M24-no-queue-second-request-refused",
+   "rule": "a request during a running compute waits; it is not refused",
+   "file": "src/v2/porkchop/serial-client.ts",
+   "find": "    computeGrid: (args) => enqueue(() => client.computeGrid(args)),",
+   "replace": "    computeGrid: (args) => client.computeGrid(args),",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M25-old-grid-stays-under-new-labels",
+   "rule": "nothing computed for the old range is shown under the new range's labels",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "    pinCell(null);\n    setCells(null);\n    setHoverCell(null);",
+   "replace": "    pinCell(null);\n    setHoverCell(null);",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M26-pin-outside-range-kept",
+   "rule": "a pinned cell outside a new range is cleared",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "    if (!isDepartureInsideGrid(repin.depJD, props.gridParams)) {\n      props.onPinnedCellOutsideRange?.(repin);\n      return true;\n    }",
+   "replace": "",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M27-pin-cleared-without-a-reason",
+   "rule": "a cleared pin states its reason",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "      props.onPinnedCellOutsideRange?.(repin);\n      return true;",
+   "replace": "      return true;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M28-page-keeps-the-old-pinned-readout",
+   "rule": "the page's own pinned readout is cleared with the plot's",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "    pendingRepinRef.current = pinIntentRef.current;\n    pinCell(null);",
+   "replace": "    pendingRepinRef.current = pinIntentRef.current;\n    setPinnedCell(null);",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M29-pin-inside-range-dropped",
+   "rule": "a pinned cell inside a new range stays pinned",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "    const cell = getNearestCellForTarget(repin.depJD, repin.tofDays, nextCells, props.gridParams);\n    if (cell !== null) {\n      pinCell(cell);\n    }\n    return true;",
+   "replace": "    return true;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M30-tour-starts-on-a-custom-range",
+   "rule": "the guided tour runs on the default range only",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "    showDlaContours &&\n    gridParams === GRID_PARAMS;",
+   "replace": "    showDlaContours;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M31-default-range-is-a-rebuilt-grid",
+   "rule": "the default range is the page's own grid object (default page unchanged, tour state intact)",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "      : rangeInEffect.isDefault\n        ? GRID_PARAMS\n        : gridParamsForDepartureRange(rangeInEffect, GRID_PARAMS)),",
+   "replace": "      : gridParamsForDepartureRange(rangeInEffect, GRID_PARAMS)),",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M32-default-date-changed",
+   "rule": "no from and no to is 2026-01-01 to 2040-01-01",
+   "file": "src/v2/porkchop/departure-range.ts",
+   "find": "  const toText = request.to ?? PORKCHOP_DEPARTURE_END_UTC;",
+   "replace": "  const toText = request.to ?? coverage.lastDateUtc;",
+   "tests": [
+    "tests/v2-departure-range.test.mjs",
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M36-earlier-cells-shown-until-the-effect",
+   "rule": "the first render after a range change shows no number of the earlier grid",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "  const cells = answered ? cellsState : null;",
+   "replace": "  const cells = cellsState;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M37-earlier-plot-under-the-new-axis-dates",
+   "rule": "the first render after a range change does not keep the earlier plot",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "  const loading = answered ? loadingState : true;",
+   "replace": "  const loading = loadingState;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M38-earlier-pin-in-the-view-for-one-frame",
+   "rule": "the first render after a range change shows no pinned C3 of the earlier grid",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "  const pinnedCell = answered ? pinnedCellState : null;",
+   "replace": "  const pinnedCell = pinnedCellState;",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M39-page-readout-kept-until-the-view-reports",
+   "rule": "the page's own pinned readout goes in the same render as the range",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "        setPinnedReadout(null);\n        setPairedReturnState({ kind: 'empty' });",
+   "replace": "        setPairedReturnState({ kind: 'empty' });",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M40-earlier-return-leg-kept-for-one-frame",
+   "rule": "the return leg paired with the earlier pin goes in the same render as the range",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "        setPinnedReadout(null);\n        setPairedReturnState({ kind: 'empty' });",
+   "replace": "        setPinnedReadout(null);",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M41-same-dates-recompute",
+   "rule": "asking again for the range in effect is not a new grid",
+   "file": "src/v2/app/porkchop/main.ts",
+   "find": "    [rangeInEffect === null, rangeInEffect?.isDefault, rangeInEffect?.fromUtc, rangeInEffect?.toUtc],",
+   "replace": "    [rangeInEffect],",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M42-compute-error-never-shown",
+   "rule": "a compute error is shown for the range that failed",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "      setAnsweredToken(requestToken);\n      setError(nextError.message);",
+   "replace": "      setError(nextError.message);",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  },
+  {
+   "name": "M44-result-never-marked-as-answering",
+   "rule": "a computed grid reaches the screen",
+   "file": "src/v2/porkchop/porkchop-view.ts",
+   "find": "      setAnsweredToken(requestToken);\n      setCells(result.cells);",
+   "replace": "      setCells(result.cells);",
+   "tests": [
+    "tests/v2-porkchop-date-range.test.mjs"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "note": "WS4 step 2 mutants: the MCP 0.3.0 added fields. Each is one exact text replacement in the prototype (tw/ws4-mcp); the MCP is rebuilt and the named compiled tests must fail. C03 and C04 do not compile (the type checker needs both conditions to narrow the types), so they are not test kills; C22 to C24 are the mutants of the same rule that do compile.",
+ "build": "npm --prefix mcp run build",
+ "testCwd": "mcp",
+ "restore": [
+  "mcp/eval/slice15-eval-report.json",
+  "mcp/eval/slice15-eval-summary.md"
+ ],
+ "mutants": [
+  {
+   "name": "C01-absent-fields-reported-as-none",
+   "rule": "a cache made before the supported window is not_computed, not none",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    return { state: 'not_computed', ...EMPTY };",
+   "replace": "    return { state: 'none', ...EMPTY };",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C02-null-fields-reported-as-not-computed",
+   "rule": "four null fields are none",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    return { state: 'none', ...EMPTY };",
+   "replace": "    return { state: 'not_computed', ...EMPTY };",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C03-missing-edge-flag-accepted",
+   "rule": "an incomplete supported window is an error",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    typeof supportedMinC3AtGridEdge !== 'boolean'\n",
+   "replace": "    false\n",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C04-missing-date-accepted",
+   "rule": "an incomplete supported window is an error",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    typeof supportedMinC3Date !== 'string' ||\n",
+   "replace": "",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C05-edge-flag-inverted",
+   "rule": "atGridEdge is the cache's flag",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    atGridEdge: supportedMinC3AtGridEdge\n",
+   "replace": "    atGridEdge: !supportedMinC3AtGridEdge\n",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C06-supported-c3-without-its-source",
+   "rule": "no number without provenance",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    minC3: quantity(supportedMinC3, 'km^2/s^2', { confidence: 'derived', sourceIds: ['screen-cache-boundary'] }),",
+   "replace": "    minC3: quantity(supportedMinC3, 'km^2/s^2', { confidence: 'derived', sourceIds: ['catalog-boundary'] }),",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C07-supported-c3-wrong-unit",
+   "rule": "no number without its unit",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    minC3: quantity(supportedMinC3, 'km^2/s^2',",
+   "replace": "    minC3: quantity(supportedMinC3, 'km/s',",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C08-supported-date-from-the-overall-window",
+   "rule": "the supported window carries its own date",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    minC3Date: supportedMinC3Date,",
+   "replace": "    minC3Date: screen.minC3Date,",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C09-supported-tof-from-the-overall-window",
+   "rule": "the supported window carries its own time of flight",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    minC3TofDays: quantity(supportedMinC3TofDays, 'days',",
+   "replace": "    minC3TofDays: quantity(screen.minC3TofDays ?? 0, 'days',",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C10-half-step-is-the-whole-step",
+   "rule": "R-3: the date is good to HALF a step",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    halfStepDays: quantity(departureStepDays / 2, 'days',",
+   "replace": "    halfStepDays: quantity(departureStepDays, 'days',",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C11-zero-step-accepted",
+   "rule": "no step, no resolution (null)",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "  if (!Number.isFinite(departureStepDays) || departureStepDays <= 0) {",
+   "replace": "  if (!Number.isFinite(departureStepDays) || departureStepDays < 0) {",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C12-step-divides-by-the-column-count",
+   "rule": "the step is the span over columns less one",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "/ 86_400_000 / (nDep - 1) : Number.NaN;",
+   "replace": "/ 86_400_000 / nDep : Number.NaN;",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C13-one-column-gives-a-step",
+   "rule": "one departure column has no step",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "  return nDep > 1 ? (Date.parse(departureEndUtc)",
+   "replace": "  return nDep > 0 ? (Date.parse(departureEndUtc)",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C14-get-body-without-the-supported-window",
+   "rule": "get_body carries the supported window",
+   "file": "mcp/src/tools/catalog-shared.ts",
+   "find": "    supportedWindow: screen === null || l0 ? null : supportedWindowField(screen),",
+   "replace": "    supportedWindow: null,",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C15-get-body-l0-gets-a-window",
+   "rule": "an L0 body gets null",
+   "file": "mcp/src/tools/catalog-shared.ts",
+   "find": "    supportedWindow: screen === null || l0 ? null : supportedWindowField(screen),",
+   "replace": "    supportedWindow: screen === null ? null : supportedWindowField(screen),",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C16-get-body-l0-gets-a-resolution",
+   "rule": "an L0 body gets null",
+   "file": "mcp/src/tools/catalog-shared.ts",
+   "find": "    minC3DateResolution: screen === null || l0 ? null : dateResolutionField(grid.departureStepDays, 'screen-cache-boundary')",
+   "replace": "    minC3DateResolution: screen === null ? null : dateResolutionField(grid.departureStepDays, 'screen-cache-boundary')",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C17-get-body-resolution-from-the-tof-step",
+   "rule": "the resolution is the DEPARTURE step",
+   "file": "mcp/src/tools/catalog-shared.ts",
+   "find": "    minC3DateResolution: screen === null || l0 ? null : dateResolutionField(grid.departureStepDays, 'screen-cache-boundary')",
+   "replace": "    minC3DateResolution: screen === null || l0 ? null : dateResolutionField(grid.tofStepDays, 'screen-cache-boundary')",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C18-search-without-the-supported-window",
+   "rule": "search_bodies carries the supported window",
+   "file": "mcp/src/tools/catalog-shared.ts",
+   "find": "    supportedWindow: supportedWindowField(screen),\n",
+   "replace": "    supportedWindow: null,\n",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C19-search-resolution-from-the-tof-step",
+   "rule": "the resolution is the DEPARTURE step",
+   "file": "mcp/src/tools/catalog-shared.ts",
+   "find": "    minC3DateResolution: dateResolutionField(grid.departureStepDays, 'screen-cache-boundary')\n  };",
+   "replace": "    minC3DateResolution: dateResolutionField(grid.tofStepDays, 'screen-cache-boundary')\n  };",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C20-scan-step-from-the-tof-columns",
+   "rule": "porkchop_scan states the step of its departure axis",
+   "file": "mcp/src/tools/porkchop-scan.ts",
+   "find": "requestedDepartureStepDays(args.departureStart, args.departureEnd, args.gridDeparture),",
+   "replace": "requestedDepartureStepDays(args.departureStart, args.departureEnd, args.gridTof),",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C21-scan-without-the-resolution",
+   "rule": "porkchop_scan carries the resolution",
+   "file": "mcp/src/tools/porkchop-scan.ts",
+   "find": "        minC3DateResolution: dateResolutionField(\n          requestedDepartureStepDays(args.departureStart, args.departureEnd, args.gridDeparture),\n          'grid-compute'\n        )",
+   "replace": "        minC3DateResolution: null",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C22-incomplete-window-reported-as-none",
+   "rule": "an incomplete supported window is an error, not a guess",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "    throw new Error(`Screen cache row ${screen.designation} has an incomplete supported window`);",
+   "replace": "    return { state: 'none', ...EMPTY };",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C23-any-null-field-means-none",
+   "rule": "none needs all four fields null",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "  if (parts.every((part) => part === null)) {",
+   "replace": "  if (parts.some((part) => part === null)) {",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  },
+  {
+   "name": "C24-any-absent-field-means-not-computed",
+   "rule": "not_computed needs all four fields absent",
+   "file": "mcp/src/tools/supported-window.ts",
+   "find": "  if (parts.every((part) => part === undefined)) {",
+   "replace": "  if (parts.some((part) => part === undefined)) {",
+   "tests": [
+    "dist/mcp/test/supported-window.test.js"
+   ]
+  }
+ ]
+}

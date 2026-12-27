@@ -1,0 +1,115 @@
+{
+ "label": "p2",
+ "mode": "live",
+ "seconds": 180,
+ "viewport": "1440x900",
+ "delayRepliesMs": 0,
+ "outcome": "ok",
+ "readyMs": 2776,
+ "errors": [],
+ "host": {
+  "hostname": "vm",
+  "platform": "linux 6.18.44-fc-v5705",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "node": "v22.24.0"
+ },
+ "browser": {
+  "channel": "bundled-chromium",
+  "version": "159.0.8154.112",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "softwareRendered": true
+ },
+ "build": {
+  "kind": "production (vite build)",
+  "commit": "6f8ce455fc246c2f509b83afc78de2ecaf11881f",
+  "dirty": false,
+  "bundle": [
+   "solarSystemV2-BLyz0j2U.js"
+  ]
+ },
+ "frames": {
+  "count": 1431,
+  "p50": 116.80000000000291,
+  "p95": 150,
+  "max": 233.40000000000146,
+  "mean": 125.76953179594709,
+  "fps": 7.95105130567264
+ },
+ "longtasks": {
+  "count": 1442,
+  "p50": 81,
+  "p95": 94,
+  "max": 186,
+  "mean": 81.7260748959778,
+  "totalMs": 117849
+ },
+ "worker": {
+  "requests": 1433,
+  "replies": 1433,
+  "accepted": 1433,
+  "acceptedPerSecond": 7.961111111111111,
+  "acceptedGapMs": {
+   "count": 1432,
+   "p50": 124.39999999850988,
+   "p95": 144.19999999925494,
+   "max": 230.19999999925494,
+   "mean": 125.76145251396674
+  },
+  "handlerMs": {
+   "count": 1433,
+   "p50": 81.30000000074506,
+   "p95": 94.59999999962747,
+   "max": 185.7999999988824,
+   "mean": 82.23642707607122
+  },
+  "rejectedHandlerMs": {
+   "count": 0,
+   "p50": null,
+   "p95": null,
+   "max": null,
+   "mean": null
+  }
+ },
+ "lagSeconds": {
+  "count": 1432,
+  "p50": 0.24020004272460938,
+  "p95": 0.2729001045227051,
+  "max": 0.35639989376068115,
+  "mean": 0.2426841711032324
+ },
+ "heapStart": {
+  "usedJSHeapSize": 130142455,
+  "glBuffers": {
+   "created": 68,
+   "deleted": 0,
+   "bufferDataBytes": 3038962,
+   "live": 68
+  },
+  "metrics": {
+   "Documents": 1,
+   "Nodes": 727,
+   "JSHeapUsedSize": 113216264,
+   "JSHeapTotalSize": 116957184
+  }
+ },
+ "heapEnd": {
+  "usedJSHeapSize": 130458256,
+  "glBuffers": {
+   "created": 68,
+   "deleted": 0,
+   "bufferDataBytes": 3038962,
+   "live": 68
+  },
+  "metrics": {
+   "Documents": 1,
+   "Nodes": 727,
+   "JSHeapUsedSize": 113971380,
+   "JSHeapTotalSize": 116752384
+  }
+ },
+ "title": "Aster V2 — Solar System — 2026 Dec 25 22:55 TDB",
+ "focusedRow": "101955 Bennu (1999 RQ36) (101955)low C3L1APOC3 0.510 km²/s² ",
+ "scrubMs": null,
+ "diag": null
+}

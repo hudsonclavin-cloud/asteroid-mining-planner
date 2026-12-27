@@ -1,0 +1,14 @@
+start 2026-12-26T05:26:22Z host vm node v22.24.0 commit 93ca6a8cb898db0cb3f59f335a21223981c5623c
+(node:18771) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+window 2026-12-25 to 2027-05-24 TDB (151 days), commit 93ca6a8, aster-mission-planner/0.1.0 (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)
+node tools/slice2-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --only=daily-sun.json,daily-mercury.json,daily-venus.json,daily-earth.json,daily-moon.json,daily-mars.json
+node tools/slice3-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --only=daily-jupiter.json,3h-europa.json,6h-ganymede.json,12h-callisto.json
+node tools/slice3-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --io-extension --only=1h-io.json
+node tools/slice6-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --only=mars-1d.json,phobos-30m.json,deimos-1h.json
+node tools/slice4-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --only=daily-saturn.json,12h-titan.json,3h-rhea.json,daily-iapetus.json,3h-dione.json
+node tools/slice4-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --tethys-extension --only=1h-tethys.json
+node tools/slice4-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --mimas-extension --only=1h-mimas.json
+node tools/slice4-research/fetch-horizons.mjs 2026-12-25 2027-05-24 --enceladus-extension --only=1h-enceladus.json
+wrote 4 rolling files and tools/slice21-research/sky-roll/provenance.json; 22 Horizons requests; started 2026-12-26T05:26:22.645Z, ended 2026-12-26T05:26:46.748Z
+end 2026-12-26T05:26:46Z exit 0

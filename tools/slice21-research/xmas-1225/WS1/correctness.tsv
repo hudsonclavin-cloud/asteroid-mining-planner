@@ -1,0 +1,21 @@
+prototype	comparison	sampled_times	comparisons_time_x_camera	drawn_instances_compared	max_abs_difference	cell_or_visible_count_mismatches	pick_rays	pick_hits	pick_mismatches	first_differing_offset_s	source_file
+p1	control: unfixed against unfixed (must be clean)	20	80	1499895	0	0	16000	5762	0	none	correctness-p1.json
+p1	control: check forced to "unchanged" (must be caught)	20	80	1499895	Infinity (different instance counts)	80	16000	5762	5360	0	correctness-p1.json
+p1	control: never rebuilds after its first update (must be caught)	20	80	1499895	Infinity (different instance counts)	55	16000	5762	2005	600	correctness-p1.json
+p1	prototype p1 against unfixed	20	80	1499895	0	0	16000	5762	0	none	correctness-p1.json
+p2	control: unfixed against unfixed (must be clean)	20	80	1499895	0	0	16000	5762	0	none	correctness-p2.json
+p2	control: check forced to "unchanged" (must be caught)	20	80	1499895	Infinity (different instance counts)	80	16000	5762	5360	0	correctness-p2.json
+p2	control: never rebuilds after its first update (must be caught)	20	80	1499895	Infinity (different instance counts)	55	16000	5762	2005	600	correctness-p2.json
+p2	prototype p2 against unfixed	20	80	1499895	0	0	16000	5762	0	none	correctness-p2.json
+p13	control: unfixed against unfixed (must be clean)	20	80	1499895	0	0	16000	5762	0	none	correctness-p13.json
+p13	control: check forced to "unchanged" (must be caught)	20	80	1499895	Infinity (different instance counts)	80	16000	5762	5360	0	correctness-p13.json
+p13	control: never rebuilds after its first update (must be caught)	20	80	1499895	Infinity (different instance counts)	55	16000	5762	2005	600	correctness-p13.json
+p13	prototype p13 against unfixed	20	80	1499895	0	0	16000	5762	0	none	correctness-p13.json
+p123	control: unfixed against unfixed (must be clean)	20	80	1499895	0	0	16000	5762	0	none	correctness-p123.json
+p123	control: check forced to "unchanged" (must be caught)	20	80	1499895	Infinity (different instance counts)	80	16000	5762	5360	0	correctness-p123.json
+p123	control: never rebuilds after its first update (must be caught)	20	80	1499895	Infinity (different instance counts)	55	16000	5762	2005	600	correctness-p123.json
+p123	prototype p123 against unfixed	20	80	1499895	0	0	16000	5762	0	none	correctness-p123.json
+final-uir1	control: unfixed against unfixed (must be clean)	20	80	1499895	0	0	16000	5762	0	none	correctness-final-uir1.json
+final-uir1	control: check forced to "unchanged" (must be caught)	20	80	1499895	Infinity (different instance counts)	80	16000	5762	5360	0	correctness-final-uir1.json
+final-uir1	control: never rebuilds after its first update (must be caught)	20	80	1499895	Infinity (different instance counts)	55	16000	5762	2005	600	correctness-final-uir1.json
+final-uir1	prototype final-uir1 against unfixed	20	80	1499895	0	0	16000	5762	0	none	correctness-final-uir1.json

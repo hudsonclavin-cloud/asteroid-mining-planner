@@ -1,0 +1,27 @@
+{
+ "host": "vm",
+ "node": "v22.24.0",
+ "platform": "linux x64",
+ "compiledFrom": {
+  "clone": "/root/aster-xmas-1225-A/tw/ws3-mcp",
+  "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+  "srcDirty": false,
+  "entries": [
+   "core/propagators/keplerian.ts",
+   "core/constants/physical.ts",
+   "core/constants/bodies.ts",
+   "core/units.ts"
+  ],
+  "node": "v22.24.0"
+ },
+ "earthJ2": {
+  "j2": 0.00108262545,
+  "radiusKm": 6378.1366,
+  "pole": [
+   0,
+   0,
+   1
+  ]
+ },
+ "route": "GBS extrapolation, tolerance 1e-14 (primary)"
+}

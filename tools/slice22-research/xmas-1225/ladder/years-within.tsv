@@ -1,0 +1,81 @@
+body	band	rung	years_within_1e3_km	years_within_1e4_km	years_within_1e5_km	first_date_over_1e3_km	first_date_over_1e4_km	first_date_over_1e5_km
+433	nea	rung1_sun_only	0.12	0.36	1.51	2026-02-12	2026-05-14	2027-07-08
+433	nea	rung2_plus_planets_and_moon	12.40	whole window (19.99)	whole window (19.99)	2038-05-27	never	never
+433	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+433	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+99942	nea	rung1_sun_only	0.17	0.46	1.65	2026-03-05	2026-06-18	2027-08-26
+99942	nea	rung2_plus_planets_and_moon	3.30	3.32	3.45	2029-04-19	2029-04-26	2029-06-14
+99942	nea	rung3_plus_solar_relativity	3.53	4.33	13.78	2029-07-12	2030-05-02	2039-10-13
+99942	nea	rung4_plus_13_large_asteroids	3.53	4.48	14.97	2029-07-12	2030-06-27	2040-12-20
+105140	nea	rung1_sun_only	0.17	0.44	2.17	2026-03-05	2026-06-11	2028-03-02
+105140	nea	rung2_plus_planets_and_moon	6.09	whole window (19.99)	whole window (19.99)	2032-02-05	never	never
+105140	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+105140	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+163693	nea	rung1_sun_only	0.13	0.36	4.20	2026-02-19	2026-05-14	2030-03-14
+163693	nea	rung2_plus_planets_and_moon	10.02	whole window (19.99)	whole window (19.99)	2036-01-10	never	never
+163693	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+163693	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+1979 XB	nea	rung1_sun_only	0.15	0.44	1.97	2026-02-26	2026-06-11	2027-12-23
+1979 XB	nea	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+1979 XB	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+1979 XB	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2017 UR52	nea	rung1_sun_only	0.12	0.33	1.03	2026-02-12	2026-04-30	2027-01-14
+2017 UR52	nea	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2017 UR52	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2017 UR52	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+12P	comet	rung1_sun_only	0.13	0.36	1.13	2026-02-19	2026-05-14	2027-02-18
+12P	comet	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+12P	comet	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+12P	comet	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2025 VP	nea	rung1_sun_only	0.25	0.59	1.46	2026-04-02	2026-08-06	2027-06-17
+2025 VP	nea	rung2_plus_planets_and_moon	7.90	whole window (19.99)	whole window (19.99)	2033-11-24	never	never
+2025 VP	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2025 VP	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2022 BG4	nea	rung1_sun_only	0.12	0.33	0.98	2026-02-12	2026-04-30	2026-12-24
+2022 BG4	nea	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2022 BG4	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2022 BG4	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2014 PP69	nea	rung1_sun_only	0.12	0.33	1.02	2026-02-12	2026-04-30	2027-01-07
+2014 PP69	nea	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2014 PP69	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2014 PP69	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2021 CG6	nea	rung1_sun_only	0.06	0.19	0.56	2026-01-22	2026-03-12	2026-07-23
+2021 CG6	nea	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2021 CG6	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2021 CG6	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2010 KD	nea	rung1_sun_only	0.23	0.59	2.78	2026-03-26	2026-08-06	2028-10-12
+2010 KD	nea	rung2_plus_planets_and_moon	10.83	whole window (19.99)	whole window (19.99)	2036-10-30	never	never
+2010 KD	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2010 KD	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2019 SE9	nea	rung1_sun_only	0.15	0.40	1.42	2026-02-26	2026-05-28	2027-06-03
+2019 SE9	nea	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2019 SE9	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2019 SE9	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2024 BB8	nea	rung1_sun_only	0.19	0.59	1.23	2026-03-12	2026-08-06	2027-03-25
+2024 BB8	nea	rung2_plus_planets_and_moon	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2024 BB8	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2024 BB8	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2025 KP4	nea	rung1_sun_only	0.33	0.71	1.57	2026-04-30	2026-09-17	2027-07-29
+2025 KP4	nea	rung2_plus_planets_and_moon	0.34	0.79	4.79	2026-05-07	2026-10-15	2030-10-17
+2025 KP4	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2025 KP4	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+3D	comet	rung1_sun_only	0.15	0.42	1.26	2026-02-26	2026-06-04	2027-04-08
+3D	comet	rung2_plus_planets_and_moon	5.79	6.34	11.75	2031-10-16	2032-05-06	2037-10-01
+3D	comet	rung3_plus_solar_relativity	5.81	6.34	11.75	2031-10-23	2032-05-06	2037-10-01
+3D	comet	rung4_plus_13_large_asteroids	5.81	6.34	11.75	2031-10-23	2032-05-06	2037-10-01
+323P	comet	rung1_sun_only	0.06	0.15	0.38	2026-01-22	2026-02-26	2026-05-21
+323P	comet	rung2_plus_planets_and_moon	3.60	4.50	7.00	2029-08-09	2030-07-04	2032-12-30
+323P	comet	rung3_plus_solar_relativity	3.66	4.54	7.00	2029-08-30	2030-07-18	2032-12-30
+323P	comet	rung4_plus_13_large_asteroids	3.66	4.54	7.00	2029-08-30	2030-07-18	2032-12-30
+2012 UE34	nea	rung1_sun_only	0.15	0.44	1.30	2026-02-26	2026-06-11	2027-04-22
+2012 UE34	nea	rung2_plus_planets_and_moon	15.27	15.33	15.68	2041-04-11	2041-05-02	2041-09-05
+2012 UE34	nea	rung3_plus_solar_relativity	15.87	19.82	whole window (19.99)	2041-11-14	2045-10-26	never
+2012 UE34	nea	rung4_plus_13_large_asteroids	15.81	18.69	whole window (19.99)	2041-10-24	2044-09-08	never
+2025 HH	nea	rung1_sun_only	0.17	0.44	1.38	2026-03-05	2026-06-11	2027-05-20
+2025 HH	nea	rung2_plus_planets_and_moon	5.96	19.38	19.64	2031-12-18	2045-05-18	2045-08-24
+2025 HH	nea	rung3_plus_solar_relativity	19.82	whole window (19.99)	whole window (19.99)	2045-10-26	never	never
+2025 HH	nea	rung4_plus_13_large_asteroids	19.78	whole window (19.99)	whole window (19.99)	2045-10-12	never	never
+2026 BX8	nea	rung1_sun_only	0.06	0.19	0.88	2026-01-22	2026-03-12	2026-11-19
+2026 BX8	nea	rung2_plus_planets_and_moon	3.78	13.97	whole window (19.99)	2029-10-11	2039-12-22	never
+2026 BX8	nea	rung3_plus_solar_relativity	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never
+2026 BX8	nea	rung4_plus_13_large_asteroids	whole window (19.99)	whole window (19.99)	whole window (19.99)	never	never	never

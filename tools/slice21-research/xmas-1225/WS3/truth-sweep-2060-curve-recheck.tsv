@@ -1,0 +1,5 @@
+body	range	outcome	columns	on_line_dla_on_215	on_line_dla_on_150	on_line_dla_off_215	on_line_dla_off_150	moved_40px_dla_on_215	moved_40px_dla_off_215	moved_40px_dla_off_150	verdict (dla off, 215: on >= 0.6 and moved <= 0.2)
+99942	D1-default	settled	32	0.906	0.906	1.000	1.000	0.188	0.188	0.438	match
+99942	D5-whole-coverage-to-2060	settled	13	0.923	0.923	1.000	1.000	0.231	0.231	0.385	MISMATCH
+101955	D1-default	settled	64	0.750	0.844	1.000	1.000	0.047	0.031	0.453	match
+101955	D5-whole-coverage-to-2060	settled	26	0.462	0.692	0.923	1.000	0.038	0.038	0.462	match

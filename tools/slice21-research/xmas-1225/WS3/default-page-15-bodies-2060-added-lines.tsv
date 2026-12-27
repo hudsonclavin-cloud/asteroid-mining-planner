@@ -1,0 +1,511 @@
+comparison	page	line
+base vs prototype	default 2020 FK3	[[COPY-WS3-01]]
+base vs prototype	default 2020 FK3	[[COPY-WS3-02]]
+base vs prototype	default 2020 FK3	[[COPY-WS3-03]]
+base vs prototype	default 2020 FK3	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 FK3 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 2020 FK3 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 2020 FK3 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 2020 FK3 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 FK3 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 2020 FK3 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 2020 FK3 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 2020 FK3 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 FK3 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 2020 FK3 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 2020 FK3 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 2020 FK3 pinned 100,50	Departs the asteroid 2036 Jul 07 · arrives at Earth 2041 Mar 30 · 1726.629 d flight · 258.515 d at the asteroid
+base vs prototype	default 2020 FK3 pinned 100,50	Asteroid-departure v∞ 0.705 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 2020 FK3 pinned 100,50	Earth-arrival v∞ 9.674 km/s · arrival C3 93.592839 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 2020 FK3 pinned 100,50	Arrival declination -3.4° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 2020 FK3 pinned 100,50	Natural entry speed 14.703 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile
+base vs prototype	default 2020 FK3 pinned 100,50	Entry-control Δv 5.047 km/s — a burn on approach that lowers the entry speed to 12 km/s
+base vs prototype	default 2020 FK3 pinned 100,50	Revolutions: M=1, left branch
+base vs prototype	default 2020 FK3 pinned 100,50	Asteroid position propagated 10.2 years from its orbit epoch (2026 May 01)
+base vs prototype	default 2020 FK3 pinned 100,50	1196 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2020 FK3 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 FK3 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 2020 FK3 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 2020 FK3 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 2020 FK3 pinned 163,12	Departs the asteroid 2039 Sep 23 · arrives at Earth 2044 Jun 15 · 1726.629 d flight · 443.678 d at the asteroid
+base vs prototype	default 2020 FK3 pinned 163,12	Asteroid-departure v∞ 0.715 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 2020 FK3 pinned 163,12	Earth-arrival v∞ 9.027 km/s · arrival C3 81.492248 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 2020 FK3 pinned 163,12	Arrival declination -24.5° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 2020 FK3 pinned 163,12	Natural entry speed 14.286 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile
+base vs prototype	default 2020 FK3 pinned 163,12	Entry-control Δv 4.400 km/s — a burn on approach that lowers the entry speed to 12 km/s
+base vs prototype	default 2020 FK3 pinned 163,12	Revolutions: M=1, left branch
+base vs prototype	default 2020 FK3 pinned 163,12	Asteroid position propagated 13.4 years from its orbit epoch (2026 May 01)
+base vs prototype	default 2020 FK3 pinned 163,12	1167 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2020 FK3 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 FK3 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 2020 FK3 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 2020 FK3 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 2020 FK3 pinned 199,99	Return departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.
+base vs prototype	default 2020 FK3 pinned 199,99	Departs the asteroid 2045 Jan 22 · arrives at Earth 2049 Mar 13 · 1510.783 d flight · 22.523 d at the asteroid
+base vs prototype	default 2020 FK3 pinned 199,99	Asteroid-departure v∞ 0.704 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 2020 FK3 pinned 199,99	Earth-arrival v∞ 12.293 km/s · arrival C3 151.126125 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 2020 FK3 pinned 199,99	Arrival declination -2.0° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 2020 FK3 pinned 199,99	Natural entry speed 16.544 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile
+base vs prototype	default 2020 FK3 pinned 199,99	Entry-control Δv 7.666 km/s — a burn on approach that lowers the entry speed to 12 km/s
+base vs prototype	default 2020 FK3 pinned 199,99	Revolutions: M=1, left branch
+base vs prototype	default 2020 FK3 pinned 199,99	Orbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L2
+base vs prototype	default 2020 FK3 pinned 199,99	Asteroid position propagated 18.7 years from its orbit epoch (2026 May 01)
+base vs prototype	default 2020 FK3 pinned 199,99	Not evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.
+base vs prototype	default 2020 FK3 pinned 199,99	Vectors and constants
+base vs prototype	default 2020 FK3 pinned 199,99	Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)
+base vs prototype	default 2020 FK3 pinned 199,99	1075 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2020 FK3 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 99942	[[COPY-WS3-01]]
+base vs prototype	default 99942	[[COPY-WS3-02]]
+base vs prototype	default 99942	[[COPY-WS3-03]]
+base vs prototype	default 99942	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 99942 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 99942 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 99942 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 99942 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 99942 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 99942 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 99942 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 99942 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 99942 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 99942 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 99942 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 99942 pinned 100,50	19999 return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter — show them
+base vs prototype	default 99942 pinned 100,50	1395 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 99942 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 99942 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 99942 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 99942 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 99942 pinned 163,12	20000 return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter — show them
+base vs prototype	default 99942 pinned 163,12	1212 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 99942 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 99942 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 99942 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 99942 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 99942 pinned 199,99	No return departs the asteroid before the 2028-09-12 Earth encounter within the search window — turn off the filter
+base vs prototype	default 99942 pinned 199,99	19996 return cells hidden: they depart the asteroid at or after the 2028-09-12 Earth encounter — show them
+base vs prototype	default 99942 pinned 199,99	1223 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 99942 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 101955	[[COPY-WS3-01]]
+base vs prototype	default 101955	[[COPY-WS3-02]]
+base vs prototype	default 101955	[[COPY-WS3-03]]
+base vs prototype	default 101955	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 101955 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 101955 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 101955 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 101955 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 101955 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 101955 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 101955 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 101955 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 101955 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 101955 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 101955 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 101955 pinned 100,50	7000 return cells hidden: they depart the asteroid at or after the 2037-02-11 Earth encounter — show them
+base vs prototype	default 101955 pinned 100,50	1186 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 101955 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 101955 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 101955 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 101955 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 101955 pinned 163,12	20000 return cells hidden: they depart the asteroid at or after the 2037-02-11 Earth encounter — show them
+base vs prototype	default 101955 pinned 163,12	1025 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 101955 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 101955 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 101955 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 101955 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 101955 pinned 199,99	No return departs the asteroid before the 2037-02-11 Earth encounter within the search window — turn off the filter
+base vs prototype	default 101955 pinned 199,99	19996 return cells hidden: they depart the asteroid at or after the 2037-02-11 Earth encounter — show them
+base vs prototype	default 101955 pinned 199,99	1230 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 101955 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 25143	[[COPY-WS3-01]]
+base vs prototype	default 25143	[[COPY-WS3-02]]
+base vs prototype	default 25143	[[COPY-WS3-03]]
+base vs prototype	default 25143	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 25143 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 25143 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 25143 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 25143 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 25143 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 25143 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 25143 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 25143 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 25143 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 25143 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 25143 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 25143 pinned 100,50	19937 return cells hidden: they depart the asteroid at or after the 2033-03-23 Earth encounter — show them
+base vs prototype	default 25143 pinned 100,50	1328 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 25143 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 25143 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 25143 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 25143 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 25143 pinned 163,12	19922 return cells hidden: they depart the asteroid at or after the 2033-03-23 Earth encounter — show them
+base vs prototype	default 25143 pinned 163,12	1316 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 25143 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 25143 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 25143 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 25143 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 25143 pinned 199,99	No return departs the asteroid before the 2033-03-23 Earth encounter within the search window — turn off the filter
+base vs prototype	default 25143 pinned 199,99	19940 return cells hidden: they depart the asteroid at or after the 2033-03-23 Earth encounter — show them
+base vs prototype	default 25143 pinned 199,99	1317 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 25143 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 162173	[[COPY-WS3-01]]
+base vs prototype	default 162173	[[COPY-WS3-02]]
+base vs prototype	default 162173	[[COPY-WS3-03]]
+base vs prototype	default 162173	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 162173 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 162173 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 162173 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 162173 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 162173 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 162173 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 162173 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 162173 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 162173 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 162173 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 162173 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 162173 pinned 100,50	19995 return cells hidden: they depart the asteroid at or after the 2033-12-21 Earth encounter — show them
+base vs prototype	default 162173 pinned 100,50	1048 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 162173 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 162173 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 162173 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 162173 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 162173 pinned 163,12	19994 return cells hidden: they depart the asteroid at or after the 2033-12-21 Earth encounter — show them
+base vs prototype	default 162173 pinned 163,12	1198 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 162173 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 162173 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 162173 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 162173 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 162173 pinned 199,99	No return departs the asteroid before the 2033-12-21 Earth encounter within the search window — turn off the filter
+base vs prototype	default 162173 pinned 199,99	19999 return cells hidden: they depart the asteroid at or after the 2033-12-21 Earth encounter — show them
+base vs prototype	default 162173 pinned 199,99	1087 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 162173 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 433	[[COPY-WS3-01]]
+base vs prototype	default 433	[[COPY-WS3-02]]
+base vs prototype	default 433	[[COPY-WS3-03]]
+base vs prototype	default 433	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 433 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 433 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 433 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 433 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 433 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 433 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 433 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 433 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 433 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 433 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 433 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 433 pinned 100,50	734 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 433 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 433 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 433 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 433 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 433 pinned 163,12	724 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 433 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 433 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 433 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 433 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 433 pinned 199,99	Return departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.
+base vs prototype	default 433 pinned 199,99	Departs the asteroid 2045 Jan 08 · arrives at Earth 2047 Jan 25 · 747.020 d flight · 8.000 d at the asteroid
+base vs prototype	default 433 pinned 199,99	Asteroid-departure v∞ 1.176 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 433 pinned 199,99	Earth-arrival v∞ 7.286 km/s · arrival C3 53.092622 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 433 pinned 199,99	Arrival declination -77.8° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 433 pinned 199,99	Natural entry speed 13.254 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile
+base vs prototype	default 433 pinned 199,99	Entry-control Δv 2.659 km/s — a burn on approach that lowers the entry speed to 12 km/s
+base vs prototype	default 433 pinned 199,99	Revolutions: M=1, right branch
+base vs prototype	default 433 pinned 199,99	Orbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L2
+base vs prototype	default 433 pinned 199,99	Asteroid position propagated 18.7 years from its orbit epoch (2026 May 01)
+base vs prototype	default 433 pinned 199,99	Not evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.
+base vs prototype	default 433 pinned 199,99	Vectors and constants
+base vs prototype	default 433 pinned 199,99	Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)
+base vs prototype	default 433 pinned 199,99	680 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 433 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 3200	[[COPY-WS3-01]]
+base vs prototype	default 3200	[[COPY-WS3-02]]
+base vs prototype	default 3200	[[COPY-WS3-03]]
+base vs prototype	default 3200	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 3200 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 3200 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 3200 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 3200 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 3200 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 3200 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 3200 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 3200 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 3200 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 3200 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 3200 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 3200 pinned 100,50	215 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 3200 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 3200 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 3200 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 3200 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 3200 pinned 163,12	206 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 3200 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 3200 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 3200 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 3200 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 3200 pinned 199,99	Return departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.
+base vs prototype	default 3200 pinned 199,99	Departs the asteroid 2045 Jun 13 · arrives at Earth 2047 Dec 13 · 913.056 d flight · 164.118 d at the asteroid
+base vs prototype	default 3200 pinned 199,99	Asteroid-departure v∞ 0.570 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 3200 pinned 199,99	Earth-arrival v∞ 33.587 km/s · arrival C3 1128.098403 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 3200 pinned 199,99	Arrival declination -32.3° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 3200 pinned 199,99	Natural entry speed 35.365 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile
+base vs prototype	default 3200 pinned 199,99	Entry-control Δv 28.960 km/s — a burn on approach that lowers the entry speed to 12 km/s
+base vs prototype	default 3200 pinned 199,99	Revolutions: M=1, left branch
+base vs prototype	default 3200 pinned 199,99	Orbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L2
+base vs prototype	default 3200 pinned 199,99	Asteroid position propagated 19.1 years from its orbit epoch (2026 May 01)
+base vs prototype	default 3200 pinned 199,99	Not evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.
+base vs prototype	default 3200 pinned 199,99	Vectors and constants
+base vs prototype	default 3200 pinned 199,99	Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)
+base vs prototype	default 3200 pinned 199,99	400 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 3200 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 469219	[[COPY-WS3-01]]
+base vs prototype	default 469219	[[COPY-WS3-02]]
+base vs prototype	default 469219	[[COPY-WS3-03]]
+base vs prototype	default 469219	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 469219 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 469219 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 469219 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 469219 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 469219 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 469219 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 469219 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 469219 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 469219 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 469219 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 469219 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 469219 pinned 100,50	20000 return cells hidden: they depart the asteroid at or after the 2026-11-05 Earth encounter — show them
+base vs prototype	default 469219 pinned 100,50	1194 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 469219 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 469219 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 469219 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 469219 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 469219 pinned 163,12	20000 return cells hidden: they depart the asteroid at or after the 2026-11-05 Earth encounter — show them
+base vs prototype	default 469219 pinned 163,12	1220 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 469219 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 469219 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 469219 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 469219 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 469219 pinned 199,99	No return departs the asteroid before the 2026-11-05 Earth encounter within the search window — turn off the filter
+base vs prototype	default 469219 pinned 199,99	20000 return cells hidden: they depart the asteroid at or after the 2026-11-05 Earth encounter — show them
+base vs prototype	default 469219 pinned 199,99	1319 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 469219 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2017 LD	[[COPY-WS3-01]]
+base vs prototype	default 2017 LD	[[COPY-WS3-02]]
+base vs prototype	default 2017 LD	[[COPY-WS3-03]]
+base vs prototype	default 2017 LD	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2017 LD pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 2017 LD pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 2017 LD pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 2017 LD pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2017 LD pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 2017 LD pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 2017 LD pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 2017 LD pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2017 LD pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 2017 LD pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 2017 LD pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 2017 LD pinned 100,50	1332 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2017 LD pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2017 LD pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 2017 LD pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 2017 LD pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 2017 LD pinned 163,12	1329 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2017 LD pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2017 LD pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 2017 LD pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 2017 LD pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 2017 LD pinned 199,99	Return departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.
+base vs prototype	default 2017 LD pinned 199,99	Departs the asteroid 2045 Jan 08 · arrives at Earth 2045 Jul 09 · 182.500 d flight · 8.000 d at the asteroid
+base vs prototype	default 2017 LD pinned 199,99	Asteroid-departure v∞ 0.783 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 2017 LD pinned 199,99	Earth-arrival v∞ 3.914 km/s · arrival C3 15.316869 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 2017 LD pinned 199,99	Arrival declination 0.9° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 2017 LD pinned 199,99	Natural entry speed 11.743 km/s (inertial, at 125 km altitude) — within the NHATS 12 km/s entry profile
+base vs prototype	default 2017 LD pinned 199,99	Revolutions: M=0, single branch
+base vs prototype	default 2017 LD pinned 199,99	Orbit elements: computed from a JPL Horizons state vector at 2026 May 01 (replacing JPL SBDB's elements) · tier L1
+base vs prototype	default 2017 LD pinned 199,99	Asteroid position propagated 18.7 years from its orbit epoch (2026 May 01)
+base vs prototype	default 2017 LD pinned 199,99	Not evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.
+base vs prototype	default 2017 LD pinned 199,99	Vectors and constants
+base vs prototype	default 2017 LD pinned 199,99	Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)
+base vs prototype	default 2017 LD pinned 199,99	15720 return cells hidden: they depart the asteroid at or after the 2045-06-06 Earth encounter — show them
+base vs prototype	default 2017 LD pinned 199,99	1385 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2017 LD pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2062	[[COPY-WS3-01]]
+base vs prototype	default 2062	[[COPY-WS3-02]]
+base vs prototype	default 2062	[[COPY-WS3-03]]
+base vs prototype	default 2062	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2062 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 2062 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 2062 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 2062 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2062 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 2062 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 2062 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 2062 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2062 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 2062 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 2062 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 2062 pinned 100,50	20000 return cells hidden: they depart the asteroid at or after the 2031-07-23 Venus encounter — show them
+base vs prototype	default 2062 pinned 100,50	466 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2062 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2062 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 2062 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 2062 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 2062 pinned 163,12	20000 return cells hidden: they depart the asteroid at or after the 2031-07-23 Venus encounter — show them
+base vs prototype	default 2062 pinned 163,12	438 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2062 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2062 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 2062 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 2062 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 2062 pinned 199,99	No return departs the asteroid before the 2031-07-23 Venus encounter within the search window — turn off the filter
+base vs prototype	default 2062 pinned 199,99	20000 return cells hidden: they depart the asteroid at or after the 2031-07-23 Venus encounter — show them
+base vs prototype	default 2062 pinned 199,99	500 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2062 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 4947	[[COPY-WS3-01]]
+base vs prototype	default 4947	[[COPY-WS3-02]]
+base vs prototype	default 4947	[[COPY-WS3-03]]
+base vs prototype	default 4947	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 4947 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 4947 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 4947 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 4947 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 4947 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 4947 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 4947 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 4947 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 4947 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 4947 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 4947 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 4947 pinned 100,50	19991 return cells hidden: they depart the asteroid at or after the 2031-04-20 Mars encounter — show them
+base vs prototype	default 4947 pinned 100,50	560 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 4947 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 4947 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 4947 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 4947 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 4947 pinned 163,12	19995 return cells hidden: they depart the asteroid at or after the 2031-04-20 Mars encounter — show them
+base vs prototype	default 4947 pinned 163,12	403 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 4947 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 4947 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 4947 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 4947 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 4947 pinned 199,99	No return departs the asteroid before the 2031-04-20 Mars encounter within the search window — turn off the filter
+base vs prototype	default 4947 pinned 199,99	19994 return cells hidden: they depart the asteroid at or after the 2031-04-20 Mars encounter — show them
+base vs prototype	default 4947 pinned 199,99	396 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 4947 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2008 DB	[[COPY-WS3-01]]
+base vs prototype	default 2008 DB	[[COPY-WS3-02]]
+base vs prototype	default 2008 DB	[[COPY-WS3-03]]
+base vs prototype	default 2008 DB	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2008 DB pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 2008 DB pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 2008 DB pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 2008 DB pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2008 DB pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 2008 DB pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 2008 DB pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 2008 DB pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2008 DB pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 2008 DB pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 2008 DB pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 2008 DB pinned 100,50	20000 return cells hidden: they depart the asteroid at or after the 2032-08-14 Moon encounter — show them
+base vs prototype	default 2008 DB pinned 100,50	1262 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2008 DB pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2008 DB pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 2008 DB pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 2008 DB pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 2008 DB pinned 163,12	20000 return cells hidden: they depart the asteroid at or after the 2032-08-14 Moon encounter — show them
+base vs prototype	default 2008 DB pinned 163,12	1279 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2008 DB pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2008 DB pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 2008 DB pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 2008 DB pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 2008 DB pinned 199,99	No return departs the asteroid before the 2032-08-14 Moon encounter within the search window — turn off the filter
+base vs prototype	default 2008 DB pinned 199,99	20000 return cells hidden: they depart the asteroid at or after the 2032-08-14 Moon encounter — show them
+base vs prototype	default 2008 DB pinned 199,99	1210 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2008 DB pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 CD3	[[COPY-WS3-01]]
+base vs prototype	default 2020 CD3	[[COPY-WS3-02]]
+base vs prototype	default 2020 CD3	[[COPY-WS3-03]]
+base vs prototype	default 2020 CD3	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 CD3 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 2020 CD3 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 2020 CD3 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 2020 CD3 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 CD3 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 2020 CD3 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 2020 CD3 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 2020 CD3 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 CD3 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 2020 CD3 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 2020 CD3 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 2020 CD3 pinned 100,50	1279 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2020 CD3 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 CD3 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 2020 CD3 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 2020 CD3 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 2020 CD3 pinned 163,12	Departs the asteroid 2040 May 27 · arrives at Earth 2042 May 27 · 730.417 d flight · 690.563 d at the asteroid
+base vs prototype	default 2020 CD3 pinned 163,12	Asteroid-departure v∞ 1.110 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 2020 CD3 pinned 163,12	Earth-arrival v∞ 0.796 km/s · arrival C3 0.633780 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 2020 CD3 pinned 163,12	Arrival declination -30.7° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 2020 CD3 pinned 163,12	Natural entry speed 11.100 km/s (inertial, at 125 km altitude) — within the NHATS 12 km/s entry profile
+base vs prototype	default 2020 CD3 pinned 163,12	Asteroid position propagated 14.1 years from its orbit epoch (2026 May 01)
+base vs prototype	default 2020 CD3 pinned 163,12	1257 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2020 CD3 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2020 CD3 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 2020 CD3 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 2020 CD3 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 2020 CD3 pinned 199,99	No return departs the asteroid before the 2044-03-20 Earth encounter within the search window — turn off the filter
+base vs prototype	default 2020 CD3 pinned 199,99	20000 return cells hidden: they depart the asteroid at or after the 2044-03-20 Earth encounter — show them
+base vs prototype	default 2020 CD3 pinned 199,99	1448 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2020 CD3 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2015 D1	[[COPY-WS3-01]]
+base vs prototype	default 2015 D1	[[COPY-WS3-02]]
+base vs prototype	default 2015 D1	[[COPY-WS3-03]]
+base vs prototype	default 2024 XA1	[[COPY-WS3-01]]
+base vs prototype	default 2024 XA1	[[COPY-WS3-02]]
+base vs prototype	default 2024 XA1	[[COPY-WS3-03]]
+base vs prototype	default 2024 XA1	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2024 XA1 pinned 0,0	[[COPY-WS3-01]]
+base vs prototype	default 2024 XA1 pinned 0,0	[[COPY-WS3-02]]
+base vs prototype	default 2024 XA1 pinned 0,0	[[COPY-WS3-03]]
+base vs prototype	default 2024 XA1 pinned 0,0	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2024 XA1 pinned 37,61	[[COPY-WS3-01]]
+base vs prototype	default 2024 XA1 pinned 37,61	[[COPY-WS3-02]]
+base vs prototype	default 2024 XA1 pinned 37,61	[[COPY-WS3-03]]
+base vs prototype	default 2024 XA1 pinned 37,61	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2024 XA1 pinned 100,50	[[COPY-WS3-01]]
+base vs prototype	default 2024 XA1 pinned 100,50	[[COPY-WS3-02]]
+base vs prototype	default 2024 XA1 pinned 100,50	[[COPY-WS3-03]]
+base vs prototype	default 2024 XA1 pinned 100,50	1363 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2024 XA1 pinned 100,50	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2024 XA1 pinned 163,12	[[COPY-WS3-01]]
+base vs prototype	default 2024 XA1 pinned 163,12	[[COPY-WS3-02]]
+base vs prototype	default 2024 XA1 pinned 163,12	[[COPY-WS3-03]]
+base vs prototype	default 2024 XA1 pinned 163,12	Departs the asteroid 2040 Jun 21 · arrives at Earth 2044 Dec 04 · 1627.008 d flight · 715.977 d at the asteroid
+base vs prototype	default 2024 XA1 pinned 163,12	Asteroid-departure v∞ 0.247 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 2024 XA1 pinned 163,12	Earth-arrival v∞ 11.213 km/s · arrival C3 125.725996 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 2024 XA1 pinned 163,12	Arrival declination -17.8° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 2024 XA1 pinned 163,12	Natural entry speed 15.758 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile
+base vs prototype	default 2024 XA1 pinned 163,12	Entry-control Δv 6.585 km/s — a burn on approach that lowers the entry speed to 12 km/s
+base vs prototype	default 2024 XA1 pinned 163,12	Revolutions: M=1, left branch
+base vs prototype	default 2024 XA1 pinned 163,12	Asteroid position propagated 15.6 years from its orbit epoch (2024 Dec 03)
+base vs prototype	default 2024 XA1 pinned 163,12	1313 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2024 XA1 pinned 163,12	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d
+base vs prototype	default 2024 XA1 pinned 199,99	[[COPY-WS3-01]]
+base vs prototype	default 2024 XA1 pinned 199,99	[[COPY-WS3-02]]
+base vs prototype	default 2024 XA1 pinned 199,99	[[COPY-WS3-03]]
+base vs prototype	default 2024 XA1 pinned 199,99	Return departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.
+base vs prototype	default 2024 XA1 pinned 199,99	Departs the asteroid 2045 May 11 · arrives at Earth 2047 Mar 23 · 680.606 d flight · 131.442 d at the asteroid
+base vs prototype	default 2024 XA1 pinned 199,99	Asteroid-departure v∞ 0.075 km/s — the spacecraft's departure burn in this model
+base vs prototype	default 2024 XA1 pinned 199,99	Earth-arrival v∞ 11.254 km/s · arrival C3 126.659240 km²/s² (200×100 grid · 3.6 d × 16.6 d steps)
+base vs prototype	default 2024 XA1 pinned 199,99	Arrival declination -8.3° — of the v∞ velocity vector, ICRF equatorial (the incoming radiant has the opposite sign)
+base vs prototype	default 2024 XA1 pinned 199,99	Natural entry speed 15.788 km/s (inertial, at 125 km altitude) — above the NHATS 12 km/s entry profile
+base vs prototype	default 2024 XA1 pinned 199,99	Entry-control Δv 6.627 km/s — a burn on approach that lowers the entry speed to 12 km/s
+base vs prototype	default 2024 XA1 pinned 199,99	Revolutions: M=0, single branch
+base vs prototype	default 2024 XA1 pinned 199,99	Orbit elements: JPL SBDB elements, not re-anchored · tier L0
+base vs prototype	default 2024 XA1 pinned 199,99	Asteroid position propagated 20.4 years from its orbit epoch (2024 Dec 03)
+base vs prototype	default 2024 XA1 pinned 199,99	Not evaluated: B-plane, entry flight-path angle, entry location, atmosphere-relative entry speed, Earth–Moon capture, catch feasibility.
+base vs prototype	default 2024 XA1 pinned 199,99	Vectors and constants
+base vs prototype	default 2024 XA1 pinned 199,99	Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)
+base vs prototype	default 2024 XA1 pinned 199,99	1280 return transfers refused: their arc passes within one solar radius of the Sun.
+base vs prototype	default 2024 XA1 pinned 199,99	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d

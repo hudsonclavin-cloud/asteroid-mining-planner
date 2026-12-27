@@ -1,0 +1,9 @@
+
+> aster-mission-mcp@0.2.0 test
+> npm run build && node --test dist/mcp/test/*.js
+
+
+> aster-mission-mcp@0.2.0 build
+> tsc -p .
+
+test/supported-window.test.ts(13,87): error TS2307: Cannot find module '../src/tools/supported-window.js' or its corresponding type declarations.

@@ -1,0 +1,57 @@
+label	checks	match	match-none	MISMATCH	absent	n/a
+page outcome	20	20	0	0	0	0
+URL left as opened	20	20	0	0	0	0
+input: from	20	20	0	0	0	0
+input: to	20	20	0	0	0	0
+span sentence: from	20	20	0	0	0	0
+span sentence: to	20	20	0	0	0	0
+span sentence: flight-time range	20	20	0	0	0	0
+sampling grid: cells	20	20	0	0	0	0
+sampling grid: departure step	20	20	0	0	0	0
+sampling grid: flight-time step	20	20	0	0	0	0
+second route: first column is the from date	20	20	0	0	0	0
+second route: last column is the to date	20	20	0	0	0	0
+axis: start date	20	20	0	0	0	0
+axis: end date	20	20	0	0	0	0
+axis: longest flight time	20	20	0	0	0	0
+axis: shortest flight time	20	20	0	0	0	0
+caption	10	0	10	0	0	0
+lowest C3: C3	30	24	6	0	0	0
+lowest C3: departure date	24	24	0	0	0	0
+lowest C3: time of flight	24	24	0	0	0	0
+lowest C3: departure step in its label	24	24	0	0	0	0
+lowest C3: unsupported-region note	24	24	0	0	0	0
+highest C3: C3	30	24	6	0	0	0
+highest C3: departure date	24	24	0	0	0	0
+highest C3: time of flight	24	24	0	0	0	0
+highest C3: departure step in its label	24	24	0	0	0	0
+highest C3: unsupported-region note	24	24	0	0	0	0
+filter notice	10	0	10	0	0	0
+LOCK-9 line: departure step	20	20	0	0	0	0
+LOCK-9 line: half a step	20	20	0	0	0	0
+near-zero notice absent when the lowest C3 is not near zero	14	14	0	0	0	0
+contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	20	20	0	0	0	0
+contours: recomputed level crossings that carry a drawn line (>= 0.98)	20	20	0	0	0	0
+pinned cell: solver status	100	100	0	0	0	0
+pinned cell: departure date	100	100	0	0	0	0
+pinned cell: arrival date	100	100	0	0	0	0
+pinned cell: time of flight	100	100	0	0	0	0
+pinned cell: years from the orbit epoch	100	100	0	0	0	0
+pinned cell: C3	99	99	0	0	0	0
+pinned cell: departure step in the C3 label	99	99	0	0	0	0
+pinned cell: family M	99	99	0	0	0	0
+pinned cell: v-infinity at departure	99	99	0	0	0	0
+pinned cell: v-infinity at arrival	99	99	0	0	0	0
+pinned cell: DLA	99	99	0	0	0	0
+pinned cell: C3 in the ΔV stack	99	99	0	0	0	0
+pinned cell: departure step in the ΔV stack label	99	99	0	0	0	0
+caption: kind	10	10	0	0	0	0
+caption: encounter date	10	10	0	0	0	0
+caption: encounter body	10	10	0	0	0	0
+filter notice: solved cells hidden	4	4	0	0	0	0
+filter notice: solved cells shown	10	10	0	0	0	0
+near-zero notice: count	6	6	0	0	0	0
+encounter curve: drawn along the recomputed line (>= 0.6 of columns)	4	3	0	1	0	0
+encounter curve: not drawn 40 px away (<= 0.2 of columns)	4	3	0	1	0	0
+filter notice: cells the filter hides	6	6	0	0	0	0
+filter notice: solved cells among them	6	6	0	0	0	0

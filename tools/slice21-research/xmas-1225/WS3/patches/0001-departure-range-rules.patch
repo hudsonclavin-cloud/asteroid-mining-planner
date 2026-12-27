@@ -1,0 +1,662 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply first. WS3 date range, part 1: the rules (src/v2/porkchop/departure-range.ts: URL contract, bounds from the loaded data's coverage, five refusals, 60-day minimum), one compute at a time (serial-client.ts) and a pair that stops when superseded (dual-m-compute.ts). No page changes. From prototype head 5978c11cbcd5f141554a0ea70a9bff5cef4997fd (throwaway clone, never merged).
+diff --git a/src/v2/porkchop/departure-range.ts b/src/v2/porkchop/departure-range.ts
+new file mode 100644
+index 0000000..7fa3ba8
+--- /dev/null
++++ b/src/v2/porkchop/departure-range.ts
+@@ -0,0 +1,249 @@
++/**
++ * The porkchop page's departure date range (Slice 21 R-4, prototype).
++ *
++ * The range is page state read from `from` and `to` in the URL. A request is checked against the loaded Earth
++ * series and either accepted whole or refused with its reasons: it is never clamped, shortened or repaired.
++ * The bounds come from the first and last sample of the series the page loaded, never from a constant, so a
++ * longer data set widens the accepted range without a change here.
++ *
++ * Pure: no DOM, no app/ imports.
++ */
++import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../core/units.js';
++import { TDB_MINUS_UTC_SECONDS } from '../core/units/utc-to-tdb.js';
++import type { PorkchopGridParams } from './grid-compute.js';
++import { PORKCHOP_DEPARTURE_END_UTC, PORKCHOP_DEPARTURE_START_UTC } from './grid-span.js';
++
++export const DEPARTURE_FROM_PARAM = 'from';
++export const DEPARTURE_TO_PARAM = 'to';
++/** R-4: the shortest departure span the control accepts, in days between the two dates. */
++export const MIN_DEPARTURE_SPAN_DAYS = 60;
++
++const UNIX_TO_J2000_SECONDS = 946_728_000;
++const MILLISECONDS_PER_DAY = 86_400_000;
++const UTC_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
++
++/** A `YYYY-MM-DD` text that names a real calendar date (2031-02-30 is not one). */
++export function isUtcDate(text: string): boolean {
++  if (!UTC_DATE_PATTERN.test(text)) {
++    return false;
++  }
++  const utcMillis = Date.parse(`${text}T00:00:00Z`);
++  return Number.isFinite(utcMillis) && new Date(utcMillis).toISOString().slice(0, 10) === text;
++}
++
++/**
++ * UTC midnight of a date as a Julian date (TDB). The same arithmetic, in the same order, as the page's own
++ * GRID_PARAMS, so the default range gives the identical two numbers.
++ */
++export function utcMidnightToJdTdb(utcDate: string): number {
++  const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
++  if (!Number.isFinite(utcMillis)) {
++    throw new Error(`Invalid UTC date '${utcDate}'`);
++  }
++  const utcSecondsSinceUnix = utcMillis / 1000;
++  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - UNIX_TO_J2000_SECONDS + TDB_MINUS_UTC_SECONDS;
++  return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
++}
++
++function jdTdbToUtcDate(jdTdb: number): string {
++  const tdbSecondsSinceJ2000 = (jdTdb - J2000_TDB_JULIAN_DATE) * SECONDS_PER_DAY;
++  const utcMillis = (tdbSecondsSinceJ2000 - TDB_MINUS_UTC_SECONDS + UNIX_TO_J2000_SECONDS) * 1000;
++  return new Date(utcMillis).toISOString().slice(0, 10);
++}
++
++function shiftUtcDate(utcDate: string, days: number): string {
++  return new Date(Date.parse(`${utcDate}T00:00:00Z`) + days * MILLISECONDS_PER_DAY).toISOString().slice(0, 10);
++}
++
++function daysBetweenUtcDates(fromUtc: string, toUtc: string): number {
++  return (Date.parse(`${toUtc}T00:00:00Z`) - Date.parse(`${fromUtc}T00:00:00Z`)) / MILLISECONDS_PER_DAY;
++}
++
++/** What the loaded Earth series covers, and the first and last departure dates that lie inside it. */
++export interface DepartureCoverage {
++  /** First and last sample of the loaded Earth series, Julian date (TDB). */
++  readonly firstSampleJdTdb: number;
++  readonly lastSampleJdTdb: number;
++  /** The first UTC date whose midnight is not before the first sample. */
++  readonly firstDateUtc: string;
++  /** The last UTC date whose midnight is not after the last sample (UTC midnight is 69.184 s after TDB midnight). */
++  readonly lastDateUtc: string;
++}
++
++/** Coverage from the first and last sample epochs of the loaded series (TDB seconds since J2000). */
++export function departureCoverage(firstSampleTdbSeconds: number, lastSampleTdbSeconds: number): DepartureCoverage {
++  const firstSampleJdTdb = J2000_TDB_JULIAN_DATE + firstSampleTdbSeconds / SECONDS_PER_DAY;
++  const lastSampleJdTdb = J2000_TDB_JULIAN_DATE + lastSampleTdbSeconds / SECONDS_PER_DAY;
++  const renderedFirst = jdTdbToUtcDate(firstSampleJdTdb);
++  const renderedLast = jdTdbToUtcDate(lastSampleJdTdb);
++  return {
++    firstSampleJdTdb,
++    lastSampleJdTdb,
++    firstDateUtc: utcMidnightToJdTdb(renderedFirst) < firstSampleJdTdb ? shiftUtcDate(renderedFirst, 1) : renderedFirst,
++    // The UTC date that holds the last sample: its own midnight is never after the sample, so it needs no step back.
++    lastDateUtc: renderedLast,
++  };
++}
++
++/** The two dates as the URL or the inputs give them; null = not given (that side takes the default date). */
++export interface DepartureRangeRequest {
++  readonly from: string | null;
++  readonly to: string | null;
++}
++
++export const DEFAULT_DEPARTURE_RANGE_REQUEST: DepartureRangeRequest = Object.freeze({ from: null, to: null });
++
++export type DepartureRangeRefusalReason =
++  | 'malformed-date'
++  | 'from-not-before-to'
++  | 'before-data'
++  | 'after-data'
++  | 'span-under-minimum';
++
++export interface DepartureRangeRefusal {
++  readonly reason: DepartureRangeRefusalReason;
++  /** The input the reason is about. */
++  readonly param: 'from' | 'to' | 'both';
++}
++
++export interface DepartureRange {
++  readonly fromUtc: string;
++  readonly toUtc: string;
++  readonly depStartJD: number;
++  readonly depEndJD: number;
++  readonly spanDays: number;
++  /** Both dates equal the default range, whether or not the URL names them. */
++  readonly isDefault: boolean;
++}
++
++export type DepartureRangeResolution =
++  | { readonly kind: 'range'; readonly range: DepartureRange }
++  | {
++      readonly kind: 'refused';
++      /** Every reason that applies, in a fixed order. Never empty. */
++      readonly refusals: readonly DepartureRangeRefusal[];
++      /** The two dates as requested (after the default for a side that was not given). */
++      readonly fromText: string;
++      readonly toText: string;
++      /** Days between the two dates; null when either is not a date. */
++      readonly spanDays: number | null;
++      readonly coverage: DepartureCoverage;
++      readonly minSpanDays: number;
++    };
++
++function queryOf(search: string): string {
++  const afterQuestion = search.includes('?') ? search.slice(search.indexOf('?') + 1) : search;
++  const hashIndex = afterQuestion.indexOf('#');
++  return hashIndex < 0 ? afterQuestion : afterQuestion.slice(0, hashIndex);
++}
++
++function pairKey(pair: string): string {
++  const rawKey = pair.split('=')[0] ?? '';
++  try {
++    return decodeURIComponent(rawKey.replace(/\+/g, ' '));
++  } catch {
++    return rawKey;
++  }
++}
++
++/** Read `from` and `to` from a query string. An empty value counts as not given. */
++export function readDepartureRangeRequest(search: string): DepartureRangeRequest {
++  const params = new URLSearchParams(queryOf(search));
++  const from = params.get(DEPARTURE_FROM_PARAM);
++  const to = params.get(DEPARTURE_TO_PARAM);
++  return { from: from === null || from === '' ? null : from, to: to === null || to === '' ? null : to };
++}
++
++/**
++ * The query string (with a leading '?', or '' when empty) for a request: every other pair is kept byte for byte,
++ * every existing `from` and `to` pair is dropped, and the pair is appended only for a date that was given. A
++ * request with neither date returns the URL to its default form.
++ */
++export function withDepartureRangeRequest(search: string, request: DepartureRangeRequest): string {
++  const pairs = queryOf(search)
++    .split('&')
++    .filter((pair) => pair !== '' && pairKey(pair) !== DEPARTURE_FROM_PARAM && pairKey(pair) !== DEPARTURE_TO_PARAM);
++  if (request.from !== null) {
++    pairs.push(`${DEPARTURE_FROM_PARAM}=${encodeURIComponent(request.from)}`);
++  }
++  if (request.to !== null) {
++    pairs.push(`${DEPARTURE_TO_PARAM}=${encodeURIComponent(request.to)}`);
++  }
++  return pairs.length === 0 ? '' : `?${pairs.join('&')}`;
++}
++
++/**
++ * Accept the request whole or refuse it. Nothing is clamped: a date outside the data is a refusal, never the
++ * nearest date inside it.
++ */
++export function resolveDepartureRange(
++  request: DepartureRangeRequest,
++  coverage: DepartureCoverage,
++): DepartureRangeResolution {
++  const fromText = request.from ?? PORKCHOP_DEPARTURE_START_UTC;
++  const toText = request.to ?? PORKCHOP_DEPARTURE_END_UTC;
++  const fromIsDate = isUtcDate(fromText);
++  const toIsDate = isUtcDate(toText);
++  const refusals: DepartureRangeRefusal[] = [];
++
++  if (!fromIsDate || !toIsDate) {
++    refusals.push({ reason: 'malformed-date', param: !fromIsDate && !toIsDate ? 'both' : !fromIsDate ? 'from' : 'to' });
++  }
++  const spanDays = fromIsDate && toIsDate ? daysBetweenUtcDates(fromText, toText) : null;
++  if (spanDays !== null && spanDays <= 0) {
++    refusals.push({ reason: 'from-not-before-to', param: 'both' });
++  }
++  if (fromIsDate && utcMidnightToJdTdb(fromText) < coverage.firstSampleJdTdb) {
++    refusals.push({ reason: 'before-data', param: 'from' });
++  }
++  if (toIsDate && utcMidnightToJdTdb(toText) < coverage.firstSampleJdTdb) {
++    refusals.push({ reason: 'before-data', param: 'to' });
++  }
++  if (fromIsDate && utcMidnightToJdTdb(fromText) > coverage.lastSampleJdTdb) {
++    refusals.push({ reason: 'after-data', param: 'from' });
++  }
++  if (toIsDate && utcMidnightToJdTdb(toText) > coverage.lastSampleJdTdb) {
++    refusals.push({ reason: 'after-data', param: 'to' });
++  }
++  if (spanDays !== null && spanDays > 0 && spanDays < MIN_DEPARTURE_SPAN_DAYS) {
++    refusals.push({ reason: 'span-under-minimum', param: 'both' });
++  }
++
++  if (refusals.length > 0 || spanDays === null) {
++    return { kind: 'refused', refusals, fromText, toText, spanDays, coverage, minSpanDays: MIN_DEPARTURE_SPAN_DAYS };
++  }
++  return {
++    kind: 'range',
++    range: {
++      fromUtc: fromText,
++      toUtc: toText,
++      depStartJD: utcMidnightToJdTdb(fromText),
++      depEndJD: utcMidnightToJdTdb(toText),
++      spanDays,
++      isDefault: fromText === PORKCHOP_DEPARTURE_START_UTC && toText === PORKCHOP_DEPARTURE_END_UTC,
++    },
++  };
++}
++
++/** The outbound grid for a range: the flight-time axis and the cell counts stay the page's own (R-4: recompute, never crop). */
++export function gridParamsForDepartureRange(
++  range: Pick<DepartureRange, 'depStartJD' | 'depEndJD'>,
++  fixed: Pick<PorkchopGridParams, 'tofMinDays' | 'tofMaxDays' | 'nDep' | 'nTof'>,
++): PorkchopGridParams {
++  return {
++    depStartJD: range.depStartJD,
++    depEndJD: range.depEndJD,
++    tofMinDays: fixed.tofMinDays,
++    tofMaxDays: fixed.tofMaxDays,
++    nDep: fixed.nDep,
++    nTof: fixed.nTof,
++  };
++}
++
++/** Whether a departure epoch lies inside a grid's departure span (both ends included). */
++export function isDepartureInsideGrid(
++  depJD: number,
++  grid: Pick<PorkchopGridParams, 'depStartJD' | 'depEndJD'>,
++): boolean {
++  return depJD >= grid.depStartJD && depJD <= grid.depEndJD;
++}
+diff --git a/src/v2/porkchop/dual-m-compute.ts b/src/v2/porkchop/dual-m-compute.ts
+index 45cafcc..8a8f1f3 100644
+--- a/src/v2/porkchop/dual-m-compute.ts
++++ b/src/v2/porkchop/dual-m-compute.ts
+@@ -1,6 +1,7 @@
+ import type { AsteroidOrbitalElements } from '../core/constants/asteroids.js';
+ import type { PorkchopGridParams, PorkchopReturnBodyMetadata, PorkchopReturnGridParams } from './grid-compute.js';
+ import type { PorkchopClient } from './porkchop-client.js';
++import { SupersededComputeError } from './serial-client.js';
+ import type {
+   PorkchopWorkerOutboundGridResultMessage,
+   PorkchopWorkerReturnGridResultMessage,
+@@ -47,10 +48,14 @@ export interface DualFamilyGrids {
+  *
+  * Order is M=0 then M=1, awaited one after the other. A failure in either compute
+  * propagates to the caller unchanged — this layer adds no error policy of its own.
++ *
++ * `isCurrent` (Slice 21 R-4 prototype): when the caller's request has been replaced by a newer one, the pair stops
++ * after the message already sent and rejects with SupersededComputeError; the M=1 message is not sent.
+  */
+ export async function computeDualFamilyGrids(
+   client: PorkchopClient,
+   request: DualFamilyGridRequest,
++  isCurrent?: () => boolean,
+ ): Promise<DualFamilyGrids> {
+   const m0 = await client.computeGrid({
+     direction: 'outbound',
+@@ -59,6 +64,9 @@ export async function computeDualFamilyGrids(
+     gridParams: request.gridParams,
+     M: M_ZERO_REV,
+   });
++  if (isCurrent !== undefined && !isCurrent()) {
++    throw new SupersededComputeError();
++  }
+   const m1 = await client.computeGrid({
+     direction: 'outbound',
+     bodyId: request.bodyId,
+diff --git a/src/v2/porkchop/serial-client.ts b/src/v2/porkchop/serial-client.ts
+new file mode 100644
+index 0000000..408c991
+--- /dev/null
++++ b/src/v2/porkchop/serial-client.ts
+@@ -0,0 +1,35 @@
++/**
++ * One compute at a time, in arrival order (Slice 21 R-4, prototype).
++ *
++ * `PorkchopClient` refuses a second compute while one is in flight ("Porkchop client already has a compute in
++ * flight"); that guard is left as it is. The date-range control can ask for a new outbound grid while an outbound
++ * or a return compute is still running, so the page wraps its client: a request made while another runs waits for
++ * it, and is never refused for arriving early. Which result is still wanted is the caller's business (the view
++ * drops a superseded result; `computeDualFamilyGrids` stops a superseded pair after its current message).
++ */
++import type { PorkchopClient } from './porkchop-client.js';
++
++/** Thrown by a compute that stops because a newer request has replaced it. Never shown to the user. */
++export class SupersededComputeError extends Error {
++  constructor() {
++    super('Porkchop compute superseded by a newer request');
++    this.name = 'SupersededComputeError';
++  }
++}
++
++export function serializePorkchopClient(client: PorkchopClient): PorkchopClient {
++  let tail: Promise<void> = Promise.resolve();
++  const enqueue = <T>(run: () => Promise<T>): Promise<T> => {
++    const result = tail.then(run);
++    tail = result.then(
++      () => undefined,
++      () => undefined,
++    );
++    return result;
++  };
++  return {
++    computeGrid: (args) => enqueue(() => client.computeGrid(args)),
++    computeReturnGrid: (args) => enqueue(() => client.computeReturnGrid(args)),
++    dispose: () => client.dispose(),
++  };
++}
+diff --git a/tests/v2-departure-range.test.mjs b/tests/v2-departure-range.test.mjs
+new file mode 100644
+index 0000000..71e3ecb
+--- /dev/null
++++ b/tests/v2-departure-range.test.mjs
+@@ -0,0 +1,322 @@
++// Slice 21 R-4 (prototype): the departure date range's rules, the one-at-a-time client and the superseded pair.
++//
++// Behavioural: each test calls the compiled module. Expected Julian dates are worked here from the calendar
++// (julianDateOfUtcMidnight plus 69.184 s), not taken from the code under test.
++
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import test, { before } from 'node:test';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { runTsc } from './helpers/run-tsc.mjs';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const repoRoot = path.resolve(__dirname, '..');
++const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-departure-range');
++
++let range;
++let serial;
++let dual;
++
++before(() => {
++  fs.rmSync(tempOutDir, { recursive: true, force: true });
++  fs.mkdirSync(tempOutDir, { recursive: true });
++  const result = runTsc([
++    '--pretty', 'false', '--outDir', tempOutDir, '--rootDir', path.join(repoRoot, 'src', 'v2'),
++    '--module', 'NodeNext', '--target', 'ES2020', '--moduleResolution', 'NodeNext', '--isolatedModules', 'true',
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'departure-range.ts'),
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'serial-client.ts'),
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'dual-m-compute.ts'),
++  ], { cwd: repoRoot, encoding: 'utf8' });
++  assert.equal(result.status, 0, result.stderr || result.stdout);
++});
++
++before(async () => {
++  range = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'departure-range.js')).href);
++  serial = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'serial-client.js')).href);
++  dual = await import(pathToFileURL(path.join(tempOutDir, 'porkchop', 'dual-m-compute.js')).href);
++});
++
++// ---------------------------------------------------------------- by hand
++
++const J2000_JD = 2_451_545.0;
++const DAY_S = 86_400;
++const TDB_MINUS_UTC_S = 69.184;
++
++/** Julian date of 00:00 on a calendar date, from the day count since 1970-01-01 (JD 2440587.5). */
++function julianDateOfUtcMidnight(utcDate) {
++  const [year, month, day] = utcDate.split('-').map(Number);
++  return Date.UTC(year, month - 1, day) / 86_400_000 + 2_440_587.5;
++}
++/** The same instant on the TDB scale, as a Julian date. */
++const jdTdbOfUtcMidnight = (utcDate) => julianDateOfUtcMidnight(utcDate) + TDB_MINUS_UTC_S / DAY_S;
++/** TDB seconds since J2000 of 00:00 TDB on a calendar date (how the Horizons samples are stamped). */
++const tdbSecondsOfTdbMidnight = (date) => (julianDateOfUtcMidnight(date) - J2000_JD) * DAY_S;
++const close = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 1e-9, `${label}: ${actual} vs ${expected}`);
++
++// Today's Earth data: one sample a day, 2026-01-01 00:00 TDB to 2040-12-31 00:00 TDB.
++const coverage2040 = () => range.departureCoverage(tdbSecondsOfTdbMidnight('2026-01-01'), tdbSecondsOfTdbMidnight('2040-12-31'));
++// The 2060 data: to 2060-12-31 00:00 TDB.
++const coverage2060 = () => range.departureCoverage(tdbSecondsOfTdbMidnight('2026-01-01'), tdbSecondsOfTdbMidnight('2060-12-31'));
++const reasons = (resolution) => resolution.refusals.map((refusal) => `${refusal.reason}:${refusal.param}`);
++
++// ---------------------------------------------------------------- coverage
++
++// Mutants killed: bounds from a constant; the last date not moved back a day; the first date moved forward a day.
++test('the bounds come from the samples: the last departure date is the day before the last sample, because UTC midnight is 69.184 s after TDB midnight', () => {
++  const today = coverage2040();
++  assert.equal(today.firstDateUtc, '2026-01-01');
++  assert.equal(today.lastDateUtc, '2040-12-30');
++  close(today.firstSampleJdTdb, 2_461_041.5, 'first sample');
++  close(today.lastSampleJdTdb, 2_466_519.5, 'last sample');
++
++  const longer = coverage2060();
++  assert.equal(longer.firstDateUtc, '2026-01-01');
++  assert.equal(longer.lastDateUtc, '2060-12-30', 'LOCK-6: with data to 2060-12-31 00:00 TDB the last valid date is 2060-12-30');
++
++  // A series that ends exactly on a UTC midnight keeps that date; one second earlier loses it.
++  const endsOnUtcMidnight = (jdTdbOfUtcMidnight('2035-06-01') - J2000_JD) * DAY_S;
++  assert.equal(range.departureCoverage(tdbSecondsOfTdbMidnight('2030-01-01'), endsOnUtcMidnight + 0.5).lastDateUtc, '2035-06-01');
++  assert.equal(range.departureCoverage(tdbSecondsOfTdbMidnight('2030-01-01'), endsOnUtcMidnight - 1).lastDateUtc, '2035-05-31');
++  // A series that starts exactly on a UTC midnight keeps that date; one second later loses it.
++  const startsOnUtcMidnight = (jdTdbOfUtcMidnight('2030-03-01') - J2000_JD) * DAY_S;
++  assert.equal(range.departureCoverage(startsOnUtcMidnight - 0.5, tdbSecondsOfTdbMidnight('2040-12-31')).firstDateUtc, '2030-03-01');
++  assert.equal(range.departureCoverage(startsOnUtcMidnight + 1, tdbSecondsOfTdbMidnight('2040-12-31')).firstDateUtc, '2030-03-02');
++});
++
++// ---------------------------------------------------------------- accepted ranges
++
++// Mutants killed: default dates changed; isDefault from the URL's presence instead of the dates; JD off by the 69.184 s.
++test('no from and no to is the default range, with the two Julian dates of 2026-01-01 and 2040-01-01 UTC midnight', () => {
++  const resolved = range.resolveDepartureRange({ from: null, to: null }, coverage2040());
++  assert.equal(resolved.kind, 'range');
++  assert.equal(resolved.range.fromUtc, '2026-01-01');
++  assert.equal(resolved.range.toUtc, '2040-01-01');
++  assert.equal(resolved.range.isDefault, true);
++  assert.equal(resolved.range.spanDays, 5113);
++  close(resolved.range.depStartJD, 2_461_041.5 + TDB_MINUS_UTC_S / DAY_S, 'default start');
++  close(resolved.range.depEndJD, 2_466_154.5 + TDB_MINUS_UTC_S / DAY_S, 'default end');
++
++  // The default dates written out are the same range; one date given, the other takes its default.
++  const written = range.resolveDepartureRange({ from: '2026-01-01', to: '2040-01-01' }, coverage2040());
++  assert.deepEqual(written, resolved);
++  const onlyTo = range.resolveDepartureRange({ from: null, to: '2031-01-01' }, coverage2040());
++  assert.equal(onlyTo.kind, 'range');
++  assert.deepEqual([onlyTo.range.fromUtc, onlyTo.range.toUtc, onlyTo.range.isDefault], ['2026-01-01', '2031-01-01', false]);
++  const onlyFrom = range.resolveDepartureRange({ from: '2035-01-01', to: null }, coverage2040());
++  assert.deepEqual([onlyFrom.range.fromUtc, onlyFrom.range.toUtc, onlyFrom.range.isDefault], ['2035-01-01', '2040-01-01', false]);
++});
++
++// Mutants killed: a range moved, widened or shortened on the way in (a clamp); span counted in the wrong unit.
++test('an accepted range is the requested dates exactly, as Julian dates worked from the calendar', () => {
++  for (const [from, to, days] of [
++    ['2030-01-01', '2032-01-01', 730],
++    ['2026-01-01', '2026-03-02', 60],
++    ['2028-02-29', '2029-02-28', 365],
++    ['2040-10-31', '2040-12-30', 60],
++    ['2026-01-01', '2040-12-30', 5477],
++  ]) {
++    const resolved = range.resolveDepartureRange({ from, to }, coverage2040());
++    assert.equal(resolved.kind, 'range', `${from} to ${to}`);
++    assert.equal(resolved.range.fromUtc, from);
++    assert.equal(resolved.range.toUtc, to);
++    assert.equal(resolved.range.spanDays, days);
++    assert.equal(resolved.range.isDefault, false);
++    close(resolved.range.depStartJD, jdTdbOfUtcMidnight(from), `${from} start`);
++    close(resolved.range.depEndJD, jdTdbOfUtcMidnight(to), `${to} end`);
++  }
++});
++
++// ---------------------------------------------------------------- the five refusals
++
++// Mutant killed: the after-data check removed, or turned into a clamp to the last date.
++test('refusal 1, after the data: a date past the last valid date is refused and nothing is computed for a nearer date', () => {
++  const resolved = range.resolveDepartureRange({ from: '2035-01-01', to: '2040-12-31' }, coverage2040());
++  assert.equal(resolved.kind, 'refused');
++  assert.deepEqual(reasons(resolved), ['after-data:to']);
++  assert.equal('range' in resolved, false, 'a refusal carries no range: nothing was clamped');
++  assert.equal(resolved.toText, '2040-12-31');
++  assert.equal(resolved.coverage.lastDateUtc, '2040-12-30');
++  // The same request is inside the 2060 data: the bound is the data's, not a constant.
++  assert.equal(range.resolveDepartureRange({ from: '2035-01-01', to: '2040-12-31' }, coverage2060()).kind, 'range');
++  assert.equal(range.resolveDepartureRange({ from: '2050-01-01', to: '2060-12-30' }, coverage2060()).kind, 'range');
++  assert.deepEqual(reasons(range.resolveDepartureRange({ from: '2050-01-01', to: '2060-12-31' }, coverage2060())), ['after-data:to']);
++  assert.deepEqual(reasons(range.resolveDepartureRange({ from: '2050-01-01', to: '2060-12-30' }, coverage2040())), ['after-data:from', 'after-data:to']);
++});
++
++// Mutant killed: the before-data check removed, or turned into a clamp to the first date.
++test('refusal 2, before the data: a date before the first sample is refused', () => {
++  const resolved = range.resolveDepartureRange({ from: '2025-12-31', to: '2030-01-01' }, coverage2040());
++  assert.equal(resolved.kind, 'refused');
++  assert.deepEqual(reasons(resolved), ['before-data:from']);
++  assert.equal(resolved.coverage.firstDateUtc, '2026-01-01');
++  assert.equal(range.resolveDepartureRange({ from: '2026-01-01', to: '2030-01-01' }, coverage2040()).kind, 'range');
++  assert.deepEqual(reasons(range.resolveDepartureRange({ from: '2020-01-01', to: '2021-01-01' }, coverage2040())), ['before-data:from', 'before-data:to']);
++});
++
++// Mutants killed: the minimum removed; 60 compared with <= instead of <; the minimum read as 30.
++test('refusal 3, span under 60 days: 59 days is refused, 60 days is accepted', () => {
++  const short = range.resolveDepartureRange({ from: '2030-01-01', to: '2030-03-01' }, coverage2040());
++  assert.equal(short.kind, 'refused');
++  assert.deepEqual(reasons(short), ['span-under-minimum:both']);
++  assert.equal(short.spanDays, 59);
++  assert.equal(short.minSpanDays, 60);
++  assert.equal(range.MIN_DEPARTURE_SPAN_DAYS, 60);
++  assert.equal(range.resolveDepartureRange({ from: '2030-01-01', to: '2030-03-02' }, coverage2040()).kind, 'range');
++  assert.deepEqual(reasons(range.resolveDepartureRange({ from: '2030-01-01', to: '2030-01-02' }, coverage2040())), ['span-under-minimum:both']);
++});
++
++// Mutants killed: the order check removed; from == to accepted; the two dates swapped silently.
++test('refusal 4, from not before to: equal dates and reversed dates are refused, never swapped', () => {
++  const equal = range.resolveDepartureRange({ from: '2030-01-01', to: '2030-01-01' }, coverage2040());
++  assert.deepEqual(reasons(equal), ['from-not-before-to:both']);
++  const reversed = range.resolveDepartureRange({ from: '2032-01-01', to: '2030-01-01' }, coverage2040());
++  assert.equal(reversed.kind, 'refused');
++  assert.deepEqual(reasons(reversed), ['from-not-before-to:both']);
++  assert.equal(reversed.spanDays, -730);
++  assert.deepEqual([reversed.fromText, reversed.toText], ['2032-01-01', '2030-01-01']);
++});
++
++// Mutants killed: the calendar check removed (2031-02-30 rolling into March); a loose pattern; a malformed date defaulted.
++test('refusal 5, malformed date: a text that is not a real YYYY-MM-DD date is refused as written', () => {
++  for (const bad of ['2031-02-30', '2031-13-01', '2031-2-3', '20310203', '2031-01-01T00:00', 'tomorrow', '2031-00-10', ' 2031-01-01']) {
++    const resolved = range.resolveDepartureRange({ from: bad, to: '2035-01-01' }, coverage2040());
++    assert.equal(resolved.kind, 'refused', bad);
++    assert.deepEqual(reasons(resolved), ['malformed-date:from'], bad);
++    assert.equal(resolved.fromText, bad);
++    assert.equal(resolved.spanDays, null);
++  }
++  assert.deepEqual(reasons(range.resolveDepartureRange({ from: '2030-01-01', to: 'x' }, coverage2040())), ['malformed-date:to']);
++  assert.deepEqual(reasons(range.resolveDepartureRange({ from: 'x', to: 'y' }, coverage2040())), ['malformed-date:both']);
++  // A malformed date beside one outside the data: both reasons are given.
++  assert.deepEqual(reasons(range.resolveDepartureRange({ from: 'x', to: '2050-01-01' }, coverage2040())), ['malformed-date:from', 'after-data:to']);
++  assert.equal(range.isUtcDate('2028-02-29'), true);
++  assert.equal(range.isUtcDate('2027-02-29'), false);
++});
++
++// ---------------------------------------------------------------- URL
++
++// Mutants killed: other parameters re-encoded or dropped; a stale from/to left behind; Reset leaving the pair.
++test('URL: from and to are read as written; writing keeps every other pair byte for byte and a request with neither date removes both', () => {
++  assert.deepEqual(range.readDepartureRangeRequest(''), { from: null, to: null });
++  assert.deepEqual(range.readDepartureRangeRequest('?body=99942'), { from: null, to: null });
++  assert.deepEqual(range.readDepartureRangeRequest('?body=99942&from=2030-01-01&to=2032-01-01'), { from: '2030-01-01', to: '2032-01-01' });
++  assert.deepEqual(range.readDepartureRangeRequest('?to=2032-01-01'), { from: null, to: '2032-01-01' });
++  assert.deepEqual(range.readDepartureRangeRequest('?from=&to='), { from: null, to: null });
++  assert.deepEqual(range.readDepartureRangeRequest('?from=20310203'), { from: '20310203', to: null });
++
++  const custom = { from: '2030-01-01', to: '2032-01-01' };
++  assert.equal(range.withDepartureRangeRequest('?body=99942&unsupported=show', custom), '?body=99942&unsupported=show&from=2030-01-01&to=2032-01-01');
++  assert.equal(range.withDepartureRangeRequest('?from=2027-01-01&body=a%20b,c&to=2028-01-01&from=2029-01-01', custom), '?body=a%20b,c&from=2030-01-01&to=2032-01-01');
++  assert.equal(range.withDepartureRangeRequest('', custom), '?from=2030-01-01&to=2032-01-01');
++  assert.equal(range.withDepartureRangeRequest('?body=99942&from=2030-01-01&to=2032-01-01', { from: null, to: null }), '?body=99942');
++  assert.equal(range.withDepartureRangeRequest('?from=2030-01-01&to=2032-01-01', { from: null, to: null }), '');
++  for (const start of ['', '?body=99942', '?body=99942&unsupported=show&from=2027-01-01']) {
++    assert.deepEqual(range.readDepartureRangeRequest(range.withDepartureRangeRequest(start, custom)), custom);
++  }
++});
++
++// Mutants killed: the flight-time axis or the cell counts changed with the range (a crop or a re-sized grid).
++test('the grid for a range keeps the flight-time axis and the cell counts, and takes its departure ends from the range', () => {
++  const fixed = { tofMinDays: 182.5, tofMaxDays: 1826.25, nDep: 200, nTof: 100 };
++  const resolved = range.resolveDepartureRange({ from: '2030-01-01', to: '2032-01-01' }, coverage2040());
++  const grid = range.gridParamsForDepartureRange(resolved.range, fixed);
++  assert.deepEqual(Object.keys(grid).sort(), ['depEndJD', 'depStartJD', 'nDep', 'nTof', 'tofMaxDays', 'tofMinDays']);
++  assert.deepEqual([grid.tofMinDays, grid.tofMaxDays, grid.nDep, grid.nTof], [182.5, 1826.25, 200, 100]);
++  close(grid.depStartJD, jdTdbOfUtcMidnight('2030-01-01'), 'start');
++  close(grid.depEndJD, jdTdbOfUtcMidnight('2032-01-01'), 'end');
++  assert.equal(range.isDepartureInsideGrid(grid.depStartJD, grid), true);
++  assert.equal(range.isDepartureInsideGrid(grid.depEndJD, grid), true);
++  assert.equal(range.isDepartureInsideGrid(grid.depStartJD - 1e-6, grid), false);
++  assert.equal(range.isDepartureInsideGrid(grid.depEndJD + 1e-6, grid), false);
++});
++
++// ---------------------------------------------------------------- one compute at a time
++
++/** A client with the real client's guard: a second compute while one is in flight is refused. */
++function guardedClient() {
++  const log = [];
++  const waiting = [];
++  let inFlight = false;
++  const compute = (kind) => (args) => {
++    if (inFlight) {
++      log.push(`refused ${kind} ${args.tag}`);
++      return Promise.reject(new Error('Porkchop client already has a compute in flight'));
++    }
++    inFlight = true;
++    log.push(`start ${kind} ${args.tag}`);
++    return new Promise((resolve, reject) => {
++      waiting.push({
++        tag: args.tag,
++        finish(error) {
++          inFlight = false;
++          log.push(`end ${kind} ${args.tag}`);
++          if (error) reject(error); else resolve({ direction: kind, tag: args.tag, cells: [], compute_ms: 1 });
++        },
++      });
++    });
++  };
++  return {
++    log,
++    client: { computeGrid: compute('outbound'), computeReturnGrid: compute('return'), dispose() { log.push('disposed'); } },
++    finishNext: (error) => waiting.shift().finish(error),
++    get waiting() { return waiting.length; },
++  };
++}
++const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
++
++// Mutants killed: the queue removed (the wrapper passing calls straight through); a failed compute blocking the queue.
++test('one compute at a time: a request made while another runs waits for it and is not refused; the bare client refuses it', async () => {
++  // Known-bad control: the bare client refuses the second request.
++  const bare = guardedClient();
++  const first = bare.client.computeGrid({ tag: 'A' });
++  await assert.rejects(bare.client.computeGrid({ tag: 'B' }), /already has a compute in flight/);
++  bare.finishNext();
++  await first;
++
++  const guarded = guardedClient();
++  const client = serial.serializePorkchopClient(guarded.client);
++  const a = client.computeGrid({ tag: 'A' });
++  const b = client.computeReturnGrid({ tag: 'B' });
++  const c = client.computeGrid({ tag: 'C' });
++  await tick();
++  assert.deepEqual(guarded.log, ['start outbound A'], 'only the first has reached the client');
++  guarded.finishNext(new Error('A failed'));
++  await assert.rejects(a, /A failed/);
++  await tick();
++  assert.deepEqual(guarded.log, ['start outbound A', 'end outbound A', 'start return B'], 'a failure does not block the next request');
++  guarded.finishNext();
++  assert.equal((await b).tag, 'B');
++  await tick();
++  guarded.finishNext();
++  assert.equal((await c).tag, 'C');
++  assert.equal(guarded.log.some((entry) => entry.startsWith('refused')), false, guarded.log.join(' | '));
++  client.dispose();
++  assert.equal(guarded.log.at(-1), 'disposed');
++});
++
++// Mutants killed: the superseded check removed (M=1 sent for a replaced request); the check made before M=0 returns only.
++test('a superseded pair stops after the message in flight: M=1 is never sent and the pair rejects as superseded', async () => {
++  const sent = [];
++  const client = {
++    computeGrid: async (args) => {
++      sent.push(args.M);
++      return { direction: 'outbound', M: args.M, cells: [], compute_ms: 1 };
++    },
++  };
++  const request = { bodyId: 'asteroid-x', bodyElements: {}, gridParams: {} };
++
++  let current = true;
++  const superseded = dual.computeDualFamilyGrids(client, request, () => current);
++  current = false; // a newer request arrives while M=0 is in flight
++  await assert.rejects(superseded, (error) => error instanceof serial.SupersededComputeError);
++  assert.deepEqual(sent, [0], 'M=1 was not sent for the replaced request');
++
++  // Known-good controls: a current request, and a caller that passes no check, get both families.
++  sent.length = 0;
++  const grids = await dual.computeDualFamilyGrids(client, request, () => true);
++  assert.deepEqual([grids.m0.M, grids.m1.M, ...sent], [0, 1, 0, 1]);
++  sent.length = 0;
++  await dual.computeDualFamilyGrids(client, request);
++  assert.deepEqual(sent, [0, 1]);
++});

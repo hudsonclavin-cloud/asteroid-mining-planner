@@ -1,0 +1,47 @@
+
+> aster@0.1.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 152 modules transformed.
+rendering chunks...
+computing gzip size...
+docs/v2/about/index.html                                              0.87 kB │ gzip:     0.46 kB
+docs/index.html                                                       0.94 kB │ gzip:     0.41 kB
+docs/v2/earth-moon/index.html                                         1.01 kB │ gzip:     0.52 kB
+docs/v2/inner-solar-system/index.html                                 1.02 kB │ gzip:     0.52 kB
+docs/v2/index.html                                                    1.15 kB │ gzip:     0.59 kB
+docs/v2/compare/index.html                                            1.25 kB │ gzip:     0.54 kB
+docs/v2/solar-system/index.html                                       1.37 kB │ gzip:     0.55 kB
+docs/v2/porkchop/index.html                                           1.92 kB │ gzip:     0.69 kB
+docs/assets/asteroid-propagation-worker-7DDT4qvy.js                   2.82 kB
+docs/assets/validation-provenance-DUvzvU-t.json                       6.52 kB │ gzip:     2.34 kB
+docs/assets/porkchop.worker-DJn6-iOJ.js                              18.63 kB
+docs/legacy/index.html                                               48.69 kB │ gzip:    11.61 kB
+docs/assets/horizons-inner-system-rolling-cdbmBI1u.json             200.15 kB │ gzip:    57.98 kB
+docs/assets/star-catalog-tycho2-mag75-Lh18dL25.bin                1,120.02 kB
+docs/assets/horizons-jupiter-system-rolling-CZiF3C6Z.json         1,295.84 kB │ gzip:   370.39 kB
+docs/assets/horizons-mars-system-rolling-C_PcDFRD.json            2,463.35 kB │ gzip:   693.24 kB
+docs/assets/horizons-saturn-system-rolling-1WTNYa5S.json          3,074.68 kB │ gzip:   872.91 kB
+docs/assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json   7,214.10 kB │ gzip: 2,054.80 kB
+docs/assets/nea-catalog-slice9-BkYibDG0.json                     52,969.83 kB │ gzip: 8,116.23 kB
+docs/assets/legacy-DBnyUIUO.css                                      21.01 kB │ gzip:     4.56 kB
+docs/assets/modulepreload-polyfill-B5Qt9EMX.js                        0.71 kB │ gzip:     0.40 kB
+docs/assets/aboutV2-Bem8ItyB.js                                      10.13 kB │ gzip:     4.36 kB
+docs/assets/store-BPAK89AA.js                                        11.87 kB │ gzip:     4.59 kB
+docs/assets/grid-compute-B8cbsqr-.js                                 13.31 kB │ gzip:     5.39 kB
+docs/assets/global-style-CBLOWN73.js                                 25.81 kB │ gzip:     9.51 kB
+docs/assets/display-body-label-CIhw2bb3.js                           29.88 kB │ gzip:     9.90 kB
+docs/assets/compareV2-mpDsbPw6.js                                    32.01 kB │ gzip:    11.83 kB
+docs/assets/relabel-copy-BjY-I5R2.js                                 41.07 kB │ gzip:    14.85 kB
+docs/assets/porkchopV2-z7k2aBxd.js                                   53.40 kB │ gzip:    17.49 kB
+docs/assets/solarSystemV2-aL-diHkR.js                               105.72 kB │ gzip:    35.04 kB
+docs/assets/legacy-CyowyAVI.js                                      177.63 kB │ gzip:    58.78 kB
+docs/assets/three.module-CFyvS0yg.js                                513.11 kB │ gzip:   129.23 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.99s

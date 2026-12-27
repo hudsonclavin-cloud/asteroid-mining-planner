@@ -1,0 +1,11 @@
+rung4_as_built               NEAs under 1e5/1e4/1e3/100/10 km: 16/15/14/13/11; median 7.62 km; Apophis to 2029-04-12 4.79 km, one week after 37.6 km, max 130000 km; UE34 14200; HH 1810; KP4 206
+rung3_as_built               NEAs under 1e5/1e4/1e3/100/10 km: 16/15/14/11/8; median 13.3 km; Apophis to 2029-04-12 4.97 km, one week after 41.8 km, max 145000 km; UE34 11200; HH 1450; KP4 206
+sun_gm_de440                 NEAs under 1e5/1e4/1e3/100/10 km: 16/16/15/14/12; median 2.27 km; Apophis to 2029-04-12 5.77 km, one week after 71.6 km, max 252000 km; UE34 1160; HH 208; KP4 14.1
+rung3_sun_gm_de440           NEAs under 1e5/1e4/1e3/100/10 km: 16/16/15/12/9; median 7.92 km; Apophis to 2029-04-12 5.94 km, one week after 76.1 km, max 268000 km; UE34 4190; HH 562; KP4 14.8
+giants_planet_only_gm        NEAs under 1e5/1e4/1e3/100/10 km: 16/14/7/2/0; median 1700 km; Apophis to 2029-04-12 15.7 km, one week after 91.5 km, max 319000 km; UE34 52900; HH 1060; KP4 114
+perturbers_cubic_hermite     NEAs under 1e5/1e4/1e3/100/10 km: 16/15/14/13/11; median 7.55 km; Apophis to 2029-04-12 4.79 km, one week after 37.3 km, max 129000 km; UE34 14200; HH 1800; KP4 206
+moon_merged_into_earth       NEAs under 1e5/1e4/1e3/100/10 km: 14/14/12/10/6; median 24.2 km; Apophis to 2029-04-12 10.2 km, one week after 18300 km, max 71900000 km; UE34 4270000; HH 352000; KP4 501
+earth_j2                     NEAs under 1e5/1e4/1e3/100/10 km: 16/15/14/13/11; median 7.63 km; Apophis to 2029-04-12 4.79 km, one week after 52.1 km, max 170000 km; UE34 14700; HH 1940; KP4 206
+sun_gm_de440_and_earth_j2    NEAs under 1e5/1e4/1e3/100/10 km: 16/16/16/15/12; median 2.27 km; Apophis to 2029-04-12 5.77 km, one week after 88.9 km, max 292000 km; UE34 686; HH 70.4; KP4 13.3
+without_ceres_pallas_vesta   NEAs under 1e5/1e4/1e3/100/10 km: 16/15/14/10/8; median 14.5 km; Apophis to 2029-04-12 4.94 km, one week after 41.1 km, max 143000 km; UE34 11200; HH 1490; KP4 207
+without_mercury              NEAs under 1e5/1e4/1e3/100/10 km: 11/4/0/0/0; median 28700 km; Apophis to 2029-04-12 1800 km, one week after 44700 km, max 161000000 km; UE34 18200000; HH 269000; KP4 672000

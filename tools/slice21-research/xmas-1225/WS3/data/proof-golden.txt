@@ -1,0 +1,15 @@
+golden-numbers test by itself, 2026-12-26T05:01:29Z, host vm, node v22.24.0
+--- fresh clone tw/ws3-proof at 125cdc5 with patches 0001-0003 applied (HEAD 125cdc51395ac2b161da9423b30d9b26ec13ec4a, dirty-lines 8)
+# tests 11
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+exit 0
+--- unmodified base tw/ws3-mcp (HEAD 125cdc51395ac2b161da9423b30d9b26ec13ec4a, dirty tracked source lines 0)
+# tests 11
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+exit 0

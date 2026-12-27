@@ -1,0 +1,44 @@
+{
+  "window": {
+    "startDate": "2026-12-25",
+    "endDate": "2027-05-24",
+    "startJd": 2461399.5,
+    "endJd": 2461549.5,
+    "timeScale": "TDB",
+    "daysInclusive": 151
+  },
+  "retrievedAtUtc": "2026-12-26T05:26:23.217Z",
+  "retrievedAtUtcLast": "2026-12-26T05:26:46.360Z",
+  "host": {
+    "name": "vm",
+    "platform": "linux x64",
+    "release": "6.18.44-fc-v5705"
+  },
+  "node": "v22.24.0",
+  "generatorCommit": "93ca6a8cb898db0cb3f59f335a21223981c5623c",
+  "generator": "tools/build/refresh-rolling-sky.mjs",
+  "userAgent": "aster-mission-planner/0.1.0 (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)",
+  "horizonsRequests": 22,
+  "files": [
+    {
+      "path": "src/v2/data/horizons-inner-system-rolling.json",
+      "bytes": 200169,
+      "sha256": "d848e992f7e214aee4ca09e3bf645ec4eae61a137ed394eb84e399285ced3c3e"
+    },
+    {
+      "path": "src/v2/data/horizons-jupiter-system-rolling.json",
+      "bytes": 1295848,
+      "sha256": "4b219cc34fca82d7b1a218c390ae285d5c9a2c1d34e72b742327738a5f0d773e"
+    },
+    {
+      "path": "src/v2/data/horizons-mars-system-rolling.json",
+      "bytes": 2463329,
+      "sha256": "00252738b6a6468d1c61a8fc4be7c23e85fc079c016180fb19414138e40d8df1"
+    },
+    {
+      "path": "src/v2/data/horizons-saturn-system-rolling.json",
+      "bytes": 3074676,
+      "sha256": "911b8b805ab9659e846832be16306f239f5d65c60d4cfae6380c233f0a67f3c7"
+    }
+  ]
+}

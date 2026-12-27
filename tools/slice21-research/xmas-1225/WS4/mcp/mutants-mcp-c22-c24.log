@@ -1,0 +1,5 @@
+control: unmutated 8aef97d -> pass (9 passed, 0 failed)
+C22-incomplete-window-reported-as-none: KILLED (8 passed, 1 failed) not ok 4 - a row with only part of a supported window is an error, not a guess
+C23-any-null-field-means-none: KILLED (8 passed, 1 failed) not ok 4 - a row with only part of a supported window is an error, not a guess
+C24-any-absent-field-means-not-computed: KILLED (8 passed, 1 failed) not ok 4 - a row with only part of a supported window is an error, not a guess
+clone clean after the run: true; mutants 3, survived 0, not applied 0

@@ -1,0 +1,82 @@
+metric	value	definition
+file.bytes_raw	13531238	bytes of the regenerated cache
+file.bytes_gzip9	1509312	gzip -9 of the regenerated cache
+file.bytes_brotli11	1034941	brotli quality 11
+file.sha256	66a2dbf68a77948ea4aa7d12ae3806298001f99b0bd2b6555cb1f2dc6a0d3dac	sha256 of the regenerated cache
+committed.bytes_raw	8081586	bytes of the committed cache (125cdc5)
+committed.bytes_gzip9	1054003	gzip -9 of the committed cache
+committed.sha256	961bd7af7d6dfdea6936b10882302f750860f6d0534d7b425db685e28ac55469	sha256 of the committed cache
+generation.wall_seconds	1827.436700588	metadata.wallTimeSeconds of the regenerated cache (one core, CLOUD-RELATIVE)
+generation.total_solves	1804638825	metadata.totalSolves
+generation.host	vm	metadata.provenance.generator.host
+generation.node	v22.24.0	metadata.provenance.generator.node
+generation.commit	84fe3133ccbda787d01d4cd4a275cb84ffb82bb7	metadata.provenance.solverCommit
+generation.tree_clean	true	metadata.provenance.generator.treeClean
+grid.departures	783	departure dates 2026-01-01 to 2040-12-27 every 7 d
+grid.tof_max_days	1802	metadata.tofMaxDays (the committed cache says 1826)
+bodies	41906	rows in the regenerated cache
+existing.displayed_fields_different	0	bodies whose status, date, time of flight, co-orbital flag or identity differs from the committed cache (must be 0)
+existing.minC3_bit_identical	40165	bodies whose minC3 is bit-identical to the committed cache
+existing.minC3_max_relative_difference	1.5201325162332427e-13	largest relative difference of minC3 from the committed cache
+tier.L0	11	tier artifact record of the body
+tier.L1	10150	tier artifact record of the body
+tier.L2:measured-but-unbounded	7	tier artifact record of the body
+tier.L2:structurally-blind-comet	206	tier artifact record of the body
+tier.L2:structurally-blind-jupiter-crossing	482	tier artifact record of the body
+tier.L2:unmeasured	31050	tier artifact record of the body
+chip_today	41412	LOW C3 chip shown today: committed cache, status low_departure_c3 and tier not L0 (catalog-list/row.ts:31)
+chip_r5	39811	chip under R-5 alone: tier not L0 and supportedMinC3 <= 25
+chip_lock10	37078	chip under R-5 and LOCK-10: as chip_r5 and the supported best is not on the grid edge
+chip_lost	4334	chip today, none under R-5 and LOCK-10 (= chip_lost_r5 + chip_lost_edge)
+chip_lost_r5	1601	chip today, none under R-5 alone
+chip_lost_r5.no_supported_window	1150	lost because no cell is supported
+chip_lost_r5.supported_above_threshold	451	lost because the best supported C3 is above 25
+chip_lost_r5.L1	1003	by tier
+chip_lost_r5.L2:measured-but-unbounded	5	by tier
+chip_lost_r5.L2:structurally-blind-comet	161	by tier
+chip_lost_r5.L2:structurally-blind-jupiter-crossing	432	by tier
+chip_lost_edge	2733	chip under R-5 alone, lost only because the supported best is on the grid edge (LOCK-10)
+chip_lost_edge.L1	647	by tier
+chip_lost_edge.L2:unmeasured	2086	by tier
+chip_gained	0	no chip today, chip afterwards (must be 0)
+edge.flagged	3026	bodies whose supported best window is flagged at the grid edge (supportedMinC3AtGridEdge true)
+edge.flagged_not_L0	3026	of those, not L0
+edge.flagged.first_departure	604	supported best on the first departure edge (a corner counts on both)
+edge.flagged.last_departure	138	supported best on the last departure edge (a corner counts on both)
+edge.flagged.shortest_TOF	2433	supported best on the shortest TOF edge (a corner counts on both)
+edge.flagged.longest_TOF	0	supported best on the longest TOF edge (a corner counts on both)
+edge.flagged.corner	149	on two edges at once
+edge.flagged.at_or_below_threshold	2733	flagged and supportedMinC3 <= 25
+edge.flagged.supported_is_overall_cell	2285	flagged, and the supported best is the overall best cell
+edge.flagged.L1	900	by tier
+edge.flagged.L2:unmeasured	2126	by tier
+edge.flag_disagrees_with_cell	0	flag against the cell's own date and TOF (must be 0)
+edge.overall_best_on_edge	2936	bodies whose OVERALL best is on the grid edge (LOCK-10 does not speak of these)
+edge.overall_on_edge_supported_not	429	overall best on the edge, supported best inside the grid
+edge.no_headline	4274	non-L0 bodies with no headline C3 under LOCK-10: no supported window, or a supported best on the edge
+no_supported_window	1259	supportedMinC3 null, all bodies
+no_supported_window.L0	11	by tier
+no_supported_window.L1	553	by tier
+no_supported_window.L2:measured-but-unbounded	7	by tier
+no_supported_window.L2:structurally-blind-comet	206	by tier
+no_supported_window.L2:structurally-blind-jupiter-crossing	482	by tier
+no_supported_window.non_L0_with_overall	1248	non-L0 bodies that have an overall window but no supported one
+no_supported_window.no_overall_either	1	no solved cell at all
+supported_equals_overall_cell	33800	same departure date and TOF
+supported_differs_from_overall	6847	a different cell ("not certified" flag on the overall best)
+supported_below_overall	0	supported best below the overall best (must be 0)
+uncertified_overall	8095	non-L0, overall window exists, supported window absent or a different cell: the overall best is shown "not certified"
+lead.l1_with_supported_window	9597	L1 bodies with an encounter and a supported window
+lead.supported_best_next_to_support_boundary	4491	of those, the supported best has a grid neighbour (next TOF or next departure) that arrives at or after the encounter: the minimum is cut by the boundary, not a dip of the curve
+lead.next_to_boundary_and_on_edge	401	of those, also flagged at the grid edge
+control.1219.chip_today	41412 against 41412: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.chip_r5	39811 against 39811: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.chip_lost_r5	1601 against 1601: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.chip_lost_r5.no_supported_window	1150 against 1150: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.chip_lost_r5.supported_above_threshold	451 against 451: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.no_supported_window	1259 against 1259: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.no_supported_window.non_L0_with_overall	1248 against 1248: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.supported_equals_overall_cell	33800 against 33800: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.supported_differs_from_overall	6847 against 6847: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.uncertified_overall	8095 against 8095: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)
+control.1219.bodies	41906 against 41906: equal	this run against the 2026-12-19 prototype (another host, another run, R-5 alone)

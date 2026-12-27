@@ -1,0 +1,7 @@
+{
+  bodies: 41906,
+  bothNull: 1,
+  onlyDateNull: 0,
+  onlyFlightTimeNull: 0,
+  neitherNull: 41905
+}

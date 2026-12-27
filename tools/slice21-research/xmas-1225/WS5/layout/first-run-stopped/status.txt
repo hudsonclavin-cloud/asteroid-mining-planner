@@ -1,0 +1,5 @@
+2026-12-26T08:26:11Z base: exit 0
+2026-12-26T08:30:39Z tip: exit 0
+R11-flagged-row-not-tightened
+2026-12-26T08:35:37Z R11: exit 0
+R15-flag-not-compact

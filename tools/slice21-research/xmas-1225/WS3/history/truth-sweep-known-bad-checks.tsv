@@ -1,0 +1,1249 @@
+body	range	label	expected	read	verdict	note
+2020 FK3	R1-default	page outcome	settled	settled	match	
+2020 FK3	R1-default	URL left as opened	?body=2020%20FK3	?body=2020%20FK3	match	
+2020 FK3	R1-default	input: from	2026-01-01	2026-01-01	match	
+2020 FK3	R1-default	input: to	2040-01-01	2040-01-01	match	
+2020 FK3	R1-default	span sentence: from	2026-01-01	2026-01-01	match	
+2020 FK3	R1-default	span sentence: to	2040-01-01	2040-01-01	match	
+2020 FK3	R1-default	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+2020 FK3	R1-default	sampling grid: cells	200×100	200×100	match	
+2020 FK3	R1-default	sampling grid: departure step	25.7	25.7	match	
+2020 FK3	R1-default	sampling grid: flight-time step	16.6	16.6	match	
+2020 FK3	R1-default	second route: first column is the from date	2026-01-01	2026-01-01	match	
+2020 FK3	R1-default	second route: last column is the to date	2040-01-01	2040-01-01	match	
+2020 FK3	R1-default	axis: start date	2026 Jan 01	2026 Jan 01	match	
+2020 FK3	R1-default	axis: end date	2040 Jan 01	2040 Jan 01	match	
+2020 FK3	R1-default	axis: longest flight time	1826.3	1826.3	match	
+2020 FK3	R1-default	axis: shortest flight time	182.5	182.5	match	
+2020 FK3	R1-default	caption	null		match-none	
+2020 FK3	R1-default	lowest C3 (as opened): C3	0.663623	0.663623	match	
+2020 FK3	R1-default	lowest C3 (as opened): departure date	2027 Jun 24	2027 Jun 24	match	
+2020 FK3	R1-default	lowest C3 (as opened): time of flight	282.121	282.121	match	
+2020 FK3	R1-default	lowest C3 (as opened): departure step in its label	25.7	25.7	match	
+2020 FK3	R1-default	lowest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R1-default	highest C3 (as opened): C3	2943.639377	2943.639377	match	
+2020 FK3	R1-default	highest C3 (as opened): departure date	2036 Apr 09	2036 Apr 09	match	
+2020 FK3	R1-default	highest C3 (as opened): time of flight	1278.333	1278.333	match	
+2020 FK3	R1-default	highest C3 (as opened): departure step in its label	25.7	25.7	match	
+2020 FK3	R1-default	highest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R1-default	filter notice (as opened)	null		match-none	
+2020 FK3	R1-default	LOCK-9 line: departure step	25.693	25.693	match	
+2020 FK3	R1-default	LOCK-9 line: half a step	12.847	12.847	match	
+2020 FK3	R1-default	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+2020 FK3	R1-default	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 86712 px
+2020 FK3	R1-default	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 8597 squares
+2020 FK3	R1-default	pinned cell (0,0): solver status	ok	ok	match	
+2020 FK3	R1-default	pinned cell (0,0): departure date	2026 Jan 01	2026 Jan 01	match	
+2020 FK3	R1-default	pinned cell (0,0): arrival date	2026 Jul 02	2026 Jul 02	match	
+2020 FK3	R1-default	pinned cell (0,0): time of flight	182.500	182.500	match	
+2020 FK3	R1-default	pinned cell (0,0): years from the orbit epoch	0.2	0.2	match	
+2020 FK3	R1-default	pinned cell (0,0): C3	1307.635192	1307.635192	match	
+2020 FK3	R1-default	pinned cell (0,0): departure step in the C3 label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (0,0): family M	0	0	match	
+2020 FK3	R1-default	pinned cell (0,0): v-infinity at departure	36.161239	36.161239	match	
+2020 FK3	R1-default	pinned cell (0,0): v-infinity at arrival	15.355025	15.355025	match	
+2020 FK3	R1-default	pinned cell (0,0): DLA	-19.7	-19.7	match	
+2020 FK3	R1-default	pinned cell (0,0): C3 in the ΔV stack	1307.635192	1307.635192	match	
+2020 FK3	R1-default	pinned cell (0,0): departure step in the ΔV stack label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (37,61): solver status	ok	ok	match	
+2020 FK3	R1-default	pinned cell (37,61): departure date	2028 Aug 08	2028 Aug 08	match	
+2020 FK3	R1-default	pinned cell (37,61): arrival date	2031 Nov 16	2031 Nov 16	match	
+2020 FK3	R1-default	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+2020 FK3	R1-default	pinned cell (37,61): years from the orbit epoch	5.5	5.5	match	
+2020 FK3	R1-default	pinned cell (37,61): C3	368.393961	368.393961	match	
+2020 FK3	R1-default	pinned cell (37,61): departure step in the C3 label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (37,61): family M	1	1	match	
+2020 FK3	R1-default	pinned cell (37,61): v-infinity at departure	19.193592	19.193592	match	
+2020 FK3	R1-default	pinned cell (37,61): v-infinity at arrival	3.980596	3.980596	match	
+2020 FK3	R1-default	pinned cell (37,61): DLA	-17.6	-17.6	match	
+2020 FK3	R1-default	pinned cell (37,61): C3 in the ΔV stack	368.393961	368.393961	match	
+2020 FK3	R1-default	pinned cell (37,61): departure step in the ΔV stack label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (100,50): solver status	ok	ok	match	
+2020 FK3	R1-default	pinned cell (100,50): departure date	2033 Jan 13	2033 Jan 13	match	
+2020 FK3	R1-default	pinned cell (100,50): arrival date	2035 Oct 23	2035 Oct 23	match	
+2020 FK3	R1-default	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+2020 FK3	R1-default	pinned cell (100,50): years from the orbit epoch	9.5	9.5	match	
+2020 FK3	R1-default	pinned cell (100,50): C3	1579.606829	1579.606829	match	
+2020 FK3	R1-default	pinned cell (100,50): departure step in the C3 label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (100,50): family M	1	1	match	
+2020 FK3	R1-default	pinned cell (100,50): v-infinity at departure	39.744268	39.744268	match	
+2020 FK3	R1-default	pinned cell (100,50): v-infinity at arrival	14.053924	14.053924	match	
+2020 FK3	R1-default	pinned cell (100,50): DLA	-9.9	-9.9	match	
+2020 FK3	R1-default	pinned cell (100,50): C3 in the ΔV stack	1579.606829	1579.606829	match	
+2020 FK3	R1-default	pinned cell (100,50): departure step in the ΔV stack label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (163,12): solver status	ok	ok	match	
+2020 FK3	R1-default	pinned cell (163,12): departure date	2037 Jun 20	2037 Jun 20	match	
+2020 FK3	R1-default	pinned cell (163,12): arrival date	2038 Jul 06	2038 Jul 06	match	
+2020 FK3	R1-default	pinned cell (163,12): time of flight	381.742	381.742	match	
+2020 FK3	R1-default	pinned cell (163,12): years from the orbit epoch	12.2	12.2	match	
+2020 FK3	R1-default	pinned cell (163,12): C3	36.529861	36.529861	match	
+2020 FK3	R1-default	pinned cell (163,12): departure step in the C3 label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (163,12): family M	0	0	match	
+2020 FK3	R1-default	pinned cell (163,12): v-infinity at departure	6.043994	6.043994	match	
+2020 FK3	R1-default	pinned cell (163,12): v-infinity at arrival	9.232744	9.232744	match	
+2020 FK3	R1-default	pinned cell (163,12): DLA	42.1	42.1	match	
+2020 FK3	R1-default	pinned cell (163,12): C3 in the ΔV stack	36.529861	36.529861	match	
+2020 FK3	R1-default	pinned cell (163,12): departure step in the ΔV stack label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (199,99): solver status	ok	ok	match	
+2020 FK3	R1-default	pinned cell (199,99): departure date	2040 Jan 01	2040 Jan 01	match	
+2020 FK3	R1-default	pinned cell (199,99): arrival date	2044 Dec 31	2044 Dec 31	match	
+2020 FK3	R1-default	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+2020 FK3	R1-default	pinned cell (199,99): years from the orbit epoch	18.7	18.7	match	
+2020 FK3	R1-default	pinned cell (199,99): C3	134.394127	134.394127	match	
+2020 FK3	R1-default	pinned cell (199,99): departure step in the C3 label	25.7	25.7	match	
+2020 FK3	R1-default	pinned cell (199,99): family M	0	0	match	
+2020 FK3	R1-default	pinned cell (199,99): v-infinity at departure	11.592848	11.592848	match	
+2020 FK3	R1-default	pinned cell (199,99): v-infinity at arrival	22.220055	22.220055	match	
+2020 FK3	R1-default	pinned cell (199,99): DLA	-15.9	-15.9	match	
+2020 FK3	R1-default	pinned cell (199,99): C3 in the ΔV stack	134.394127	134.394127	match	
+2020 FK3	R1-default	pinned cell (199,99): departure step in the ΔV stack label	25.7	25.7	match	
+2020 FK3	R2-two-years	page outcome	settled	settled	match	
+2020 FK3	R2-two-years	URL left as opened	?body=2020%20FK3&from=2030-01-01&to=2032-01-01	?body=2020%20FK3&from=2030-01-01&to=2032-01-01	match	
+2020 FK3	R2-two-years	input: from	2030-01-01	2030-01-01	match	
+2020 FK3	R2-two-years	input: to	2032-01-01	2032-01-01	match	
+2020 FK3	R2-two-years	span sentence: from	2030-01-01	2030-01-01	match	
+2020 FK3	R2-two-years	span sentence: to	2032-01-01	2032-01-01	match	
+2020 FK3	R2-two-years	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+2020 FK3	R2-two-years	sampling grid: cells	200×100	200×100	match	
+2020 FK3	R2-two-years	sampling grid: departure step	3.7	25.7	MISMATCH	
+2020 FK3	R2-two-years	sampling grid: flight-time step	16.6	16.6	match	
+2020 FK3	R2-two-years	second route: first column is the from date	2030-01-01	2030-01-01	match	
+2020 FK3	R2-two-years	second route: last column is the to date	2032-01-01	2032-01-01	match	
+2020 FK3	R2-two-years	axis: start date	2030 Jan 01	2030 Jan 01	match	
+2020 FK3	R2-two-years	axis: end date	2032 Jan 01	2044 Jan 01	MISMATCH	
+2020 FK3	R2-two-years	axis: longest flight time	1826.3	1826.3	match	
+2020 FK3	R2-two-years	axis: shortest flight time	182.5	182.5	match	
+2020 FK3	R2-two-years	caption	null		match-none	
+2020 FK3	R2-two-years	lowest C3 (as opened): C3	2.124230	2.124230	match	
+2020 FK3	R2-two-years	lowest C3 (as opened): departure date	2031 Jun 24	2031 Jun 24	match	
+2020 FK3	R2-two-years	lowest C3 (as opened): time of flight	747.020	747.020	match	
+2020 FK3	R2-two-years	lowest C3 (as opened): departure step in its label	3.7	3.7	match	
+2020 FK3	R2-two-years	lowest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R2-two-years	highest C3 (as opened): C3	2894.264999	2894.264999	match	
+2020 FK3	R2-two-years	highest C3 (as opened): departure date	2031 Apr 22	2031 Apr 22	match	
+2020 FK3	R2-two-years	highest C3 (as opened): time of flight	248.914	248.914	match	
+2020 FK3	R2-two-years	highest C3 (as opened): departure step in its label	3.7	3.7	match	
+2020 FK3	R2-two-years	highest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R2-two-years	filter notice (as opened)	null		match-none	
+2020 FK3	R2-two-years	LOCK-9 line: departure step	3.668	25.693	MISMATCH	
+2020 FK3	R2-two-years	LOCK-9 line: half a step	1.834	12.847	MISMATCH	
+2020 FK3	R2-two-years	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+2020 FK3	R2-two-years	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 36194 px
+2020 FK3	R2-two-years	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 3796 squares
+2020 FK3	R2-two-years	pinned cell (0,0): solver status	ok	ok	match	
+2020 FK3	R2-two-years	pinned cell (0,0): departure date	2030 Jan 01	2030 Jan 01	match	
+2020 FK3	R2-two-years	pinned cell (0,0): arrival date	2030 Jul 02	2030 Jul 02	match	
+2020 FK3	R2-two-years	pinned cell (0,0): time of flight	182.500	182.500	match	
+2020 FK3	R2-two-years	pinned cell (0,0): years from the orbit epoch	4.2	4.2	match	
+2020 FK3	R2-two-years	pinned cell (0,0): C3	1713.282745	1713.282745	match	
+2020 FK3	R2-two-years	pinned cell (0,0): departure step in the C3 label	3.7	3.7	match	
+2020 FK3	R2-two-years	pinned cell (0,0): family M	0	0	match	
+2020 FK3	R2-two-years	pinned cell (0,0): v-infinity at departure	41.391820	41.391820	match	
+2020 FK3	R2-two-years	pinned cell (0,0): v-infinity at arrival	18.081369	18.081369	match	
+2020 FK3	R2-two-years	pinned cell (0,0): DLA	18.2	18.2	match	
+2020 FK3	R2-two-years	pinned cell (0,0): C3 in the ΔV stack	1713.282745	1713.282745	match	
+2020 FK3	R2-two-years	pinned cell (0,0): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+2020 FK3	R2-two-years	pinned cell (37,61): solver status	ok	ok	match	
+2020 FK3	R2-two-years	pinned cell (37,61): departure date	2030 May 16	2030 May 16	match	
+2020 FK3	R2-two-years	pinned cell (37,61): arrival date	2033 Aug 24	2033 Aug 24	match	
+2020 FK3	R2-two-years	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+2020 FK3	R2-two-years	pinned cell (37,61): years from the orbit epoch	7.3	7.3	match	
+2020 FK3	R2-two-years	pinned cell (37,61): C3	167.301040	167.301040	match	
+2020 FK3	R2-two-years	pinned cell (37,61): departure step in the C3 label	3.7	3.7	match	
+2020 FK3	R2-two-years	pinned cell (37,61): family M	1	1	match	
+2020 FK3	R2-two-years	pinned cell (37,61): v-infinity at departure	12.934490	12.934490	match	
+2020 FK3	R2-two-years	pinned cell (37,61): v-infinity at arrival	14.613416	14.613416	match	
+2020 FK3	R2-two-years	pinned cell (37,61): DLA	-52.8	-52.8	match	
+2020 FK3	R2-two-years	pinned cell (37,61): C3 in the ΔV stack	167.301040	167.301040	match	
+2020 FK3	R2-two-years	pinned cell (37,61): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+2020 FK3	R2-two-years	pinned cell (100,50): solver status	ok	ok	match	
+2020 FK3	R2-two-years	pinned cell (100,50): departure date	2031 Jan 02	2031 Jan 02	match	
+2020 FK3	R2-two-years	pinned cell (100,50): arrival date	2033 Oct 11	2033 Oct 11	match	
+2020 FK3	R2-two-years	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+2020 FK3	R2-two-years	pinned cell (100,50): years from the orbit epoch	7.4	7.4	match	
+2020 FK3	R2-two-years	pinned cell (100,50): C3	1231.623449	1231.623449	match	
+2020 FK3	R2-two-years	pinned cell (100,50): departure step in the C3 label	3.7	3.7	match	
+2020 FK3	R2-two-years	pinned cell (100,50): family M	1	1	match	
+2020 FK3	R2-two-years	pinned cell (100,50): v-infinity at departure	35.094493	35.094493	match	
+2020 FK3	R2-two-years	pinned cell (100,50): v-infinity at arrival	40.141353	40.141353	match	
+2020 FK3	R2-two-years	pinned cell (100,50): DLA	-32.8	-32.8	match	
+2020 FK3	R2-two-years	pinned cell (100,50): C3 in the ΔV stack	1231.623449	1231.623449	match	
+2020 FK3	R2-two-years	pinned cell (100,50): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+2020 FK3	R2-two-years	pinned cell (163,12): solver status	ok	ok	match	
+2020 FK3	R2-two-years	pinned cell (163,12): departure date	2031 Aug 21	2031 Aug 21	match	
+2020 FK3	R2-two-years	pinned cell (163,12): arrival date	2032 Sep 06	2032 Sep 06	match	
+2020 FK3	R2-two-years	pinned cell (163,12): time of flight	381.742	381.742	match	
+2020 FK3	R2-two-years	pinned cell (163,12): years from the orbit epoch	6.4	6.4	match	
+2020 FK3	R2-two-years	pinned cell (163,12): C3	306.449028	306.449028	match	
+2020 FK3	R2-two-years	pinned cell (163,12): departure step in the C3 label	3.7	3.7	match	
+2020 FK3	R2-two-years	pinned cell (163,12): family M	0	0	match	
+2020 FK3	R2-two-years	pinned cell (163,12): v-infinity at departure	17.505686	17.505686	match	
+2020 FK3	R2-two-years	pinned cell (163,12): v-infinity at arrival	3.618295	3.618295	match	
+2020 FK3	R2-two-years	pinned cell (163,12): DLA	-14.9	-14.9	match	
+2020 FK3	R2-two-years	pinned cell (163,12): C3 in the ΔV stack	306.449028	306.449028	match	
+2020 FK3	R2-two-years	pinned cell (163,12): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+2020 FK3	R2-two-years	pinned cell (199,99): solver status	ok	ok	match	
+2020 FK3	R2-two-years	pinned cell (199,99): departure date	2032 Jan 01	2032 Jan 01	match	
+2020 FK3	R2-two-years	pinned cell (199,99): arrival date	2036 Dec 31	2036 Dec 31	match	
+2020 FK3	R2-two-years	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+2020 FK3	R2-two-years	pinned cell (199,99): years from the orbit epoch	10.7	10.7	match	
+2020 FK3	R2-two-years	pinned cell (199,99): C3	129.898002	129.898002	match	
+2020 FK3	R2-two-years	pinned cell (199,99): departure step in the C3 label	3.7	3.7	match	
+2020 FK3	R2-two-years	pinned cell (199,99): family M	0	0	match	
+2020 FK3	R2-two-years	pinned cell (199,99): v-infinity at departure	11.397280	11.397280	match	
+2020 FK3	R2-two-years	pinned cell (199,99): v-infinity at arrival	22.344153	22.344153	match	
+2020 FK3	R2-two-years	pinned cell (199,99): DLA	-15.6	-15.6	match	
+2020 FK3	R2-two-years	pinned cell (199,99): C3 in the ΔV stack	129.898002	129.898002	match	
+2020 FK3	R2-two-years	pinned cell (199,99): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+2020 FK3	R3-first-60-days	page outcome	settled	settled	match	
+2020 FK3	R3-first-60-days	URL left as opened	?body=2020%20FK3&from=2026-01-01&to=2026-03-02	?body=2020%20FK3&from=2026-01-01&to=2026-03-02	match	
+2020 FK3	R3-first-60-days	input: from	2026-01-01	2026-01-01	match	
+2020 FK3	R3-first-60-days	input: to	2026-03-02	2026-03-02	match	
+2020 FK3	R3-first-60-days	span sentence: from	2026-01-01	2026-01-01	match	
+2020 FK3	R3-first-60-days	span sentence: to	2026-03-02	2026-03-02	match	
+2020 FK3	R3-first-60-days	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+2020 FK3	R3-first-60-days	sampling grid: cells	200×100	200×100	match	
+2020 FK3	R3-first-60-days	sampling grid: departure step	0.3	25.7	MISMATCH	
+2020 FK3	R3-first-60-days	sampling grid: flight-time step	16.6	16.6	match	
+2020 FK3	R3-first-60-days	second route: first column is the from date	2026-01-01	2026-01-01	match	
+2020 FK3	R3-first-60-days	second route: last column is the to date	2026-03-02	2026-03-02	match	
+2020 FK3	R3-first-60-days	axis: start date	2026 Jan 01	2026 Jan 01	match	
+2020 FK3	R3-first-60-days	axis: end date	2026 Mar 02	2040 Jan 01	MISMATCH	
+2020 FK3	R3-first-60-days	axis: longest flight time	1826.3	1826.3	match	
+2020 FK3	R3-first-60-days	axis: shortest flight time	182.5	182.5	match	
+2020 FK3	R3-first-60-days	caption	null		match-none	
+2020 FK3	R3-first-60-days	lowest C3 (as opened): C3	13.326734	13.326734	match	
+2020 FK3	R3-first-60-days	lowest C3 (as opened): departure date	2026 Jan 16	2026 Jan 16	match	
+2020 FK3	R3-first-60-days	lowest C3 (as opened): time of flight	946.263	946.263	match	
+2020 FK3	R3-first-60-days	lowest C3 (as opened): departure step in its label	0.3	0.3	match	
+2020 FK3	R3-first-60-days	lowest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R3-first-60-days	highest C3 (as opened): C3	2486.138147	2486.138147	match	
+2020 FK3	R3-first-60-days	highest C3 (as opened): departure date	2026 Feb 17	2026 Feb 17	match	
+2020 FK3	R3-first-60-days	highest C3 (as opened): time of flight	913.056	913.056	match	
+2020 FK3	R3-first-60-days	highest C3 (as opened): departure step in its label	0.3	0.3	match	
+2020 FK3	R3-first-60-days	highest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R3-first-60-days	filter notice (as opened)	null		match-none	
+2020 FK3	R3-first-60-days	LOCK-9 line: departure step	0.302	25.693	MISMATCH	
+2020 FK3	R3-first-60-days	LOCK-9 line: half a step	0.151	12.847	MISMATCH	
+2020 FK3	R3-first-60-days	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+2020 FK3	R3-first-60-days	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 27355 px
+2020 FK3	R3-first-60-days	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 2708 squares
+2020 FK3	R3-first-60-days	pinned cell (0,0): solver status	ok	ok	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): departure date	2026 Jan 01	2026 Jan 01	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): arrival date	2026 Jul 02	2026 Jul 02	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): time of flight	182.500	182.500	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): years from the orbit epoch	0.2	0.2	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): C3	1307.635192	1307.635192	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): family M	0	0	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): v-infinity at departure	36.161239	36.161239	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): v-infinity at arrival	15.355025	15.355025	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): DLA	-19.7	-19.7	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): C3 in the ΔV stack	1307.635192	1307.635192	match	
+2020 FK3	R3-first-60-days	pinned cell (0,0): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R3-first-60-days	pinned cell (37,61): solver status	ok	ok	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): departure date	2026 Jan 12	2026 Jan 12	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): arrival date	2029 Apr 21	2029 Apr 21	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): years from the orbit epoch	3.0	3.0	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): C3	246.725374	246.725374	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): family M	0	0	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): v-infinity at departure	15.707494	15.707494	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): v-infinity at arrival	15.381314	15.381314	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): DLA	-19.2	-19.2	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): C3 in the ΔV stack	246.725374	246.725374	match	
+2020 FK3	R3-first-60-days	pinned cell (37,61): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R3-first-60-days	pinned cell (100,50): solver status	ok	ok	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): departure date	2026 Jan 31	2026 Jan 31	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): arrival date	2028 Nov 08	2028 Nov 08	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): years from the orbit epoch	2.5	2.5	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): C3	58.581425	58.581425	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): family M	0	0	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): v-infinity at departure	7.653850	7.653850	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): v-infinity at arrival	21.567822	21.567822	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): DLA	-3.5	-3.5	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): C3 in the ΔV stack	58.581425	58.581425	match	
+2020 FK3	R3-first-60-days	pinned cell (100,50): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R3-first-60-days	pinned cell (163,12): solver status	ok	ok	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): departure date	2026 Feb 19	2026 Feb 19	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): arrival date	2027 Mar 07	2027 Mar 07	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): time of flight	381.742	381.742	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): years from the orbit epoch	0.9	0.9	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): C3	489.755646	489.755646	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): family M	0	0	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): v-infinity at departure	22.130424	22.130424	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): v-infinity at arrival	6.104710	6.104710	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): DLA	-6.9	-6.9	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): C3 in the ΔV stack	489.755646	489.755646	match	
+2020 FK3	R3-first-60-days	pinned cell (163,12): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R3-first-60-days	pinned cell (199,99): solver status	ok	ok	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): departure date	2026 Mar 02	2026 Mar 02	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): arrival date	2031 Mar 02	2031 Mar 02	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): years from the orbit epoch	4.8	4.8	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): C3	281.287420	281.287420	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): family M	1	1	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): v-infinity at departure	16.771625	16.771625	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): v-infinity at arrival	6.261264	6.261264	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): DLA	-8.3	-8.3	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): C3 in the ΔV stack	281.287420	281.287420	match	
+2020 FK3	R3-first-60-days	pinned cell (199,99): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R4-last-60-days	page outcome	settled	settled	match	
+2020 FK3	R4-last-60-days	URL left as opened	?body=2020%20FK3&from=2040-10-31&to=2040-12-30	?body=2020%20FK3&from=2040-10-31&to=2040-12-30	match	
+2020 FK3	R4-last-60-days	input: from	2040-10-31	2040-10-31	match	
+2020 FK3	R4-last-60-days	input: to	2040-12-30	2040-12-30	match	
+2020 FK3	R4-last-60-days	span sentence: from	2040-10-31	2040-10-31	match	
+2020 FK3	R4-last-60-days	span sentence: to	2040-12-30	2040-12-30	match	
+2020 FK3	R4-last-60-days	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+2020 FK3	R4-last-60-days	sampling grid: cells	200×100	200×100	match	
+2020 FK3	R4-last-60-days	sampling grid: departure step	0.3	25.7	MISMATCH	
+2020 FK3	R4-last-60-days	sampling grid: flight-time step	16.6	16.6	match	
+2020 FK3	R4-last-60-days	second route: first column is the from date	2040-10-31	2040-10-31	match	
+2020 FK3	R4-last-60-days	second route: last column is the to date	2040-12-30	2040-12-30	match	
+2020 FK3	R4-last-60-days	axis: start date	2040 Oct 31	2040 Oct 31	match	
+2020 FK3	R4-last-60-days	axis: end date	2040 Dec 30	2054 Oct 31	MISMATCH	
+2020 FK3	R4-last-60-days	axis: longest flight time	1826.3	1826.3	match	
+2020 FK3	R4-last-60-days	axis: shortest flight time	182.5	182.5	match	
+2020 FK3	R4-last-60-days	caption	null		match-none	
+2020 FK3	R4-last-60-days	lowest C3 (as opened): C3	6.117765	6.117765	match	
+2020 FK3	R4-last-60-days	lowest C3 (as opened): departure date	2040 Nov 14	2040 Nov 14	match	
+2020 FK3	R4-last-60-days	lowest C3 (as opened): time of flight	348.535	348.535	match	
+2020 FK3	R4-last-60-days	lowest C3 (as opened): departure step in its label	0.3	0.3	match	
+2020 FK3	R4-last-60-days	lowest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R4-last-60-days	highest C3 (as opened): C3	2451.010559	2451.010559	match	
+2020 FK3	R4-last-60-days	highest C3 (as opened): departure date	2040 Nov 22	2040 Nov 22	match	
+2020 FK3	R4-last-60-days	highest C3 (as opened): time of flight	1809.646	1809.646	match	
+2020 FK3	R4-last-60-days	highest C3 (as opened): departure step in its label	0.3	0.3	match	
+2020 FK3	R4-last-60-days	highest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R4-last-60-days	filter notice (as opened)	null		match-none	
+2020 FK3	R4-last-60-days	LOCK-9 line: departure step	0.302	25.693	MISMATCH	
+2020 FK3	R4-last-60-days	LOCK-9 line: half a step	0.151	12.847	MISMATCH	
+2020 FK3	R4-last-60-days	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+2020 FK3	R4-last-60-days	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 36266 px
+2020 FK3	R4-last-60-days	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 3669 squares
+2020 FK3	R4-last-60-days	pinned cell (0,0): solver status	ok	ok	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): departure date	2040 Oct 31	2040 Oct 31	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): arrival date	2041 May 01	2041 May 01	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): time of flight	182.500	182.500	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): years from the orbit epoch	15.0	15.0	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): C3	173.403118	173.403118	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): family M	0	0	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): v-infinity at departure	13.168262	13.168262	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): v-infinity at arrival	11.139654	11.139654	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): DLA	9.4	9.4	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): C3 in the ΔV stack	173.403118	173.403118	match	
+2020 FK3	R4-last-60-days	pinned cell (0,0): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R4-last-60-days	pinned cell (37,61): solver status	ok	ok	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): departure date	2040 Nov 11	2040 Nov 11	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): arrival date	2044 Feb 19	2044 Feb 19	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): years from the orbit epoch	17.8	17.8	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): C3	105.005146	105.005146	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): family M	1	1	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): v-infinity at departure	10.247202	10.247202	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): v-infinity at arrival	25.186973	25.186973	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): DLA	-6.3	-6.3	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): C3 in the ΔV stack	105.005146	105.005146	match	
+2020 FK3	R4-last-60-days	pinned cell (37,61): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R4-last-60-days	pinned cell (100,50): solver status	ok	ok	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): departure date	2040 Nov 30	2040 Nov 30	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): arrival date	2043 Sep 08	2043 Sep 08	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): years from the orbit epoch	17.4	17.4	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): C3	1158.563941	1158.563941	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): family M	1	1	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): v-infinity at departure	34.037684	34.037684	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): v-infinity at arrival	25.249488	25.249488	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): DLA	13.9	13.9	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): C3 in the ΔV stack	1158.563941	1158.563941	match	
+2020 FK3	R4-last-60-days	pinned cell (100,50): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R4-last-60-days	pinned cell (163,12): solver status	ok	ok	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): departure date	2040 Dec 19	2040 Dec 19	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): arrival date	2042 Jan 04	2042 Jan 04	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): time of flight	381.742	381.742	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): years from the orbit epoch	15.7	15.7	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): C3	53.329885	53.329885	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): family M	0	0	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): v-infinity at departure	7.302731	7.302731	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): v-infinity at arrival	15.213075	15.213075	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): DLA	-22.4	-22.4	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): C3 in the ΔV stack	53.329885	53.329885	match	
+2020 FK3	R4-last-60-days	pinned cell (163,12): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R4-last-60-days	pinned cell (199,99): solver status	ok	ok	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): departure date	2040 Dec 30	2040 Dec 30	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): arrival date	2045 Dec 30	2045 Dec 30	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): years from the orbit epoch	19.7	19.7	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): C3	1154.429053	1154.429053	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): departure step in the C3 label	0.3	0.3	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): family M	1	1	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): v-infinity at departure	33.976890	33.976890	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): v-infinity at arrival	10.363155	10.363155	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): DLA	-17.6	-17.6	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): C3 in the ΔV stack	1154.429053	1154.429053	match	
+2020 FK3	R4-last-60-days	pinned cell (199,99): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+2020 FK3	R5-whole-coverage	page outcome	settled	settled	match	
+2020 FK3	R5-whole-coverage	URL left as opened	?body=2020%20FK3&from=2026-01-01&to=2040-12-30	?body=2020%20FK3&from=2026-01-01&to=2040-12-30	match	
+2020 FK3	R5-whole-coverage	input: from	2026-01-01	2026-01-01	match	
+2020 FK3	R5-whole-coverage	input: to	2040-12-30	2040-12-30	match	
+2020 FK3	R5-whole-coverage	span sentence: from	2026-01-01	2026-01-01	match	
+2020 FK3	R5-whole-coverage	span sentence: to	2040-12-30	2040-12-30	match	
+2020 FK3	R5-whole-coverage	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+2020 FK3	R5-whole-coverage	sampling grid: cells	200×100	200×100	match	
+2020 FK3	R5-whole-coverage	sampling grid: departure step	27.5	25.7	MISMATCH	
+2020 FK3	R5-whole-coverage	sampling grid: flight-time step	16.6	16.6	match	
+2020 FK3	R5-whole-coverage	second route: first column is the from date	2026-01-01	2026-01-01	match	
+2020 FK3	R5-whole-coverage	second route: last column is the to date	2040-12-30	2040-12-30	match	
+2020 FK3	R5-whole-coverage	axis: start date	2026 Jan 01	2026 Jan 01	match	
+2020 FK3	R5-whole-coverage	axis: end date	2040 Dec 30	2040 Jan 01	MISMATCH	
+2020 FK3	R5-whole-coverage	axis: longest flight time	1826.3	1826.3	match	
+2020 FK3	R5-whole-coverage	axis: shortest flight time	182.5	182.5	match	
+2020 FK3	R5-whole-coverage	caption	null		match-none	
+2020 FK3	R5-whole-coverage	lowest C3 (as opened): C3	0.554703	0.554703	match	
+2020 FK3	R5-whole-coverage	lowest C3 (as opened): departure date	2026 Jul 12	2026 Jul 12	match	
+2020 FK3	R5-whole-coverage	lowest C3 (as opened): time of flight	630.795	630.795	match	
+2020 FK3	R5-whole-coverage	lowest C3 (as opened): departure step in its label	27.5	27.5	match	
+2020 FK3	R5-whole-coverage	lowest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R5-whole-coverage	highest C3 (as opened): C3	2865.773713	2865.773713	match	
+2020 FK3	R5-whole-coverage	highest C3 (as opened): departure date	2032 Apr 03	2032 Apr 03	match	
+2020 FK3	R5-whole-coverage	highest C3 (as opened): time of flight	1743.232	1743.232	match	
+2020 FK3	R5-whole-coverage	highest C3 (as opened): departure step in its label	27.5	27.5	match	
+2020 FK3	R5-whole-coverage	highest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R5-whole-coverage	filter notice (as opened)	null		match-none	
+2020 FK3	R5-whole-coverage	LOCK-9 line: departure step	27.523	25.693	MISMATCH	
+2020 FK3	R5-whole-coverage	LOCK-9 line: half a step	13.761	12.847	MISMATCH	
+2020 FK3	R5-whole-coverage	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+2020 FK3	R5-whole-coverage	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 90591 px
+2020 FK3	R5-whole-coverage	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 8956 squares
+2020 FK3	R5-whole-coverage	pinned cell (0,0): solver status	ok	ok	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): departure date	2026 Jan 01	2026 Jan 01	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): arrival date	2026 Jul 02	2026 Jul 02	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): time of flight	182.500	182.500	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): years from the orbit epoch	0.2	0.2	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): C3	1307.635192	1307.635192	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): departure step in the C3 label	27.5	27.5	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): family M	0	0	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): v-infinity at departure	36.161239	36.161239	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): v-infinity at arrival	15.355025	15.355025	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): DLA	-19.7	-19.7	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): C3 in the ΔV stack	1307.635192	1307.635192	match	
+2020 FK3	R5-whole-coverage	pinned cell (0,0): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): solver status	ok	ok	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): departure date	2028 Oct 15	2028 Oct 15	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): arrival date	2032 Jan 23	2032 Jan 23	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): years from the orbit epoch	5.7	5.7	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): C3	1725.088318	1725.088318	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): departure step in the C3 label	27.5	27.5	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): family M	1	1	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): v-infinity at departure	41.534183	41.534183	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): v-infinity at arrival	14.127256	14.127256	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): DLA	-4.9	-4.9	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): C3 in the ΔV stack	1725.088318	1725.088318	match	
+2020 FK3	R5-whole-coverage	pinned cell (37,61): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): solver status	ok	ok	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): departure date	2033 Jul 15	2033 Jul 15	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): arrival date	2036 Apr 22	2036 Apr 22	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): years from the orbit epoch	10.0	10.0	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): C3	40.515465	40.515465	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): departure step in the C3 label	27.5	27.5	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): family M	1	1	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): v-infinity at departure	6.365176	6.365176	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): v-infinity at arrival	3.794850	3.794850	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): DLA	-27.0	-27.0	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): C3 in the ΔV stack	40.515465	40.515465	match	
+2020 FK3	R5-whole-coverage	pinned cell (100,50): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): solver status	ok	ok	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): departure date	2038 Apr 14	2038 Apr 14	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): arrival date	2039 Apr 30	2039 Apr 30	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): time of flight	381.742	381.742	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): years from the orbit epoch	13.0	13.0	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): C3	202.797414	202.797414	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): departure step in the C3 label	27.5	27.5	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): family M	0	0	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): v-infinity at departure	14.240696	14.240696	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): v-infinity at arrival	21.665597	21.665597	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): DLA	-8.7	-8.7	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): C3 in the ΔV stack	202.797414	202.797414	match	
+2020 FK3	R5-whole-coverage	pinned cell (163,12): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): solver status	ok	ok	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): departure date	2040 Dec 30	2040 Dec 30	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): arrival date	2045 Dec 30	2045 Dec 30	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): years from the orbit epoch	19.7	19.7	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): C3	1154.429053	1154.429053	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): departure step in the C3 label	27.5	27.5	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): family M	1	1	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): v-infinity at departure	33.976890	33.976890	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): v-infinity at arrival	10.363155	10.363155	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): DLA	-17.6	-17.6	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): C3 in the ΔV stack	1154.429053	1154.429053	match	
+2020 FK3	R5-whole-coverage	pinned cell (199,99): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+2020 FK3	R6-six-years	page outcome	settled	settled	match	
+2020 FK3	R6-six-years	URL left as opened	?body=2020%20FK3&from=2028-03-01&to=2034-06-01	?body=2020%20FK3&from=2028-03-01&to=2034-06-01	match	
+2020 FK3	R6-six-years	input: from	2028-03-01	2028-03-01	match	
+2020 FK3	R6-six-years	input: to	2034-06-01	2034-06-01	match	
+2020 FK3	R6-six-years	span sentence: from	2028-03-01	2028-03-01	match	
+2020 FK3	R6-six-years	span sentence: to	2034-06-01	2034-06-01	match	
+2020 FK3	R6-six-years	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+2020 FK3	R6-six-years	sampling grid: cells	200×100	200×100	match	
+2020 FK3	R6-six-years	sampling grid: departure step	11.5	25.7	MISMATCH	
+2020 FK3	R6-six-years	sampling grid: flight-time step	16.6	16.6	match	
+2020 FK3	R6-six-years	second route: first column is the from date	2028-03-01	2028-03-01	match	
+2020 FK3	R6-six-years	second route: last column is the to date	2034-06-01	2034-06-01	match	
+2020 FK3	R6-six-years	axis: start date	2028 Mar 01	2028 Mar 01	match	
+2020 FK3	R6-six-years	axis: end date	2034 Jun 01	2042 Mar 01	MISMATCH	
+2020 FK3	R6-six-years	axis: longest flight time	1826.3	1826.3	match	
+2020 FK3	R6-six-years	axis: shortest flight time	182.5	182.5	match	
+2020 FK3	R6-six-years	caption	null		match-none	
+2020 FK3	R6-six-years	lowest C3 (as opened): C3	1.205828	1.205828	match	
+2020 FK3	R6-six-years	lowest C3 (as opened): departure date	2034 May 20	2034 May 20	match	
+2020 FK3	R6-six-years	lowest C3 (as opened): time of flight	680.606	680.606	match	
+2020 FK3	R6-six-years	lowest C3 (as opened): departure step in its label	11.5	11.5	match	
+2020 FK3	R6-six-years	lowest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R6-six-years	highest C3 (as opened): C3	3067.883534	3067.883534	match	
+2020 FK3	R6-six-years	highest C3 (as opened): departure date	2031 Apr 10	2031 Apr 10	match	
+2020 FK3	R6-six-years	highest C3 (as opened): time of flight	1162.109	1162.109	match	
+2020 FK3	R6-six-years	highest C3 (as opened): departure step in its label	11.5	11.5	match	
+2020 FK3	R6-six-years	highest C3 (as opened): unsupported-region note	false	false	match	
+2020 FK3	R6-six-years	filter notice (as opened)	null		match-none	
+2020 FK3	R6-six-years	LOCK-9 line: departure step	11.472	25.693	MISMATCH	
+2020 FK3	R6-six-years	LOCK-9 line: half a step	5.736	12.847	MISMATCH	
+2020 FK3	R6-six-years	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+2020 FK3	R6-six-years	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 57221 px
+2020 FK3	R6-six-years	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 5971 squares
+2020 FK3	R6-six-years	pinned cell (0,0): solver status	ok	ok	match	
+2020 FK3	R6-six-years	pinned cell (0,0): departure date	2028 Mar 01	2028 Mar 01	match	
+2020 FK3	R6-six-years	pinned cell (0,0): arrival date	2028 Aug 30	2028 Aug 30	match	
+2020 FK3	R6-six-years	pinned cell (0,0): time of flight	182.500	182.500	match	
+2020 FK3	R6-six-years	pinned cell (0,0): years from the orbit epoch	2.3	2.3	match	
+2020 FK3	R6-six-years	pinned cell (0,0): C3	106.596818	106.596818	match	
+2020 FK3	R6-six-years	pinned cell (0,0): departure step in the C3 label	11.5	11.5	match	
+2020 FK3	R6-six-years	pinned cell (0,0): family M	0	0	match	
+2020 FK3	R6-six-years	pinned cell (0,0): v-infinity at departure	10.324574	10.324574	match	
+2020 FK3	R6-six-years	pinned cell (0,0): v-infinity at arrival	2.846516	2.846516	match	
+2020 FK3	R6-six-years	pinned cell (0,0): DLA	-1.8	-1.8	match	
+2020 FK3	R6-six-years	pinned cell (0,0): C3 in the ΔV stack	106.596818	106.596818	match	
+2020 FK3	R6-six-years	pinned cell (0,0): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+2020 FK3	R6-six-years	pinned cell (37,61): solver status	ok	ok	match	
+2020 FK3	R6-six-years	pinned cell (37,61): departure date	2029 Apr 29	2029 Apr 29	match	
+2020 FK3	R6-six-years	pinned cell (37,61): arrival date	2032 Aug 06	2032 Aug 06	match	
+2020 FK3	R6-six-years	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+2020 FK3	R6-six-years	pinned cell (37,61): years from the orbit epoch	6.3	6.3	match	
+2020 FK3	R6-six-years	pinned cell (37,61): C3	91.446988	91.446988	match	
+2020 FK3	R6-six-years	pinned cell (37,61): departure step in the C3 label	11.5	11.5	match	
+2020 FK3	R6-six-years	pinned cell (37,61): family M	0	0	match	
+2020 FK3	R6-six-years	pinned cell (37,61): v-infinity at departure	9.562792	9.562792	match	
+2020 FK3	R6-six-years	pinned cell (37,61): v-infinity at arrival	7.196524	7.196524	match	
+2020 FK3	R6-six-years	pinned cell (37,61): DLA	0.8	0.8	match	
+2020 FK3	R6-six-years	pinned cell (37,61): C3 in the ΔV stack	91.446988	91.446988	match	
+2020 FK3	R6-six-years	pinned cell (37,61): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+2020 FK3	R6-six-years	pinned cell (100,50): solver status	ok	ok	match	
+2020 FK3	R6-six-years	pinned cell (100,50): departure date	2031 Apr 22	2031 Apr 22	match	
+2020 FK3	R6-six-years	pinned cell (100,50): arrival date	2034 Jan 28	2034 Jan 28	match	
+2020 FK3	R6-six-years	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+2020 FK3	R6-six-years	pinned cell (100,50): years from the orbit epoch	7.7	7.7	match	
+2020 FK3	R6-six-years	pinned cell (100,50): C3	38.069325	38.069325	match	
+2020 FK3	R6-six-years	pinned cell (100,50): departure step in the C3 label	11.5	11.5	match	
+2020 FK3	R6-six-years	pinned cell (100,50): family M	1	1	match	
+2020 FK3	R6-six-years	pinned cell (100,50): v-infinity at departure	6.170034	6.170034	match	
+2020 FK3	R6-six-years	pinned cell (100,50): v-infinity at arrival	2.643166	2.643166	match	
+2020 FK3	R6-six-years	pinned cell (100,50): DLA	-13.9	-13.9	match	
+2020 FK3	R6-six-years	pinned cell (100,50): C3 in the ΔV stack	38.069325	38.069325	match	
+2020 FK3	R6-six-years	pinned cell (100,50): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+2020 FK3	R6-six-years	pinned cell (163,12): solver status	ok	ok	match	
+2020 FK3	R6-six-years	pinned cell (163,12): departure date	2033 Apr 13	2033 Apr 13	match	
+2020 FK3	R6-six-years	pinned cell (163,12): arrival date	2034 Apr 30	2034 Apr 30	match	
+2020 FK3	R6-six-years	pinned cell (163,12): time of flight	381.742	381.742	match	
+2020 FK3	R6-six-years	pinned cell (163,12): years from the orbit epoch	8.0	8.0	match	
+2020 FK3	R6-six-years	pinned cell (163,12): C3	40.649726	40.649726	match	
+2020 FK3	R6-six-years	pinned cell (163,12): departure step in the C3 label	11.5	11.5	match	
+2020 FK3	R6-six-years	pinned cell (163,12): family M	0	0	match	
+2020 FK3	R6-six-years	pinned cell (163,12): v-infinity at departure	6.375714	6.375714	match	
+2020 FK3	R6-six-years	pinned cell (163,12): v-infinity at arrival	7.884258	7.884258	match	
+2020 FK3	R6-six-years	pinned cell (163,12): DLA	-51.8	-51.8	match	
+2020 FK3	R6-six-years	pinned cell (163,12): C3 in the ΔV stack	40.649726	40.649726	match	
+2020 FK3	R6-six-years	pinned cell (163,12): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+2020 FK3	R6-six-years	pinned cell (199,99): solver status	ok	ok	match	
+2020 FK3	R6-six-years	pinned cell (199,99): departure date	2034 Jun 01	2034 Jun 01	match	
+2020 FK3	R6-six-years	pinned cell (199,99): arrival date	2039 Jun 01	2039 Jun 01	match	
+2020 FK3	R6-six-years	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+2020 FK3	R6-six-years	pinned cell (199,99): years from the orbit epoch	13.1	13.1	match	
+2020 FK3	R6-six-years	pinned cell (199,99): C3	71.984098	71.984098	match	
+2020 FK3	R6-six-years	pinned cell (199,99): departure step in the C3 label	11.5	11.5	match	
+2020 FK3	R6-six-years	pinned cell (199,99): family M	1	1	match	
+2020 FK3	R6-six-years	pinned cell (199,99): v-infinity at departure	8.484344	8.484344	match	
+2020 FK3	R6-six-years	pinned cell (199,99): v-infinity at arrival	3.787949	3.787949	match	
+2020 FK3	R6-six-years	pinned cell (199,99): DLA	-9.8	-9.8	match	
+2020 FK3	R6-six-years	pinned cell (199,99): C3 in the ΔV stack	71.984098	71.984098	match	
+2020 FK3	R6-six-years	pinned cell (199,99): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+99942	R1-default	page outcome	settled	settled	match	
+99942	R1-default	URL left as opened	?body=99942	?body=99942	match	
+99942	R1-default	input: from	2026-01-01	2026-01-01	match	
+99942	R1-default	input: to	2040-01-01	2040-01-01	match	
+99942	R1-default	span sentence: from	2026-01-01	2026-01-01	match	
+99942	R1-default	span sentence: to	2040-01-01	2040-01-01	match	
+99942	R1-default	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+99942	R1-default	sampling grid: cells	200×100	200×100	match	
+99942	R1-default	sampling grid: departure step	25.7	25.7	match	
+99942	R1-default	sampling grid: flight-time step	16.6	16.6	match	
+99942	R1-default	second route: first column is the from date	2026-01-01	2026-01-01	match	
+99942	R1-default	second route: last column is the to date	2040-01-01	2040-01-01	match	
+99942	R1-default	axis: start date	2026 Jan 01	2026 Jan 01	match	
+99942	R1-default	axis: end date	2040 Jan 01	2040 Jan 01	match	
+99942	R1-default	axis: longest flight time	1826.3	1826.3	match	
+99942	R1-default	axis: shortest flight time	182.5	182.5	match	
+99942	R1-default	caption: kind	curve	curve	match	
+99942	R1-default	caption: encounter date	2028-09-12	2028-09-12	match	
+99942	R1-default	caption: encounter body	Earth	Earth	match	
+99942	R1-default	filter notice: solved cells hidden	19198	19198	match	
+99942	R1-default	lowest C3 (filter on): C3	0.331176	0.331176	match	
+99942	R1-default	lowest C3 (filter on): departure date	2026 May 09	2026 May 09	match	
+99942	R1-default	lowest C3 (filter on): time of flight	747.020	747.020	match	
+99942	R1-default	lowest C3 (filter on): departure step in its label	25.7	25.7	match	
+99942	R1-default	lowest C3 (filter on): unsupported-region note	false	false	match	
+99942	R1-default	highest C3 (filter on): C3	2137.023849	2137.023849	match	
+99942	R1-default	highest C3 (filter on): departure date	2026 Sep 14	2026 Sep 14	match	
+99942	R1-default	highest C3 (filter on): time of flight	580.985	580.985	match	
+99942	R1-default	highest C3 (filter on): departure step in its label	25.7	25.7	match	
+99942	R1-default	highest C3 (filter on): unsupported-region note	false	false	match	
+99942	R1-default	filter notice (filter off): solved cells shown	19198	19198	match	
+99942	R1-default	lowest C3 (filter off): C3	0.001175	0.001175	match	
+99942	R1-default	lowest C3 (filter off): departure date	2028 Aug 08	2028 Aug 08	match	
+99942	R1-default	lowest C3 (filter off): time of flight	248.914	248.914	match	
+99942	R1-default	lowest C3 (filter off): departure step in its label	25.7	25.7	match	
+99942	R1-default	lowest C3 (filter off): unsupported-region note	true	true	match	
+99942	R1-default	highest C3 (filter off): C3	2777.482214	2777.482214	match	
+99942	R1-default	highest C3 (filter off): departure date	2037 Sep 30	2037 Sep 30	match	
+99942	R1-default	highest C3 (filter off): time of flight	1743.232	1743.232	match	
+99942	R1-default	highest C3 (filter off): departure step in its label	25.7	25.7	match	
+99942	R1-default	highest C3 (filter off): unsupported-region note	true	true	match	
+99942	R1-default	LOCK-9 line: departure step	25.693	25.693	match	
+99942	R1-default	LOCK-9 line: half a step	12.847	12.847	match	
+99942	R1-default	near-zero notice: count	8	8	match	
+99942	R1-default	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 113653 px
+99942	R1-default	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 11342 squares
+99942	R1-default	encounter curve: drawn along the recomputed line (>= 0.6 of columns)	true	true	match	on line 0.906 of 32; 40 px away 0.188 of 32
+99942	R1-default	encounter curve: not drawn 40 px away (<= 0.2 of columns)	true	true	match	
+99942	R1-default	pinned cell (0,0): solver status	ok	ok	match	
+99942	R1-default	pinned cell (0,0): departure date	2026 Jan 01	2026 Jan 01	match	
+99942	R1-default	pinned cell (0,0): arrival date	2026 Jul 02	2026 Jul 02	match	
+99942	R1-default	pinned cell (0,0): time of flight	182.500	182.500	match	
+99942	R1-default	pinned cell (0,0): years from the orbit epoch	0.2	0.2	match	
+99942	R1-default	pinned cell (0,0): C3	531.815281	531.815281	match	
+99942	R1-default	pinned cell (0,0): departure step in the C3 label	25.7	25.7	match	
+99942	R1-default	pinned cell (0,0): family M	0	0	match	
+99942	R1-default	pinned cell (0,0): v-infinity at departure	23.061121	23.061121	match	
+99942	R1-default	pinned cell (0,0): v-infinity at arrival	17.871864	17.871864	match	
+99942	R1-default	pinned cell (0,0): DLA	20.2	20.2	match	
+99942	R1-default	pinned cell (0,0): C3 in the ΔV stack	531.815281	531.815281	match	
+99942	R1-default	pinned cell (0,0): departure step in the ΔV stack label	25.7	25.7	match	
+99942	R1-default	pinned cell (37,61): solver status	ok	ok	match	
+99942	R1-default	pinned cell (37,61): departure date	2028 Aug 08	2028 Aug 08	match	
+99942	R1-default	pinned cell (37,61): arrival date	2031 Nov 16	2031 Nov 16	match	
+99942	R1-default	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+99942	R1-default	pinned cell (37,61): years from the orbit epoch	5.5	5.5	match	
+99942	R1-default	pinned cell (37,61): C3	116.584029	116.584029	match	
+99942	R1-default	pinned cell (37,61): departure step in the C3 label	25.7	25.7	match	
+99942	R1-default	pinned cell (37,61): family M	1	1	match	
+99942	R1-default	pinned cell (37,61): v-infinity at departure	10.797408	10.797408	match	
+99942	R1-default	pinned cell (37,61): v-infinity at arrival	8.890974	8.890974	match	
+99942	R1-default	pinned cell (37,61): DLA	-6.3	-6.3	match	
+99942	R1-default	pinned cell (37,61): C3 in the ΔV stack	116.584029	116.584029	match	
+99942	R1-default	pinned cell (37,61): departure step in the ΔV stack label	25.7	25.7	match	
+99942	R1-default	pinned cell (100,50): solver status	ok	ok	match	
+99942	R1-default	pinned cell (100,50): departure date	2033 Jan 13	2033 Jan 13	match	
+99942	R1-default	pinned cell (100,50): arrival date	2035 Oct 23	2035 Oct 23	match	
+99942	R1-default	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+99942	R1-default	pinned cell (100,50): years from the orbit epoch	9.5	9.5	match	
+99942	R1-default	pinned cell (100,50): C3	147.883575	147.883575	match	
+99942	R1-default	pinned cell (100,50): departure step in the C3 label	25.7	25.7	match	
+99942	R1-default	pinned cell (100,50): family M	1	1	match	
+99942	R1-default	pinned cell (100,50): v-infinity at departure	12.160739	12.160739	match	
+99942	R1-default	pinned cell (100,50): v-infinity at arrival	10.111491	10.111491	match	
+99942	R1-default	pinned cell (100,50): DLA	17.9	17.9	match	
+99942	R1-default	pinned cell (100,50): C3 in the ΔV stack	147.883575	147.883575	match	
+99942	R1-default	pinned cell (100,50): departure step in the ΔV stack label	25.7	25.7	match	
+99942	R1-default	pinned cell (163,12): solver status	ok	ok	match	
+99942	R1-default	pinned cell (163,12): departure date	2037 Jun 20	2037 Jun 20	match	
+99942	R1-default	pinned cell (163,12): arrival date	2038 Jul 06	2038 Jul 06	match	
+99942	R1-default	pinned cell (163,12): time of flight	381.742	381.742	match	
+99942	R1-default	pinned cell (163,12): years from the orbit epoch	12.2	12.2	match	
+99942	R1-default	pinned cell (163,12): C3	516.293635	516.293635	match	
+99942	R1-default	pinned cell (163,12): departure step in the C3 label	25.7	25.7	match	
+99942	R1-default	pinned cell (163,12): family M	0	0	match	
+99942	R1-default	pinned cell (163,12): v-infinity at departure	22.722096	22.722096	match	
+99942	R1-default	pinned cell (163,12): v-infinity at arrival	30.917286	30.917286	match	
+99942	R1-default	pinned cell (163,12): DLA	-22.7	-22.7	match	
+99942	R1-default	pinned cell (163,12): C3 in the ΔV stack	516.293635	516.293635	match	
+99942	R1-default	pinned cell (163,12): departure step in the ΔV stack label	25.7	25.7	match	
+99942	R1-default	pinned cell (199,99): solver status	ok	ok	match	
+99942	R1-default	pinned cell (199,99): departure date	2040 Jan 01	2040 Jan 01	match	
+99942	R1-default	pinned cell (199,99): arrival date	2044 Dec 31	2044 Dec 31	match	
+99942	R1-default	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+99942	R1-default	pinned cell (199,99): years from the orbit epoch	18.7	18.7	match	
+99942	R1-default	pinned cell (199,99): C3	81.873265	81.873265	match	
+99942	R1-default	pinned cell (199,99): departure step in the C3 label	25.7	25.7	match	
+99942	R1-default	pinned cell (199,99): family M	1	1	match	
+99942	R1-default	pinned cell (199,99): v-infinity at departure	9.048385	9.048385	match	
+99942	R1-default	pinned cell (199,99): v-infinity at arrival	12.915571	12.915571	match	
+99942	R1-default	pinned cell (199,99): DLA	-21.0	-21.0	match	
+99942	R1-default	pinned cell (199,99): C3 in the ΔV stack	81.873265	81.873265	match	
+99942	R1-default	pinned cell (199,99): departure step in the ΔV stack label	25.7	25.7	match	
+99942	R2-two-years	page outcome	settled	settled	match	
+99942	R2-two-years	URL left as opened	?body=99942&from=2030-01-01&to=2032-01-01	?body=99942&from=2030-01-01&to=2032-01-01	match	
+99942	R2-two-years	input: from	2030-01-01	2030-01-01	match	
+99942	R2-two-years	input: to	2032-01-01	2032-01-01	match	
+99942	R2-two-years	span sentence: from	2030-01-01	2030-01-01	match	
+99942	R2-two-years	span sentence: to	2032-01-01	2032-01-01	match	
+99942	R2-two-years	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+99942	R2-two-years	sampling grid: cells	200×100	200×100	match	
+99942	R2-two-years	sampling grid: departure step	3.7	25.7	MISMATCH	
+99942	R2-two-years	sampling grid: flight-time step	16.6	16.6	match	
+99942	R2-two-years	second route: first column is the from date	2030-01-01	2030-01-01	match	
+99942	R2-two-years	second route: last column is the to date	2032-01-01	2032-01-01	match	
+99942	R2-two-years	axis: start date	2030 Jan 01	2030 Jan 01	match	
+99942	R2-two-years	axis: end date	2032 Jan 01	2044 Jan 01	MISMATCH	
+99942	R2-two-years	axis: longest flight time	1826.3	1826.3	match	
+99942	R2-two-years	axis: shortest flight time	182.5	182.5	match	
+99942	R2-two-years	caption: kind	darkened	darkened	match	
+99942	R2-two-years	caption: encounter date	2028-09-12	2028-09-12	match	
+99942	R2-two-years	caption: encounter body	Earth	Earth	match	
+99942	R2-two-years	filter notice: cells the filter hides	20000	20000	match	
+99942	R2-two-years	filter notice: solved cells among them	19996	19996	match	
+99942	R2-two-years	lowest C3 (filter on): C3	null		match-none	
+99942	R2-two-years	highest C3 (filter on): C3	null		match-none	
+99942	R2-two-years	filter notice (filter off): solved cells shown	19996	19996	match	
+99942	R2-two-years	lowest C3 (filter off): C3	3.187685	3.187685	match	
+99942	R2-two-years	lowest C3 (filter off): departure date	2031 May 18	2031 May 18	match	
+99942	R2-two-years	lowest C3 (filter off): time of flight	846.641	846.641	match	
+99942	R2-two-years	lowest C3 (filter off): departure step in its label	3.7	3.7	match	
+99942	R2-two-years	lowest C3 (filter off): unsupported-region note	true	true	match	
+99942	R2-two-years	highest C3 (filter off): C3	2677.475811	2677.475811	match	
+99942	R2-two-years	highest C3 (filter off): departure date	2030 Sep 22	2030 Sep 22	match	
+99942	R2-two-years	highest C3 (filter off): time of flight	1710.025	1710.025	match	
+99942	R2-two-years	highest C3 (filter off): departure step in its label	3.7	3.7	match	
+99942	R2-two-years	highest C3 (filter off): unsupported-region note	true	true	match	
+99942	R2-two-years	LOCK-9 line: departure step	3.668	25.693	MISMATCH	
+99942	R2-two-years	LOCK-9 line: half a step	1.834	12.847	MISMATCH	
+99942	R2-two-years	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+99942	R2-two-years	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 75484 px
+99942	R2-two-years	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 7532 squares
+99942	R2-two-years	pinned cell (0,0): solver status	ok	ok	match	
+99942	R2-two-years	pinned cell (0,0): departure date	2030 Jan 01	2030 Jan 01	match	
+99942	R2-two-years	pinned cell (0,0): arrival date	2030 Jul 02	2030 Jul 02	match	
+99942	R2-two-years	pinned cell (0,0): time of flight	182.500	182.500	match	
+99942	R2-two-years	pinned cell (0,0): years from the orbit epoch	4.2	4.2	match	
+99942	R2-two-years	pinned cell (0,0): C3	13.303602	13.303602	match	
+99942	R2-two-years	pinned cell (0,0): departure step in the C3 label	3.7	3.7	match	
+99942	R2-two-years	pinned cell (0,0): family M	0	0	match	
+99942	R2-two-years	pinned cell (0,0): v-infinity at departure	3.647410	3.647410	match	
+99942	R2-two-years	pinned cell (0,0): v-infinity at arrival	4.542329	4.542329	match	
+99942	R2-two-years	pinned cell (0,0): DLA	-1.1	-1.1	match	
+99942	R2-two-years	pinned cell (0,0): C3 in the ΔV stack	13.303602	13.303602	match	
+99942	R2-two-years	pinned cell (0,0): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+99942	R2-two-years	pinned cell (37,61): solver status	ok	ok	match	
+99942	R2-two-years	pinned cell (37,61): departure date	2030 May 16	2030 May 16	match	
+99942	R2-two-years	pinned cell (37,61): arrival date	2033 Aug 24	2033 Aug 24	match	
+99942	R2-two-years	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+99942	R2-two-years	pinned cell (37,61): years from the orbit epoch	7.3	7.3	match	
+99942	R2-two-years	pinned cell (37,61): C3	20.074897	20.074897	match	
+99942	R2-two-years	pinned cell (37,61): departure step in the C3 label	3.7	3.7	match	
+99942	R2-two-years	pinned cell (37,61): family M	1	1	match	
+99942	R2-two-years	pinned cell (37,61): v-infinity at departure	4.480502	4.480502	match	
+99942	R2-two-years	pinned cell (37,61): v-infinity at arrival	5.940070	5.940070	match	
+99942	R2-two-years	pinned cell (37,61): DLA	-7.3	-7.3	match	
+99942	R2-two-years	pinned cell (37,61): C3 in the ΔV stack	20.074897	20.074897	match	
+99942	R2-two-years	pinned cell (37,61): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+99942	R2-two-years	pinned cell (100,50): solver status	ok	ok	match	
+99942	R2-two-years	pinned cell (100,50): departure date	2031 Jan 02	2031 Jan 02	match	
+99942	R2-two-years	pinned cell (100,50): arrival date	2033 Oct 11	2033 Oct 11	match	
+99942	R2-two-years	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+99942	R2-two-years	pinned cell (100,50): years from the orbit epoch	7.4	7.4	match	
+99942	R2-two-years	pinned cell (100,50): C3	226.554196	226.554196	match	
+99942	R2-two-years	pinned cell (100,50): departure step in the C3 label	3.7	3.7	match	
+99942	R2-two-years	pinned cell (100,50): family M	1	1	match	
+99942	R2-two-years	pinned cell (100,50): v-infinity at departure	15.051717	15.051717	match	
+99942	R2-two-years	pinned cell (100,50): v-infinity at arrival	20.383207	20.383207	match	
+99942	R2-two-years	pinned cell (100,50): DLA	-19.8	-19.8	match	
+99942	R2-two-years	pinned cell (100,50): C3 in the ΔV stack	226.554196	226.554196	match	
+99942	R2-two-years	pinned cell (100,50): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+99942	R2-two-years	pinned cell (163,12): solver status	ok	ok	match	
+99942	R2-two-years	pinned cell (163,12): departure date	2031 Aug 21	2031 Aug 21	match	
+99942	R2-two-years	pinned cell (163,12): arrival date	2032 Sep 06	2032 Sep 06	match	
+99942	R2-two-years	pinned cell (163,12): time of flight	381.742	381.742	match	
+99942	R2-two-years	pinned cell (163,12): years from the orbit epoch	6.4	6.4	match	
+99942	R2-two-years	pinned cell (163,12): C3	139.640070	139.640070	match	
+99942	R2-two-years	pinned cell (163,12): departure step in the C3 label	3.7	3.7	match	
+99942	R2-two-years	pinned cell (163,12): family M	0	0	match	
+99942	R2-two-years	pinned cell (163,12): v-infinity at departure	11.816940	11.816940	match	
+99942	R2-two-years	pinned cell (163,12): v-infinity at arrival	11.350901	11.350901	match	
+99942	R2-two-years	pinned cell (163,12): DLA	16.9	16.9	match	
+99942	R2-two-years	pinned cell (163,12): C3 in the ΔV stack	139.640070	139.640070	match	
+99942	R2-two-years	pinned cell (163,12): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+99942	R2-two-years	pinned cell (199,99): solver status	ok	ok	match	
+99942	R2-two-years	pinned cell (199,99): departure date	2032 Jan 01	2032 Jan 01	match	
+99942	R2-two-years	pinned cell (199,99): arrival date	2036 Dec 31	2036 Dec 31	match	
+99942	R2-two-years	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+99942	R2-two-years	pinned cell (199,99): years from the orbit epoch	10.7	10.7	match	
+99942	R2-two-years	pinned cell (199,99): C3	95.575096	95.575096	match	
+99942	R2-two-years	pinned cell (199,99): departure step in the C3 label	3.7	3.7	match	
+99942	R2-two-years	pinned cell (199,99): family M	1	1	match	
+99942	R2-two-years	pinned cell (199,99): v-infinity at departure	9.776252	9.776252	match	
+99942	R2-two-years	pinned cell (199,99): v-infinity at arrival	12.556957	12.556957	match	
+99942	R2-two-years	pinned cell (199,99): DLA	-20.3	-20.3	match	
+99942	R2-two-years	pinned cell (199,99): C3 in the ΔV stack	95.575096	95.575096	match	
+99942	R2-two-years	pinned cell (199,99): departure step in the ΔV stack label	3.7	25.7	MISMATCH	
+99942	R3-first-60-days	page outcome	settled	settled	match	
+99942	R3-first-60-days	URL left as opened	?body=99942&from=2026-01-01&to=2026-03-02	?body=99942&from=2026-01-01&to=2026-03-02	match	
+99942	R3-first-60-days	input: from	2026-01-01	2026-01-01	match	
+99942	R3-first-60-days	input: to	2026-03-02	2026-03-02	match	
+99942	R3-first-60-days	span sentence: from	2026-01-01	2026-01-01	match	
+99942	R3-first-60-days	span sentence: to	2026-03-02	2026-03-02	match	
+99942	R3-first-60-days	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+99942	R3-first-60-days	sampling grid: cells	200×100	200×100	match	
+99942	R3-first-60-days	sampling grid: departure step	0.3	25.7	MISMATCH	
+99942	R3-first-60-days	sampling grid: flight-time step	16.6	16.6	match	
+99942	R3-first-60-days	second route: first column is the from date	2026-01-01	2026-01-01	match	
+99942	R3-first-60-days	second route: last column is the to date	2026-03-02	2026-03-02	match	
+99942	R3-first-60-days	axis: start date	2026 Jan 01	2026 Jan 01	match	
+99942	R3-first-60-days	axis: end date	2026 Mar 02	2040 Jan 01	MISMATCH	
+99942	R3-first-60-days	axis: longest flight time	1826.3	1826.3	match	
+99942	R3-first-60-days	axis: shortest flight time	182.5	182.5	match	
+99942	R3-first-60-days	caption: kind	curve	curve	match	
+99942	R3-first-60-days	caption: encounter date	2028-09-12	2028-09-12	match	
+99942	R3-first-60-days	caption: encounter body	Earth	Earth	match	
+99942	R3-first-60-days	filter notice: solved cells hidden	10592	10592	match	
+99942	R3-first-60-days	lowest C3 (filter on): C3	3.167708	3.167708	match	
+99942	R3-first-60-days	lowest C3 (filter on): departure date	2026 Feb 28	2026 Feb 28	match	
+99942	R3-first-60-days	lowest C3 (filter on): time of flight	680.606	680.606	match	
+99942	R3-first-60-days	lowest C3 (filter on): departure step in its label	0.3	0.3	match	
+99942	R3-first-60-days	lowest C3 (filter on): unsupported-region note	false	false	match	
+99942	R3-first-60-days	highest C3 (filter on): C3	2429.206915	2429.206915	match	
+99942	R3-first-60-days	highest C3 (filter on): departure date	2026 Feb 02	2026 Feb 02	match	
+99942	R3-first-60-days	highest C3 (filter on): time of flight	929.659	929.659	match	
+99942	R3-first-60-days	highest C3 (filter on): departure step in its label	0.3	0.3	match	
+99942	R3-first-60-days	highest C3 (filter on): unsupported-region note	false	false	match	
+99942	R3-first-60-days	filter notice (filter off): solved cells shown	10592	10592	match	
+99942	R3-first-60-days	lowest C3 (filter off): C3	3.167708	3.167708	match	
+99942	R3-first-60-days	lowest C3 (filter off): departure date	2026 Feb 28	2026 Feb 28	match	
+99942	R3-first-60-days	lowest C3 (filter off): time of flight	680.606	680.606	match	
+99942	R3-first-60-days	lowest C3 (filter off): departure step in its label	0.3	0.3	match	
+99942	R3-first-60-days	lowest C3 (filter off): unsupported-region note	false	false	match	
+99942	R3-first-60-days	highest C3 (filter off): C3	2588.153191	2588.153191	match	
+99942	R3-first-60-days	highest C3 (filter off): departure date	2026 Feb 01	2026 Feb 01	match	
+99942	R3-first-60-days	highest C3 (filter off): time of flight	1577.197	1577.197	match	
+99942	R3-first-60-days	highest C3 (filter off): departure step in its label	0.3	0.3	match	
+99942	R3-first-60-days	highest C3 (filter off): unsupported-region note	true	true	match	
+99942	R3-first-60-days	LOCK-9 line: departure step	0.302	25.693	MISMATCH	
+99942	R3-first-60-days	LOCK-9 line: half a step	0.151	12.847	MISMATCH	
+99942	R3-first-60-days	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+99942	R3-first-60-days	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 93945 px
+99942	R3-first-60-days	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 0.9989 of 9202 squares
+99942	R3-first-60-days	encounter curve: drawn along the recomputed line (>= 0.6 of columns)	true	true	match	on line 0.865 of 200; 40 px away 0.000 of 200
+99942	R3-first-60-days	encounter curve: not drawn 40 px away (<= 0.2 of columns)	true	true	match	
+99942	R3-first-60-days	pinned cell (0,0): solver status	ok	ok	match	
+99942	R3-first-60-days	pinned cell (0,0): departure date	2026 Jan 01	2026 Jan 01	match	
+99942	R3-first-60-days	pinned cell (0,0): arrival date	2026 Jul 02	2026 Jul 02	match	
+99942	R3-first-60-days	pinned cell (0,0): time of flight	182.500	182.500	match	
+99942	R3-first-60-days	pinned cell (0,0): years from the orbit epoch	0.2	0.2	match	
+99942	R3-first-60-days	pinned cell (0,0): C3	531.815281	531.815281	match	
+99942	R3-first-60-days	pinned cell (0,0): departure step in the C3 label	0.3	0.3	match	
+99942	R3-first-60-days	pinned cell (0,0): family M	0	0	match	
+99942	R3-first-60-days	pinned cell (0,0): v-infinity at departure	23.061121	23.061121	match	
+99942	R3-first-60-days	pinned cell (0,0): v-infinity at arrival	17.871864	17.871864	match	
+99942	R3-first-60-days	pinned cell (0,0): DLA	20.2	20.2	match	
+99942	R3-first-60-days	pinned cell (0,0): C3 in the ΔV stack	531.815281	531.815281	match	
+99942	R3-first-60-days	pinned cell (0,0): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R3-first-60-days	pinned cell (37,61): solver status	ok	ok	match	
+99942	R3-first-60-days	pinned cell (37,61): departure date	2026 Jan 12	2026 Jan 12	match	
+99942	R3-first-60-days	pinned cell (37,61): arrival date	2029 Apr 21	2029 Apr 21	match	
+99942	R3-first-60-days	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+99942	R3-first-60-days	pinned cell (37,61): years from the orbit epoch	3.0	3.0	match	
+99942	R3-first-60-days	pinned cell (37,61): C3	163.587923	163.587923	match	
+99942	R3-first-60-days	pinned cell (37,61): departure step in the C3 label	0.3	0.3	match	
+99942	R3-first-60-days	pinned cell (37,61): family M	1	1	match	
+99942	R3-first-60-days	pinned cell (37,61): v-infinity at departure	12.790149	12.790149	match	
+99942	R3-first-60-days	pinned cell (37,61): v-infinity at arrival	18.265401	18.265401	match	
+99942	R3-first-60-days	pinned cell (37,61): DLA	-22.3	-22.3	match	
+99942	R3-first-60-days	pinned cell (37,61): C3 in the ΔV stack	163.587923	163.587923	match	
+99942	R3-first-60-days	pinned cell (37,61): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R3-first-60-days	pinned cell (100,50): solver status	ok	ok	match	
+99942	R3-first-60-days	pinned cell (100,50): departure date	2026 Jan 31	2026 Jan 31	match	
+99942	R3-first-60-days	pinned cell (100,50): arrival date	2028 Nov 08	2028 Nov 08	match	
+99942	R3-first-60-days	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+99942	R3-first-60-days	pinned cell (100,50): years from the orbit epoch	2.5	2.5	match	
+99942	R3-first-60-days	pinned cell (100,50): C3	39.337111	39.337111	match	
+99942	R3-first-60-days	pinned cell (100,50): departure step in the C3 label	0.3	0.3	match	
+99942	R3-first-60-days	pinned cell (100,50): family M	1	1	match	
+99942	R3-first-60-days	pinned cell (100,50): v-infinity at departure	6.271930	6.271930	match	
+99942	R3-first-60-days	pinned cell (100,50): v-infinity at arrival	9.212592	9.212592	match	
+99942	R3-first-60-days	pinned cell (100,50): DLA	23.3	23.3	match	
+99942	R3-first-60-days	pinned cell (100,50): C3 in the ΔV stack	39.337111	39.337111	match	
+99942	R3-first-60-days	pinned cell (100,50): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R3-first-60-days	pinned cell (163,12): solver status	ok	ok	match	
+99942	R3-first-60-days	pinned cell (163,12): departure date	2026 Feb 19	2026 Feb 19	match	
+99942	R3-first-60-days	pinned cell (163,12): arrival date	2027 Mar 07	2027 Mar 07	match	
+99942	R3-first-60-days	pinned cell (163,12): time of flight	381.742	381.742	match	
+99942	R3-first-60-days	pinned cell (163,12): years from the orbit epoch	0.9	0.9	match	
+99942	R3-first-60-days	pinned cell (163,12): C3	8.952584	8.952584	match	
+99942	R3-first-60-days	pinned cell (163,12): departure step in the C3 label	0.3	0.3	match	
+99942	R3-first-60-days	pinned cell (163,12): family M	0	0	match	
+99942	R3-first-60-days	pinned cell (163,12): v-infinity at departure	2.992087	2.992087	match	
+99942	R3-first-60-days	pinned cell (163,12): v-infinity at arrival	7.612324	7.612324	match	
+99942	R3-first-60-days	pinned cell (163,12): DLA	36.3	36.3	match	
+99942	R3-first-60-days	pinned cell (163,12): C3 in the ΔV stack	8.952584	8.952584	match	
+99942	R3-first-60-days	pinned cell (163,12): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R3-first-60-days	pinned cell (199,99): solver status	ok	ok	match	
+99942	R3-first-60-days	pinned cell (199,99): departure date	2026 Mar 02	2026 Mar 02	match	
+99942	R3-first-60-days	pinned cell (199,99): arrival date	2031 Mar 02	2031 Mar 02	match	
+99942	R3-first-60-days	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+99942	R3-first-60-days	pinned cell (199,99): years from the orbit epoch	4.8	4.8	match	
+99942	R3-first-60-days	pinned cell (199,99): C3	256.737898	256.737898	match	
+99942	R3-first-60-days	pinned cell (199,99): departure step in the C3 label	0.3	0.3	match	
+99942	R3-first-60-days	pinned cell (199,99): family M	1	1	match	
+99942	R3-first-60-days	pinned cell (199,99): v-infinity at departure	16.023043	16.023043	match	
+99942	R3-first-60-days	pinned cell (199,99): v-infinity at arrival	17.432615	17.432615	match	
+99942	R3-first-60-days	pinned cell (199,99): DLA	-9.8	-9.8	match	
+99942	R3-first-60-days	pinned cell (199,99): C3 in the ΔV stack	256.737898	256.737898	match	
+99942	R3-first-60-days	pinned cell (199,99): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R4-last-60-days	page outcome	settled	settled	match	
+99942	R4-last-60-days	URL left as opened	?body=99942&from=2040-10-31&to=2040-12-30	?body=99942&from=2040-10-31&to=2040-12-30	match	
+99942	R4-last-60-days	input: from	2040-10-31	2040-10-31	match	
+99942	R4-last-60-days	input: to	2040-12-30	2040-12-30	match	
+99942	R4-last-60-days	span sentence: from	2040-10-31	2040-10-31	match	
+99942	R4-last-60-days	span sentence: to	2040-12-30	2040-12-30	match	
+99942	R4-last-60-days	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+99942	R4-last-60-days	sampling grid: cells	200×100	200×100	match	
+99942	R4-last-60-days	sampling grid: departure step	0.3	25.7	MISMATCH	
+99942	R4-last-60-days	sampling grid: flight-time step	16.6	16.6	match	
+99942	R4-last-60-days	second route: first column is the from date	2040-10-31	2040-10-31	match	
+99942	R4-last-60-days	second route: last column is the to date	2040-12-30	2040-12-30	match	
+99942	R4-last-60-days	axis: start date	2040 Oct 31	2040 Oct 31	match	
+99942	R4-last-60-days	axis: end date	2040 Dec 30	2054 Oct 31	MISMATCH	
+99942	R4-last-60-days	axis: longest flight time	1826.3	1826.3	match	
+99942	R4-last-60-days	axis: shortest flight time	182.5	182.5	match	
+99942	R4-last-60-days	caption: kind	darkened	darkened	match	
+99942	R4-last-60-days	caption: encounter date	2028-09-12	2028-09-12	match	
+99942	R4-last-60-days	caption: encounter body	Earth	Earth	match	
+99942	R4-last-60-days	filter notice: cells the filter hides	20000	20000	match	
+99942	R4-last-60-days	filter notice: solved cells among them	20000	20000	match	
+99942	R4-last-60-days	lowest C3 (filter on): C3	null		match-none	
+99942	R4-last-60-days	highest C3 (filter on): C3	null		match-none	
+99942	R4-last-60-days	filter notice (filter off): solved cells shown	20000	20000	match	
+99942	R4-last-60-days	lowest C3 (filter off): C3	5.782023	5.782023	match	
+99942	R4-last-60-days	lowest C3 (filter off): departure date	2040 Dec 30	2040 Dec 30	match	
+99942	R4-last-60-days	lowest C3 (filter off): time of flight	531.174	531.174	match	
+99942	R4-last-60-days	lowest C3 (filter off): departure step in its label	0.3	0.3	match	
+99942	R4-last-60-days	lowest C3 (filter off): unsupported-region note	true	true	match	
+99942	R4-last-60-days	highest C3 (filter off): C3	2524.114954	2524.114954	match	
+99942	R4-last-60-days	highest C3 (filter off): departure date	2040 Nov 20	2040 Nov 20	match	
+99942	R4-last-60-days	highest C3 (filter off): time of flight	1294.937	1294.937	match	
+99942	R4-last-60-days	highest C3 (filter off): departure step in its label	0.3	0.3	match	
+99942	R4-last-60-days	highest C3 (filter off): unsupported-region note	true	true	match	
+99942	R4-last-60-days	LOCK-9 line: departure step	0.302	25.693	MISMATCH	
+99942	R4-last-60-days	LOCK-9 line: half a step	0.151	12.847	MISMATCH	
+99942	R4-last-60-days	near-zero notice absent when the lowest C3 is not near zero	true	true	match	
+99942	R4-last-60-days	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 60314 px
+99942	R4-last-60-days	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 0.9998 of 6653 squares
+99942	R4-last-60-days	pinned cell (0,0): solver status	ok	ok	match	
+99942	R4-last-60-days	pinned cell (0,0): departure date	2040 Oct 31	2040 Oct 31	match	
+99942	R4-last-60-days	pinned cell (0,0): arrival date	2041 May 01	2041 May 01	match	
+99942	R4-last-60-days	pinned cell (0,0): time of flight	182.500	182.500	match	
+99942	R4-last-60-days	pinned cell (0,0): years from the orbit epoch	15.0	15.0	match	
+99942	R4-last-60-days	pinned cell (0,0): C3	615.061452	615.061452	match	
+99942	R4-last-60-days	pinned cell (0,0): departure step in the C3 label	0.3	0.3	match	
+99942	R4-last-60-days	pinned cell (0,0): family M	0	0	match	
+99942	R4-last-60-days	pinned cell (0,0): v-infinity at departure	24.800433	24.800433	match	
+99942	R4-last-60-days	pinned cell (0,0): v-infinity at arrival	27.424036	27.424036	match	
+99942	R4-last-60-days	pinned cell (0,0): DLA	0.1	0.1	match	
+99942	R4-last-60-days	pinned cell (0,0): C3 in the ΔV stack	615.061452	615.061452	match	
+99942	R4-last-60-days	pinned cell (0,0): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R4-last-60-days	pinned cell (37,61): solver status	ok	ok	match	
+99942	R4-last-60-days	pinned cell (37,61): departure date	2040 Nov 11	2040 Nov 11	match	
+99942	R4-last-60-days	pinned cell (37,61): arrival date	2044 Feb 19	2044 Feb 19	match	
+99942	R4-last-60-days	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+99942	R4-last-60-days	pinned cell (37,61): years from the orbit epoch	17.8	17.8	match	
+99942	R4-last-60-days	pinned cell (37,61): C3	103.003121	103.003121	match	
+99942	R4-last-60-days	pinned cell (37,61): departure step in the C3 label	0.3	0.3	match	
+99942	R4-last-60-days	pinned cell (37,61): family M	1	1	match	
+99942	R4-last-60-days	pinned cell (37,61): v-infinity at departure	10.149045	10.149045	match	
+99942	R4-last-60-days	pinned cell (37,61): v-infinity at arrival	12.897803	12.897803	match	
+99942	R4-last-60-days	pinned cell (37,61): DLA	-14.5	-14.5	match	
+99942	R4-last-60-days	pinned cell (37,61): C3 in the ΔV stack	103.003121	103.003121	match	
+99942	R4-last-60-days	pinned cell (37,61): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R4-last-60-days	pinned cell (100,50): solver status	ok	ok	match	
+99942	R4-last-60-days	pinned cell (100,50): departure date	2040 Nov 30	2040 Nov 30	match	
+99942	R4-last-60-days	pinned cell (100,50): arrival date	2043 Sep 08	2043 Sep 08	match	
+99942	R4-last-60-days	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+99942	R4-last-60-days	pinned cell (100,50): years from the orbit epoch	17.4	17.4	match	
+99942	R4-last-60-days	pinned cell (100,50): C3	185.005098	185.005098	match	
+99942	R4-last-60-days	pinned cell (100,50): departure step in the C3 label	0.3	0.3	match	
+99942	R4-last-60-days	pinned cell (100,50): family M	1	1	match	
+99942	R4-last-60-days	pinned cell (100,50): v-infinity at departure	13.601658	13.601658	match	
+99942	R4-last-60-days	pinned cell (100,50): v-infinity at arrival	6.378620	6.378620	match	
+99942	R4-last-60-days	pinned cell (100,50): DLA	13.7	13.7	match	
+99942	R4-last-60-days	pinned cell (100,50): C3 in the ΔV stack	185.005098	185.005098	match	
+99942	R4-last-60-days	pinned cell (100,50): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R4-last-60-days	pinned cell (163,12): solver status	ok	ok	match	
+99942	R4-last-60-days	pinned cell (163,12): departure date	2040 Dec 19	2040 Dec 19	match	
+99942	R4-last-60-days	pinned cell (163,12): arrival date	2042 Jan 04	2042 Jan 04	match	
+99942	R4-last-60-days	pinned cell (163,12): time of flight	381.742	381.742	match	
+99942	R4-last-60-days	pinned cell (163,12): years from the orbit epoch	15.7	15.7	match	
+99942	R4-last-60-days	pinned cell (163,12): C3	44.708014	44.708014	match	
+99942	R4-last-60-days	pinned cell (163,12): departure step in the C3 label	0.3	0.3	match	
+99942	R4-last-60-days	pinned cell (163,12): family M	1	1	match	
+99942	R4-last-60-days	pinned cell (163,12): v-infinity at departure	6.686405	6.686405	match	
+99942	R4-last-60-days	pinned cell (163,12): v-infinity at arrival	9.653647	9.653647	match	
+99942	R4-last-60-days	pinned cell (163,12): DLA	-15.8	-15.8	match	
+99942	R4-last-60-days	pinned cell (163,12): C3 in the ΔV stack	44.708014	44.708014	match	
+99942	R4-last-60-days	pinned cell (163,12): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R4-last-60-days	pinned cell (199,99): solver status	ok	ok	match	
+99942	R4-last-60-days	pinned cell (199,99): departure date	2040 Dec 30	2040 Dec 30	match	
+99942	R4-last-60-days	pinned cell (199,99): arrival date	2045 Dec 30	2045 Dec 30	match	
+99942	R4-last-60-days	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+99942	R4-last-60-days	pinned cell (199,99): years from the orbit epoch	19.7	19.7	match	
+99942	R4-last-60-days	pinned cell (199,99): C3	100.714414	100.714414	match	
+99942	R4-last-60-days	pinned cell (199,99): departure step in the C3 label	0.3	0.3	match	
+99942	R4-last-60-days	pinned cell (199,99): family M	1	1	match	
+99942	R4-last-60-days	pinned cell (199,99): v-infinity at departure	10.035657	10.035657	match	
+99942	R4-last-60-days	pinned cell (199,99): v-infinity at arrival	15.887359	15.887359	match	
+99942	R4-last-60-days	pinned cell (199,99): DLA	-24.4	-24.4	match	
+99942	R4-last-60-days	pinned cell (199,99): C3 in the ΔV stack	100.714414	100.714414	match	
+99942	R4-last-60-days	pinned cell (199,99): departure step in the ΔV stack label	0.3	25.7	MISMATCH	
+99942	R5-whole-coverage	page outcome	settled	settled	match	
+99942	R5-whole-coverage	URL left as opened	?body=99942&from=2026-01-01&to=2040-12-30	?body=99942&from=2026-01-01&to=2040-12-30	match	
+99942	R5-whole-coverage	input: from	2026-01-01	2026-01-01	match	
+99942	R5-whole-coverage	input: to	2040-12-30	2040-12-30	match	
+99942	R5-whole-coverage	span sentence: from	2026-01-01	2026-01-01	match	
+99942	R5-whole-coverage	span sentence: to	2040-12-30	2040-12-30	match	
+99942	R5-whole-coverage	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+99942	R5-whole-coverage	sampling grid: cells	200×100	200×100	match	
+99942	R5-whole-coverage	sampling grid: departure step	27.5	25.7	MISMATCH	
+99942	R5-whole-coverage	sampling grid: flight-time step	16.6	16.6	match	
+99942	R5-whole-coverage	second route: first column is the from date	2026-01-01	2026-01-01	match	
+99942	R5-whole-coverage	second route: last column is the to date	2040-12-30	2040-12-30	match	
+99942	R5-whole-coverage	axis: start date	2026 Jan 01	2026 Jan 01	match	
+99942	R5-whole-coverage	axis: end date	2040 Dec 30	2040 Jan 01	MISMATCH	
+99942	R5-whole-coverage	axis: longest flight time	1826.3	1826.3	match	
+99942	R5-whole-coverage	axis: shortest flight time	182.5	182.5	match	
+99942	R5-whole-coverage	caption: kind	curve	curve	match	
+99942	R5-whole-coverage	caption: encounter date	2028-09-12	2028-09-12	match	
+99942	R5-whole-coverage	caption: encounter body	Earth	Earth	match	
+99942	R5-whole-coverage	filter notice: solved cells hidden	19253	19253	match	
+99942	R5-whole-coverage	lowest C3 (filter on): C3	0.544157	0.544157	match	
+99942	R5-whole-coverage	lowest C3 (filter on): departure date	2026 Jun 15	2026 Jun 15	match	
+99942	R5-whole-coverage	lowest C3 (filter on): time of flight	697.210	697.210	match	
+99942	R5-whole-coverage	lowest C3 (filter on): departure step in its label	27.5	27.5	match	
+99942	R5-whole-coverage	lowest C3 (filter on): unsupported-region note	false	false	match	
+99942	R5-whole-coverage	highest C3 (filter on): C3	2188.473575	2188.473575	match	
+99942	R5-whole-coverage	highest C3 (filter on): departure date	2026 Aug 09	2026 Aug 09	match	
+99942	R5-whole-coverage	highest C3 (filter on): time of flight	248.914	248.914	match	
+99942	R5-whole-coverage	highest C3 (filter on): departure step in its label	27.5	27.5	match	
+99942	R5-whole-coverage	highest C3 (filter on): unsupported-region note	false	false	match	
+99942	R5-whole-coverage	filter notice (filter off): solved cells shown	19253	19253	match	
+99942	R5-whole-coverage	lowest C3 (filter off): C3	0.011368	0.011368	match	
+99942	R5-whole-coverage	lowest C3 (filter off): departure date	2027 Jul 05	2027 Jul 05	match	
+99942	R5-whole-coverage	lowest C3 (filter off): time of flight	647.399	647.399	match	
+99942	R5-whole-coverage	lowest C3 (filter off): departure step in its label	27.5	27.5	match	
+99942	R5-whole-coverage	lowest C3 (filter off): unsupported-region note	true	true	match	
+99942	R5-whole-coverage	highest C3 (filter off): C3	2667.561702	2667.561702	match	
+99942	R5-whole-coverage	highest C3 (filter off): departure date	2039 Aug 22	2039 Aug 22	match	
+99942	R5-whole-coverage	highest C3 (filter off): time of flight	1328.144	1328.144	match	
+99942	R5-whole-coverage	highest C3 (filter off): departure step in its label	27.5	27.5	match	
+99942	R5-whole-coverage	highest C3 (filter off): unsupported-region note	true	true	match	
+99942	R5-whole-coverage	LOCK-9 line: departure step	27.523	25.693	MISMATCH	
+99942	R5-whole-coverage	LOCK-9 line: half a step	13.761	12.847	MISMATCH	
+99942	R5-whole-coverage	near-zero notice: count	5	5	match	
+99942	R5-whole-coverage	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 116093 px
+99942	R5-whole-coverage	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 11558 squares
+99942	R5-whole-coverage	encounter curve: drawn along the recomputed line (>= 0.6 of columns)	true	true	match	on line 0.933 of 30; 40 px away 0.067 of 30
+99942	R5-whole-coverage	encounter curve: not drawn 40 px away (<= 0.2 of columns)	true	true	match	
+99942	R5-whole-coverage	pinned cell (0,0): solver status	ok	ok	match	
+99942	R5-whole-coverage	pinned cell (0,0): departure date	2026 Jan 01	2026 Jan 01	match	
+99942	R5-whole-coverage	pinned cell (0,0): arrival date	2026 Jul 02	2026 Jul 02	match	
+99942	R5-whole-coverage	pinned cell (0,0): time of flight	182.500	182.500	match	
+99942	R5-whole-coverage	pinned cell (0,0): years from the orbit epoch	0.2	0.2	match	
+99942	R5-whole-coverage	pinned cell (0,0): C3	531.815281	531.815281	match	
+99942	R5-whole-coverage	pinned cell (0,0): departure step in the C3 label	27.5	27.5	match	
+99942	R5-whole-coverage	pinned cell (0,0): family M	0	0	match	
+99942	R5-whole-coverage	pinned cell (0,0): v-infinity at departure	23.061121	23.061121	match	
+99942	R5-whole-coverage	pinned cell (0,0): v-infinity at arrival	17.871864	17.871864	match	
+99942	R5-whole-coverage	pinned cell (0,0): DLA	20.2	20.2	match	
+99942	R5-whole-coverage	pinned cell (0,0): C3 in the ΔV stack	531.815281	531.815281	match	
+99942	R5-whole-coverage	pinned cell (0,0): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+99942	R5-whole-coverage	pinned cell (37,61): solver status	ok	ok	match	
+99942	R5-whole-coverage	pinned cell (37,61): departure date	2028 Oct 15	2028 Oct 15	match	
+99942	R5-whole-coverage	pinned cell (37,61): arrival date	2032 Jan 23	2032 Jan 23	match	
+99942	R5-whole-coverage	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+99942	R5-whole-coverage	pinned cell (37,61): years from the orbit epoch	5.7	5.7	match	
+99942	R5-whole-coverage	pinned cell (37,61): C3	200.341859	200.341859	match	
+99942	R5-whole-coverage	pinned cell (37,61): departure step in the C3 label	27.5	27.5	match	
+99942	R5-whole-coverage	pinned cell (37,61): family M	1	1	match	
+99942	R5-whole-coverage	pinned cell (37,61): v-infinity at departure	14.154217	14.154217	match	
+99942	R5-whole-coverage	pinned cell (37,61): v-infinity at arrival	6.455059	6.455059	match	
+99942	R5-whole-coverage	pinned cell (37,61): DLA	4.1	4.1	match	
+99942	R5-whole-coverage	pinned cell (37,61): C3 in the ΔV stack	200.341859	200.341859	match	
+99942	R5-whole-coverage	pinned cell (37,61): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+99942	R5-whole-coverage	pinned cell (100,50): solver status	ok	ok	match	
+99942	R5-whole-coverage	pinned cell (100,50): departure date	2033 Jul 15	2033 Jul 15	match	
+99942	R5-whole-coverage	pinned cell (100,50): arrival date	2036 Apr 22	2036 Apr 22	match	
+99942	R5-whole-coverage	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+99942	R5-whole-coverage	pinned cell (100,50): years from the orbit epoch	10.0	10.0	match	
+99942	R5-whole-coverage	pinned cell (100,50): C3	44.185962	44.185962	match	
+99942	R5-whole-coverage	pinned cell (100,50): departure step in the C3 label	27.5	27.5	match	
+99942	R5-whole-coverage	pinned cell (100,50): family M	1	1	match	
+99942	R5-whole-coverage	pinned cell (100,50): v-infinity at departure	6.647252	6.647252	match	
+99942	R5-whole-coverage	pinned cell (100,50): v-infinity at arrival	5.853314	5.853314	match	
+99942	R5-whole-coverage	pinned cell (100,50): DLA	-9.7	-9.7	match	
+99942	R5-whole-coverage	pinned cell (100,50): C3 in the ΔV stack	44.185962	44.185962	match	
+99942	R5-whole-coverage	pinned cell (100,50): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+99942	R5-whole-coverage	pinned cell (163,12): solver status	ok	ok	match	
+99942	R5-whole-coverage	pinned cell (163,12): departure date	2038 Apr 14	2038 Apr 14	match	
+99942	R5-whole-coverage	pinned cell (163,12): arrival date	2039 Apr 30	2039 Apr 30	match	
+99942	R5-whole-coverage	pinned cell (163,12): time of flight	381.742	381.742	match	
+99942	R5-whole-coverage	pinned cell (163,12): years from the orbit epoch	13.0	13.0	match	
+99942	R5-whole-coverage	pinned cell (163,12): C3	389.337360	389.337360	match	
+99942	R5-whole-coverage	pinned cell (163,12): departure step in the C3 label	27.5	27.5	match	
+99942	R5-whole-coverage	pinned cell (163,12): family M	0	0	match	
+99942	R5-whole-coverage	pinned cell (163,12): v-infinity at departure	19.731633	19.731633	match	
+99942	R5-whole-coverage	pinned cell (163,12): v-infinity at arrival	24.477433	24.477433	match	
+99942	R5-whole-coverage	pinned cell (163,12): DLA	-0.2	-0.2	match	
+99942	R5-whole-coverage	pinned cell (163,12): C3 in the ΔV stack	389.337360	389.337360	match	
+99942	R5-whole-coverage	pinned cell (163,12): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+99942	R5-whole-coverage	pinned cell (199,99): solver status	ok	ok	match	
+99942	R5-whole-coverage	pinned cell (199,99): departure date	2040 Dec 30	2040 Dec 30	match	
+99942	R5-whole-coverage	pinned cell (199,99): arrival date	2045 Dec 30	2045 Dec 30	match	
+99942	R5-whole-coverage	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+99942	R5-whole-coverage	pinned cell (199,99): years from the orbit epoch	19.7	19.7	match	
+99942	R5-whole-coverage	pinned cell (199,99): C3	100.714414	100.714414	match	
+99942	R5-whole-coverage	pinned cell (199,99): departure step in the C3 label	27.5	27.5	match	
+99942	R5-whole-coverage	pinned cell (199,99): family M	1	1	match	
+99942	R5-whole-coverage	pinned cell (199,99): v-infinity at departure	10.035657	10.035657	match	
+99942	R5-whole-coverage	pinned cell (199,99): v-infinity at arrival	15.887359	15.887359	match	
+99942	R5-whole-coverage	pinned cell (199,99): DLA	-24.4	-24.4	match	
+99942	R5-whole-coverage	pinned cell (199,99): C3 in the ΔV stack	100.714414	100.714414	match	
+99942	R5-whole-coverage	pinned cell (199,99): departure step in the ΔV stack label	27.5	25.7	MISMATCH	
+99942	R6-six-years	page outcome	settled	settled	match	
+99942	R6-six-years	URL left as opened	?body=99942&from=2028-03-01&to=2034-06-01	?body=99942&from=2028-03-01&to=2034-06-01	match	
+99942	R6-six-years	input: from	2028-03-01	2028-03-01	match	
+99942	R6-six-years	input: to	2034-06-01	2034-06-01	match	
+99942	R6-six-years	span sentence: from	2028-03-01	2028-03-01	match	
+99942	R6-six-years	span sentence: to	2034-06-01	2034-06-01	match	
+99942	R6-six-years	span sentence: flight-time range	182.5–1826.25	182.5–1826.25	match	
+99942	R6-six-years	sampling grid: cells	200×100	200×100	match	
+99942	R6-six-years	sampling grid: departure step	11.5	25.7	MISMATCH	
+99942	R6-six-years	sampling grid: flight-time step	16.6	16.6	match	
+99942	R6-six-years	second route: first column is the from date	2028-03-01	2028-03-01	match	
+99942	R6-six-years	second route: last column is the to date	2034-06-01	2034-06-01	match	
+99942	R6-six-years	axis: start date	2028 Mar 01	2028 Mar 01	match	
+99942	R6-six-years	axis: end date	2034 Jun 01	2042 Mar 01	MISMATCH	
+99942	R6-six-years	axis: longest flight time	1826.3	1826.3	match	
+99942	R6-six-years	axis: shortest flight time	182.5	182.5	match	
+99942	R6-six-years	caption: kind	curve	curve	match	
+99942	R6-six-years	caption: encounter date	2028-09-12	2028-09-12	match	
+99942	R6-six-years	caption: encounter body	Earth	Earth	match	
+99942	R6-six-years	filter notice: solved cells hidden	19994	19994	match	
+99942	R6-six-years	lowest C3 (filter on): C3	101.530855	101.530855	match	
+99942	R6-six-years	lowest C3 (filter on): departure date	2028 Mar 01	2028 Mar 01	match	
+99942	R6-six-years	lowest C3 (filter on): time of flight	182.500	182.500	match	
+99942	R6-six-years	lowest C3 (filter on): departure step in its label	11.5	11.5	match	
+99942	R6-six-years	lowest C3 (filter on): unsupported-region note	false	false	match	
+99942	R6-six-years	highest C3 (filter on): C3	563.480165	563.480165	match	
+99942	R6-six-years	highest C3 (filter on): departure date	2028 Mar 12	2028 Mar 12	match	
+99942	R6-six-years	highest C3 (filter on): time of flight	182.500	182.500	match	
+99942	R6-six-years	highest C3 (filter on): departure step in its label	11.5	11.5	match	
+99942	R6-six-years	highest C3 (filter on): unsupported-region note	false	false	match	
+99942	R6-six-years	filter notice (filter off): solved cells shown	19994	19994	match	
+99942	R6-six-years	lowest C3 (filter off): C3	0.000966	0.000966	match	
+99942	R6-six-years	lowest C3 (filter off): departure date	2028 Aug 08	2028 Aug 08	match	
+99942	R6-six-years	lowest C3 (filter off): time of flight	248.914	248.914	match	
+99942	R6-six-years	lowest C3 (filter off): departure step in its label	11.5	11.5	match	
+99942	R6-six-years	lowest C3 (filter off): unsupported-region note	true	true	match	
+99942	R6-six-years	highest C3 (filter off): C3	2624.062184	2624.062184	match	
+99942	R6-six-years	highest C3 (filter off): departure date	2033 Aug 18	2033 Aug 18	match	
+99942	R6-six-years	highest C3 (filter off): time of flight	1577.197	1577.197	match	
+99942	R6-six-years	highest C3 (filter off): departure step in its label	11.5	11.5	match	
+99942	R6-six-years	highest C3 (filter off): unsupported-region note	true	true	match	
+99942	R6-six-years	LOCK-9 line: departure step	11.472	25.693	MISMATCH	
+99942	R6-six-years	LOCK-9 line: half a step	5.736	12.847	MISMATCH	
+99942	R6-six-years	near-zero notice: count	5	5	match	
+99942	R6-six-years	contours: drawn pixels that lie on a recomputed level crossing (>= 0.98)	true	true	match	precision 1.0000 of 89541 px
+99942	R6-six-years	contours: recomputed level crossings that carry a drawn line (>= 0.98)	true	true	match	recall 1.0000 of 9107 squares
+99942	R6-six-years	encounter curve: drawn along the recomputed line (>= 0.6 of columns)	true	true	match	on line 1.000 of 2; 40 px away 0.000 of 2
+99942	R6-six-years	encounter curve: not drawn 40 px away (<= 0.2 of columns)	true	true	match	
+99942	R6-six-years	pinned cell (0,0): solver status	ok	ok	match	
+99942	R6-six-years	pinned cell (0,0): departure date	2028 Mar 01	2028 Mar 01	match	
+99942	R6-six-years	pinned cell (0,0): arrival date	2028 Aug 30	2028 Aug 30	match	
+99942	R6-six-years	pinned cell (0,0): time of flight	182.500	182.500	match	
+99942	R6-six-years	pinned cell (0,0): years from the orbit epoch	2.3	2.3	match	
+99942	R6-six-years	pinned cell (0,0): C3	101.530855	101.530855	match	
+99942	R6-six-years	pinned cell (0,0): departure step in the C3 label	11.5	11.5	match	
+99942	R6-six-years	pinned cell (0,0): family M	0	0	match	
+99942	R6-six-years	pinned cell (0,0): v-infinity at departure	10.076252	10.076252	match	
+99942	R6-six-years	pinned cell (0,0): v-infinity at arrival	11.250764	11.250764	match	
+99942	R6-six-years	pinned cell (0,0): DLA	64.5	64.5	match	
+99942	R6-six-years	pinned cell (0,0): C3 in the ΔV stack	101.530855	101.530855	match	
+99942	R6-six-years	pinned cell (0,0): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+99942	R6-six-years	pinned cell (37,61): solver status	ok	ok	match	
+99942	R6-six-years	pinned cell (37,61): departure date	2029 Apr 29	2029 Apr 29	match	
+99942	R6-six-years	pinned cell (37,61): arrival date	2032 Aug 06	2032 Aug 06	match	
+99942	R6-six-years	pinned cell (37,61): time of flight	1195.316	1195.316	match	
+99942	R6-six-years	pinned cell (37,61): years from the orbit epoch	6.3	6.3	match	
+99942	R6-six-years	pinned cell (37,61): C3	32.039727	32.039727	match	
+99942	R6-six-years	pinned cell (37,61): departure step in the C3 label	11.5	11.5	match	
+99942	R6-six-years	pinned cell (37,61): family M	1	1	match	
+99942	R6-six-years	pinned cell (37,61): v-infinity at departure	5.660365	5.660365	match	
+99942	R6-six-years	pinned cell (37,61): v-infinity at arrival	9.940923	9.940923	match	
+99942	R6-six-years	pinned cell (37,61): DLA	-4.6	-4.6	match	
+99942	R6-six-years	pinned cell (37,61): C3 in the ΔV stack	32.039727	32.039727	match	
+99942	R6-six-years	pinned cell (37,61): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+99942	R6-six-years	pinned cell (100,50): solver status	ok	ok	match	
+99942	R6-six-years	pinned cell (100,50): departure date	2031 Apr 22	2031 Apr 22	match	
+99942	R6-six-years	pinned cell (100,50): arrival date	2034 Jan 28	2034 Jan 28	match	
+99942	R6-six-years	pinned cell (100,50): time of flight	1012.677	1012.677	match	
+99942	R6-six-years	pinned cell (100,50): years from the orbit epoch	7.7	7.7	match	
+99942	R6-six-years	pinned cell (100,50): C3	309.843371	309.843371	match	
+99942	R6-six-years	pinned cell (100,50): departure step in the C3 label	11.5	11.5	match	
+99942	R6-six-years	pinned cell (100,50): family M	1	1	match	
+99942	R6-six-years	pinned cell (100,50): v-infinity at departure	17.602368	17.602368	match	
+99942	R6-six-years	pinned cell (100,50): v-infinity at arrival	23.608196	23.608196	match	
+99942	R6-six-years	pinned cell (100,50): DLA	-16.3	-16.3	match	
+99942	R6-six-years	pinned cell (100,50): C3 in the ΔV stack	309.843371	309.843371	match	
+99942	R6-six-years	pinned cell (100,50): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+99942	R6-six-years	pinned cell (163,12): solver status	ok	ok	match	
+99942	R6-six-years	pinned cell (163,12): departure date	2033 Apr 13	2033 Apr 13	match	
+99942	R6-six-years	pinned cell (163,12): arrival date	2034 Apr 30	2034 Apr 30	match	
+99942	R6-six-years	pinned cell (163,12): time of flight	381.742	381.742	match	
+99942	R6-six-years	pinned cell (163,12): years from the orbit epoch	8.0	8.0	match	
+99942	R6-six-years	pinned cell (163,12): C3	7.821946	7.821946	match	
+99942	R6-six-years	pinned cell (163,12): departure step in the C3 label	11.5	11.5	match	
+99942	R6-six-years	pinned cell (163,12): family M	0	0	match	
+99942	R6-six-years	pinned cell (163,12): v-infinity at departure	2.796774	2.796774	match	
+99942	R6-six-years	pinned cell (163,12): v-infinity at arrival	7.175216	7.175216	match	
+99942	R6-six-years	pinned cell (163,12): DLA	18.1	18.1	match	
+99942	R6-six-years	pinned cell (163,12): C3 in the ΔV stack	7.821946	7.821946	match	
+99942	R6-six-years	pinned cell (163,12): departure step in the ΔV stack label	11.5	25.7	MISMATCH	
+99942	R6-six-years	pinned cell (199,99): solver status	ok	ok	match	
+99942	R6-six-years	pinned cell (199,99): departure date	2034 Jun 01	2034 Jun 01	match	
+99942	R6-six-years	pinned cell (199,99): arrival date	2039 Jun 01	2039 Jun 01	match	
+99942	R6-six-years	pinned cell (199,99): time of flight	1826.250	1826.250	match	
+99942	R6-six-years	pinned cell (199,99): years from the orbit epoch	13.1	13.1	match	
+99942	R6-six-years	pinned cell (199,99): C3	502.672340	502.672340	match	
+99942	R6-six-years	pinned cell (199,99): departure step in the C3 label	11.5	11.5	match	
+99942	R6-six-years	pinned cell (199,99): family M	1	1	match	
+99942	R6-six-years	pinned cell (199,99): v-infinity at departure	22.420355	22.420355	match	
+99942	R6-six-years	pinned cell (199,99): v-infinity at arrival	15.360524	15.360524	match	
+99942	R6-six-years	pinned cell (199,99): DLA	19.0	19.0	match	
+99942	R6-six-years	pinned cell (199,99): C3 in the ΔV stack	502.672340	502.672340	match	
+99942	R6-six-years	pinned cell (199,99): departure step in the ΔV stack label	11.5	25.7	MISMATCH	

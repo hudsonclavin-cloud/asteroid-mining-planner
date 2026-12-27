@@ -1,0 +1,78 @@
+WS2 loader patch set: npm run verify before and after. Host vm, Node v22.24.0, base 125cdc51395ac2b161da9423b30d9b26ec13ec4a.
+
+== FIRST PROOF (tw/ws2-proof, fresh clone at base): before, then the first patch set, then after ==
+before: HEAD 125cdc51395ac2b161da9423b30d9b26ec13ec4a dirty-lines 0 2026-12-26T00:23:33Z
+npm ci exit 0
+before exit 0 2026-12-26T00:37:16Z
+check ok, applied 0001
+check ok, applied 0002
+check ok, applied 0003
+check ok, applied 0004
+after: dirty-lines 18
+after exit 1 2026-12-26T00:51:48Z
+-- before, final summary of the log --
+================ FINAL SUMMARY ================
+files discovered:    174
+files passed:        174
+files failed:        0
+files LOAD-TIMEOUT:  0
+tests passed:        748
+tests failed:        0
+wall clock:          818.5s
+accounting:          174 == 174 + 0 + 0 OK
+-- after the FIRST patch set, final summary of the log (one existing test file failed) --
+================ FINAL SUMMARY ================
+files discovered:    176
+files passed:        175
+files failed:        1
+files LOAD-TIMEOUT:  0
+tests passed:        750
+tests failed:        1
+wall clock:          868.6s
+
+---------------- FAILURES ----------------
+FAILED        tests/v2-compare-filter-truth.test.mjs
+accounting:          176 == 175 + 1 + 0 OK
+-- the failing test, as logged --
+17765:not ok 8 - mounted compare page: the checkbox flips the URL and the rows
+17766-  ---
+17767-  duration_ms: 60264.832408
+17768-  type: 'test'
+17769-  location: '/root/aster-xmas-1225-A/tw/ws2-proof/tests/v2-compare-filter-truth.test.mjs:528:1'
+17770-  failureType: 'testCodeFailure'
+17771-  error: 'timed out waiting for the first rows'
+17772-  code: 'ERR_ASSERTION'
+17773-  name: 'AssertionError'
+17774-  expected: true
+17775-  actual: false
+17776-  operator: '=='
+17777-  stack: |-
+17778-    waitFor (file:///root/aster-xmas-1225-A/tw/ws2-proof/tests/v2-compare-filter-truth.test.mjs:521:12)
+17779-    async TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws2-proof/tests/v2-compare-filter-truth.test.mjs:563:3)
+
+-- the same file run alone in tw/ws2-loader BEFORE its stubs were extended: # tests 16, # pass 10, # fail 6 (six mounted-page tests, each 'timed out waiting for the first rows'); AFTER: # tests 16, # pass 16, # fail 0 --
+
+== SECOND PROOF (tw/ws2-proof2, fresh clone at base): patch 0004 regenerated; all four applied; after ==
+clone: HEAD 125cdc51395ac2b161da9423b30d9b26ec13ec4a dirty-lines 0 2026-12-26T01:14:19Z host vm node v22.24.0
+npm ci exit 0
+sha256 4f29833e9a03d2165586d5efb6e33e381cf9f19a2a876b19cd96af2ddd34babe 0001-one-fetch-per-resource.patch
+check ok, applied 0001
+sha256 d14e3622b0c108b1e4af39806e92f7ed28280de7bd69b1e5eb3d0888277bba45 0002-ephemeris-chunk-loader.patch
+check ok, applied 0002
+sha256 0bcfbdd328a6ff900ae5a48cf392e33b394bfa9b68cc2ee44bcf0d83c0c02edd 0003-ephemeris-chunk-data-sun-venus-earth-mars.patch
+check ok, applied 0003
+sha256 ab17f200ff280d522cc64f6fabdab0be63375cfdd143c894022a8e4d224f86b9 0004-pages-read-earth-from-chunks.patch
+check ok, applied 0004
+after: dirty-lines 19
+after exit 0 2026-12-26T01:27:06Z
+files discovered:    176;files passed:        176;files failed:        0;files LOAD-TIMEOUT:  0;tests passed:        759;tests failed:        0;
+-- after, final summary of the log --
+================ FINAL SUMMARY ================
+files discovered:    176
+files passed:        176
+files failed:        0
+files LOAD-TIMEOUT:  0
+tests passed:        759
+tests failed:        0
+wall clock:          761.6s
+accounting:          176 == 176 + 0 + 0 OK

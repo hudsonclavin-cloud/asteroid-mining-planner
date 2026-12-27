@@ -1,0 +1,6 @@
+not ok 9 - a pinned cell outside a new range is cleared with its reason; one inside it stays pinned on the new grid
+    + actual - expected
+  expected: '[[COPY-WS3-09]] departure=2040-01-01'
+# tests 11
+# pass 10
+# fail 1

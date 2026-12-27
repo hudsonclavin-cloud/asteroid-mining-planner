@@ -1,0 +1,150 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply after 0003 (textually independent of 0002 and 0003). OPTIONAL WS1 P5: one cached Intl.Collator for cell-key ordering in the Slice 9 partitions (same order, about a quarter of the time); adds tests/v2-render-slice9-partition-order.test.mjs. No protected path.
+diff --git a/src/v2/render/slice9-spatial-partition.ts b/src/v2/render/slice9-spatial-partition.ts
+index 9378f62..dc33133 100644
+--- a/src/v2/render/slice9-spatial-partition.ts
++++ b/src/v2/render/slice9-spatial-partition.ts
+@@ -77,6 +77,15 @@ export interface Slice9HybridPartitionResult {
+ 
+ const AU_KM = 149_597_870.7;
+ 
++// One collator for every cell-key comparison. `left.localeCompare(right, 'en', { numeric: true })` resolves an
++// equivalent collator on every call, and one partition of the catalog makes about fifteen thousand comparisons.
++// The order is the same order.
++const CELL_KEY_COLLATOR = new Intl.Collator('en', { numeric: true });
++
++function compareCellKeys(left: string, right: string): number {
++  return CELL_KEY_COLLATOR.compare(left, right);
++}
++
+ function assertFiniteCoordinate(value: number, label: string): void {
+   if (!Number.isFinite(value)) {
+     throw new Error(`Slice 9 spatial partition expected finite ${label}`);
+@@ -158,7 +167,7 @@ export function partitionSlice9UniformPositions(
+       boundsKm: boundsForIndex(bucket.index, cellSizeKm),
+       bodyIndices: Object.freeze(bucket.bodyIndices.slice()),
+     }))
+-    .sort((left, right) => left.key.localeCompare(right.key, 'en', { numeric: true }));
++    .sort((left, right) => compareCellKeys(left.key, right.key));
+ 
+   const cellsByKey = new Map(cells.map((cell) => [cell.key, cell]));
+   const maxBodiesPerCell = cells.reduce(
+@@ -239,7 +248,7 @@ export function partitionSlice9HybridPositions(
+   let subCellCount = 0;
+ 
+   for (const [key, bucket] of [...coarseBuckets.entries()].sort(([left], [right]) =>
+-    left.localeCompare(right, 'en', { numeric: true }),
++    compareCellKeys(left, right),
+   )) {
+     const coarseBoundsKm = boundsForIndex(bucket.index, coarseCellSizeKm);
+     const isSubPartitioned = bucket.bodyIndices.length > densityTrigger;
+@@ -281,7 +290,7 @@ export function partitionSlice9HybridPositions(
+       }
+ 
+       for (const [localKey, localBucket] of [...localBuckets.entries()].sort(([left], [right]) =>
+-        left.localeCompare(right, 'en', { numeric: true }),
++        compareCellKeys(left, right),
+       )) {
+         const subCell = {
+           key: `${key}::${localKey}`,
+diff --git a/tests/v2-render-slice9-partition-order.test.mjs b/tests/v2-render-slice9-partition-order.test.mjs
+new file mode 100644
+index 0000000..aa9543f
+--- /dev/null
++++ b/tests/v2-render-slice9-partition-order.test.mjs
+@@ -0,0 +1,96 @@
++// Slice 21 WS1: the order of the cells that the Slice 9 partitions return. The renderer walks the leaf cells in
++// this order, so it is part of what the partition promises. The expected order is derived here by a separate
++// route: group the bodies with plain arithmetic, then sort the keys with localeCompare('en', numeric), the rule
++// the partition has always used. Indices from -12 to 11 put one-digit, two-digit and negative keys side by side,
++// which is where a non-numeric or code-unit sort gives a different order.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { runTsc } from './helpers/run-tsc.mjs';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const repoRoot = path.resolve(__dirname, '..');
++const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-render-slice9-partition-order');
++const AU_KM = 149_597_870.7;
++
++let modulePromise;
++async function loadPartition() {
++  if (!modulePromise) {
++    fs.rmSync(tempOutDir, { recursive: true, force: true });
++    fs.mkdirSync(tempOutDir, { recursive: true });
++    const result = runTsc(
++      [
++        '--pretty', 'false', '--outDir', tempOutDir, '--rootDir', path.join(repoRoot, 'src', 'v2'),
++        '--module', 'NodeNext', '--target', 'ES2020', '--moduleResolution', 'NodeNext', '--isolatedModules', 'true',
++        path.join(repoRoot, 'src', 'v2', 'render', 'slice9-spatial-partition.ts'),
++      ],
++      { cwd: repoRoot, encoding: 'utf8' },
++    );
++    assert.equal(result.status, 0, `tsc compilation failed\n${result.stderr || result.stdout}`);
++    modulePromise = import(pathToFileURL(path.join(tempOutDir, 'render', 'slice9-spatial-partition.js')).href);
++  }
++  return modulePromise;
++}
++
++function samplePositionsKm(count) {
++  let seed = 0x5eed21;
++  const random = () => {
++    seed = (seed + 0x6d2b79f5) | 0;
++    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
++    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
++    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++  };
++  const points = [];
++  for (let index = 0; index < count; index += 1) {
++    // Half the bodies in a 24 AU cube, half packed into a 2 AU cube so that some coarse cells go over the trigger.
++    const span = index % 2 === 0 ? 24 : 2;
++    points.push({ x: (random() - 0.5) * span * AU_KM, y: (random() - 0.5) * span * AU_KM, z: (random() - 0.5) * span * AU_KM });
++  }
++  return points;
++}
++
++const byNumericLocale = (left, right) => left.localeCompare(right, 'en', { numeric: true });
++
++test('the uniform partition returns its cells in numeric locale order of their keys', async () => {
++  const partition = await loadPartition();
++  const points = samplePositionsKm(3000);
++  const result = partition.partitionSlice9UniformPositions(points, 1);
++  const keys = result.cells.map((cell) => cell.key);
++  const expected = [...new Set(points.map((p) => `${Math.floor(p.x / AU_KM)}_${Math.floor(p.y / AU_KM)}_${Math.floor(p.z / AU_KM)}`))].sort(byNumericLocale);
++  assert.ok(expected.some((key) => /(^|_)-?1\d/.test(key)) && expected.some((key) => /(^|_)-?\d(_|$)/.test(key)), 'one-digit and two-digit indices are both present');
++  assert.deepEqual(keys, expected);
++});
++
++test('the hybrid partition returns its leaf cells in numeric locale order: coarse keys first, fine keys inside a sub-partitioned cell', async () => {
++  const partition = await loadPartition();
++  const points = samplePositionsKm(3000);
++  const config = { coarseCellSizeAu: 1, fineCellSizeAu: 0.25, densityTrigger: 6 };
++  const result = partition.partitionSlice9HybridPositions(points, config);
++
++  const coarse = new Map();
++  for (const p of points) {
++    const index = [Math.floor(p.x / AU_KM), Math.floor(p.y / AU_KM), Math.floor(p.z / AU_KM)];
++    const key = index.join('_');
++    if (!coarse.has(key)) coarse.set(key, { index, points: [] });
++    coarse.get(key).points.push(p);
++  }
++  const expected = [];
++  for (const key of [...coarse.keys()].sort(byNumericLocale)) {
++    const cell = coarse.get(key);
++    if (cell.points.length <= config.densityTrigger) {
++      expected.push(key);
++      continue;
++    }
++    const fine = new Set(cell.points.map((p) => [0, 1, 2].map((axis) => {
++      const coordinate = [p.x, p.y, p.z][axis];
++      return Math.min(3, Math.max(0, Math.floor((coordinate - cell.index[axis] * AU_KM) / (0.25 * AU_KM))));
++    }).join('_')));
++    for (const local of [...fine].sort(byNumericLocale)) expected.push(`${key}::${local}`);
++  }
++  assert.ok(expected.some((key) => key.includes('::')), 'some coarse cells are sub-partitioned');
++  assert.ok(expected.some((key) => !key.includes('::')), 'some coarse cells are not');
++  assert.deepEqual(result.leafCells.map((cell) => cell.key), expected);
++  assert.deepEqual(result.coarseCells.map((cell) => cell.key), [...coarse.keys()].sort(byNumericLocale));
++});

@@ -1,0 +1,4 @@
+start	band	bodies	under_1e5_km	under_1e4_km	under_1e3_km	under_100_km	median_max_km	largest_max_km
+the catalog's stored state	nea	17	16	16	15	14	2.73	158231.2
+known-good: the truth carried to the anchor epoch	nea	17	16	16	15	14	2.27	156348.8
+known-bad: the stored state used one day early	nea	17	0	0	0	0	4179334.05	324364694.9

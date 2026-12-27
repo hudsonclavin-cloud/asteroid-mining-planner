@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context
+ok 1 - 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context
+  ---
+  duration_ms: 3188.763456
+  type: 'test'
+  ...
+# Subtest: 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3
+ok 2 - 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3
+  ---
+  duration_ms: 0.262507
+  type: 'test'
+  ...
+# Subtest: certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+  ---
+  duration_ms: 0.455534
+  type: 'test'
+  ...
+# Subtest: near-zero C3 is a separate geometry flag and coexists with the screening status badge
+ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+  ---
+  duration_ms: 0.575354
+  type: 'test'
+  ...
+# Subtest: near-zero catalog disclosure remains byte-identical to the approved wording
+ok 5 - near-zero catalog disclosure remains byte-identical to the approved wording
+  ---
+  duration_ms: 0.148843
+  type: 'test'
+  ...
+# Subtest: near-zero hide state replaces only the rendered value and badge, preserving the screening verdict and source value
+ok 6 - near-zero hide state replaces only the rendered value and badge, preserving the screening verdict and source value
+  ---
+  duration_ms: 0.299169
+  type: 'test'
+  ...
+# Subtest: S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug
+ok 7 - S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug
+  ---
+  duration_ms: 0.288523
+  type: 'test'
+  ...
+# Subtest: the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge
+ok 8 - the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge
+  ---
+  duration_ms: 0.476618
+  type: 'test'
+  ...
+# Subtest: catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details
+ok 9 - catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details
+  ---
+  duration_ms: 0.300362
+  type: 'test'
+  ...
+# Subtest: CK-12 catalog C3 uses the shared three-significant-figure rule across its display range
+ok 10 - CK-12 catalog C3 uses the shared three-significant-figure rule across its display range
+  ---
+  duration_ms: 0.352289
+  type: 'test'
+  ...
+# Subtest: non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them
+ok 11 - non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them
+  ---
+  duration_ms: 0.484477
+  type: 'test'
+  ...
+# Subtest: N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap
+ok 12 - N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap
+  ---
+  duration_ms: 0.384595
+  type: 'test'
+  ...
+# Subtest: S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge
+ok 13 - S21-R2: every committed row, counted: 8,095 flagged, 7,987 without the LOW badge, 108 with the HIGH badge
+  ---
+  duration_ms: 148.368006
+  type: 'test'
+  ...
+# Subtest: S21-R2: the flag sits in the C3 element, keeps the number, and its hover text is the tier sentence
+ok 14 - S21-R2: the flag sits in the C3 element, keeps the number, and its hover text is the tier sentence
+  ---
+  duration_ms: 0.412358
+  type: 'test'
+  ...
+# Subtest: S21-R2: when the tier record lacks a value its sentence needs, the flag hovers the legend line
+ok 15 - S21-R2: when the tier record lacks a value its sentence needs, the flag hovers the legend line
+  ---
+  duration_ms: 0.167791
+  type: 'test'
+  ...
+# Subtest: S21-R2: a certified row (2020 FK3) says exactly what it said before
+ok 16 - S21-R2: a certified row (2020 FK3) says exactly what it said before
+  ---
+  duration_ms: 0.099039
+  type: 'test'
+  ...
+# Subtest: S21-R2 layout: a flagged row tightens its second line; a certified row keeps its 4px margin and sets no line height
+ok 17 - S21-R2 layout: a flagged row tightens its second line; a certified row keeps its 4px margin and sets no line height
+  ---
+  duration_ms: 0.249007
+  type: 'test'
+  ...
+# Subtest: S21-R2 layout: the flag is the compact chip, smaller than the status chip a flagged row keeps
+ok 18 - S21-R2 layout: the flag is the compact chip, smaller than the status chip a flagged row keeps
+  ---
+  duration_ms: 0.568546
+  type: 'test'
+  ...
+# Subtest: S21-R2 layout: the flag never breaks between its two words and keeps a gap before it
+ok 19 - S21-R2 layout: the flag never breaks between its two words and keeps a gap before it
+  ---
+  duration_ms: 0.157634
+  type: 'test'
+  ...
+# Subtest: parity: the site verdict equals the MCP bestWindowEligibility for all 41,906 bodies
+ok 20 - parity: the site verdict equals the MCP bestWindowEligibility for all 41,906 bodies
+  ---
+  duration_ms: 65.078446
+  type: 'test'
+  ...
+# Subtest: counts: 41,895 evaluated, 11 skipped, 8,095 not certified, by reason
+ok 21 - counts: 41,895 evaluated, 11 skipped, 8,095 not certified, by reason
+  ---
+  duration_ms: 27.539902
+  type: 'test'
+  ...
+# Subtest: an L1 window is judged at its arrival: the last flight time before the encounter passes, the next one fails
+ok 22 - an L1 window is judged at its arrival: the last flight time before the encounter passes, the next one fails
+  ---
+  duration_ms: 0.199714
+  type: 'test'
+  ...
+# Subtest: no window to judge gives null, and an unreadable date is an error, not a pass
+ok 23 - no window to judge gives null, and an unreadable date is an error, not a pass
+  ---
+  duration_ms: 0.33734
+  type: 'test'
+  ...
+# Subtest: the TDB minus UTC offset decides a flight that ends within a minute of the encounter, and the MCP agrees
+ok 24 - the TDB minus UTC offset decides a flight that ends within a minute of the encounter, and the MCP agrees
+  ---
+  duration_ms: 0.215022
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3397.749041

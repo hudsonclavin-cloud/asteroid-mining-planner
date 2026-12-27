@@ -1,0 +1,94 @@
+id	words	source_lines	source_line_count	literal_piece
+C01	4	src/v2/app/solar-system/light-time.ts:75	1	Light time from Earth:
+C01	11	src/v2/app/solar-system/light-time.ts:38	1	Fidelity tier L2 applies; screening error is not measured or certified.
+C02	4	src/v2/app/solar-system/light-time.ts:75	1	Light time from Earth:
+C03	14	src/v2/app/catalog-list/honesty-disclosure.ts:79	1	For bodies that pass very close to Earth during the screening window, the Lambert
+C03	11	src/v2/app/catalog-list/honesty-disclosure.ts:80	1	solver can find "transfer" geometries with near-zero relative velocity — the
+C03	12	src/v2/app/catalog-list/honesty-disclosure.ts:81	1	spacecraft and target are accidentally in nearly the same heliocentric state because
+C03	15	src/v2/app/catalog-list/honesty-disclosure.ts:82	1	Earth and the body are nearly co-located. Apophis at its 2029 close approach is the
+C03	10	src/v2/app/catalog-list/honesty-disclosure.ts:83	1	canonical example. The resulting minC3 is mathematically valid but operationally
+C03	13	src/v2/app/catalog-list/honesty-disclosure.ts:84	1	meaningless: it does not describe a real rendezvous mission. Treat any minC3 below
+C03	13	src/v2/app/catalog-list/honesty-disclosure.ts:85	1	km²/s² as a flag to inspect the geometry, not a real planning number.
+C04	13	src/v2/app/catalog-list/honesty-disclosure.ts:45	1	The catalog status colors and "min C3" values come from a patched-conic Lambert
+C04	5	src/v2/app/catalog-list/honesty-disclosure.ts:46	1	They are a first-pass mission-design
+C04	7	src/v2/app/catalog-list/honesty-disclosure.ts:47	1	filter, not a full mission accessibility verdict.
+C05	5	src/v2/app/catalog-list/honesty-disclosure.ts:58	1	What "low C3" actually means
+C06	3	src/v2/app/compare/main.ts:1362	1	above this body's
+C06	3	src/v2/app/compare/main.ts:1362 src/v2/porkchop/supported-filter-copy.ts:99	2	lowest supported C3
+C07	3	src/v2/app/compare/main.ts:1362	1	above this body's
+C07	3	src/v2/app/compare/main.ts:1362 src/v2/porkchop/supported-filter-copy.ts:99	2	lowest supported C3
+C08	16	src/v2/boundary/c3-grid.ts:32	1	Each C3 value is the lowest sampled point on its own grid; grids sample different points,
+C08	13	src/v2/boundary/c3-grid.ts:32	1	so minima differ; the true minimum is at or below each of them.
+C09	3	src/v2/app/compare/main.ts:1362 src/v2/porkchop/supported-filter-copy.ts:99	2	lowest supported C3
+C09	6	src/v2/porkchop/supported-filter-copy.ts:99	1	cells arriving at or after the
+C09	3	src/v2/porkchop/sample-return-copy.ts:28 src/v2/porkchop/supported-filter-copy.ts:99	2	encounter are excluded
+C10	3	src/v2/app/compare/main.ts:1362 src/v2/porkchop/supported-filter-copy.ts:99	2	lowest supported C3
+C10	6	src/v2/porkchop/supported-filter-copy.ts:99	1	cells arriving at or after the
+C10	3	src/v2/porkchop/sample-return-copy.ts:28 src/v2/porkchop/supported-filter-copy.ts:99	2	encounter are excluded
+C11	4	src/v2/app/compare/main.ts:1771	1	Relative — Δ =
+C11	6	src/v2/app/compare/main.ts:1771	1	km²/s² above each body's own floor
+C12	3	src/v2/app/compare/main.ts:1362	1	above this body's
+C14	3	src/v2/boundary/c3-grid.ts:118	1	Cached screening grid:
+C14	16	src/v2/boundary/c3-grid.ts:32	1	Each C3 value is the lowest sampled point on its own grid; grids sample different points,
+C14	13	src/v2/boundary/c3-grid.ts:32	1	so minima differ; the true minimum is at or below each of them.
+C16	5	src/v2/app/catalog-list/threshold-disclosure.ts:21	1	LOW C3: at or below
+C16	3	src/v2/app/catalog-list/threshold-disclosure.ts:21	1	(the screening threshold)
+C17	5	src/v2/app/catalog-list/threshold-disclosure.ts:21	1	LOW C3: at or below
+C17	3	src/v2/app/catalog-list/threshold-disclosure.ts:21	1	(the screening threshold)
+C18	12	legacy/index.html:530	1	Low Earth Orbit (LEO) — 400 km · Lowest cost, highest demand
+C19	4	src/v2/app/compare/main.ts:587	1	the cells arriving before
+C19	16	src/v2/porkchop/porkchop-view.ts:1500	1	Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or
+C19	9	src/v2/porkchop/porkchop-view.ts:1500	1	lower arrival v∞ may suit a given objective better.
+C20	3	src/v2/porkchop/porkchop-view.ts:1173 src/v2/porkchop/porkchop-view.ts:1500 src/v2/porkchop/supported-filter-copy.ts:196	3	Lowest departure C3
+C20	5	src/v2/app/compare/main.ts:611	1	among cells arriving before the
+C21	4	src/v2/app/compare/main.ts:587	1	the cells arriving before
+C21	16	src/v2/porkchop/porkchop-view.ts:1500	1	Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or
+C21	9	src/v2/porkchop/porkchop-view.ts:1500	1	lower arrival v∞ may suit a given objective better.
+C22	3	src/v2/porkchop/porkchop-view.ts:1173 src/v2/porkchop/porkchop-view.ts:1500 src/v2/porkchop/supported-filter-copy.ts:196	3	Lowest departure C3
+C22	5	src/v2/app/compare/main.ts:611	1	among cells arriving before the
+C23	16	src/v2/boundary/c3-grid.ts:32	1	Each C3 value is the lowest sampled point on its own grid; grids sample different points,
+C23	13	src/v2/boundary/c3-grid.ts:32	1	so minima differ; the true minimum is at or below each of them.
+C24	5	src/v2/porkchop/porkchop-view.ts:1172	1	Facts about the displayed grid.
+C24	16	src/v2/porkchop/porkchop-view.ts:1500	1	Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or
+C24	9	src/v2/porkchop/porkchop-view.ts:1500	1	lower arrival v∞ may suit a given objective better.
+C25	6	src/v2/porkchop/porkchop-view.ts:1173	1	Lowest departure C3 in this grid
+C26	3	src/v2/porkchop/return-leg-copy.ts:48	1	Return departures searched
+C26	9	src/v2/porkchop/return-leg-copy.ts:48	1	d after arrival (730.5 d is a screening choice,
+C26	13	src/v2/porkchop/return-leg-copy.ts:49	1	not a sourced value); the return with the lowest asteroid-departure v∞ is shown.
+C26	5	src/v2/porkchop/return-leg-copy.ts:50	1	Families searched: M=0 and M=1.
+C27	16	src/v2/app/porkchop/fk3-guided-tour.ts:18	1	This is the lowest-energy departure to 2020 FK3 on the whole chart — the cell a
+C27	12	src/v2/app/porkchop/fk3-guided-tour.ts:18	1	pure energy search would pick. On energy alone, it's the obvious answer.
+C28	11	src/v2/app/catalog-list/honesty-disclosure.ts:60	1	A "low_departure_c3" status means the body has at least one (departure,
+C28	3	src/v2/app/catalog-list/honesty-disclosure.ts:61	1	time-of-flight) window in
+C28	6	src/v2/app/catalog-list/honesty-disclosure.ts:61	1	with departure C3 ≤ 25 km²/s².
+C28	13	src/v2/app/catalog-list/honesty-disclosure.ts:62	1	That is a necessary condition for a low-energy launch, but not sufficient: arrival
+C28	13	src/v2/app/catalog-list/honesty-disclosure.ts:63	1	ΔV, stay time, and return ΔV are not factored in. NHATS-style accessibility verdicts
+C28	11	src/v2/app/catalog-list/honesty-disclosure.ts:64	1	require the full mission stack; a future version will add it.
+C29	3	src/v2/app/compare/main.ts:1408	1	Departure window —
+C30	6	src/v2/app/catalog-list/honesty-disclosure.ts:33	1	Patched-conic screen — cached departures through
+C30	4	src/v2/app/catalog-list/honesty-disclosure.ts:34	1	the porkchop grid ends
+C31	6	src/v2/app/porkchop/main.ts:1072	1	Transfer search from Earth departure to
+C31	13	src/v2/app/porkchop/main.ts:1072	1	over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans
+C31	16	src/v2/app/porkchop/main.ts:1072	1	day flight times. Use the transfer-family control to switch; click a cell to inspect its family,
+C31	4	src/v2/app/porkchop/main.ts:1072	1	branch and ΔV stack.
+C32	6	src/v2/app/porkchop/main.ts:1072	1	Transfer search from Earth departure to
+C32	13	src/v2/app/porkchop/main.ts:1072	1	over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans
+C32	16	src/v2/app/porkchop/main.ts:1072	1	day flight times. Use the transfer-family control to switch; click a cell to inspect its family,
+C32	4	src/v2/app/porkchop/main.ts:1072	1	branch and ΔV stack.
+C33	6	src/v2/app/porkchop/main.ts:1072	1	Transfer search from Earth departure to
+C33	13	src/v2/app/porkchop/main.ts:1072	1	over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans
+C33	16	src/v2/app/porkchop/main.ts:1072	1	day flight times. Use the transfer-family control to switch; click a cell to inspect its family,
+C33	4	src/v2/app/porkchop/main.ts:1072	1	branch and ΔV stack.
+C34	8	src/v2/porkchop/return-leg-copy.ts:147	1	return cells refused: they arrive at Earth after
+C34	4	src/v2/porkchop/return-leg-copy.ts:146 src/v2/porkchop/return-leg-copy.ts:147 src/v2/porkchop/return-leg-copy.ts:181	3	beyond Aster's Earth positions.
+C36	6	src/v2/app/porkchop/main.ts:1072	1	Transfer search from Earth departure to
+C36	13	src/v2/app/porkchop/main.ts:1072	1	over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans
+C36	16	src/v2/app/porkchop/main.ts:1072	1	day flight times. Use the transfer-family control to switch; click a cell to inspect its family,
+C36	4	src/v2/app/porkchop/main.ts:1072	1	branch and ΔV stack.
+C37	11	mcp/src/tools/porkchop-scan.ts:83	1	Run a bounded Lambert grid and return the lowest-C3 feasible cells.
+C38	6	mcp/src/tools/porkchop-scan.ts:211	1	lowest departure C3 among feasible cells
+C39	16	mcp/src/tools/porkchop-scan.ts:210	1	lowest departure C3 among converged cells, ineligible cells included (includeIneligible:true); summary.bestCell is the best eligible cell
+C40	15	mcp/src/tools/porkchop-scan.ts:247	1	Selected Lambert branch per cell is the lowest departure C3 among converged branches for M=
+C41	6	mcp/src/tools/explain-cell.ts:231 mcp/src/tools/explain-cell.ts:293 mcp/src/tools/porkchop-scan.ts:247	3	lowest departure C3 among converged branches
+C42	15	mcp/src/tools/explain-cell.ts:293	1	Selected Lambert branch is the lowest departure C3 among converged branches for the requested M.
+C44	4	mcp/src/tools/dla-feasibility.ts:50 mcp/src/tools/dla-feasibility.ts:103 mcp/src/tools/estimate-mission-cost.ts:101 mcp/src/tools/explain-cell.ts:100 mcp/src/tools/porkchop-scan.ts:83 mcp/src/tools/porkchop-scan.ts:136	6	committed Earth ephemeris span

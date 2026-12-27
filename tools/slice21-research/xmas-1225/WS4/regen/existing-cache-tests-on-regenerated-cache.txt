@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context
+ok 1 - 2018 LA (L0, verified impact): LOW C3 badge suppressed; C3 kept with the last-known-orbit context
+  ---
+  duration_ms: 5562.503439
+  type: 'test'
+  ...
+# Subtest: 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3
+ok 2 - 2015 D1 (L0, hyperbolic): "—" stays, PROP FAIL badge stays, no context is invented for a null C3
+  ---
+  duration_ms: 1.688718
+  type: 'test'
+  ...
+# Subtest: non-L0 rows are untouched: 433 (L2) and 99942 (L1) keep their badge and plain C3
+ok 3 - non-L0 rows are untouched: 433 (L2) and 99942 (L1) keep their badge and plain C3
+  ---
+  duration_ms: 0.580337
+  type: 'test'
+  ...
+# Subtest: near-zero C3 is a separate geometry flag and coexists with the screening status badge
+ok 4 - near-zero C3 is a separate geometry flag and coexists with the screening status badge
+  ---
+  duration_ms: 0.444187
+  type: 'test'
+  ...
+# Subtest: near-zero catalog disclosure remains byte-identical to the approved wording
+ok 5 - near-zero catalog disclosure remains byte-identical to the approved wording
+  ---
+  duration_ms: 0.26206
+  type: 'test'
+  ...
+# Subtest: near-zero hide state replaces only the rendered value and badge, preserving the low-C3 badge and source value
+ok 6 - near-zero hide state replaces only the rendered value and badge, preserving the low-C3 badge and source value
+  ---
+  duration_ms: 0.298092
+  type: 'test'
+  ...
+# Subtest: S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug
+ok 7 - S18 Item 5: the tier badge tooltip is the full disclosure sentence, never the slug
+  ---
+  duration_ms: 0.63302
+  type: 'test'
+  ...
+# Subtest: the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge
+ok 8 - the rule is exactly {L0} x {low, high}: every other tier/status combination renders its badge
+  ---
+  duration_ms: 0.557433
+  type: 'test'
+  ...
+# Subtest: catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details
+ok 9 - catalog C3 grid label is derived from cache metadata and its tooltip carries the full grid details
+  ---
+  duration_ms: 0.463725
+  type: 'test'
+  ...
+# Subtest: CK-12 catalog C3 uses the shared three-significant-figure rule across its display range
+ok 10 - CK-12 catalog C3 uses the shared three-significant-figure rule across its display range
+  ---
+  duration_ms: 0.75359
+  type: 'test'
+  ...
+# Subtest: non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them
+ok 11 - non-L0 and L0 rows: the class tag and the C3 text are separate elements with a gap between them
+  ---
+  duration_ms: 0.629452
+  type: 'test'
+  ...
+# Subtest: N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap
+ok 12 - N2: the name element is never squeezed by its chips: a non-zero floor, no shrinking, the chips wrap
+  ---
+  duration_ms: 0.57882
+  type: 'test'
+  ...
+# Subtest: cached C3 grid descriptor and short label derive from cache metadata
+ok 13 - cached C3 grid descriptor and short label derive from cache metadata
+  ---
+  duration_ms: 4630.618967
+  type: 'test'
+  ...
+# Subtest: requested C3 grid descriptor changes with the scan arguments
+ok 14 - requested C3 grid descriptor changes with the scan arguments
+  ---
+  duration_ms: 4233.081843
+  type: 'test'
+  ...
+# Subtest: porkchop grid dimension wording is derived rather than literal
+ok 15 - porkchop grid dimension wording is derived rather than literal
+  ---
+  duration_ms: 4144.050113
+  type: 'test'
+  ...
+# Subtest: T5 formatter output changes with its grid parameters
+ok 16 - T5 formatter output changes with its grid parameters
+  ---
+  duration_ms: 2711.33933
+  type: 'test'
+  ...
+# Subtest: shared C3 grid label derives common step units from axis parameters
+ok 17 - shared C3 grid label derives common step units from axis parameters
+  ---
+  duration_ms: 2491.618124
+  type: 'test'
+  ...
+# Subtest: CK-13 renders the cache-derived LOW C3 screening threshold in the catalog legend
+ok 18 - CK-13 renders the cache-derived LOW C3 screening threshold in the catalog legend
+  ---
+  duration_ms: 4896.964696
+  type: 'test'
+  ...
+# Subtest: a counted window whose best cell arrives before the encounter is never said to arrive after it
+ok 19 - a counted window whose best cell arrives before the encounter is never said to arrive after it
+  ---
+  duration_ms: 6280.642386
+  type: 'test'
+  ...
+# Subtest: a counted window stays counted when the same departure at another TOF survives
+ok 20 - a counted window stays counted when the same departure at another TOF survives
+  ---
+  duration_ms: 0.774773
+  type: 'test'
+  ...
+# Subtest: filter on with the best grid energy only in late cells: the text speaks only of cells before the encounter
+ok 21 - filter on with the best grid energy only in late cells: the text speaks only of cells before the encounter
+  ---
+  duration_ms: 1.087207
+  type: 'test'
+  ...
+# Subtest: one window that is too narrow: the headline says it is not wide enough
+ok 22 - one window that is too narrow: the headline says it is not wide enough
+  ---
+  duration_ms: 0.523917
+  type: 'test'
+  ...
+# Subtest: zero supported cells: segmentWithSupportFilter reports allUnsupportedNoWindow
+ok 23 - zero supported cells: segmentWithSupportFilter reports allUnsupportedNoWindow
+  ---
+  duration_ms: 0.246915
+  type: 'test'
+  ...
+# Subtest: computeCompareData carries allUnsupportedNoWindow through to the result
+ok 24 - computeCompareData carries allUnsupportedNoWindow through to the result
+  ---
+  duration_ms: 1.15654
+  type: 'test'
+  ...
+# Subtest: that row's threshold cell is a bare dash
+ok 25 - that row's threshold cell is a bare dash
+  ---
+  duration_ms: 0.583729
+  type: 'test'
+  ...
+# Subtest: mounted compare page: the checkbox flips the URL and the rows
+ok 26 - mounted compare page: the checkbox flips the URL and the rows
+  ---
+  duration_ms: 3654.989216
+  type: 'test'
+  ...
+# Subtest: mounted compare page: the relative floor wording follows the rows, filter on and off
+ok 27 - mounted compare page: the relative floor wording follows the rows, filter on and off
+  ---
+  duration_ms: 2477.472512
+  type: 'test'
+  ...
+# Subtest: mounted compare page: filter on with nothing hidden leaves the floor wording unchanged
+ok 28 - mounted compare page: filter on with nothing hidden leaves the floor wording unchanged
+  ---
+  duration_ms: 1592.596887
+  type: 'test'
+  ...
+# Subtest: C-2 row: the mass note says no window qualifies with the filter on, never "no practical window"
+ok 29 - C-2 row: the mass note says no window qualifies with the filter on, never "no practical window"
+  ---
+  duration_ms: 0.724687
+  type: 'test'
+  ...
+# Subtest: no window even without the filter: the mass note stays "no practical window"
+ok 30 - no window even without the filter: the mass note stays "no practical window"
+  ---
+  duration_ms: 0.644619
+  type: 'test'
+  ...
+# Subtest: the C-2 wording needs the filter on: a filter-off view shows neither the notice nor the note
+ok 31 - the C-2 wording needs the filter on: a filter-off view shows neither the notice nor the note
+  ---
+  duration_ms: 0.212372
+  type: 'test'
+  ...
+# Subtest: mounted compare page: one body the filter trims and one it does not: the method line still carries the floor clause
+ok 32 - mounted compare page: one body the filter trims and one it does not: the method line still carries the floor clause
+  ---
+  duration_ms: 1665.328237
+  type: 'test'
+  ...
+# Subtest: mounted compare page, filter off: an Apophis post-boundary best window reads "not certified" and dominates nothing
+ok 33 - mounted compare page, filter off: an Apophis post-boundary best window reads "not certified" and dominates nothing
+  ---
+  duration_ms: 1657.728108
+  type: 'test'
+  ...
+# Subtest: mounted compare page: a revealed estimate is hidden again when the rows are recomputed (filter flip)
+ok 34 - mounted compare page: a revealed estimate is hidden again when the rows are recomputed (filter flip)
+  ---
+  duration_ms: 2125.803706
+  type: 'test'
+  ...
+# Subtest: RL-3: Compare's mass column header
+ok 35 - RL-3: Compare's mass column header
+  ---
+  duration_ms: 250.155966
+  type: 'test'
+  ...
+# Subtest: RL-5: the class filter shows names, and still filters by code
+ok 36 - RL-5: the class filter shows names, and still filters by code
+  ---
+  duration_ms: 28.769372
+  type: 'test'
+  ...
+# Subtest: RL-5: an empty result offers Clear filters, which clears the class and the search
+ok 37 - RL-5: an empty result offers Clear filters, which clears the class and the search
+  ---
+  duration_ms: 0.894801
+  type: 'test'
+  ...
+# Subtest: RL-5: no Clear filters while the catalog is loading or the tiers failed
+ok 38 - RL-5: no Clear filters while the catalog is loading or the tiers failed
+  ---
+  duration_ms: 0.191956
+  type: 'test'
+  ...
+# Subtest: RL-6: both numbers are the committed artifact's, and a missing one drops the line
+ok 39 - RL-6: both numbers are the committed artifact's, and a missing one drops the line
+  ---
+  duration_ms: 0.735775
+  type: 'test'
+  ...
+# Subtest: screen cache schema v2 provenance hashes match inputs and shipped cache bytes
+ok 40 - screen cache schema v2 provenance hashes match inputs and shipped cache bytes
+  ---
+  duration_ms: 209.090136
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24589.674443

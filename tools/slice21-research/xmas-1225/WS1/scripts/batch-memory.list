@@ -1,0 +1,6 @@
+# Ten minutes of LIVE each (run with XMAS_SECONDS=600), JS heap after a forced collection and live WebGL buffers.
+ws1-bad         bad         live  1440x900  0  --heap
+ws1-p1          p1          live  1440x900  0  --heap
+ws1-p2          p2          live  1440x900  0  --heap
+ws1-p3          p3          live  1440x900  0  --heap
+ws1-proof-uir1  final-uir1  live  1440x900  0  --heap

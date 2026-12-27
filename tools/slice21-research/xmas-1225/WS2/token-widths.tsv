@@ -1,0 +1,9 @@
+token	place	url	outcome	element	width_px_at_382	font_px	existing_text_chars	lines	chars_per_line_about	overflows_sideways	existing_text_start
+[[COPY-WS2-01]]	porkchop page, tier card sentence	v2/porkchop/	present with text	div	314	12px	213	5	43	false	Aster has not measured the screening error for this object. 
+[[COPY-WS2-01]]	porkchop page, tier card sentence (an L1 body)	v2/porkchop/?body=99942	present with text	div	314	12px	347	7	50	false	Screening for this object is supported through 2028-09-12. A
+[[COPY-WS2-02]]	porkchop page, hidden-cells notice	v2/porkchop/?body=99942	present with text	div	308	12px	113	4	28	false	19198 solved cells hidden from these extremes: they arrive a
+[[COPY-WS2-03]]	porkchop page, mission card after a cell is pinned (sample-return lines sit in it)	v2/porkchop/?body=101955	absent								
+[[COPY-WS2-04]]	Compare page, note under a best window (filter off)	v2/compare/?bodies=99942&unsupported=show	present with text	span	81	11px	233	18	13	false	This window arrives 2029-04-13, at or after the 2028-09-12 E
+[[COPY-WS2-04]]	Compare page, tier cell	v2/compare/?bodies=99942,101955	present with text	span	54	11px	28	4	7	false	supported through 2037-02-11
+[[COPY-WS2-05]]	3D page, time HUD coverage line	v2/solar-system/	present with text	div	344	12px	51	2	26	false	View ephemeris coverage 2026-12-15 – 2027-05-14 TDB
+[[COPY-WS2-06]]	tier legend entry (catalog list panel of the 3D page)	v2/solar-system/	present with text	span	208	10px	43	1	43	false	supported only until a dated close approach

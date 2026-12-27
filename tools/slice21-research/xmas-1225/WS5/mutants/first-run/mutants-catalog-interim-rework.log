@@ -1,0 +1,4 @@
+control: unmutated d43c813 -> pass (22 passed, 0 failed)
+R02b-every-low-badge-suppressed: KILLED (15 passed, 7 failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+R04b-or-instead-of-and: KILLED (15 passed, 7 failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+clone clean after the run: true; mutants 2, survived 0, not applied 0

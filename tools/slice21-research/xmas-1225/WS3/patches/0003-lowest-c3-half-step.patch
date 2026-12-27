@@ -1,0 +1,76 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply after 0002. LOCK-9 (R-3) on the porkchop page: one line under the lowest C3 that states the departure step and half a step of the grid on screen, as token [[COPY-LOCK9-01]] with live numbers. From prototype head 5978c11cbcd5f141554a0ea70a9bff5cef4997fd (commit f5ee656).
+diff --git a/src/v2/porkchop/porkchop-view.ts b/src/v2/porkchop/porkchop-view.ts
+index 7b60185..5510e40 100644
+--- a/src/v2/porkchop/porkchop-view.ts
++++ b/src/v2/porkchop/porkchop-view.ts
+@@ -297,6 +297,14 @@ export function buildDlaContourLevels(site: LaunchSite): readonly ContourLevel[]
+   ];
+ }
+ 
++/** Slice 21 R-3 / LOCK-9 (prototype): the wording of the half-step accuracy statement is not written yet. */
++const LOWEST_C3_ACCURACY_TOKEN = '[[COPY-LOCK9-01]]';
++
++/** Days between neighbouring departure columns of a grid. */
++function departureStepDays(grid: PorkchopGridParams): number {
++  return grid.nDep <= 1 ? 0 : (grid.depEndJD - grid.depStartJD) / (grid.nDep - 1);
++}
++
+ function formatNumber(value: number, digits: number): string {
+   return value.toFixed(digits);
+ }
+@@ -1600,6 +1608,16 @@ export function PorkchopView(props: PorkchopViewProps) {
+                               : ''),
+                         NearZeroC3Badge({ flagged: isNearZeroC3Degenerate(entry.c3) && !hideNearZeroC3 }),
+                       ),
++                      // Slice 21 R-3 / LOCK-9 (prototype): the lowest C3 states the departure step and that its date
++                      // is accurate only to half a step. The token stands for wording Nova writes; the two numbers
++                      // come from the grid on screen.
++                      label === extremesWording.lowest
++                        ? h(
++                            'div',
++                            { class: 'porkchop-lowest-c3-accuracy', style: 'font-size:12px;opacity:0.8;margin-top:2px;' },
++                            `${LOWEST_C3_ACCURACY_TOKEN} step=${departureStepDays(props.gridParams).toFixed(3)} d half=${(departureStepDays(props.gridParams) / 2).toFixed(3)} d`,
++                          )
++                        : null,
+                     ),
+                   ),
+                 ),
+diff --git a/tests/v2-lowest-c3-accuracy.test.mjs b/tests/v2-lowest-c3-accuracy.test.mjs
+new file mode 100644
+index 0000000..42bb64c
+--- /dev/null
++++ b/tests/v2-lowest-c3-accuracy.test.mjs
+@@ -0,0 +1,33 @@
++// Slice 21 R-3 / LOCK-9 (prototype): the lowest C3 on the planner states the departure step and half of it,
++// from the grid on screen. The step is worked here from the calendar: days between the two dates over 199 intervals.
++
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { document, findByClass, installHarness, mount } from './helpers/sample-return-total-harness.mjs';
++
++installHarness('v2-lowest-c3-accuracy');
++
++const days = (from, to) => (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
++const expected = (from, to) => {
++  const step = days(from, to) / 199;
++  return `[[COPY-LOCK9-01]] step=${step.toFixed(3)} d half=${(step / 2).toFixed(3)} d`;
++};
++const line = () => findByClass(document.app, 'porkchop-lowest-c3-accuracy');
++
++// Mutants killed: the step read from the default grid on a custom range; the half step not halved; the line left off.
++test('the lowest C3 states the departure step and half a step of the grid on screen', async () => {
++  await mount('?body=99942&unsupported=show');
++  assert.ok(line(), 'the default page states it');
++  assert.equal(line().textContent, expected('2026-01-01', '2040-01-01'));
++  assert.equal(line().textContent, '[[COPY-LOCK9-01]] step=25.693 d half=12.847 d');
++  // It sits with the lowest C3, once: the highest C3 does not carry it.
++  assert.equal(document.app.textContent.split('[[COPY-LOCK9-01]]').length - 1, 1);
++  assert.ok(line().parentNode.textContent.startsWith('Lowest departure C3 in this grid'));
++
++  await mount('?body=99942&unsupported=show&from=2030-01-01&to=2032-01-01');
++  assert.equal(line().textContent, expected('2030-01-01', '2032-01-01'));
++  assert.equal(line().textContent, '[[COPY-LOCK9-01]] step=3.668 d half=1.834 d');
++
++  await mount('?body=99942&unsupported=show&from=2026-01-01&to=2026-03-02');
++  assert.equal(line().textContent, '[[COPY-LOCK9-01]] step=0.302 d half=0.151 d');
++});

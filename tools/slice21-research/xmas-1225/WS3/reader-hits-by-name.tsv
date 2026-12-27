@@ -1,0 +1,37 @@
+name	product_lines	test_lines	forms_in_product
+GRID_PARAMS	11	6	identifier, object key (shorthand)
+PORKCHOP_DEPARTURE_START_UTC	4	1	identifier, object key (shorthand)
+PORKCHOP_DEPARTURE_END_UTC	12	3	identifier, object key (shorthand)
+PORKCHOP_DEPARTURE_SPAN_LABEL	2	2	identifier
+PORKCHOP_GRID_LABEL	3	1	identifier
+PORKCHOP_C3_GRID_DESCRIPTOR	4	0	identifier, object key
+DEPARTURE_WINDOW_START_UTC	4	0	identifier, object key (shorthand)
+DEPARTURE_WINDOW_END_UTC	4	0	identifier, object key (shorthand)
+COMPARE_GRID	8	1	identifier
+COMPARE_C3_GRID_DESCRIPTOR	3	0	identifier, object key, object key (shorthand)
+compareGridLabel	4	1	identifier, object key (shorthand)
+PHASE_C_PORKCHOP_GRID_PARAMS	2	0	identifier, object key (shorthand)
+buildPorkchopGridParams	2	0	identifier
+N_DEP	7	5	identifier, object key (shorthand)
+N_TOF	8	7	identifier, object key (shorthand)
+depStartJD	34	75	object key, property access, type member
+depEndJD	32	65	object key, property access, type member
+depStartJdTdb	8	12	object key, property access, type member
+depEndJdTdb	6	11	object key, property access, type member
+spanStartUtc	7	4	object key, type member
+spanEndUtc	7	4	object key, type member
+departureStepLabel	8	4	object key, property access, type member
+tofStepLabel	8	4	object key, property access, type member
+departureStepDays	8	4	object key, property access, type member
+gridParams	128	128	identifier, object key, object key (shorthand), property access, string literal, type member
+gridDescriptor	0	0	
+earthSpan	32	25	identifier, object key, property access, type member
+formatJdC3GridLabel	10	12	identifier, object key (shorthand)
+formatRequestedC3GridLabel	3	5	identifier, object key (shorthand)
+formatGridDescriptor	5	0	identifier
+formatGridDimensions	2	2	identifier
+formatStepDays	2	0	identifier
+earthSpanLabel	21	2	identifier, object key (shorthand)
+earthSpanHelp	9	0	identifier, object key (shorthand)
+acceptedUtcDateBounds	2	1	identifier
+GRID_PARAMZ	0	0	

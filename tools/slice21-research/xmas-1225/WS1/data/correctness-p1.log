@@ -1,0 +1,6 @@
+control-good: unfixed vs unfixed: first differing step null (offset null s), comparisons 80, drawn instances compared 1499895, max abs difference 0, stats mismatches 0, picks 16000 (hits 5762), pick mismatches 0
+control-bad-1: unfixed vs prototype with the membership check forced to "unchanged": first differing step 0 (offset 0 s), comparisons 80, drawn instances compared 1499895, max abs difference Infinity, stats mismatches 80, picks 16000 (hits 5762), pick mismatches 5360
+control-bad-2: unfixed vs prototype that never rebuilds after its first update: first differing step 5 (offset 600 s), comparisons 80, drawn instances compared 1499895, max abs difference Infinity, stats mismatches 55, picks 16000 (hits 5762), pick mismatches 2005
+prototype vs unfixed: first differing step null (offset null s), comparisons 80, drawn instances compared 1499895, max abs difference 0, stats mismatches 0, picks 16000 (hits 5762), pick mismatches 0
+controls: known-good scores clean = true; known-bad is caught = true
+exit 0

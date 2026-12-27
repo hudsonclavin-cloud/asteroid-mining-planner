@@ -1,0 +1,24 @@
+src/v2/porkchop/delta-v.test.mjs exit 0 # tests 3 # pass 3 # fail 0  2s
+src/v2/porkchop/dual-m-compute.test.mjs exit 0 # tests 6 # pass 6 # fail 0  3s
+src/v2/porkchop/support-boundary.test.mjs exit 0 # tests 4 # pass 4 # fail 0  2s
+src/v2/porkchop/supported-filter.test.mjs exit 0 # tests 21 # pass 21 # fail 0  2s
+tests/v2-architecture.test.mjs exit 0 # tests 3 # pass 3 # fail 0  0s
+tests/v2-departure-range.test.mjs exit 0 # tests 12 # pass 12 # fail 0  3s
+tests/v2-derived-span-labels.test.mjs exit 0 # tests 2 # pass 2 # fail 0  7s
+tests/v2-design-architecture.test.mjs exit 0 # tests 2 # pass 2 # fail 0  0s
+tests/v2-dla-display.test.mjs exit 0 # tests 1 # pass 1 # fail 0  3s
+tests/v2-dla-render.test.mjs exit 0 # tests 1 # pass 1 # fail 0  8s
+tests/v2-eligibility-card.test.mjs exit 0 # tests 14 # pass 14 # fail 0  41s
+tests/v2-fk3-guided-tour.test.mjs exit 0 # tests 1 # pass 1 # fail 0  3s
+tests/v2-porkchop-date-range.test.mjs exit 0 # tests 11 # pass 11 # fail 0  16s
+tests/v2-porkchop-filter-ui.test.mjs exit 0 # tests 21 # pass 21 # fail 0  66s
+tests/v2-porkchop-honesty.test.mjs exit 0 # tests 2 # pass 2 # fail 0  6s
+tests/v2-porkchop-view-survivors.test.mjs exit 0 # tests 12 # pass 12 # fail 0  8s
+tests/v2-relabels.test.mjs exit 0 # tests 5 # pass 5 # fail 0  3s
+tests/v2-return-leg-panel.test.mjs exit 0 # tests 29 # pass 29 # fail 0  40s
+tests/v2-sample-return-total-1.test.mjs exit 0 # tests 9 # pass 9 # fail 0  16s
+tests/v2-sample-return-total-2.test.mjs exit 0 # tests 11 # pass 11 # fail 0  22s
+tests/v2-sample-return-total-3.test.mjs exit 0 # tests 8 # pass 8 # fail 0  16s
+tests/v2-architecture.test.mjs exit 0 # tests 3 # pass 3 # fail 0  0s
+tests/v2-derived-span-labels.test.mjs exit 0 # tests 2 # pass 2 # fail 0  8s
+DONE

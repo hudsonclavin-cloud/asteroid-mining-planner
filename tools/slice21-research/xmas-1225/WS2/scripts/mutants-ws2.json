@@ -1,0 +1,175 @@
+{
+ "note": "Mutants for the WS2 loader patch set. Each 'find' text must occur exactly once in the patched file. Run with WS1/scripts/mutants.mjs.",
+ "mutants": [
+  {
+   "name": "M1-clamps-after-data",
+   "rule": "refuse, do not clamp: a range that ends after the data",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "  if (!(endJd <= coverage.endJd)) {\n    return refuse('after-data');\n  }",
+   "replace": "  endJd = Math.min(endJd, coverage.endJd);",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M2-clamps-before-data",
+   "rule": "refuse, do not clamp: a range that starts before the data",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "  if (!(startJd >= coverage.startJd)) {\n    return refuse('before-data');\n  }",
+   "replace": "  startJd = Math.max(startJd, coverage.startJd);",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M3-fetches-every-span",
+   "rule": "only the chunks a range needs are fetched",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "  const overlapping = present.filter((span) => span.endJd > startJd && span.startJd < endJd);",
+   "replace": "  const overlapping = present;",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M4-shared-node-pulls-neighbour",
+   "rule": "only the chunks a range needs: a range ending on a shared node",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "  const overlapping = present.filter((span) => span.endJd > startJd && span.startJd < endJd);",
+   "replace": "  const overlapping = present.filter((span) => span.endJd >= startJd && span.startJd <= endJd);",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M5-chunk-fetched-per-call",
+   "rule": "one fetch per resource: chunk files",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "    const existing = chunkPromises.get(entry.file);",
+   "replace": "    const existing = undefined as Promise<DecodedEphemerisChunk> | undefined;",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M6-manifest-fetched-per-call",
+   "rule": "one fetch per resource: the manifest",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "    if (manifestPromise === null) {",
+   "replace": "    if (manifestPromise === null || manifestPromise !== null) {",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M7-shared-node-kept-twice",
+   "rule": "four-body identity: neighbouring chunks share one node",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "        from = 1;",
+   "replace": "        from = 0;",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M8-decoder-drops-carry",
+   "rule": "four-body identity: values decode bit for bit",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "      const carry = sumLow > 0xffffffff ? 1 : 0;",
+   "replace": "      const carry = 0;",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M9-keeps-a-node-past-the-range",
+   "rule": "four-body identity: the series ends at the requested end",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "    while (last - 1 >= 0 && merged[last - 1][0] >= endJd) {",
+   "replace": "    while (last - 1 >= 0 && merged[last - 1][0] > endJd) {",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M10-record-count-not-checked",
+   "rule": "a chunk that does not match its manifest entry is an error",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "        decoded.records.length !== entry.records ||",
+   "replace": "        false ||",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M11-shared-node-not-compared",
+   "rule": "chunks that disagree at their shared node are an error",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "        if (!sameRecord(merged[merged.length - 1], part.records[0])) {",
+   "replace": "        if (false) {",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M12-refuses-the-last-node",
+   "rule": "refuse only what is outside: the last node is inside the data",
+   "file": "src/v2/boundary/ephemeris-chunks.ts",
+   "find": "  if (!(endJd <= coverage.endJd)) {",
+   "replace": "  if (!(endJd < coverage.endJd)) {",
+   "tests": [
+    "tests/v2-ephemeris-chunks.test.mjs"
+   ]
+  },
+  {
+   "name": "M13-load-once-never-shares",
+   "rule": "one fetch per resource: catalog and tier table",
+   "file": "src/v2/boundary/resource-once.ts",
+   "find": "  if (existing) {\n    return existing;\n  }",
+   "replace": "  if (existing && key === '') {\n    return existing;\n  }",
+   "tests": [
+    "tests/v2-resource-once.test.mjs"
+   ]
+  },
+  {
+   "name": "M14-failed-load-remembered",
+   "rule": "a failed load is not remembered",
+   "file": "src/v2/boundary/resource-once.ts",
+   "find": "    if (cache.get(key) === started) {\n      cache.delete(key);\n    }",
+   "replace": "    void cache;",
+   "tests": [
+    "tests/v2-resource-once.test.mjs"
+   ]
+  },
+  {
+   "name": "M15-catalog-loader-bypasses-load-once",
+   "rule": "one fetch per resource: the catalog loader uses the shared load",
+   "file": "src/v2/boundary/slice9-nea-catalog.ts",
+   "find": "  return loadOnce(String(slice9NeaCatalogFixtureUrl), async () => {",
+   "replace": "  return ((_key: string, load: () => Promise<Slice9CanonicalFixture>) => load())(String(slice9NeaCatalogFixtureUrl), async () => {",
+   "tests": [
+    "tests/v2-resource-once.test.mjs"
+   ]
+  },
+  {
+   "name": "M16-tier-loader-bypasses-load-once",
+   "rule": "one fetch per resource: the tier loader uses the shared load",
+   "file": "src/v2/boundary/tier-assignments.ts",
+   "find": "  return loadOnce(url, async () => {",
+   "replace": "  return ((_key: string, load: () => Promise<ReadonlyMap<string, TierAssignment>>) => load())(url, async () => {",
+   "tests": [
+    "tests/v2-resource-once.test.mjs"
+   ]
+  },
+  {
+   "name": "M17-one-cache-for-every-fetch",
+   "rule": "a new fetch implementation starts clean",
+   "file": "src/v2/boundary/resource-once.ts",
+   "find": "  const scope = (globalThis as { fetch?: unknown }).fetch;",
+   "replace": "  const scope: unknown = loadOnce;",
+   "tests": [
+    "tests/v2-resource-once.test.mjs"
+   ]
+  }
+ ]
+}

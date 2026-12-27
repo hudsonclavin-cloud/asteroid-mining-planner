@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Verify counts before and after the WS2 loader patch set, in a fresh proof clone at 125cdc5. Runs alone.
+set -u
+S=/root/aster-xmas-1225-A; R=$S/run/tools/slice21-research/xmas-1225/WS2/patches; L=$S/logs/ws2-proof-verify
+rm -rf $S/tw/ws2-proof
+git clone -q --no-hardlinks $S/run $S/tw/ws2-proof && cd $S/tw/ws2-proof && git checkout -q 125cdc51395ac2b161da9423b30d9b26ec13ec4a
+: > $L.summary
+echo "before: HEAD $(git rev-parse HEAD) dirty-lines $(git status --porcelain | wc -l) $(date -u +%FT%TZ)" >> $L.summary
+npm ci --include=dev > /dev/null 2>&1; echo "npm ci exit $?" >> $L.summary
+npm run verify > $L-before.log 2>&1; echo "before exit $? $(date -u +%FT%TZ)" >> $L.summary
+for p in 0001 0002 0003 0004; do
+  if git apply --check $R/$p-*.patch; then git apply $R/$p-*.patch && echo "check ok, applied $p" >> $L.summary; else echo "CHECK FAILED $p" >> $L.summary; fi
+done
+echo "after: dirty-lines $(git status --porcelain | wc -l)" >> $L.summary
+npm run verify > $L-after.log 2>&1; echo "after exit $? $(date -u +%FT%TZ)" >> $L.summary

@@ -1,0 +1,340 @@
+{
+ "note": "WS4 step 1 mutants: generator (G), committed cache (D), existing provenance rules (P).",
+ "restore": [
+  "tests/fixtures/v2/lambert-screen-cache.json",
+  "docs/lambert-screen-cache.json",
+  "tools/build/precompute-lambert-screen.mjs"
+ ],
+ "mutants": [
+  {
+   "name": "G01-edge-first-column-ignored",
+   "rule": "LOCK-10: a supported best in the first departure column is on the edge",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "        ? supportedMinC3DepIdx === 0 ||",
+   "replace": "        ? supportedMinC3DepIdx === -2 ||",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G02-edge-last-column-off-by-one",
+   "rule": "LOCK-10: a supported best in the last departure column is on the edge",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "          supportedMinC3DepIdx === departureTdbs.length - 1 ||",
+   "replace": "          supportedMinC3DepIdx === departureTdbs.length ||",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G03-edge-shortest-tof-ignored",
+   "rule": "LOCK-10: a supported best in the shortest time-of-flight row is on the edge",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "          supportedMinC3TofIdx === 0 ||",
+   "replace": "          supportedMinC3TofIdx === -2 ||",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G04-edge-longest-tof-off-by-one",
+   "rule": "LOCK-10: a supported best in the longest time-of-flight row is on the edge",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "          supportedMinC3TofIdx === tofSecondsList.length - 1\n",
+   "replace": "          supportedMinC3TofIdx === tofSecondsList.length\n",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G05-edge-flag-false-instead-of-null",
+   "rule": "LOCK-10: no supported window, no edge flag (null, not false)",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "      supportedMinC3Date !== null\n        ? supportedMinC3DepIdx === 0 ||",
+   "replace": "      true\n        ? supportedMinC3DepIdx === 0 ||",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G06-edge-index-not-recorded",
+   "rule": "LOCK-10: the edge flag is about the winning cell",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "        supportedMinC3DepIdx = depIdx;\n",
+   "replace": "",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G07-every-solved-cell-counts-as-supported",
+   "rule": "R-5: only cells the orbit supports compete for the supported best",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "      const supported =\n        supportRule.kind === 'all' ||",
+   "replace": "      const supported =\n        true ||",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G08-before-rule-flipped",
+   "rule": "R-5: an L1 body is supported where the arrival is BEFORE the encounter",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "(supportRule.kind === 'before' && depJd + tofDays < supportRule.encounterJd)",
+   "replace": "(supportRule.kind === 'before' && depJd + tofDays > supportRule.encounterJd)",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G09-l1-boundary-ignored",
+   "rule": "R-5: an L1 body with a boundary is not supported everywhere",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "    return { kind: 'before', encounterJd: boundary.encounterJd };",
+   "replace": "    return { kind: 'all' };",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G10-unsupported-record-treated-as-supported",
+   "rule": "R-5: a record the eligibility check fails has no supported window",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "? { kind: 'none' } : { kind: 'all' }",
+   "replace": "? { kind: 'all' } : { kind: 'all' }",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G11-supported-date-from-the-overall-best",
+   "rule": "R-5: the supported window carries its own date",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "        supportedMinC3Date = departureDateStrings[depIdx];",
+   "replace": "        supportedMinC3Date = minC3Date;",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G12-supported-tof-from-the-overall-best",
+   "rule": "R-5: the supported window carries its own time of flight",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "        supportedMinC3TofDays = tofDays;",
+   "replace": "        supportedMinC3TofDays = minC3TofDays;",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G13-tof-max-is-the-loop-bound",
+   "rule": "B4-F14: tofMaxDays is the last time of flight sampled",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "    tofMaxDays: tofDaysList[tofDaysList.length - 1],",
+   "replace": "    tofMaxDays: TOF_MAX_DAYS,",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G14-tier-hash-of-another-file",
+   "rule": "the artifact records the hash of the tier artifact it read",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "const tierArtifactSha256 = sha256Buffer(TIER_BYTES);",
+   "replace": "const tierArtifactSha256 = sha256Buffer(NEA_BYTES);",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G15-host-not-recorded",
+   "rule": "the artifact records its host",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "        host: os.hostname(),\n",
+   "replace": "",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G16-subset-may-name-the-cache",
+   "rule": "a subset run never writes the cache: naming it as the output is refused",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "  SUBSET_OUT_PATH !== null &&\n  (SUBSET_OUT_PATH === FIXTURE_OUT_PATH ||",
+   "replace": "  false &&\n  (SUBSET_OUT_PATH === FIXTURE_OUT_PATH ||",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G17-subset-writes-the-cache",
+   "rule": "a subset run never writes the cache: it writes the named file",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "const outPath = SUBSET_OUT_PATH ?? FIXTURE_OUT_PATH;",
+   "replace": "const outPath = FIXTURE_OUT_PATH;",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G18-subset-computes-other-bodies",
+   "rule": "a subset run computes the named bodies",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "    : SUBSET_DESIGNATIONS.map((designation) => {\n        const found = catalogBodies.find((candidate) => candidate.designation === designation);",
+   "replace": "    : SUBSET_DESIGNATIONS.map((designation, position) => {\n        const found = catalogBodies[position];",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G19-row-limit-allowed-in-a-full-run",
+   "rule": "the row limit is for subset runs only",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "if (tofRowsArgument !== null && (SUBSET_DESIGNATIONS === null || !Number.isInteger(SUBSET_TOF_ROWS) || SUBSET_TOF_ROWS < 1)) {",
+   "replace": "if (tofRowsArgument !== null && (!Number.isInteger(SUBSET_TOF_ROWS) || SUBSET_TOF_ROWS < 1)) {",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G20-row-limit-of-zero-accepted",
+   "rule": "the row limit is at least one row",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "!Number.isInteger(SUBSET_TOF_ROWS) || SUBSET_TOF_ROWS < 1)) {",
+   "replace": "!Number.isInteger(SUBSET_TOF_ROWS) || SUBSET_TOF_ROWS < 0)) {",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G21-row-limit-fraction-accepted",
+   "rule": "the row limit is a whole number",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "(SUBSET_DESIGNATIONS === null || !Number.isInteger(SUBSET_TOF_ROWS) || SUBSET_TOF_ROWS < 1)) {",
+   "replace": "(SUBSET_DESIGNATIONS === null || SUBSET_TOF_ROWS < 1)) {",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G22-row-limit-keeps-one-row-more",
+   "rule": "the row limit keeps exactly that many rows",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "  if (SUBSET_TOF_ROWS !== null && tofDaysList.length === SUBSET_TOF_ROWS) {",
+   "replace": "  if (SUBSET_TOF_ROWS !== null && tofDaysList.length === SUBSET_TOF_ROWS + 1) {",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "G23-row-limit-not-stated",
+   "rule": "an artifact made on a cut grid says so",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "    ...(SUBSET_TOF_ROWS === null ? {} : { subsetTofRows: SUBSET_TOF_ROWS }),\n",
+   "replace": "",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D01-cache-says-tof-1826",
+   "rule": "B4-F14: the cache states the last time of flight it sampled",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": "\"tofMaxDays\":1802",
+   "replace": "\"tofMaxDays\":1826",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D02-cache-edge-flag-flipped",
+   "rule": "LOCK-10: the stored edge flag is the cell's own position",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": "{\"bodyId\":\"asteroid-21088\",\"spkId\":20021088,\"designation\":\"21088\",\"status\":\"low_departure_c3\",\"minC3\":5.26085942738315,\"minC3Date\":\"2026-01-01\",\"minC3TofDays\":272,\"isCoOrbital\":false,\"supportedMinC3\":5.26085942738315,\"supportedMinC3Date\":\"2026-01-01\",\"supportedMinC3TofDays\":272,\"supportedMinC3AtGridEdge\":true}",
+   "replace": "{\"bodyId\":\"asteroid-21088\",\"spkId\":20021088,\"designation\":\"21088\",\"status\":\"low_departure_c3\",\"minC3\":5.26085942738315,\"minC3Date\":\"2026-01-01\",\"minC3TofDays\":272,\"isCoOrbital\":false,\"supportedMinC3\":5.26085942738315,\"supportedMinC3Date\":\"2026-01-01\",\"supportedMinC3TofDays\":272,\"supportedMinC3AtGridEdge\":false}",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D03-cache-supported-below-overall",
+   "rule": "R-5: the supported best is never below the best overall",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": "{\"bodyId\":\"asteroid-99942\",\"spkId\":20099942,\"designation\":\"99942\",\"status\":\"low_departure_c3\",\"minC3\":0.00020641346871491306,\"minC3Date\":\"2028-09-14\",\"minC3TofDays\":212,\"isCoOrbital\":false,\"supportedMinC3\":1.0319213878600328,\"supportedMinC3Date\":\"2027-04-29\",\"supportedMinC3TofDays\":392,\"supportedMinC3AtGridEdge\":false}",
+   "replace": "{\"bodyId\":\"asteroid-99942\",\"spkId\":20099942,\"designation\":\"99942\",\"status\":\"low_departure_c3\",\"minC3\":0.00020641346871491306,\"minC3Date\":\"2028-09-14\",\"minC3TofDays\":212,\"isCoOrbital\":false,\"supportedMinC3\":0.00010320673435745653,\"supportedMinC3Date\":\"2027-04-29\",\"supportedMinC3TofDays\":392,\"supportedMinC3AtGridEdge\":false}",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D04-cache-date-without-a-value",
+   "rule": "R-5: value, date and time of flight are present together",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": "{\"bodyId\":\"asteroid-101955\",\"spkId\":20101955,\"designation\":\"101955\",\"status\":\"low_departure_c3\",\"minC3\":0.5104500008818239,\"minC3Date\":\"2035-11-15\",\"minC3TofDays\":332,\"isCoOrbital\":false,\"supportedMinC3\":0.5104500008818239,\"supportedMinC3Date\":\"2035-11-15\",\"supportedMinC3TofDays\":332,\"supportedMinC3AtGridEdge\":false}",
+   "replace": "{\"bodyId\":\"asteroid-101955\",\"spkId\":20101955,\"designation\":\"101955\",\"status\":\"low_departure_c3\",\"minC3\":0.5104500008818239,\"minC3Date\":\"2035-11-15\",\"minC3TofDays\":332,\"isCoOrbital\":false,\"supportedMinC3\":null,\"supportedMinC3Date\":\"2035-11-15\",\"supportedMinC3TofDays\":332,\"supportedMinC3AtGridEdge\":false}",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D05-cache-window-moved-one-cell",
+   "rule": "the cache rows are what the generator writes",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": "{\"bodyId\":\"asteroid-2368\",\"spkId\":20002368,\"designation\":\"2368\",\"status\":\"low_departure_c3\",\"minC3\":5.411147852983848,\"minC3Date\":\"2040-12-27\",\"minC3TofDays\":242,\"isCoOrbital\":false,\"supportedMinC3\":5.411147852983848,\"supportedMinC3Date\":\"2040-12-27\",\"supportedMinC3TofDays\":242,\"supportedMinC3AtGridEdge\":true}",
+   "replace": "{\"bodyId\":\"asteroid-2368\",\"spkId\":20002368,\"designation\":\"2368\",\"status\":\"low_departure_c3\",\"minC3\":5.411147852983848,\"minC3Date\":\"2040-12-27\",\"minC3TofDays\":242,\"isCoOrbital\":false,\"supportedMinC3\":5.411147852983848,\"supportedMinC3Date\":\"2040-12-27\",\"supportedMinC3TofDays\":272,\"supportedMinC3AtGridEdge\":true}",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D06-cache-tier-hash-wrong",
+   "rule": "the cache names the tier artifact it was made from",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": "\"tierArtifactSha256\":\"dff569ab5ea0751122bfb37c8f6c472c06658b7cb1d9931e0eba1cbc25974c31\"",
+   "replace": "\"tierArtifactSha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D07-cache-host-missing",
+   "rule": "the cache names the host that made it",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": ",\"host\":\"vm\"",
+   "replace": "",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "D08-cache-row-without-the-new-fields",
+   "rule": "every body row carries the four supported-window fields",
+   "file": "tests/fixtures/v2/lambert-screen-cache.json",
+   "find": "{\"bodyId\":\"asteroid-433\",\"spkId\":20000433,\"designation\":\"433\",\"status\":\"low_departure_c3\",\"minC3\":1.6244339770173506,\"minC3Date\":\"2032-06-10\",\"minC3TofDays\":272,\"isCoOrbital\":false,\"supportedMinC3\":null,\"supportedMinC3Date\":null,\"supportedMinC3TofDays\":null,\"supportedMinC3AtGridEdge\":null}",
+   "replace": "{\"bodyId\":\"asteroid-433\",\"spkId\":20000433,\"designation\":\"433\",\"status\":\"low_departure_c3\",\"minC3\":1.6244339770173506,\"minC3Date\":\"2032-06-10\",\"minC3TofDays\":272,\"isCoOrbital\":false}",
+   "tests": [
+    "tests/v2-screen-cache-supported-window.test.mjs"
+   ]
+  },
+  {
+   "name": "P01-script-changed-without-the-cache",
+   "rule": "provenance: the script changed and the cache was not regenerated",
+   "file": "tools/build/precompute-lambert-screen.mjs",
+   "find": "#!/usr/bin/env node\n",
+   "replace": "#!/usr/bin/env node\n// one more line\n",
+   "tests": [
+    "tests/v2-screen-cache-provenance.test.mjs"
+   ]
+  },
+  {
+   "name": "P02-shipped-copy-differs",
+   "rule": "provenance: docs/ ships the same bytes as the fixture",
+   "file": "docs/lambert-screen-cache.json",
+   "find": "\"tofMaxDays\":1802",
+   "replace": "\"tofMaxDays\":1826",
+   "tests": [
+    "tests/v2-screen-cache-provenance.test.mjs"
+   ]
+  }
+ ]
+}

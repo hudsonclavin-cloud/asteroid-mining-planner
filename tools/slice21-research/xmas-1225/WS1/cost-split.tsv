@@ -1,0 +1,26 @@
+piece	route	n	p50_ms	p95_ms	max_ms	source_file
+handler: updateVisibleState() in the message handler (whole)	browser, performance.now in the page	317	101.0	149.9	260.9	split-bad-diag-live.json
+buffer copy into vectors	browser, performance.now in the page	317	0.4	0.6	0.9	split-bad-diag-live.json
+per-body object map (positions in km)	browser, performance.now in the page	317	1.5	10.3	27.0	split-bad-diag-live.json
+partition (partitionSlice9HybridPositions)	browser, performance.now in the page	317	62.1	90.8	157.8	split-bad-diag-live.json
+mesh removal	browser, performance.now in the page	317	0.9	1.5	35.9	split-bad-diag-live.json
+mesh creation (one InstancedMesh per leaf)	browser, performance.now in the page	317	11.9	30.2	46.0	split-bad-diag-live.json
+copy into last positions	browser, performance.now in the page	317	0.4	0.6	1.3	split-bad-diag-live.json
+matrix loop (cell visibility and instance matrices)	browser, performance.now in the page	317	2.4	3.4	4.6	split-bad-diag-live.json
+far-field points update (per-body loop)	browser, performance.now in the page	317	14.5	26.8	107.4	split-bad-diag-live.json
+cell renderer update (whole)	browser, performance.now in the page	317	83.6	125.5	216.0	split-bad-diag-live.json
+AsteroidRenderer.update (whole)	browser, performance.now in the page	317	99.2	148.8	239.4	split-bad-diag-live.json
+first frame after the reply: updateVisibleState()	browser	317	16.2	25.8	35.2	split-bad-diag-live.json
+first frame after the reply: renderer.render (the upload would be here)	browser	317	1.0	1.4	2.6	split-bad-diag-live.json
+copy + AsteroidRenderer.update (whole)	Node, no browser	240	110.0	158.9	206.2	node-cost-bad-diag-default.json
+AsteroidRenderer.update with a new revision (whole)	Node, no browser	240	109.5	158.4	205.5	node-cost-bad-diag-default.json
+buffer copy into vectors	Node, no browser	240	0.5	0.6	2.1	node-cost-bad-diag-default.json
+per-body object map (positions in km)	Node, no browser	240	1.2	3.1	4.1	node-cost-bad-diag-default.json
+partition (partitionSlice9HybridPositions)	Node, no browser	240	61.2	93.2	115.8	node-cost-bad-diag-default.json
+mesh removal	Node, no browser	240	3.2	5.9	8.3	node-cost-bad-diag-default.json
+mesh creation (one InstancedMesh per leaf)	Node, no browser	240	19.1	30.6	40.9	node-cost-bad-diag-default.json
+copy into last positions	Node, no browser	240	0.7	0.9	1.5	node-cost-bad-diag-default.json
+matrix loop (cell visibility and instance matrices)	Node, no browser	240	2.5	3.7	4.7	node-cost-bad-diag-default.json
+far-field points update (per-body loop)	Node, no browser	240	18.9	29.7	40.3	node-cost-bad-diag-default.json
+cell renderer update (whole)	Node, no browser	240	90.1	135.5	170.7	node-cost-bad-diag-default.json
+AsteroidRenderer.update with no new reply (idle)	Node, no browser	240	29.1	40.4	52.8	node-cost-bad-diag-default.json

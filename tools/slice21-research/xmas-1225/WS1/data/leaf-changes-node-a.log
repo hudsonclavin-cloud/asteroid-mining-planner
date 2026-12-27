@@ -1,0 +1,3 @@
+LIVE 1 s (10 min)      step       1 s  replies 600  need rebuild 17 (2.8%)  bodies changed per reply p50 0 p95 0 max 1  leaf cells 2947-2947
+scrub 30 min           step    1800 s  replies 200  need rebuild 200 (100.0%)  bodies changed per reply p50 60 p95 71 max 86  leaf cells 2933-2947
+scrub 1 h              step    3600 s  replies 200  need rebuild 200 (100.0%)  bodies changed per reply p50 119 p95 140 max 312  leaf cells 2934-2995

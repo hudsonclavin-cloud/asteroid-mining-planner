@@ -1,0 +1,1256 @@
+{
+ "info": {
+  "script": "copy-scan.mjs",
+  "measuredAtUtc": "2026-12-26T06:35:23.755Z",
+  "host": "vm",
+  "cpus": 4,
+  "platform": "linux 6.18.44-fc-v5705",
+  "node": "v22.24.0",
+  "buildDir": "/root/aster-xmas-1225-A/tw/ws1-main/docs",
+  "build": {
+   "stamped": false,
+   "note": "no .xmas-build.json beside docs/: build provenance not recorded"
+  },
+  "served": "production build (vite build), served from docs/ under /asteroid-mining-planner/, cache disabled",
+  "timing": "CLOUD-RELATIVE (cloud host, software renderer)",
+  "browser": "chromium 159.0.8154.112",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36"
+ },
+ "width": 382,
+ "groups": {
+  "lowest": "\\blowest\\b|\\bminimum\\b|\\bminima\\b|\\bmin C3\\b|\\bminC3\\b|LOW C3|own floor|\\bfloor of\\b",
+  "window": "2040|departure window|cached departures|grid ends|grid spans|departure span|departures through",
+  "lighttime": "\\blight[ -]time\\b",
+  "tof": "TOF \\d+(\\.\\d+)?\\s?[\\u2013-]\\s?\\d+(\\.\\d+)? d|\\d+(\\.\\d+)?[\\u2013-]\\d+(\\.\\d+)? day flight times"
+ },
+ "states": [
+  {
+   "state": "home",
+   "url": "",
+   "outcome": "loaded",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 12:01 TDB",
+   "body_chars": 2955,
+   "hits": 29,
+   "page_errors": 0
+  },
+  {
+   "state": "v2-index",
+   "url": "v2/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 12:01 TDB",
+   "body_chars": 2955,
+   "hits": 29,
+   "page_errors": 0
+  },
+  {
+   "state": "about",
+   "url": "v2/about/",
+   "outcome": "loaded",
+   "title": "Aster V2 — About",
+   "body_chars": 4642,
+   "hits": 0,
+   "page_errors": 0
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Porkchop",
+   "body_chars": 11888,
+   "hits": 7,
+   "page_errors": 0
+  },
+  {
+   "state": "planner-99942",
+   "url": "v2/porkchop/?body=99942",
+   "outcome": "loaded",
+   "title": "Aster V2 — Porkchop",
+   "body_chars": 7662,
+   "hits": 5,
+   "page_errors": 0
+  },
+  {
+   "state": "planner-99942-cell-pinned",
+   "url": "v2/porkchop/?body=99942",
+   "outcome": "loaded",
+   "title": "Aster V2 — Porkchop",
+   "body_chars": 11283,
+   "hits": 6,
+   "page_errors": 0
+  },
+  {
+   "state": "planner-101955-cell-pinned",
+   "url": "v2/porkchop/?body=101955",
+   "outcome": "loaded",
+   "title": "Aster V2 — Porkchop",
+   "body_chars": 12272,
+   "hits": 7,
+   "page_errors": 0
+  },
+  {
+   "state": "planner-433",
+   "url": "v2/porkchop/?body=433",
+   "outcome": "loaded",
+   "title": "Aster V2 — Porkchop",
+   "body_chars": 6604,
+   "hits": 5,
+   "page_errors": 0
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "outcome": "loaded",
+   "title": "Aster V2 — Compare",
+   "body_chars": 7013,
+   "hits": 7,
+   "page_errors": 0
+  },
+  {
+   "state": "compare-99942-unsupported-shown",
+   "url": "v2/compare/?bodies=99942&unsupported=show",
+   "outcome": "loaded",
+   "title": "Aster V2 — Compare",
+   "body_chars": 5400,
+   "hits": 5,
+   "page_errors": 0
+  },
+  {
+   "state": "compare-empty",
+   "url": "v2/compare/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Compare",
+   "body_chars": 118,
+   "hits": 0,
+   "page_errors": 0
+  },
+  {
+   "state": "3d-page",
+   "url": "v2/solar-system/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 12:01 TDB",
+   "body_chars": 2955,
+   "hits": 29,
+   "page_errors": 0
+  },
+  {
+   "state": "3d-page-screen-limits-open",
+   "url": "v2/solar-system/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 12:01 TDB",
+   "body_chars": 4765,
+   "hits": 33,
+   "page_errors": 0
+  },
+  {
+   "state": "3d-page-row-selected",
+   "url": "v2/solar-system/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 12:01 TDB",
+   "body_chars": 3003,
+   "hits": 29,
+   "page_errors": 0
+  },
+  {
+   "state": "inner-solar-system",
+   "url": "v2/inner-solar-system/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 12:01 TDB",
+   "body_chars": 2955,
+   "hits": 29,
+   "page_errors": 0
+  },
+  {
+   "state": "earth-moon",
+   "url": "v2/earth-moon/",
+   "outcome": "loaded",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 12:01 TDB",
+   "body_chars": 2955,
+   "hits": 29,
+   "page_errors": 0
+  },
+  {
+   "state": "legacy",
+   "url": "legacy/",
+   "outcome": "loaded",
+   "title": "ASTER — Asteroid Mining Mission Planner",
+   "body_chars": 978,
+   "hits": 1,
+   "page_errors": 0
+  }
+ ],
+ "rows": [
+  {
+   "state": "3d-page-row-selected",
+   "url": "v2/solar-system/",
+   "where": "text",
+   "groups": [
+    "lighttime"
+   ],
+   "path": "div[data-testid=\"light-time-readout-line\"]",
+   "text": "Light time from Earth: 20 min (2.4 AU ÷ c) — Fidelity tier L2 applies; screening error is not measured or certified.",
+   "ownText": "Light time from Earth: 20 min (2.4 AU ÷ c) — Fidelity tier L2 applies; screening error is not measured or certified.",
+   "visible": true,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "fontFamily": "SF Mono",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 838.1,
+   "lines": 3,
+   "charsFit": 47,
+   "overflow": false,
+   "states": [
+    "3d-page-row-selected"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "home",
+   "url": "",
+   "where": "text",
+   "groups": [
+    "lighttime"
+   ],
+   "path": "div[data-testid=\"light-time-readout-line\"]",
+   "text": "Light time from Earth: 8.2 min (0.99 AU ÷ c)",
+   "ownText": "Light time from Earth: 8.2 min (0.99 AU ÷ c)",
+   "visible": true,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "fontFamily": "SF Mono",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 317.9,
+   "lines": 1,
+   "charsFit": 47,
+   "overflow": false,
+   "states": [
+    "home",
+    "v2-index",
+    "3d-page",
+    "3d-page-screen-limits-open",
+    "inner-solar-system",
+    "earth-moon"
+   ],
+   "occurrences": 6
+  },
+  {
+   "state": "3d-page-screen-limits-open",
+   "url": "v2/solar-system/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div > div > div > div",
+   "text": "For bodies that pass very close to Earth during the screening window, the Lambert solver can find \"transfer\" geometries with near-zero relative velocity — the spacecraft and target are accidentally in nearly the same heliocentric state because Earth and the body are nearly co-located. Apophis at its 2029 close approach is the canonical example. The resulting minC3 is mathematically valid but operationally meaningless: it does not describe a real rendezvous mission. Treat any minC3 below 0.1 km²/s² as a flag to inspect the geometry, not a real planning number.",
+   "ownText": "For bodies that pass very close to Earth during the screening window, the Lambert solver can find \"transfer\" geometries with near-zero relative velocity — the spacecraft and target are accidentally in nearly the same heliocentric state because Earth and the body are nearly co-located. Apophis at its 2029 close approach is the canonical example. The resulting minC3 is mathematically valid but operationally meaningless: it does not describe a real rendezvous mission. Treat any minC3 below 0.1 km²/s² as a flag to inspect the geometry, not a real planning number.",
+   "visible": true,
+   "contentWidth": 332,
+   "fontPx": 12,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 3204,
+   "lines": 11,
+   "charsFit": 58,
+   "overflow": false,
+   "states": [
+    "3d-page-screen-limits-open"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "3d-page-screen-limits-open",
+   "url": "v2/solar-system/",
+   "where": "text",
+   "groups": [
+    "lowest",
+    "window"
+   ],
+   "path": "div > div > div > div",
+   "text": "The catalog status colors and \"min C3\" values come from a patched-conic Lambert screen across the 2026-01-01–2040-12-31 departure window. They are a first-pass mission-design filter, not a full mission accessibility verdict.",
+   "ownText": "The catalog status colors and \"min C3\" values come from a patched-conic Lambert screen across the 2026-01-01–2040-12-31 departure window. They are a first-pass mission-design filter, not a full mission accessibility verdict.",
+   "visible": true,
+   "contentWidth": 332,
+   "fontPx": 12,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1289,
+   "lines": 5,
+   "charsFit": 57,
+   "overflow": false,
+   "states": [
+    "3d-page-screen-limits-open"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "3d-page-screen-limits-open",
+   "url": "v2/solar-system/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div > div > div > div",
+   "text": "What \"low C3\" actually means",
+   "ownText": "What \"low C3\" actually means",
+   "visible": true,
+   "contentWidth": 332,
+   "fontPx": 13,
+   "fontFamily": "system-ui",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "textPx": 191.5,
+   "lines": 1,
+   "charsFit": 48,
+   "overflow": false,
+   "states": [
+    "3d-page-screen-limits-open"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "tbody > tr > td > span",
+   "text": "5 km²/s² above this body's lowest supported C3 of 0.523 km²/s²",
+   "ownText": "5 km²/s² above this body's lowest supported C3 of 0.523 km²/s²",
+   "visible": true,
+   "contentWidth": 73,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 336,
+   "lines": 6,
+   "charsFit": 13,
+   "overflow": true,
+   "states": [
+    "compare-99942-101955"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "tbody > tr > td > span",
+   "text": "5 km²/s² above this body's lowest supported C3 of 1.06 km²/s²",
+   "ownText": "5 km²/s² above this body's lowest supported C3 of 1.06 km²/s²",
+   "visible": true,
+   "contentWidth": 73,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 327.2,
+   "lines": 5,
+   "charsFit": 13,
+   "overflow": true,
+   "states": [
+    "compare-99942-101955"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div#app > div > div > div",
+   "text": "Each C3 value is the lowest sampled point on its own grid; grids sample different points, so minima differ; the true minimum is at or below each of them.",
+   "ownText": "Each C3 value is the lowest sampled point on its own grid; grids sample different points, so minima differ; the true minimum is at or below each of them.",
+   "visible": true,
+   "contentWidth": 300,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 787.3,
+   "lines": 3,
+   "charsFit": 58,
+   "overflow": false,
+   "states": [
+    "compare-99942-101955",
+    "compare-99942-unsupported-shown"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "tbody > tr > td > span",
+   "text": "lowest supported C3 0.523 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2037-02-11 Earth encounter are excluded",
+   "ownText": "lowest supported C3 0.523 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2037-02-11 Earth encounter are excluded",
+   "visible": true,
+   "contentWidth": 68,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 730.9,
+   "lines": 14,
+   "charsFit": 13,
+   "overflow": false,
+   "states": [
+    "compare-99942-101955"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "tbody > tr > td > span",
+   "text": "lowest supported C3 1.06 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2028-09-12 Earth encounter are excluded",
+   "ownText": "lowest supported C3 1.06 km²/s² (731×100 grid · 7.0 d × 16.6 d steps); cells arriving at or after the 2028-09-12 Earth encounter are excluded",
+   "visible": true,
+   "contentWidth": 68,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 725,
+   "lines": 14,
+   "charsFit": 13,
+   "overflow": false,
+   "states": [
+    "compare-99942-101955"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div#app > div > div > button",
+   "text": "Relative — Δ = 5 km²/s² above each body's own floor",
+   "ownText": "Relative — Δ = 5 km²/s² above each body's own floor",
+   "visible": true,
+   "contentWidth": 281,
+   "fontPx": 12,
+   "fontFamily": "Arial",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 282.1,
+   "lines": 1,
+   "charsFit": 50,
+   "overflow": false,
+   "states": [
+    "compare-99942-101955",
+    "compare-99942-unsupported-shown"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "compare-99942-unsupported-shown",
+   "url": "v2/compare/?bodies=99942&unsupported=show",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "tbody > tr > td > span",
+   "text": "5 km²/s² above this body's own floor of 5.50e-5 km²/s²",
+   "ownText": "5 km²/s² above this body's own floor of 5.50e-5 km²/s²",
+   "visible": true,
+   "contentWidth": 73,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 288.3,
+   "lines": 6,
+   "charsFit": 13,
+   "overflow": true,
+   "states": [
+    "compare-99942-unsupported-shown"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "compare-99942-unsupported-shown",
+   "url": "v2/compare/?bodies=99942&unsupported=show",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "tbody > tr > td > span",
+   "text": "global minimum 5.50e-5 km²/s² (731×100 grid · 7.0 d × 16.6 d steps)near-zero C3",
+   "ownText": "global minimum 5.50e-5 km²/s² (731×100 grid · 7.0 d × 16.6 d steps)",
+   "visible": true,
+   "contentWidth": 81,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 420.1,
+   "lines": 10,
+   "charsFit": 15,
+   "overflow": false,
+   "states": [
+    "compare-99942-unsupported-shown"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "home",
+   "url": "",
+   "where": "title",
+   "groups": [
+    "lowest",
+    "window",
+    "tof"
+   ],
+   "path": "div > button.catalog-list-row > div > span",
+   "text": "Cached screening grid: 7 d × 30 d steps; departures every 7 d; TOF every 30 d; departure span 2026-01-01 through 2040-12-31; TOF 182–1826 d. Each C3 value is the lowest sampled point on its own grid; grids sample different points, so minima differ; the true minimum is at or below each of them.",
+   "ownText": "Cached screening grid: 7 d × 30 d steps; departures every 7 d; TOF every 30 d; departure span 2026-01-01 through 2040-12-31; TOF 182–1826 d. Each C3 value is the lowest sampled point on its own grid; grids sample different points, so minima differ; the true minimum is at or below each of them.",
+   "visible": true,
+   "contentWidth": 221,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1548.8,
+   "lines": 2,
+   "charsFit": 41,
+   "overflow": false,
+   "states": [
+    "home",
+    "v2-index",
+    "3d-page",
+    "3d-page-screen-limits-open",
+    "3d-page-row-selected",
+    "inner-solar-system",
+    "earth-moon"
+   ],
+   "occurrences": 91
+  },
+  {
+   "state": "home",
+   "url": "",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "button.catalog-list-row > div > span > span",
+   "text": "low C3",
+   "ownText": "low C3",
+   "visible": true,
+   "contentWidth": 42,
+   "fontPx": 10,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "uppercase",
+   "textPx": 35.7,
+   "lines": 1,
+   "charsFit": 7,
+   "overflow": false,
+   "states": [
+    "home",
+    "v2-index",
+    "3d-page",
+    "3d-page-screen-limits-open",
+    "3d-page-row-selected",
+    "inner-solar-system",
+    "earth-moon"
+   ],
+   "occurrences": 84
+  },
+  {
+   "state": "home",
+   "url": "",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div > section > div > div",
+   "text": "LOW C3: at or below 25.0 km²/s² (the screening threshold)",
+   "ownText": "LOW C3: at or below 25.0 km²/s² (the screening threshold)",
+   "visible": true,
+   "contentWidth": 288,
+   "fontPx": 10,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 277.7,
+   "lines": 1,
+   "charsFit": 59,
+   "overflow": false,
+   "states": [
+    "home",
+    "v2-index",
+    "3d-page",
+    "3d-page-screen-limits-open",
+    "3d-page-row-selected",
+    "inner-solar-system",
+    "earth-moon"
+   ],
+   "occurrences": 7
+  },
+  {
+   "state": "home",
+   "url": "",
+   "where": "title",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div > section > div > div",
+   "text": "LOW C3: at or below 25.0 km²/s² (the screening threshold)",
+   "ownText": "LOW C3: at or below 25.0 km²/s² (the screening threshold)",
+   "visible": true,
+   "contentWidth": 288,
+   "fontPx": 10,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 277.7,
+   "lines": 1,
+   "charsFit": 59,
+   "overflow": false,
+   "states": [
+    "home",
+    "v2-index",
+    "3d-page",
+    "3d-page-screen-limits-open",
+    "3d-page-row-selected",
+    "inner-solar-system",
+    "earth-moon"
+   ],
+   "occurrences": 7
+  },
+  {
+   "state": "legacy",
+   "url": "legacy/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "select#mp-destination > option",
+   "text": "Low Earth Orbit (LEO) — 400 km · Lowest cost, highest demand",
+   "ownText": "Low Earth Orbit (LEO) — 400 km · Lowest cost, highest demand",
+   "visible": false,
+   "contentWidth": 0,
+   "fontPx": 9,
+   "fontFamily": "Space Mono",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 352.1,
+   "lines": 0,
+   "charsFit": null,
+   "overflow": false,
+   "states": [
+    "legacy"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "planner-101955-cell-pinned",
+   "url": "v2/porkchop/?body=101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "main.porkchop-main > div > div > div",
+   "text": "Facts about the cells arriving before the 2037-02-11 Earth encounter. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.",
+   "ownText": "Facts about the cells arriving before the 2037-02-11 Earth encounter. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.",
+   "visible": true,
+   "contentWidth": 308,
+   "fontPx": 12,
+   "fontFamily": "SF Mono",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1473.8,
+   "lines": 6,
+   "charsFit": 42,
+   "overflow": false,
+   "states": [
+    "planner-101955-cell-pinned"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "planner-101955-cell-pinned",
+   "url": "v2/porkchop/?body=101955",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div > div > button > div",
+   "text": "Lowest departure C3 among cells arriving before the 2037-02-11 Earth encounter",
+   "ownText": "Lowest departure C3 among cells arriving before the 2037-02-11 Earth encounter",
+   "visible": true,
+   "contentWidth": 284,
+   "fontPx": 13,
+   "fontFamily": "SF Mono",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "textPx": 610.5,
+   "lines": 3,
+   "charsFit": 36,
+   "overflow": false,
+   "states": [
+    "planner-101955-cell-pinned"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "planner-99942",
+   "url": "v2/porkchop/?body=99942",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "main.porkchop-main > div > div > div",
+   "text": "Facts about the cells arriving before the 2028-09-12 Earth encounter. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.",
+   "ownText": "Facts about the cells arriving before the 2028-09-12 Earth encounter. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.",
+   "visible": true,
+   "contentWidth": 308,
+   "fontPx": 12,
+   "fontFamily": "SF Mono",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1473.8,
+   "lines": 6,
+   "charsFit": 42,
+   "overflow": false,
+   "states": [
+    "planner-99942",
+    "planner-99942-cell-pinned"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "planner-99942",
+   "url": "v2/porkchop/?body=99942",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div > div > button > div",
+   "text": "Lowest departure C3 among cells arriving before the 2028-09-12 Earth encounter",
+   "ownText": "Lowest departure C3 among cells arriving before the 2028-09-12 Earth encounter",
+   "visible": true,
+   "contentWidth": 284,
+   "fontPx": 13,
+   "fontFamily": "SF Mono",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "textPx": 610.5,
+   "lines": 3,
+   "charsFit": 36,
+   "overflow": false,
+   "states": [
+    "planner-99942",
+    "planner-99942-cell-pinned"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div.porkchop-page > aside.porkchop-sidebar > section > div",
+   "text": "Each C3 value is the lowest sampled point on its own grid; grids sample different points, so minima differ; the true minimum is at or below each of them.",
+   "ownText": "Each C3 value is the lowest sampled point on its own grid; grids sample different points, so minima differ; the true minimum is at or below each of them.",
+   "visible": true,
+   "contentWidth": 312,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 790.5,
+   "lines": 3,
+   "charsFit": 60,
+   "overflow": false,
+   "states": [
+    "planner-default",
+    "planner-99942",
+    "planner-99942-cell-pinned",
+    "planner-101955-cell-pinned",
+    "planner-433"
+   ],
+   "occurrences": 5
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "main.porkchop-main > div > div > div",
+   "text": "Facts about the displayed grid. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.",
+   "ownText": "Facts about the displayed grid. Lowest departure C3 is not the best mission — a higher-C3 cell with shorter TOF or lower arrival v∞ may suit a given objective better.",
+   "visible": true,
+   "contentWidth": 308,
+   "fontPx": 12,
+   "fontFamily": "SF Mono",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1199.3,
+   "lines": 5,
+   "charsFit": 42,
+   "overflow": false,
+   "states": [
+    "planner-default",
+    "planner-433"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div > div > button > div",
+   "text": "Lowest departure C3 in this grid",
+   "ownText": "Lowest departure C3 in this grid",
+   "visible": true,
+   "contentWidth": 284,
+   "fontPx": 13,
+   "fontFamily": "SF Mono",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "textPx": 250.5,
+   "lines": 1,
+   "charsFit": 36,
+   "overflow": false,
+   "states": [
+    "planner-default",
+    "planner-433"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div.porkchop-page > aside.porkchop-sidebar > section.porkchop-return-leg > div",
+   "text": "Return departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.",
+   "ownText": "Return departures searched 8–730.5 d after arrival (730.5 d is a screening choice, not a sourced value); the return with the lowest asteroid-departure v∞ is shown. Families searched: M=0 and M=1.",
+   "visible": true,
+   "contentWidth": 312,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1023.1,
+   "lines": 4,
+   "charsFit": 59,
+   "overflow": false,
+   "states": [
+    "planner-default",
+    "planner-101955-cell-pinned"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "where": "text",
+   "groups": [
+    "lowest"
+   ],
+   "path": "div.porkchop-page > div > section > div",
+   "text": "This is the lowest-energy departure to 2020 FK3 on the whole chart — the cell a pure energy search would pick. On energy alone, it's the obvious answer.",
+   "ownText": "This is the lowest-energy departure to 2020 FK3 on the whole chart — the cell a pure energy search would pick. On energy alone, it's the obvious answer.",
+   "visible": true,
+   "contentWidth": 350,
+   "fontPx": 13,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 946.3,
+   "lines": 3,
+   "charsFit": 56,
+   "overflow": false,
+   "states": [
+    "planner-default"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "3d-page-screen-limits-open",
+   "url": "v2/solar-system/",
+   "where": "text",
+   "groups": [
+    "window"
+   ],
+   "path": "div > div > div > div",
+   "text": "A \"low_departure_c3\" status means the body has at least one (departure, time-of-flight) window in the 2026-01-01–2040-12-31 screening range with departure C3 ≤ 25 km²/s². That is a necessary condition for a low-energy launch, but not sufficient: arrival ΔV, stay time, and return ΔV are not factored in. NHATS-style accessibility verdicts require the full mission stack; a future version will add it.",
+   "ownText": "A \"low_departure_c3\" status means the body has at least one (departure, time-of-flight) window in the 2026-01-01–2040-12-31 screening range with departure C3 ≤ 25 km²/s². That is a necessary condition for a low-energy launch, but not sufficient: arrival ΔV, stay time, and return ΔV are not factored in. NHATS-style accessibility verdicts require the full mission stack; a future version will add it.",
+   "visible": true,
+   "contentWidth": 332,
+   "fontPx": 12,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 2243.2,
+   "lines": 7,
+   "charsFit": 59,
+   "overflow": false,
+   "states": [
+    "3d-page-screen-limits-open"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "compare-99942-101955",
+   "url": "v2/compare/?bodies=99942,101955",
+   "where": "text",
+   "groups": [
+    "window"
+   ],
+   "path": "div#app > div > div > div",
+   "text": "Departure window — 2026-01-01 to 2040-01-01 (UTC).",
+   "ownText": "Departure window — 2026-01-01 to 2040-01-01 (UTC).",
+   "visible": true,
+   "contentWidth": 300,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 287.1,
+   "lines": 1,
+   "charsFit": 52,
+   "overflow": false,
+   "states": [
+    "compare-99942-101955",
+    "compare-99942-unsupported-shown"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "home",
+   "url": "",
+   "where": "text",
+   "groups": [
+    "window"
+   ],
+   "path": "section > div > span > span",
+   "text": "Patched-conic screen — cached departures through 2040-12-31; the porkchop grid ends 2040-01-01.",
+   "ownText": "Patched-conic screen — cached departures through 2040-12-31; the porkchop grid ends 2040-01-01.",
+   "visible": true,
+   "contentWidth": 276.2,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "textPx": 536.9,
+   "lines": 2,
+   "charsFit": 48,
+   "overflow": false,
+   "states": [
+    "home",
+    "v2-index",
+    "3d-page",
+    "3d-page-screen-limits-open",
+    "3d-page-row-selected",
+    "inner-solar-system",
+    "earth-moon"
+   ],
+   "occurrences": 7
+  },
+  {
+   "state": "planner-101955-cell-pinned",
+   "url": "v2/porkchop/?body=101955",
+   "where": "text",
+   "groups": [
+    "window",
+    "tof"
+   ],
+   "path": "div#app > div.porkchop-page > aside.porkchop-sidebar > div",
+   "text": "Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "ownText": "Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "visible": true,
+   "contentWidth": 342,
+   "fontPx": 13,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 2003.4,
+   "lines": 7,
+   "charsFit": 55,
+   "overflow": false,
+   "states": [
+    "planner-101955-cell-pinned"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "planner-433",
+   "url": "v2/porkchop/?body=433",
+   "where": "text",
+   "groups": [
+    "window",
+    "tof"
+   ],
+   "path": "div#app > div.porkchop-page > aside.porkchop-sidebar > div",
+   "text": "Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "ownText": "Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "visible": true,
+   "contentWidth": 342,
+   "fontPx": 13,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1940.6,
+   "lines": 6,
+   "charsFit": 55,
+   "overflow": false,
+   "states": [
+    "planner-433"
+   ],
+   "occurrences": 1
+  },
+  {
+   "state": "planner-99942",
+   "url": "v2/porkchop/?body=99942",
+   "where": "text",
+   "groups": [
+    "window",
+    "tof"
+   ],
+   "path": "div#app > div.porkchop-page > aside.porkchop-sidebar > div",
+   "text": "Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "ownText": "Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "visible": true,
+   "contentWidth": 342,
+   "fontPx": 13,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 2009.2,
+   "lines": 7,
+   "charsFit": 55,
+   "overflow": false,
+   "states": [
+    "planner-99942",
+    "planner-99942-cell-pinned"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "planner-99942-cell-pinned",
+   "url": "v2/porkchop/?body=99942",
+   "where": "text",
+   "groups": [
+    "window"
+   ],
+   "path": "div.porkchop-page > aside.porkchop-sidebar > section.porkchop-return-leg > div",
+   "text": "3549 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.",
+   "ownText": "3549 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.",
+   "visible": true,
+   "contentWidth": 312,
+   "fontPx": 11,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 554.3,
+   "lines": 2,
+   "charsFit": 60,
+   "overflow": false,
+   "states": [
+    "planner-99942-cell-pinned",
+    "planner-101955-cell-pinned"
+   ],
+   "occurrences": 2
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "where": "text",
+   "groups": [
+    "window"
+   ],
+   "path": "div > div > div > span",
+   "text": "2026 Jan 01 → 2040 Jan 01",
+   "ownText": "2026 Jan 01 → 2040 Jan 01",
+   "visible": true,
+   "contentWidth": 181,
+   "fontPx": 12,
+   "fontFamily": "SF Mono",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 180.6,
+   "lines": 1,
+   "charsFit": 25,
+   "overflow": false,
+   "states": [
+    "planner-default",
+    "planner-99942",
+    "planner-99942-cell-pinned",
+    "planner-101955-cell-pinned",
+    "planner-433"
+   ],
+   "occurrences": 5
+  },
+  {
+   "state": "planner-default",
+   "url": "v2/porkchop/",
+   "where": "text",
+   "groups": [
+    "window",
+    "tof"
+   ],
+   "path": "div#app > div.porkchop-page > aside.porkchop-sidebar > div",
+   "text": "Transfer search from Earth departure to 2020 FK3, over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "ownText": "Transfer search from Earth departure to 2020 FK3, over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans 2026-01-01–2040-01-01 departures and 182.5–1826.25 day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.",
+   "visible": true,
+   "contentWidth": 342,
+   "fontPx": 13,
+   "fontFamily": "system-ui",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "textPx": 1841.6,
+   "lines": 6,
+   "charsFit": 55,
+   "overflow": false,
+   "states": [
+    "planner-default"
+   ],
+   "occurrences": 1
+  }
+ ],
+ "lightTimeForms": [
+  {
+   "form": "value, no tier (1 au)",
+   "text": "Light time from Earth: 8.3 min (1.0 AU ÷ c)",
+   "chars": 43,
+   "textPx": 310.7,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 1,
+   "charsFit": 47
+  },
+  {
+   "form": "value under a minute",
+   "text": "Light time from Earth: 59 s (0.12 AU ÷ c)",
+   "chars": 41,
+   "textPx": 296.2,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 1,
+   "charsFit": 47
+  },
+  {
+   "form": "value, tier L1",
+   "text": "Light time from Earth: 12 min (1.4 AU ÷ c) — Fidelity tier L1 applies; a close-approach support boundary may invalidate later positions.",
+   "chars": 136,
+   "textPx": 982.5,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 3,
+   "charsFit": 47
+  },
+  {
+   "form": "value, tier L2",
+   "text": "Light time from Earth: 12 min (1.4 AU ÷ c) — Fidelity tier L2 applies; screening error is not measured or certified.",
+   "chars": 116,
+   "textPx": 838.1,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 3,
+   "charsFit": 47
+  },
+  {
+   "form": "value, tier L2, far (30 au)",
+   "text": "Light time from Earth: 2.5e+2 min (30 AU ÷ c) — Fidelity tier L2 applies; screening error is not measured or certified.",
+   "chars": 119,
+   "textPx": 859.7,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 3,
+   "charsFit": 47
+  },
+  {
+   "form": "refusal: no selection",
+   "text": "Light time: — (no selection)",
+   "chars": 28,
+   "textPx": 202.3,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 1,
+   "charsFit": 47
+  },
+  {
+   "form": "refusal: PROP FAIL",
+   "text": "Light time: — (PROP FAIL)",
+   "chars": 25,
+   "textPx": 180.6,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 1,
+   "charsFit": 47
+  },
+  {
+   "form": "refusal: L0",
+   "text": "Light time: — (L0)",
+   "chars": 18,
+   "textPx": 130,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 1,
+   "charsFit": 47
+  },
+  {
+   "form": "refusal: non-finite distance",
+   "text": "Light time: — (non-finite distance)",
+   "chars": 35,
+   "textPx": 252.9,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 1,
+   "charsFit": 47
+  },
+  {
+   "form": "refusal: invalid distance",
+   "text": "Light time: — (invalid distance)",
+   "chars": 32,
+   "textPx": 231.2,
+   "contentWidth": 344,
+   "fontPx": 12,
+   "whiteSpace": "normal",
+   "linesAbout": 1,
+   "charsFit": 47
+  }
+ ]
+}
