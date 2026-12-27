@@ -75,3 +75,10 @@ Offline: it sends no request, and it only reads the store. It re-hashes and read
 - 2046 to 2060: a made-up 1,827-week answer with a 5 km error in its last week gives `int35_km` 5.000 on that date.
 
 Not tested: Windows.
+
+## The measured result (added 2026-12-27)
+
+`results/` holds the output of `measure.mjs` on the full pull (HUD, 2026-12-26: 84 checkpoints, 41,906 bodies, 0 errors, 142 s) and
+copies of the pull's journals, with the sha256 of every raw answer. The raw answers (about 5 GB) stay on the laptop.
+`summarize.py` writes `results/stale-orbits.tsv` (1,141 stored orbits off by 1,000 km or more; 477 by 100,000; 75 by 10 million)
+and `results/misses-over-1000km.tsv` (42 bodies the integrator misses by 1,000 km or more to 2045; 4 by 100,000).
