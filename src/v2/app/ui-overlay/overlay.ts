@@ -5,6 +5,7 @@ import type { CanonicalStateSample } from '../../boundary/horizons.js';
 import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import { loadSlice9NeaCatalogFixture } from '../../boundary/slice9-nea-catalog.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 import { createPorkchopClient } from '../../porkchop/porkchop-client.js';
 import type { PorkchopClient } from '../../porkchop/porkchop-client.js';
@@ -138,8 +139,7 @@ function utcMidnightToJdTdb(utcDate: string): number {
   }
   const utcSecondsSinceUnix = utcMillis / 1000;
   const unixToJ2000Seconds = 946_728_000;
-  const tdbMinusUtcSeconds = 69.184;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + tdbMinusUtcSeconds;
+  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
   return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
 }
 

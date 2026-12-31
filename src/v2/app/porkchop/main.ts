@@ -26,6 +26,7 @@ import {
   type SpacecraftDvBudget,
 } from '../../porkchop/launch-vehicles.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
 import { C3Value, type GridDescriptor } from '../design/components/C3Value.js';
 import { FeasibilityBadge } from '../design/components/FeasibilityBadge.js';
 import { NearZeroC3Badge } from '../design/components/NearZeroC3Badge.js';
@@ -425,7 +426,7 @@ const vehicleKey = (vehicle: LaunchVehicle): string => `${vehicle.name} — ${ve
 
 function jdTdbToUtcDateString(jdTdb: number): string {
   const tdbSecondsSinceJ2000 = (jdTdb - J2000_TDB_JULIAN_DATE) * SECONDS_PER_DAY;
-  const utcMillis = (tdbSecondsSinceJ2000 - 69.184 + 946_728_000) * 1000;
+  const utcMillis = (tdbSecondsSinceJ2000 - TDB_MINUS_UTC_SECONDS + 946_728_000) * 1000;
   return new Date(utcMillis).toISOString().slice(0, 10);
 }
 
@@ -451,8 +452,7 @@ function utcMidnightToJdTdb(utcDate: string): number {
   }
   const utcSecondsSinceUnix = utcMillis / 1000;
   const unixToJ2000Seconds = 946_728_000;
-  const tdbMinusUtcSeconds = 69.184;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + tdbMinusUtcSeconds;
+  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
   return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
 }
 

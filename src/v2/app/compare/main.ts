@@ -45,6 +45,7 @@ import {
 import { interpolateBodyStateSeries } from '../../core/interpolators/hermite.js';
 import { propagateKeplerianStateVectors } from '../../core/propagators/keplerian.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
 import type { CanonicalState } from '../../core/types.js';
 import { colorForPorkchopCell } from '../../porkchop/colormap.js';
 import {
@@ -153,9 +154,8 @@ function utcMidnightToJdTdb(utcDate: string): number {
     throw new Error(`Invalid UTC date '${utcDate}'`);
   }
   const unixToJ2000Seconds = 946_728_000;
-  const tdbMinusUtcSeconds = 69.184;
   const tdbSecondsSinceJ2000 =
-    utcMillis / 1000 - unixToJ2000Seconds + tdbMinusUtcSeconds;
+    utcMillis / 1000 - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
   return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
 }
 
