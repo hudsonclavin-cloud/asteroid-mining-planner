@@ -1,8 +1,8 @@
 import { h, render } from 'preact';
 import { useEffect } from 'preact/hooks';
 import { effect, signal } from '@preact/signals';
-import { ingestSlice2Fixture } from '../../boundary/horizons.js';
-import type { CanonicalStateSample, HorizonsFixture } from '../../boundary/horizons.js';
+import type { CanonicalStateSample } from '../../boundary/horizons.js';
+import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import { loadSlice9NeaCatalogFixture } from '../../boundary/slice9-nea-catalog.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
@@ -97,10 +97,6 @@ const PORKCHOP_MODAL_BODY_STYLE = [
   'pointer-events:auto',
 ].join(';');
 
-const PORKCHOP_EARTH_FIXTURE_URL = new URL(
-  '../../data/horizons-inner-solar-system-2026-2040.json',
-  import.meta.url,
-);
 
 let catalogLoadPromise: Promise<void> | null = null;
 const porkchopClientSignal = signal<PorkchopClient | null>(null);
@@ -131,17 +127,8 @@ function ensureCatalogLoaded(): void {
     });
 }
 
-async function loadPorkchopEarthStateSeries(): Promise<readonly CanonicalStateSample['state'][]> {
-  const response = await fetch(PORKCHOP_EARTH_FIXTURE_URL);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to load porkchop Earth fixture: ${response.status} ${response.statusText}`,
-    );
-  }
-
-  const fixture = (await response.json()) as HorizonsFixture;
-  const states = ingestSlice2Fixture(fixture);
-  return states.earth.map((sample) => sample.state);
+function loadPorkchopEarthStateSeries(): Promise<readonly CanonicalStateSample['state'][]> {
+  return loadEarthLongWindowStates();
 }
 
 function utcMidnightToJdTdb(utcDate: string): number {

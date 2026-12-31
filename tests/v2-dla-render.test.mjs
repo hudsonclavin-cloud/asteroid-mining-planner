@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { render } from 'preact';
 import { runTsc } from './helpers/run-tsc.mjs';
+import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-dla-render');
@@ -436,6 +437,8 @@ test('DLA disclosure, site picker, and band legend render with contours off and 
   globalThis.fetch = async (input) => {
     const url = String(input);
     if (url.includes('horizons-inner-solar-system-2026-2040')) return jsonResponse(fixture);
+    const ephemerisChunk = ephemerisChunkResponse(url);
+    if (ephemerisChunk) return ephemerisChunk;
     if (url.includes('nea-catalog-slice9')) return jsonResponse(catalog);
     if (url.includes('tier-sizing-per-body')) return jsonResponse(tiers);
     if (url.includes('validation-provenance')) return jsonResponse(provenance);

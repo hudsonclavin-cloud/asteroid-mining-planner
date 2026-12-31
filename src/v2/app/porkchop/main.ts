@@ -1,6 +1,6 @@
 import { h, render } from 'preact';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
+import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import { C3_GRID_SAMPLING_DISCLOSURE, formatJdC3GridLabel } from '../../boundary/c3-grid.js';
 import type { AsteroidOrbitalElements } from '../../core/constants/asteroids.js';
 import {
@@ -127,10 +127,6 @@ if (!(mount instanceof HTMLElement)) {
 const DEFAULT_BODY_ID = 'asteroid-2020 FK3';
 // Recognizable numbered comparison, one click away (Hudson's option-3 call).
 const APOPHIS_BODY_ID = 'asteroid-99942';
-const HORIZONS_FIXTURE_URL = new URL(
-  '../../data/horizons-inner-solar-system-2026-2040.json',
-  import.meta.url,
-);
 const ABOUT_ROUTE = '../about/';
 const FK3_TOUR_REPLAY_SESSION_KEY = 'aster.fk3TourReplay';
 
@@ -575,17 +571,8 @@ function sameTourAnchorRect(left: TourAnchorRect | null, right: TourAnchorRect |
   );
 }
 
-async function loadLongWindowEarthSeries() {
-  const response = await fetch(HORIZONS_FIXTURE_URL);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to load long-window Horizons fixture: ${response.status} ${response.statusText}`,
-    );
-  }
-
-  const fixture = (await response.json()) as HorizonsFixture;
-  const horizonsStates = ingestSlice2Fixture(fixture);
-  return horizonsStates.earth.map((sample) => sample.state);
+function loadLongWindowEarthSeries() {
+  return loadEarthLongWindowStates();
 }
 
 function PorkchopDedicatedPage() {

@@ -30,7 +30,7 @@
 
 import { h, render, type ComponentChildren } from 'preact';
 import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
-import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
+import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import {
   C3_GRID_SAMPLING_DISCLOSURE,
   formatJdC3GridLabel,
@@ -142,10 +142,6 @@ import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 
 installGlobalFocusStyle();
 
-const HORIZONS_FIXTURE_URL = new URL(
-  '../../data/horizons-inner-solar-system-2026-2040.json',
-  import.meta.url,
-);
 
 /** UTC calendar midnight -> JD (TDB). Derived, never a literal: this is the
  * D-02-required `span.requested.start` anchor. Feeding the fixture's first
@@ -1505,24 +1501,18 @@ function ComparePage() {
     setSelectedBodySet(requestedBodyIds);
 
     void Promise.all([
-      fetch(HORIZONS_FIXTURE_URL).then(async (response) => {
-        if (!response.ok) {
-          throw new Error(`Failed to load ephemeris fixture: ${response.status}`);
-        }
-        return ingestSlice2Fixture((await response.json()) as HorizonsFixture);
-      }),
+      loadEarthLongWindowStates(),
       loadSlice9NeaCatalogFixture(),
       loadLambertScreenCacheAsync(),
       loadTierAssignments(),
     ])
-      .then(([horizonsStates, catalog, screenCache, tierAssignments]) => {
+      .then(([earthStates, catalog, screenCache, tierAssignments]) => {
         if (cancelled) {
           return;
         }
-        const earthSamples = horizonsStates.earth;
-        const earthStateSeries: readonly CanonicalState[] = earthSamples.map((s) => s.state);
-        const firstJd = tdbSecondsToJd(earthSamples[0].state.tdbSeconds);
-        const lastJd = tdbSecondsToJd(earthSamples[earthSamples.length - 1].state.tdbSeconds);
+        const earthStateSeries: readonly CanonicalState[] = earthStates;
+        const firstJd = tdbSecondsToJd(earthStateSeries[0].tdbSeconds);
+        const lastJd = tdbSecondsToJd(earthStateSeries[earthStateSeries.length - 1].tdbSeconds);
 
         const labels = new Map<string, string>();
         const facts = new Map<string, BodyFacts>();
