@@ -62,3 +62,6 @@ Started 06:56 with the dispatch's command (`--out` this folder; the input is thi
 | 09:03 | 41 | killed 36, survived 5 | slice 08:43 to 08:54; next slice running (52 result lines so far) |
 | 09:19 | 54 | killed 47, survived 7 | slice 08:54 to 09:10; next slice running (59 result lines) |
 | 09:35 | 71 | killed 61, survived 10 | slices 09:10 to 09:22 and 09:22 to 09:32; running |
+| 09:51 | 81 | killed 70, survived 11 | slice 09:32 to 09:44; running (86 result lines) |
+| 10:07 | 93 | killed 81, survived 12 | slice 09:44 to 09:57; running (96 result lines) |
+| 10:23 | 98 | killed 83, survived 15 | slice 09:57 to 10:13 (survivors are slow); running (107 result lines) |
