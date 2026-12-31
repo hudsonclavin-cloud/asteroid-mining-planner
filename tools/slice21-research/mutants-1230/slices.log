@@ -5,3 +5,7 @@
 2026-12-31T08:17:48.239Z quiet turn over, going on
 2026-12-31T08:30:02.956Z slice: w0 time-box, w1 time-box; 25 of 143; {"killed":23,"survived":2}
 2026-12-31T08:43:11.243Z slice: w0 time-box, w1 time-box; 33 of 143; {"killed":29,"survived":4}
+2026-12-31T08:54:31.814Z slice: w0 time-box, w1 time-box; 41 of 143; {"killed":36,"survived":5}
+2026-12-31T09:10:12.662Z slice: w0 time-box, w1 time-box; 54 of 143; {"killed":47,"survived":7}
+2026-12-31T09:21:53.566Z slice: w0 time-box, w1 time-box; 63 of 143; {"killed":55,"survived":8}
+2026-12-31T09:32:37.407Z slice: w0 time-box, w1 time-box; 71 of 143; {"killed":61,"survived":10}

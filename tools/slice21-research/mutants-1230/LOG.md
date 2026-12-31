@@ -59,3 +59,6 @@ Started 06:56 with the dispatch's command (`--out` this folder; the input is thi
 | 08:15 | 10 | killed 9, survived 1 | waiting: quiet turn requested 07:34 (40 min) |
 | 08:31 | 25 | killed 23, survived 2 | quiet turn over 08:17; slice 08:17 to 08:30 (both time-box); next slice running |
 | 08:47 | 33 | killed 29, survived 4 | slice 08:30 to 08:43 (both time-box); running |
+| 09:03 | 41 | killed 36, survived 5 | slice 08:43 to 08:54; next slice running (52 result lines so far) |
+| 09:19 | 54 | killed 47, survived 7 | slice 08:54 to 09:10; next slice running (59 result lines) |
+| 09:35 | 71 | killed 61, survived 10 | slices 09:10 to 09:22 and 09:22 to 09:32; running |
