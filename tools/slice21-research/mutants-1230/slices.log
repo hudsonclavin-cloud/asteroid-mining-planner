@@ -2,3 +2,6 @@
 2026-12-31T07:29:18.078Z quiet turn over, going on
 2026-12-31T07:41:16.601Z slice: w0 time-box, w1 time-box; 10 of 143; {"killed":9,"survived":1}
 2026-12-31T07:41:16.602Z waiting: a quiet turn is on
+2026-12-31T08:17:48.239Z quiet turn over, going on
+2026-12-31T08:30:02.956Z slice: w0 time-box, w1 time-box; 25 of 143; {"killed":23,"survived":2}
+2026-12-31T08:43:11.243Z slice: w0 time-box, w1 time-box; 33 of 143; {"killed":29,"survived":4}
