@@ -42,7 +42,7 @@ import {
   ASTEROID_DEFAULT_ALBEDO,
   deriveAsteroidDiameterKmFromAbsoluteMagnitude,
 } from '../../core/constants/asteroids.js';
-import { interpolateBodyStateSeries } from '../../core/interpolators/hermite.js';
+import { interpolateIndexedBodyStateSeries } from '../../porkchop/earth-index.js';
 import { propagateKeplerianStateVectors } from '../../core/propagators/keplerian.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
 import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
@@ -1610,7 +1610,7 @@ function ComparePage() {
           },
           {
             getEarthStateAtTdbSeconds: (tdbSeconds) =>
-              interpolateBodyStateSeries('earth', sources.earthStateSeries, tdbSeconds),
+              interpolateIndexedBodyStateSeries('earth', sources.earthStateSeries, tdbSeconds),
             propagateTargetStateAtTdbSeconds: (bodyElements, tdbSeconds) =>
               propagateKeplerianStateVectors(bodyElements, tdbSeconds),
             nowMs: () => performance.now(),
