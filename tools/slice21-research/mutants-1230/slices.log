@@ -12,3 +12,7 @@
 2026-12-31T09:44:43.041Z slice: w0 time-box, w1 time-box; 81 of 143; {"killed":70,"survived":11}
 2026-12-31T09:57:03.302Z slice: w0 time-box, w1 time-box; 93 of 143; {"killed":81,"survived":12}
 2026-12-31T10:13:04.990Z slice: w0 time-box, w1 time-box; 98 of 143; {"killed":83,"survived":15}
+2026-12-31T10:28:30.077Z slice: w0 time-box, w1 time-box; 109 of 143; {"killed":92,"survived":16,"timeout":1}
+2026-12-31T10:39:59.881Z slice: w0 time-box, w1 time-box; 114 of 143; {"killed":95,"survived":18,"timeout":1}
+2026-12-31T11:01:08.645Z slice: w0 time-box, w1 time-box; 126 of 143; {"killed":105,"survived":20,"timeout":1}
+2026-12-31T11:15:42.942Z slice: w0 time-box, w1 time-box; 130 of 143; {"killed":107,"survived":22,"timeout":1}
