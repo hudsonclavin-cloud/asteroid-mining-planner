@@ -1,0 +1,25 @@
+encoding	body	fixture_records	found_in_chunks	bit_identical	differing	required_by_dispatch
+json-fixture-shape	sun	5479	5479	5479	0	yes
+json-fixture-shape	mercury	5479	5479	5479	0	no (extra)
+json-fixture-shape	venus	5479	5479	5479	0	yes
+json-fixture-shape	earth	5479	5479	5479	0	yes
+json-fixture-shape	moon	5479	5479	5479	0	no (extra)
+json-fixture-shape	mars	5479	5479	5479	0	yes
+float64-rows	sun	5479	5479	5479	0	yes
+float64-rows	mercury	5479	5479	5479	0	no (extra)
+float64-rows	venus	5479	5479	5479	0	yes
+float64-rows	earth	5479	5479	5479	0	yes
+float64-rows	moon	5479	5479	5479	0	no (extra)
+float64-rows	mars	5479	5479	5479	0	yes
+float64-columns-shuffled	sun	5479	5479	5479	0	yes
+float64-columns-shuffled	mercury	5479	5479	5479	0	no (extra)
+float64-columns-shuffled	venus	5479	5479	5479	0	yes
+float64-columns-shuffled	earth	5479	5479	5479	0	yes
+float64-columns-shuffled	moon	5479	5479	5479	0	no (extra)
+float64-columns-shuffled	mars	5479	5479	5479	0	yes
+float64-columns-delta-shuffled	sun	5479	5479	5479	0	yes
+float64-columns-delta-shuffled	mercury	5479	5479	5479	0	no (extra)
+float64-columns-delta-shuffled	venus	5479	5479	5479	0	yes
+float64-columns-delta-shuffled	earth	5479	5479	5479	0	yes
+float64-columns-delta-shuffled	moon	5479	5479	5479	0	no (extra)
+float64-columns-delta-shuffled	mars	5479	5479	5479	0	yes

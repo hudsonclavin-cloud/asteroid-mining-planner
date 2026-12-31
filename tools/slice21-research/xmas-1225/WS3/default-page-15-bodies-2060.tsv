@@ -1,0 +1,86 @@
+comparison	page	verdict	text_lines_base	text_lines_prototype	lines_removed	lines_added	added_lines_that_are_not_tokens	numbers_in_base_text	numbers_identical_after_token_lines	remaining_lines_in_same_order	canvases	canvases_identical	first_removed_or_non_token
+base vs prototype	default 2020 FK3	same	95	99	0	4	0	142	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 0,0	same	174	178	0	4	0	241	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 37,61	same	174	178	0	4	0	241	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 100,50	DIFFERENT	175	178	10	13	9	247	false	true	1 / 1	true	Departs the asteroid 2036 Jan 04 · arrives at Earth 2039 Apr 13 · 1195.316 d flight · 73.352 d at the asteroid
+base vs prototype	default 2020 FK3 pinned 163,12	DIFFERENT	178	181	10	13	9	253	false	true	1 / 1	true	Departs the asteroid 2038 Nov 29 · arrives at Earth 2040 Aug 04 · 614.192 d flight · 145.965 d at the asteroid
+base vs prototype	default 2020 FK3 pinned 199,99	DIFFERENT	162	178	2	18	14	219	false	false	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 99942	same	98	102	0	4	0	182	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 0,0	same	177	181	0	4	0	283	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 37,61	same	171	175	0	4	0	266	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 100,50	DIFFERENT	172	175	3	6	2	272	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 99942 pinned 163,12	DIFFERENT	172	175	3	6	2	272	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 99942 pinned 199,99	DIFFERENT	170	175	2	7	3	269	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 101955	same	98	102	0	4	0	177	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 0,0	same	177	181	0	4	0	278	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 37,61	same	179	183	0	4	0	279	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 100,50	DIFFERENT	179	182	3	6	2	288	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 101955 pinned 163,12	DIFFERENT	173	176	3	6	2	268	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 101955 pinned 199,99	DIFFERENT	171	176	2	7	3	265	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 25143	same	98	102	0	4	0	181	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 0,0	same	176	180	0	4	0	280	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 37,61	same	177	181	0	4	0	286	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 100,50	DIFFERENT	172	175	3	6	2	271	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 25143 pinned 163,12	DIFFERENT	172	175	3	6	2	271	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 25143 pinned 199,99	DIFFERENT	170	175	2	7	3	268	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 162173	same	98	102	0	4	0	178	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 0,0	same	176	180	0	4	0	277	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 37,61	same	176	180	0	4	0	279	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 100,50	DIFFERENT	172	175	3	6	2	268	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 162173 pinned 163,12	DIFFERENT	172	175	3	6	2	268	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 162173 pinned 199,99	DIFFERENT	171	176	2	7	3	266	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 433	same	95	99	0	4	0	143	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 0,0	same	178	182	0	4	0	240	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 37,61	same	178	182	0	4	0	238	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 100,50	DIFFERENT	178	181	2	5	1	245	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 433 pinned 163,12	DIFFERENT	178	181	2	5	1	245	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 433 pinned 199,99	DIFFERENT	166	182	2	18	14	218	false	false	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 3200	same	95	99	0	4	0	146	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 0,0	same	174	178	0	4	0	246	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 37,61	same	176	180	0	4	0	247	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 100,50	DIFFERENT	177	180	2	5	1	253	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 3200 pinned 163,12	DIFFERENT	175	178	2	5	1	252	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 3200 pinned 199,99	DIFFERENT	164	180	2	18	14	225	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 469219	same	98	102	0	4	0	181	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 0,0	same	180	184	0	4	0	289	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 37,61	same	171	175	0	4	0	265	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 100,50	DIFFERENT	173	176	3	6	2	272	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 469219 pinned 163,12	DIFFERENT	173	176	3	6	2	269	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 469219 pinned 199,99	DIFFERENT	171	176	2	7	3	269	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2017 LD	same	97	101	0	4	0	152	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 0,0	same	175	179	0	4	0	248	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 37,61	same	175	179	0	4	0	248	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 100,50	DIFFERENT	176	179	2	5	1	256	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2017 LD pinned 163,12	DIFFERENT	176	179	2	5	1	256	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2017 LD pinned 199,99	DIFFERENT	164	180	2	18	14	228	false	false	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2062	same	98	102	0	4	0	173	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 0,0	same	177	181	0	4	0	273	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 37,61	same	171	175	0	4	0	256	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 100,50	DIFFERENT	172	175	3	6	2	262	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2062 pinned 163,12	DIFFERENT	173	176	3	6	2	263	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2062 pinned 199,99	DIFFERENT	171	176	2	7	3	258	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 4947	same	98	102	0	4	0	177	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 0,0	same	177	181	0	4	0	280	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 37,61	same	171	175	0	4	0	261	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 100,50	DIFFERENT	172	175	3	6	2	267	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 4947 pinned 163,12	DIFFERENT	172	175	3	6	2	267	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 4947 pinned 199,99	DIFFERENT	170	175	2	7	3	264	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2008 DB	same	98	102	0	4	0	170	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 0,0	same	177	181	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 37,61	same	178	182	0	4	0	272	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 100,50	DIFFERENT	172	175	3	6	2	257	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2008 DB pinned 163,12	DIFFERENT	173	176	3	6	2	258	false	true	1 / 1	true	15606 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2008 DB pinned 199,99	DIFFERENT	170	175	2	7	3	254	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2020 CD3	same	98	102	0	4	0	169	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 0,0	same	176	180	0	4	0	266	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 37,61	same	176	180	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 100,50	DIFFERENT	177	180	2	5	1	274	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2020 CD3 pinned 163,12	DIFFERENT	177	180	8	11	7	272	false	false	1 / 1	true	Departs the asteroid 2038 Jul 14 · arrives at Earth 2040 Jul 30 · 747.020 d flight · 8.000 d at the asteroid
+base vs prototype	default 2020 CD3 pinned 199,99	DIFFERENT	170	175	2	7	3	254	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2015 D1	same	83	86	0	3	0	116	true	true	0 / 0	true	
+base vs prototype	default 2024 XA1	same	95	99	0	4	0	146	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 0,0	same	157	161	0	4	0	223	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 37,61	same	157	161	0	4	0	223	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 100,50	DIFFERENT	158	161	2	5	1	229	false	true	1 / 1	true	3731 return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.
+base vs prototype	default 2024 XA1 pinned 163,12	DIFFERENT	158	161	10	13	9	229	false	false	1 / 1	true	Departs the asteroid 2038 Jul 14 · arrives at Earth 2040 Dec 27 · 896.452 d flight · 8.000 d at the asteroid
+base vs prototype	default 2024 XA1 pinned 199,99	DIFFERENT	145	161	2	18	14	203	false	true	1 / 1	true	Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.

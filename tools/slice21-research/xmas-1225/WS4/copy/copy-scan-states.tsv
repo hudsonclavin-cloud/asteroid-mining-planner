@@ -1,0 +1,18 @@
+state	url	outcome	title	body_chars	hits	page_errors
+home		loaded	Aster V2 — Solar System — 2026 Dec 26 12:01 TDB	2955	29	0
+v2-index	v2/	loaded	Aster V2 — Solar System — 2026 Dec 26 12:01 TDB	2955	29	0
+about	v2/about/	loaded	Aster V2 — About	4642	0	0
+planner-default	v2/porkchop/	loaded	Aster V2 — Porkchop	11888	7	0
+planner-99942	v2/porkchop/?body=99942	loaded	Aster V2 — Porkchop	7662	5	0
+planner-99942-cell-pinned	v2/porkchop/?body=99942	loaded	Aster V2 — Porkchop	11283	6	0
+planner-101955-cell-pinned	v2/porkchop/?body=101955	loaded	Aster V2 — Porkchop	12272	7	0
+planner-433	v2/porkchop/?body=433	loaded	Aster V2 — Porkchop	6604	5	0
+compare-99942-101955	v2/compare/?bodies=99942,101955	loaded	Aster V2 — Compare	7013	7	0
+compare-99942-unsupported-shown	v2/compare/?bodies=99942&unsupported=show	loaded	Aster V2 — Compare	5400	5	0
+compare-empty	v2/compare/	loaded	Aster V2 — Compare	118	0	0
+3d-page	v2/solar-system/	loaded	Aster V2 — Solar System — 2026 Dec 26 12:01 TDB	2955	29	0
+3d-page-screen-limits-open	v2/solar-system/	loaded	Aster V2 — Solar System — 2026 Dec 26 12:01 TDB	4765	33	0
+3d-page-row-selected	v2/solar-system/	loaded	Aster V2 — Solar System — 2026 Dec 26 12:01 TDB	3003	29	0
+inner-solar-system	v2/inner-solar-system/	loaded	Aster V2 — Solar System — 2026 Dec 26 12:01 TDB	2955	29	0
+earth-moon	v2/earth-moon/	loaded	Aster V2 — Solar System — 2026 Dec 26 12:01 TDB	2955	29	0
+legacy	legacy/	loaded	ASTER — Asteroid Mining Mission Planner	978	1	0

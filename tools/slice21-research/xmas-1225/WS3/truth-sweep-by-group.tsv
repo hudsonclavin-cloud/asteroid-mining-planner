@@ -1,0 +1,14 @@
+label_group	checks	match	match-none	MISMATCH	absent	n/a
+Inputs, URL, page outcome, first and last column, pages with no grid	540	540	0	0	0	0
+Span sentence	270	270	0	0	0	0
+Sampling grid	270	270	0	0	0	0
+Axis	336	336	0	0	0	0
+Caption	204	180	24	0	0	0
+Lowest and highest C3	1212	1190	22	0	0	0
+Filter notices and the support filter	141	103	38	0	0	0
+LOCK-9 line	168	168	0	0	0	0
+Near-zero notice	84	84	0	0	0	0
+Contours	168	168	0	0	0	0
+Pinned cell	5460	5460	0	0	0	0
+Encounter curve	70	69	0	1	0	0
+ALL	8923	8838	84	1	0	0

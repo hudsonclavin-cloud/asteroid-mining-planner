@@ -1,0 +1,86 @@
+comparison	page	verdict	text_lines_base	text_lines_prototype	lines_removed	lines_added	added_lines_that_are_not_tokens	numbers_in_base_text	numbers_identical_after_token_lines	remaining_lines_in_same_order	canvases	canvases_identical	first_removed_or_non_token
+base vs prototype	default 2020 FK3	same	95	98	0	3	0	142	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 0,0	same	174	177	0	3	0	241	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 37,61	same	174	177	0	3	0	241	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 100,50	same	175	178	0	3	0	247	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 163,12	same	178	181	0	3	0	253	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 199,99	same	162	165	0	3	0	219	true	true	1 / 1	true	
+base vs prototype	default 99942	same	98	101	0	3	0	182	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 0,0	same	177	180	0	3	0	283	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 37,61	same	171	174	0	3	0	266	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 100,50	same	172	175	0	3	0	272	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 163,12	same	172	175	0	3	0	272	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 199,99	same	170	173	0	3	0	269	true	true	1 / 1	true	
+base vs prototype	default 101955	same	98	101	0	3	0	177	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 0,0	same	177	180	0	3	0	278	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 37,61	same	179	182	0	3	0	279	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 100,50	same	179	182	0	3	0	288	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 163,12	same	173	176	0	3	0	268	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 199,99	same	171	174	0	3	0	265	true	true	1 / 1	true	
+base vs prototype	default 25143	same	98	101	0	3	0	181	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 0,0	same	176	179	0	3	0	280	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 37,61	same	177	180	0	3	0	286	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 100,50	same	172	175	0	3	0	271	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 163,12	same	172	175	0	3	0	271	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 199,99	same	170	173	0	3	0	268	true	true	1 / 1	true	
+base vs prototype	default 162173	same	98	101	0	3	0	178	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 0,0	same	176	179	0	3	0	277	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 37,61	same	176	179	0	3	0	279	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 100,50	same	172	175	0	3	0	268	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 163,12	same	172	175	0	3	0	268	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 199,99	same	171	174	0	3	0	266	true	true	1 / 1	true	
+base vs prototype	default 433	same	95	98	0	3	0	143	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 0,0	same	178	181	0	3	0	240	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 37,61	same	178	181	0	3	0	238	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 100,50	same	178	181	0	3	0	245	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 163,12	same	178	181	0	3	0	245	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 199,99	same	166	169	0	3	0	218	true	true	1 / 1	true	
+base vs prototype	default 3200	same	95	98	0	3	0	146	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 0,0	same	174	177	0	3	0	246	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 37,61	same	176	179	0	3	0	247	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 100,50	same	177	180	0	3	0	253	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 163,12	same	175	178	0	3	0	252	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 199,99	same	164	167	0	3	0	225	true	true	1 / 1	true	
+base vs prototype	default 469219	same	98	101	0	3	0	181	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 0,0	same	180	183	0	3	0	289	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 37,61	same	171	174	0	3	0	265	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 100,50	same	173	176	0	3	0	272	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 163,12	same	173	176	0	3	0	269	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 199,99	same	171	174	0	3	0	269	true	true	1 / 1	true	
+base vs prototype	default 2017 LD	same	97	100	0	3	0	152	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 0,0	same	175	178	0	3	0	248	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 37,61	same	175	178	0	3	0	248	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 100,50	same	176	179	0	3	0	256	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 163,12	same	176	179	0	3	0	256	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 199,99	same	164	167	0	3	0	228	true	true	1 / 1	true	
+base vs prototype	default 2062	same	98	101	0	3	0	173	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 0,0	same	177	180	0	3	0	273	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 37,61	same	171	174	0	3	0	256	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 100,50	same	172	175	0	3	0	262	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 163,12	same	173	176	0	3	0	263	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 199,99	same	171	174	0	3	0	258	true	true	1 / 1	true	
+base vs prototype	default 4947	same	98	101	0	3	0	177	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 0,0	same	177	180	0	3	0	280	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 37,61	same	171	174	0	3	0	261	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 100,50	same	172	175	0	3	0	267	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 163,12	same	172	175	0	3	0	267	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 199,99	same	170	173	0	3	0	264	true	true	1 / 1	true	
+base vs prototype	default 2008 DB	same	98	101	0	3	0	170	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 0,0	same	177	180	0	3	0	268	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 37,61	same	178	181	0	3	0	272	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 100,50	same	172	175	0	3	0	257	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 163,12	same	173	176	0	3	0	258	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 199,99	same	170	173	0	3	0	254	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3	same	98	101	0	3	0	169	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 0,0	same	176	179	0	3	0	266	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 37,61	same	176	179	0	3	0	268	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 100,50	same	177	180	0	3	0	274	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 163,12	same	177	180	0	3	0	272	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 199,99	same	170	173	0	3	0	254	true	true	1 / 1	true	
+base vs prototype	default 2015 D1	same	83	86	0	3	0	116	true	true	0 / 0	true	
+base vs prototype	default 2024 XA1	same	95	98	0	3	0	146	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 0,0	same	157	160	0	3	0	223	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 37,61	same	157	160	0	3	0	223	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 100,50	same	158	161	0	3	0	229	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 163,12	same	158	161	0	3	0	229	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 199,99	same	145	148	0	3	0	203	true	true	1 / 1	true	

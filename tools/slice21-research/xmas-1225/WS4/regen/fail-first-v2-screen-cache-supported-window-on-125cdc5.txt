@@ -1,0 +1,247 @@
+TAP version 13
+# Subtest: a subset run writes the named bodies to the named file and leaves the cache alone
+not ok 1 - a subset run writes the named bodies to the named file and leaves the cache alone
+  ---
+  duration_ms: 589.188571
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:212:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the subset run failed: Refusing to generate Lambert screen cache from a dirty tree:
+    ?? node_modules
+    ?? tests/v2-horizons-fetch.test.mjs
+    ?? tests/v2-refresh-rolling-sky.test.mjs
+    ?? tests/v2-rolling-coverage.test.mjs
+    ?? tests/v2-screen-cache-supported-window.test.mjs
+    
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:65:14
+    subsetOutput (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:67:7)
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:214:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a subset run that names the cache as its output is refused
+ok 2 - a subset run that names the cache as its output is refused
+  ---
+  duration_ms: 42.486558
+  type: 'test'
+  ...
+# Subtest: the generator writes the best window and the best supported window that a separate loop finds
+not ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+  ---
+  duration_ms: 0.195442
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:233:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the subset run failed: Refusing to generate Lambert screen cache from a dirty tree:
+    ?? node_modules
+    ?? tests/v2-horizons-fetch.test.mjs
+    ?? tests/v2-refresh-rolling-sky.test.mjs
+    ?? tests/v2-rolling-coverage.test.mjs
+    ?? tests/v2-screen-cache-supported-window.test.mjs
+    
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:65:14
+    subsetOutput (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:67:7)
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:214:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: on a grid cut to three time-of-flight rows, a supported best in the longest row is on the edge
+not ok 4 - on a grid cut to three time-of-flight rows, a supported best in the longest row is on the edge
+  ---
+  duration_ms: 33.976947
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:262:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the three-row run failed: Refusing to generate Lambert screen cache from a dirty tree:
+    ?? node_modules
+    ?? tests/v2-horizons-fetch.test.mjs
+    ?? tests/v2-refresh-rolling-sky.test.mjs
+    ?? tests/v2-rolling-coverage.test.mjs
+    ?? tests/v2-screen-cache-supported-window.test.mjs
+    
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:267:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the row limit is refused outside a subset run and for a count that is not a whole number of at least one
+not ok 5 - the row limit is refused outside a subset run and for a count that is not a whole number of at least one
+  ---
+  duration_ms: 44.803029
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:285:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /--tof-rows <n> is for subset runs only/. Input:
+    
+    'Refusing to generate Lambert screen cache from a dirty tree:\n' +
+      '?? node_modules\n' +
+      '?? tests/v2-horizons-fetch.test.mjs\n' +
+      '?? tests/v2-refresh-rolling-sky.test.mjs\n' +
+      '?? tests/v2-rolling-coverage.test.mjs\n' +
+      '?? tests/v2-screen-cache-supported-window.test.mjs\n' +
+      '\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    Refusing to generate Lambert screen cache from a dirty tree:
+    ?? node_modules
+    ?? tests/v2-horizons-fetch.test.mjs
+    ?? tests/v2-refresh-rolling-sky.test.mjs
+    ?? tests/v2-rolling-coverage.test.mjs
+    ?? tests/v2-screen-cache-supported-window.test.mjs
+    
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:290:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the metadata states the grid that was sampled, the inputs that were read and where it was made
+not ok 6 - the metadata states the grid that was sampled, the inputs that were read and where it was made
+  ---
+  duration_ms: 0.163915
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:303:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the subset run failed: Refusing to generate Lambert screen cache from a dirty tree:
+    ?? node_modules
+    ?? tests/v2-horizons-fetch.test.mjs
+    ?? tests/v2-refresh-rolling-sky.test.mjs
+    ?? tests/v2-rolling-coverage.test.mjs
+    ?? tests/v2-screen-cache-supported-window.test.mjs
+    
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:65:14
+    subsetOutput (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:67:7)
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:214:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the committed cache holds every body to the supported-window rules
+not ok 7 - the committed cache holds every body to the supported-window rules
+  ---
+  duration_ms: 29.475162
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:318:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    tofMaxDays is a sampled time of flight
+    
+    24 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 24
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:323:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the committed cache rows of the sampled bodies are what the generator writes for them
+not ok 8 - the committed cache rows of the sampled bodies are what the generator writes for them
+  ---
+  duration_ms: 0.318091
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:361:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the subset run failed: Refusing to generate Lambert screen cache from a dirty tree:
+    ?? node_modules
+    ?? tests/v2-horizons-fetch.test.mjs
+    ?? tests/v2-refresh-rolling-sky.test.mjs
+    ?? tests/v2-rolling-coverage.test.mjs
+    ?? tests/v2-screen-cache-supported-window.test.mjs
+    
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:65:14
+    subsetOutput (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:67:7)
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-failfirst/tests/v2-screen-cache-supported-window.test.mjs:214:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 787.887612

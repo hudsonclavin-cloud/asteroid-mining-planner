@@ -1,0 +1,55 @@
+body	band	catalog_anchor_source	anchor_epoch	stored_state_minus_truth_carried_to_the_anchor_epoch_km	same_in_mm_per_s	start	max_km	max_at	km_at_2026-01-01	km_at_1y	km_at_5y	km_at_last_sample
+433	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	0.804	2045-06-29	0.003	0.006	0.112	0.556
+433	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	0.798	2045-06-29	0.003	0.006	0.111	0.552
+433	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	2673044.344	2026-02-19	2573616.477	1698994.546	2073928.692	1879207.732
+99942	nea	horizons-reanchor	2026-05-01	0.0000	0.0008	the catalog's stored state	158231.212	2044-07-07	0.881	2.094	14818.693	125522.972
+99942	nea	horizons-reanchor	2026-05-01	0.0000	0.0008	known-good: the truth carried to the anchor epoch	156348.755	2044-07-07	0.868	2.106	14639.942	124026.639
+99942	nea	horizons-reanchor	2026-05-01	0.0000	0.0008	known-bad: the stored state used one day early	324364694.911	2045-12-28	3251617.472	3010831.686	317713546.856	324364694.911
+105140	nea	horizons-reanchor	2026-05-01	3.5629	0.7035	the catalog's stored state	27.805	2045-09-07	0.586	1.308	3.010	3.217
+105140	nea	horizons-reanchor	2026-05-01	3.5629	0.7035	known-good: the truth carried to the anchor epoch	0.958	2036-12-11	0.001	0.003	0.007	0.115
+105140	nea	horizons-reanchor	2026-05-01	3.5629	0.7035	known-bad: the stored state used one day early	8414737.693	2032-07-29	858197.072	1032658.828	1858978.946	1099606.443
+163693	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	0.534	2044-12-15	0.011	0.034	0.233	0.266
+163693	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	0.519	2044-12-15	0.010	0.033	0.229	0.257
+163693	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	4179334.053	2029-01-04	2570448.179	3270712.091	3511077.414	1137036.227
+1979 XB	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	3.006	2043-04-02	0.000	0.008	0.039	1.537
+1979 XB	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	2.990	2043-04-02	0.000	0.008	0.038	1.530
+1979 XB	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	4504683.603	2043-03-26	1393279.549	1955751.723	936989.574	1630667.007
+2017 UR52	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	4.711	2045-12-28	0.001	0.006	0.300	4.711
+2017 UR52	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	4.715	2045-12-28	0.001	0.006	0.301	4.715
+2017 UR52	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	770843.341	2026-01-01	770843.341	740104.331	651362.603	500321.755
+12P	comet	stale-unanchored	2023-09-24	anchor epoch outside the truth window; not run
+2025 VP	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	1.612	2045-12-28	0.000	0.003	0.156	1.612
+2025 VP	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	1.613	2045-12-28	0.001	0.003	0.156	1.613
+2025 VP	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	3481201.053	2026-01-01	3481201.053	1476492.690	571126.709	598498.539
+2022 BG4	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	2.265	2045-12-28	0.000	0.002	0.181	2.265
+2022 BG4	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	2.267	2045-12-28	0.000	0.002	0.181	2.267
+2022 BG4	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	734524.742	2026-01-01	734524.742	631054.996	372236.860	458845.348
+2014 PP69	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	3.911	2045-12-28	0.001	0.002	0.233	3.911
+2014 PP69	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	3.913	2045-12-28	0.000	0.003	0.234	3.913
+2014 PP69	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	509388.958	2026-01-01	509388.958	482481.040	394235.977	191698.548
+2021 CG6	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	2.185	2045-12-28	0.005	0.026	0.439	2.185
+2021 CG6	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	2.213	2045-12-28	0.005	0.025	0.432	2.213
+2021 CG6	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	4342152.903	2036-11-20	725939.227	1334973.807	2216684.637	2922638.888
+2010 KD	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	0.788	2044-11-10	0.003	0.013	0.101	0.638
+2010 KD	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	0.791	2044-11-10	0.003	0.013	0.101	0.640
+2010 KD	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	2758665.064	2027-07-08	2726101.903	1934803.257	2203572.823	1885474.608
+2019 SE9	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	0.676	2045-02-16	0.003	0.015	0.193	0.525
+2019 SE9	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	0.667	2045-02-16	0.003	0.014	0.191	0.517
+2019 SE9	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	3645070.216	2045-02-09	1893472.338	2431600.604	2712894.997	3371399.043
+2024 BB8	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	0.796	2045-08-03	0.001	0.011	0.135	0.601
+2024 BB8	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	0.793	2045-08-03	0.001	0.011	0.135	0.599
+2024 BB8	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	2703238.115	2027-03-04	1949160.836	2522303.514	1959475.502	1939961.982
+2025 KP4	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	2.728	2044-05-19	0.004	0.004	0.139	2.280
+2025 KP4	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	2.341	2044-05-19	0.004	0.004	0.145	1.924
+2025 KP4	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	9931573.259	2026-01-01	9931573.259	1553159.531	1456018.203	6482939.170
+3D	comet	stale-unanchored	1832-12-03	anchor epoch outside the truth window; not run
+323P	comet	stale-unanchored	2021-03-03	anchor epoch outside the truth window; not run
+2012 UE34	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	2361.552	2045-12-28	0.006	0.024	0.173	2361.552
+2012 UE34	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	2360.175	2045-12-28	0.006	0.024	0.173	2360.175
+2012 UE34	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	308485515.638	2045-09-21	2558489.144	2346495.134	2402175.563	301832396.655
+2025 HH	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	the catalog's stored state	282.036	2045-12-14	0.006	0.017	0.182	277.367
+2025 HH	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-good: the truth carried to the anchor epoch	281.420	2045-12-14	0.006	0.017	0.181	276.764
+2025 HH	nea	horizons-reanchor	2026-05-01	0.0000	0.0000	known-bad: the stored state used one day early	14863608.523	2045-12-14	3255508.188	2576136.206	2852976.631	14496027.330
+2026 BX8	nea	sbdb	2026-02-01	0.0017	0.0027	the catalog's stored state	14.270	2044-09-29	0.006	0.133	2.304	1.721
+2026 BX8	nea	sbdb	2026-02-01	0.0017	0.0027	known-good: the truth carried to the anchor epoch	14.975	2044-09-29	0.000	0.006	0.736	2.719
+2026 BX8	nea	sbdb	2026-02-01	0.0017	0.0027	known-bad: the stored state used one day early	5460625.524	2030-08-29	3728140.128	934129.550	1988964.466	564363.173

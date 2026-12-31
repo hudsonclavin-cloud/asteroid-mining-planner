@@ -1,0 +1,282 @@
+id	test_file_and_line	how
+C01	tests/v2-light-time.test.mjs:29	by name buildLightTimeReadout
+C01	tests/v2-light-time.test.mjs:31	by name buildLightTimeReadout
+C01	tests/v2-light-time.test.mjs:34	literal "Light time from Earth:"
+C01	tests/v2-light-time.test.mjs:36	by name buildLightTimeReadout
+C01	tests/v2-light-time.test.mjs:37	by name buildLightTimeReadout
+C01	tests/v2-light-time.test.mjs:38	by name buildLightTimeReadout
+C01	tests/v2-light-time.test.mjs:39	by name buildLightTimeReadout
+C01	tests/v2-light-time.test.mjs:43	by name buildLightTimeReadout
+C01	tests/v2-light-time.test.mjs:50	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:29	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:31	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:34	literal "Light time from Earth:"
+C02	tests/v2-light-time.test.mjs:36	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:37	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:38	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:39	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:43	by name buildLightTimeReadout
+C02	tests/v2-light-time.test.mjs:50	by name buildLightTimeReadout
+C03	src/v2/app/catalog-list/row.test.mjs:74	by name disclosureSections
+C03	src/v2/app/catalog-list/row.test.mjs:215	by name disclosureSections
+C03	src/v2/app/catalog-list/row.test.mjs:219	literal "For bodies that pass very close to Earth during the screening windo..."
+C03	src/v2/app/catalog-list/row.test.mjs:220	literal "solver can find "transfer" geometries with near-zero relative veloc..."
+C03	src/v2/app/catalog-list/row.test.mjs:221	literal "spacecraft and target are accidentally in nearly the same heliocent..."
+C03	src/v2/app/catalog-list/row.test.mjs:222	literal "Earth and the body are nearly co-located. Apophis at its 2029 close..."
+C03	src/v2/app/catalog-list/row.test.mjs:223	literal "canonical example. The resulting minC3 is mathematically valid but ..."
+C03	src/v2/app/catalog-list/row.test.mjs:224	literal "meaningless: it does not describe a real rendezvous mission. Treat ..."
+C03	src/v2/app/catalog-list/row.test.mjs:225	literal "km²/s² as a flag to inspect the geometry, not a real planning number."
+C03	tests/v2-compare-honesty.test.mjs:120	literal "mathematically valid but operationally"
+C03	tests/v2-coorbital-disclosure.test.mjs:21	by name disclosureSections
+C03	tests/v2-dla-render.test.mjs:521	literal "mathematically valid but operationally"
+C03	tests/v2-public-copy.test.mjs:25	by name disclosureSections
+C05	src/v2/app/catalog-list/row.test.mjs:74	by name disclosureSections
+C05	src/v2/app/catalog-list/row.test.mjs:215	by name disclosureSections
+C05	tests/v2-coorbital-disclosure.test.mjs:21	by name disclosureSections
+C05	tests/v2-public-copy.test.mjs:25	by name disclosureSections
+C06	src/v2/porkchop/supported-filter.test.mjs:488	literal "lowest supported C3"
+C06	tests/v2-compare-filter-truth.test.mjs:565	literal "lowest supported C3"
+C06	tests/v2-compare-filter-truth.test.mjs:575	literal "lowest supported C3"
+C06	tests/v2-compare-filter-truth.test.mjs:579	literal "lowest supported C3"
+C06	tests/v2-compare-filter-truth.test.mjs:584	literal "lowest supported C3"
+C06	tests/v2-compare-filter-truth.test.mjs:632	literal "above this body's"
+C06	tests/v2-compare-filter-truth.test.mjs:640	literal "above this body's"
+C06	tests/v2-compare-filter-truth.test.mjs:641	literal "lowest supported C3"
+C06	tests/v2-compare-filter-truth.test.mjs:651	literal "above this body's"
+C06	tests/v2-compare-filter-truth.test.mjs:653	literal "lowest supported C3"
+C06	tests/v2-compare-filter-truth.test.mjs:728	literal "above this body's"
+C06	tests/v2-compare-filter-truth.test.mjs:729	literal "above this body's"
+C06	tests/v2-compare-filter-ui.test.mjs:225	literal "lowest supported C3"
+C06	tests/v2-compare-filter-ui.test.mjs:298	literal "lowest supported C3"
+C06	tests/v2-compare-filter-ui.test.mjs:300	literal "lowest supported C3"
+C06	tests/v2-compare-filter-ui.test.mjs:307	literal "above this body's"
+C06	tests/v2-compare-filter-ui.test.mjs:310	literal "above this body's"
+C06	tests/v2-compare-filter-ui.test.mjs:311	literal "lowest supported C3"
+C06	tests/v2-compare-filter-ui.test.mjs:347	literal "lowest supported C3"
+C07	src/v2/porkchop/supported-filter.test.mjs:488	literal "lowest supported C3"
+C07	tests/v2-compare-filter-truth.test.mjs:565	literal "lowest supported C3"
+C07	tests/v2-compare-filter-truth.test.mjs:575	literal "lowest supported C3"
+C07	tests/v2-compare-filter-truth.test.mjs:579	literal "lowest supported C3"
+C07	tests/v2-compare-filter-truth.test.mjs:584	literal "lowest supported C3"
+C07	tests/v2-compare-filter-truth.test.mjs:632	literal "above this body's"
+C07	tests/v2-compare-filter-truth.test.mjs:640	literal "above this body's"
+C07	tests/v2-compare-filter-truth.test.mjs:641	literal "lowest supported C3"
+C07	tests/v2-compare-filter-truth.test.mjs:651	literal "above this body's"
+C07	tests/v2-compare-filter-truth.test.mjs:653	literal "lowest supported C3"
+C07	tests/v2-compare-filter-truth.test.mjs:728	literal "above this body's"
+C07	tests/v2-compare-filter-truth.test.mjs:729	literal "above this body's"
+C07	tests/v2-compare-filter-ui.test.mjs:225	literal "lowest supported C3"
+C07	tests/v2-compare-filter-ui.test.mjs:298	literal "lowest supported C3"
+C07	tests/v2-compare-filter-ui.test.mjs:300	literal "lowest supported C3"
+C07	tests/v2-compare-filter-ui.test.mjs:307	literal "above this body's"
+C07	tests/v2-compare-filter-ui.test.mjs:310	literal "above this body's"
+C07	tests/v2-compare-filter-ui.test.mjs:311	literal "lowest supported C3"
+C07	tests/v2-compare-filter-ui.test.mjs:347	literal "lowest supported C3"
+C09	src/v2/porkchop/supported-filter.test.mjs:218	literal "arriving at or after the"
+C09	src/v2/porkchop/supported-filter.test.mjs:243	literal "arriving at or after the"
+C09	src/v2/porkchop/supported-filter.test.mjs:470	literal "encounter are excluded"
+C09	src/v2/porkchop/supported-filter.test.mjs:488	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:565	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:575	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:579	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:584	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:632	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:641	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:653	literal "lowest supported C3"
+C09	tests/v2-compare-filter-truth.test.mjs:686	literal "encounter are excluded"
+C09	tests/v2-compare-filter-truth.test.mjs:728	literal "lowest supported C3"
+C09	tests/v2-compare-filter-ui.test.mjs:104	literal "encounter are excluded"
+C09	tests/v2-compare-filter-ui.test.mjs:108	literal "encounter are excluded"
+C09	tests/v2-compare-filter-ui.test.mjs:120	literal "encounter are excluded"
+C09	tests/v2-compare-filter-ui.test.mjs:126	literal "encounter are excluded"
+C09	tests/v2-compare-filter-ui.test.mjs:201	literal "encounter are excluded"
+C09	tests/v2-compare-filter-ui.test.mjs:203	literal "encounter are excluded"
+C09	tests/v2-compare-filter-ui.test.mjs:225	literal "lowest supported C3"
+C09	tests/v2-compare-filter-ui.test.mjs:298	literal "lowest supported C3"
+C09	tests/v2-compare-filter-ui.test.mjs:300	literal "lowest supported C3"
+C09	tests/v2-compare-filter-ui.test.mjs:307	literal "lowest supported C3"
+C09	tests/v2-compare-filter-ui.test.mjs:311	literal "lowest supported C3"
+C09	tests/v2-compare-filter-ui.test.mjs:347	literal "lowest supported C3"
+C10	src/v2/porkchop/supported-filter.test.mjs:218	literal "arriving at or after the"
+C10	src/v2/porkchop/supported-filter.test.mjs:243	literal "arriving at or after the"
+C10	src/v2/porkchop/supported-filter.test.mjs:470	literal "encounter are excluded"
+C10	src/v2/porkchop/supported-filter.test.mjs:488	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:565	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:575	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:579	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:584	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:632	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:641	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:653	literal "lowest supported C3"
+C10	tests/v2-compare-filter-truth.test.mjs:686	literal "encounter are excluded"
+C10	tests/v2-compare-filter-truth.test.mjs:728	literal "lowest supported C3"
+C10	tests/v2-compare-filter-ui.test.mjs:104	literal "encounter are excluded"
+C10	tests/v2-compare-filter-ui.test.mjs:108	literal "encounter are excluded"
+C10	tests/v2-compare-filter-ui.test.mjs:120	literal "encounter are excluded"
+C10	tests/v2-compare-filter-ui.test.mjs:126	literal "encounter are excluded"
+C10	tests/v2-compare-filter-ui.test.mjs:201	literal "encounter are excluded"
+C10	tests/v2-compare-filter-ui.test.mjs:203	literal "encounter are excluded"
+C10	tests/v2-compare-filter-ui.test.mjs:225	literal "lowest supported C3"
+C10	tests/v2-compare-filter-ui.test.mjs:298	literal "lowest supported C3"
+C10	tests/v2-compare-filter-ui.test.mjs:300	literal "lowest supported C3"
+C10	tests/v2-compare-filter-ui.test.mjs:307	literal "lowest supported C3"
+C10	tests/v2-compare-filter-ui.test.mjs:311	literal "lowest supported C3"
+C10	tests/v2-compare-filter-ui.test.mjs:347	literal "lowest supported C3"
+C12	tests/v2-compare-filter-truth.test.mjs:632	literal "above this body's"
+C12	tests/v2-compare-filter-truth.test.mjs:640	literal "above this body's"
+C12	tests/v2-compare-filter-truth.test.mjs:651	literal "above this body's"
+C12	tests/v2-compare-filter-truth.test.mjs:728	literal "above this body's"
+C12	tests/v2-compare-filter-truth.test.mjs:729	literal "above this body's"
+C12	tests/v2-compare-filter-ui.test.mjs:307	literal "above this body's"
+C12	tests/v2-compare-filter-ui.test.mjs:310	literal "above this body's"
+C15	mcp/test/compute-tools.test.ts:558	by name labels
+C15	src/v2/app/catalog-list/row.test.mjs:29	literal "low C3"
+C15	src/v2/app/catalog-list/row.test.mjs:155	literal "low C3"
+C15	src/v2/app/catalog-list/row.test.mjs:196	literal "low C3"
+C15	src/v2/app/catalog-list/row.test.mjs:237	literal "low C3"
+C15	src/v2/app/catalog-list/row.test.mjs:381	literal "low C3"
+C15	src/v2/porkchop/delta-v.test.mjs:91	by name labels
+C15	src/v2/porkchop/entry-speed.test.mjs:43	by name labels
+C15	tests/helpers/sample-return-total-harness.mjs:466	by name labels
+C15	tests/helpers/sample-return-total-harness.mjs:541	by name labels
+C15	tests/v2-architecture.test.mjs:85	by name labels
+C15	tests/v2-architecture.test.mjs:122	by name labels
+C15	tests/v2-derived-span-labels.test.mjs:9	by name labels
+C15	tests/v2-derived-span-labels.test.mjs:10	by name labels
+C15	tests/v2-derived-span-labels.test.mjs:47	by name labels
+C15	tests/v2-design-components.test.mjs:51	literal "low C3"
+C15	tests/v2-dla-display.test.mjs:11	by name labels
+C15	tests/v2-porkchop-filter-ui.test.mjs:609	by name labels
+C15	tests/v2-porkchop-view-survivors.test.mjs:523	by name labels
+C15	tests/v2-porkchop-view-survivors.test.mjs:657	by name labels
+C15	tests/v2-public-copy-render.test.mjs:54	by name labels
+C15	tests/v2-return-leg-panel.test.mjs:749	by name labels
+C15	tests/v2-return-leg-panel.test.mjs:750	by name labels
+C15	tests/v2-return-leg-panel.test.mjs:751	by name labels
+C15	tests/v2-return-leg-panel.test.mjs:752	by name labels
+C15	tests/v2-return-leg-panel.test.mjs:753	by name labels
+C15	tests/v2-return-leg-panel.test.mjs:754	by name labels
+C15	tests/v2-return-leg-panel.test.mjs:806	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:19	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:54	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:55	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:67	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:68	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:85	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:90	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:105	by name labels
+C15	tests/v2-sample-return-total-1.test.mjs:106	by name labels
+C15	tests/v2-sample-return-total-2.test.mjs:80	by name labels
+C15	tests/v2-sample-return-total-2.test.mjs:130	by name labels
+C15	tests/v2-sample-return-total-2.test.mjs:131	by name labels
+C15	tests/v2-tier-disclosure.test.mjs:287	by name labels
+C15	tests/ws2-a4-f09.test.mjs:2	by name labels
+C15	tools/slice16-harness/test/pipeline.test.mjs:337	by name labels
+C15	tools/slice16-harness/test/pipeline.test.mjs:691	by name labels
+C15	tools/slice16-harness/test/remediation.test.mjs:124	by name labels
+C15	tools/slice16-harness/test/remediation.test.mjs:138	by name labels
+C15	tools/slice16-harness/test/remediation.test.mjs:208	by name labels
+C16	tests/v2-catalog-threshold-disclosure.test.mjs:27	literal "LOW C3: at or below"
+C17	tests/v2-catalog-threshold-disclosure.test.mjs:27	literal "LOW C3: at or below"
+C19	tests/v2-porkchop-filter-ui.test.mjs:611	literal "the cells arriving before"
+C19	tests/v2-porkchop-filter-ui.test.mjs:616	literal "Lowest departure C3 is not the best mission"
+C19	tests/v2-porkchop-filter-ui.test.mjs:677	literal "the cells arriving before"
+C20	tests/v2-compare-filter-truth.test.mjs:156	literal "among cells arriving before the"
+C20	tests/v2-compare-filter-ui.test.mjs:359	literal "among cells arriving before the"
+C20	tests/v2-porkchop-filter-ui.test.mjs:376	literal "Lowest departure C3"
+C20	tests/v2-porkchop-filter-ui.test.mjs:438	literal "Lowest departure C3"
+C20	tests/v2-porkchop-filter-ui.test.mjs:611	literal "Lowest departure C3"
+C20	tests/v2-porkchop-filter-ui.test.mjs:612	literal "Lowest departure C3"
+C20	tests/v2-porkchop-filter-ui.test.mjs:613	literal "among cells arriving before the"
+C20	tests/v2-porkchop-filter-ui.test.mjs:616	literal "Lowest departure C3"
+C20	tests/v2-porkchop-filter-ui.test.mjs:617	literal "Lowest departure C3"
+C20	tests/v2-porkchop-filter-ui.test.mjs:677	literal "cells arriving before the"
+C20	tests/v2-porkchop-view-survivors.test.mjs:668	literal "Lowest departure C3"
+C20	tests/v2-porkchop-view-survivors.test.mjs:682	literal "Lowest departure C3"
+C21	tests/v2-porkchop-filter-ui.test.mjs:611	literal "the cells arriving before"
+C21	tests/v2-porkchop-filter-ui.test.mjs:616	literal "Lowest departure C3 is not the best mission"
+C21	tests/v2-porkchop-filter-ui.test.mjs:677	literal "the cells arriving before"
+C22	tests/v2-compare-filter-truth.test.mjs:156	literal "among cells arriving before the"
+C22	tests/v2-compare-filter-ui.test.mjs:359	literal "among cells arriving before the"
+C22	tests/v2-porkchop-filter-ui.test.mjs:376	literal "Lowest departure C3"
+C22	tests/v2-porkchop-filter-ui.test.mjs:438	literal "Lowest departure C3"
+C22	tests/v2-porkchop-filter-ui.test.mjs:611	literal "Lowest departure C3"
+C22	tests/v2-porkchop-filter-ui.test.mjs:612	literal "Lowest departure C3"
+C22	tests/v2-porkchop-filter-ui.test.mjs:613	literal "among cells arriving before the"
+C22	tests/v2-porkchop-filter-ui.test.mjs:616	literal "Lowest departure C3"
+C22	tests/v2-porkchop-filter-ui.test.mjs:617	literal "Lowest departure C3"
+C22	tests/v2-porkchop-filter-ui.test.mjs:677	literal "cells arriving before the"
+C22	tests/v2-porkchop-view-survivors.test.mjs:668	literal "Lowest departure C3"
+C22	tests/v2-porkchop-view-survivors.test.mjs:682	literal "Lowest departure C3"
+C24	tests/v2-porkchop-filter-ui.test.mjs:611	literal "Lowest departure C3 is not the best mission"
+C24	tests/v2-porkchop-filter-ui.test.mjs:616	literal "Facts about the displayed grid."
+C25	tests/v2-porkchop-filter-ui.test.mjs:617	literal "Lowest departure C3 in this grid"
+C25	tests/v2-porkchop-filter-ui.test.mjs:618	literal "departure C3 in this grid"
+C25	tests/v2-porkchop-filter-ui.test.mjs:672	literal "departure C3 in this grid"
+C25	tests/v2-porkchop-view-survivors.test.mjs:668	literal "Lowest departure C3 in this grid"
+C25	tests/v2-porkchop-view-survivors.test.mjs:682	literal "Lowest departure C3 in this grid"
+C26	tests/v2-return-leg-panel.test.mjs:679	by name returnSearchWindowText
+C28	src/v2/app/catalog-list/row.test.mjs:74	by name disclosureSections
+C28	src/v2/app/catalog-list/row.test.mjs:215	by name disclosureSections
+C28	tests/v2-coorbital-disclosure.test.mjs:21	by name disclosureSections
+C28	tests/v2-public-copy.test.mjs:25	by name disclosureSections
+C29	tests/v2-compare-honesty.test.mjs:41	by name MethodBadge
+C29	tests/v2-compare-honesty.test.mjs:211	by name MethodBadge
+C29	tests/v2-compare-honesty.test.mjs:244	by name MethodBadge
+C29	tests/v2-compare-honesty.test.mjs:263	by name MethodBadge
+C29	tests/v2-compare-honesty.test.mjs:270	by name MethodBadge
+C29	tests/v2-compare-honesty.test.mjs:272	by name MethodBadge
+C29	tests/v2-compare-honesty.test.mjs:311	by name MethodBadge
+C29	tests/v2-compare-honesty.test.mjs:313	by name MethodBadge
+C29	tests/v2-shortcut-and-method.test.mjs:32	by name MethodBadge
+C29	tests/v2-shortcut-and-method.test.mjs:34	by name MethodBadge
+C29	tests/v2-shortcut-and-method.test.mjs:45	by name MethodBadge
+C29	tests/v2-shortcut-and-method.test.mjs:46	by name MethodBadge
+C30	tests/v2-derived-span-labels.test.mjs:58	by name footerText
+C30	tests/v2-derived-span-labels.test.mjs:60	literal "the porkchop grid ends"
+C30	tests/v2-derived-span-labels.test.mjs:62	by name footerText
+C31	tests/v2-derived-span-labels.test.mjs:51	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C31	tests/v2-derived-span-labels.test.mjs:52	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C32	tests/v2-derived-span-labels.test.mjs:51	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C32	tests/v2-derived-span-labels.test.mjs:52	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C33	tests/v2-derived-span-labels.test.mjs:51	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C33	tests/v2-derived-span-labels.test.mjs:52	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C34	tests/v2-return-leg-panel.test.mjs:640	literal "beyond Aster's Earth positions."
+C34	tests/v2-return-leg-panel.test.mjs:643	literal "return cells refused: they arrive at Earth after"
+C34	tests/v2-return-leg-panel.test.mjs:871	literal "beyond Aster's Earth positions."
+C34	tests/v2-return-leg-panel.test.mjs:954	literal "beyond Aster's Earth positions."
+C34	tests/v2-return-leg-panel.test.mjs:1191	literal "beyond Aster's Earth positions."
+C34	tests/v2-return-leg-panel.test.mjs:1192	literal "return cells refused: they arrive at Earth after"
+C34	tests/v2-return-leg-panel.test.mjs:1194	literal "beyond Aster's Earth positions."
+C34	tests/v2-return-leg-panel.test.mjs:1234	literal "beyond Aster's Earth positions."
+C36	tests/v2-derived-span-labels.test.mjs:51	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C36	tests/v2-derived-span-labels.test.mjs:52	by constant PORKCHOP_DEPARTURE_SPAN_LABEL (the source line interpolates it)
+C39	mcp/test/eligibility.test.ts:284	literal "summary.bestCell is the best eligible cell"
+C43	mcp/test/catalog-eligibility.test.ts:9	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:35	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:45	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:46	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:50	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:66	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:92	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:93	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:101	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:105	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:124	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:125	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:135	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:139	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:148	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:149	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:150	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:151	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:152	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:154	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:158	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:160	literal "bestWindowEligibility"
+C43	mcp/test/catalog-eligibility.test.ts:166	literal "bestWindowEligibility"
+C44	mcp/eval/slice15-eval-verification.md:102	literal "committed Earth ephemeris span"
+C44	mcp/test/agent-text.test.ts:134	by name registerDlaFeasibilityTool
+C44	mcp/test/agent-text.test.ts:209	by name registerDlaFeasibilityTool
+C44	mcp/test/eligibility.test.ts:582	by name registerDlaFeasibilityTool
+C44	mcp/test/eligibility.test.ts:584	by name registerDlaFeasibilityTool

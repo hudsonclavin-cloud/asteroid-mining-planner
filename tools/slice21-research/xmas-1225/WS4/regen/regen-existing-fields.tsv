@@ -1,0 +1,38 @@
+field	bodies_compared	identical	different	max_relative_difference	note
+bodyId	41906	41906	0	0	
+spkId	41906	41906	0	0	
+designation	41906	41906	0	0	
+status	41906	41906	0	0	
+minC3	41906	40165	1741	1.5201325162332427e-13	last-bit differences come from the Node version (committed: v26.7.0 win32)
+minC3Date	41906	41906	0	0	
+minC3TofDays	41906	41906	0	0	
+isCoOrbital	41906	41906	0	0	
+(row order)	41906	same order			
+metadata.schemaVersion		identical			2
+metadata.generatedAt			different		"2026-11-17T22:57:02.088Z" -> "2026-12-26T06:18:26.559Z"
+metadata.catalogSize		identical			41906
+metadata.screeningWindow.startUtc		identical			"2026-01-01"
+metadata.screeningWindow.endUtc		identical			"2040-12-31"
+metadata.departureGridSpacingDays		identical			7
+metadata.tofGridSpacingDays		identical			30
+metadata.tofMinDays		identical			182
+metadata.tofMaxDays			different		1826 -> 1802
+metadata.feasibleC3MaxKm2S2		identical			25
+metadata.coorbitalCriteria.eMax		identical			0.1
+metadata.coorbitalCriteria.iMaxRad		identical			0.08726646259971647
+metadata.coorbitalCriteria.aDeltaKm		identical			7479893.535
+metadata.totalSolves		identical			1804638825
+metadata.wallTimeSeconds			different		2222.1609335 -> 1827.436700588
+metadata.provenance.solverCommit			different		"d3f20885adcd8c0074bcf1423b28e09354fedb69" -> "84fe3133ccbda787d01d4cd4a275cb84ffb82bb7"
+metadata.provenance.catalogFixtureSha256		identical			"f88028d2839842299b7aae20644d15fef265b19e3bbca576c5dd0faf7d231418"
+metadata.provenance.horizonsFixtureSha256		identical			"b278dd5567f30266593c49bf4fef203e7570d3613187fd112dc7015109a39c15"
+metadata.provenance.precomputeScriptSha256			different		"60f3a3fca9728d4f0bfc83d97a8ea1b686ffda3baf471a806b4a3ea7c14daa37" -> "2eb39c01d274a29bb621955d2c1f2b67917a33878fa67f641e6555ba722e2919"
+metadata.provenance.generator.node			different		"v26.7.0" -> "v22.24.0"
+metadata.provenance.generator.platform			different		"win32" -> "linux"
+metadata.provenance.generator.arch		identical			"x64"
+metadata.provenance.generator.osRelease			different		"10.0.26200" -> "6.18.44-fc-v5705"
+metadata.provenance.generator.treeClean		identical			true
+metadata.gridEdgeRule			ADDED		undefined -> "supportedMinC3AtGridEdge is true when the best supported cell is in the first or last dep
+metadata.supportedWindowRule			ADDED		undefined -> "supportedMinC3* is the best cell that the orbitSupport part of src/v2/porkchop/eligibilit
+metadata.provenance.tierArtifactSha256			ADDED		undefined -> "dff569ab5ea0751122bfb37c8f6c472c06658b7cb1d9931e0eba1cbc25974c31"
+metadata.provenance.generator.host			ADDED		undefined -> "vm"

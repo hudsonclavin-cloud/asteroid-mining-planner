@@ -1,0 +1,49 @@
+constant	value	unit	read_from	used_for	status
+Sun GM (repository)	132712440018	km^3/s^2	src/v2/core at 125cdc5 (compiled, not restated): GM_SUN_M3_S2 in propagators/keplerian.ts	every rung (the authority)	repository value
+Sun GM (DE440)	132712440041.27942	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY10_GM	sensitivity only	lead
+Sun GM (Horizons header)	132712440041.93938	km^3/s^2	inputs/horizons-headers/sun.txt	not used; listed for comparison	lead
+Sun GM, DE440 minus repository, relative	1.7541e-10		the two rows above		
+speed of light	299792.458	km/s	src/v2/core at 125cdc5 (compiled, not restated): SPEED_OF_LIGHT_M_PER_S	rungs 3 and 4 (the Sun's relativistic term)	repository value
+Earth GM (repository)	398600.43550702266	km^3/s^2	src/v2/core at 125cdc5 (compiled, not restated): GM_EARTH_M3_S2	rungs 2 to 4	repository value
+Earth equatorial radius (repository)	6378.1366	km	src/v2/core at 125cdc5 (compiled, not restated): BODY_CONSTANTS.earth.radiusM	Earth J2 sensitivity only	repository value
+Earth J2	0.00108262545		inputs/horizons-headers/earth.txt ("J2 (IERS 2010)")	Earth J2 sensitivity only; pole taken as the ICRF z axis	lead
+astronomical unit	149597870.7	km	tools/slice7-research/keplerian-propagate.mjs: AU_KM	only to express the fitted Apophis numbers in au/d^2	repository value
+mercury GM used (NAIF id 199)	22031.868551400003	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY199_GM	rungs 2 to 4	lead (the repository has no such constant)
+mercury GM (Horizons header)	22031.86855	km^3/s^2	inputs/horizons-headers/mercury.txt	not used; listed for comparison	lead
+venus GM used (NAIF id 299)	324858.592	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY299_GM	rungs 2 to 4	lead (the repository has no such constant)
+venus GM (Horizons header)	324858.592	km^3/s^2	inputs/horizons-headers/venus.txt	not used; listed for comparison	lead
+earth GM (Horizons header)	not printed in this layout	km^3/s^2	inputs/horizons-headers/earth.txt	not used; listed for comparison	lead
+moon GM used (NAIF id 301)	4902.80011845755	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY301_GM	rungs 2 to 4	lead (the repository has no such constant)
+moon GM (Horizons header)	4902.800066	km^3/s^2	inputs/horizons-headers/moon.txt	not used; listed for comparison	lead
+mars GM used (NAIF id 4, planet plus its moons)	42828.3758157561	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY4_GM	rungs 2 to 4	lead (the repository has no such constant)
+mars GM, planet only (NAIF id 499)	42828.37362069909	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY499_GM	sensitivity only	lead
+mars GM (Horizons header)	42828.375662	km^3/s^2	inputs/horizons-headers/mars.txt	not used; listed for comparison	lead
+jupiter GM used (NAIF id 5, planet plus its moons)	126712764.09999998	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY5_GM	rungs 2 to 4	lead (the repository has no such constant)
+jupiter GM, planet only (NAIF id 599)	126686531.9003704	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY599_GM	sensitivity only	lead
+jupiter GM (Horizons header)	126686531.9	km^3/s^2	inputs/horizons-headers/jupiter.txt	not used; listed for comparison	lead
+saturn GM used (NAIF id 6, planet plus its moons)	37940584.8418	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY6_GM	rungs 2 to 4	lead (the repository has no such constant)
+saturn GM, planet only (NAIF id 699)	37931206.23436167	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY699_GM	sensitivity only	lead
+saturn GM (Horizons header)	37931206.234	km^3/s^2	inputs/horizons-headers/saturn.txt	not used; listed for comparison	lead
+uranus GM used (NAIF id 7, planet plus its moons)	5794556.3999999985	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY7_GM	rungs 2 to 4	lead (the repository has no such constant)
+uranus GM, planet only (NAIF id 799)	5793951.256527211	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY799_GM	sensitivity only	lead
+uranus GM (Horizons header)	5793950.6103	km^3/s^2	inputs/horizons-headers/uranus.txt	not used; listed for comparison	lead
+neptune GM used (NAIF id 8, planet plus its moons)	6836527.100580399	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY8_GM	rungs 2 to 4	lead (the repository has no such constant)
+neptune GM, planet only (NAIF id 899)	6835103.145462294	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY899_GM	sensitivity only	lead
+neptune GM (Horizons header)	6835099.97	km^3/s^2	inputs/horizons-headers/neptune.txt	not used; listed for comparison	lead
+asteroid 1 Ceres GM	62.62888864440993	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000001_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 2 Pallas GM	13.665878145967422	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000002_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 3 Juno GM	1.920570700202589	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000003_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 4 Vesta GM	17.288232879171513	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000004_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 7 Iris GM	1.1398723232184107	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000007_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 10 Hygiea GM	5.625147645385229	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000010_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 15 Eunomia GM	2.0230209871098284	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000015_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 16 Psyche GM	1.5896582441709424	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000016_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 31 Euphrosyne GM	1.079371457703356	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000031_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 52 Europa GM	2.6830359242821795	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000052_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 88 Thisbe GM	1.1898077088121908	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000088_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 511 Davida GM	3.8944831481705644	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000511_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 704 Interamnia GM	2.830409639329985	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000704_GM; state from tests/fixtures/v2/asteroid-catalog-slice8.json (anchor JD 2461161.5)	rung 4	lead
+asteroid 65 GM	0.9381057563915133	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000065_GM; NO stored state in the repository	not used (no position without a new pull)	missing input
+asteroid 87 GM	2.168232073699691	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000087_GM; NO stored state in the repository	not used (no position without a new pull)	missing input
+asteroid 107 GM	1.4437384031866	km^3/s^2	tools/slice20-research/front-b-entry/raw/gm_de440.tpc: BODY2000107_GM; NO stored state in the repository	not used (no position without a new pull)	missing input
+share of the 16 asteroid GMs carried by the 13 used	0.9627		the rows above		

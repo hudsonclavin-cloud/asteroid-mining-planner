@@ -1,0 +1,30 @@
+Bodies of 198 whose largest distance from JPL over 2026-2045 stays under 1e5 / 1e4 / 1e3 / 100 / 10 km, and the median largest distance
+
+The burn's integrator (xmas-1225 WS6)
+  Sun only                        0 / 0 / 0 / 0 / 0               9.456e+06 km
+  + planets, Moon, relativity     197 / 197 / 192 / 122 / 36      58.84 km
+  + 13 large asteroids            197 / 197 / 194 / 190 / 150     6.13 km
+  + DE440 Sun GM                  197 / 197 / 194 / 191 / 176     1.511 km
+  + JPL push term, asteroids      197 / 197 / 196 / 196 / 182     1.462 km
+  known-bad: Sun GM +1e-6         183 / 2 / 0 / 0 / 0             3.314e+04 km
+  second integrator, 33 bodies: largest difference 1.36% of the error
+
+Independent integrator (independent.c; no large asteroids)
+  no push term                    197 / 197 / 192 / 124 / 42      57.46 km
+  JPL push term                   198 / 198 / 195 / 130 / 46      54.36 km
+  known-bad: indirect term sign   0 / 0 / 0 / 0 / 0               8.91e+06 km
+  known-bad: no relativity        197 / 196 / 123 / 0 / 0         731.7 km
+  JPL push term, tolerance x10    198 / 198 / 195 / 130 / 45      54.42 km
+
+Every body above 1,000 km in the burn's fullest force model without the push, and every body with a push term
+designation	burn no push	burn push	independent no push	independent push	closest Earth pass km
+35107	25.172	0.127	31.323	6.319	38681422
+2026 FH1	8624.812	8624.812	8737.274	8737.274	134860
+2012 BB124	1428.481	1.700	1439.487	12.721	3381260
+341843	215.645	0.075	215.176	0.502	7276777
+2008 GU20	452.261	3.240	378.223	95.494	37413636
+390725	1252.050	0.877	1250.496	2.474	14579059
+524471	937.993	0.602	938.151	0.766	21308461
+67P	146548.737	comet model not in the library	146637.856	88.726	67567211
+
+Cost, 20 years, one core of this host: mean 33.8 ms per body, 24 minutes for 41,906 bodies

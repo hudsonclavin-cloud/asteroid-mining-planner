@@ -1,0 +1,3 @@
+control: unmutated d43c813 -> pass (22 passed, 0 failed)
+B18-failing-negated: KILLED (11 passed, 11 failed) not ok 3 - certified non-L0 rows are untouched: 2020 FK3 (L2) and 1862 (L1) keep their badge and plain C3
+clone clean after the run: true; mutants 1, survived 0, not applied 0

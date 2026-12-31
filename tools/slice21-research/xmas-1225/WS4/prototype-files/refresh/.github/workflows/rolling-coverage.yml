@@ -1,0 +1,29 @@
+name: Rolling sky data coverage
+
+# S21-R6 / LOCK-12. Once a week: fail when the rolling sky data has fewer than 60 days left.
+# It reads the four committed files and nothing else; it writes nothing.
+
+on:
+  schedule:
+    - cron: '43 6 * * 1' # 06:43 UTC every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    name: at least 60 days of rolling sky data left
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Coverage check
+        run: node tools/build/check-rolling-coverage.mjs

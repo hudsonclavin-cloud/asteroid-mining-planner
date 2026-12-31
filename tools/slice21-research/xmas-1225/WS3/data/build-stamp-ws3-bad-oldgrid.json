@@ -1,0 +1,4 @@
+{"commit": "5978c11cbcd5f141554a0ea70a9bff5cef4997fd", "commitShort": "5978c11", "branch": "HEAD",
+ "uncommittedSourceLines": 1, "deliberateChange": "M36: cells untagged",
+ "builtAtUtc": "2026-12-26T03:47:50Z", "host": "vm", "node": "v22.24.0", "command": "npm run build", "log": "/root/aster-xmas-1225-A/logs/ws3-bad-oldgrid-build.log",
+ "docsFiles": 57, "docsSha256OfSortedFileHashes": "97f8e5bb5b5cc7a8ea8b090bb5434c1a4f816466d4b1f37b9bbb7a17954e29f2"}

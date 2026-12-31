@@ -1,0 +1,9 @@
+2026-12-26T08:39:43Z base: exit 0
+2026-12-26T08:42:43Z tip: exit 0
+R11-flagged-row-not-tightened
+2026-12-26T08:45:42Z R11: exit 0
+R15-flag-not-compact
+2026-12-26T08:49:01Z R15: exit 0
+R17-flag-may-break-between-words
+2026-12-26T08:52:20Z R17: exit 0
+2026-12-26T08:52:20Z layout end; clone tracked changes: 0

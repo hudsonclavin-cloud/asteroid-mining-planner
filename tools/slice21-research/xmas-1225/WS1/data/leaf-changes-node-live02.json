@@ -1,0 +1,27 @@
+{
+ "node": "v22.24.0",
+ "clone": "/root/aster-xmas-1225-A/tw/ws1-bad",
+ "bodies": 41906,
+ "t0TdbSeconds": 851428800,
+ "rows": [
+  {
+   "label": "LIVE 0.2 s (10 min)",
+   "stepSeconds": 0.2,
+   "replies": 3000,
+   "simulatedSeconds": 600,
+   "repliesNeedingRebuild": 17,
+   "shareNeedingRebuild": 0.005666666666666667,
+   "bodiesChangedPerReply": {
+    "count": 3000,
+    "p50": 0,
+    "p95": 0,
+    "max": 1,
+    "mean": 0.005666666666666667
+   },
+   "totalBodyChanges": 17,
+   "leafCountMin": 2947,
+   "leafCountMax": 2947,
+   "meanSecondsBetweenRebuilds": 35.294117647058826
+  }
+ ]
+}

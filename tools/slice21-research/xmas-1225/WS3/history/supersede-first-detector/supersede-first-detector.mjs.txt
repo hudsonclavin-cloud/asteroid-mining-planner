@@ -1,0 +1,152 @@
+// XMAS_PW_DIR=<playwright folder> node supersede.mjs <built clone> <out.json> [--repeats 12] [--label name]
+//
+// Superseding in a real browser, with the real worker. Two things are measured on the built page:
+//   single  one change of the `to` date: time from the change to the new grid's extremes on screen;
+//   double  a change to range A and, `gap` ms later, a change to range B while A is still being computed:
+//           time from B's change to B's extremes on screen.
+// During each trial a MutationObserver in the page records every state of (Sampling grid line, lowest-C3 line,
+// error text). From that record the script reports, per trial:
+//   refused   the text "already has a compute in flight" appeared (the second request was refused);
+//   stale     after B was asked for, a lowest-C3 line carrying A's step label appeared (a replaced result shown);
+//   settled   B's own lowest-C3 line appeared.
+// Run it on the prototype (known good) and on mutant builds (known bad: no queue; replaced result applied).
+// Numbers are from a cloud host with a software renderer: CLOUD-RELATIVE.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loadPlaywright, serveDocs, quantiles } from '../../run/tools/slice21-research/xmas-1225/WS1/scripts/lib-serve.mjs';
+
+const argv = process.argv.slice(2);
+const [cloneArg, outFile] = argv;
+const opt = (name, fallback) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : fallback; };
+const repeats = Number(opt('repeats', '12'));
+const { chromium } = loadPlaywright();
+const site = await serveDocs(path.join(path.resolve(cloneArg), 'docs'));
+const browser = await chromium.launch({ headless: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
+await page.goto(`${site.url}v2/porkchop/?body=99942&unsupported=show`, { waitUntil: 'load' });
+await page.waitForFunction(() => /km\u00B2\/s\u00B2 \(/.test(document.body.innerText) && !document.body.innerText.includes('Loading screening data'), null, { timeout: 120_000 });
+
+await page.evaluate(() => {
+  window.__ws3Log = [];
+  const read = () => {
+    const sampling = document.querySelector('.porkchop-sampling-grid')?.textContent ?? '';
+    const lowest = [...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Lowest departure C3'))?.textContent ?? '';
+    const text = document.body.innerText;
+    return {
+      t: performance.now(),
+      sampling: (/([\d.]+) d \u00D7/.exec(sampling) ?? [])[1] ?? '',
+      lowestStep: (/grid \u00B7 ([\d.]+) d \u00D7/.exec(lowest) ?? [])[1] ?? '',
+      refused: text.includes('already has a compute in flight'),
+      error: /Superseded|superseded/.test(text),
+    };
+  };
+  let last = '';
+  new MutationObserver(() => {
+    const state = read();
+    const key = `${state.sampling}|${state.lowestStep}|${state.refused}|${state.error}`;
+    if (key !== last) { last = key; window.__ws3Log.push(state); }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  window.__ws3SetTo = (value) => {
+    const input = document.getElementById('porkchop-departure-to');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    return performance.now();
+  };
+});
+
+// Ranges from 2026-01-01 to these dates; each has its own one-decimal step label.
+const day = (n) => new Date(Date.UTC(2026, 0, 1) + n * 86_400_000).toISOString().slice(0, 10);
+const stepLabel = (n) => (n / 199).toFixed(1);
+const spans = [];
+for (let n = 800; spans.length < 400; n += 37) if (!spans.some((s) => stepLabel(s) === stepLabel(n))) spans.push(n);
+let next = 0;
+const takeSpan = () => spans[next++ % spans.length];
+
+async function trial(gapMs) {
+  const a = takeSpan(); const b = takeSpan();
+  const result = await page.evaluate(async ([dateA, dateB, gap, stepA, stepB]) => {
+    window.__ws3Log.length = 0;
+    const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    let asked;
+    if (gap === null) {
+      asked = window.__ws3SetTo(dateB);
+    } else {
+      window.__ws3SetTo(dateA);
+      if (gap > 0) await sleep(gap);
+      asked = window.__ws3SetTo(dateB);
+    }
+    const deadline = performance.now() + 30_000;
+    let settledAt = null;
+    while (performance.now() < deadline) {
+      const lowest = [...document.querySelectorAll('button')].find((x) => x.textContent.startsWith('Lowest departure C3'))?.textContent ?? '';
+      if ((/grid \u00B7 ([\d.]+) d \u00D7/.exec(lowest) ?? [])[1] === stepB) { settledAt = performance.now(); break; }
+      if (document.body.innerText.includes('already has a compute in flight')) break;
+      await sleep(8);
+    }
+    await sleep(700); // anything that arrives late (a replaced result) lands in the log
+    const log = window.__ws3Log.filter((s) => s.t >= asked);
+    return {
+      ms: settledAt === null ? null : settledAt - asked,
+      refused: log.some((s) => s.refused) || document.body.innerText.includes('already has a compute in flight'),
+      stale: gap !== null && log.some((s) => s.lowestStep === stepA),
+      staleAtEnd: gap !== null && ((/grid \u00B7 ([\d.]+) d \u00D7/.exec([...document.querySelectorAll('button')].find((x) => x.textContent.startsWith('Lowest departure C3'))?.textContent ?? '') ?? [])[1] === stepA),
+      errorShown: log.some((s) => s.error),
+      states: log.length,
+    };
+  }, [day(a), day(b), gapMs, stepLabel(a), stepLabel(b)]);
+  // If the page is stuck on an error, reload to a clean state for the next trial.
+  if (result.ms === null) {
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => /km\u00B2\/s\u00B2 \(/.test(document.body.innerText) || document.body.innerText.includes('already has a compute in flight'), null, { timeout: 120_000 });
+    await page.evaluate(() => { window.__ws3Log = window.__ws3Log ?? []; });
+  }
+  return { gapMs, ...result };
+}
+
+// The observer and the setter must exist after a reload too.
+const installAgain = async () => {
+  const has = await page.evaluate(() => typeof window.__ws3SetTo === 'function');
+  if (has) return;
+  await page.evaluate(() => {
+    window.__ws3Log = [];
+    const read = () => {
+      const sampling = document.querySelector('.porkchop-sampling-grid')?.textContent ?? '';
+      const lowest = [...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Lowest departure C3'))?.textContent ?? '';
+      const text = document.body.innerText;
+      return { t: performance.now(), sampling: (/([\d.]+) d \u00D7/.exec(sampling) ?? [])[1] ?? '', lowestStep: (/grid \u00B7 ([\d.]+) d \u00D7/.exec(lowest) ?? [])[1] ?? '', refused: text.includes('already has a compute in flight'), error: /Superseded|superseded/.test(text) };
+    };
+    let last = '';
+    new MutationObserver(() => { const s = read(); const k = `${s.sampling}|${s.lowestStep}|${s.refused}|${s.error}`; if (k !== last) { last = k; window.__ws3Log.push(s); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.__ws3SetTo = (value) => { const input = document.getElementById('porkchop-departure-to'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); return performance.now(); };
+  });
+};
+
+const out = {
+  label: opt('label', path.basename(path.resolve(cloneArg))), clone: path.resolve(cloneArg), host: os.hostname(), cpus: os.cpus().length, node: process.version,
+  browser: browser.version(), renderer: await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl'); const ext = gl?.getExtension('WEBGL_debug_renderer_info'); return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unknown'; }),
+  build: 'production (vite build)', note: 'CLOUD-RELATIVE', repeats, trials: [], summary: [],
+};
+for (const gap of [null, 0, 50, 150, 400]) {
+  const list = [];
+  for (let k = 0; k < repeats; k += 1) {
+    await installAgain();
+    list.push(await trial(gap));
+  }
+  out.trials.push(...list);
+  const q = quantiles(list.map((t) => t.ms).filter((x) => x !== null));
+  const row = {
+    case: gap === null ? 'single change' : `second change ${gap} ms after the first`, trials: list.length, settled: list.filter((t) => t.ms !== null).length,
+    refused: list.filter((t) => t.refused).length, stale_result_shown: list.filter((t) => t.stale || t.staleAtEnd).length, error_text_shown: list.filter((t) => t.errorShown).length,
+    p50_ms: q.p50, p95_ms: q.p95, max_ms: q.max,
+  };
+  out.summary.push(row);
+  console.log(`${out.label}: ${row.case}: settled ${row.settled}/${row.trials}, refused ${row.refused}, stale ${row.stale_result_shown}, p50 ${row.p50_ms?.toFixed(0)} ms, p95 ${row.p95_ms?.toFixed(0)} ms, max ${row.max_ms?.toFixed(0)} ms`);
+}
+out.pageErrors = errors;
+await browser.close(); await site.close();
+fs.writeFileSync(outFile, JSON.stringify(out, null, 1));

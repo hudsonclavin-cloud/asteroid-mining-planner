@@ -1,0 +1,52 @@
+{
+ "script": "layout.mjs",
+ "measuredAtUtc": "2026-12-26T04:19:07.586Z",
+ "host": "vm",
+ "cpus": 4,
+ "platform": "linux 6.18.44-fc-v5705",
+ "node": "v22.24.0",
+ "buildDir": "/root/aster-xmas-1225-A/tw/ws3-final",
+ "build": {
+  "stamped": true,
+  "commit": "5978c11cbcd5f141554a0ea70a9bff5cef4997fd",
+  "commitShort": "5978c11",
+  "branch": "HEAD",
+  "uncommittedSourceLines": 0,
+  "deliberateChange": "",
+  "builtAtUtc": "2026-12-26T03:47:24Z",
+  "host": "vm",
+  "node": "v22.24.0",
+  "command": "npm run build",
+  "log": "/root/aster-xmas-1225-A/logs/ws3-final-build.log",
+  "docsFiles": 57,
+  "docsSha256OfSortedFileHashes": "fd3bbe1e02c4b28f769e216e9407e94117c647438605396cb80f10e7196ddb2e"
+ },
+ "served": "production build (vite build), served from docs/ under /asteroid-mining-planner/, cache disabled",
+ "timing": "CLOUD-RELATIVE (cloud host, software renderer)",
+ "browser": "chromium 159.0.8154.112",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36",
+ "prototype": "/root/aster-xmas-1225-A/tw/ws3-final",
+ "base": "/root/aster-xmas-1225-A/tw/ws1-main",
+ "baseBuild": {
+  "stamped": true,
+  "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+  "commitShort": "125cdc5",
+  "branch": "HEAD",
+  "uncommittedSourceLines": 0,
+  "deliberateChange": "",
+  "builtAtUtc": "2026-12-26T03:47:28Z",
+  "host": "vm",
+  "node": "v22.24.0",
+  "command": "npm run build",
+  "log": "/root/aster-xmas-1225-A/logs/ws1-main-build-stamped.log",
+  "docsFiles": 57,
+  "docsSha256OfSortedFileHashes": "3d406429ace2b503aaf5f0655c965296ac5126742b8d97764b7ecec109097ca5"
+ },
+ "widths": [
+  382,
+  1024,
+  1440
+ ],
+ "deviceScaleFactor": "2 at 382 px, 1 at 1024 and 1440 px (screenshots only)"
+}

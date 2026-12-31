@@ -1,0 +1,796 @@
+name	kind	form	file	line	text
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/catalog-list/honesty-disclosure.ts	16	import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/catalog-list/honesty-disclosure.ts	34	`the porkchop grid ends ${PORKCHOP_DEPARTURE_END_UTC}.`;
+departureStepDays	test	object key	src/v2/app/catalog-list/row.test.mjs	79	departureStepDays: screenCache.metadata.departureGridSpacingDays,
+departureStepDays	test	object key	src/v2/app/catalog-list/row.test.mjs	297	departureStepDays: 5,
+spanStartUtc	product	object key	src/v2/app/catalog-list/row.ts	53	spanStartUtc: data.screeningGrid.departureSpan.startUtc,
+spanEndUtc	product	object key	src/v2/app/catalog-list/row.ts	54	spanEndUtc: data.screeningGrid.departureSpan.endUtc,
+departureStepLabel	product	object key	src/v2/app/catalog-list/row.ts	57	departureStepLabel: `${data.screeningGrid.departureStepDays} d`,
+departureStepDays	product	property access	src/v2/app/catalog-list/row.ts	57	departureStepLabel: `${data.screeningGrid.departureStepDays} d`,
+tofStepLabel	product	object key	src/v2/app/catalog-list/row.ts	58	tofStepLabel: `${data.screeningGrid.tofStepDays} d`,
+spanStartUtc	product	object key	src/v2/app/catalog-list/threshold-disclosure.ts	5	spanStartUtc: null,
+spanEndUtc	product	object key	src/v2/app/catalog-list/threshold-disclosure.ts	6	spanEndUtc: null,
+departureStepLabel	product	object key	src/v2/app/catalog-list/threshold-disclosure.ts	9	departureStepLabel: 'not displayed',
+tofStepLabel	product	object key	src/v2/app/catalog-list/threshold-disclosure.ts	10	tofStepLabel: 'not displayed',
+formatJdC3GridLabel	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	36	formatJdC3GridLabel,
+formatRequestedC3GridLabel	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	37	formatRequestedC3GridLabel,
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/compare/main.ts	141	import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+DEPARTURE_WINDOW_START_UTC	product	identifier	src/v2/app/compare/main.ts	170	const DEPARTURE_WINDOW_START_UTC = '2026-01-01';
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/compare/main.ts	171	const DEPARTURE_WINDOW_END_UTC = PORKCHOP_DEPARTURE_END_UTC;
+DEPARTURE_WINDOW_END_UTC	product	identifier	src/v2/app/compare/main.ts	171	const DEPARTURE_WINDOW_END_UTC = PORKCHOP_DEPARTURE_END_UTC;
+N_DEP	product	identifier	src/v2/app/compare/main.ts	174	const N_DEP = 731;
+N_TOF	product	identifier	src/v2/app/compare/main.ts	175	const N_TOF = 100;
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	183	const COMPARE_GRID = requestedC3GridFromArgs({
+DEPARTURE_WINDOW_START_UTC	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	184	departureStartUtc: DEPARTURE_WINDOW_START_UTC,
+DEPARTURE_WINDOW_END_UTC	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	185	departureEndUtc: DEPARTURE_WINDOW_END_UTC,
+N_DEP	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	188	nDep: N_DEP,
+N_TOF	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	189	nTof: N_TOF,
+COMPARE_C3_GRID_DESCRIPTOR	product	object key	src/v2/app/compare/main.ts	192	const COMPARE_C3_GRID_DESCRIPTOR: GridDescriptor = {
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	193	spanStartUtc: COMPARE_GRID.departureStartUtc,
+spanStartUtc	product	object key	src/v2/app/compare/main.ts	193	spanStartUtc: COMPARE_GRID.departureStartUtc,
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	194	spanEndUtc: COMPARE_GRID.departureEndUtc,
+spanEndUtc	product	object key	src/v2/app/compare/main.ts	194	spanEndUtc: COMPARE_GRID.departureEndUtc,
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	195	nDep: COMPARE_GRID.nDep,
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	196	nTof: COMPARE_GRID.nTof,
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	197	departureStepLabel: `${(Date.parse(COMPARE_GRID.departureEndUtc) - Date.parse(COMPARE_GRID.departureStartUtc)) / 86_400_000 / (COMPARE_GRID.nDep - 1)} d`,
+departureStepLabel	product	object key	src/v2/app/compare/main.ts	197	departureStepLabel: `${(Date.parse(COMPARE_GRID.departureEndUtc) - Date.parse(COMPARE_GRID.departureStartUtc)) / 86_400_000 / (COMPARE_GRID.nDep - 1)} d`,
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	198	tofStepLabel: `${(COMPARE_GRID.tofMaxDays - COMPARE_GRID.tofMinDays) / (COMPARE_GRID.nTof - 1)} d`,
+tofStepLabel	product	object key	src/v2/app/compare/main.ts	198	tofStepLabel: `${(COMPARE_GRID.tofMaxDays - COMPARE_GRID.tofMinDays) / (COMPARE_GRID.nTof - 1)} d`,
+COMPARE_C3_GRID_DESCRIPTOR	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	253	grid: COMPARE_C3_GRID_DESCRIPTOR,
+N_DEP	product	identifier	src/v2/app/compare/main.ts	490	offscreen.width = N_DEP;
+N_TOF	product	identifier	src/v2/app/compare/main.ts	491	offscreen.height = N_TOF;
+N_DEP	product	identifier	src/v2/app/compare/main.ts	496	const image = offscreenContext.createImageData(N_DEP, N_TOF);
+N_TOF	product	identifier	src/v2/app/compare/main.ts	496	const image = offscreenContext.createImageData(N_DEP, N_TOF);
+N_DEP	product	identifier	src/v2/app/compare/main.ts	498	for (let depIdx = 0; depIdx < N_DEP; depIdx += 1) {
+N_TOF	product	identifier	src/v2/app/compare/main.ts	499	for (let tofIdx = 0; tofIdx < N_TOF; tofIdx += 1) {
+N_TOF	product	identifier	src/v2/app/compare/main.ts	501	const cell = cells[depIdx * N_TOF + tofIdx];
+N_TOF	product	identifier	src/v2/app/compare/main.ts	507	const rowFromTop = N_TOF - 1 - tofIdx;
+N_DEP	product	identifier	src/v2/app/compare/main.ts	508	const base = (rowFromTop * N_DEP + depIdx) * 4;
+COMPARE_C3_GRID_DESCRIPTOR	product	identifier	src/v2/app/compare/main.ts	880	/** The return grid's descriptor (span and steps), on COMPARE_C3_GRID_DESCRIPTOR's pattern. */
+depStartJD	product	property access	src/v2/app/compare/main.ts	884	spanStartUtc: isoDate(grid.depStartJD),
+spanStartUtc	product	object key	src/v2/app/compare/main.ts	884	spanStartUtc: isoDate(grid.depStartJD),
+depEndJD	product	property access	src/v2/app/compare/main.ts	885	spanEndUtc: isoDate(grid.depEndJD),
+spanEndUtc	product	object key	src/v2/app/compare/main.ts	885	spanEndUtc: isoDate(grid.depEndJD),
+depStartJD	product	property access	src/v2/app/compare/main.ts	888	departureStepLabel: `${(grid.depEndJD - grid.depStartJD) / (grid.nDep - 1)} d`,
+depEndJD	product	property access	src/v2/app/compare/main.ts	888	departureStepLabel: `${(grid.depEndJD - grid.depStartJD) / (grid.nDep - 1)} d`,
+departureStepLabel	product	object key	src/v2/app/compare/main.ts	888	departureStepLabel: `${(grid.depEndJD - grid.depStartJD) / (grid.nDep - 1)} d`,
+tofStepLabel	product	object key	src/v2/app/compare/main.ts	889	tofStepLabel: `${(grid.tofMaxDays - grid.tofMinDays) / (grid.nTof - 1)} d`,
+formatJdC3GridLabel	product	identifier	src/v2/app/compare/main.ts	917	const refusal = vInfNotComputedText('Asteroid-departure v\u221E', formatJdC3GridLabel(pairedReturn.grid));
+COMPARE_GRID	product	identifier	src/v2/app/compare/main.ts	1183	const compareGridLabel = formatRequestedC3GridLabel(COMPARE_GRID);
+compareGridLabel	product	identifier	src/v2/app/compare/main.ts	1183	const compareGridLabel = formatRequestedC3GridLabel(COMPARE_GRID);
+formatRequestedC3GridLabel	product	identifier	src/v2/app/compare/main.ts	1183	const compareGridLabel = formatRequestedC3GridLabel(COMPARE_GRID);
+compareGridLabel	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	1208	compareGridLabel,
+compareGridLabel	product	identifier	src/v2/app/compare/main.ts	1217	`global minimum ${formatC3WithUnits(echo.liveMin)} (${compareGridLabel})`,
+compareGridLabel	product	identifier	src/v2/app/compare/main.ts	1289	`${formatC3WithUnits(best.c3)} (${compareGridLabel}) · single-revolution (M=0)`,
+DEPARTURE_WINDOW_START_UTC	product	identifier	src/v2/app/compare/main.ts	1408	`Departure window — ${DEPARTURE_WINDOW_START_UTC} to ${DEPARTURE_WINDOW_END_UTC} (UTC).`,
+DEPARTURE_WINDOW_END_UTC	product	identifier	src/v2/app/compare/main.ts	1408	`Departure window — ${DEPARTURE_WINDOW_START_UTC} to ${DEPARTURE_WINDOW_END_UTC} (UTC).`,
+DEPARTURE_WINDOW_START_UTC	product	identifier	src/v2/app/compare/main.ts	1595	depStartJdTdb: utcMidnightToJdTdb(DEPARTURE_WINDOW_START_UTC),
+depStartJdTdb	product	object key	src/v2/app/compare/main.ts	1595	depStartJdTdb: utcMidnightToJdTdb(DEPARTURE_WINDOW_START_UTC),
+DEPARTURE_WINDOW_END_UTC	product	identifier	src/v2/app/compare/main.ts	1596	depEndJdTdb: utcMidnightToJdTdb(DEPARTURE_WINDOW_END_UTC),
+depEndJdTdb	product	object key	src/v2/app/compare/main.ts	1596	depEndJdTdb: utcMidnightToJdTdb(DEPARTURE_WINDOW_END_UTC),
+N_DEP	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	1597	nDep: N_DEP,
+N_TOF	product	object key (shorthand) + identifier	src/v2/app/compare/main.ts	1598	nTof: N_TOF,
+spanStartUtc	product	type member	src/v2/app/design/components/C3Value.ts	5	readonly spanStartUtc: string | null;
+spanEndUtc	product	type member	src/v2/app/design/components/C3Value.ts	6	readonly spanEndUtc: string | null;
+departureStepLabel	product	type member	src/v2/app/design/components/C3Value.ts	10	readonly departureStepLabel: string;
+tofStepLabel	product	type member	src/v2/app/design/components/C3Value.ts	11	readonly tofStepLabel: string;
+formatGridDescriptor	product	identifier	src/v2/app/design/components/C3Value.ts	31	export function formatGridDescriptor(grid: GridDescriptor): string {
+departureStepLabel	product	property access	src/v2/app/design/components/C3Value.ts	32	const steps = `${grid.departureStepLabel} \u00D7 ${grid.tofStepLabel} steps`;
+tofStepLabel	product	property access	src/v2/app/design/components/C3Value.ts	32	const steps = `${grid.departureStepLabel} \u00D7 ${grid.tofStepLabel} steps`;
+formatGridDescriptor	product	identifier	src/v2/app/design/components/C3Value.ts	40	const suffix = props.includeGrid === false ? '' : ` (${formatGridDescriptor(props.grid)})`;
+formatGridDescriptor	product	identifier	src/v2/app/design/components/VInfValue.ts	1	import { formatGridDescriptor, type GridDescriptor } from './C3Value.js';
+formatGridDescriptor	product	identifier	src/v2/app/design/components/VInfValue.ts	48	const gridText = formatGridDescriptor(props.grid);
+formatJdC3GridLabel	product	identifier	src/v2/app/porkchop/main.ts	4	import { C3_GRID_SAMPLING_DISCLOSURE, formatJdC3GridLabel } from '../../boundary/c3-grid.js';
+PORKCHOP_DEPARTURE_START_UTC	product	identifier	src/v2/app/porkchop/main.ts	79	import { PORKCHOP_DEPARTURE_END_UTC, PORKCHOP_DEPARTURE_START_UTC } from '../../porkchop/grid-span.js';
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/porkchop/main.ts	79	import { PORKCHOP_DEPARTURE_END_UTC, PORKCHOP_DEPARTURE_START_UTC } from '../../porkchop/grid-span.js';
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	463	export const GRID_PARAMS = {
+PORKCHOP_DEPARTURE_START_UTC	product	identifier	src/v2/app/porkchop/main.ts	464	depStartJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_START_UTC),
+depStartJD	product	object key	src/v2/app/porkchop/main.ts	464	depStartJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_START_UTC),
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/porkchop/main.ts	465	depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+depEndJD	product	object key	src/v2/app/porkchop/main.ts	465	depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	471	const PORKCHOP_GRID_LABEL = formatJdC3GridLabel(GRID_PARAMS);
+PORKCHOP_GRID_LABEL	product	identifier	src/v2/app/porkchop/main.ts	471	const PORKCHOP_GRID_LABEL = formatJdC3GridLabel(GRID_PARAMS);
+formatJdC3GridLabel	product	identifier	src/v2/app/porkchop/main.ts	471	const PORKCHOP_GRID_LABEL = formatJdC3GridLabel(GRID_PARAMS);
+PORKCHOP_C3_GRID_DESCRIPTOR	product	object key	src/v2/app/porkchop/main.ts	472	const PORKCHOP_C3_GRID_DESCRIPTOR: GridDescriptor = {
+PORKCHOP_DEPARTURE_START_UTC	product	object key (shorthand) + identifier	src/v2/app/porkchop/main.ts	473	spanStartUtc: PORKCHOP_DEPARTURE_START_UTC,
+spanStartUtc	product	object key	src/v2/app/porkchop/main.ts	473	spanStartUtc: PORKCHOP_DEPARTURE_START_UTC,
+PORKCHOP_DEPARTURE_END_UTC	product	object key (shorthand) + identifier	src/v2/app/porkchop/main.ts	474	spanEndUtc: PORKCHOP_DEPARTURE_END_UTC,
+spanEndUtc	product	object key	src/v2/app/porkchop/main.ts	474	spanEndUtc: PORKCHOP_DEPARTURE_END_UTC,
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	475	nDep: GRID_PARAMS.nDep,
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	476	nTof: GRID_PARAMS.nTof,
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	477	departureStepLabel: `${(GRID_PARAMS.depEndJD - GRID_PARAMS.depStartJD) / (GRID_PARAMS.nDep - 1)} d`,
+depStartJD	product	property access	src/v2/app/porkchop/main.ts	477	departureStepLabel: `${(GRID_PARAMS.depEndJD - GRID_PARAMS.depStartJD) / (GRID_PARAMS.nDep - 1)} d`,
+depEndJD	product	property access	src/v2/app/porkchop/main.ts	477	departureStepLabel: `${(GRID_PARAMS.depEndJD - GRID_PARAMS.depStartJD) / (GRID_PARAMS.nDep - 1)} d`,
+departureStepLabel	product	object key	src/v2/app/porkchop/main.ts	477	departureStepLabel: `${(GRID_PARAMS.depEndJD - GRID_PARAMS.depStartJD) / (GRID_PARAMS.nDep - 1)} d`,
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	478	tofStepLabel: `${(GRID_PARAMS.tofMaxDays - GRID_PARAMS.tofMinDays) / (GRID_PARAMS.nTof - 1)} d`,
+tofStepLabel	product	object key	src/v2/app/porkchop/main.ts	478	tofStepLabel: `${(GRID_PARAMS.tofMaxDays - GRID_PARAMS.tofMinDays) / (GRID_PARAMS.nTof - 1)} d`,
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	480	export const PORKCHOP_DEPARTURE_SPAN_LABEL = `${jdTdbToUtcDateString(GRID_PARAMS.depStartJD)}–${jdTdbToUtcDateString(GRID_PARAMS.depEndJD)}`;
+PORKCHOP_DEPARTURE_SPAN_LABEL	product	identifier	src/v2/app/porkchop/main.ts	480	export const PORKCHOP_DEPARTURE_SPAN_LABEL = `${jdTdbToUtcDateString(GRID_PARAMS.depStartJD)}–${jdTdbToUtcDateString(GRID_PARAMS.depEndJD)}`;
+depStartJD	product	property access	src/v2/app/porkchop/main.ts	480	export const PORKCHOP_DEPARTURE_SPAN_LABEL = `${jdTdbToUtcDateString(GRID_PARAMS.depStartJD)}–${jdTdbToUtcDateString(GRID_PARAMS.depEndJD)}`;
+depEndJD	product	property access	src/v2/app/porkchop/main.ts	480	export const PORKCHOP_DEPARTURE_SPAN_LABEL = `${jdTdbToUtcDateString(GRID_PARAMS.depStartJD)}–${jdTdbToUtcDateString(GRID_PARAMS.depEndJD)}`;
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/main.ts	1072	`Transfer search from Earth departure to ${pageState.bodyLabel}, over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans ${PORKCHOP_DEPARTURE_SPAN_LABEL} departures and ${GRI
+PORKCHOP_DEPARTURE_SPAN_LABEL	product	identifier	src/v2/app/porkchop/main.ts	1072	`Transfer search from Earth departure to ${pageState.bodyLabel}, over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans ${PORKCHOP_DEPARTURE_SPAN_LABEL} departures and ${GRI
+PORKCHOP_GRID_LABEL	product	identifier	src/v2/app/porkchop/main.ts	1081	h('div', { style: 'font-size:12px;color:#cbd5e1;line-height:1.6;' }, `Sampling grid: ${PORKCHOP_GRID_LABEL}`),
+PORKCHOP_C3_GRID_DESCRIPTOR	product	identifier	src/v2/app/porkchop/main.ts	1322	: `Launch-vehicle payload at C3 ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: PORKCHOP_C3_GRID_DESCRIPTOR, refusal: 'not computed', includeGrid: false })} (pinned cell, shown to 3 signifi
+PORKCHOP_C3_GRID_DESCRIPTOR	product	identifier	src/v2/app/porkchop/main.ts	1386	`Launch vehicle provides injection to C3 = ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: PORKCHOP_C3_GRID_DESCRIPTOR, refusal: 'not computed', includeGrid: false })} — embodied in payload
+PORKCHOP_GRID_LABEL	product	identifier	src/v2/app/porkchop/main.ts	1504	: `${stackState.readout.c3.toFixed(6)} km²/s² (${PORKCHOP_GRID_LABEL})`,
+GRID_PARAMS	product	object key (shorthand) + identifier	src/v2/app/porkchop/main.ts	1554	gridParams: GRID_PARAMS,
+gridParams	product	object key	src/v2/app/porkchop/main.ts	1554	gridParams: GRID_PARAMS,
+formatJdC3GridLabel	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	2	import { formatJdC3GridLabel } from '../../boundary/c3-grid.js';
+formatGridDescriptor	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	64	//     (formatGridDescriptor) reads "requested grid" for any grid whose counts are known, so the
+GRID_PARAMS	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	68	//     outbound GRID_PARAMS.
+PORKCHOP_C3_GRID_DESCRIPTOR	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	124	/** The return grid's descriptor, from gridMeta (span and steps), on PORKCHOP_C3_GRID_DESCRIPTOR's pattern. */
+depStartJD	product	property access	src/v2/app/porkchop/return-leg-panel.ts	127	spanStartUtc: isoDateFromJd(meta.depStartJD),
+spanStartUtc	product	object key	src/v2/app/porkchop/return-leg-panel.ts	127	spanStartUtc: isoDateFromJd(meta.depStartJD),
+depEndJD	product	property access	src/v2/app/porkchop/return-leg-panel.ts	128	spanEndUtc: isoDateFromJd(meta.depEndJD),
+spanEndUtc	product	object key	src/v2/app/porkchop/return-leg-panel.ts	128	spanEndUtc: isoDateFromJd(meta.depEndJD),
+depStartJD	product	property access	src/v2/app/porkchop/return-leg-panel.ts	131	departureStepLabel: `${(meta.depEndJD - meta.depStartJD) / (meta.nDep - 1)} d`,
+depEndJD	product	property access	src/v2/app/porkchop/return-leg-panel.ts	131	departureStepLabel: `${(meta.depEndJD - meta.depStartJD) / (meta.nDep - 1)} d`,
+departureStepLabel	product	object key	src/v2/app/porkchop/return-leg-panel.ts	131	departureStepLabel: `${(meta.depEndJD - meta.depStartJD) / (meta.nDep - 1)} d`,
+tofStepLabel	product	object key	src/v2/app/porkchop/return-leg-panel.ts	132	tofStepLabel: `${(meta.tofMaxDays - meta.tofMinDays) / (meta.nTof - 1)} d`,
+formatJdC3GridLabel	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	138	return formatJdC3GridLabel(meta);
+depStartJD	product	property access + object key	src/v2/app/porkchop/return-leg-panel.ts	345	depStartJD: meta.depStartJD,
+depEndJD	product	property access + object key	src/v2/app/porkchop/return-leg-panel.ts	346	depEndJD: meta.depEndJD,
+earthSpan	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	386	const earthSpan = counts.earthSpanCells;
+earthSpan	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	389	if (Number.isFinite(earthSpan) && earthSpan > 0) {
+earthSpan	product	identifier	src/v2/app/porkchop/return-leg-panel.ts	390	body.push(h('div', { key: 'earth-span-count', style: NOTE_STYLE }, earthSpanRefusedText(earthSpan, earthEnd)));
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/porkchop-smoke/main.ts	7	import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+gridParams	product	identifier	src/v2/app/porkchop-smoke/main.ts	65	const gridParams = {
+depStartJD	product	object key	src/v2/app/porkchop-smoke/main.ts	66	depStartJD: utcMidnightToJdTdb('2026-01-01'),
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/porkchop-smoke/main.ts	67	depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+depEndJD	product	object key	src/v2/app/porkchop-smoke/main.ts	67	depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+gridParams	product	object key (shorthand) + identifier	src/v2/app/porkchop-smoke/main.ts	84	gridParams,
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/ui-overlay/overlay.ts	8	import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+buildPorkchopGridParams	product	identifier	src/v2/app/ui-overlay/overlay.ts	159	function buildPorkchopGridParams() {
+depStartJD	product	object key	src/v2/app/ui-overlay/overlay.ts	161	depStartJD: utcMidnightToJdTdb('2026-01-01'),
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/app/ui-overlay/overlay.ts	162	depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+depEndJD	product	object key	src/v2/app/ui-overlay/overlay.ts	162	depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+PHASE_C_PORKCHOP_GRID_PARAMS	product	identifier	src/v2/app/ui-overlay/overlay.ts	170	const PHASE_C_PORKCHOP_GRID_PARAMS = buildPorkchopGridParams();
+buildPorkchopGridParams	product	identifier	src/v2/app/ui-overlay/overlay.ts	170	const PHASE_C_PORKCHOP_GRID_PARAMS = buildPorkchopGridParams();
+PHASE_C_PORKCHOP_GRID_PARAMS	product	object key (shorthand) + identifier	src/v2/app/ui-overlay/overlay.ts	347	gridParams: PHASE_C_PORKCHOP_GRID_PARAMS,
+gridParams	product	object key	src/v2/app/ui-overlay/overlay.ts	347	gridParams: PHASE_C_PORKCHOP_GRID_PARAMS,
+departureStepDays	test	object key	src/v2/boundary/c3-grid.test.mjs	46	departureStepDays: 7,
+formatRequestedC3GridLabel	test	property access	src/v2/boundary/c3-grid.test.mjs	85	assert.notEqual(grid.formatRequestedC3GridLabel(descriptor), grid.formatRequestedC3GridLabel(changed));
+formatGridDimensions	test	property access	src/v2/boundary/c3-grid.test.mjs	90	assert.equal(grid.formatGridDimensions({ nDep: 200, nTof: 100 }), '200×100 grid');
+formatGridDimensions	test	property access	src/v2/boundary/c3-grid.test.mjs	91	assert.equal(grid.formatGridDimensions({ nDep: 731, nTof: 100 }), '731×100 grid');
+formatRequestedC3GridLabel	test	property access	src/v2/boundary/c3-grid.test.mjs	96	const compareLabel = grid.formatRequestedC3GridLabel({
+formatRequestedC3GridLabel	test	property access	src/v2/boundary/c3-grid.test.mjs	106	const changedCompareLabel = grid.formatRequestedC3GridLabel({
+formatJdC3GridLabel	test	property access	src/v2/boundary/c3-grid.test.mjs	118	const porkchopLabel = grid.formatJdC3GridLabel({
+depStartJD	test	object key	src/v2/boundary/c3-grid.test.mjs	119	depStartJD: 2461041.500800741,
+depEndJD	test	object key	src/v2/boundary/c3-grid.test.mjs	120	depEndJD: 2466154.500800741,
+formatJdC3GridLabel	test	property access	src/v2/boundary/c3-grid.test.mjs	126	const changedPorkchopLabel = grid.formatJdC3GridLabel({
+depStartJD	test	object key	src/v2/boundary/c3-grid.test.mjs	127	depStartJD: 2461041.500800741,
+depEndJD	test	object key	src/v2/boundary/c3-grid.test.mjs	128	depEndJD: 2466154.500800741,
+formatJdC3GridLabel	test	property access	src/v2/boundary/c3-grid.test.mjs	141	const label = grid.formatJdC3GridLabel({
+depStartJD	test	object key	src/v2/boundary/c3-grid.test.mjs	142	depStartJD: 2461041.500800741,
+depEndJD	test	object key	src/v2/boundary/c3-grid.test.mjs	143	depEndJD: 2466154.500800741,
+formatJdC3GridLabel	test	property access	src/v2/boundary/c3-grid.test.mjs	150	const changed = grid.formatJdC3GridLabel({
+depStartJD	test	object key	src/v2/boundary/c3-grid.test.mjs	151	depStartJD: 2461041.500800741,
+depEndJD	test	object key	src/v2/boundary/c3-grid.test.mjs	152	depEndJD: 2466154.500800741,
+departureStepDays	product	type member	src/v2/boundary/c3-grid.ts	5	readonly departureStepDays: number;
+departureStepDays	product	type member	src/v2/boundary/c3-grid.ts	27	readonly departureStepDays: number;
+formatStepDays	product	identifier	src/v2/boundary/c3-grid.ts	34	function formatStepDays(days: number): string {
+departureStepDays	product	property access	src/v2/boundary/c3-grid.ts	42	return `${formatStepDays(grid.departureStepDays)} d \u00D7 ${formatStepDays(grid.tofStepDays)} d steps`;
+formatStepDays	product	identifier	src/v2/boundary/c3-grid.ts	42	return `${formatStepDays(grid.departureStepDays)} d \u00D7 ${formatStepDays(grid.tofStepDays)} d steps`;
+formatGridDimensions	product	identifier	src/v2/boundary/c3-grid.ts	48	return `${formatGridDimensions(grid)} \u00B7 ${formatC3GridSteps(grid)}`;
+formatRequestedC3GridLabel	product	identifier	src/v2/boundary/c3-grid.ts	51	export function formatRequestedC3GridLabel(grid: RequestedC3Grid): string {
+departureStepDays	product	object key	src/v2/boundary/c3-grid.ts	56	departureStepDays: departureSpanDays / (grid.nDep - 1),
+formatJdC3GridLabel	product	identifier	src/v2/boundary/c3-grid.ts	61	export function formatJdC3GridLabel(grid: {
+depStartJD	product	type member	src/v2/boundary/c3-grid.ts	62	readonly depStartJD: number;
+depEndJD	product	type member	src/v2/boundary/c3-grid.ts	63	readonly depEndJD: number;
+depStartJD	product	property access	src/v2/boundary/c3-grid.ts	72	departureStepDays: (grid.depEndJD - grid.depStartJD) / (grid.nDep - 1),
+depEndJD	product	property access	src/v2/boundary/c3-grid.ts	72	departureStepDays: (grid.depEndJD - grid.depStartJD) / (grid.nDep - 1),
+departureStepDays	product	object key	src/v2/boundary/c3-grid.ts	72	departureStepDays: (grid.depEndJD - grid.depStartJD) / (grid.nDep - 1),
+departureStepDays	product	object key	src/v2/boundary/c3-grid.ts	80	departureStepDays: metadata.departureGridSpacingDays,
+departureStepDays	product	property access	src/v2/boundary/c3-grid.ts	118	`Cached screening grid: ${formatC3GridSteps(grid)}; departures every ${grid.departureStepDays} d; ` +
+formatGridDimensions	product	identifier	src/v2/boundary/c3-grid.ts	125	export function formatGridDimensions(grid: { readonly nDep: number; readonly nTof: number }): string {
+depStartJdTdb	product	property access	src/v2/porkchop/compare-data.ts	15	//         span.fixtureBounds.first; see CompareDataParams.depStartJdTdb.
+depStartJdTdb	product	type member	src/v2/porkchop/compare-data.ts	83	readonly depStartJdTdb: number;
+depEndJdTdb	product	type member	src/v2/porkchop/compare-data.ts	84	readonly depEndJdTdb: number;
+depStartJD	product	type member	src/v2/porkchop/compare-data.ts	176	readonly depStartJD: number;
+depEndJD	product	type member	src/v2/porkchop/compare-data.ts	177	readonly depEndJD: number;
+depStartJdTdb	product	property access	src/v2/porkchop/compare-data.ts	269	const depCellDays = cellWidth(params.depStartJdTdb, params.depEndJdTdb, params.nDep);
+depEndJdTdb	product	property access	src/v2/porkchop/compare-data.ts	269	const depCellDays = cellWidth(params.depStartJdTdb, params.depEndJdTdb, params.nDep);
+depStartJdTdb	product	property access	src/v2/porkchop/compare-data.ts	289	params.depStartJdTdb < params.earthSpanJdTdb.firstSample ||
+depEndJdTdb	product	property access	src/v2/porkchop/compare-data.ts	290	params.depEndJdTdb > params.earthSpanJdTdb.lastSample
+depStartJdTdb	product	property access	src/v2/porkchop/compare-data.ts	297	`requested departure window JD TDB ${params.depStartJdTdb}–${params.depEndJdTdb} ` +
+depEndJdTdb	product	property access	src/v2/porkchop/compare-data.ts	297	`requested departure window JD TDB ${params.depStartJdTdb}–${params.depEndJdTdb} ` +
+depStartJD	product	object key	src/v2/porkchop/compare-data.ts	322	depStartJD: params.depStartJdTdb,
+depStartJdTdb	product	property access	src/v2/porkchop/compare-data.ts	322	depStartJD: params.depStartJdTdb,
+depEndJD	product	object key	src/v2/porkchop/compare-data.ts	323	depEndJD: params.depEndJdTdb,
+depEndJdTdb	product	property access	src/v2/porkchop/compare-data.ts	323	depEndJD: params.depEndJdTdb,
+depStartJdTdb	product	property access	src/v2/porkchop/compare-data.ts	341	depStartJd: params.depStartJdTdb,
+gridParams	product	identifier	src/v2/porkchop/compare-data.ts	460	const gridParams = {
+depStartJD	product	property access + object key	src/v2/porkchop/compare-data.ts	461	depStartJD: window.depStartJD,
+depEndJD	product	property access + object key	src/v2/porkchop/compare-data.ts	462	depEndJD: window.depEndJD,
+gridParams	product	object key (shorthand) + identifier	src/v2/porkchop/compare-data.ts	471	gridParams,
+depStartJD	product	property access + object key	src/v2/porkchop/compare-data.ts	483	depStartJD: window.depStartJD,
+depEndJD	product	property access + object key	src/v2/porkchop/compare-data.ts	484	depEndJD: window.depEndJD,
+N_DEP	test	identifier	src/v2/porkchop/compare-support.test.mjs	64	const N_DEP = 6;
+N_TOF	test	identifier	src/v2/porkchop/compare-support.test.mjs	65	const N_TOF = 3;
+N_DEP	test	identifier	src/v2/porkchop/compare-support.test.mjs	76	depStartJdTdb: START_JD, depEndJdTdb: START_JD + 50, nDep: N_DEP, nTof: N_TOF,
+N_TOF	test	object key (shorthand) + identifier	src/v2/porkchop/compare-support.test.mjs	76	depStartJdTdb: START_JD, depEndJdTdb: START_JD + 50, nDep: N_DEP, nTof: N_TOF,
+depStartJdTdb	test	object key	src/v2/porkchop/compare-support.test.mjs	76	depStartJdTdb: START_JD, depEndJdTdb: START_JD + 50, nDep: N_DEP, nTof: N_TOF,
+depEndJdTdb	test	object key	src/v2/porkchop/compare-support.test.mjs	76	depStartJdTdb: START_JD, depEndJdTdb: START_JD + 50, nDep: N_DEP, nTof: N_TOF,
+N_DEP	test	identifier	src/v2/porkchop/compare-support.test.mjs	82	* Stub solver. The first N_DEP * N_TOF calls are the outbound grid (dep outer, tof inner);
+N_TOF	test	identifier	src/v2/porkchop/compare-support.test.mjs	82	* Stub solver. The first N_DEP * N_TOF calls are the outbound grid (dep outer, tof inner);
+N_DEP	test	identifier	src/v2/porkchop/compare-support.test.mjs	96	const outboundCount = N_DEP * N_TOF;
+N_TOF	test	identifier	src/v2/porkchop/compare-support.test.mjs	96	const outboundCount = N_DEP * N_TOF;
+N_TOF	test	identifier	src/v2/porkchop/compare-support.test.mjs	99	const c3 = outboundC3(Math.floor(index / N_TOF), index % N_TOF);
+N_TOF	test	identifier	src/v2/porkchop/compare-support.test.mjs	118	const cell = probe.grid.cells[depIdx * N_TOF + tofIdx];
+N_DEP	test	identifier	src/v2/porkchop/compare-support.test.mjs	150	assert.equal(on.grid.cells.length, N_DEP * N_TOF, 'the raw grid keeps every cell');
+N_TOF	test	identifier	src/v2/porkchop/compare-support.test.mjs	150	assert.equal(on.grid.cells.length, N_DEP * N_TOF, 'the raw grid keeps every cell');
+depStartJD	test	property access	src/v2/porkchop/compare-support.test.mjs	221	assert.ok(Math.abs(grid.depStartJD - (arrivalJd + 8)) < 1e-6, 'window starts 8 d after the outbound arrival');
+depEndJD	test	property access	src/v2/porkchop/compare-support.test.mjs	222	assert.ok(Math.abs(grid.depEndJD - (arrivalJd + 730.5)) < 1e-6, 'window ends 730.5 d after the outbound arrival');
+depStartJD	test	property access	src/v2/porkchop/compare-support.test.mjs	236	const step = (grid.depEndJD - grid.depStartJD) / 199;
+depEndJD	test	property access	src/v2/porkchop/compare-support.test.mjs	236	const step = (grid.depEndJD - grid.depStartJD) / 199;
+depStartJD	test	property access	src/v2/porkchop/compare-support.test.mjs	238	for (let i = 0; i < 200; i += 1) if (grid.depStartJD + i * step >= supportBoundary.encounterJd) afterSupportDepartures += 1;
+depStartJdTdb	test	object key	src/v2/porkchop/compare-support.test.mjs	275	depStartJdTdb: jdTdb('2026-01-01'), depEndJdTdb: jdTdb('2040-01-01'), nDep: 731, nTof: 100,
+depEndJdTdb	test	object key	src/v2/porkchop/compare-support.test.mjs	275	depStartJdTdb: jdTdb('2026-01-01'), depEndJdTdb: jdTdb('2040-01-01'), nDep: 731, nTof: 100,
+gridParams	product	string literal	src/v2/porkchop/composite-grid.ts	85	* same `gridParams`. A mismatch throws rather than silently mis-pairing cells.
+gridParams	test	object key	src/v2/porkchop/dual-m-compute.test.mjs	65	gridParams: {
+depStartJD	test	object key	src/v2/porkchop/dual-m-compute.test.mjs	66	depStartJD: 2461041.5,
+depEndJD	test	object key	src/v2/porkchop/dual-m-compute.test.mjs	67	depEndJD: 2466154.5,
+gridParams	test	property access	src/v2/porkchop/dual-m-compute.test.mjs	169	assert.deepEqual(call.gridParams, REQUEST.gridParams);
+gridParams	test	object key	src/v2/porkchop/dual-m-compute.test.mjs	206	gridParams: {
+gridParams	test	property access	src/v2/porkchop/dual-m-compute.test.mjs	207	...REQUEST.gridParams,
+gridParams	product	type member	src/v2/porkchop/dual-m-compute.ts	37	readonly gridParams: PorkchopGridParams;
+gridParams	product	property access + object key	src/v2/porkchop/dual-m-compute.ts	59	gridParams: request.gridParams,
+gridParams	product	property access + object key	src/v2/porkchop/dual-m-compute.ts	66	gridParams: request.gridParams,
+gridParams	product	type member	src/v2/porkchop/dual-m-compute.ts	75	readonly gridParams: PorkchopReturnGridParams;
+gridParams	product	property access + object key	src/v2/porkchop/dual-m-compute.ts	95	gridParams: request.gridParams,
+gridParams	product	property access + object key	src/v2/porkchop/dual-m-compute.ts	103	gridParams: request.gridParams,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	332	{ depStartJD: modules.J2000_TDB_JULIAN_DATE, depEndJD: modules.J2000_TDB_JULIAN_DATE, tofMinDays: 200, tofMaxDays: 200, nDep: 1, nTof: 1 },
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	332	{ depStartJD: modules.J2000_TDB_JULIAN_DATE, depEndJD: modules.J2000_TDB_JULIAN_DATE, tofMinDays: 200, tofMaxDays: 200, nDep: 1, nTof: 1 },
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	371	depStartJD: modules.J2000_TDB_JULIAN_DATE,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	372	depEndJD: modules.J2000_TDB_JULIAN_DATE,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	414	depStartJD: depJD,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	415	depEndJD: depJD,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	472	depStartJD: modules.J2000_TDB_JULIAN_DATE,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	473	depEndJD: modules.J2000_TDB_JULIAN_DATE,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	522	depStartJD: modules.J2000_TDB_JULIAN_DATE,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	523	depEndJD: modules.J2000_TDB_JULIAN_DATE,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	581	depStartJD: modules.J2000_TDB_JULIAN_DATE,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	582	depEndJD: modules.J2000_TDB_JULIAN_DATE,
+depStartJD	test	property access	src/v2/porkchop/grid-compute.test.mjs	628	assert.equal(paired.depStartJD, modules.J2000_TDB_JULIAN_DATE + 1008);
+depEndJD	test	property access	src/v2/porkchop/grid-compute.test.mjs	629	assert.equal(paired.depEndJD, modules.J2000_TDB_JULIAN_DATE + 1730.5);
+depStartJD	test	property access	src/v2/porkchop/grid-compute.test.mjs	635	const boundary = { encounterJd: paired.depStartJD, encounterDateLabel: '2028-10-01', encounterBody: '99942' };
+depStartJD	test	property access	src/v2/porkchop/grid-compute.test.mjs	636	assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD - 1, boundary), false);
+depStartJD	test	property access	src/v2/porkchop/grid-compute.test.mjs	637	assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD, boundary), true);
+depStartJD	test	property access	src/v2/porkchop/grid-compute.test.mjs	638	assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD + 1, boundary), true);
+depStartJD	test	property access	src/v2/porkchop/grid-compute.test.mjs	639	assert.equal(modules.isReturnDepartureAfterSupport(paired.depStartJD, undefined), null);
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	648	depStartJD: depJD,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	649	depEndJD: depJD,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	749	depStartJD: expectedCase.depJD,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	750	depEndJD: expectedCase.depJD,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	787	depStartJD: depJD,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	788	depEndJD: depJD,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	818	depStartJD: reference.depJD,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	819	depEndJD: reference.depJD,
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	849	depStartJD: depJD,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	850	depEndJD: depJD,
+gridParams	test	object key	src/v2/porkchop/grid-compute.test.mjs	972	gridParams: {
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	973	depStartJD: 2451545,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	974	depEndJD: 2451545,
+gridParams	test	object key	src/v2/porkchop/grid-compute.test.mjs	1123	gridParams: {
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	1124	depStartJD: 2451545,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	1125	depEndJD: 2451545,
+gridParams	test	object key	src/v2/porkchop/grid-compute.test.mjs	1228	gridParams: {
+depStartJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	1229	depStartJD: modules.J2000_TDB_JULIAN_DATE,
+depEndJD	test	object key	src/v2/porkchop/grid-compute.test.mjs	1230	depEndJD: modules.J2000_TDB_JULIAN_DATE,
+gridParams	test	object key	src/v2/porkchop/grid-compute.test.mjs	1271	gridParams: {},
+depStartJD	product	type member	src/v2/porkchop/grid-compute.ts	27	readonly depStartJD: number;
+depEndJD	product	type member	src/v2/porkchop/grid-compute.ts	28	readonly depEndJD: number;
+gridParams	product	object key	src/v2/porkchop/grid-compute.ts	360	gridParams: PorkchopGridParams,
+depStartJD	product	property access	src/v2/porkchop/grid-compute.ts	365	const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
+depEndJD	product	property access	src/v2/porkchop/grid-compute.ts	365	const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
+gridParams	product	identifier	src/v2/porkchop/grid-compute.ts	365	const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
+gridParams	product	identifier	src/v2/porkchop/grid-compute.ts	366	const tofGridDays = buildLinspace(gridParams.tofMinDays, gridParams.tofMaxDays, gridParams.nTof);
+gridParams	product	object key	src/v2/porkchop/grid-compute.ts	450	gridParams: PorkchopReturnGridParams,
+depStartJD	product	property access	src/v2/porkchop/grid-compute.ts	457	const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
+depEndJD	product	property access	src/v2/porkchop/grid-compute.ts	457	const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
+gridParams	product	identifier	src/v2/porkchop/grid-compute.ts	457	const depGridJd = buildLinspace(gridParams.depStartJD, gridParams.depEndJD, gridParams.nDep);
+gridParams	product	identifier	src/v2/porkchop/grid-compute.ts	458	const tofGridDays = buildLinspace(gridParams.tofMinDays, gridParams.tofMaxDays, gridParams.nTof);
+gridParams	product	identifier	src/v2/porkchop/grid-compute.ts	533	gridParams.supportBoundary,
+GRID_PARAMS	product	identifier	src/v2/porkchop/grid-span.ts	3	* builds its GRID_PARAMS from these, and the catalog footer quotes the same end
+PORKCHOP_DEPARTURE_START_UTC	product	identifier	src/v2/porkchop/grid-span.ts	6	export const PORKCHOP_DEPARTURE_START_UTC = '2026-01-01';
+PORKCHOP_DEPARTURE_END_UTC	product	identifier	src/v2/porkchop/grid-span.ts	7	export const PORKCHOP_DEPARTURE_END_UTC = '2040-01-01';
+gridParams	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	93	const result = quiet(() => m.grid.computeReturnPorkchopGrid(args.bodyElements, args.gridParams, args.M, kernelDeps(m), earthMax, args.bodyMetadata));
+depStartJD	test	property access + object key	src/v2/porkchop/paired-return-controller.test.mjs	126	const params = { depStartJD: w.depStartJD, depEndJD: w.depEndJD, tofMinDays: w.tofMinDays, tofMaxDays: w.tofMaxDays, nDep: w.nDep, nTof: w.nTof, supportBoundary };
+depEndJD	test	property access + object key	src/v2/porkchop/paired-return-controller.test.mjs	126	const params = { depStartJD: w.depStartJD, depEndJD: w.depEndJD, tofMinDays: w.tofMinDays, tofMaxDays: w.tofMaxDays, nDep: w.nDep, nTof: w.nTof, supportBoundary };
+gridParams	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	188	const g = client.calls[0].gridParams;
+depStartJD	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	192	assert.ok(Math.abs(g.depStartJD - (arrival + 8)) < 1e-6);
+depEndJD	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	193	assert.ok(Math.abs(g.depEndJD - (arrival + 730.5)) < 1e-6);
+depStartJD	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	272	assert.equal(client.calls[2].gridParams.depStartJD > A.depJD + A.tofDays + 8 + 400, true);
+gridParams	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	272	assert.equal(client.calls[2].gridParams.depStartJD > A.depJD + A.tofDays + 8 + 400, true);
+depStartJD	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	299	const startJds = client.calls.map((c) => c.gridParams.depStartJD);
+gridParams	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	299	const startJds = client.calls.map((c) => c.gridParams.depStartJD);
+depStartJD	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	304	assert.ok(Math.abs(client.calls[3].gridParams.depStartJD - startJds[2]) < 1e-6);
+gridParams	test	property access	src/v2/porkchop/paired-return-controller.test.mjs	304	assert.ok(Math.abs(client.calls[3].gridParams.depStartJD - startJds[2]) < 1e-6);
+depStartJD	product	type member	src/v2/porkchop/paired-return-controller.ts	43	readonly depStartJD: number;
+depEndJD	product	type member	src/v2/porkchop/paired-return-controller.ts	44	readonly depEndJD: number;
+gridParams	product	object key	src/v2/porkchop/paired-return-controller.ts	167	gridParams: {
+depStartJD	product	property access + object key	src/v2/porkchop/paired-return-controller.ts	168	depStartJD: window.depStartJD,
+depEndJD	product	property access + object key	src/v2/porkchop/paired-return-controller.ts	169	depEndJD: window.depEndJD,
+depStartJD	product	property access + object key	src/v2/porkchop/paired-return-controller.ts	187	depStartJD: window.depStartJD,
+depEndJD	product	property access + object key	src/v2/porkchop/paired-return-controller.ts	188	depEndJD: window.depEndJD,
+gridParams	test	identifier	src/v2/porkchop/porkchop-client.test.mjs	92	const gridParams = {
+depStartJD	test	object key	src/v2/porkchop/porkchop-client.test.mjs	93	depStartJD: 2451545,
+depEndJD	test	object key	src/v2/porkchop/porkchop-client.test.mjs	94	depEndJD: 2451545,
+gridParams	test	object key (shorthand) + identifier	src/v2/porkchop/porkchop-client.test.mjs	115	gridParams,
+gridParams	test	object key (shorthand) + identifier	src/v2/porkchop/porkchop-client.test.mjs	130	gridParams,
+gridParams	test	object key (shorthand) + identifier	src/v2/porkchop/porkchop-client.test.mjs	144	gridParams,
+gridParams	product	type member	src/v2/porkchop/porkchop-client.ts	21	readonly gridParams: PorkchopGridParams;
+gridParams	product	type member	src/v2/porkchop/porkchop-client.ts	28	readonly gridParams: PorkchopReturnGridParams;
+gridParams	product	identifier	src/v2/porkchop/porkchop-client.ts	108	async computeGrid({ direction, bodyId, bodyElements, gridParams, M }) {
+gridParams	product	object key (shorthand) + identifier	src/v2/porkchop/porkchop-client.ts	123	gridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-client.ts	134	async computeReturnGrid({ direction, bodyId, bodyElements, gridParams, M, bodyMetadata }) {
+gridParams	product	object key (shorthand) + identifier	src/v2/porkchop/porkchop-client.ts	149	gridParams,
+formatJdC3GridLabel	product	identifier	src/v2/porkchop/porkchop-view.ts	4	import { formatJdC3GridLabel } from '../boundary/c3-grid.js';
+gridParams	product	type member	src/v2/porkchop/porkchop-view.ts	162	readonly gridParams: PorkchopGridParams;
+gridParams	product	object key	src/v2/porkchop/porkchop-view.ts	318	gridParams: PorkchopGridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	320	if (depIndex < 0 || depIndex >= gridParams.nDep || tofIndex < 0 || tofIndex >= gridParams.nTof) {
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	323	return cells[depIndex * gridParams.nTof + tofIndex] ?? null;
+gridParams	product	object key	src/v2/porkchop/porkchop-view.ts	330	gridParams: PorkchopGridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	339	gridParams.nDep - 1,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	340	Math.floor((x / rect.width) * gridParams.nDep),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	343	gridParams.nTof - 1,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	344	Math.floor((y / rect.height) * gridParams.nTof),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	346	const tofIndex = gridParams.nTof - 1 - rowFromTop;
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	347	return getCellAtGridIndices(depIndex, tofIndex, cells, gridParams);
+gridParams	product	object key	src/v2/porkchop/porkchop-view.ts	354	gridParams: PorkchopGridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	356	const depStep = gridParams.nDep <= 1
+depStartJD	product	property access	src/v2/porkchop/porkchop-view.ts	358	: (gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1);
+depEndJD	product	property access	src/v2/porkchop/porkchop-view.ts	358	: (gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	358	: (gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	359	const tofStep = gridParams.nTof <= 1
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	361	: (gridParams.tofMaxDays - gridParams.tofMinDays) / (gridParams.nTof - 1);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	365	gridParams.nDep - 1,
+depStartJD	product	property access	src/v2/porkchop/porkchop-view.ts	366	Math.max(0, Math.round((targetDepJD - gridParams.depStartJD) / depStep)),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	366	Math.max(0, Math.round((targetDepJD - gridParams.depStartJD) / depStep)),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	371	gridParams.nTof - 1,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	372	Math.max(0, Math.round((targetTofDays - gridParams.tofMinDays) / tofStep)),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	374	return getCellAtGridIndices(depIndex, tofIndex, cells, gridParams);
+gridParams	product	object key	src/v2/porkchop/porkchop-view.ts	424	gridParams: PorkchopGridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	426	const depStep = gridParams.nDep <= 1
+depStartJD	product	property access	src/v2/porkchop/porkchop-view.ts	428	: (gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1);
+depEndJD	product	property access	src/v2/porkchop/porkchop-view.ts	428	: (gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	428	: (gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	429	const tofStep = gridParams.nTof <= 1
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	431	: (gridParams.tofMaxDays - gridParams.tofMinDays) / (gridParams.nTof - 1);
+depStartJD	product	property access	src/v2/porkchop/porkchop-view.ts	434	: Math.round((cell.depJD - gridParams.depStartJD) / depStep);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	434	: Math.round((cell.depJD - gridParams.depStartJD) / depStep);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	437	: Math.round((cell.tofDays - gridParams.tofMinDays) / tofStep);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	439	if (depIndex < 0 || depIndex >= gridParams.nDep || tofIndex < 0 || tofIndex >= gridParams.nTof) {
+gridParams	product	object key	src/v2/porkchop/porkchop-view.ts	449	gridParams: PorkchopGridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	451	return getDisplayCoordinatesForGridPoint(depIndex, tofIndex, gridParams);
+gridParams	product	object key	src/v2/porkchop/porkchop-view.ts	457	gridParams: PorkchopGridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	459	const cellWidth = DISPLAY_WIDTH / gridParams.nDep;
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	460	const cellHeight = DISPLAY_HEIGHT / gridParams.nTof;
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	461	const rowFromTop = gridParams.nTof - 1 - tofIndex;
+gridParams	product	object key	src/v2/porkchop/porkchop-view.ts	569	gridParams: PorkchopGridParams,
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	595	for (let depIndex = 0; depIndex < gridParams.nDep - 1; depIndex += 1) {
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	596	for (let tofIndex = 0; tofIndex < gridParams.nTof - 1; tofIndex += 1) {
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	597	const bottomLeft = getCellAtGridIndices(depIndex, tofIndex, cells, gridParams);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	598	const bottomRight = getCellAtGridIndices(depIndex + 1, tofIndex, cells, gridParams);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	599	const topRight = getCellAtGridIndices(depIndex + 1, tofIndex + 1, cells, gridParams);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	600	const topLeft = getCellAtGridIndices(depIndex, tofIndex + 1, cells, gridParams);
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	625	() => getDisplayCoordinatesForGridPoint(depIndex + interpolateEdge(level, v0, v1), tofIndex, gridParams),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	626	() => getDisplayCoordinatesForGridPoint(depIndex + 1, tofIndex + interpolateEdge(level, v1, v2), gridParams),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	627	() => getDisplayCoordinatesForGridPoint(depIndex + interpolateEdge(level, v3, v2), tofIndex + 1, gridParams),
+gridParams	product	identifier	src/v2/porkchop/porkchop-view.ts	628	() => getDisplayCoordinatesForGridPoint(depIndex, tofIndex + interpolateEdge(level, v0, v3), gridParams),
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	713	const kind = boundaryCaptionKind(cells, props.gridParams, boundary);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	721	}, [cells, props.gridParams, props.supportBoundary]);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	723	() => (cells === null ? [] : buildContourSegments(cells, props.gridParams, C3_CONTOUR_LEVELS, getSelectedBranchC3)),
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	724	[cells, props.gridParams],
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	728	() => (cells === null ? [] : buildContourSegments(cells, props.gridParams, dlaContourLevels, getSelectedBranchDla)),
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	729	[cells, dlaContourLevels, props.gridParams],
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	732	() => (m1Cells === null ? [] : buildContourSegments(m1Cells, props.gridParams, C3_CONTOUR_LEVELS, getSelectedBranchC3)),
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	733	[m1Cells, props.gridParams],
+gridParams	product	property access + object key	src/v2/porkchop/porkchop-view.ts	759	gridParams: props.gridParams,
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	800	}, [props.client, props.bodyId, props.bodyElements, props.gridParams, props.M, familyToggleEnabled, m1ContourLayerEnabled, propagation]);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	843	for (let depIndex = 0; depIndex < props.gridParams.nDep; depIndex += 1) {
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	844	for (let tofIndex = 0; tofIndex < props.gridParams.nTof; tofIndex += 1) {
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	845	const cell = cells[depIndex * props.gridParams.nTof + tofIndex];
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	848	const rowFromTop = props.gridParams.nTof - 1 - tofIndex;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	867	const cellWidthPx = DISPLAY_WIDTH / props.gridParams.nDep;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	868	const cellHeightPx = DISPLAY_HEIGHT / props.gridParams.nTof;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	871	for (let depIndex = 0; depIndex < props.gridParams.nDep; depIndex += 1) {
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	872	for (let tofIndex = 0; tofIndex < props.gridParams.nTof; tofIndex += 1) {
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	873	const cell = cells[depIndex * props.gridParams.nTof + tofIndex];
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	877	const rowFromTop = props.gridParams.nTof - 1 - tofIndex;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	889	for (const run of boundaryCurveRuns(cells, props.gridParams, boundary)) {
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	891	const { x, y } = getDisplayCoordinatesForGridPoint(point.depIndex, point.tofIndex, props.gridParams);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	908	const cellWidthPx = DISPLAY_WIDTH / props.gridParams.nDep;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	909	const cellHeightPx = DISPLAY_HEIGHT / props.gridParams.nTof;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	917	for (let depIndex = 0; depIndex < props.gridParams.nDep; depIndex += 1) {
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	918	for (let tofIndex = 0; tofIndex < props.gridParams.nTof; tofIndex += 1) {
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	919	const cell = cells[depIndex * props.gridParams.nTof + tofIndex];
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	923	const rowFromTop = props.gridParams.nTof - 1 - tofIndex;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1000	const indices = getGridIndicesForCell(cell, props.gridParams);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1007	props.gridParams,
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1021	}, [cells, contourSegments, dlaContourSegments, extremes, familyMode, familyToggleEnabled, hoverCell, m1ContourLayerEnabled, m1ContourSegments, pinnedCell, props.gridParams, props.showDlaContours, pro
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1030	const cell = getCellAtCoordinates(event, canvas, cells, props.gridParams);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1040	}, [cells, pinCell, props.gridParams]);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1049	const cell = getCellAtCoordinates(event, canvas, cells, props.gridParams);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1069	}, [cells, props.gridParams]);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1079	props.gridParams,
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1084	}, [cells, pinCell, props.gridParams, props.validatedTarget]);
+depEndJD	product	property access	src/v2/porkchop/porkchop-view.ts	1181	const depEndLabel = formatJdTdb(props.gridParams.depEndJD);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1181	const depEndLabel = formatJdTdb(props.gridParams.depEndJD);
+depStartJD	product	property access	src/v2/porkchop/porkchop-view.ts	1182	const depStartLabel = formatJdTdb(props.gridParams.depStartJD);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1182	const depStartLabel = formatJdTdb(props.gridParams.depStartJD);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1183	const tofMinLabel = `${formatNumber(props.gridParams.tofMinDays, 1)} d`;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1184	const tofMaxLabel = `${formatNumber(props.gridParams.tofMaxDays, 1)} d`;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1216	const indices = getGridIndicesForCell(globalMinimumCell, props.gridParams);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1222	const cellWidth = canvasRect.width / props.gridParams.nDep;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1223	const cellHeight = canvasRect.height / props.gridParams.nTof;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1224	const rowFromTop = props.gridParams.nTof - 1 - indices.tofIndex;
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1238	}, [globalMinimumCell, props.gridParams, props.onGlobalMinimumCellRectChange]);
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1371	props.gridParams,
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1529	: `${formatNumber(entry.c3, 6)} km²/s² (${formatJdC3GridLabel(props.gridParams)}) · ${c3FamilyLabel} · Departure ${formatJdTdb(entry.cell.depJD)} · TOF ${formatNumber(entry.cell.tofDays, 3)} d` +
+formatJdC3GridLabel	product	identifier	src/v2/porkchop/porkchop-view.ts	1529	: `${formatNumber(entry.c3, 6)} km²/s² (${formatJdC3GridLabel(props.gridParams)}) · ${c3FamilyLabel} · Departure ${formatJdTdb(entry.cell.depJD)} · TOF ${formatNumber(entry.cell.tofDays, 3)} d` +
+gridParams	product	property access	src/v2/porkchop/porkchop-view.ts	1578	: `${formatNumber(pinnedReadout.c3, 6)} km²/s² (${formatJdC3GridLabel(props.gridParams)})`,
+formatJdC3GridLabel	product	identifier	src/v2/porkchop/porkchop-view.ts	1578	: `${formatNumber(pinnedReadout.c3, 6)} km²/s² (${formatJdC3GridLabel(props.gridParams)})`,
+gridParams	product	type member	src/v2/porkchop/porkchop.worker.ts	33	readonly gridParams: PorkchopGridParams;
+gridParams	product	type member	src/v2/porkchop/porkchop.worker.ts	42	readonly gridParams: PorkchopReturnGridParams;
+gridParams	product	property access	src/v2/porkchop/porkchop.worker.ts	254	message.gridParams,
+gridParams	product	property access	src/v2/porkchop/porkchop.worker.ts	290	message.gridParams,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	176	const gridParams = {
+depStartJD	test	object key	src/v2/porkchop/propagation-guard.test.mjs	177	depStartJD: REQUESTED_START_JD,
+depEndJD	test	object key	src/v2/porkchop/propagation-guard.test.mjs	178	depEndJD: REQUESTED_START_JD + 28.016438356164384,
+depStartJD	test	property access	src/v2/porkchop/propagation-guard.test.mjs	185	depStartJdTdb: gridParams.depStartJD,
+depStartJdTdb	test	object key	src/v2/porkchop/propagation-guard.test.mjs	185	depStartJdTdb: gridParams.depStartJD,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	185	depStartJdTdb: gridParams.depStartJD,
+depEndJD	test	property access	src/v2/porkchop/propagation-guard.test.mjs	186	depEndJdTdb: gridParams.depEndJD,
+depEndJdTdb	test	object key	src/v2/porkchop/propagation-guard.test.mjs	186	depEndJdTdb: gridParams.depEndJD,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	186	depEndJdTdb: gridParams.depEndJD,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	187	nDep: gridParams.nDep,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	188	nTof: gridParams.nTof,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	189	tofMinDays: gridParams.tofMinDays,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	190	tofMaxDays: gridParams.tofMaxDays,
+gridParams	test	identifier	src/v2/porkchop/propagation-guard.test.mjs	230	const historical = gridCompute.computePorkchopGrid(body.elements, gridParams, 0, deps);
+earthSpan	product	type member	src/v2/porkchop/return-cell-counts.ts	43	earthSpan: boolean;
+earthSpan	product	object key	src/v2/porkchop/return-cell-counts.ts	59	tally = { earthSpan: false, selectable: 0, afterSupport: 0 };
+earthSpan	product	property access	src/v2/porkchop/return-cell-counts.ts	62	if (cell.status === 'earth-span') tally.earthSpan = true;
+earthSpan	product	property access	src/v2/porkchop/return-cell-counts.ts	75	if (tally.earthSpan) earthSpanCells += 1;
+depStartJD	test	property access + object key	src/v2/porkchop/return-grid-export.test.mjs	77	grid: { nDep, nTof, depStartJD: w.depStartJD, depEndJD: w.depEndJD, tofMinDays: w.tofMinDays, tofMaxDays: w.tofMaxDays, stayMinDays: 8, stayMaxDays: 730.5, earthMaxTdbSeconds: earthMax },
+depEndJD	test	property access + object key	src/v2/porkchop/return-grid-export.test.mjs	77	grid: { nDep, nTof, depStartJD: w.depStartJD, depEndJD: w.depEndJD, tofMinDays: w.tofMinDays, tofMaxDays: w.tofMaxDays, stayMinDays: 8, stayMaxDays: 730.5, earthMaxTdbSeconds: earthMax },
+earthSpan	test	identifier	src/v2/porkchop/return-grid-export.test.mjs	247	const earthSpan = new Set();
+earthSpan	test	identifier	src/v2/porkchop/return-grid-export.test.mjs	253	if (cell.status === 'earth-span') earthSpan.add(key);
+earthSpan	test	identifier	src/v2/porkchop/return-grid-export.test.mjs	259	return { earthSpanCells: earthSpan.size, hiddenCells: hidden.size, refusedThroughSunTransfers: throughSun };
+depStartJD	test	object key	src/v2/porkchop/return-grid-export.test.mjs	310	grid: { nDep: 4, nTof: 1, depStartJD: 2461041.5, depEndJD: 2461044.5, tofMinDays: 300, tofMaxDays: 300, stayMinDays: 8, stayMaxDays: 730.5, earthMaxTdbSeconds: 1e12 },
+depEndJD	test	object key	src/v2/porkchop/return-grid-export.test.mjs	310	grid: { nDep: 4, nTof: 1, depStartJD: 2461041.5, depEndJD: 2461044.5, tofMinDays: 300, tofMaxDays: 300, stayMinDays: 8, stayMaxDays: 730.5, earthMaxTdbSeconds: 1e12 },
+depStartJD	product	property access	src/v2/porkchop/return-grid-export.ts	52	'grid.depStartJD': JULIAN_DATE_UNIT,
+depEndJD	product	property access	src/v2/porkchop/return-grid-export.ts	53	'grid.depEndJD': JULIAN_DATE_UNIT,
+depStartJD	product	type member	src/v2/porkchop/return-grid-export.ts	90	readonly depStartJD: number;
+depEndJD	product	type member	src/v2/porkchop/return-grid-export.ts	91	readonly depEndJD: number;
+depStartJD	product	object key	src/v2/porkchop/return-selection.ts	49	depStartJD: J2000_TDB_JULIAN_DATE + departureStartTdbSeconds / SECONDS_PER_DAY,
+depEndJD	product	object key	src/v2/porkchop/return-selection.ts	50	depEndJD: J2000_TDB_JULIAN_DATE + departureEndTdbSeconds / SECONDS_PER_DAY,
+GRID_PARAMS	test	identifier	src/v2/porkchop/support-boundary.test.mjs	22	// Dedicated page geometry (app/porkchop/main.ts GRID_PARAMS): 2026-01-01 → 2040-01-01 TDB, 182.5–1826.25 d.
+depStartJD	test	object key	src/v2/porkchop/support-boundary.test.mjs	30	depStartJD: utcMidnightToJdTdb('2026-01-01'),
+depEndJD	test	object key	src/v2/porkchop/support-boundary.test.mjs	31	depEndJD: utcMidnightToJdTdb('2040-01-01'),
+depStartJD	test	property access	src/v2/porkchop/support-boundary.test.mjs	44	const deps = linspace(grid.depStartJD, grid.depEndJD, grid.nDep);
+depEndJD	test	property access	src/v2/porkchop/support-boundary.test.mjs	44	const deps = linspace(grid.depStartJD, grid.depEndJD, grid.nDep);
+depStartJD	test	property access	src/v2/porkchop/support-boundary.test.mjs	99	assert.ok(b.encounterJd > GRID.depStartJD && b.encounterJd < GRID.depEndJD);
+depEndJD	test	property access	src/v2/porkchop/support-boundary.test.mjs	99	assert.ok(b.encounterJd > GRID.depStartJD && b.encounterJd < GRID.depEndJD);
+depStartJD	test	property access	src/v2/porkchop/support-boundary.test.mjs	131	const before = { encounterJd: GRID.depStartJD - 1, encounterDateLabel: '2025-12-31', encounterBody: 'Earth' };
+depEndJD	test	property access	src/v2/porkchop/support-boundary.test.mjs	132	const after = { encounterJd: GRID.depEndJD + GRID.tofMaxDays + 1, encounterDateLabel: '2045-01-02', encounterBody: 'Earth' };
+GRID_PARAMS	test	identifier	src/v2/porkchop/supported-filter.test.mjs	297	// cells read from app/porkchop/main.ts's own GRID_PARAMS, boundary read from the
+PORKCHOP_DEPARTURE_START_UTC	test	identifier	src/v2/porkchop/supported-filter.test.mjs	331	const depStartUtc = /PORKCHOP_DEPARTURE_START_UTC = '([^']+)'/.exec(gridSpanSource)[1];
+PORKCHOP_DEPARTURE_END_UTC	test	identifier	src/v2/porkchop/supported-filter.test.mjs	332	const depEndUtc = /PORKCHOP_DEPARTURE_END_UTC = '([^']+)'/.exec(gridSpanSource)[1];
+depStartJdTdb	test	identifier	src/v2/porkchop/supported-filter.test.mjs	333	const depStartJdTdb = jdTdb(depStartUtc);
+depEndJdTdb	test	identifier	src/v2/porkchop/supported-filter.test.mjs	334	const depEndJdTdb = jdTdb(depEndUtc);
+depStartJdTdb	test	identifier	src/v2/porkchop/supported-filter.test.mjs	335	const depCellDays = (depEndJdTdb - depStartJdTdb) / (nDep - 1);
+depEndJdTdb	test	identifier	src/v2/porkchop/supported-filter.test.mjs	335	const depCellDays = (depEndJdTdb - depStartJdTdb) / (nDep - 1);
+depStartJdTdb	test	identifier	src/v2/porkchop/supported-filter.test.mjs	337	const geometry = { nDep, nTof, depStartJd: depStartJdTdb, depCellDays, tofMinDays, tofCellDays };
+depStartJD	test	object key	src/v2/porkchop/supported-filter.test.mjs	338	const gridParams = { depStartJD: depStartJdTdb, depEndJD: depEndJdTdb, tofMinDays, tofMaxDays, nDep, nTof };
+depEndJD	test	object key	src/v2/porkchop/supported-filter.test.mjs	338	const gridParams = { depStartJD: depStartJdTdb, depEndJD: depEndJdTdb, tofMinDays, tofMaxDays, nDep, nTof };
+depStartJdTdb	test	identifier	src/v2/porkchop/supported-filter.test.mjs	338	const gridParams = { depStartJD: depStartJdTdb, depEndJD: depEndJdTdb, tofMinDays, tofMaxDays, nDep, nTof };
+depEndJdTdb	test	identifier	src/v2/porkchop/supported-filter.test.mjs	338	const gridParams = { depStartJD: depStartJdTdb, depEndJD: depEndJdTdb, tofMinDays, tofMaxDays, nDep, nTof };
+gridParams	test	identifier	src/v2/porkchop/supported-filter.test.mjs	338	const gridParams = { depStartJD: depStartJdTdb, depEndJD: depEndJdTdb, tofMinDays, tofMaxDays, nDep, nTof };
+gridParams	test	identifier	src/v2/porkchop/supported-filter.test.mjs	339	void geometry; // computePorkchopGrid takes gridParams directly; geometry kept for clarity/parity with other tests.
+gridParams	test	identifier	src/v2/porkchop/supported-filter.test.mjs	345	const gridM1 = m.computePorkchopGrid(body1620.elements, gridParams, 1, deps);
+depStartJD	test	object key	src/v2/porkchop/through-sun-status.test.mjs	77	depStartJD: 2451545, depEndJD: 2451545, tofMinDays: 200, tofMaxDays: 200, nDep: 1, nTof: 1,
+depEndJD	test	object key	src/v2/porkchop/through-sun-status.test.mjs	77	depStartJD: 2451545, depEndJD: 2451545, tofMinDays: 200, tofMaxDays: 200, nDep: 1, nTof: 1,
+gridParams	test	identifier	src/v2/porkchop/worker-return-guard.test.mjs	84	const gridParams = {
+depStartJD	test	object key	src/v2/porkchop/worker-return-guard.test.mjs	85	depStartJD: 2451545, depEndJD: 2451545, tofMinDays: 200, tofMaxDays: 200, nDep: 1, nTof: 1,
+depEndJD	test	object key	src/v2/porkchop/worker-return-guard.test.mjs	85	depStartJD: 2451545, depEndJD: 2451545, tofMinDays: 200, tofMaxDays: 200, nDep: 1, nTof: 1,
+gridParams	test	identifier	src/v2/porkchop/worker-return-guard.test.mjs	107	bodyElements: body.elements, gridParams, M: 0,
+gridParams	test	identifier	src/v2/porkchop/worker-return-guard.test.mjs	141	bodyElements: body.elements, gridParams, M: 0,
+earthSpan	product	type member	mcp/src/tools/compute-shared.ts	56	earthSpan: EarthSpan;
+acceptedUtcDateBounds	product	identifier	mcp/src/tools/compute-shared.ts	79	const { startDate, endDate } = acceptedUtcDateBounds(minJd, maxJd);
+earthSpan	product	object key	mcp/src/tools/compute-shared.ts	83	earthSpan: {
+gridParams	product	object key	mcp/src/tools/compute-shared.ts	114	gridParams: PorkchopGridParams,
+gridParams	product	identifier	mcp/src/tools/compute-shared.ts	118	return computePorkchopGrid(body.elements, gridParams, M, context.porkchopDeps);
+acceptedUtcDateBounds	product	identifier	mcp/src/tools/compute-shared.ts	150	export function acceptedUtcDateBounds(minJd: number, maxJd: number): Pick<EarthSpan, 'startDate' | 'endDate'> {
+earthSpanLabel	product	identifier	mcp/src/tools/compute-shared.ts	176	export function earthSpanLabel(span: Pick<EarthSpan, 'startDate' | 'endDate'>): string {
+earthSpanHelp	product	identifier	mcp/src/tools/compute-shared.ts	180	export function earthSpanHelp(span: Pick<EarthSpan, 'startDate' | 'endDate'>): string {
+earthSpanLabel	product	identifier	mcp/src/tools/compute-shared.ts	181	return `choose departure dates inside ${earthSpanLabel(span)}`;
+earthSpanLabel	product	object key (shorthand) + identifier	mcp/src/tools/dla-feasibility.ts	13	earthSpanLabel,
+earthSpanHelp	product	object key (shorthand) + identifier	mcp/src/tools/dla-feasibility.ts	14	earthSpanHelp,
+earthSpan	product	property access	mcp/src/tools/dla-feasibility.ts	99	if (!withinEarthSpan(computeContext.earthSpan, departureJd, departureJd)) {
+earthSpan	product	property access	mcp/src/tools/dla-feasibility.ts	103	`Departure date ${args.departureDate} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpanLabel	product	identifier	mcp/src/tools/dla-feasibility.ts	103	`Departure date ${args.departureDate} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpan	product	property access	mcp/src/tools/dla-feasibility.ts	104	earthSpanHelp(computeContext.earthSpan),
+earthSpanHelp	product	identifier	mcp/src/tools/dla-feasibility.ts	104	earthSpanHelp(computeContext.earthSpan),
+earthSpan	product	property access	mcp/src/tools/dla-feasibility.ts	107	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpanLabel	product	identifier	mcp/src/tools/dla-feasibility.ts	107	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+depStartJD	product	object key	mcp/src/tools/dla-feasibility.ts	115	depStartJD: departureJd,
+depEndJD	product	object key	mcp/src/tools/dla-feasibility.ts	116	depEndJD: departureJd,
+earthSpan	product	property access	mcp/src/tools/dla-feasibility.ts	148	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpanLabel	product	identifier	mcp/src/tools/dla-feasibility.ts	148	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpan	product	property access	mcp/src/tools/dla-feasibility.ts	219	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; site verdicts are screening-level only, not day-specific launch geometry.`
+earthSpanLabel	product	identifier	mcp/src/tools/dla-feasibility.ts	219	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; site verdicts are screening-level only, not day-specific launch geometry.`
+earthSpanLabel	product	object key (shorthand) + identifier	mcp/src/tools/estimate-mission-cost.ts	29	earthSpanLabel,
+earthSpanHelp	product	object key (shorthand) + identifier	mcp/src/tools/estimate-mission-cost.ts	30	earthSpanHelp,
+earthSpan	product	property access	mcp/src/tools/estimate-mission-cost.ts	97	if (!withinEarthSpan(computeContext.earthSpan, departureJd, departureJd)) {
+earthSpan	product	property access	mcp/src/tools/estimate-mission-cost.ts	101	`Departure date ${args.departureDate} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpanLabel	product	identifier	mcp/src/tools/estimate-mission-cost.ts	101	`Departure date ${args.departureDate} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpan	product	property access	mcp/src/tools/estimate-mission-cost.ts	102	earthSpanHelp(computeContext.earthSpan),
+earthSpanHelp	product	identifier	mcp/src/tools/estimate-mission-cost.ts	102	earthSpanHelp(computeContext.earthSpan),
+earthSpan	product	property access	mcp/src/tools/estimate-mission-cost.ts	105	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpanLabel	product	identifier	mcp/src/tools/estimate-mission-cost.ts	105	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+depStartJD	product	object key	mcp/src/tools/estimate-mission-cost.ts	141	depStartJD: departureJd,
+depEndJD	product	object key	mcp/src/tools/estimate-mission-cost.ts	142	depEndJD: departureJd,
+earthSpan	product	property access	mcp/src/tools/estimate-mission-cost.ts	183	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpanLabel	product	identifier	mcp/src/tools/estimate-mission-cost.ts	183	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpan	product	property access	mcp/src/tools/estimate-mission-cost.ts	316	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; vehicle stage refuses beyond each published C3 curve domain.`
+earthSpanLabel	product	identifier	mcp/src/tools/estimate-mission-cost.ts	316	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; vehicle stage refuses beyond each published C3 curve domain.`
+earthSpanLabel	product	object key (shorthand) + identifier	mcp/src/tools/explain-cell.ts	31	earthSpanLabel,
+earthSpanHelp	product	object key (shorthand) + identifier	mcp/src/tools/explain-cell.ts	32	earthSpanHelp,
+earthSpan	product	property access	mcp/src/tools/explain-cell.ts	96	if (!withinEarthSpan(computeContext.earthSpan, departureJd, departureJd)) {
+earthSpan	product	property access	mcp/src/tools/explain-cell.ts	100	`Departure date ${args.departureDate} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpanLabel	product	identifier	mcp/src/tools/explain-cell.ts	100	`Departure date ${args.departureDate} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpan	product	property access	mcp/src/tools/explain-cell.ts	101	earthSpanHelp(computeContext.earthSpan),
+earthSpanHelp	product	identifier	mcp/src/tools/explain-cell.ts	101	earthSpanHelp(computeContext.earthSpan),
+earthSpan	product	property access	mcp/src/tools/explain-cell.ts	104	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpanLabel	product	identifier	mcp/src/tools/explain-cell.ts	104	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+depStartJD	product	object key	mcp/src/tools/explain-cell.ts	140	depStartJD: departureJd,
+depEndJD	product	object key	mcp/src/tools/explain-cell.ts	141	depEndJD: departureJd,
+earthSpan	product	property access	mcp/src/tools/explain-cell.ts	198	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpanLabel	product	identifier	mcp/src/tools/explain-cell.ts	198	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpan	product	property access	mcp/src/tools/explain-cell.ts	407	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; vehicle stage refuses beyond each published C3 curve domain.`
+earthSpanLabel	product	identifier	mcp/src/tools/explain-cell.ts	407	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; vehicle stage refuses beyond each published C3 curve domain.`
+earthSpanLabel	product	object key (shorthand) + identifier	mcp/src/tools/porkchop-scan.ts	17	earthSpanLabel,
+earthSpanHelp	product	object key (shorthand) + identifier	mcp/src/tools/porkchop-scan.ts	18	earthSpanHelp,
+earthSpan	product	property access	mcp/src/tools/porkchop-scan.ts	132	if (!withinEarthSpan(computeContext.earthSpan, departureStartJd, departureEndJd)) {
+earthSpan	product	property access	mcp/src/tools/porkchop-scan.ts	136	`Departure window ${args.departureStart} through ${args.departureEnd} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpanLabel	product	identifier	mcp/src/tools/porkchop-scan.ts	136	`Departure window ${args.departureStart} through ${args.departureEnd} is outside the committed Earth ephemeris span ${earthSpanLabel(computeContext.earthSpan)}.`,
+earthSpan	product	property access	mcp/src/tools/porkchop-scan.ts	137	earthSpanHelp(computeContext.earthSpan),
+earthSpanHelp	product	identifier	mcp/src/tools/porkchop-scan.ts	137	earthSpanHelp(computeContext.earthSpan),
+earthSpan	product	property access	mcp/src/tools/porkchop-scan.ts	140	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+earthSpanLabel	product	identifier	mcp/src/tools/porkchop-scan.ts	140	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}.`
+depStartJD	product	object key	mcp/src/tools/porkchop-scan.ts	148	depStartJD: departureStartJd,
+depEndJD	product	object key	mcp/src/tools/porkchop-scan.ts	149	depEndJD: departureEndJd,
+earthSpan	product	property access	mcp/src/tools/porkchop-scan.ts	253	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; grid bounded to ${MAX_GRID_CELLS} cells.`,
+earthSpanLabel	product	identifier	mcp/src/tools/porkchop-scan.ts	253	validity_envelope: `Departure dates limited to ${earthSpanLabel(computeContext.earthSpan)}; grid bounded to ${MAX_GRID_CELLS} cells.`,
+acceptedUtcDateBounds	test	string literal	mcp/test/agent-text.test.ts	54	'Departures are accepted from 2026-01-01 through 2040-12-30 (UTC), the span the server advertises; 2025-12-31 is refused. `acceptedUtcDateBounds` fixed the earlier mismatch, in which a caller followin
+earthSpanLabel	test	object key (shorthand) + identifier	mcp/test/compute-tools.test.ts	15	earthSpanLabel,
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	315	const { earthSpan } = await loadComputeContext();
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	318	const lowerJd = utcMidnightToJdTdb(earthSpan.startDate);
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	319	const upperJd = utcMidnightToJdTdb(earthSpan.endDate);
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	321	assert.equal(withinEarthSpan(earthSpan, lowerJd, lowerJd), true);
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	322	assert.equal(withinEarthSpan(earthSpan, upperJd, upperJd), true);
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	323	assert.equal(withinEarthSpan(earthSpan, utcMidnightToJdTdb(shiftUtcDate(earthSpan.startDate, -1)), lowerJd), false);
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	324	assert.equal(withinEarthSpan(earthSpan, upperJd, utcMidnightToJdTdb(shiftUtcDate(earthSpan.endDate, 1))), false);
+earthSpan	test	identifier	mcp/test/compute-tools.test.ts	325	assert.equal(earthSpanLabel(earthSpan), '2026-01-01 through 2040-12-30');
+earthSpanLabel	test	identifier	mcp/test/compute-tools.test.ts	325	assert.equal(earthSpanLabel(earthSpan), '2026-01-01 through 2040-12-30');
+spanStartUtc	test	object key	tests/helpers/c3-value-type-check.ts	4	spanStartUtc: '2026-01-01',
+spanEndUtc	test	object key	tests/helpers/c3-value-type-check.ts	5	spanEndUtc: '2040-01-01',
+departureStepLabel	test	object key	tests/helpers/c3-value-type-check.ts	8	departureStepLabel: '25.7 d',
+tofStepLabel	test	object key	tests/helpers/c3-value-type-check.ts	9	tofStepLabel: '16.6 d',
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	216	export function outboundCells(gridParams, M, dlaDeg) {
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	218	for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
+depStartJD	test	property access	tests/helpers/sample-return-total-harness.mjs	219	const depJD = gridParams.depStartJD + ((gridParams.depEndJD - gridParams.depStartJD) * depIndex) / (gridParams.nDep - 1);
+depEndJD	test	property access	tests/helpers/sample-return-total-harness.mjs	219	const depJD = gridParams.depStartJD + ((gridParams.depEndJD - gridParams.depStartJD) * depIndex) / (gridParams.nDep - 1);
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	219	const depJD = gridParams.depStartJD + ((gridParams.depEndJD - gridParams.depStartJD) * depIndex) / (gridParams.nDep - 1);
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	220	for (let tofIndex = 0; tofIndex < gridParams.nTof; tofIndex += 1) {
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	221	const tofDays = gridParams.tofMinDays + ((gridParams.tofMaxDays - gridParams.tofMinDays) * tofIndex) / (gridParams.nTof - 1);
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	222	const unconverged = depIndex === gridParams.nDep - 1 && tofIndex === 0;
+gridParams	test	property access	tests/helpers/sample-return-total-harness.mjs	268	const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}:${harness.outboundDlaDeg}`;
+gridParams	test	property access	tests/helpers/sample-return-total-harness.mjs	269	const cells = this.outboundCache.get(key) ?? outboundCells(message.gridParams, message.M, harness.outboundDlaDeg);
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	286	/** A synthetic return grid result: cellsFor(gridParams, M) builds the cells. */
+gridParams	test	property access	tests/helpers/sample-return-total-harness.mjs	289	const cells = cellsFor(message.gridParams, message.M);
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	338	export function returnCell(gridParams, index, M, kind = 'ok', o = {}) {
+depStartJD	test	property access	tests/helpers/sample-return-total-harness.mjs	339	const depJD = gridParams.depStartJD + index;
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	339	const depJD = gridParams.depStartJD + index;
+gridParams	test	identifier	tests/helpers/sample-return-total-harness.mjs	340	const tofDays = gridParams.tofMinDays + index;
+GRID_PARAMS	test	property access	tests/helpers/sample-return-total-harness.mjs	403	const grid = modules.main.GRID_PARAMS;
+depStartJD	test	property access	tests/helpers/sample-return-total-harness.mjs	404	const depJD = target.clientX < 380 ? grid.depStartJD : grid.depEndJD;
+depEndJD	test	property access	tests/helpers/sample-return-total-harness.mjs	404	const depJD = target.clientX < 380 ? grid.depStartJD : grid.depEndJD;
+spanStartUtc	test	object key	tests/helpers/vinf-value-type-check.ts	5	spanStartUtc: '2026-01-01',
+spanEndUtc	test	object key	tests/helpers/vinf-value-type-check.ts	6	spanEndUtc: '2040-01-01',
+departureStepLabel	test	object key	tests/helpers/vinf-value-type-check.ts	9	departureStepLabel: '25.7 d',
+tofStepLabel	test	object key	tests/helpers/vinf-value-type-check.ts	10	tofStepLabel: '16.6 d',
+departureStepDays	test	object key	tests/v2-a11y-floor.test.mjs	48	screeningGrid: { kind: 'screen-cache', departureStepDays: 10, tofStepDays: 20, tofMinDays: 10, tofMaxDays: 100, departureSpan: { startUtc: '2026-01-01', endUtc: '2026-02-01' } },
+formatRequestedC3GridLabel	test	string literal	tests/v2-architecture.test.mjs	89	formatter: 'formatRequestedC3GridLabel',
+COMPARE_GRID	test	identifier	tests/v2-architecture.test.mjs	90	site: /const compareGridLabel\s*=\s*formatRequestedC3GridLabel\(COMPARE_GRID\)/,
+compareGridLabel	test	identifier	tests/v2-architecture.test.mjs	90	site: /const compareGridLabel\s*=\s*formatRequestedC3GridLabel\(COMPARE_GRID\)/,
+formatRequestedC3GridLabel	test	identifier	tests/v2-architecture.test.mjs	90	site: /const compareGridLabel\s*=\s*formatRequestedC3GridLabel\(COMPARE_GRID\)/,
+formatJdC3GridLabel	test	string literal	tests/v2-architecture.test.mjs	94	formatter: 'formatJdC3GridLabel',
+GRID_PARAMS	test	identifier	tests/v2-architecture.test.mjs	95	site: /const PORKCHOP_GRID_LABEL\s*=\s*formatJdC3GridLabel\(GRID_PARAMS\)/,
+PORKCHOP_GRID_LABEL	test	identifier	tests/v2-architecture.test.mjs	95	site: /const PORKCHOP_GRID_LABEL\s*=\s*formatJdC3GridLabel\(GRID_PARAMS\)/,
+formatJdC3GridLabel	test	identifier	tests/v2-architecture.test.mjs	95	site: /const PORKCHOP_GRID_LABEL\s*=\s*formatJdC3GridLabel\(GRID_PARAMS\)/,
+formatJdC3GridLabel	test	string literal	tests/v2-architecture.test.mjs	99	formatter: 'formatJdC3GridLabel',
+gridParams	test	property access	tests/v2-architecture.test.mjs	100	site: /formatJdC3GridLabel\(props\.gridParams\)/,
+formatJdC3GridLabel	test	identifier	tests/v2-architecture.test.mjs	100	site: /formatJdC3GridLabel\(props\.gridParams\)/,
+depStartJdTdb	test	object key	tests/v2-compare-data.test.mjs	142	depStartJdTdb: REQUESTED_START_JD,
+depEndJdTdb	test	object key	tests/v2-compare-data.test.mjs	143	depEndJdTdb: REQUESTED_START_JD + 28.016438356164384, // 5 columns @ 7.004109589041096 d
+depStartJD	test	object key	tests/v2-compare-data.test.mjs	195	depStartJD: params.depStartJdTdb,
+depStartJdTdb	test	property access	tests/v2-compare-data.test.mjs	195	depStartJD: params.depStartJdTdb,
+depEndJD	test	object key	tests/v2-compare-data.test.mjs	196	depEndJD: params.depEndJdTdb,
+depEndJdTdb	test	property access	tests/v2-compare-data.test.mjs	196	depEndJD: params.depEndJdTdb,
+depStartJdTdb	test	property access	tests/v2-compare-data.test.mjs	450	(params.depEndJdTdb - params.depStartJdTdb) / (params.nDep - 1),
+depEndJdTdb	test	property access	tests/v2-compare-data.test.mjs	450	(params.depEndJdTdb - params.depStartJdTdb) / (params.nDep - 1),
+depEndJdTdb	test	object key	tests/v2-compare-data.test.mjs	490	baseParams({ depEndJdTdb: EARTH_SPAN.lastSample + 1 }),
+depStartJdTdb	test	object key	tests/v2-compare-data.test.mjs	507	baseParams({ depStartJdTdb: EARTH_SPAN.firstSample - 1 }),
+depStartJdTdb	test	object key	tests/v2-compare-filter-truth.test.mjs	212	depStartJdTdb: startJd, depEndJdTdb: startJd + 28, nDep: 5, nTof: 3, tofMinDays: 182.5, tofMaxDays: 215.5,
+depEndJdTdb	test	object key	tests/v2-compare-filter-truth.test.mjs	212	depStartJdTdb: startJd, depEndJdTdb: startJd + 28, nDep: 5, nTof: 3, tofMinDays: 182.5, tofMaxDays: 215.5,
+depStartJD	test	object key	tests/v2-compare-return-burn.test.mjs	92	depStartJD: 2_461_300.5, depEndJD: 2_462_022.5, tofMinDays: 30, tofMaxDays: 1500,
+depEndJD	test	object key	tests/v2-compare-return-burn.test.mjs	92	depStartJD: 2_461_300.5, depEndJD: 2_462_022.5, tofMinDays: 30, tofMaxDays: 1500,
+PORKCHOP_DEPARTURE_SPAN_LABEL	test	property access	tests/v2-derived-span-labels.test.mjs	51	assert.equal(porkchop.PORKCHOP_DEPARTURE_SPAN_LABEL, '2026-01-01–2040-01-01');
+PORKCHOP_DEPARTURE_SPAN_LABEL	test	property access	tests/v2-derived-span-labels.test.mjs	52	assert.match(`Grid spans ${porkchop.PORKCHOP_DEPARTURE_SPAN_LABEL}`, /Grid spans 2026-01-01–2040-01-01/);
+PORKCHOP_DEPARTURE_END_UTC	test	property access	tests/v2-derived-span-labels.test.mjs	60	assert.ok(footer.includes(`the porkchop grid ends ${span.PORKCHOP_DEPARTURE_END_UTC}`), footer);
+PORKCHOP_DEPARTURE_END_UTC	test	property access	tests/v2-derived-span-labels.test.mjs	61	assert.equal(span.PORKCHOP_DEPARTURE_END_UTC, '2040-01-01');
+spanStartUtc	test	object key	tests/v2-design-components.test.mjs	40	spanStartUtc: '2026-01-01',
+spanEndUtc	test	object key	tests/v2-design-components.test.mjs	41	spanEndUtc: '2040-01-01',
+departureStepLabel	test	object key	tests/v2-design-components.test.mjs	44	departureStepLabel: '7.0 d',
+tofStepLabel	test	object key	tests/v2-design-components.test.mjs	45	tofStepLabel: '16.6 d',
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	277	function returnCells(gridParams, M) {
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	278	return gridCells(gridParams, M).map((cell) => {
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	300	function gridCells(gridParams, M) {
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	302	for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	303	const depFraction = gridParams.nDep <= 1 ? 0 : depIndex / (gridParams.nDep - 1);
+depStartJD	test	property access	tests/v2-dla-render.test.mjs	304	const depJD = gridParams.depStartJD + (gridParams.depEndJD - gridParams.depStartJD) * depFraction;
+depEndJD	test	property access	tests/v2-dla-render.test.mjs	304	const depJD = gridParams.depStartJD + (gridParams.depEndJD - gridParams.depStartJD) * depFraction;
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	304	const depJD = gridParams.depStartJD + (gridParams.depEndJD - gridParams.depStartJD) * depFraction;
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	305	for (let tofIndex = 0; tofIndex < gridParams.nTof; tofIndex += 1) {
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	306	const tofFraction = gridParams.nTof <= 1 ? 0 : tofIndex / (gridParams.nTof - 1);
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	309	tofDays: gridParams.tofMinDays + (gridParams.tofMaxDays - gridParams.tofMinDays) * tofFraction,
+gridParams	test	identifier	tests/v2-dla-render.test.mjs	317	c3: depIndex === 0 && tofIndex === 0 ? 10_000 : depIndex === gridParams.nDep - 1 && tofIndex === gridParams.nTof - 1 ? 0.00005 : 1,
+gridParams	test	property access	tests/v2-dla-render.test.mjs	350	const key = `${message.direction}:${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
+gridParams	test	property access	tests/v2-dla-render.test.mjs	352	const cells = this.cache.get(key) ?? build(message.gridParams, message.M);
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	292	function returnCells(gridParams, M) {
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	293	return gridCells(gridParams, M).map((cell) => {
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	315	function gridCells(gridParams, M) {
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	317	for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	318	const depFraction = gridParams.nDep <= 1 ? 0 : depIndex / (gridParams.nDep - 1);
+depStartJD	test	property access	tests/v2-eligibility-card.test.mjs	319	const depJD = gridParams.depStartJD + (gridParams.depEndJD - gridParams.depStartJD) * depFraction;
+depEndJD	test	property access	tests/v2-eligibility-card.test.mjs	319	const depJD = gridParams.depStartJD + (gridParams.depEndJD - gridParams.depStartJD) * depFraction;
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	319	const depJD = gridParams.depStartJD + (gridParams.depEndJD - gridParams.depStartJD) * depFraction;
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	320	for (let tofIndex = 0; tofIndex < gridParams.nTof; tofIndex += 1) {
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	321	const tofFraction = gridParams.nTof <= 1 ? 0 : tofIndex / (gridParams.nTof - 1);
+gridParams	test	identifier	tests/v2-eligibility-card.test.mjs	324	tofDays: gridParams.tofMinDays + (gridParams.tofMaxDays - gridParams.tofMinDays) * tofFraction,
+gridParams	test	property access	tests/v2-eligibility-card.test.mjs	356	const cells = (isReturn ? returnCells : gridCells)(message.gridParams, message.M);
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	308	const gridParams = {
+depStartJD	test	object key	tests/v2-porkchop-filter-ui.test.mjs	309	depStartJD: 2461041.500800741,
+depEndJD	test	object key	tests/v2-porkchop-filter-ui.test.mjs	310	depEndJD: 2461042.500800741,
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	344	const A00 = gridParams.depStartJD + gridParams.tofMinDays;
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	344	const A00 = gridParams.depStartJD + gridParams.tofMinDays;
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	345	const A10 = gridParams.depEndJD + gridParams.tofMinDays;
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	345	const A10 = gridParams.depEndJD + gridParams.tofMinDays;
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	346	const A11 = gridParams.depEndJD + gridParams.tofMaxDays;
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	346	const A11 = gridParams.depEndJD + gridParams.tofMaxDays;
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	349	makeCell(gridParams.depStartJD, gridParams.tofMinDays, 5), // arrives A00: supported when the boundary is A10
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	349	makeCell(gridParams.depStartJD, gridParams.tofMinDays, 5), // arrives A00: supported when the boundary is A10
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	350	makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.5), // arrives dep0 + tofMax
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	350	makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.5), // arrives dep0 + tofMax
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	351	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 2), // arrives A10
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	351	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 2), // arrives A10
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	352	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 9), // arrives A11
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	352	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 9), // arrives A11
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	359	bodyId: 'asteroid-99942', bodyLabel: 'Apophis', bodyElements, gridParams, M: 0, showGridExtremes: true,
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	465	{ depJD: gridParams.depStartJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	465	{ depJD: gridParams.depStartJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	466	makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.5),
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	466	makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.5),
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	467	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 2),
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	467	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 2),
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	468	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 9),
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	468	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 9),
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	501	{ depJD: gridParams.depStartJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	501	{ depJD: gridParams.depStartJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	502	{ depJD: gridParams.depStartJD, tofDays: gridParams.tofMaxDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	502	{ depJD: gridParams.depStartJD, tofDays: gridParams.tofMaxDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	503	{ depJD: gridParams.depEndJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	503	{ depJD: gridParams.depEndJD, tofDays: gridParams.tofMinDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	504	{ depJD: gridParams.depEndJD, tofDays: gridParams.tofMaxDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	504	{ depJD: gridParams.depEndJD, tofDays: gridParams.tofMaxDays, status: 'no_solution', M: 0, branches: [], selectedBranch: null },
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	549	const cells = [makeCell(gridParams.depStartJD, gridParams.tofMinDays, 5), flagged(gridParams.depStartJD, gridParams.tofMaxDays),
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	549	const cells = [makeCell(gridParams.depStartJD, gridParams.tofMinDays, 5), flagged(gridParams.depStartJD, gridParams.tofMaxDays),
+depEndJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	550	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 6), makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 7)];
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	550	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 6), makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 7)];
+depStartJD	test	property access	tests/v2-porkchop-filter-ui.test.mjs	602	const cells = [unsolvedCell(gridParams.depStartJD, gridParams.tofMinDays), ...gridCells().slice(1)];
+gridParams	test	identifier	tests/v2-porkchop-filter-ui.test.mjs	602	const cells = [unsolvedCell(gridParams.depStartJD, gridParams.tofMinDays), ...gridCells().slice(1)];
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	318	const gridParams = {
+depStartJD	test	object key	tests/v2-porkchop-honesty.test.mjs	319	depStartJD: 2461041.500800741,
+depEndJD	test	object key	tests/v2-porkchop-honesty.test.mjs	320	depEndJD: 2461042.500800741,
+depStartJD	test	property access	tests/v2-porkchop-honesty.test.mjs	355	const depJD = gridParams.depStartJD;
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	355	const depJD = gridParams.depStartJD;
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	357	makeCell(depJD, gridParams.tofMinDays, 0.00005),
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	358	makeCell(depJD, gridParams.tofMaxDays, 1.5),
+depEndJD	test	property access	tests/v2-porkchop-honesty.test.mjs	359	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 1.6),
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	359	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 1.6),
+depEndJD	test	property access	tests/v2-porkchop-honesty.test.mjs	360	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 1.7),
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	360	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 1.7),
+gridParams	test	object key (shorthand) + identifier	tests/v2-porkchop-honesty.test.mjs	374	gridParams,
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	377	validatedTarget: { depJD, tofDays: gridParams.tofMinDays, expectedC3: 0.00005 },
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	415	validatedTarget: { depJD, tofDays: gridParams.tofMinDays, expectedC3: 1.5 },
+depStartJD	test	property access	tests/v2-porkchop-honesty.test.mjs	432	makeCell(gridParams.depStartJD, gridParams.tofMinDays, 1.1),
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	432	makeCell(gridParams.depStartJD, gridParams.tofMinDays, 1.1),
+depStartJD	test	property access	tests/v2-porkchop-honesty.test.mjs	433	makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.2),
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	433	makeCell(gridParams.depStartJD, gridParams.tofMaxDays, 1.2),
+depEndJD	test	property access	tests/v2-porkchop-honesty.test.mjs	434	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 1.3),
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	434	makeCell(gridParams.depEndJD, gridParams.tofMinDays, 1.3),
+depEndJD	test	property access	tests/v2-porkchop-honesty.test.mjs	435	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 1.4),
+gridParams	test	identifier	tests/v2-porkchop-honesty.test.mjs	435	makeCell(gridParams.depEndJD, gridParams.tofMaxDays, 1.4),
+gridParams	test	object key (shorthand) + identifier	tests/v2-porkchop-honesty.test.mjs	451	gridParams,
+depStartJD	test	object key	tests/v2-porkchop-view-survivors.test.mjs	342	depStartJD: 2461041.5,
+depEndJD	test	object key	tests/v2-porkchop-view-survivors.test.mjs	343	depEndJD: 2461042.5,
+depStartJD	test	object key	tests/v2-porkchop-view-survivors.test.mjs	352	depStartJD: 2461041.5,
+depEndJD	test	object key	tests/v2-porkchop-view-survivors.test.mjs	353	depEndJD: 2461043.5,
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	360	function gridPoints(gridParams) {
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	362	for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	363	for (let tofIndex = 0; tofIndex < gridParams.nTof; tofIndex += 1) {
+depStartJD	test	property access	tests/v2-porkchop-view-survivors.test.mjs	367	depJD: gridParams.depStartJD + depIndex * ((gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1)),
+depEndJD	test	property access	tests/v2-porkchop-view-survivors.test.mjs	367	depJD: gridParams.depStartJD + depIndex * ((gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1)),
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	367	depJD: gridParams.depStartJD + depIndex * ((gridParams.depEndJD - gridParams.depStartJD) / (gridParams.nDep - 1)),
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	368	tofDays: gridParams.tofMinDays + tofIndex * ((gridParams.tofMaxDays - gridParams.tofMinDays) / (gridParams.nTof - 1)),
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	391	function gridCells(gridParams, make) {
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	392	return gridPoints(gridParams).map(make);
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	407	function baseProps(client, gridParams, extra = {}) {
+gridParams	test	object key (shorthand) + identifier	tests/v2-porkchop-view-survivors.test.mjs	413	gridParams,
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	420	function clickCell(canvas, gridParams, depIndex, tofIndex) {
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	423	clientX: ((depIndex + 0.5) / gridParams.nDep) * 760,
+gridParams	test	identifier	tests/v2-porkchop-view-survivors.test.mjs	424	clientY: ((gridParams.nTof - 1 - tofIndex + 0.5) / gridParams.nTof) * 420,
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	222	function outboundCells(gridParams, M) {
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	224	for (let depIndex = 0; depIndex < gridParams.nDep; depIndex += 1) {
+depStartJD	test	property access	tests/v2-return-leg-panel.test.mjs	225	const depJD = gridParams.depStartJD + ((gridParams.depEndJD - gridParams.depStartJD) * depIndex) / (gridParams.nDep - 1);
+depEndJD	test	property access	tests/v2-return-leg-panel.test.mjs	225	const depJD = gridParams.depStartJD + ((gridParams.depEndJD - gridParams.depStartJD) * depIndex) / (gridParams.nDep - 1);
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	225	const depJD = gridParams.depStartJD + ((gridParams.depEndJD - gridParams.depStartJD) * depIndex) / (gridParams.nDep - 1);
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	226	for (let tofIndex = 0; tofIndex < gridParams.nTof; tofIndex += 1) {
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	227	const tofDays = gridParams.tofMinDays + ((gridParams.tofMaxDays - gridParams.tofMinDays) * tofIndex) / (gridParams.nTof - 1);
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	228	const unconverged = depIndex === gridParams.nDep - 1 && tofIndex === 0;
+gridParams	test	property access	tests/v2-return-leg-panel.test.mjs	272	const key = `${message.M}:${message.gridParams.nDep}:${message.gridParams.nTof}`;
+gridParams	test	property access	tests/v2-return-leg-panel.test.mjs	273	const cells = this.outboundCache.get(key) ?? outboundCells(message.gridParams, message.M);
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	290	/** A synthetic return grid result: cellsFor(gridParams, M) builds the cells. */
+gridParams	test	property access	tests/v2-return-leg-panel.test.mjs	293	const cells = cellsFor(message.gridParams, message.M);
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	342	function returnCell(gridParams, index, M, kind = 'ok', o = {}) {
+depStartJD	test	property access	tests/v2-return-leg-panel.test.mjs	343	const depJD = gridParams.depStartJD + index;
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	343	const depJD = gridParams.depStartJD + index;
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	344	const tofDays = gridParams.tofMinDays + index;
+GRID_PARAMS	test	property access	tests/v2-return-leg-panel.test.mjs	406	const grid = modules.main.GRID_PARAMS;
+depStartJD	test	property access	tests/v2-return-leg-panel.test.mjs	407	const depJD = target.clientX < 380 ? grid.depStartJD : grid.depEndJD;
+depEndJD	test	property access	tests/v2-return-leg-panel.test.mjs	407	const depJD = target.clientX < 380 ? grid.depStartJD : grid.depEndJD;
+earthSpan	test	property access	tests/v2-return-leg-panel.test.mjs	641	assert.ok(ownCounts().earthSpan >= 2);
+earthSpan	test	property access	tests/v2-return-leg-panel.test.mjs	643	text.includes(`${ownCounts().earthSpan} return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.`),
+formatJdC3GridLabel	test	property access	tests/v2-return-leg-panel.test.mjs	682	c.earthArrivalText(branch.vInfEKmps.toFixed(3), branch.arrivalC3.toFixed(6), modules.c3Grid.formatJdC3GridLabel(meta)),
+GRID_PARAMS	test	property access	tests/v2-return-leg-panel.test.mjs	717	assert.ok(!text.includes(modules.c3Grid.formatJdC3GridLabel(modules.main.GRID_PARAMS)), text);
+formatJdC3GridLabel	test	property access	tests/v2-return-leg-panel.test.mjs	717	assert.ok(!text.includes(modules.c3Grid.formatJdC3GridLabel(modules.main.GRID_PARAMS)), text);
+formatJdC3GridLabel	test	property access	tests/v2-return-leg-panel.test.mjs	797	assert.ok(text.includes(`Earth-arrival v\u221E not computed (${modules.c3Grid.formatJdC3GridLabel(expectedGridMeta(PIN_EARLY))})`), text);
+formatJdC3GridLabel	test	property access	tests/v2-return-leg-panel.test.mjs	809	assert.equal(modules.c3Grid.formatJdC3GridLabel(expectedGridMeta(PIN_EARLY)), RETURN_GRID_LABEL_EARLY);
+earthSpan	test	identifier	tests/v2-return-leg-panel.test.mjs	867	const earthSpan = (list) => list.filter((cell) => cell.status === 'earth-span').length;
+earthSpan	test	identifier	tests/v2-return-leg-panel.test.mjs	868	await mount('?body=99942', syntheticReturn(cells, earthSpan));
+earthSpan	test	identifier	tests/v2-return-leg-panel.test.mjs	950	const earthSpan = (list) => list.filter((cell) => cell.status === 'earth-span').length;
+earthSpan	test	identifier	tests/v2-return-leg-panel.test.mjs	951	await mount('?body=99942', syntheticReturn(cells, earthSpan));
+earthSpan	test	object key	tests/v2-return-leg-panel.test.mjs	966	earthSpan: /(\d+) return cells? refused: (?:it arrives|they arrive)/,
+earthSpan	test	identifier	tests/v2-return-leg-panel.test.mjs	981	const earthSpan = new Set();
+earthSpan	test	identifier	tests/v2-return-leg-panel.test.mjs	987	if (cell.status === 'earth-span') earthSpan.add(key);
+earthSpan	test	object key + identifier	tests/v2-return-leg-panel.test.mjs	993	return { earthSpan: earthSpan.size, hidden: hidden.size, throughSun };
+earthSpan	test	property access	tests/v2-return-leg-panel.test.mjs	1011	assert.equal(rendered.earthSpan ?? 0, own.earthSpan, `${where}\n${text}`);
+earthSpan	test	property access	tests/v2-return-leg-panel.test.mjs	1016	sawEarthSpan ||= own.earthSpan > 0;
+depStartJD	test	property access + object key	tests/v2-return-leg-panel.test.mjs	1087	depStartJD: meta.depStartJD, depEndJD: meta.depEndJD,
+depEndJD	test	property access + object key	tests/v2-return-leg-panel.test.mjs	1087	depStartJD: meta.depStartJD, depEndJD: meta.depEndJD,
+gridParams	test	identifier	tests/v2-return-leg-panel.test.mjs	1154	function drawComputed(grids, gridParams, earthMaxTdbSeconds) {
+gridParams	test	property access	tests/v2-return-leg-panel.test.mjs	1160	gridMeta: { ...gridParams, families: [0, 1], stayMinDays: 8, stayMaxDays: 730.5, earthMaxTdbSeconds, computeMs: 0 },
+depStartJD	test	object key	tests/v2-return-leg-panel.test.mjs	1218	const gp = { depStartJD: lastSampleJd - 200, depEndJD: lastSampleJd - 200, nDep: 1, tofMinDays: 199.5, tofMaxDays: 200.5, nTof: 3 };
+depEndJD	test	object key	tests/v2-return-leg-panel.test.mjs	1218	const gp = { depStartJD: lastSampleJd - 200, depEndJD: lastSampleJd - 200, nDep: 1, tofMinDays: 199.5, tofMaxDays: 200.5, nTof: 3 };
+earthSpan	test	property access	tests/v2-return-leg-panel.test.mjs	1253	assert.deepEqual(exported.cellCounts, { earthSpanCells: own.earthSpan, hiddenCells: own.hidden, refusedThroughSunTransfers: own.throughSun });
+earthSpan	test	property access	tests/v2-return-leg-panel.test.mjs	1254	assert.equal(exported.cellCounts.earthSpanCells, rendered.earthSpan ?? 0);
+depStartJD	test	object key	tests/v2-return-pinned-cells.test.mjs	69	depStartJD: pinned.depJD,
+depEndJD	test	object key	tests/v2-return-pinned-cells.test.mjs	70	depEndJD: pinned.depJD,
+spanStartUtc	test	object key	tests/v2-vinf-value.test.mjs	31	spanStartUtc: '2026-01-01', spanEndUtc: '2040-01-01', nDep: 200, nTof: 100,
+spanEndUtc	test	object key	tests/v2-vinf-value.test.mjs	31	spanStartUtc: '2026-01-01', spanEndUtc: '2040-01-01', nDep: 200, nTof: 100,
+departureStepLabel	test	object key	tests/v2-vinf-value.test.mjs	32	departureStepLabel: '25.7 d', tofStepLabel: '16.6 d',
+tofStepLabel	test	object key	tests/v2-vinf-value.test.mjs	32	departureStepLabel: '25.7 d', tofStepLabel: '16.6 d',

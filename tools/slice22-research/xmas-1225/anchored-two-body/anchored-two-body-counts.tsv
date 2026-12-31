@@ -1,0 +1,7 @@
+rule	band	bodies	under_1e5_km	under_1e4_km	under_1e3_km	median_max_km	largest_max_km
+anchor at or before the sample	nea	17	12	7	0	14015.7	16933575.7
+anchor at or before the sample	comet	3	2	1	0	14824.7	970028.8
+nearest anchor	nea	17	14	12	0	3501.2	5965734.5
+nearest anchor	comet	3	2	2	0	3725.3	417474.2
+known-bad: the first anchor only	nea	17	0	0	0	9528143.5	325800622.4
+known-bad: the first anchor only	comet	3	0	0	0	21377855.9	409643150.0

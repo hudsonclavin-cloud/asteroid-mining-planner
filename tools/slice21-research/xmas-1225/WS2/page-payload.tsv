@@ -1,0 +1,22 @@
+page	build	requests	resources_fetched_twice	file_bytes_all	gzip6_bytes_all	position_data_file_bytes	position_data_gzip6_bytes	catalog_and_tier_file_bytes	catalog_and_tier_gzip6_bytes	bodies_and_years_read_today
+solar-system	main	26	2	155012326	27753100	14248115	4049318	127700006	18669204	Scene: 21 bodies (Sun, 5 planets to Saturn incl. Earth, Moon, 13 moons) over the 150 days 2026-12-15..2027-05-14 TDB, from four rolling files (app/solar-system/loader.ts:11-58); time range = the intersection of all series (runtime.ts:902-907). Mission overlay on the same page: Earth only, 2026-01-01..2040-12-31, but it downloads the whole six-body file (app/ui-overlay/overlay.ts:100-146 on main).
+solar-system	prototype	27	0	84379827	16664663	7459679	2293459	63850003	9334602	
+porkchop	main	12	0	71255657	11456965	7214102	2054801	63850003	9334602	Earth only, 2026-01-01..2040-12-31 TDB, 5,479 daily samples (app/porkchop/main.ts:578-589 on main keeps .earth of the six-body file and drops the other five bodies).
+porkchop	prototype	15	0	64473155	9703080	425666	298942	63850003	9334602	
+porkchop-body	main	12	0	71255657	11456965	7214102	2054801	63850003	9334602	As the default porkchop page.
+porkchop-body	prototype	15	0	64473155	9703080	425666	298942	63850003	9334602	
+compare	main	7	0	126245	47283	0	0	0	0	No body selected: no position data, no catalog.
+compare	prototype	7	0	132185	49211	0	0	0	0	
+compare-bodies	main	11	0	79271936	12549685	7214102	2054801	63850003	9334602	Earth only, 2026-01-01..2040-12-31 TDB (app/compare/main.ts:1508-1525 on main reads .earth of the six-body file).
+compare-bodies	prototype	14	0	72489440	10795754	425666	298942	63850003	9334602	
+about	main	5	0	44103	17064	0	0	0	0	No position data.
+about	prototype	5	0	44387	17175	0	0	0	0	
+earth-moon	main	27	2	155013338	27753619	14248115	4049318	127700006	18669204	Redirects to the 3D page: the same requests plus the redirecting page.
+earth-moon	prototype	28	0	84380839	16665182	7459679	2293459	63850003	9334602	
+inner-solar-system	main	27	2	155013354	27753622	14248115	4049318	127700006	18669204	Redirects to the 3D page: the same requests plus the redirecting page.
+inner-solar-system	prototype	28	0	84380855	16665185	7459679	2293459	63850003	9334602	
+v2-index	main	27	2	155013471	27753686	14248115	4049318	127700006	18669204	Redirects to the 3D page: the same requests plus the redirecting page.
+v2-index	prototype	28	0	84380972	16665249	7459679	2293459	63850003	9334602	
+root	main	27	2	155013273	27753513	14248115	4049318	127700006	18669204	Redirects to the 3D page: the same requests plus the redirecting page.
+root	prototype	28	0	84380774	16665076	7459679	2293459	63850003	9334602	
+legacy	main	19	0	9326132	6414074	0	0	0	0	No position data from src/v2. Reads legacy/nhats-snapshot.json (2,607,102 bytes) and textures; asks two outside hosts on load (Google Fonts; the price route of the aster-proxy worker), neither of them JPL.

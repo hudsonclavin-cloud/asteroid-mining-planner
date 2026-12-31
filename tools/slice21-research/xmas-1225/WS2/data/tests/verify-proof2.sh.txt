@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Second proof of the WS2 loader patch set (0004 regenerated after one existing test file failed in the first
+# proof): a fresh clone at 125cdc5, git apply --check and apply 0001..0004 in order, then npm run verify. Runs alone.
+# The "before" count at this base was taken in the first proof clone (tw/ws2-proof, same commit, same npm ci).
+set -u
+S=/root/aster-xmas-1225-A; R=$S/run/tools/slice21-research/xmas-1225/WS2/patches; L=$S/logs/ws2-proof2-verify
+rm -rf $S/tw/ws2-proof2
+git clone -q --no-hardlinks $S/run $S/tw/ws2-proof2 && cd $S/tw/ws2-proof2 && git checkout -q 125cdc51395ac2b161da9423b30d9b26ec13ec4a
+: > $L.summary
+echo "clone: HEAD $(git rev-parse HEAD) dirty-lines $(git status --porcelain | wc -l) $(date -u +%FT%TZ) host $(hostname) node $(node -v)" >> $L.summary
+npm ci --include=dev > /dev/null 2>&1; echo "npm ci exit $?" >> $L.summary
+for p in 0001 0002 0003 0004; do
+  f=$(ls $R/$p-*.patch); echo "sha256 $(sha256sum $f | cut -c1-64) $(basename $f)" >> $L.summary
+  if git apply --check $f; then git apply $f && echo "check ok, applied $p" >> $L.summary; else echo "CHECK FAILED $p" >> $L.summary; fi
+done
+echo "after: dirty-lines $(git status --porcelain | wc -l)" >> $L.summary
+npm run verify > $L-after.log 2>&1; echo "after exit $? $(date -u +%FT%TZ)" >> $L.summary
+grep -E "^(files|tests) " $L-after.log | tr '\n' ';' >> $L.summary; echo >> $L.summary

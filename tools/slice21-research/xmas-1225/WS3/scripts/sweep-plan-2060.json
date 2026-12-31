@@ -1,0 +1,12 @@
+{
+  "note": "The 2060 demonstration: the prototype on top of the WS2 loader with every Earth chunk loaded (tw/ws3-on-ws2). Second route: tw/ws3-mcp-2060 (125cdc5 with the Earth fixture's records extended to 2060 from the recorded JPL grid of WS2).",
+  "bodies": ["2020 FK3", "99942", "101955", "433"],
+  "ranges": [
+    { "id": "D1-default", "from": null, "to": null },
+    { "id": "D2-2045-to-2055", "from": "2045-01-01", "to": "2055-01-01" },
+    { "id": "D3-across-the-old-end", "from": "2038-01-01", "to": "2044-01-01" },
+    { "id": "D4-last-60-days-of-2060", "from": "2060-10-31", "to": "2060-12-30" },
+    { "id": "D5-whole-coverage-to-2060", "from": "2026-01-01", "to": "2060-12-30" }
+  ],
+  "pins": [[0, 0], [37, 61], [100, 50], [163, 12], [199, 99]]
+}

@@ -1,0 +1,1 @@
+{"node":"v22.24.0","bodies":41906,"leafCells":2947,"localeCompareCallsPerPartition":15167,"partitionMs":{"p50":90.42431099999976,"p95":112.07582899999943},"withCachedCollatorMs":{"p50":22.82828999999947,"p95":28.73784500000147},"identicalLeafCellsAndOrder":true}

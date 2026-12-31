@@ -1,0 +1,572 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply first. WS1 P1: the hybrid asteroid cells are rebuilt only when a body left its leaf cell; adds getPartitionBuildCount() and tests/v2-render-asteroid-cell-rebuild.test.mjs. No protected path.
+diff --git a/src/v2/render/asteroid-cell-renderer.ts b/src/v2/render/asteroid-cell-renderer.ts
+index 3011fe7..18e750c 100644
+--- a/src/v2/render/asteroid-cell-renderer.ts
++++ b/src/v2/render/asteroid-cell-renderer.ts
+@@ -1,7 +1,12 @@
+ import * as THREE from 'three';
+ import { METERS_PER_KILOMETER, type AsteroidBody } from '../core/index.js';
+ import { ASTEROID_MAIN_BELT_COLOR_HEX } from './asteroid-points-shader.js';
+-import { partitionSlice9HybridPositions } from './slice9-spatial-partition.js';
++import {
++  partitionSlice9HybridPositions,
++  slice9HybridMembershipChanged,
++  slice9HybridMembershipOf,
++  type Slice9HybridMembership,
++} from './slice9-spatial-partition.js';
+ import {
+   SPATIAL_GRID_BOUNDS_AU,
+   SPATIAL_GRID_CELL_SIZE_AU,
+@@ -150,6 +155,8 @@ export class AsteroidCellRenderer {
+   private visibleCells = 0;
+   private visibleBodies = 0;
+   private lastPartitionRevision: number | null = null;
++  private hybridMembership: Slice9HybridMembership | null = null;
++  private partitionBuildCount = 0;
+ 
+   constructor(catalogBodies: readonly AsteroidBody[], options: AsteroidCellRendererOptions = {}) {
+     if (catalogBodies.length === 0) {
+@@ -205,7 +212,12 @@ export class AsteroidCellRenderer {
+     const hasRevision = typeof partitionRevision === 'number';
+     const revisionChanged = hasRevision && partitionRevision !== this.lastPartitionRevision;
+     if (this.partitionStrategy === 'slice9-hybrid') {
+-      if (revisionChanged || this.occupiedCells.length === 0) {
++      // A new revision means new positions, not new cells. The cells are rebuilt only when a body has left its
++      // leaf cell; otherwise a fresh partition would be identical to the one already built.
++      if (
++        this.occupiedCells.length === 0 ||
++        (revisionChanged && this.hybridMembershipChanged(propagatedPositionsM))
++      ) {
+         this.rebuildCells(propagatedPositionsM);
+       } else {
+         for (let bodyIndex = 0; bodyIndex < propagatedPositionsM.length; bodyIndex += 1) {
+@@ -423,6 +435,11 @@ export class AsteroidCellRenderer {
+     return this.occupiedCells.map((cell) => cell.key);
+   }
+ 
++  /** How many times the cells were built, the constructor's first build included. A build is the expensive path. */
++  getPartitionBuildCount(): number {
++    return this.partitionBuildCount;
++  }
++
+   getPrimaryMesh(): THREE.InstancedMesh<THREE.SphereGeometry, THREE.MeshLambertMaterial> {
+     if (this.occupiedCells.length === 0) {
+       throw new Error('AsteroidCellRenderer has no occupied cells');
+@@ -457,7 +474,15 @@ export class AsteroidCellRenderer {
+     return false;
+   }
+ 
++  private hybridMembershipChanged(positionsM: readonly THREE.Vector3[]): boolean {
++    return (
++      this.hybridMembership === null ||
++      slice9HybridMembershipChanged(this.hybridMembership, positionsM, METERS_PER_KILOMETER)
++    );
++  }
++
+   private rebuildCells(positionsM: readonly THREE.Vector3[]): void {
++    this.partitionBuildCount += 1;
+     if (this.partitionStrategy === 'slice9-hybrid') {
+       this.rebuildSlice9HybridCells(positionsM);
+       return;
+@@ -532,6 +557,7 @@ export class AsteroidCellRenderer {
+       z: position.z / METERS_PER_KILOMETER,
+     }));
+     const hybrid = partitionSlice9HybridPositions(positionsKm, this.slice9HybridConfig!);
++    this.hybridMembership = slice9HybridMembershipOf(hybrid);
+ 
+     for (let bodyIndex = 0; bodyIndex < positionsM.length; bodyIndex += 1) {
+       this.lastCanonicalPositionsM[bodyIndex].copy(positionsM[bodyIndex]);
+diff --git a/src/v2/render/slice9-spatial-partition.ts b/src/v2/render/slice9-spatial-partition.ts
+index 2c9b248..9378f62 100644
+--- a/src/v2/render/slice9-spatial-partition.ts
++++ b/src/v2/render/slice9-spatial-partition.ts
+@@ -352,3 +352,92 @@ export function partitionSlice9HybridPositions(
+     },
+   };
+ }
++
++/**
++ * Which leaf cell each body sits in, in the form the hybrid partition decides it: the coarse cell index, and for a
++ * body in a sub-partitioned coarse cell its local fine index (otherwise -1). Three integers per body in each array.
++ */
++export interface Slice9HybridMembership {
++  readonly coarseCellSizeKm: number;
++  readonly fineCellSizeKm: number;
++  readonly divisionsPerAxis: number;
++  readonly coarseIndex: Int32Array;
++  readonly localIndex: Int32Array;
++}
++
++export function slice9HybridMembershipOf(
++  result: Slice9HybridPartitionResult,
++): Slice9HybridMembership {
++  const totalBodies = result.summary.totalBodies;
++  const coarseIndex = new Int32Array(totalBodies * 3);
++  const localIndex = new Int32Array(totalBodies * 3).fill(-1);
++  for (const coarseCell of result.coarseCells) {
++    for (const bodyIndex of coarseCell.bodyIndices) {
++      const offset = bodyIndex * 3;
++      coarseIndex[offset] = coarseCell.index.x;
++      coarseIndex[offset + 1] = coarseCell.index.y;
++      coarseIndex[offset + 2] = coarseCell.index.z;
++    }
++    for (const subCell of coarseCell.subCells) {
++      for (const bodyIndex of subCell.bodyIndices) {
++        const offset = bodyIndex * 3;
++        localIndex[offset] = subCell.localIndex.x;
++        localIndex[offset + 1] = subCell.localIndex.y;
++        localIndex[offset + 2] = subCell.localIndex.z;
++      }
++    }
++  }
++  return {
++    coarseCellSizeKm: result.coarseCellSizeKm,
++    fineCellSizeKm: result.fineCellSizeKm,
++    divisionsPerAxis: result.coarseCellSizeAu / result.fineCellSizeAu,
++    coarseIndex,
++    localIndex,
++  };
++}
++
++/**
++ * True when partitionSlice9HybridPositions would put at least one body in a different leaf cell than `membership`
++ * records. It uses the partition's own index arithmetic on `position / unitsPerKilometer`, so "false" means a fresh
++ * partition of these positions has the same coarse cells, the same sub-partition decisions and the same leaf for
++ * every body: no body changed coarse cell, so every coarse count is unchanged, and no body in a sub-partitioned
++ * cell changed fine cell.
++ */
++export function slice9HybridMembershipChanged(
++  membership: Slice9HybridMembership,
++  positions: readonly Slice9SpatialPointKm[],
++  unitsPerKilometer = 1,
++): boolean {
++  const { coarseCellSizeKm, fineCellSizeKm, divisionsPerAxis, coarseIndex, localIndex } = membership;
++  if (positions.length * 3 !== coarseIndex.length) {
++    return true;
++  }
++  for (let bodyIndex = 0; bodyIndex < positions.length; bodyIndex += 1) {
++    const position = positions[bodyIndex];
++    const offset = bodyIndex * 3;
++    const xKm = position.x / unitsPerKilometer;
++    const yKm = position.y / unitsPerKilometer;
++    const zKm = position.z / unitsPerKilometer;
++    const coarseX = cellIndexForCoordinate(xKm, coarseCellSizeKm);
++    const coarseY = cellIndexForCoordinate(yKm, coarseCellSizeKm);
++    const coarseZ = cellIndexForCoordinate(zKm, coarseCellSizeKm);
++    if (
++      coarseX !== coarseIndex[offset] ||
++      coarseY !== coarseIndex[offset + 1] ||
++      coarseZ !== coarseIndex[offset + 2]
++    ) {
++      return true;
++    }
++    if (localIndex[offset] < 0) {
++      continue;
++    }
++    if (
++      localSubIndexForCoordinate(xKm, coarseX * coarseCellSizeKm, fineCellSizeKm, divisionsPerAxis) !== localIndex[offset] ||
++      localSubIndexForCoordinate(yKm, coarseY * coarseCellSizeKm, fineCellSizeKm, divisionsPerAxis) !== localIndex[offset + 1] ||
++      localSubIndexForCoordinate(zKm, coarseZ * coarseCellSizeKm, fineCellSizeKm, divisionsPerAxis) !== localIndex[offset + 2]
++    ) {
++      return true;
++    }
++  }
++  return false;
++}
+diff --git a/tests/v2-render-asteroid-cell-rebuild.test.mjs b/tests/v2-render-asteroid-cell-rebuild.test.mjs
+new file mode 100644
+index 0000000..ba567e9
+--- /dev/null
++++ b/tests/v2-render-asteroid-cell-rebuild.test.mjs
+@@ -0,0 +1,391 @@
++// Slice 21 WS1: the hybrid asteroid cells are rebuilt only when a body has left its leaf cell.
++//
++// Every test here drives the real AsteroidCellRenderer (slice9-hybrid) and looks at what it draws, what a pick ray
++// hits, which cells it reports, and which meshes it keeps or releases. The expected cells come from
++// partitionSlice9HybridPositions run fresh on the same positions, which the renderer does not call when it skips a
++// rebuild, so that comparison is against an independent route.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { runTsc } from './helpers/run-tsc.mjs';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const repoRoot = path.resolve(__dirname, '..');
++const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-render-asteroid-cell-rebuild');
++const AU_M = 149_597_870_700;
++const HYBRID_CONFIG = { coarseCellSizeAu: 1, fineCellSizeAu: 0.25, densityTrigger: 4 };
++const HYBRID = { partitionStrategy: 'slice9-hybrid', slice9HybridConfig: HYBRID_CONFIG };
++const VIEWPORT = { width: 1200, height: 800 };
++// Instance matrices are 32-bit floats: at 6 AU one step of a float is about 65 km. Bodies here are at least
++// 0.02 AU (3 million km) apart, so a 200 km tolerance cannot confuse two bodies.
++const DRAW_TOLERANCE_M = 200_000;
++
++// Positions in AU. Indices matter to the tests below.
++//   0, 1        cell A, coarse (1,0,0): sparse, one leaf.
++//   2           cell B, coarse (-3,0,0): one body, one leaf.
++//   3 .. 8      cell D, coarse (2,1,0): six bodies, more than the trigger of 4, so it is sub-partitioned.
++//   9 .. 12     cell N, coarse (-1,-1,0): exactly four bodies, at the trigger, so one leaf.
++const LAYOUT_AU = [
++  [1.5, 0.5, 0.5], [1.3, 0.3, 0.6],
++  [-2.5, 0.5, 0.5],
++  [2.1, 1.1, 0.1], [2.1, 1.1, 0.12], [2.4, 1.1, 0.1], [2.6, 1.6, 0.1], [2.9, 1.9, 0.9], [2.35, 1.35, 0.6],
++  [-0.5, -0.5, 0.5], [-0.6, -0.4, 0.5], [-0.3, -0.7, 0.2], [-0.8, -0.2, 0.7],
++];
++
++function compileModules() {
++  fs.rmSync(tempOutDir, { recursive: true, force: true });
++  fs.mkdirSync(tempOutDir, { recursive: true });
++  const result = runTsc(
++    [
++      '--pretty', 'false',
++      '--outDir', tempOutDir,
++      '--rootDir', path.join(repoRoot, 'src', 'v2'),
++      '--module', 'NodeNext',
++      '--target', 'ES2020',
++      '--moduleResolution', 'NodeNext',
++      '--isolatedModules', 'true',
++      path.join(repoRoot, 'src', 'v2', 'render', 'asteroid-cell-renderer.ts'),
++      path.join(repoRoot, 'src', 'v2', 'render', 'slice9-spatial-partition.ts'),
++      path.join(repoRoot, 'src', 'v2', 'core', 'index.ts'),
++    ],
++    { cwd: repoRoot, encoding: 'utf8' },
++  );
++  assert.equal(result.status, 0, `tsc compilation failed\n${result.stderr || result.stdout}`);
++}
++
++let modulePromise;
++async function loadModules() {
++  if (!modulePromise) {
++    compileModules();
++    modulePromise = Promise.all([
++      import(pathToFileURL(path.join(tempOutDir, 'render', 'asteroid-cell-renderer.js')).href),
++      import(pathToFileURL(path.join(tempOutDir, 'render', 'slice9-spatial-partition.js')).href),
++      import(pathToFileURL(path.join(tempOutDir, 'core', 'index.js')).href),
++      import('three'),
++    ]).then(([cellRenderer, partition, core, THREE]) => ({ cellRenderer, partition, core, THREE }));
++  }
++  return modulePromise;
++}
++
++function createMockAsteroid(core, designation, positionM) {
++  return {
++    bodyId: `asteroid-${designation}`,
++    bodyClass: 'asteroid',
++    designation,
++    spkId: Number(designation),
++    name: null,
++    class: 'MBA',
++    isCuratedNea: false,
++    neo: false,
++    pha: false,
++    H: 10,
++    G: 0.15,
++    estimatedRadiusM: 10_000,
++    elementsFrame: core.FRAME_HELIO_J2000_ECLIPTIC,
++    anchorState: core.createCanonicalState({
++      frame: core.FRAME_HELIO_J2000_ICRF,
++      tdbSeconds: 0,
++      positionM,
++      velocityMps: { x: 0, y: 0, z: 0 },
++      radiusM: 10_000,
++    }),
++    elements: { aM: Math.hypot(positionM.x, positionM.y, positionM.z), e: 0, iRad: 0, omRad: 0, wRad: 0, maRad: 0, epochTdbSeconds: 0 },
++    eccentricityBand: 'A',
++    hasOrbitLine: true,
++  };
++}
++
++function toVectors(THREE, layoutAu) {
++  return layoutAu.map(([x, y, z]) => new THREE.Vector3(x * AU_M, y * AU_M, z * AU_M));
++}
++
++function moved(THREE, positions, bodyIndex, au) {
++  const next = positions.map((position) => position.clone());
++  next[bodyIndex] = new THREE.Vector3(au[0] * AU_M, au[1] * AU_M, au[2] * AU_M);
++  return next;
++}
++
++function createCamera(THREE, position, lookAt) {
++  const camera = new THREE.PerspectiveCamera(45, VIEWPORT.width / VIEWPORT.height, 1, 1e15);
++  camera.position.copy(position);
++  camera.lookAt(lookAt);
++  camera.updateProjectionMatrix();
++  camera.updateMatrixWorld(true);
++  return camera;
++}
++
++// Far above the ecliptic, looking down: every cell of the layout is inside the view.
++function overviewCamera(THREE) {
++  return createCamera(THREE, new THREE.Vector3(0, 0, 40 * AU_M), new THREE.Vector3(0, 0, 0));
++}
++
++// 0.05 AU from `target`, on the side away from `awayFrom`, looking at `target`: `awayFrom` is behind the camera's
++// view direction only if we look away from it, so the camera sits between the two and looks at `target`.
++function closeCameraLookingAwayFrom(THREE, target, awayFrom) {
++  const direction = target.clone().sub(awayFrom).normalize();
++  const position = target.clone().sub(direction.clone().multiplyScalar(0.05 * AU_M));
++  return createCamera(THREE, position, target);
++}
++
++async function createScene() {
++  const { cellRenderer, partition, core, THREE } = await loadModules();
++  const positions = toVectors(THREE, LAYOUT_AU);
++  const bodies = positions.map((position, index) => createMockAsteroid(core, String(1001 + index), { x: position.x, y: position.y, z: position.z }));
++  const renderer = new cellRenderer.AsteroidCellRenderer(bodies, HYBRID);
++  renderer.setAnchorPositionM({ x: 0, y: 0, z: 0 });
++  renderer.setInstancedBodyIndices(bodies.map((_, index) => index));
++  return { renderer, positions, bodies, partition, THREE };
++}
++
++function freshLeafKeys(partition, positions) {
++  const positionsKm = positions.map((position) => ({ x: position.x / 1000, y: position.y / 1000, z: position.z / 1000 }));
++  return partition.partitionSlice9HybridPositions(positionsKm, HYBRID_CONFIG).leafCells.map((cell) => cell.key);
++}
++
++function drawnPositions(THREE, renderer) {
++  const matrix = new THREE.Matrix4();
++  const drawn = [];
++  for (const mesh of renderer.getRootGroup().children) {
++    if (!mesh.visible) {
++      continue;
++    }
++    for (let instance = 0; instance < mesh.count; instance += 1) {
++      mesh.getMatrixAt(instance, matrix);
++      drawn.push({ x: matrix.elements[12], y: matrix.elements[13], z: matrix.elements[14], mesh });
++    }
++  }
++  return drawn;
++}
++
++function drawnAt(drawn, position) {
++  return drawn.filter((entry) =>
++    Math.abs(entry.x - position.x) <= DRAW_TOLERANCE_M &&
++    Math.abs(entry.y - position.y) <= DRAW_TOLERANCE_M &&
++    Math.abs(entry.z - position.z) <= DRAW_TOLERANCE_M);
++}
++
++function pick(THREE, renderer, camera, target) {
++  const direction = target.clone().sub(camera.position).normalize();
++  return renderer.raycastIntersectCells(new THREE.Ray(camera.position.clone(), direction));
++}
++
++// A pick ray that starts 0.01 AU above the target and points straight at it. The renderer's ray-sphere test
++// subtracts two squared distances, so a 10 km body cannot be resolved from tens of AU away; from 0.01 AU it can.
++function pickFromNearby(THREE, renderer, target) {
++  const origin = target.clone().add(new THREE.Vector3(0, 0, 0.01 * AU_M));
++  return renderer.raycastIntersectCells(new THREE.Ray(origin, new THREE.Vector3(0, 0, -1)));
++}
++
++// Everything a viewer could notice after one update: the cells match a fresh partition, every body is drawn once
++// at its position from the overview, and a pick ray aimed at every body returns that body.
++function assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, revision, label) {
++  const camera = overviewCamera(THREE);
++  renderer.update(positions, camera, VIEWPORT, revision);
++  assert.deepEqual([...renderer.getOccupiedCellKeys()], freshLeafKeys(partition, positions), `${label}: cells`);
++  assert.equal(renderer.getRootGroup().children.length, renderer.getOccupiedCellKeys().length, `${label}: one mesh per cell`);
++  const drawn = drawnPositions(THREE, renderer);
++  assert.equal(drawn.length, positions.length, `${label}: drawn instance count`);
++  assert.equal(renderer.getCellStats().visibleBodies, positions.length, `${label}: visible bodies`);
++  for (const [bodyIndex, position] of positions.entries()) {
++    assert.equal(drawnAt(drawn, position).length, 1, `${label}: body ${bodyIndex} drawn once at its position`);
++    const hit = pickFromNearby(THREE, renderer, position);
++    assert.ok(hit, `${label}: pick ray at body ${bodyIndex} hits`);
++    assert.equal(hit.bodyIndex, bodyIndex, `${label}: pick ray at body ${bodyIndex} returns it`);
++  }
++}
++
++test('revisions that keep every body in its leaf cell leave the cells and their meshes alone, and still move the bodies', async () => {
++  const { renderer, positions, partition, THREE } = await createScene();
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, 1, 'first revision');
++  const meshesBefore = [...renderer.getRootGroup().children];
++  const buildsBefore = typeof renderer.getPartitionBuildCount === 'function' ? renderer.getPartitionBuildCount() : null;
++
++  for (let revision = 2; revision <= 51; revision += 1) {
++    // 1,000 km per revision along +x: 50,000 km in all, 0.0003 AU, far from every cell wall of the layout.
++    const drifted = positions.map((position) => position.clone().add(new THREE.Vector3((revision - 1) * 1_000_000, 0, 0)));
++    assertSceneMatchesFreshPartition(THREE, partition, renderer, drifted, revision, `revision ${revision}`);
++    const meshesNow = renderer.getRootGroup().children;
++    assert.equal(meshesNow.length, meshesBefore.length);
++    for (const [index, mesh] of meshesBefore.entries()) {
++      assert.equal(meshesNow[index], mesh, `revision ${revision}: mesh ${index} is the same object`);
++    }
++  }
++
++  assert.notEqual(buildsBefore, null, 'the renderer reports how many times it built its cells');
++  assert.equal(renderer.getPartitionBuildCount(), buildsBefore, '50 revisions without a membership change built the cells 0 times');
++});
++
++test('crossing a fine cell wall inside a sparse cell is not a membership change', async () => {
++  const { renderer, positions, partition, THREE } = await createScene();
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, 1, 'first revision');
++  const meshesBefore = [...renderer.getRootGroup().children];
++  const buildsBefore = typeof renderer.getPartitionBuildCount === 'function' ? renderer.getPartitionBuildCount() : null;
++
++  // Body 1 crosses z = 0.75 AU, a fine wall, inside cell A, which holds two bodies and is one leaf.
++  const next = moved(THREE, positions, 1, [1.3, 0.3, 0.8]);
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, next, 2, 'after the move');
++  const meshesNow = renderer.getRootGroup().children;
++  assert.equal(meshesNow.length, meshesBefore.length);
++  for (const [index, mesh] of meshesBefore.entries()) {
++    assert.equal(meshesNow[index], mesh, `mesh ${index} is the same object`);
++  }
++  assert.notEqual(buildsBefore, null, 'the renderer reports how many times it built its cells');
++  assert.equal(renderer.getPartitionBuildCount(), buildsBefore);
++});
++
++test('a body that crosses a coarse cell wall is re-homed on that revision: drawn and picked from its new cell, culled with it, gone from the old one', async () => {
++  const { renderer, positions, partition, THREE } = await createScene();
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, 1, 'first revision');
++  const buildsBefore = typeof renderer.getPartitionBuildCount === 'function' ? renderer.getPartitionBuildCount() : null;
++
++  // Body 0 leaves cell A (body 1 stays there) and joins body 2 in cell B, 4 AU away.
++  const oldPosition = positions[0].clone();
++  const next = moved(THREE, positions, 0, [-2.4, 0.6, 0.5]);
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, next, 2, 'after the move');
++  if (buildsBefore !== null) {
++    assert.equal(renderer.getPartitionBuildCount(), buildsBefore + 1, 'one membership change, one build');
++  }
++
++  // Looking only at the new place: the body is drawn there and a pick finds it.
++  const atNew = closeCameraLookingAwayFrom(THREE, next[0], oldPosition);
++  renderer.update(next, atNew, VIEWPORT, 2);
++  assert.equal(drawnAt(drawnPositions(THREE, renderer), next[0]).length, 1, 'drawn in its new cell');
++  assert.equal(pick(THREE, renderer, atNew, next[0])?.bodyIndex, 0, 'picked in its new cell');
++
++  // Looking only at the old place: the neighbour it left behind is drawn, the moved body is not (its new cell is
++  // out of view, and it no longer belongs to the old one).
++  const atOld = closeCameraLookingAwayFrom(THREE, next[1], next[0]);
++  renderer.update(next, atOld, VIEWPORT, 2);
++  const drawnAtOld = drawnPositions(THREE, renderer);
++  assert.equal(drawnAt(drawnAtOld, next[1]).length, 1, 'the body left behind is still drawn');
++  assert.equal(drawnAt(drawnAtOld, next[0]).length, 0, 'the moved body is not drawn with its old cell');
++});
++
++test('a body that moves into an empty region gets a cell there, and a cell that loses its last body goes away', async () => {
++  const { renderer, positions, partition, THREE } = await createScene();
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, 1, 'first revision');
++  const keysBefore = [...renderer.getOccupiedCellKeys()];
++
++  // Body 2 is alone in cell B. It moves to coarse (0,-2,0), where nothing is.
++  const next = moved(THREE, positions, 2, [0.5, -1.5, 0.5]);
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, next, 2, 'after the move');
++  const keysAfter = [...renderer.getOccupiedCellKeys()];
++  assert.equal(keysAfter.length, keysBefore.length, 'one cell gone, one cell new');
++  assert.equal(keysBefore.filter((key) => !keysAfter.includes(key)).length, 1);
++  assert.equal(keysAfter.filter((key) => !keysBefore.includes(key)).length, 1);
++
++  const atNew = closeCameraLookingAwayFrom(THREE, next[2], positions[2]);
++  renderer.update(next, atNew, VIEWPORT, 2);
++  assert.equal(drawnAt(drawnPositions(THREE, renderer), next[2]).length, 1);
++  assert.equal(pick(THREE, renderer, atNew, next[2])?.bodyIndex, 2);
++});
++
++test('a body that crosses a fine cell wall inside a sub-partitioned cell is re-homed', async () => {
++  const { renderer, positions, partition, THREE } = await createScene();
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, 1, 'first revision');
++  const keysBefore = [...renderer.getOccupiedCellKeys()];
++
++  // Body 5 is alone in its fine cell of cell D. It crosses x = 2.5 AU into a fine cell that was empty.
++  const next = moved(THREE, positions, 5, [2.6, 1.1, 0.1]);
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, next, 2, 'after the move');
++  assert.notDeepEqual([...renderer.getOccupiedCellKeys()], keysBefore, 'the leaf cells changed');
++});
++
++test('a cell that crosses the density trigger changes the leaf of every body in it, and all of them stay drawn and pickable', async () => {
++  const { renderer, positions, partition, THREE } = await createScene();
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, 1, 'first revision');
++  const keysBefore = [...renderer.getOccupiedCellKeys()];
++
++  // Cell N holds four bodies, at the trigger. Body 2 joins it: five bodies, so the cell is sub-partitioned and the
++  // four bodies that did not move are all in new leaf cells.
++  const joined = moved(THREE, positions, 2, [-0.1, -0.9, 0.9]);
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, joined, 2, 'after joining');
++  assert.ok(renderer.getOccupiedCellKeys().length > keysBefore.length, 'cell N split into fine cells');
++
++  // It leaves again: the cell is one leaf again.
++  assertSceneMatchesFreshPartition(THREE, partition, renderer, positions, 3, 'after leaving');
++  assert.deepEqual([...renderer.getOccupiedCellKeys()], keysBefore);
++});
++
++test('slice9HybridMembershipChanged answers exactly whether a fresh partition would put a body in a different leaf', async () => {
++  const { partition } = await loadModules();
++  assert.equal(typeof partition.slice9HybridMembershipChanged, 'function');
++  assert.equal(typeof partition.slice9HybridMembershipOf, 'function');
++
++  // mulberry32: a fixed sequence, so a failure reproduces.
++  let seed = 0x21c0ffee;
++  const random = () => {
++    seed = (seed + 0x6d2b79f5) | 0;
++    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
++    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
++    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++  };
++  const AU_KM = 149_597_870.7;
++  const leafOfEachBody = (result) => {
++    const leaf = new Array(result.summary.totalBodies);
++    for (const cell of result.leafCells) {
++      for (const bodyIndex of cell.bodyIndices) {
++        leaf[bodyIndex] = cell.key;
++      }
++    }
++    return leaf;
++  };
++
++  const outcomes = { changed: 0, unchanged: 0 };
++  for (let trial = 0; trial < 400; trial += 1) {
++    // 60 bodies in a box 3 x 3 x 2 AU around the origin: some coarse cells are over the trigger, some are not.
++    const before = Array.from({ length: 60 }, () => ({
++      x: (random() * 3 - 1.5) * AU_KM,
++      y: (random() * 3 - 1.5) * AU_KM,
++      z: (random() * 2 - 1) * AU_KM,
++    }));
++    const stepAu = [1e-7, 1e-3, 0.02, 0.2, 0.8][trial % 5];
++    const movers = trial % 4; // 0 movers is a case too
++    const after = before.map((point) => ({ ...point }));
++    for (let mover = 0; mover < movers; mover += 1) {
++      const bodyIndex = Math.floor(random() * after.length);
++      after[bodyIndex] = {
++        x: after[bodyIndex].x + (random() * 2 - 1) * stepAu * AU_KM,
++        y: after[bodyIndex].y + (random() * 2 - 1) * stepAu * AU_KM,
++        z: after[bodyIndex].z + (random() * 2 - 1) * stepAu * AU_KM,
++      };
++    }
++
++    const resultBefore = partition.partitionSlice9HybridPositions(before, HYBRID_CONFIG);
++    const resultAfter = partition.partitionSlice9HybridPositions(after, HYBRID_CONFIG);
++    const expected = JSON.stringify(leafOfEachBody(resultBefore)) !== JSON.stringify(leafOfEachBody(resultAfter));
++    const membership = partition.slice9HybridMembershipOf(resultBefore);
++
++    assert.equal(partition.slice9HybridMembershipChanged(membership, after), expected, `trial ${trial} (kilometres)`);
++    // The renderer passes metres and the unit to divide by.
++    const afterMetres = after.map((point) => ({ x: point.x * 1000, y: point.y * 1000, z: point.z * 1000 }));
++    const beforeMetres = before.map((point) => ({ x: point.x * 1000, y: point.y * 1000, z: point.z * 1000 }));
++    assert.equal(partition.slice9HybridMembershipChanged(membership, beforeMetres, 1000), false, `trial ${trial}: unmoved positions in metres`);
++    const resultAfterFromMetres = partition.partitionSlice9HybridPositions(
++      afterMetres.map((point) => ({ x: point.x / 1000, y: point.y / 1000, z: point.z / 1000 })),
++      HYBRID_CONFIG,
++    );
++    const expectedFromMetres = JSON.stringify(leafOfEachBody(resultBefore)) !== JSON.stringify(leafOfEachBody(resultAfterFromMetres));
++    assert.equal(partition.slice9HybridMembershipChanged(membership, afterMetres, 1000), expectedFromMetres, `trial ${trial} (metres)`);
++
++    outcomes[expected ? 'changed' : 'unchanged'] += 1;
++    if (!expected) {
++      // Unchanged membership means the fresh partition is the same partition: same leaf keys in the same order,
++      // same bodies in each, same bounds.
++      assert.deepEqual(
++        resultAfter.leafCells.map((cell) => [cell.key, [...cell.bodyIndices], cell.boundsKm]),
++        resultBefore.leafCells.map((cell) => [cell.key, [...cell.bodyIndices], cell.boundsKm]),
++      );
++    }
++  }
++  // Both answers must have been exercised, or the loop above proved nothing.
++  assert.ok(outcomes.changed >= 40, `changed cases: ${outcomes.changed}`);
++  assert.ok(outcomes.unchanged >= 40, `unchanged cases: ${outcomes.unchanged}`);
++
++  // A different body count is always a change.
++  const base = [{ x: 0.5 * AU_KM, y: 0.5 * AU_KM, z: 0.5 * AU_KM }];
++  const membership = partition.slice9HybridMembershipOf(partition.partitionSlice9HybridPositions(base, HYBRID_CONFIG));
++  assert.equal(partition.slice9HybridMembershipChanged(membership, [...base, ...base]), true);
++});

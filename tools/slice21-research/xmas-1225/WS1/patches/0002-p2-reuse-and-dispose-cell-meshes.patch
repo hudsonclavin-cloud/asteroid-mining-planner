@@ -1,0 +1,288 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply after 0001. WS1 P2: a rebuild keeps the mesh of a surviving leaf and disposes dropped meshes; adds tests/v2-render-asteroid-cell-mesh-reuse.test.mjs. No protected path.
+diff --git a/src/v2/render/asteroid-cell-renderer.ts b/src/v2/render/asteroid-cell-renderer.ts
+index 18e750c..efaa9dc 100644
+--- a/src/v2/render/asteroid-cell-renderer.ts
++++ b/src/v2/render/asteroid-cell-renderer.ts
+@@ -450,6 +450,7 @@ export class AsteroidCellRenderer {
+   dispose(): void {
+     for (const cell of this.occupiedCells) {
+       this.root.remove(cell.mesh);
++      cell.mesh.dispose();
+     }
+     this.cellsByKey.clear();
+     this.occupiedCells.length = 0;
+@@ -545,8 +546,11 @@ export class AsteroidCellRenderer {
+   }
+ 
+   private rebuildSlice9HybridCells(positionsM: readonly THREE.Vector3[]): void {
++    // A leaf that keeps its key keeps its mesh when the mesh has room for the leaf's bodies. Meshes that are not
++    // reused are removed and disposed, so their instance buffers are released instead of waiting for collection.
++    const reusableMeshByKey = new Map<string, AsteroidCellEntry['mesh']>();
+     for (const cell of this.occupiedCells) {
+-      this.root.remove(cell.mesh);
++      reusableMeshByKey.set(cell.key, cell.mesh);
+     }
+     this.cellsByKey.clear();
+     this.occupiedCells.length = 0;
+@@ -564,15 +568,23 @@ export class AsteroidCellRenderer {
+     }
+ 
+     for (const leafCell of hybrid.leafCells) {
+-      const mesh = new THREE.InstancedMesh(
+-        this.instancedGeometry,
+-        this.instancedMaterial,
+-        leafCell.bodyIndices.length,
+-      );
+-      mesh.name = `asteroid-cell-${leafCell.key}`;
++      const reusable = reusableMeshByKey.get(leafCell.key);
++      const reuse = reusable !== undefined && reusable.instanceMatrix.count >= leafCell.bodyIndices.length;
++      const mesh = reuse
++        ? reusable
++        : new THREE.InstancedMesh(
++            this.instancedGeometry,
++            this.instancedMaterial,
++            leafCell.bodyIndices.length,
++          );
++      if (reuse) {
++        reusableMeshByKey.delete(leafCell.key);
++      } else {
++        mesh.name = `asteroid-cell-${leafCell.key}`;
++        mesh.frustumCulled = false;
++        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
++      }
+       mesh.count = 0;
+-      mesh.frustumCulled = false;
+-      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ 
+       const boundsCanonicalM = new THREE.Box3(
+         new THREE.Vector3(
+@@ -601,7 +613,14 @@ export class AsteroidCellRenderer {
+       }
+       this.cellsByKey.set(cell.key, cell);
+       this.occupiedCells.push(cell);
+-      this.root.add(mesh);
++      if (!reuse) {
++        this.root.add(mesh);
++      }
++    }
++
++    for (const staleMesh of reusableMeshByKey.values()) {
++      this.root.remove(staleMesh);
++      staleMesh.dispose();
+     }
+   }
+ 
+diff --git a/tests/v2-render-asteroid-cell-mesh-reuse.test.mjs b/tests/v2-render-asteroid-cell-mesh-reuse.test.mjs
+new file mode 100644
+index 0000000..55547ab
+--- /dev/null
++++ b/tests/v2-render-asteroid-cell-mesh-reuse.test.mjs
+@@ -0,0 +1,208 @@
++// Slice 21 WS1: when the hybrid asteroid cells are rebuilt, a leaf that survives keeps its mesh, a new leaf gets
++// one, and the mesh of a leaf that is gone is removed and disposed (three.js then drops its GPU buffer).
++//
++// The tests drive the real AsteroidCellRenderer and look at the scene graph it owns, the instance matrices it
++// writes, and the 'dispose' events three.js meshes dispatch.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { runTsc } from './helpers/run-tsc.mjs';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const repoRoot = path.resolve(__dirname, '..');
++const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-render-asteroid-cell-mesh-reuse');
++const AU_M = 149_597_870_700;
++const HYBRID_CONFIG = { coarseCellSizeAu: 1, fineCellSizeAu: 0.25, densityTrigger: 4 };
++const HYBRID = { partitionStrategy: 'slice9-hybrid', slice9HybridConfig: HYBRID_CONFIG };
++const VIEWPORT = { width: 1200, height: 800 };
++const DRAW_TOLERANCE_M = 200_000;
++
++// Positions in AU.
++//   0, 1   cell A, coarse (1,0,0), one leaf.
++//   2      cell B, coarse (-3,0,0), one leaf with one body.
++//   3, 4   cell C, coarse (0,2,0), one leaf.
++const LAYOUT_AU = [
++  [1.5, 0.5, 0.5], [1.3, 0.3, 0.6],
++  [-2.5, 0.5, 0.5],
++  [0.5, 2.5, 0.5], [0.2, 2.2, 0.3],
++];
++
++function compileModules() {
++  fs.rmSync(tempOutDir, { recursive: true, force: true });
++  fs.mkdirSync(tempOutDir, { recursive: true });
++  const result = runTsc(
++    [
++      '--pretty', 'false',
++      '--outDir', tempOutDir,
++      '--rootDir', path.join(repoRoot, 'src', 'v2'),
++      '--module', 'NodeNext',
++      '--target', 'ES2020',
++      '--moduleResolution', 'NodeNext',
++      '--isolatedModules', 'true',
++      path.join(repoRoot, 'src', 'v2', 'render', 'asteroid-cell-renderer.ts'),
++      path.join(repoRoot, 'src', 'v2', 'core', 'index.ts'),
++    ],
++    { cwd: repoRoot, encoding: 'utf8' },
++  );
++  assert.equal(result.status, 0, `tsc compilation failed\n${result.stderr || result.stdout}`);
++}
++
++let modulePromise;
++async function loadModules() {
++  if (!modulePromise) {
++    compileModules();
++    modulePromise = Promise.all([
++      import(pathToFileURL(path.join(tempOutDir, 'render', 'asteroid-cell-renderer.js')).href),
++      import(pathToFileURL(path.join(tempOutDir, 'core', 'index.js')).href),
++      import('three'),
++    ]).then(([cellRenderer, core, THREE]) => ({ cellRenderer, core, THREE }));
++  }
++  return modulePromise;
++}
++
++function createMockAsteroid(core, designation, positionM) {
++  return {
++    bodyId: `asteroid-${designation}`,
++    bodyClass: 'asteroid',
++    designation,
++    spkId: Number(designation),
++    name: null,
++    class: 'MBA',
++    isCuratedNea: false,
++    neo: false,
++    pha: false,
++    H: 10,
++    G: 0.15,
++    estimatedRadiusM: 10_000,
++    elementsFrame: core.FRAME_HELIO_J2000_ECLIPTIC,
++    anchorState: core.createCanonicalState({
++      frame: core.FRAME_HELIO_J2000_ICRF,
++      tdbSeconds: 0,
++      positionM,
++      velocityMps: { x: 0, y: 0, z: 0 },
++      radiusM: 10_000,
++    }),
++    elements: { aM: Math.hypot(positionM.x, positionM.y, positionM.z), e: 0, iRad: 0, omRad: 0, wRad: 0, maRad: 0, epochTdbSeconds: 0 },
++    eccentricityBand: 'A',
++    hasOrbitLine: true,
++  };
++}
++
++async function createScene() {
++  const { cellRenderer, core, THREE } = await loadModules();
++  const positions = LAYOUT_AU.map(([x, y, z]) => new THREE.Vector3(x * AU_M, y * AU_M, z * AU_M));
++  const bodies = positions.map((position, index) => createMockAsteroid(core, String(2001 + index), { x: position.x, y: position.y, z: position.z }));
++  const renderer = new cellRenderer.AsteroidCellRenderer(bodies, HYBRID);
++  renderer.setAnchorPositionM({ x: 0, y: 0, z: 0 });
++  renderer.setInstancedBodyIndices(bodies.map((_, index) => index));
++  const camera = new THREE.PerspectiveCamera(45, VIEWPORT.width / VIEWPORT.height, 1, 1e15);
++  camera.position.set(0, 0, 40 * AU_M);
++  camera.lookAt(new THREE.Vector3(0, 0, 0));
++  camera.updateProjectionMatrix();
++  camera.updateMatrixWorld(true);
++  return { renderer, positions, camera, THREE };
++}
++
++function moved(THREE, positions, bodyIndex, au) {
++  const next = positions.map((position) => position.clone());
++  next[bodyIndex] = new THREE.Vector3(au[0] * AU_M, au[1] * AU_M, au[2] * AU_M);
++  return next;
++}
++
++// The mesh that draws an instance at `position`, or null.
++function meshDrawing(THREE, renderer, position) {
++  const matrix = new THREE.Matrix4();
++  for (const mesh of renderer.getRootGroup().children) {
++    if (!mesh.visible) {
++      continue;
++    }
++    for (let instance = 0; instance < mesh.count; instance += 1) {
++      mesh.getMatrixAt(instance, matrix);
++      if (
++        Math.abs(matrix.elements[12] - position.x) <= DRAW_TOLERANCE_M &&
++        Math.abs(matrix.elements[13] - position.y) <= DRAW_TOLERANCE_M &&
++        Math.abs(matrix.elements[14] - position.z) <= DRAW_TOLERANCE_M
++      ) {
++        return mesh;
++      }
++    }
++  }
++  return null;
++}
++
++function watchDispose(meshes) {
++  const disposed = new Set();
++  for (const mesh of meshes) {
++    mesh.addEventListener('dispose', () => disposed.add(mesh));
++  }
++  return disposed;
++}
++
++test('a rebuild keeps the mesh of every leaf that survives, adds one for a new leaf, and removes and disposes the mesh of a leaf that is gone', async () => {
++  const { renderer, positions, camera, THREE } = await createScene();
++  renderer.update(positions, camera, VIEWPORT, 1);
++  const root = renderer.getRootGroup();
++  const meshA = meshDrawing(THREE, renderer, positions[0]);
++  const meshB = meshDrawing(THREE, renderer, positions[2]);
++  const meshC = meshDrawing(THREE, renderer, positions[3]);
++  assert.ok(meshA && meshB && meshC);
++  assert.equal(new Set([meshA, meshB, meshC]).size, 3);
++  assert.equal(root.children.length, 3);
++  const disposed = watchDispose([meshA, meshB, meshC]);
++
++  // Body 2 leaves cell B (now empty) for coarse (0,-2,0) (was empty).
++  const next = moved(THREE, positions, 2, [0.5, -1.5, 0.5]);
++  renderer.update(next, camera, VIEWPORT, 2);
++
++  assert.equal(meshDrawing(THREE, renderer, next[0]), meshA, 'cell A kept its mesh');
++  assert.equal(meshDrawing(THREE, renderer, next[1]), meshA);
++  assert.equal(meshDrawing(THREE, renderer, next[3]), meshC, 'cell C kept its mesh');
++  const meshNew = meshDrawing(THREE, renderer, next[2]);
++  assert.ok(meshNew, 'the body in the new cell is drawn');
++  assert.ok(![meshA, meshB, meshC].includes(meshNew), 'by a mesh made for the new cell');
++  assert.equal(root.children.length, 3, 'one mesh per cell, none left over');
++  assert.ok(!root.children.includes(meshB), 'the mesh of the empty cell left the scene');
++  assert.deepEqual([...disposed], [meshB], 'only the mesh of the cell that is gone was disposed');
++});
++
++test('a leaf that gains bodies gets a mesh with room for them; a leaf that loses bodies keeps its mesh and draws only what is left', async () => {
++  const { renderer, positions, camera, THREE } = await createScene();
++  renderer.update(positions, camera, VIEWPORT, 1);
++  const meshA = meshDrawing(THREE, renderer, positions[0]);
++  const meshC = meshDrawing(THREE, renderer, positions[3]);
++  const disposed = watchDispose([meshA, meshC]);
++  assert.equal(meshA.count, 2);
++
++  // Body 3 leaves cell C (two bodies -> one) and joins cell A (two bodies -> three).
++  const next = moved(THREE, positions, 3, [1.7, 0.7, 0.2]);
++  renderer.update(next, camera, VIEWPORT, 2);
++
++  const meshANow = meshDrawing(THREE, renderer, next[0]);
++  assert.ok(meshANow);
++  assert.equal(meshDrawing(THREE, renderer, next[1]), meshANow);
++  assert.equal(meshDrawing(THREE, renderer, next[3]), meshANow, 'the third body of cell A is drawn');
++  assert.equal(meshANow.count, 3);
++  assert.ok(meshANow.instanceMatrix.count >= 3, 'the mesh has room for three instances');
++  assert.notEqual(meshANow, meshA, 'the two-instance mesh was not stretched');
++  assert.ok(disposed.has(meshA), 'the mesh that was too small was disposed');
++  assert.ok(!renderer.getRootGroup().children.includes(meshA));
++
++  assert.equal(meshDrawing(THREE, renderer, next[4]), meshC, 'cell C kept its mesh');
++  assert.equal(meshC.count, 1, 'and draws the one body left in it');
++  assert.ok(!disposed.has(meshC));
++});
++
++test('dispose() releases every cell mesh', async () => {
++  const { renderer, positions, camera } = await createScene();
++  renderer.update(positions, camera, VIEWPORT, 1);
++  const meshes = [...renderer.getRootGroup().children];
++  assert.equal(meshes.length, 3);
++  const disposed = watchDispose(meshes);
++
++  renderer.dispose();
++
++  assert.equal(disposed.size, 3);
++  assert.equal(renderer.getRootGroup().children.length, 0);
++});

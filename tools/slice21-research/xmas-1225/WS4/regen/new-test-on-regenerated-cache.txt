@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a subset run writes the named bodies to the named file and leaves the cache alone
+ok 1 - a subset run writes the named bodies to the named file and leaves the cache alone
+  ---
+  duration_ms: 4236.710447
+  type: 'test'
+  ...
+# Subtest: a subset run that names the cache as its output is refused
+ok 2 - a subset run that names the cache as its output is refused
+  ---
+  duration_ms: 50.724622
+  type: 'test'
+  ...
+# Subtest: the generator writes the best window and the best supported window that a separate loop finds
+ok 3 - the generator writes the best window and the best supported window that a separate loop finds
+  ---
+  duration_ms: 3811.770705
+  type: 'test'
+  ...
+# Subtest: the metadata states the grid that was sampled, the inputs that were read and where it was made
+ok 4 - the metadata states the grid that was sampled, the inputs that were read and where it was made
+  ---
+  duration_ms: 18.731511
+  type: 'test'
+  ...
+# Subtest: the committed cache holds every body to the supported-window rules
+ok 5 - the committed cache holds every body to the supported-window rules
+  ---
+  duration_ms: 96.370498
+  type: 'test'
+  ...
+# Subtest: the committed cache rows of the sampled bodies are what the generator writes for them
+ok 6 - the committed cache rows of the sampled bodies are what the generator writes for them
+  ---
+  duration_ms: 40.192166
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8316.525398

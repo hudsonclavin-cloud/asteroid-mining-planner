@@ -1,0 +1,5 @@
+
+> aster-mission-mcp@0.3.0 eval
+> tsc --target ES2022 --lib ES2022 --module NodeNext --moduleResolution NodeNext --esModuleInterop --skipLibCheck --strict --rootDir . --outDir dist eval/run-eval.ts && node dist/eval/run-eval.js
+
+Eval complete: 10/10 PASS

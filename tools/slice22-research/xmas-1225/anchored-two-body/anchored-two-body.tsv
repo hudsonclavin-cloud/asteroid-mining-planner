@@ -1,0 +1,61 @@
+rule	body	band	max_km	max_at
+anchor at or before the sample	433	nea	7440.2	2034-06-15
+anchor at or before the sample	99942	nea	16933575.7	2029-06-21
+anchor at or before the sample	105140	nea	7594.8	2035-03-15
+anchor at or before the sample	163693	nea	14015.7	2036-12-11
+anchor at or before the sample	1979 XB	nea	13811.9	2045-06-01
+anchor at or before the sample	2017 UR52	nea	6963.6	2034-12-14
+anchor at or before the sample	12P	comet	7106.1	2044-09-01
+anchor at or before the sample	2025 VP	nea	9619.2	2028-06-22
+anchor at or before the sample	2022 BG4	nea	8044.4	2041-06-06
+anchor at or before the sample	2014 PP69	nea	6978.9	2038-03-11
+anchor at or before the sample	2021 CG6	nea	18606.8	2026-09-24
+anchor at or before the sample	2010 KD	nea	6679.9	2045-08-31
+anchor at or before the sample	2019 SE9	nea	166213.8	2043-12-03
+anchor at or before the sample	2024 BB8	nea	14490.5	2044-03-03
+anchor at or before the sample	2025 KP4	nea	14447.8	2031-09-18
+anchor at or before the sample	3D	comet	14824.7	2044-03-03
+anchor at or before the sample	323P	comet	970028.8	2026-12-24
+anchor at or before the sample	2012 UE34	nea	7828692.4	2041-06-06
+anchor at or before the sample	2025 HH	nea	2845925.3	2045-06-01
+anchor at or before the sample	2026 BX8	nea	119621.5	2029-03-22
+nearest anchor	433	nea	1895.1	2034-05-11
+nearest anchor	99942	nea	5965734.5	2029-05-10
+nearest anchor	105140	nea	1321.5	2033-11-10
+nearest anchor	163693	nea	6071.0	2036-02-07
+nearest anchor	1979 XB	nea	3501.2	2033-05-12
+nearest anchor	2017 UR52	nea	1780.6	2034-11-02
+nearest anchor	12P	comet	1775.0	2044-07-21
+nearest anchor	2025 VP	nea	2471.3	2028-02-17
+nearest anchor	2022 BG4	nea	2030.5	2041-04-25
+nearest anchor	2014 PP69	nea	1773.9	2038-01-28
+nearest anchor	2021 CG6	nea	4665.1	2026-08-13
+nearest anchor	2010 KD	nea	1668.2	2045-07-20
+nearest anchor	2019 SE9	nea	61288.4	2043-10-22
+nearest anchor	2024 BB8	nea	4521.4	2044-01-21
+nearest anchor	2025 KP4	nea	2593.1	2031-08-07
+nearest anchor	3D	comet	3725.3	2044-01-21
+nearest anchor	323P	comet	417474.2	2026-11-19
+nearest anchor	2012 UE34	nea	1771485.0	2041-04-25
+nearest anchor	2025 HH	nea	145664.7	2045-04-20
+nearest anchor	2026 BX8	nea	30201.7	2029-02-15
+known-bad: the first anchor only	433	nea	1617820.0	2045-06-29
+known-bad: the first anchor only	99942	nea	325800622.4	2042-08-14
+known-bad: the first anchor only	105140	nea	1836615.9	2043-12-10
+known-bad: the first anchor only	163693	nea	1801480.9	2041-10-10
+known-bad: the first anchor only	1979 XB	nea	27885437.0	2043-03-26
+known-bad: the first anchor only	2017 UR52	nea	8255122.0	2045-12-28
+known-bad: the first anchor only	12P	comet	9244843.0	2045-12-28
+known-bad: the first anchor only	2025 VP	nea	43496697.6	2045-12-28
+known-bad: the first anchor only	2022 BG4	nea	29427144.3	2045-12-28
+known-bad: the first anchor only	2014 PP69	nea	9219944.1	2045-12-28
+known-bad: the first anchor only	2021 CG6	nea	15180353.4	2043-01-29
+known-bad: the first anchor only	2010 KD	nea	1089575.5	2044-10-27
+known-bad: the first anchor only	2019 SE9	nea	6293813.8	2045-12-28
+known-bad: the first anchor only	2024 BB8	nea	4770701.4	2045-07-13
+known-bad: the first anchor only	2025 KP4	nea	9528143.5	2045-03-09
+known-bad: the first anchor only	3D	comet	21377855.9	2038-07-22
+known-bad: the first anchor only	323P	comet	409643150.0	2045-12-21
+known-bad: the first anchor only	2012 UE34	nea	164050042.3	2045-12-28
+known-bad: the first anchor only	2025 HH	nea	18959288.9	2045-12-28
+known-bad: the first anchor only	2026 BX8	nea	278148951.2	2044-12-01

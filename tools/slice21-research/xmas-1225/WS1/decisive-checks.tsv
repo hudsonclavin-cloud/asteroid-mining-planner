@@ -1,0 +1,13 @@
+case	route	n	p50_ms	p95_ms	max_ms	source_file
+unfixed, normal reply: handler update	browser	317	101.0	149.9	260.9	split-bad-diag-live.json
+check (i): revision bumped, positions unchanged: handler update	browser	302	106.4	153.3	236.7	check-i-bump-only.json
+check (ii): new positions, rebuild skipped: handler update	browser	669	17.6	22.8	52.5	check-ii-skip-rebuild.json
+frame p50 / p95 ms: normal, check (i), check (ii)	browser		183.3 / 199.9 / 83.4	250.1 / 250.1 / 116.7		same three files
+unfixed, normal reply: copy + update	Node	240	105.9	149.0	184.5	node-cost-bad-default.json
+check (i): revision bumped, positions unchanged	Node	240	106.5	149.4	178.3	node-cost-bad-default.json
+check (ii): new positions, no revision bump (no rebuild)	Node	240	22.6	39.5	49.4	node-cost-bad-default.json
+idle update, no reply (known-good control)	Node	240	29.2	41.4	62.2	node-cost-bad-default.json
+prototype p1: one applied reply, copy + update	Node	240	31.1	36.1	213.3	node-cost-p1-default.json
+prototype p1: idle update, no reply	Node	240	26.6	32.7	36.6	node-cost-p1-default.json
+prototype p123: one applied reply, copy + update	Node	240	30.0	39.7	160.0	node-cost-p123-default.json
+prototype p123: idle update, no reply	Node	240	25.9	34.3	54.3	node-cost-p123-default.json

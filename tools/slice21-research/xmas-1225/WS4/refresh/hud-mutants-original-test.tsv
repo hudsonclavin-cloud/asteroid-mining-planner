@@ -1,0 +1,6 @@
+mutant	rule	file	tests	outcome	tests_passed	tests_failed	first_failing_test	seconds
+(none: unmutated clone)	known-good control		tests/v2-ephemeris-hud.test.mjs	PASS (control ok)	4	0		8.9
+H1-clamped-end-names-the-start	past coverage the HUD names the END date	src/v2/app/solar-system/ephemeris-status.ts	tests/v2-ephemeris-hud.test.mjs	KILLED	2	2	not ok 1 - tracking one day past coverage mounts NOT LIVE and the exact clamped-date warning	8.9
+H2-positions-shown-for-the-start	past coverage the warning names the END date	src/v2/app/solar-system/ephemeris-status.ts	tests/v2-ephemeris-hud.test.mjs	KILLED	2	2	not ok 1 - tracking one day past coverage mounts NOT LIVE and the exact clamped-date warning	8.8
+H3-refresh-notice-names-the-start	the refresh-due notice names the END date	src/v2/app/solar-system/ephemeris-status.ts	tests/v2-ephemeris-hud.test.mjs	KILLED	3	1	not ok 4 - coverage line gains a refresh-due notice in the last 14 days of coverage only	8.4
+H4-refresh-notice-always	the refresh-due notice shows in the last 14 days only	src/v2/app/solar-system/ephemeris-status.ts	tests/v2-ephemeris-hud.test.mjs	KILLED	3	1	not ok 4 - coverage line gains a refresh-due notice in the last 14 days of coverage only	8.1

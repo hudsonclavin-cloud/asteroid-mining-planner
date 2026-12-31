@@ -1,0 +1,669 @@
+{
+ "label": "R11",
+ "docsDir": "/root/aster-xmas-1225-A/tw/ws5-layout/docs",
+ "steps": 60,
+ "widths": [
+  382,
+  1024,
+  1150
+ ],
+ "host": "vm",
+ "node": "v22.24.0",
+ "browser": "Chromium 159.0.8154.112",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "startedUtc": "2026-12-26T08:30:42.755Z",
+ "byWidth": [
+  {
+   "width": 382,
+   "outcome": "value",
+   "pageErrors": [],
+   "listVisible": true,
+   "scrollHeight": 3184856,
+   "clientHeight": 458,
+   "sweep": {
+    "rows": 1157,
+    "flaggedRows": 225,
+    "plainRows": 932,
+    "plainNotFitting": 49,
+    "flaggedNotFitting": 32,
+    "flaggedOverflowPx": {
+     "count": 225,
+     "p50": 0,
+     "p95": 12,
+     "max": 12
+    },
+    "flaggedSecondLines": {
+     "count": 225,
+     "p50": 3.18,
+     "p95": 3.18,
+     "max": 3.18
+    },
+    "flaggedSecondBottomPastRowPx": {
+     "count": 225,
+     "p50": -7.5,
+     "p95": 10.5,
+     "max": 10.5
+    },
+    "plainSecondLines": {
+     "count": 932,
+     "p50": 2.12,
+     "p95": 2.12,
+     "max": 3.18
+    },
+    "flagBroken": 0,
+    "flagOutsideRow": 0,
+    "flagBottomPastRow": 32,
+    "flagWidthPx": {
+     "count": 225,
+     "p50": 83.9,
+     "p95": 83.9,
+     "max": 83.9
+    },
+    "flagFontPx": [
+     9
+    ],
+    "rowWidthPx": [
+     320
+    ],
+    "worst": [
+     {
+      "name": "1998 KY26",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 87,
+      "fits": false,
+      "overflow": 12,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 10.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 10.5
+     },
+     {
+      "name": "2003 DZ15",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 87,
+      "fits": false,
+      "overflow": 12,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 10.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 10.5
+     },
+     {
+      "name": "2005 QP11",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 87,
+      "fits": false,
+      "overflow": 12,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 10.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 10.5
+     },
+     {
+      "name": "2007 CS5",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 87,
+      "fits": false,
+      "overflow": 12,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 10.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 10.5
+     },
+     {
+      "name": "2007 CT26",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 87,
+      "fits": false,
+      "overflow": 12,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 10.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 10.5
+     }
+    ]
+   },
+   "named": {
+    "3552": [
+     {
+      "name": "313552 (2003 BX33) (313552)",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": -7.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -7.5
+     },
+     {
+      "name": "3552 Don Quixote (1983 SA) (3552)",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 78,
+      "fits": false,
+      "overflow": 3,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 1.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 1.5
+     },
+     {
+      "name": "355256 Margarethekahn (2007 KN4) (355256)",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 78,
+      "fits": false,
+      "overflow": 3,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 1.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 1.5
+     }
+    ],
+    "99942": [
+     {
+      "name": "99942 Apophis (2004 MN4) (99942)",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 87,
+      "fits": false,
+      "overflow": 12,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 10.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 10.5
+     }
+    ],
+    "2000 SG344": [
+     {
+      "name": "2000 SG344",
+      "flagged": true,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 87,
+      "fits": false,
+      "overflow": 12,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 10.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": 10.5
+     }
+    ],
+    "1998 DK": [
+     {
+      "name": "1998 DK36",
+      "flagged": false,
+      "rowWidth": 320,
+      "clientHeight": 75,
+      "scrollHeight": 80,
+      "fits": false,
+      "overflow": 5,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": 3.5
+     }
+    ]
+   },
+   "knownBad": {
+    "made": true,
+    "tallLineReportedNotFitting": true,
+    "wrappedFlagReportedBroken": true
+   }
+  },
+  {
+   "width": 1024,
+   "outcome": "value",
+   "pageErrors": [],
+   "listVisible": true,
+   "scrollHeight": 3184856,
+   "clientHeight": 472,
+   "sweep": {
+    "rows": 1166,
+    "flaggedRows": 226,
+    "plainRows": 940,
+    "plainNotFitting": 0,
+    "flaggedNotFitting": 1,
+    "flaggedOverflowPx": {
+     "count": 226,
+     "p50": 0,
+     "p95": 0,
+     "max": 3
+    },
+    "flaggedSecondLines": {
+     "count": 226,
+     "p50": 2.12,
+     "p95": 2.12,
+     "max": 3.18
+    },
+    "flaggedSecondBottomPastRowPx": {
+     "count": 226,
+     "p50": -14.5,
+     "p95": -5.5,
+     "max": 1.5
+    },
+    "plainSecondLines": {
+     "count": 940,
+     "p50": 2.12,
+     "p95": 2.12,
+     "max": 2.12
+    },
+    "flagBroken": 0,
+    "flagOutsideRow": 0,
+    "flagBottomPastRow": 0,
+    "flagWidthPx": {
+     "count": 226,
+     "p50": 83.9,
+     "p95": 83.9,
+     "max": 83.9
+    },
+    "flagFontPx": [
+     9
+    ],
+    "rowWidthPx": [
+     400
+    ],
+    "worst": [
+     {
+      "name": "2017 HU49",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 78,
+      "fits": false,
+      "overflow": 3,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 1.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -12.5
+     }
+    ]
+   },
+   "named": {
+    "3552": [
+     {
+      "name": "313552 (2003 BX33) (313552)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -14.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -14.5
+     },
+     {
+      "name": "3552 Don Quixote (1983 SA) (3552)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -14.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -14.5
+     },
+     {
+      "name": "355256 Margarethekahn (2007 KN4) (355256)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -14.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -14.5
+     }
+    ],
+    "99942": [
+     {
+      "name": "99942 Apophis (2004 MN4) (99942)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -5.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -5.5
+     }
+    ],
+    "2000 SG344": [
+     {
+      "name": "2000 SG344",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 78,
+      "fits": false,
+      "overflow": 3,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 1.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -12.5
+     }
+    ],
+    "1998 DK": [
+     {
+      "name": "1998 DK36",
+      "flagged": false,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -5.5
+     }
+    ]
+   },
+   "knownBad": {
+    "made": true,
+    "tallLineReportedNotFitting": true,
+    "wrappedFlagReportedBroken": true
+   }
+  },
+  {
+   "width": 1150,
+   "outcome": "value",
+   "pageErrors": [],
+   "listVisible": true,
+   "scrollHeight": 3184856,
+   "clientHeight": 472,
+   "sweep": {
+    "rows": 1166,
+    "flaggedRows": 226,
+    "plainRows": 940,
+    "plainNotFitting": 0,
+    "flaggedNotFitting": 1,
+    "flaggedOverflowPx": {
+     "count": 226,
+     "p50": 0,
+     "p95": 0,
+     "max": 3
+    },
+    "flaggedSecondLines": {
+     "count": 226,
+     "p50": 2.12,
+     "p95": 2.12,
+     "max": 3.18
+    },
+    "flaggedSecondBottomPastRowPx": {
+     "count": 226,
+     "p50": -14.5,
+     "p95": -5.5,
+     "max": 1.5
+    },
+    "plainSecondLines": {
+     "count": 940,
+     "p50": 2.12,
+     "p95": 2.12,
+     "max": 2.12
+    },
+    "flagBroken": 0,
+    "flagOutsideRow": 0,
+    "flagBottomPastRow": 0,
+    "flagWidthPx": {
+     "count": 226,
+     "p50": 83.9,
+     "p95": 83.9,
+     "max": 83.9
+    },
+    "flagFontPx": [
+     9
+    ],
+    "rowWidthPx": [
+     400
+    ],
+    "worst": [
+     {
+      "name": "2017 HU49",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 78,
+      "fits": false,
+      "overflow": 3,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 1.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -12.5
+     }
+    ]
+   },
+   "named": {
+    "3552": [
+     {
+      "name": "313552 (2003 BX33) (313552)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -14.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -14.5
+     },
+     {
+      "name": "3552 Don Quixote (1983 SA) (3552)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -14.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -14.5
+     },
+     {
+      "name": "355256 Margarethekahn (2007 KN4) (355256)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -14.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -14.5
+     }
+    ],
+    "99942": [
+     {
+      "name": "99942 Apophis (2004 MN4) (99942)",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -5.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -5.5
+     }
+    ],
+    "2000 SG344": [
+     {
+      "name": "2000 SG344",
+      "flagged": true,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 78,
+      "fits": false,
+      "overflow": 3,
+      "secondHeight": 42,
+      "secondLines": 3.18,
+      "secondBottomPastRow": 1.5,
+      "flagLineBoxes": 1,
+      "flagWidth": 83.9,
+      "flagHeight": 13,
+      "flagFontPx": 9,
+      "flagInsideRow": true,
+      "flagBottomPastRow": -12.5
+     }
+    ],
+    "1998 DK": [
+     {
+      "name": "1998 DK36",
+      "flagged": false,
+      "rowWidth": 400,
+      "clientHeight": 75,
+      "scrollHeight": 75,
+      "fits": true,
+      "overflow": 0,
+      "secondHeight": 28,
+      "secondLines": 2.12,
+      "secondBottomPastRow": -5.5
+     }
+    ]
+   },
+   "knownBad": {
+    "made": true,
+    "tallLineReportedNotFitting": true,
+    "wrappedFlagReportedBroken": true
+   }
+  }
+ ],
+ "controls": {
+  "knownGoodPlainRowsAllFit": false,
+  "knownBadTallLineCaught": true,
+  "knownBadWrappedFlagCaught": true,
+  "noPageErrors": true
+ },
+ "endedUtc": "2026-12-26T08:35:37.852Z"
+}

@@ -1,0 +1,223 @@
+build	page	resource	kind	requests	file_bytes	gzip6_bytes
+main	solar-system	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	2	52969826	8116234
+main	solar-system	tier-sizing-per-body.json	tier table	2	10880177	1218368
+main	solar-system	lambert-screen-cache.json	screen cache	1	8081586	1112999
+main	solar-system	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+main	solar-system	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+main	solar-system	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+main	solar-system	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+main	solar-system	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+main	solar-system	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+main	solar-system	2k_earth_clouds.jpg	textures	1	965676	965050
+main	solar-system	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+main	solar-system	2k_earth_daymap.jpg	textures	1	463087	443119
+main	solar-system	2k_earth_specular.jpg	textures	1	255258	214188
+main	solar-system	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+main	solar-system	assets/solarSystemV2-KHEreXlx.js	code and markup	1	105177	34823
+main	solar-system	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	solar-system	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	solar-system	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	solar-system	lambert-screen-cache.json	screen cache	1	8081586	1112999
+prototype	solar-system	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+prototype	solar-system	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+prototype	solar-system	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+prototype	solar-system	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+prototype	solar-system	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+prototype	solar-system	2k_earth_clouds.jpg	textures	1	965676	965050
+prototype	solar-system	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+prototype	solar-system	2k_earth_daymap.jpg	textures	1	463087	443119
+prototype	solar-system	2k_earth_specular.jpg	textures	1	255258	214188
+prototype	solar-system	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+prototype	solar-system	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	solar-system	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	solar-system	assets/solarSystemV2-CEI2v44H.js	code and markup	1	104892	34763
+prototype	solar-system	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	solar-system	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	solar-system	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	porkchop	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+main	porkchop	tier-sizing-per-body.json	tier table	1	10880177	1218368
+main	porkchop	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+main	porkchop	assets/porkchopV2-C45ESrKh.js	code and markup	1	53510	17464
+prototype	porkchop	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	porkchop	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	porkchop	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	porkchop	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	porkchop	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	porkchop	assets/porkchopV2-kt6eb1IY.js	code and markup	1	53219	17355
+prototype	porkchop	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	porkchop-body	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+main	porkchop-body	tier-sizing-per-body.json	tier table	1	10880177	1218368
+main	porkchop-body	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+main	porkchop-body	assets/porkchopV2-C45ESrKh.js	code and markup	1	53510	17464
+prototype	porkchop-body	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	porkchop-body	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	porkchop-body	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	porkchop-body	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	porkchop-body	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	porkchop-body	assets/porkchopV2-kt6eb1IY.js	code and markup	1	53219	17355
+prototype	porkchop-body	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	compare-bodies	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+main	compare-bodies	tier-sizing-per-body.json	tier table	1	10880177	1218368
+main	compare-bodies	lambert-screen-cache.json	screen cache	1	8081586	1112999
+main	compare-bodies	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+prototype	compare-bodies	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	compare-bodies	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	compare-bodies	lambert-screen-cache.json	screen cache	1	8081586	1112999
+prototype	compare-bodies	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	compare-bodies	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	compare-bodies	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	compare-bodies	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	earth-moon	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	2	52969826	8116234
+main	earth-moon	tier-sizing-per-body.json	tier table	2	10880177	1218368
+main	earth-moon	lambert-screen-cache.json	screen cache	1	8081586	1112999
+main	earth-moon	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+main	earth-moon	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+main	earth-moon	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+main	earth-moon	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+main	earth-moon	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+main	earth-moon	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+main	earth-moon	2k_earth_clouds.jpg	textures	1	965676	965050
+main	earth-moon	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+main	earth-moon	2k_earth_daymap.jpg	textures	1	463087	443119
+main	earth-moon	2k_earth_specular.jpg	textures	1	255258	214188
+main	earth-moon	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+main	earth-moon	assets/solarSystemV2-KHEreXlx.js	code and markup	1	105177	34823
+main	earth-moon	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	earth-moon	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	earth-moon	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	earth-moon	lambert-screen-cache.json	screen cache	1	8081586	1112999
+prototype	earth-moon	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+prototype	earth-moon	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+prototype	earth-moon	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+prototype	earth-moon	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+prototype	earth-moon	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+prototype	earth-moon	2k_earth_clouds.jpg	textures	1	965676	965050
+prototype	earth-moon	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+prototype	earth-moon	2k_earth_daymap.jpg	textures	1	463087	443119
+prototype	earth-moon	2k_earth_specular.jpg	textures	1	255258	214188
+prototype	earth-moon	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+prototype	earth-moon	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	earth-moon	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	earth-moon	assets/solarSystemV2-CEI2v44H.js	code and markup	1	104892	34763
+prototype	earth-moon	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	earth-moon	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	earth-moon	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	inner-solar-system	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	2	52969826	8116234
+main	inner-solar-system	tier-sizing-per-body.json	tier table	2	10880177	1218368
+main	inner-solar-system	lambert-screen-cache.json	screen cache	1	8081586	1112999
+main	inner-solar-system	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+main	inner-solar-system	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+main	inner-solar-system	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+main	inner-solar-system	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+main	inner-solar-system	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+main	inner-solar-system	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+main	inner-solar-system	2k_earth_clouds.jpg	textures	1	965676	965050
+main	inner-solar-system	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+main	inner-solar-system	2k_earth_daymap.jpg	textures	1	463087	443119
+main	inner-solar-system	2k_earth_specular.jpg	textures	1	255258	214188
+main	inner-solar-system	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+main	inner-solar-system	assets/solarSystemV2-KHEreXlx.js	code and markup	1	105177	34823
+main	inner-solar-system	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	inner-solar-system	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	inner-solar-system	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	inner-solar-system	lambert-screen-cache.json	screen cache	1	8081586	1112999
+prototype	inner-solar-system	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+prototype	inner-solar-system	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+prototype	inner-solar-system	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+prototype	inner-solar-system	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+prototype	inner-solar-system	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+prototype	inner-solar-system	2k_earth_clouds.jpg	textures	1	965676	965050
+prototype	inner-solar-system	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+prototype	inner-solar-system	2k_earth_daymap.jpg	textures	1	463087	443119
+prototype	inner-solar-system	2k_earth_specular.jpg	textures	1	255258	214188
+prototype	inner-solar-system	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+prototype	inner-solar-system	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	inner-solar-system	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	inner-solar-system	assets/solarSystemV2-CEI2v44H.js	code and markup	1	104892	34763
+prototype	inner-solar-system	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	inner-solar-system	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	inner-solar-system	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	v2-index	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	2	52969826	8116234
+main	v2-index	tier-sizing-per-body.json	tier table	2	10880177	1218368
+main	v2-index	lambert-screen-cache.json	screen cache	1	8081586	1112999
+main	v2-index	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+main	v2-index	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+main	v2-index	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+main	v2-index	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+main	v2-index	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+main	v2-index	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+main	v2-index	2k_earth_clouds.jpg	textures	1	965676	965050
+main	v2-index	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+main	v2-index	2k_earth_daymap.jpg	textures	1	463087	443119
+main	v2-index	2k_earth_specular.jpg	textures	1	255258	214188
+main	v2-index	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+main	v2-index	assets/solarSystemV2-KHEreXlx.js	code and markup	1	105177	34823
+main	v2-index	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	v2-index	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	v2-index	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	v2-index	lambert-screen-cache.json	screen cache	1	8081586	1112999
+prototype	v2-index	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+prototype	v2-index	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+prototype	v2-index	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+prototype	v2-index	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+prototype	v2-index	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+prototype	v2-index	2k_earth_clouds.jpg	textures	1	965676	965050
+prototype	v2-index	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+prototype	v2-index	2k_earth_daymap.jpg	textures	1	463087	443119
+prototype	v2-index	2k_earth_specular.jpg	textures	1	255258	214188
+prototype	v2-index	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+prototype	v2-index	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	v2-index	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	v2-index	assets/solarSystemV2-CEI2v44H.js	code and markup	1	104892	34763
+prototype	v2-index	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	v2-index	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	v2-index	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	root	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	2	52969826	8116234
+main	root	tier-sizing-per-body.json	tier table	2	10880177	1218368
+main	root	lambert-screen-cache.json	screen cache	1	8081586	1112999
+main	root	assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json	position data: six-body 2026-2040 fixture	1	7214102	2054801
+main	root	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+main	root	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+main	root	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+main	root	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+main	root	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+main	root	2k_earth_clouds.jpg	textures	1	965676	965050
+main	root	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+main	root	2k_earth_daymap.jpg	textures	1	463087	443119
+main	root	2k_earth_specular.jpg	textures	1	255258	214188
+main	root	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+main	root	assets/solarSystemV2-KHEreXlx.js	code and markup	1	105177	34823
+main	root	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	root	assets/nea-catalog-slice9-BkYibDG0.json	asteroid catalog	1	52969826	8116234
+prototype	root	tier-sizing-per-body.json	tier table	1	10880177	1218368
+prototype	root	lambert-screen-cache.json	screen cache	1	8081586	1112999
+prototype	root	assets/horizons-saturn-system-rolling-1WTNYa5S.json	position data: 150-day rolling files	1	3074678	872909
+prototype	root	assets/horizons-mars-system-rolling-C_PcDFRD.json	position data: 150-day rolling files	1	2463348	693244
+prototype	root	2k_earth_nightmap.jpg	textures	1	1333492	1309154
+prototype	root	assets/horizons-jupiter-system-rolling-CZiF3C6Z.json	position data: 150-day rolling files	1	1295839	370388
+prototype	root	assets/star-catalog-tycho2-mag75-Lh18dL25.bin	star catalog	1	1120016	719784
+prototype	root	2k_earth_clouds.jpg	textures	1	965676	965050
+prototype	root	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+prototype	root	2k_earth_daymap.jpg	textures	1	463087	443119
+prototype	root	2k_earth_specular.jpg	textures	1	255258	214188
+prototype	root	assets/horizons-inner-system-rolling-cdbmBI1u.json	position data: 150-day rolling files	1	200148	57976
+prototype	root	assets/earth-2040-2049-Dwh4GYCn.bin	position data: chunks	1	175424	123516
+prototype	root	assets/earth-2030-2039-BvP3hZNi.bin	position data: chunks	1	175376	123453
+prototype	root	assets/solarSystemV2-CEI2v44H.js	code and markup	1	104892	34763
+prototype	root	2k_earth_normal.jpg	textures	1	101001	60303
+prototype	root	assets/earth-2026-2029-D9pxE_we.bin	position data: chunks	1	70208	50724
+prototype	root	assets/manifest-DqYW1l6x.json	position data: chunks	1	4658	1249
+main	legacy	legacy/nhats-snapshot.json	other	1	2607102	397343
+main	legacy	2k_moon.jpg	textures	1	1053869	1053418
+main	legacy	2k_venus_surface.jpg	textures	1	885075	884939
+main	legacy	2k_mercury.jpg	textures	1	872555	872376
+main	legacy	2k_sun.jpg	textures	1	822427	821282
+main	legacy	2k_mars.jpg	textures	1	750547	749648
+main	legacy	assets/three.module-CFyvS0yg.js	code and markup	1	513113	129233
+main	legacy	2k_jupiter.jpg	textures	1	498976	498131
+main	legacy	2k_earth_daymap.jpg	textures	1	463087	443119
+main	legacy	2k_neptune.jpg	textures	1	241580	240475
+main	legacy	2k_saturn.jpg	textures	1	199916	193260
+main	legacy	assets/legacy-CyowyAVI.js	code and markup	1	178932	58778
+main	legacy	2k_uranus.jpg	textures	1	77751	21129
+main	legacy	legacy/physics.worker.js	code and markup	1	77281	21997

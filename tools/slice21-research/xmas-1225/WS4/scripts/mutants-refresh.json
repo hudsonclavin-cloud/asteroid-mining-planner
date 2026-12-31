@@ -1,0 +1,345 @@
+{
+ "note": "WS4 step 3 mutants: the shared Horizons fetcher, the refresh window and checks, the weekly coverage check. One exact text replacement each, in the clone with the refresh draft applied.",
+ "mutants": [
+  {
+   "name": "F01-user-agent-without-version",
+   "rule": "LOCK-12: the User-Agent carries the version",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "  return `aster-mission-planner/${packageVersion} (+${REPOSITORY_URL})`;",
+   "replace": "  return `aster-mission-planner (+${REPOSITORY_URL})`;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F02-user-agent-without-repository",
+   "rule": "LOCK-12: the User-Agent names the repository",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "  return `aster-mission-planner/${packageVersion} (+${REPOSITORY_URL})`;",
+   "replace": "  return `aster-mission-planner/${packageVersion}`;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F03-requests-run-in-parallel",
+   "rule": "LOCK-12: one request at a time",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "    const result = queue.then(run, run);",
+   "replace": "    const result = run();",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F04-server-error-not-retried",
+   "rule": "LOCK-12: back-off on a server error",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "status === 429 || status >= 500;",
+   "replace": "status === 429;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F05-429-not-retried",
+   "rule": "LOCK-12: back-off on 429",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "status === 429 || status >= 500;",
+   "replace": "status >= 500;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F06-404-retried",
+   "rule": "a refused request (4xx) is not repeated",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "status === 429 || status >= 500;",
+   "replace": "status === 429 || status >= 400;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F07-gives-up-one-attempt-early",
+   "rule": "five attempts in all",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "      const lastAttempt = attempt >= retryDelaysMs.length;",
+   "replace": "      const lastAttempt = attempt >= retryDelaysMs.length - 1;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F08-back-off-does-not-grow",
+   "rule": "the waits grow (10 s, 30 s, ...)",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "      await sleep(Math.max(retryDelaysMs[attempt], retryAfterMs));",
+   "replace": "      await sleep(Math.max(retryDelaysMs[0], retryAfterMs));",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F09-retry-after-ignored",
+   "rule": "Retry-After is honoured",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "      await sleep(Math.max(retryDelaysMs[attempt], retryAfterMs));",
+   "replace": "      await sleep(retryDelaysMs[attempt]);",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F10-retry-after-not-capped",
+   "rule": "Retry-After is capped at 10 minutes",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "Math.min(retryAfterSeconds * 1000, RETRY_AFTER_CAP_MS)",
+   "replace": "retryAfterSeconds * 1000",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F11-network-error-not-retried",
+   "rule": "back-off on a network error",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "        if (lastAttempt) {\n          throw failure;",
+   "replace": "        if (lastAttempt || true) {\n          throw failure;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F12-minimum-interval-ignored",
+   "rule": "at least one second between requests",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "      if (lastRequestEndedAt !== null && now() - lastRequestEndedAt < minIntervalMs) {",
+   "replace": "      if (false) {",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F13-replay-sends-a-request",
+   "rule": "replay sends no request",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "    if (replayDir !== null) {\n      return replay(replayDir, url);\n    }\n",
+   "replace": "",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F14-replay-accepts-a-changed-body",
+   "rule": "replay checks the recorded sha256",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "  if (sha256(body) !== match[3]) {",
+   "replace": "  if (false) {",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F15-nothing-recorded",
+   "rule": "record mode stores the raw body and a ledger row",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "        if (recordDir !== null) {",
+   "replace": "        if (false) {",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "F16-only-filter-ignored",
+   "rule": "--only limits a fetcher to the named files",
+   "file": "tools/build/horizons-fetch.mjs",
+   "find": "  return flag.slice('--only='.length).split(',').includes(path.basename(outputPath));",
+   "replace": "  return true;",
+   "tests": [
+    "tests/v2-horizons-fetch.test.mjs"
+   ]
+  },
+  {
+   "name": "K01-exactly-60-days-fails",
+   "rule": "LOCK-12: fails when FEWER than 60 days are left",
+   "file": "tools/build/check-rolling-coverage.mjs",
+   "find": "ok: daysLeft >= MINIMUM_DAYS_LEFT,",
+   "replace": "ok: daysLeft > MINIMUM_DAYS_LEFT,",
+   "tests": [
+    "tests/v2-rolling-coverage.test.mjs"
+   ]
+  },
+  {
+   "name": "K02-minimum-is-59",
+   "rule": "LOCK-12: the minimum is 60 days",
+   "file": "tools/build/check-rolling-coverage.mjs",
+   "find": "export const MINIMUM_DAYS_LEFT = 60;",
+   "replace": "export const MINIMUM_DAYS_LEFT = 59;",
+   "tests": [
+    "tests/v2-rolling-coverage.test.mjs"
+   ]
+  },
+  {
+   "name": "K03-latest-series-ends-coverage",
+   "rule": "coverage ends with the series that ends first",
+   "file": "tools/build/check-rolling-coverage.mjs",
+   "find": "      endJd = Math.min(endJd, last);",
+   "replace": "      endJd = endJd === Infinity ? last : Math.max(endJd, last);",
+   "tests": [
+    "tests/v2-rolling-coverage.test.mjs"
+   ]
+  },
+  {
+   "name": "K04-tdb-read-as-utc",
+   "rule": "the samples are TDB: 69.184 s before the same reading in UTC",
+   "file": "tools/build/check-rolling-coverage.mjs",
+   "find": "const TDB_MINUS_UTC_MS = 69_184;",
+   "replace": "const TDB_MINUS_UTC_MS = 0;",
+   "tests": [
+    "tests/v2-rolling-coverage.test.mjs"
+   ]
+  },
+  {
+   "name": "K05-days-rounded-to-nearest",
+   "rule": "a failing check never prints the minimum",
+   "file": "tools/build/check-rolling-coverage.mjs",
+   "find": "(Math.floor(daysLeft * 100) / 100).toFixed(2)",
+   "replace": "daysLeft.toFixed(2)",
+   "tests": [
+    "tests/v2-rolling-coverage.test.mjs"
+   ]
+  },
+  {
+   "name": "K06-check-always-exits-0",
+   "rule": "the check fails the job",
+   "file": "tools/build/check-rolling-coverage.mjs",
+   "find": "  process.exit(ok ? 0 : 1);",
+   "replace": "  process.exit(0);",
+   "tests": [
+    "tests/v2-rolling-coverage.test.mjs"
+   ]
+  },
+  {
+   "name": "K07-unreadable-clock-accepted",
+   "rule": "an unreadable --now is an error",
+   "file": "tools/build/check-rolling-coverage.mjs",
+   "find": "  if (!Number.isFinite(nowMs)) {",
+   "replace": "  if (false) {",
+   "tests": [
+    "tests/v2-rolling-coverage.test.mjs"
+   ]
+  },
+  {
+   "name": "W01-window-is-150-days",
+   "rule": "S21-R7: the window is 151 days",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "export const WINDOW_DAYS_INCLUSIVE = 151;",
+   "replace": "export const WINDOW_DAYS_INCLUSIVE = 150;",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W02-window-starts-today",
+   "rule": "the window starts the day before the run",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "  const startDate = isoDate(todayMs - DAY_MS);",
+   "replace": "  const startDate = isoDate(todayMs);",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W03-window-end-off-by-one",
+   "rule": "151 days inclusive",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "  const endDate = isoDate(todayMs - DAY_MS + (WINDOW_DAYS_INCLUSIVE - 1) * DAY_MS);",
+   "replace": "  const endDate = isoDate(todayMs - DAY_MS + WINDOW_DAYS_INCLUSIVE * DAY_MS);",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W04-impossible-date-accepted",
+   "rule": "--today must be a real date",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": " || isoDate(todayMs) !== today) {",
+   "replace": ") {",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W05-first-sample-not-checked",
+   "rule": "a built file starts on the window",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "    if (first !== window.startJd) problems.push(",
+   "replace": "    if (false) problems.push(",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W06-last-sample-not-checked",
+   "rule": "a built file ends on the window",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "    if (last !== window.endJd) problems.push(",
+   "replace": "    if (false) problems.push(",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W07-sample-count-not-checked",
+   "rule": "a built file has the sample count of the file it replaces",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "    if (Array.isArray(previousRecords) && previousRecords.length !== records.length) {",
+   "replace": "    if (false) {",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W08-uneven-spacing-accepted",
+   "rule": "samples are evenly spaced",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": " - step) > 1e-6);",
+   "replace": " - step) > 1e6);",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W09-non-finite-sample-accepted",
+   "rule": "every sample is seven finite numbers",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "row.some((value) => typeof value !== 'number' || !Number.isFinite(value))",
+   "replace": "row.some((value) => typeof value !== 'number')",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W10-other-bodies-accepted",
+   "rule": "a built file has the bodies of the file it replaces",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "  if (names.join(',') !== previousNames.join(',')) {",
+   "replace": "  if (false) {",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  },
+  {
+   "name": "W11-other-frame-accepted",
+   "rule": "source, frame and time scale are unchanged",
+   "file": "tools/build/refresh-rolling-sky.mjs",
+   "find": "    if (built[key] !== previous[key]) {",
+   "replace": "    if (false) {",
+   "tests": [
+    "tests/v2-refresh-rolling-sky.test.mjs"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2243 @@
+{
+ "clone": "/root/aster-xmas-1225-A/tw/ws1-main",
+ "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+ "host": null,
+ "browser": "159.0.8154.112",
+ "settleSeconds": 15,
+ "pages": {
+  "solar-system": {
+   "url": "v2/solar-system/",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 01:03 TDB",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "asteroid-propagation-worker-7DDT4qvy.js"
+    },
+    {
+     "workerUrl": "porkchop.worker-DJn6-iOJ.js"
+    }
+   ],
+   "requests": 24,
+   "serverHits": 26,
+   "otherHosts": [],
+   "bytesTotal": 155012326,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 2,
+     "bytes": 52969826,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 2,
+     "bytes": 10880177,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "lambert-screen-cache.json",
+     "serverCount": 1,
+     "bytes": 8081586,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:store-DbLYUx1P.js:1:2307"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:162:20340"
+     ]
+    },
+    {
+     "path": "assets/horizons-saturn-system-rolling-1WTNYa5S.json",
+     "serverCount": 1,
+     "bytes": 3074678,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/horizons-mars-system-rolling-C_PcDFRD.json",
+     "serverCount": 1,
+     "bytes": 2463348,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "2k_earth_nightmap.jpg",
+     "serverCount": 1,
+     "bytes": 1333492,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-jupiter-system-rolling-CZiF3C6Z.json",
+     "serverCount": 1,
+     "bytes": 1295839,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/star-catalog-tycho2-mag75-Lh18dL25.bin",
+     "serverCount": 1,
+     "bytes": 1120016,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:81:2492"
+     ]
+    },
+    {
+     "path": "2k_earth_clouds.jpg",
+     "serverCount": 1,
+     "bytes": 965676,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/three.module-CFyvS0yg.js",
+     "serverCount": 1,
+     "bytes": 513113,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_daymap.jpg",
+     "serverCount": 1,
+     "bytes": 463087,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_specular.jpg",
+     "serverCount": 1,
+     "bytes": 255258,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-inner-system-rolling-cdbmBI1u.json",
+     "serverCount": 1,
+     "bytes": 200148,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/solarSystemV2-KHEreXlx.js",
+     "serverCount": 1,
+     "bytes": 105177,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_normal.jpg",
+     "serverCount": 1,
+     "bytes": 101001,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/display-body-label-Dqs1B_Cc.js",
+     "serverCount": 1,
+     "bytes": 29941,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/porkchop.worker-DJn6-iOJ.js",
+     "serverCount": 1,
+     "bytes": 18634,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/asteroid-propagation-worker-7DDT4qvy.js",
+     "serverCount": 1,
+     "bytes": 2815,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "v2/solar-system/",
+     "serverCount": 1,
+     "bytes": 1374,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "porkchop": {
+   "url": "v2/porkchop/",
+   "title": "Aster V2 — Porkchop",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "porkchop.worker-DJn6-iOJ.js"
+    }
+   ],
+   "requests": 12,
+   "serverHits": 12,
+   "otherHosts": [],
+   "bytesTotal": 71255657,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 1,
+     "bytes": 52969826,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 1,
+     "bytes": 10880177,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:porkchopV2-C45ESrKh.js:1:30745"
+     ]
+    },
+    {
+     "path": "assets/porkchopV2-C45ESrKh.js",
+     "serverCount": 1,
+     "bytes": 53510,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/display-body-label-Dqs1B_Cc.js",
+     "serverCount": 1,
+     "bytes": 29941,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/grid-compute-DLPFV7oX.js",
+     "serverCount": 1,
+     "bytes": 19860,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/porkchop.worker-DJn6-iOJ.js",
+     "serverCount": 1,
+     "bytes": 18634,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/validation-provenance-DUvzvU-t.json",
+     "serverCount": 1,
+     "bytes": 6516,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:porkchopV2-C45ESrKh.js:1:9308"
+     ]
+    },
+    {
+     "path": "v2/porkchop/",
+     "serverCount": 1,
+     "bytes": 1925,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "porkchop-body": {
+   "url": "v2/porkchop/?body=99942",
+   "title": "Aster V2 — Porkchop",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "porkchop.worker-DJn6-iOJ.js"
+    }
+   ],
+   "requests": 12,
+   "serverHits": 12,
+   "otherHosts": [],
+   "bytesTotal": 71255657,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 1,
+     "bytes": 52969826,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 1,
+     "bytes": 10880177,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:porkchopV2-C45ESrKh.js:1:30745"
+     ]
+    },
+    {
+     "path": "assets/porkchopV2-C45ESrKh.js",
+     "serverCount": 1,
+     "bytes": 53510,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?body=99942"
+     ]
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?body=99942"
+     ]
+    },
+    {
+     "path": "assets/display-body-label-Dqs1B_Cc.js",
+     "serverCount": 1,
+     "bytes": 29941,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?body=99942"
+     ]
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?body=99942"
+     ]
+    },
+    {
+     "path": "assets/grid-compute-DLPFV7oX.js",
+     "serverCount": 1,
+     "bytes": 19860,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?body=99942"
+     ]
+    },
+    {
+     "path": "assets/porkchop.worker-DJn6-iOJ.js",
+     "serverCount": 1,
+     "bytes": 18634,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "other:?body=99942"
+     ]
+    },
+    {
+     "path": "assets/validation-provenance-DUvzvU-t.json",
+     "serverCount": 1,
+     "bytes": 6516,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:porkchopV2-C45ESrKh.js:1:9308"
+     ]
+    },
+    {
+     "path": "v2/porkchop/",
+     "serverCount": 1,
+     "bytes": 1925,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?body=99942"
+     ]
+    }
+   ]
+  },
+  "compare": {
+   "url": "v2/compare/",
+   "title": "Aster V2 — Compare",
+   "errors": [],
+   "workers": [],
+   "requests": 7,
+   "serverHits": 7,
+   "otherHosts": [],
+   "bytesTotal": 126245,
+   "rows": [
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/compareV2-DSLtMZuk.js",
+     "serverCount": 1,
+     "bytes": 32096,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/grid-compute-DLPFV7oX.js",
+     "serverCount": 1,
+     "bytes": 19860,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "v2/compare/",
+     "serverCount": 1,
+     "bytes": 1254,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "compare-bodies": {
+   "url": "v2/compare/?bodies=99942,101955",
+   "title": "Aster V2 — Compare",
+   "errors": [],
+   "workers": [],
+   "requests": 11,
+   "serverHits": 11,
+   "otherHosts": [],
+   "bytesTotal": 79271936,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 1,
+     "bytes": 52969826,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 1,
+     "bytes": 10880177,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "lambert-screen-cache.json",
+     "serverCount": 1,
+     "bytes": 8081586,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:store-DbLYUx1P.js:1:2307"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:compareV2-DSLtMZuk.js:1:25445"
+     ]
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/compareV2-DSLtMZuk.js",
+     "serverCount": 1,
+     "bytes": 32096,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/grid-compute-DLPFV7oX.js",
+     "serverCount": 1,
+     "bytes": 19860,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "v2/compare/",
+     "serverCount": 1,
+     "bytes": 1254,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    }
+   ]
+  },
+  "about": {
+   "url": "v2/about/",
+   "title": "Aster V2 — About",
+   "errors": [],
+   "workers": [],
+   "requests": 5,
+   "serverHits": 5,
+   "otherHosts": [],
+   "bytesTotal": 44103,
+   "rows": [
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/aboutV2-Bem8ItyB.js",
+     "serverCount": 1,
+     "bytes": 10189,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/validation-provenance-DUvzvU-t.json",
+     "serverCount": 1,
+     "bytes": 6516,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:aboutV2-Bem8ItyB.js:1:6273"
+     ]
+    },
+    {
+     "path": "v2/about/",
+     "serverCount": 1,
+     "bytes": 875,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "earth-moon": {
+   "url": "v2/earth-moon/",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 01:04 TDB",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "asteroid-propagation-worker-7DDT4qvy.js"
+    },
+    {
+     "workerUrl": "porkchop.worker-DJn6-iOJ.js"
+    }
+   ],
+   "requests": 25,
+   "serverHits": 27,
+   "otherHosts": [],
+   "bytesTotal": 155013338,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 2,
+     "bytes": 52969826,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 2,
+     "bytes": 10880177,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "lambert-screen-cache.json",
+     "serverCount": 1,
+     "bytes": 8081586,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:store-DbLYUx1P.js:1:2307"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:162:20340"
+     ]
+    },
+    {
+     "path": "assets/horizons-saturn-system-rolling-1WTNYa5S.json",
+     "serverCount": 1,
+     "bytes": 3074678,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/horizons-mars-system-rolling-C_PcDFRD.json",
+     "serverCount": 1,
+     "bytes": 2463348,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "2k_earth_nightmap.jpg",
+     "serverCount": 1,
+     "bytes": 1333492,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-jupiter-system-rolling-CZiF3C6Z.json",
+     "serverCount": 1,
+     "bytes": 1295839,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/star-catalog-tycho2-mag75-Lh18dL25.bin",
+     "serverCount": 1,
+     "bytes": 1120016,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:81:2492"
+     ]
+    },
+    {
+     "path": "2k_earth_clouds.jpg",
+     "serverCount": 1,
+     "bytes": 965676,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/three.module-CFyvS0yg.js",
+     "serverCount": 1,
+     "bytes": 513113,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_daymap.jpg",
+     "serverCount": 1,
+     "bytes": 463087,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_specular.jpg",
+     "serverCount": 1,
+     "bytes": 255258,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-inner-system-rolling-cdbmBI1u.json",
+     "serverCount": 1,
+     "bytes": 200148,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/solarSystemV2-KHEreXlx.js",
+     "serverCount": 1,
+     "bytes": 105177,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_normal.jpg",
+     "serverCount": 1,
+     "bytes": 101001,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/display-body-label-Dqs1B_Cc.js",
+     "serverCount": 1,
+     "bytes": 29941,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/porkchop.worker-DJn6-iOJ.js",
+     "serverCount": 1,
+     "bytes": 18634,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/asteroid-propagation-worker-7DDT4qvy.js",
+     "serverCount": 1,
+     "bytes": 2815,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "v2/solar-system/",
+     "serverCount": 1,
+     "bytes": 1374,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": [
+      "script::42:29"
+     ]
+    },
+    {
+     "path": "v2/earth-moon/",
+     "serverCount": 1,
+     "bytes": 1012,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "inner-solar-system": {
+   "url": "v2/inner-solar-system/",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 01:05 TDB",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "asteroid-propagation-worker-7DDT4qvy.js"
+    },
+    {
+     "workerUrl": "porkchop.worker-DJn6-iOJ.js"
+    }
+   ],
+   "requests": 25,
+   "serverHits": 27,
+   "otherHosts": [],
+   "bytesTotal": 155013354,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 2,
+     "bytes": 52969826,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 2,
+     "bytes": 10880177,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "lambert-screen-cache.json",
+     "serverCount": 1,
+     "bytes": 8081586,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:store-DbLYUx1P.js:1:2307"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:162:20340"
+     ]
+    },
+    {
+     "path": "assets/horizons-saturn-system-rolling-1WTNYa5S.json",
+     "serverCount": 1,
+     "bytes": 3074678,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/horizons-mars-system-rolling-C_PcDFRD.json",
+     "serverCount": 1,
+     "bytes": 2463348,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "2k_earth_nightmap.jpg",
+     "serverCount": 1,
+     "bytes": 1333492,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-jupiter-system-rolling-CZiF3C6Z.json",
+     "serverCount": 1,
+     "bytes": 1295839,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/star-catalog-tycho2-mag75-Lh18dL25.bin",
+     "serverCount": 1,
+     "bytes": 1120016,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:81:2492"
+     ]
+    },
+    {
+     "path": "2k_earth_clouds.jpg",
+     "serverCount": 1,
+     "bytes": 965676,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/three.module-CFyvS0yg.js",
+     "serverCount": 1,
+     "bytes": 513113,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_daymap.jpg",
+     "serverCount": 1,
+     "bytes": 463087,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_specular.jpg",
+     "serverCount": 1,
+     "bytes": 255258,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-inner-system-rolling-cdbmBI1u.json",
+     "serverCount": 1,
+     "bytes": 200148,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/solarSystemV2-KHEreXlx.js",
+     "serverCount": 1,
+     "bytes": 105177,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_normal.jpg",
+     "serverCount": 1,
+     "bytes": 101001,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/display-body-label-Dqs1B_Cc.js",
+     "serverCount": 1,
+     "bytes": 29941,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/porkchop.worker-DJn6-iOJ.js",
+     "serverCount": 1,
+     "bytes": 18634,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/asteroid-propagation-worker-7DDT4qvy.js",
+     "serverCount": 1,
+     "bytes": 2815,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "v2/solar-system/",
+     "serverCount": 1,
+     "bytes": 1374,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": [
+      "script::42:29"
+     ]
+    },
+    {
+     "path": "v2/inner-solar-system/",
+     "serverCount": 1,
+     "bytes": 1028,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "v2-index": {
+   "url": "v2/",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 01:05 TDB",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "asteroid-propagation-worker-7DDT4qvy.js"
+    },
+    {
+     "workerUrl": "porkchop.worker-DJn6-iOJ.js"
+    }
+   ],
+   "requests": 25,
+   "serverHits": 27,
+   "otherHosts": [],
+   "bytesTotal": 155013471,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 2,
+     "bytes": 52969826,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 2,
+     "bytes": 10880177,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "lambert-screen-cache.json",
+     "serverCount": 1,
+     "bytes": 8081586,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:store-DbLYUx1P.js:1:2307"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:162:20340"
+     ]
+    },
+    {
+     "path": "assets/horizons-saturn-system-rolling-1WTNYa5S.json",
+     "serverCount": 1,
+     "bytes": 3074678,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/horizons-mars-system-rolling-C_PcDFRD.json",
+     "serverCount": 1,
+     "bytes": 2463348,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "2k_earth_nightmap.jpg",
+     "serverCount": 1,
+     "bytes": 1333492,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-jupiter-system-rolling-CZiF3C6Z.json",
+     "serverCount": 1,
+     "bytes": 1295839,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/star-catalog-tycho2-mag75-Lh18dL25.bin",
+     "serverCount": 1,
+     "bytes": 1120016,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:81:2492"
+     ]
+    },
+    {
+     "path": "2k_earth_clouds.jpg",
+     "serverCount": 1,
+     "bytes": 965676,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/three.module-CFyvS0yg.js",
+     "serverCount": 1,
+     "bytes": 513113,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_daymap.jpg",
+     "serverCount": 1,
+     "bytes": 463087,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_specular.jpg",
+     "serverCount": 1,
+     "bytes": 255258,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-inner-system-rolling-cdbmBI1u.json",
+     "serverCount": 1,
+     "bytes": 200148,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/solarSystemV2-KHEreXlx.js",
+     "serverCount": 1,
+     "bytes": 105177,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_normal.jpg",
+     "serverCount": 1,
+     "bytes": 101001,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/display-body-label-Dqs1B_Cc.js",
+     "serverCount": 1,
+     "bytes": 29941,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/porkchop.worker-DJn6-iOJ.js",
+     "serverCount": 1,
+     "bytes": 18634,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/asteroid-propagation-worker-7DDT4qvy.js",
+     "serverCount": 1,
+     "bytes": 2815,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "v2/solar-system/",
+     "serverCount": 1,
+     "bytes": 1374,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": [
+      "script::41:23"
+     ]
+    },
+    {
+     "path": "v2/",
+     "serverCount": 1,
+     "bytes": 1145,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "root": {
+   "url": "",
+   "title": "Aster V2 — Solar System — 2026 Dec 26 01:05 TDB",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "asteroid-propagation-worker-7DDT4qvy.js"
+    },
+    {
+     "workerUrl": "porkchop.worker-DJn6-iOJ.js"
+    }
+   ],
+   "requests": 25,
+   "serverHits": 27,
+   "otherHosts": [],
+   "bytesTotal": 155013273,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 2,
+     "bytes": 52969826,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 2,
+     "bytes": 10880177,
+     "browserCount": 2,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "lambert-screen-cache.json",
+     "serverCount": 1,
+     "bytes": 8081586,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:store-DbLYUx1P.js:1:2307"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:162:20340"
+     ]
+    },
+    {
+     "path": "assets/horizons-saturn-system-rolling-1WTNYa5S.json",
+     "serverCount": 1,
+     "bytes": 3074678,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/horizons-mars-system-rolling-C_PcDFRD.json",
+     "serverCount": 1,
+     "bytes": 2463348,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "2k_earth_nightmap.jpg",
+     "serverCount": 1,
+     "bytes": 1333492,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-jupiter-system-rolling-CZiF3C6Z.json",
+     "serverCount": 1,
+     "bytes": 1295839,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/star-catalog-tycho2-mag75-Lh18dL25.bin",
+     "serverCount": 1,
+     "bytes": 1120016,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:solarSystemV2-KHEreXlx.js:81:2492"
+     ]
+    },
+    {
+     "path": "2k_earth_clouds.jpg",
+     "serverCount": 1,
+     "bytes": 965676,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/three.module-CFyvS0yg.js",
+     "serverCount": 1,
+     "bytes": 513113,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_daymap.jpg",
+     "serverCount": 1,
+     "bytes": 463087,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_specular.jpg",
+     "serverCount": 1,
+     "bytes": 255258,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/horizons-inner-system-rolling-cdbmBI1u.json",
+     "serverCount": 1,
+     "bytes": 200148,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32126"
+     ]
+    },
+    {
+     "path": "assets/solarSystemV2-KHEreXlx.js",
+     "serverCount": 1,
+     "bytes": 105177,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_normal.jpg",
+     "serverCount": 1,
+     "bytes": 101001,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/display-body-label-Dqs1B_Cc.js",
+     "serverCount": 1,
+     "bytes": 29941,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/porkchop.worker-DJn6-iOJ.js",
+     "serverCount": 1,
+     "bytes": 18634,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/asteroid-propagation-worker-7DDT4qvy.js",
+     "serverCount": 1,
+     "bytes": 2815,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "v2/solar-system/",
+     "serverCount": 1,
+     "bytes": 1374,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": [
+      "script::18:29"
+     ]
+    },
+    {
+     "path": "",
+     "serverCount": 1,
+     "bytes": 947,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  },
+  "legacy": {
+   "url": "legacy/",
+   "title": "ASTER — Asteroid Mining Mission Planner",
+   "errors": [],
+   "workers": [
+    {
+     "workerUrl": "physics.worker.js?v=11"
+    }
+   ],
+   "requests": 19,
+   "serverHits": 19,
+   "otherHosts": [
+    "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap",
+    "https://fonts.gstatic.com/s/spacemono/v17/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2",
+    "https://fonts.gstatic.com/s/spacemono/v17/i7dMIFZifjKcF5UAWdDRaPpZUFWaHg.woff2",
+    "https://aster-proxy.hudsonclavin.workers.dev/api/prices"
+   ],
+   "bytesTotal": 9326132,
+   "rows": [
+    {
+     "path": "legacy/nhats-snapshot.json",
+     "serverCount": 1,
+     "bytes": 2607102,
+     "browserCount": 0,
+     "types": [],
+     "scripts": []
+    },
+    {
+     "path": "2k_moon.jpg",
+     "serverCount": 1,
+     "bytes": 1053869,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_venus_surface.jpg",
+     "serverCount": 1,
+     "bytes": 885075,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_mercury.jpg",
+     "serverCount": 1,
+     "bytes": 872555,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_sun.jpg",
+     "serverCount": 1,
+     "bytes": 822427,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_mars.jpg",
+     "serverCount": 1,
+     "bytes": 750547,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/three.module-CFyvS0yg.js",
+     "serverCount": 1,
+     "bytes": 513113,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_jupiter.jpg",
+     "serverCount": 1,
+     "bytes": 498976,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_earth_daymap.jpg",
+     "serverCount": 1,
+     "bytes": 463087,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_neptune.jpg",
+     "serverCount": 1,
+     "bytes": 241580,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_saturn.jpg",
+     "serverCount": 1,
+     "bytes": 199916,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/legacy-CyowyAVI.js",
+     "serverCount": 1,
+     "bytes": 178932,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_uranus.jpg",
+     "serverCount": 1,
+     "bytes": 77751,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "legacy/physics.worker.js",
+     "serverCount": 1,
+     "bytes": 77281,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "legacy/",
+     "serverCount": 1,
+     "bytes": 49139,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/legacy-DBnyUIUO.css",
+     "serverCount": 1,
+     "bytes": 21009,
+     "browserCount": 1,
+     "types": [
+      "Stylesheet"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "2k_saturn_ring_alpha.png",
+     "serverCount": 1,
+     "bytes": 12119,
+     "browserCount": 1,
+     "types": [
+      "Image"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "legacy/nhats-snapshot.provenance.json",
+     "serverCount": 1,
+     "bytes": 943,
+     "browserCount": 0,
+     "types": [],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": []
+    }
+   ]
+  }
+ },
+ "otherHostControl": {
+  "url": "https://request-log-control.invalid/x",
+  "recorded": true
+ }
+}

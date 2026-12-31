@@ -1,0 +1,575 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply after 0003. WS2 loader, part 4: the porkchop page, Compare, the mission overlay and the smoke page read Earth through the chunk loader instead of downloading the six-body fixture; adds tests/v2-ephemeris-chunks.test.mjs (7 tests) and tests/helpers/ephemeris-chunk-fetch.mjs; the fetch stubs of five existing page tests gain a route for the chunk files (assertions unchanged).
+diff --git a/src/v2/app/compare/main.ts b/src/v2/app/compare/main.ts
+index 31e0e52..4ba8384 100644
+--- a/src/v2/app/compare/main.ts
++++ b/src/v2/app/compare/main.ts
+@@ -30,7 +30,7 @@
+ 
+ import { h, render, type ComponentChildren } from 'preact';
+ import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
+-import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
++import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
+ import {
+   C3_GRID_SAMPLING_DISCLOSURE,
+   formatJdC3GridLabel,
+@@ -142,10 +142,6 @@ import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+ 
+ installGlobalFocusStyle();
+ 
+-const HORIZONS_FIXTURE_URL = new URL(
+-  '../../data/horizons-inner-solar-system-2026-2040.json',
+-  import.meta.url,
+-);
+ 
+ /** UTC calendar midnight -> JD (TDB). Derived, never a literal: this is the
+  * D-02-required `span.requested.start` anchor. Feeding the fixture's first
+@@ -1505,24 +1501,18 @@ function ComparePage() {
+     setSelectedBodySet(requestedBodyIds);
+ 
+     void Promise.all([
+-      fetch(HORIZONS_FIXTURE_URL).then(async (response) => {
+-        if (!response.ok) {
+-          throw new Error(`Failed to load ephemeris fixture: ${response.status}`);
+-        }
+-        return ingestSlice2Fixture((await response.json()) as HorizonsFixture);
+-      }),
++      loadEarthLongWindowStates(),
+       loadSlice9NeaCatalogFixture(),
+       loadLambertScreenCacheAsync(),
+       loadTierAssignments(),
+     ])
+-      .then(([horizonsStates, catalog, screenCache, tierAssignments]) => {
++      .then(([earthStates, catalog, screenCache, tierAssignments]) => {
+         if (cancelled) {
+           return;
+         }
+-        const earthSamples = horizonsStates.earth;
+-        const earthStateSeries: readonly CanonicalState[] = earthSamples.map((s) => s.state);
+-        const firstJd = tdbSecondsToJd(earthSamples[0].state.tdbSeconds);
+-        const lastJd = tdbSecondsToJd(earthSamples[earthSamples.length - 1].state.tdbSeconds);
++        const earthStateSeries: readonly CanonicalState[] = earthStates;
++        const firstJd = tdbSecondsToJd(earthStateSeries[0].tdbSeconds);
++        const lastJd = tdbSecondsToJd(earthStateSeries[earthStateSeries.length - 1].tdbSeconds);
+ 
+         const labels = new Map<string, string>();
+         const facts = new Map<string, BodyFacts>();
+diff --git a/src/v2/app/porkchop-smoke/main.ts b/src/v2/app/porkchop-smoke/main.ts
+index 367fe15..e90c7fc 100644
+--- a/src/v2/app/porkchop-smoke/main.ts
++++ b/src/v2/app/porkchop-smoke/main.ts
+@@ -1,6 +1,6 @@
+ import { h, render } from 'preact';
+ import { loadSlice9NeaCatalogFixture } from '../solar-system/loader.js';
+-import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
++import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
+ import { createPorkchopClient } from '../../porkchop/porkchop-client.js';
+ import { PorkchopView } from '../../porkchop/porkchop-view.js';
+ import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+@@ -19,10 +19,6 @@ const VALIDATED_TARGET = {
+   tofDays: 1095.75,
+   expectedC3: 1781.29,
+ } as const;
+-const HORIZONS_FIXTURE_URL = new URL(
+-  '../../data/horizons-inner-solar-system-2026-2040.json',
+-  import.meta.url,
+-);
+ 
+ function utcMidnightToJdTdb(utcDate: string): number {
+   const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
+@@ -36,17 +32,8 @@ function utcMidnightToJdTdb(utcDate: string): number {
+   return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
+ }
+ 
+-async function loadLongWindowEarthSeries() {
+-  const response = await fetch(HORIZONS_FIXTURE_URL);
+-  if (!response.ok) {
+-    throw new Error(
+-      `Failed to load long-window Horizons fixture: ${response.status} ${response.statusText}`,
+-    );
+-  }
+-
+-  const fixture = (await response.json()) as HorizonsFixture;
+-  const horizonsStates = ingestSlice2Fixture(fixture);
+-  return horizonsStates.earth.map((sample) => sample.state);
++function loadLongWindowEarthSeries() {
++  return loadEarthLongWindowStates();
+ }
+ 
+ async function mountPorkchopSmoke(): Promise<void> {
+diff --git a/src/v2/app/porkchop/main.ts b/src/v2/app/porkchop/main.ts
+index 85e69b0..d53ddab 100644
+--- a/src/v2/app/porkchop/main.ts
++++ b/src/v2/app/porkchop/main.ts
+@@ -1,6 +1,6 @@
+ import { h, render } from 'preact';
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
+-import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
++import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
+ import { C3_GRID_SAMPLING_DISCLOSURE, formatJdC3GridLabel } from '../../boundary/c3-grid.js';
+ import type { AsteroidOrbitalElements } from '../../core/constants/asteroids.js';
+ import {
+@@ -127,10 +127,6 @@ if (!(mount instanceof HTMLElement)) {
+ const DEFAULT_BODY_ID = 'asteroid-2020 FK3';
+ // Recognizable numbered comparison, one click away (Hudson's option-3 call).
+ const APOPHIS_BODY_ID = 'asteroid-99942';
+-const HORIZONS_FIXTURE_URL = new URL(
+-  '../../data/horizons-inner-solar-system-2026-2040.json',
+-  import.meta.url,
+-);
+ const ABOUT_ROUTE = '../about/';
+ const FK3_TOUR_REPLAY_SESSION_KEY = 'aster.fk3TourReplay';
+ 
+@@ -575,17 +571,8 @@ function sameTourAnchorRect(left: TourAnchorRect | null, right: TourAnchorRect |
+   );
+ }
+ 
+-async function loadLongWindowEarthSeries() {
+-  const response = await fetch(HORIZONS_FIXTURE_URL);
+-  if (!response.ok) {
+-    throw new Error(
+-      `Failed to load long-window Horizons fixture: ${response.status} ${response.statusText}`,
+-    );
+-  }
+-
+-  const fixture = (await response.json()) as HorizonsFixture;
+-  const horizonsStates = ingestSlice2Fixture(fixture);
+-  return horizonsStates.earth.map((sample) => sample.state);
++function loadLongWindowEarthSeries() {
++  return loadEarthLongWindowStates();
+ }
+ 
+ function PorkchopDedicatedPage() {
+diff --git a/src/v2/app/ui-overlay/overlay.ts b/src/v2/app/ui-overlay/overlay.ts
+index 1529398..d5ca1b2 100644
+--- a/src/v2/app/ui-overlay/overlay.ts
++++ b/src/v2/app/ui-overlay/overlay.ts
+@@ -1,8 +1,8 @@
+ import { h, render } from 'preact';
+ import { useEffect } from 'preact/hooks';
+ import { effect, signal } from '@preact/signals';
+-import { ingestSlice2Fixture } from '../../boundary/horizons.js';
+-import type { CanonicalStateSample, HorizonsFixture } from '../../boundary/horizons.js';
++import type { CanonicalStateSample } from '../../boundary/horizons.js';
++import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
+ import { loadSlice9NeaCatalogFixture } from '../../boundary/slice9-nea-catalog.js';
+ import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+ import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+@@ -97,10 +97,6 @@ const PORKCHOP_MODAL_BODY_STYLE = [
+   'pointer-events:auto',
+ ].join(';');
+ 
+-const PORKCHOP_EARTH_FIXTURE_URL = new URL(
+-  '../../data/horizons-inner-solar-system-2026-2040.json',
+-  import.meta.url,
+-);
+ 
+ let catalogLoadPromise: Promise<void> | null = null;
+ const porkchopClientSignal = signal<PorkchopClient | null>(null);
+@@ -131,17 +127,8 @@ function ensureCatalogLoaded(): void {
+     });
+ }
+ 
+-async function loadPorkchopEarthStateSeries(): Promise<readonly CanonicalStateSample['state'][]> {
+-  const response = await fetch(PORKCHOP_EARTH_FIXTURE_URL);
+-  if (!response.ok) {
+-    throw new Error(
+-      `Failed to load porkchop Earth fixture: ${response.status} ${response.statusText}`,
+-    );
+-  }
+-
+-  const fixture = (await response.json()) as HorizonsFixture;
+-  const states = ingestSlice2Fixture(fixture);
+-  return states.earth.map((sample) => sample.state);
++function loadPorkchopEarthStateSeries(): Promise<readonly CanonicalStateSample['state'][]> {
++  return loadEarthLongWindowStates();
+ }
+ 
+ function utcMidnightToJdTdb(utcDate: string): number {
+diff --git a/tests/helpers/ephemeris-chunk-fetch.mjs b/tests/helpers/ephemeris-chunk-fetch.mjs
+new file mode 100644
+index 0000000..e8c9006
+--- /dev/null
++++ b/tests/helpers/ephemeris-chunk-fetch.mjs
+@@ -0,0 +1,27 @@
++// For page-level tests that stub fetch: answers a request for the ephemeris chunk manifest or a chunk file with
++// the committed file from src/v2/data/ephemeris-chunks, and returns null for any other URL so the stub goes on to
++// its own routes (and its own "unexpected fetch" refusal).
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const chunkDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'v2', 'data', 'ephemeris-chunks');
++
++export function ephemerisChunkResponse(url) {
++  const match = String(url).match(/\/ephemeris-chunks\/([A-Za-z0-9._-]+)$/);
++  if (!match) {
++    return null;
++  }
++  const file = path.join(chunkDir, match[1]);
++  if (!fs.existsSync(file)) {
++    return { ok: false, status: 404, statusText: 'Not Found' };
++  }
++  const bytes = fs.readFileSync(file);
++  return {
++    ok: true,
++    status: 200,
++    statusText: 'OK',
++    json: async () => JSON.parse(bytes.toString('utf8')),
++    arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
++  };
++}
+diff --git a/tests/helpers/sample-return-total-harness.mjs b/tests/helpers/sample-return-total-harness.mjs
+index 7a99f46..2f94d26 100644
+--- a/tests/helpers/sample-return-total-harness.mjs
++++ b/tests/helpers/sample-return-total-harness.mjs
+@@ -16,6 +16,7 @@ import { after, before } from 'node:test';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { render } from 'preact';
+ import { runTsc } from './run-tsc.mjs';
++import { ephemerisChunkResponse } from './ephemeris-chunk-fetch.mjs';
+ 
+ export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+ export let tempOutDir;
+@@ -692,6 +693,8 @@ export function installHarness(tempName) {
+     globalThis.fetch = async (input) => {
+       const url = String(input);
+       if (url.includes('horizons-inner-solar-system-2026-2040')) return jsonResponse(fixtures.earth);
++      const ephemerisChunk = ephemerisChunkResponse(url);
++      if (ephemerisChunk) return ephemerisChunk;
+       if (url.includes('nea-catalog-slice9')) return jsonResponse(fixtures.catalog);
+       if (url.includes('tier-sizing-per-body')) return jsonResponse(fixtures.tiers);
+       if (url.includes('validation-provenance')) return jsonResponse(fixtures.provenance);
+diff --git a/tests/v2-compare-filter-truth.test.mjs b/tests/v2-compare-filter-truth.test.mjs
+index 5278320..d6f0a76 100644
+--- a/tests/v2-compare-filter-truth.test.mjs
++++ b/tests/v2-compare-filter-truth.test.mjs
+@@ -12,6 +12,7 @@ import test from 'node:test';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { render } from 'preact';
+ import { runTsc } from './helpers/run-tsc.mjs';
++import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ const repoRoot = path.resolve(__dirname, '..');
+@@ -547,6 +548,8 @@ test('mounted compare page: the checkbox flips the URL and the rows', async () =
+     requestAnimationFrame: (callback) => setTimeout(() => callback(Date.now()), 0),
+     cancelAnimationFrame: clearTimeout,
+     fetch: async (url) => {
++      const ephemerisChunk = ephemerisChunkResponse(url);
++      if (ephemerisChunk) return ephemerisChunk;
+       const key = Object.keys(files).find((name) => String(url).includes(name));
+       if (!key) throw new Error(`unexpected fetch ${url}`);
+       return jsonResponse(files[key]);
+@@ -611,6 +614,8 @@ async function mountComparePage(m, search, tag) {
+     requestAnimationFrame: (callback) => setTimeout(() => callback(Date.now()), 0),
+     cancelAnimationFrame: clearTimeout,
+     fetch: async (url) => {
++      const ephemerisChunk = ephemerisChunkResponse(url);
++      if (ephemerisChunk) return ephemerisChunk;
+       const key = Object.keys(files).find((name) => String(url).includes(name));
+       if (!key) throw new Error(`unexpected fetch ${url}`);
+       return jsonResponse(files[key]);
+diff --git a/tests/v2-dla-render.test.mjs b/tests/v2-dla-render.test.mjs
+index 55f8c99..88789ad 100644
+--- a/tests/v2-dla-render.test.mjs
++++ b/tests/v2-dla-render.test.mjs
+@@ -5,6 +5,7 @@ import test from 'node:test';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { render } from 'preact';
+ import { runTsc } from './helpers/run-tsc.mjs';
++import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
+ 
+ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+ const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-dla-render');
+@@ -436,6 +437,8 @@ test('DLA disclosure, site picker, and band legend render with contours off and
+   globalThis.fetch = async (input) => {
+     const url = String(input);
+     if (url.includes('horizons-inner-solar-system-2026-2040')) return jsonResponse(fixture);
++    const ephemerisChunk = ephemerisChunkResponse(url);
++    if (ephemerisChunk) return ephemerisChunk;
+     if (url.includes('nea-catalog-slice9')) return jsonResponse(catalog);
+     if (url.includes('tier-sizing-per-body')) return jsonResponse(tiers);
+     if (url.includes('validation-provenance')) return jsonResponse(provenance);
+diff --git a/tests/v2-eligibility-card.test.mjs b/tests/v2-eligibility-card.test.mjs
+index c03a404..8b118e2 100644
+--- a/tests/v2-eligibility-card.test.mjs
++++ b/tests/v2-eligibility-card.test.mjs
+@@ -10,6 +10,7 @@ import test from 'node:test';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { render } from 'preact';
+ import { runTsc } from './helpers/run-tsc.mjs';
++import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
+ 
+ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+ const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-eligibility-card');
+@@ -425,6 +426,8 @@ async function withPage(search, body) {
+   globalThis.fetch = async (input) => {
+     const url = String(input);
+     if (url.includes('horizons-inner-solar-system-2026-2040')) return jsonResponse(fixture);
++    const ephemerisChunk = ephemerisChunkResponse(url);
++    if (ephemerisChunk) return ephemerisChunk;
+     if (url.includes('nea-catalog-slice9')) return jsonResponse(catalog);
+     if (url.includes('tier-sizing-per-body')) return jsonResponse(tiers);
+     if (url.includes('validation-provenance')) return jsonResponse(provenance);
+diff --git a/tests/v2-ephemeris-chunks.test.mjs b/tests/v2-ephemeris-chunks.test.mjs
+new file mode 100644
+index 0000000..e0e5f49
+--- /dev/null
++++ b/tests/v2-ephemeris-chunks.test.mjs
+@@ -0,0 +1,235 @@
++// Ephemeris chunks (Slice 21 LOCK-6, LOCK-7): the per-body, per-span position data and its loader.
++//   1. Sun, Venus, Earth and Mars read from the chunks are the committed six-body 2026-2040 fixture, value for value.
++//   2. A range that is not inside the data is refused. It is never clamped to the data.
++//   3. Only the chunks a range needs are fetched.
++//   4. Each resource is fetched once.
++//   5. A damaged chunk, or one that does not match its manifest entry, is an error, not a shorter series.
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import test from 'node:test';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { runTsc } from './helpers/run-tsc.mjs';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const repoRoot = path.resolve(__dirname, '..');
++const outDir = path.join(repoRoot, '.tmp-tests', 'v2-ephemeris-chunks');
++const chunkDir = path.join(repoRoot, 'src', 'v2', 'data', 'ephemeris-chunks');
++
++fs.rmSync(outDir, { recursive: true, force: true });
++fs.mkdirSync(outDir, { recursive: true });
++const tsc = runTsc(
++  [
++    '--pretty', 'false',
++    '--outDir', outDir,
++    '--rootDir', path.join(repoRoot, 'src', 'v2'),
++    '--module', 'NodeNext',
++    '--target', 'ES2020',
++    '--moduleResolution', 'NodeNext',
++    '--isolatedModules', 'true',
++    '--skipLibCheck', 'true',
++    path.join(repoRoot, 'src', 'v2', 'boundary', 'ephemeris-chunks.ts'),
++    path.join(repoRoot, 'src', 'v2', 'porkchop', 'earth-index.ts'),
++  ],
++  { cwd: repoRoot, encoding: 'utf8' },
++);
++assert.equal(tsc.status, 0, tsc.stdout || tsc.stderr);
++
++const load = (relative) => import(pathToFileURL(path.join(outDir, relative)).href);
++const chunks = await load('boundary/ephemeris-chunks.js');
++const { ingestSlice2Fixture } = await load('boundary/horizons.js');
++const { interpolateIndexedBodyStateSeries } = await load('porkchop/earth-index.js');
++const fixture = JSON.parse(
++  fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'data', 'horizons-inner-solar-system-2026-2040.json'), 'utf8'),
++);
++const FIXTURE_FIRST_JD = 2461041.5; // 2026-01-01 00:00 TDB
++const FIXTURE_LAST_JD = 2466519.5; // 2040-12-31 00:00 TDB
++const DATA_LAST_JD = 2473824.5; // 2060-12-31 00:00 TDB
++const SHARED_NODE_JD = 2462502.5; // 2030-01-01: last node of 2026-2029, first node of 2030-2039
++
++/** A chunk source over the committed chunk files that records every request. alter(file, bytes) may damage one. */
++function recordingSource({ alter = null, alterManifest = null, failFirst = new Set() } = {}) {
++  const log = { manifest: 0, chunks: [] };
++  const failed = new Set();
++  return {
++    log,
++    source: {
++      async loadManifest() {
++        log.manifest += 1;
++        const manifest = JSON.parse(fs.readFileSync(path.join(chunkDir, 'manifest.json'), 'utf8'));
++        return alterManifest ? alterManifest(manifest) : manifest;
++      },
++      async loadChunk(file) {
++        log.chunks.push(file);
++        if (failFirst.has(file) && !failed.has(file)) {
++          failed.add(file);
++          throw new Error(`test refusal of ${file}`);
++        }
++        const bytes = new Uint8Array(fs.readFileSync(path.join(chunkDir, file)));
++        return alter ? alter(file, bytes) : bytes;
++      },
++    },
++  };
++}
++const sameValues = (a, b) => a.length === b.length && a.every((value, i) => Object.is(value, b[i]));
++
++test('Sun, Venus, Earth and Mars from the chunks are the committed 2026-2040 fixture, value for value', async () => {
++  const { source } = recordingSource();
++  const loader = chunks.createEphemerisChunkLoader(source);
++  for (const bodyId of ['sun', 'venus', 'earth', 'mars']) {
++    const expected = fixture.targets[bodyId].records;
++    const records = await loader.loadBodyRecords(bodyId, FIXTURE_FIRST_JD, FIXTURE_LAST_JD);
++    assert.equal(records.length, expected.length, `${bodyId}: record count`);
++    assert.equal(expected.length, 5479);
++    let differing = 0;
++    for (let i = 0; i < expected.length; i += 1) {
++      if (!sameValues(records[i], expected[i])) differing += 1;
++    }
++    assert.equal(differing, 0, `${bodyId}: ${differing} of ${expected.length} records differ from the fixture`);
++  }
++  // The states the pages compute with are the states the fixture gives, field for field.
++  const fromFixture = ingestSlice2Fixture(fixture);
++  for (const bodyId of ['sun', 'venus', 'earth', 'mars']) {
++    const states = await loader.loadBodyStates(bodyId, FIXTURE_FIRST_JD, FIXTURE_LAST_JD);
++    assert.deepStrictEqual(states, fromFixture[bodyId].map((sample) => sample.state), `${bodyId}: canonical states`);
++  }
++});
++
++test('a range that is not inside the data is refused, never clamped, and fetches no chunk', async () => {
++  const { source, log } = recordingSource();
++  const loader = chunks.createEphemerisChunkLoader(source);
++  const refused = async (bodyId, startJd, endJd, reason) => {
++    await assert.rejects(
++      loader.loadBodyStates(bodyId, startJd, endJd),
++      (error) => {
++        assert.ok(error instanceof chunks.EphemerisRangeRefusal, `expected a refusal, got ${error}`);
++        assert.equal(error.refusal.reason, reason);
++        assert.equal(error.refusal.requestedStartJd, startJd);
++        assert.equal(error.refusal.requestedEndJd, endJd);
++        return true;
++      },
++      `${bodyId} ${startJd}..${endJd} must be refused (${reason})`,
++    );
++  };
++  // Ends 76 days after the last node: a clamping loader would answer with a series that stops at the last node.
++  await refused('earth', DATA_LAST_JD - 824, DATA_LAST_JD + 76, 'after-data');
++  // One step past the end, and one step before the start.
++  await refused('earth', FIXTURE_FIRST_JD, DATA_LAST_JD + 1, 'after-data');
++  await refused('earth', FIXTURE_FIRST_JD - 1, FIXTURE_LAST_JD, 'before-data');
++  await refused('earth', FIXTURE_LAST_JD, FIXTURE_FIRST_JD, 'empty-range');
++  await refused('mercury', FIXTURE_FIRST_JD, FIXTURE_LAST_JD, 'unknown-body');
++  assert.deepEqual(log.chunks, [], 'a refused request must not fetch any chunk');
++
++  // The refusal carries the data's own bounds, so a page can say where the data ends without a constant.
++  await assert.rejects(loader.loadBodyStates('earth', FIXTURE_FIRST_JD, DATA_LAST_JD + 1), (error) => {
++    assert.equal(error.refusal.dataStartJd, FIXTURE_FIRST_JD);
++    assert.equal(error.refusal.dataEndJd, DATA_LAST_JD);
++    return true;
++  });
++
++  // The last node itself is inside the data and is served.
++  const tail = await loader.loadBodyRecords('earth', DATA_LAST_JD - 2, DATA_LAST_JD);
++  assert.deepEqual(tail.map((record) => record[0]), [DATA_LAST_JD - 2, DATA_LAST_JD - 1, DATA_LAST_JD]);
++});
++
++test('a series loaded for part of the data refuses a time outside that part', async () => {
++  const { source } = recordingSource();
++  const loader = chunks.createEphemerisChunkLoader(source);
++  const part = await loader.loadBodyStates('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 400);
++  const whole = ingestSlice2Fixture(fixture).earth.map((sample) => sample.state);
++  const last = part[part.length - 1];
++  assert.equal(part.length, 401);
++  // Inside the loaded part: the same state the whole fixture gives.
++  const inside = part[200].tdbSeconds + 3_600 * 7;
++  assert.deepStrictEqual(
++    interpolateIndexedBodyStateSeries('earth', part, inside),
++    interpolateIndexedBodyStateSeries('earth', whole, inside),
++  );
++  // One second past the loaded part: refused by the product's own lookup, although the whole data covers it.
++  assert.throws(() => interpolateIndexedBodyStateSeries('earth', part, last.tdbSeconds + 1), /outside available sample range/);
++  assert.doesNotThrow(() => interpolateIndexedBodyStateSeries('earth', whole, last.tdbSeconds + 1));
++  assert.throws(() => interpolateIndexedBodyStateSeries('earth', part, part[0].tdbSeconds - 1), /outside available sample range/);
++});
++
++test('only the chunks a range needs are fetched', async () => {
++  const cases = [
++    { range: [FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 400], files: ['earth-2026-2029.bin'] },
++    { range: [FIXTURE_FIRST_JD, FIXTURE_LAST_JD], files: ['earth-2026-2029.bin', 'earth-2030-2039.bin', 'earth-2040-2049.bin'] },
++    // A range that ends exactly on the node two chunks share does not pull in the later chunk,
++    { range: [FIXTURE_FIRST_JD + 10, SHARED_NODE_JD], files: ['earth-2026-2029.bin'] },
++    // and one that starts exactly on it does not pull in the earlier chunk.
++    { range: [SHARED_NODE_JD, SHARED_NODE_JD + 30], files: ['earth-2030-2039.bin'] },
++    { range: [DATA_LAST_JD - 30, DATA_LAST_JD], files: ['earth-2050-2060.bin'] },
++    // A single instant needs one chunk.
++    { range: [SHARED_NODE_JD + 0.25, SHARED_NODE_JD + 0.25], files: ['earth-2030-2039.bin'] },
++  ];
++  for (const { range, files } of cases) {
++    const { source, log } = recordingSource();
++    const loader = chunks.createEphemerisChunkLoader(source);
++    const records = await loader.loadBodyRecords('earth', range[0], range[1]);
++    assert.deepEqual(log.chunks.slice().sort(), files, `range ${range.join('..')}`);
++    assert.ok(log.chunks.every((file) => file.startsWith('earth-')), 'no other body is fetched');
++    // The series brackets the range: it starts at or before the start and ends at or after the end, by under one step.
++    assert.ok(records[0][0] <= range[0] && range[0] - records[0][0] < 1);
++    assert.ok(records[records.length - 1][0] >= range[1] && records[records.length - 1][0] - range[1] < 1);
++  }
++});
++
++test('a range between nodes is served with the nodes that bracket it', async () => {
++  const { source } = recordingSource();
++  const loader = chunks.createEphemerisChunkLoader(source);
++  const records = await loader.loadBodyRecords('earth', FIXTURE_FIRST_JD + 0.25, FIXTURE_FIRST_JD + 1.75);
++  assert.deepEqual(records.map((record) => record[0]), [FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 1, FIXTURE_FIRST_JD + 2]);
++});
++
++test('the manifest and each chunk file are fetched once, and a failed fetch is tried again', async () => {
++  const { source, log } = recordingSource();
++  const loader = chunks.createEphemerisChunkLoader(source);
++  await Promise.all([
++    loader.loadBodyStates('earth', FIXTURE_FIRST_JD, FIXTURE_LAST_JD),
++    loader.loadBodyStates('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 400),
++    loader.loadBodyRecords('earth', SHARED_NODE_JD, SHARED_NODE_JD + 30),
++  ]);
++  await loader.loadBodyStates('earth', FIXTURE_FIRST_JD, FIXTURE_LAST_JD);
++  assert.equal(log.manifest, 1, 'the manifest is fetched once');
++  assert.deepEqual(log.chunks.slice().sort(), ['earth-2026-2029.bin', 'earth-2030-2039.bin', 'earth-2040-2049.bin']);
++
++  const flaky = recordingSource({ failFirst: new Set(['earth-2030-2039.bin']) });
++  const flakyLoader = chunks.createEphemerisChunkLoader(flaky.source);
++  await assert.rejects(flakyLoader.loadBodyRecords('earth', SHARED_NODE_JD, SHARED_NODE_JD + 30), /test refusal/);
++  const records = await flakyLoader.loadBodyRecords('earth', SHARED_NODE_JD, SHARED_NODE_JD + 30);
++  assert.equal(records.length, 31);
++  assert.deepEqual(flaky.log.chunks, ['earth-2030-2039.bin', 'earth-2030-2039.bin'], 'the failure was not remembered');
++});
++
++test('a damaged chunk or a chunk that does not match its manifest entry is an error, not a shorter series', async () => {
++  const integrity = (error) => {
++    assert.ok(error instanceof chunks.EphemerisChunkIntegrityError, `expected an integrity error, got ${error}`);
++    return true;
++  };
++  // Truncated file.
++  let damaged = recordingSource({ alter: (file, bytes) => bytes.subarray(0, bytes.length - 48) });
++  await assert.rejects(chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), integrity);
++  // Manifest says one record more than the file holds.
++  damaged = recordingSource({
++    alterManifest: (manifest) => {
++      manifest.bodies.earth.chunks['2026-2029'].records += 1;
++      return manifest;
++    },
++  });
++  await assert.rejects(chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), integrity);
++  // The later chunk's first node no longer equals the earlier chunk's last node.
++  damaged = recordingSource({
++    alter: (file, bytes) => {
++      if (file !== 'earth-2030-2039.bin') return bytes;
++      const copy = bytes.slice();
++      copy[32 + 7 * 3653] ^= 0x01; // lowest byte of the first x value
++      return copy;
++    },
++  });
++  await assert.rejects(chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', SHARED_NODE_JD - 5, SHARED_NODE_JD + 5), integrity);
++  // An unknown encoding is refused before any chunk is read.
++  damaged = recordingSource({ alterManifest: (manifest) => ({ ...manifest, encoding: 'something-else' }) });
++  await assert.rejects(chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), integrity);
++  assert.deepEqual(damaged.log.chunks, []);
++});
+diff --git a/tests/v2-return-leg-panel.test.mjs b/tests/v2-return-leg-panel.test.mjs
+index 62233e9..8bf20c9 100644
+--- a/tests/v2-return-leg-panel.test.mjs
++++ b/tests/v2-return-leg-panel.test.mjs
+@@ -22,6 +22,7 @@ import { after, before, test } from 'node:test';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { h, render } from 'preact';
+ import { runTsc } from './helpers/run-tsc.mjs';
++import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
+ 
+ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+ const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-return-leg-panel');
+@@ -486,6 +487,8 @@ before(async () => {
+   globalThis.fetch = async (input) => {
+     const url = String(input);
+     if (url.includes('horizons-inner-solar-system-2026-2040')) return jsonResponse(fixtures.earth);
++    const ephemerisChunk = ephemerisChunkResponse(url);
++    if (ephemerisChunk) return ephemerisChunk;
+     if (url.includes('nea-catalog-slice9')) return jsonResponse(fixtures.catalog);
+     if (url.includes('tier-sizing-per-body')) return jsonResponse(fixtures.tiers);
+     if (url.includes('validation-provenance')) return jsonResponse(fixtures.provenance);

@@ -1,0 +1,12 @@
+[
+ {"id": "get_body 101955", "name": "get_body", "arguments": {"designation": "101955"}},
+ {"id": "get_body 433", "name": "get_body", "arguments": {"designation": "433"}},
+ {"id": "get_body 21088 (edge)", "name": "get_body", "arguments": {"designation": "21088"}},
+ {"id": "get_body 2015 D1 (L0)", "name": "get_body", "arguments": {"designation": "2015 D1"}},
+ {"id": "search_bodies limit 25", "name": "search_bodies", "arguments": {"limit": 25}},
+ {"id": "porkchop_scan 101955", "name": "porkchop_scan", "arguments": {"designation": "101955", "departureStart": "2035-09-01", "departureEnd": "2035-12-10", "tofMinDays": 300, "tofMaxDays": 360, "M": 0, "gridDeparture": 11, "gridTof": 3}},
+ {"id": "porkchop_scan 99942 with ineligible", "name": "porkchop_scan", "arguments": {"designation": "99942", "departureStart": "2028-06-01", "departureEnd": "2029-06-01", "tofMinDays": 200, "tofMaxDays": 400, "M": 0, "gridDeparture": 8, "gridTof": 5, "includeIneligible": true}},
+ {"id": "explain_cell 101955", "name": "explain_cell", "arguments": {"designation": "101955", "departureDate": "2035-11-15", "tofDays": 332, "vehicleId": "falcon-heavy-expendable"}},
+ {"id": "estimate_mission_cost 101955", "name": "estimate_mission_cost", "arguments": {"designation": "101955", "departureDate": "2035-11-15", "tofDays": 332, "vehicleId": "falcon-heavy-expendable"}},
+ {"id": "dla_feasibility 101955", "name": "dla_feasibility", "arguments": {"designation": "101955", "departureDate": "2035-11-15", "tofDays": 332, "siteId": "cape-canaveral"}}
+]

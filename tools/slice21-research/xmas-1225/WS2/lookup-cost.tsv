@@ -1,0 +1,4 @@
+series	nodes	lookups	identical_states	known_bad_detected	linear_us_p50	linear_us_p95	linear_us_max	bisection_us_p50	bisection_us_p95	bisection_us_max	linear_ms_per_frame_of_21_lookups_p50
+earth, 151 nodes (today's 150-day rolling span)	151	2000	2000	2000	0.52	7.54	260.6	0.17	1.41	37.3	0.011
+earth, 12,784 nodes (1 d, 2026-2060)	12784	2000	2000	2000	50.82	91.10	243.7	0.31	0.54	11.4	1.067
+mercury, 51,133 nodes (6 h, 2026-2060)	51133	2000	2000	2000	457.52	629.21	775.3	0.52	0.71	10.0	9.608

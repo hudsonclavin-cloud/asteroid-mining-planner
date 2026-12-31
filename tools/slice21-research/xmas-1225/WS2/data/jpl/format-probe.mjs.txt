@@ -1,0 +1,6 @@
+import { BODIES, horizonsCsvUrl, fetchJpl, parseCsvVectors } from '/root/aster-xmas-1225-A/run/tools/slice21-research/xmas-1225/WS2/scripts/fetcher.mjs';
+const moon = BODIES.find((b) => b.name === 'moon');
+const r = await fetchJpl({ id: 'probe_moon_csv', url: horizonsCsvUrl(moon, '2026-01-01 06:00', '2026-01-03', '12h'), kind: 'text', manifestPath: '/root/aster-xmas-1225-A/ws2work/probe-manifest.tsv', purpose: 'ws2-format-probe' });
+const a = r.text.indexOf('$$SOE');
+console.log(r.text.slice(a - 420, a + 520));
+console.log(JSON.stringify(parseCsvVectors(r.text)[0]), parseCsvVectors(r.text).length);

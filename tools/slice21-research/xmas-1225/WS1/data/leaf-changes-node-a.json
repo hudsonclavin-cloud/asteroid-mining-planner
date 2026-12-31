@@ -1,0 +1,65 @@
+{
+ "node": "v22.24.0",
+ "clone": "/root/aster-xmas-1225-A/tw/ws1-bad",
+ "bodies": 41906,
+ "t0TdbSeconds": 851428800,
+ "rows": [
+  {
+   "label": "LIVE 1 s (10 min)",
+   "stepSeconds": 1,
+   "replies": 600,
+   "simulatedSeconds": 600,
+   "repliesNeedingRebuild": 17,
+   "shareNeedingRebuild": 0.028333333333333332,
+   "bodiesChangedPerReply": {
+    "count": 600,
+    "p50": 0,
+    "p95": 0,
+    "max": 1,
+    "mean": 0.028333333333333332
+   },
+   "totalBodyChanges": 17,
+   "leafCountMin": 2947,
+   "leafCountMax": 2947,
+   "meanSecondsBetweenRebuilds": 35.294117647058826
+  },
+  {
+   "label": "scrub 30 min",
+   "stepSeconds": 1800,
+   "replies": 200,
+   "simulatedSeconds": 360000,
+   "repliesNeedingRebuild": 200,
+   "shareNeedingRebuild": 1,
+   "bodiesChangedPerReply": {
+    "count": 200,
+    "p50": 60,
+    "p95": 71,
+    "max": 86,
+    "mean": 59.865
+   },
+   "totalBodyChanges": 11973,
+   "leafCountMin": 2933,
+   "leafCountMax": 2947,
+   "meanSecondsBetweenRebuilds": 1800
+  },
+  {
+   "label": "scrub 1 h",
+   "stepSeconds": 3600,
+   "replies": 200,
+   "simulatedSeconds": 720000,
+   "repliesNeedingRebuild": 200,
+   "shareNeedingRebuild": 1,
+   "bodiesChangedPerReply": {
+    "count": 200,
+    "p50": 119,
+    "p95": 140,
+    "max": 312,
+    "mean": 122.58
+   },
+   "totalBodyChanges": 24516,
+   "leafCountMin": 2934,
+   "leafCountMax": 2995,
+   "meanSecondsBetweenRebuilds": 3600
+  }
+ ]
+}

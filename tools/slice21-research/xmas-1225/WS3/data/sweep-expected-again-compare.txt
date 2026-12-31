@@ -1,0 +1,6 @@
+two runs of sweep-recompute.mjs on the same plan, compared value by value (recorded milliseconds dropped)
+first : sweep-expected.json commit None host None at None node v22.24.0 pages 90 sha256 of values cb3692a223b7373d41e402ff31f0ed55e549b7a3a8f5105a75330facf7974063
+second: sweep-expected-again.json commit 125cdc5 host vm at 2026-12-26T05:01:34.451Z node v22.24.0 pages 90 sha256 of values cb3692a223b7373d41e402ff31f0ed55e549b7a3a8f5105a75330facf7974063
+pages differing: 0
+identical: yes
+The first file is the one the sweep used; it was written before the script recorded its commit. The second was written after, from the same clone.

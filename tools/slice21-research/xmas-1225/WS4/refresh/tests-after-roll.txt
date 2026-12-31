@@ -1,0 +1,241 @@
+after the local roll to 2026-12-25..2027-05-24 at commit 93ca6a8, 2026-12-26T05:27:13Z, host vm, node v22.24.0
+TAP version 13
+# Subtest: tracking one day past coverage mounts NOT LIVE and the exact clamped-date warning
+not ok 1 - tracking one day past coverage mounts NOT LIVE and the exact clamped-date warning
+  ---
+  duration_ms: 2052.022651
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-refresh/tests/v2-ephemeris-hud.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '2026-12-25'
+    - '2026-12-15'
+               ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2026-12-15'
+  actual: '2026-12-25'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-refresh/tests/v2-ephemeris-hud.test.mjs:51:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: tracking inside coverage mounts LIVE without a warning
+ok 2 - tracking inside coverage mounts LIVE without a warning
+  ---
+  duration_ms: 2026.22084
+  type: 'test'
+  ...
+# Subtest: outside coverage the HUD date line is marked clamped and Shift+N help tells the truth
+ok 3 - outside coverage the HUD date line is marked clamped and Shift+N help tells the truth
+  ---
+  duration_ms: 2184.287412
+  type: 'test'
+  ...
+# Subtest: coverage line gains a refresh-due notice in the last 14 days of coverage only
+not ok 4 - coverage line gains a refresh-due notice in the last 14 days of coverage only
+  ---
+  duration_ms: 1989.689362
+  type: 'test'
+  location: '/root/aster-xmas-1225-A/tw/ws4-refresh/tests/v2-ephemeris-hud.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'View ephemeris coverage 2026-12-25 – 2027-05-24 TDB (coverage ends 2027-05-24 TDB — refresh due)'
+    - 'View ephemeris coverage 2026-12-25 – 2027-05-24 TDB (coverage ends 2027-05-14 TDB — refresh due)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'View ephemeris coverage 2026-12-25 – 2027-05-24 TDB (coverage ends 2027-05-14 TDB — refresh due)'
+  actual: 'View ephemeris coverage 2026-12-25 – 2027-05-24 TDB (coverage ends 2027-05-24 TDB — refresh due)'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///root/aster-xmas-1225-A/tw/ws4-refresh/tests/v2-ephemeris-hud.test.mjs:114:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the User-Agent names the application, its version and the repository, and no address
+ok 5 - the User-Agent names the application, its version and the repository, and no address
+  ---
+  duration_ms: 22.753509
+  type: 'test'
+  ...
+# Subtest: five calls made at once reach the server one at a time, in order
+ok 6 - five calls made at once reach the server one at a time, in order
+  ---
+  duration_ms: 152.31064
+  type: 'test'
+  ...
+# Subtest: a 503 is retried after 10 s and 30 s, and the good answer is returned
+ok 7 - a 503 is retried after 10 s and 30 s, and the good answer is returned
+  ---
+  duration_ms: 20.467797
+  type: 'test'
+  ...
+# Subtest: a server that stays down is asked five times in all, then its last answer is handed back
+ok 8 - a server that stays down is asked five times in all, then its last answer is handed back
+  ---
+  duration_ms: 31.420426
+  type: 'test'
+  ...
+# Subtest: HTTP 429 waits for Retry-After when it is longer than the step, and never more than ten minutes
+ok 9 - HTTP 429 waits for Retry-After when it is longer than the step, and never more than ten minutes
+  ---
+  duration_ms: 11.302242
+  type: 'test'
+  ...
+# Subtest: a 404 is an answer, not an outage: it is not retried
+ok 10 - a 404 is an answer, not an outage: it is not retried
+  ---
+  duration_ms: 9.560041
+  type: 'test'
+  ...
+# Subtest: a host that cannot be reached is retried with the same waits and then the call rejects
+ok 11 - a host that cannot be reached is retried with the same waits and then the call rejects
+  ---
+  duration_ms: 4.901764
+  type: 'test'
+  ...
+# Subtest: with a minimum interval, the second request waits out the remainder
+ok 12 - with a minimum interval, the second request waits out the remainder
+  ---
+  duration_ms: 6.690389
+  type: 'test'
+  ...
+# Subtest: a recording holds the raw body, its sha256, the URL and the time; a replay returns it and sends nothing
+ok 13 - a recording holds the raw body, its sha256, the URL and the time; a replay returns it and sends nothing
+  ---
+  duration_ms: 11.148478
+  type: 'test'
+  ...
+# Subtest: --only limits a fetcher to the named output files
+ok 14 - --only limits a fetcher to the named output files
+  ---
+  duration_ms: 0.326992
+  type: 'test'
+  ...
+# Subtest: the window is 151 days inclusive and starts the day before the run
+ok 15 - the window is 151 days inclusive and starts the day before the run
+  ---
+  duration_ms: 1.165369
+  type: 'test'
+  ...
+# Subtest: the window the committed data has is the window of a run on the day after its start
+ok 16 - the window the committed data has is the window of a run on the day after its start
+  ---
+  duration_ms: 0.132202
+  type: 'test'
+  ...
+# Subtest: a date that does not exist is refused
+ok 17 - a date that does not exist is refused
+  ---
+  duration_ms: 0.161829
+  type: 'test'
+  ...
+# Subtest: the job writes exactly the four files the provenance record lists
+ok 18 - the job writes exactly the four files the provenance record lists
+  ---
+  duration_ms: 0.751436
+  type: 'test'
+  ...
+# Subtest: each committed rolling file passes the checks against its own window
+ok 19 - each committed rolling file passes the checks against its own window
+  ---
+  duration_ms: 31.060883
+  type: 'test'
+  ...
+# Subtest: a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number
+ok 20 - a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number
+  ---
+  duration_ms: 5.137083
+  type: 'test'
+  ...
+# Subtest: a lost sample in the middle is caught even when the count is not compared
+ok 21 - a lost sample in the middle is caught even when the count is not compared
+  ---
+  duration_ms: 1.875354
+  type: 'test'
+  ...
+# Subtest: the minimum is 60 days and the four rolling files are the ones checked
+ok 22 - the minimum is 60 days and the four rolling files are the ones checked
+  ---
+  duration_ms: 1.503108
+  type: 'test'
+  ...
+# Subtest: the end of coverage is the last sample of the data: the recorded window end at 00:00 TDB, in UTC
+ok 23 - the end of coverage is the last sample of the data: the recorded window end at 00:00 TDB, in UTC
+  ---
+  duration_ms: 0.251077
+  type: 'test'
+  ...
+# Subtest: exactly 60 days left passes; one second less fails
+ok 24 - exactly 60 days left passes; one second less fails
+  ---
+  duration_ms: 0.525424
+  type: 'test'
+  ...
+# Subtest: the command exits 0 on the line and 1 one second past it, and says which
+ok 25 - the command exits 0 on the line and 1 one second past it, and says which
+  ---
+  duration_ms: 120.123368
+  type: 'test'
+  ...
+# Subtest: a clock that cannot be read fails the check instead of passing it
+ok 26 - a clock that cannot be read fails the check instead of passing it
+  ---
+  duration_ms: 47.654768
+  type: 'test'
+  ...
+# Subtest: one series that ends early ends the coverage for all
+ok 27 - one series that ends early ends the coverage for all
+  ---
+  duration_ms: 22.753012
+  type: 'test'
+  ...
+# Subtest: a file with no series is an error, not a pass
+ok 28 - a file with no series is an error, not a pass
+  ---
+  duration_ms: 0.282299
+  type: 'test'
+  ...
+# Subtest: provenance.json lists exactly the four rolling files
+ok 29 - provenance.json lists exactly the four rolling files
+  ---
+  duration_ms: 1.182689
+  type: 'test'
+  ...
+# Subtest: each rolling file matches its recorded bytes and sha256
+ok 30 - each rolling file matches its recorded bytes and sha256
+  ---
+  duration_ms: 15.290825
+  type: 'test'
+  ...
+# Subtest: the window in provenance.json is self-consistent
+ok 31 - the window in provenance.json is self-consistent
+  ---
+  duration_ms: 0.335842
+  type: 'test'
+  ...
+# Subtest: every series in every rolling file starts and ends on the recorded window dates
+ok 32 - every series in every rolling file starts and ends on the recorded window dates
+  ---
+  duration_ms: 31.305552
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 30
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8341.052693
+exit 1

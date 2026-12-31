@@ -1,0 +1,150 @@
+{
+ "clone": "/root/aster-xmas-1225-A/tw/ws1-main",
+ "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+ "host": null,
+ "browser": "159.0.8154.112",
+ "settleSeconds": 25,
+ "pages": {
+  "compare-bodies": {
+   "url": "v2/compare/?bodies=99942,101955",
+   "title": "Aster V2 — Compare",
+   "errors": [],
+   "workers": [],
+   "requests": 11,
+   "serverHits": 11,
+   "bytesTotal": 79271936,
+   "rows": [
+    {
+     "path": "assets/nea-catalog-slice9-BkYibDG0.json",
+     "serverCount": 1,
+     "bytes": 52969826,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:global-style-CBLOWN73.js:1:25001"
+     ]
+    },
+    {
+     "path": "tier-sizing-per-body.json",
+     "serverCount": 1,
+     "bytes": 10880177,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:relabel-copy-CxRvOxho.js:1:32705"
+     ]
+    },
+    {
+     "path": "lambert-screen-cache.json",
+     "serverCount": 1,
+     "bytes": 8081586,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:store-DbLYUx1P.js:1:2307"
+     ]
+    },
+    {
+     "path": "assets/horizons-inner-solar-system-2026-2040-Bl0fvEH3.json",
+     "serverCount": 1,
+     "bytes": 7214102,
+     "browserCount": 1,
+     "types": [
+      "Fetch"
+     ],
+     "scripts": [
+      "script:compareV2-DSLtMZuk.js:1:25445"
+     ]
+    },
+    {
+     "path": "assets/relabel-copy-CxRvOxho.js",
+     "serverCount": 1,
+     "bytes": 34643,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/compareV2-DSLtMZuk.js",
+     "serverCount": 1,
+     "bytes": 32096,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/global-style-CBLOWN73.js",
+     "serverCount": 1,
+     "bytes": 25812,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/grid-compute-DLPFV7oX.js",
+     "serverCount": 1,
+     "bytes": 19860,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "assets/store-DbLYUx1P.js",
+     "serverCount": 1,
+     "bytes": 11869,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    },
+    {
+     "path": "v2/compare/",
+     "serverCount": 1,
+     "bytes": 1254,
+     "browserCount": 1,
+     "types": [
+      "Document"
+     ],
+     "scripts": []
+    },
+    {
+     "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+     "serverCount": 1,
+     "bytes": 711,
+     "browserCount": 1,
+     "types": [
+      "Script"
+     ],
+     "scripts": [
+      "parser:?bodies=99942,101955"
+     ]
+    }
+   ]
+  }
+ }
+}

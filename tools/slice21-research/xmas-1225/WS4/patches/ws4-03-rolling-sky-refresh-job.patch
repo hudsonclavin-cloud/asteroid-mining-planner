@@ -1,0 +1,1099 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). WS4 step 3 (LOCK-12): shared sequential Horizons fetcher, refresh script, weekly coverage check, two workflow drafts, three test files. PROTOTYPE, never run as a workflow. Apply: git apply <file>.
+diff --git a/.github/workflows/refresh-rolling-sky.yml b/.github/workflows/refresh-rolling-sky.yml
+new file mode 100644
+index 0000000..d4b3668
+--- /dev/null
++++ b/.github/workflows/refresh-rolling-sky.yml
+@@ -0,0 +1,75 @@
++name: Refresh rolling sky data
++
++# S21-R6 / LOCK-12. Once a month: regenerate the four rolling sky-data files for a new 151-day window, run verify
++# and the golden check in this job, and open a pull request. It never pushes to main and never merges.
++#
++# The only thing pushed is one new branch, bot/rolling-sky-<window start>, which the pull request needs.
++# A pull request opened with GITHUB_TOKEN does not start other workflows, so CI does not run on it by itself:
++# a person closes and reopens the pull request to start CI (S21-R6).
++# The repository setting "Allow GitHub Actions to create and approve pull requests" must be on.
++
++on:
++  schedule:
++    - cron: '17 6 2 * *' # 06:17 UTC on the 2nd of each month
++  workflow_dispatch:
++
++permissions:
++  contents: write
++  pull-requests: write
++
++concurrency:
++  group: refresh-rolling-sky
++  cancel-in-progress: false
++
++jobs:
++  refresh:
++    name: regenerate, verify, open a pull request
++    runs-on: ubuntu-latest
++    timeout-minutes: 90
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
++
++      - name: Set up Node
++        uses: actions/setup-node@v4
++        with:
++          node-version: '24'
++          cache: npm
++
++      - name: Install dependencies
++        run: npm ci
++
++      - name: Regenerate the rolling window (one Horizons request at a time)
++        run: node tools/build/refresh-rolling-sky.mjs
++
++      - name: Verify
++        run: npm run verify
++
++      - name: Golden check
++        run: node --test tests/v2-golden/launch-vehicles.golden.test.mjs
++
++      - name: Coverage after the roll
++        run: node tools/build/check-rolling-coverage.mjs
++
++      - name: Open a pull request
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -eu
++          window="$(node -p "const w = require('./tools/slice21-research/sky-roll/provenance.json').window; w.startDate + '..' + w.endDate")"
++          branch="bot/rolling-sky-${window%%..*}"
++          paths="src/v2/data/horizons-inner-system-rolling.json src/v2/data/horizons-jupiter-system-rolling.json src/v2/data/horizons-mars-system-rolling.json src/v2/data/horizons-saturn-system-rolling.json tools/slice21-research/sky-roll/provenance.json"
++          git config user.name "github-actions[bot]"
++          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
++          git checkout -b "$branch"
++          # The pre-commit hook admits only paths listed in .dispatch-scope (AGENTS.md 2.1).
++          printf '%s\n' $paths > .dispatch-scope
++          git add -- $paths
++          git commit -m "data(v2): roll solar-system ephemeris window to $window TDB (monthly refresh job)"
++          git checkout -- .dispatch-scope
++          git push origin "$branch"
++          gh pr create --base main --head "$branch" \
++            --title "data(v2): roll solar-system ephemeris window to $window TDB" \
++            --body "Monthly refresh job (S21-R6). Window $window TDB, 151 days. Verify and the golden check passed inside the job. CI does not start on this pull request by itself: close and reopen it to start CI. The built site in docs/ is not part of this pull request."
+diff --git a/.github/workflows/rolling-coverage.yml b/.github/workflows/rolling-coverage.yml
+new file mode 100644
+index 0000000..1137d51
+--- /dev/null
++++ b/.github/workflows/rolling-coverage.yml
+@@ -0,0 +1,29 @@
++name: Rolling sky data coverage
++
++# S21-R6 / LOCK-12. Once a week: fail when the rolling sky data has fewer than 60 days left.
++# It reads the four committed files and nothing else; it writes nothing.
++
++on:
++  schedule:
++    - cron: '43 6 * * 1' # 06:43 UTC every Monday
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  coverage:
++    name: at least 60 days of rolling sky data left
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v4
++
++      - name: Set up Node
++        uses: actions/setup-node@v4
++        with:
++          node-version: '24'
++
++      - name: Coverage check
++        run: node tools/build/check-rolling-coverage.mjs
+diff --git a/tests/v2-horizons-fetch.test.mjs b/tests/v2-horizons-fetch.test.mjs
+new file mode 100644
+index 0000000..6f98b19
+--- /dev/null
++++ b/tests/v2-horizons-fetch.test.mjs
+@@ -0,0 +1,204 @@
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import fs from 'node:fs';
++import http from 'node:http';
++import os from 'node:os';
++import path from 'node:path';
++import test from 'node:test';
++import zlib from 'node:zlib';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++
++// S21-R6 / LOCK-12: every Horizons request goes through tools/build/horizons-fetch.mjs. These tests drive the real
++// module against a local HTTP server: what it sends, that it never runs two requests at once, how it backs off,
++// and that a replay sends nothing.
++
++const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const { createHorizonsFetcher, horizonsUserAgent, wantsOutput, HORIZONS_RETRY_DELAYS_MS } = await import(
++  pathToFileURL(path.join(repoRoot, 'tools', 'build', 'horizons-fetch.mjs')).href
++);
++const packageVersion = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')).version;
++
++/** A server whose answers come from `plan(requestNumber, request)`: { status, body, headers, delayMs }. */
++async function startServer(plan) {
++  const seen = [];
++  let inFlight = 0;
++  let maxInFlight = 0;
++  const server = http.createServer((request, response) => {
++    inFlight += 1;
++    maxInFlight = Math.max(maxInFlight, inFlight);
++    seen.push({ url: request.url, userAgent: request.headers['user-agent'] });
++    const answer = plan(seen.length, request);
++    setTimeout(() => {
++      response.writeHead(answer.status ?? 200, answer.headers ?? {});
++      response.end(answer.body ?? '{"result":"ok"}');
++      inFlight -= 1;
++    }, answer.delayMs ?? 0);
++  });
++  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
++  return {
++    url: (suffix = '') => `http://127.0.0.1:${server.address().port}/api/horizons.api${suffix}`,
++    seen,
++    maxInFlight: () => maxInFlight,
++    close: () => new Promise((resolve) => server.close(resolve)),
++  };
++}
++
++/** A fetcher that records its waits instead of waiting. */
++function quietFetcher(extra = {}) {
++  const sleeps = [];
++  const fetcher = createHorizonsFetcher({ sleep: async (ms) => { sleeps.push(ms); }, minIntervalMs: 0, ...extra });
++  return { fetcher, sleeps };
++}
++
++test('the User-Agent names the application, its version and the repository, and no address', async () => {
++  const server = await startServer(() => ({}));
++  try {
++    const { fetcher } = quietFetcher();
++    const response = await fetcher(server.url('?COMMAND=399'));
++    assert.equal(response.ok, true);
++    assert.deepEqual(await response.json(), { result: 'ok' });
++    assert.equal(server.seen.length, 1);
++    assert.equal(
++      server.seen[0].userAgent,
++      `aster-mission-planner/${packageVersion} (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)`,
++    );
++    assert.equal(server.seen[0].userAgent, horizonsUserAgent());
++    assert.ok(!server.seen[0].userAgent.includes('@'), 'no e-mail address in the header');
++  } finally {
++    await server.close();
++  }
++});
++
++test('five calls made at once reach the server one at a time, in order', async () => {
++  const server = await startServer(() => ({ delayMs: 25 }));
++  try {
++    const { fetcher } = quietFetcher();
++    const responses = await Promise.all([1, 2, 3, 4, 5].map((n) => fetcher(server.url(`?n=${n}`))));
++    assert.ok(responses.every((response) => response.status === 200));
++    assert.equal(server.maxInFlight(), 1, 'never two requests in flight');
++    assert.deepEqual(server.seen.map((entry) => entry.url.slice(-3)), ['n=1', 'n=2', 'n=3', 'n=4', 'n=5']);
++  } finally {
++    await server.close();
++  }
++});
++
++test('a 503 is retried after 10 s and 30 s, and the good answer is returned', async () => {
++  const server = await startServer((n) => (n <= 2 ? { status: 503, body: 'busy' } : { body: '{"result":"third"}' }));
++  try {
++    const { fetcher, sleeps } = quietFetcher();
++    const response = await fetcher(server.url());
++    assert.equal(response.status, 200);
++    assert.deepEqual(await response.json(), { result: 'third' });
++    assert.equal(server.seen.length, 3);
++    assert.deepEqual(sleeps, [10_000, 30_000]);
++  } finally {
++    await server.close();
++  }
++});
++
++test('a server that stays down is asked five times in all, then its last answer is handed back', async () => {
++  const server = await startServer(() => ({ status: 503, body: 'down' }));
++  try {
++    const { fetcher, sleeps } = quietFetcher();
++    const response = await fetcher(server.url());
++    assert.equal(response.ok, false);
++    assert.equal(response.status, 503);
++    assert.equal(server.seen.length, HORIZONS_RETRY_DELAYS_MS.length + 1);
++    assert.deepEqual(sleeps, [10_000, 30_000, 90_000, 270_000]);
++  } finally {
++    await server.close();
++  }
++});
++
++test('HTTP 429 waits for Retry-After when it is longer than the step, and never more than ten minutes', async () => {
++  const server = await startServer((n) => (n === 1 ? { status: 429, headers: { 'Retry-After': '120' } } : n === 2 ? { status: 429, headers: { 'Retry-After': '86400' } } : {}));
++  try {
++    const { fetcher, sleeps } = quietFetcher();
++    const response = await fetcher(server.url());
++    assert.equal(response.status, 200);
++    assert.deepEqual(sleeps, [120_000, 600_000]);
++  } finally {
++    await server.close();
++  }
++});
++
++test('a 404 is an answer, not an outage: it is not retried', async () => {
++  const server = await startServer(() => ({ status: 404, body: 'no' }));
++  try {
++    const { fetcher, sleeps } = quietFetcher();
++    const response = await fetcher(server.url());
++    assert.equal(response.status, 404);
++    assert.equal(response.ok, false);
++    assert.equal(server.seen.length, 1);
++    assert.deepEqual(sleeps, []);
++  } finally {
++    await server.close();
++  }
++});
++
++test('a host that cannot be reached is retried with the same waits and then the call rejects', async () => {
++  const server = await startServer(() => ({}));
++  const deadUrl = server.url();
++  await server.close();
++  const { fetcher, sleeps } = quietFetcher();
++  await assert.rejects(fetcher(deadUrl));
++  assert.deepEqual(sleeps, [10_000, 30_000, 90_000, 270_000]);
++});
++
++test('with a minimum interval, the second request waits out the remainder', async () => {
++  const server = await startServer(() => ({}));
++  try {
++    let clock = 1_000_000;
++    const sleeps = [];
++    const fetcher = createHorizonsFetcher({ now: () => clock, sleep: async (ms) => { sleeps.push(ms); clock += ms; }, minIntervalMs: 1_000 });
++    await fetcher(server.url('?a'));
++    clock += 400;
++    await fetcher(server.url('?b'));
++    assert.deepEqual(sleeps, [600]);
++  } finally {
++    await server.close();
++  }
++});
++
++test('a recording holds the raw body, its sha256, the URL and the time; a replay returns it and sends nothing', async () => {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'horizons-fetch-test-'));
++  const body = JSON.stringify({ signature: { version: '1.2' }, result: '$$SOE\n$$EOE' });
++  const server = await startServer(() => ({ body }));
++  try {
++    const url = server.url('?COMMAND=499&STEP_SIZE=1d');
++    const recorded = await createHorizonsFetcher({ recordDir: dir, minIntervalMs: 0, now: () => Date.parse('2027-01-02T06:17:00Z') })(url);
++    assert.equal(await recorded.text(), body);
++    const [head, line] = fs.readFileSync(path.join(dir, 'ledger.tsv'), 'utf8').trimEnd().split('\n');
++    assert.equal(head, 'utc\tstatus\tbytes\tsha256\tfile\turl');
++    const [utc, status, bytes, sha256, file, ledgerUrl] = line.split('\t');
++    assert.equal(utc, '2027-01-02T06:17:00.000Z');
++    assert.equal(status, '200');
++    assert.equal(Number(bytes), Buffer.byteLength(body));
++    assert.equal(sha256, createHash('sha256').update(body).digest('hex'));
++    assert.equal(ledgerUrl, url);
++    assert.equal(zlib.gunzipSync(fs.readFileSync(path.join(dir, file))).toString('utf8'), body);
++
++    const requestsBefore = server.seen.length;
++    const replayer = createHorizonsFetcher({ replayDir: dir });
++    const replayed = await replayer(url);
++    assert.equal(replayed.status, 200);
++    assert.equal(await replayed.text(), body);
++    assert.equal(server.seen.length, requestsBefore, 'a replay sends no request');
++    await assert.rejects(replayer(server.url('?COMMAND=599')), /no recorded response/);
++    assert.equal(server.seen.length, requestsBefore);
++
++    fs.writeFileSync(path.join(dir, file), zlib.gzipSync('{"result":"edited"}'));
++    await assert.rejects(replayer(url), /does not match its recorded sha256/);
++  } finally {
++    await server.close();
++    fs.rmSync(dir, { recursive: true, force: true });
++  }
++});
++
++test('--only limits a fetcher to the named output files', () => {
++  const argv = ['node', 'fetch-horizons.mjs', '2027-01-01', '2027-05-31', '--only=daily-earth.json,daily-mars.json'];
++  assert.equal(wantsOutput('/x/data/2027-01-01_2027-05-31/daily-earth.json', argv), true);
++  assert.equal(wantsOutput('/x/data/2027-01-01_2027-05-31/daily-mars.json', argv), true);
++  assert.equal(wantsOutput('/x/data/2027-01-01_2027-05-31/truth-earth.json', argv), false);
++  assert.equal(wantsOutput('/x/data/2027-01-01_2027-05-31/truth-earth.json', ['node', 'fetch-horizons.mjs']), true);
++});
+diff --git a/tests/v2-refresh-rolling-sky.test.mjs b/tests/v2-refresh-rolling-sky.test.mjs
+new file mode 100644
+index 0000000..ca2e67d
+--- /dev/null
++++ b/tests/v2-refresh-rolling-sky.test.mjs
+@@ -0,0 +1,105 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import test from 'node:test';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++
++// S21-R6, S21-R7, LOCK-12: the window the refresh job asks for, and the checks a regenerated file must pass before
++// it replaces a committed one. The job's network path is run by hand (see the run folder's report); these tests
++// hold the two decisions the script makes on its own.
++
++const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const { windowFor, checkRollingFile, ROLLING_FILES, WINDOW_DAYS_INCLUSIVE } = await import(
++  pathToFileURL(path.join(repoRoot, 'tools', 'build', 'refresh-rolling-sky.mjs')).href
++);
++const provenance = JSON.parse(fs.readFileSync(path.join(repoRoot, 'tools', 'slice21-research', 'sky-roll', 'provenance.json'), 'utf8'));
++const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(repoRoot, relative), 'utf8'));
++
++test('the window is 151 days inclusive and starts the day before the run', () => {
++  assert.equal(WINDOW_DAYS_INCLUSIVE, 151);
++  assert.deepEqual(windowFor('2027-01-02'), {
++    startDate: '2027-01-01',
++    endDate: '2027-05-31',
++    startJd: 2461406.5,
++    endJd: 2461556.5,
++    timeScale: 'TDB',
++    daysInclusive: 151,
++  });
++  const leap = windowFor('2028-01-01');
++  assert.equal(leap.startDate, '2027-12-31');
++  assert.equal(leap.endDate, '2028-05-29', '2028 is a leap year: 29 February is inside the window');
++  assert.equal(leap.endJd - leap.startJd + 1, 151);
++});
++
++test('the window the committed data has is the window of a run on the day after its start', () => {
++  const next = new Date(Date.parse(`${provenance.window.startDate}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
++  const window = windowFor(next);
++  assert.equal(window.startDate, provenance.window.startDate);
++  assert.equal(window.endDate, provenance.window.endDate);
++  assert.equal(window.startJd, provenance.window.startJd);
++  assert.equal(window.endJd, provenance.window.endJd);
++});
++
++test('a date that does not exist is refused', () => {
++  assert.throws(() => windowFor('2027-02-30'));
++  assert.throws(() => windowFor('27-1-2'));
++  assert.throws(() => windowFor(undefined));
++});
++
++test('the job writes exactly the four files the provenance record lists', () => {
++  assert.deepEqual(ROLLING_FILES.map((file) => file.out).sort(), provenance.files.map((file) => file.path).sort());
++});
++
++test('each committed rolling file passes the checks against its own window', () => {
++  for (const file of ROLLING_FILES) {
++    const fixture = readJson(file.out);
++    assert.deepEqual(checkRollingFile(fixture, fixture, provenance.window), [], file.out);
++  }
++});
++
++test('a regenerated file is refused when a body is missing, the window is off, a sample is lost or a value is not a number', () => {
++  const file = ROLLING_FILES[0].out;
++  const committed = readJson(file);
++  const [firstName] = Object.keys(committed.targets);
++  const problemsOf = (change) => {
++    const built = structuredClone(committed);
++    change(built);
++    return checkRollingFile(built, committed, provenance.window);
++  };
++  assert.match(problemsOf((built) => { delete built.targets[firstName]; }).join('\n'), /bodies are/);
++  assert.match(problemsOf((built) => { built.targets[firstName].records.shift(); }).join('\n'), /first sample JD/);
++  assert.match(problemsOf((built) => { built.targets[firstName].records.pop(); }).join('\n'), /last sample JD/);
++  assert.match(problemsOf((built) => { built.targets[firstName].records.splice(40, 1); }).join('\n'), /samples, the committed file has|uneven spacing/);
++  assert.match(problemsOf((built) => { built.targets[firstName].records[7][3] = null; }).join('\n'), /not seven finite numbers/);
++  // JSON can carry a number too large to hold (1e999 parses to Infinity): that is not a position either
++  assert.match(problemsOf((built) => { built.targets[firstName].records[7][3] = JSON.parse('1e999'); }).join('\n'), /sample 7 is not seven finite numbers/);
++  assert.match(problemsOf((built) => { built.targets[firstName].records[9].pop(); }).join('\n'), /sample 9 is not seven finite numbers/);
++  assert.match(problemsOf((built) => { built.timeScale = 'UTC'; }).join('\n'), /timeScale/);
++  // the same data against next month's window: every series starts and ends on the wrong day
++  const later = { ...provenance.window, startJd: provenance.window.startJd + 30, endJd: provenance.window.endJd + 30 };
++  const stale = checkRollingFile(committed, committed, later);
++  assert.equal(stale.length, 2 * Object.keys(committed.targets).length);
++});
++
++test('a series resampled at twice the step keeps its ends and its even spacing, and is refused for its sample count', () => {
++  const file = ROLLING_FILES[0].out;
++  const committed = readJson(file);
++  const [firstName] = Object.keys(committed.targets);
++  const built = structuredClone(committed);
++  const records = built.targets[firstName].records;
++  assert.equal(records.length % 2, 1, 'an odd count, so every second sample keeps the first and the last');
++  built.targets[firstName].records = records.filter((_, index) => index % 2 === 0);
++  const problems = checkRollingFile(built, committed, provenance.window);
++  assert.equal(problems.length, 1, problems.join('\n'));
++  assert.match(problems[0], /samples, the committed file has/);
++});
++
++test('a lost sample in the middle is caught even when the count is not compared', () => {
++  const file = ROLLING_FILES[0].out;
++  const committed = readJson(file);
++  const [firstName] = Object.keys(committed.targets);
++  const built = structuredClone(committed);
++  built.targets[firstName].records.splice(40, 1);
++  const previousWithSameCount = structuredClone(built);
++  assert.match(checkRollingFile(built, previousWithSameCount, provenance.window).join('\n'), /uneven spacing/);
++});
+diff --git a/tests/v2-rolling-coverage.test.mjs b/tests/v2-rolling-coverage.test.mjs
+new file mode 100644
+index 0000000..8c60df4
+--- /dev/null
++++ b/tests/v2-rolling-coverage.test.mjs
+@@ -0,0 +1,74 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import fs from 'node:fs';
++import path from 'node:path';
++import test from 'node:test';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++
++// S21-R6 / LOCK-12: the weekly check fails when the rolling sky data has fewer than 60 days left.
++// A fixed clock is put on both sides of the 60-day line, one second apart, through the function and through the
++// command the workflow runs.
++
++const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const scriptPath = path.join(repoRoot, 'tools', 'build', 'check-rolling-coverage.mjs');
++const { rollingCoverage, coverageEndUtcMs, MINIMUM_DAYS_LEFT, ROLLING_FILE_PATHS } = await import(pathToFileURL(scriptPath).href);
++
++const DAY_MS = 86_400_000;
++const fixtures = ROLLING_FILE_PATHS.map((relative) => JSON.parse(fs.readFileSync(path.join(repoRoot, relative), 'utf8')));
++const provenance = JSON.parse(fs.readFileSync(path.join(repoRoot, 'tools', 'slice21-research', 'sky-roll', 'provenance.json'), 'utf8'));
++const endMs = coverageEndUtcMs(fixtures);
++const onTheLine = endMs - MINIMUM_DAYS_LEFT * DAY_MS;
++
++const runCheck = (now) => spawnSync(process.execPath, [scriptPath, '--now', now], { cwd: repoRoot, encoding: 'utf8' });
++
++test('the minimum is 60 days and the four rolling files are the ones checked', () => {
++  assert.equal(MINIMUM_DAYS_LEFT, 60);
++  assert.deepEqual(ROLLING_FILE_PATHS, provenance.files.map((file) => file.path));
++});
++
++test('the end of coverage is the last sample of the data: the recorded window end at 00:00 TDB, in UTC', () => {
++  // 00:00 TDB is 69.184 s before 00:00 UTC of the same calendar date.
++  assert.equal(endMs, Date.parse(`${provenance.window.endDate}T00:00:00Z`) - 69_184);
++});
++
++test('exactly 60 days left passes; one second less fails', () => {
++  const on = rollingCoverage(fixtures, onTheLine);
++  assert.equal(on.daysLeft, 60);
++  assert.equal(on.ok, true);
++  const past = rollingCoverage(fixtures, onTheLine + 1000);
++  assert.ok(past.daysLeft < 60 && past.daysLeft > 59.9999);
++  assert.equal(past.ok, false);
++  assert.equal(rollingCoverage(fixtures, onTheLine - 1000).ok, true);
++  assert.equal(rollingCoverage(fixtures, endMs + DAY_MS).ok, false, 'after the end there is less than nothing left');
++  assert.equal(rollingCoverage(fixtures, endMs - 150 * DAY_MS).ok, true);
++});
++
++test('the command exits 0 on the line and 1 one second past it, and says which', () => {
++  const on = runCheck(new Date(onTheLine).toISOString());
++  assert.equal(on.status, 0, on.stdout + on.stderr);
++  assert.match(on.stdout, /^OK: .*60\.00 days left/m);
++  const past = runCheck(new Date(onTheLine + 1000).toISOString());
++  assert.equal(past.status, 1, past.stdout + past.stderr);
++  assert.match(past.stdout, /^FAIL: .*59\.99 days left/m, 'a failing check never prints 60.00');
++});
++
++test('a clock that cannot be read fails the check instead of passing it', () => {
++  const result = runCheck('not-a-time');
++  assert.equal(result.status, 1);
++  // and says what is wrong with the command, not what a date library said
++  assert.match(result.stderr, /FAIL: --now must be an ISO time, got not-a-time/);
++});
++
++test('one series that ends early ends the coverage for all', () => {
++  const short = structuredClone(fixtures);
++  const [firstName] = Object.keys(short[2].targets);
++  const records = short[2].targets[firstName].records;
++  const lastJd = records.at(-1)[0];
++  short[2].targets[firstName].records = records.filter((row) => row[0] <= lastJd - 10);
++  assert.equal(coverageEndUtcMs(short), endMs - 10 * DAY_MS);
++  assert.equal(rollingCoverage(short, onTheLine).ok, false, '50 days left for one body is 50 days left');
++});
++
++test('a file with no series is an error, not a pass', () => {
++  assert.throws(() => rollingCoverage([{ targets: {} }], onTheLine));
++});
+diff --git a/tools/build/check-rolling-coverage.mjs b/tools/build/check-rolling-coverage.mjs
+new file mode 100644
+index 0000000..15e4f6d
+--- /dev/null
++++ b/tools/build/check-rolling-coverage.mjs
+@@ -0,0 +1,74 @@
++#!/usr/bin/env node
++// The weekly coverage check (S21-R6, LOCK-12): fail when the rolling sky data has fewer than 60 days left.
++//
++//   node tools/build/check-rolling-coverage.mjs [--now 2027-03-15T00:00:00Z]
++//
++// The end of coverage is read from the four rolling files themselves (the last sample of every series), not from a
++// record about them. Exit 0: at least 60 days left. Exit 1: fewer than 60 days, or the files disagree or cannot be
++// read. The last line printed is one sentence with the numbers.
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
++export const MINIMUM_DAYS_LEFT = 60;
++export const ROLLING_FILE_PATHS = [
++  'src/v2/data/horizons-inner-system-rolling.json',
++  'src/v2/data/horizons-jupiter-system-rolling.json',
++  'src/v2/data/horizons-mars-system-rolling.json',
++  'src/v2/data/horizons-saturn-system-rolling.json',
++];
++const DAY_MS = 86_400_000;
++const UNIX_EPOCH_JD = 2_440_587.5;
++/** TDB runs 69.184 s ahead of UTC (TT - UTC, fixed since 2017; the periodic TDB - TT term is under 2 ms). */
++const TDB_MINUS_UTC_MS = 69_184;
++
++/** The UTC instant (ms) of the earliest "last sample" over every series of every file. */
++export function coverageEndUtcMs(fixtures) {
++  let endJd = Infinity;
++  for (const fixture of fixtures) {
++    const series = Object.values(fixture.targets ?? {});
++    if (series.length === 0) {
++      throw new Error('a rolling file has no targets');
++    }
++    for (const target of series) {
++      const last = target.records?.at(-1)?.[0];
++      if (typeof last !== 'number' || !Number.isFinite(last)) {
++        throw new Error('a series has no readable last sample');
++      }
++      endJd = Math.min(endJd, last);
++    }
++  }
++  return (endJd - UNIX_EPOCH_JD) * DAY_MS - TDB_MINUS_UTC_MS;
++}
++
++/** { daysLeft, ok, endUtc }: ok is false when fewer than MINIMUM_DAYS_LEFT days are left at `nowMs`. */
++export function rollingCoverage(fixtures, nowMs) {
++  const endMs = coverageEndUtcMs(fixtures);
++  const daysLeft = (endMs - nowMs) / DAY_MS;
++  return { daysLeft, ok: daysLeft >= MINIMUM_DAYS_LEFT, endUtc: new Date(endMs).toISOString() };
++}
++
++function main() {
++  const nowIndex = process.argv.indexOf('--now');
++  const nowMs = nowIndex === -1 ? Date.now() : Date.parse(process.argv[nowIndex + 1]);
++  if (!Number.isFinite(nowMs)) {
++    throw new Error(`--now must be an ISO time, got ${process.argv[nowIndex + 1]}`);
++  }
++  const fixtures = ROLLING_FILE_PATHS.map((relative) => JSON.parse(fs.readFileSync(path.join(repoRoot, relative), 'utf8')));
++  const { daysLeft, ok, endUtc } = rollingCoverage(fixtures, nowMs);
++  // Rounded down, so a failing check never prints the minimum itself.
++  const shown = (Math.floor(daysLeft * 100) / 100).toFixed(2);
++  const sentence = `rolling sky data ends ${endUtc}; ${shown} days left at ${new Date(nowMs).toISOString()}; the minimum is ${MINIMUM_DAYS_LEFT}`;
++  console.log(ok ? `OK: ${sentence}` : `FAIL: ${sentence}`);
++  process.exit(ok ? 0 : 1);
++}
++
++if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  try {
++    main();
++  } catch (error) {
++    console.error(`FAIL: ${error instanceof Error ? error.message : error}`);
++    process.exit(1);
++  }
++}
+diff --git a/tools/build/horizons-fetch.mjs b/tools/build/horizons-fetch.mjs
+new file mode 100644
+index 0000000..843d13d
+--- /dev/null
++++ b/tools/build/horizons-fetch.mjs
+@@ -0,0 +1,149 @@
++// The one way this repository talks to JPL Horizons (S21-R6, LOCK-12).
++//
++//   - one request at a time: calls made through this module wait for the one before;
++//   - back-off: a network error, HTTP 429 or HTTP 5xx is retried after 10 s, 30 s, 90 s and 270 s (a longer
++//     Retry-After is honoured up to 10 minutes), then the last response or error is handed back;
++//   - an application User-Agent with the package version and the repository URL, and no personal address
++//     (JPL asks for an application-specific header, not a contact);
++//   - optional record: with HORIZONS_RECORD_DIR set, every response's raw body is stored gzip beside a ledger line
++//     (UTC time, status, bytes, sha256, file, URL);
++//   - optional replay: with HORIZONS_REPLAY_DIR set, responses come from such a recording and NO request is sent;
++//     a URL that was not recorded is an error.
++//
++// It is called from Node build tools only. No page calls a JPL API from a browser.
++import { createHash } from 'node:crypto';
++import fs from 'node:fs';
++import path from 'node:path';
++import zlib from 'node:zlib';
++import { fileURLToPath } from 'node:url';
++
++const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
++const REPOSITORY_URL = 'https://github.com/hudsonclavin-cloud/asteroid-mining-planner';
++export const HORIZONS_RETRY_DELAYS_MS = [10_000, 30_000, 90_000, 270_000];
++export const HORIZONS_MIN_INTERVAL_MS = 1_000;
++const RETRY_AFTER_CAP_MS = 600_000;
++const LEDGER_NAME = 'ledger.tsv';
++const LEDGER_HEAD = 'utc\tstatus\tbytes\tsha256\tfile\turl';
++
++export function horizonsUserAgent(version) {
++  const packageVersion = version ?? JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')).version;
++  return `aster-mission-planner/${packageVersion} (+${REPOSITORY_URL})`;
++}
++
++const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
++const shouldRetry = (status) => status === 429 || status >= 500;
++
++function makeResponse(status, body) {
++  return {
++    ok: status >= 200 && status < 300,
++    status,
++    text: async () => body.toString('utf8'),
++    json: async () => JSON.parse(body.toString('utf8')),
++  };
++}
++
++function record(dir, url, status, body, now) {
++  fs.mkdirSync(dir, { recursive: true });
++  const ledger = path.join(dir, LEDGER_NAME);
++  const lines = fs.existsSync(ledger) ? fs.readFileSync(ledger, 'utf8').trimEnd().split('\n') : [LEDGER_HEAD];
++  const file = `${String(lines.length).padStart(4, '0')}-${sha256(Buffer.from(url)).slice(0, 12)}.body.gz`;
++  fs.writeFileSync(path.join(dir, file), zlib.gzipSync(body, { level: 9 }));
++  lines.push([new Date(now()).toISOString(), status, body.length, sha256(body), file, url].join('\t'));
++  fs.writeFileSync(ledger, `${lines.join('\n')}\n`);
++}
++
++function replay(dir, url) {
++  const ledger = path.join(dir, LEDGER_NAME);
++  const lines = fs.existsSync(ledger) ? fs.readFileSync(ledger, 'utf8').trimEnd().split('\n').slice(1) : [];
++  const match = lines.map((line) => line.split('\t')).filter((cells) => cells[5] === url && cells[1] === '200').at(-1);
++  if (match === undefined) {
++    throw new Error(`Horizons replay: no recorded response for ${url} in ${dir}`);
++  }
++  const body = zlib.gunzipSync(fs.readFileSync(path.join(dir, match[4])));
++  if (sha256(body) !== match[3]) {
++    throw new Error(`Horizons replay: ${match[4]} does not match its recorded sha256`);
++  }
++  return makeResponse(200, body);
++}
++
++/**
++ * A fetcher with its own queue: calls made through one fetcher run one at a time, in the order they were made.
++ * `defaults` exist for tests (a local server, a recorded sleep); build tools use `horizonsFetch` below.
++ */
++export function createHorizonsFetcher(defaults = {}) {
++  let queue = Promise.resolve();
++  let lastRequestEndedAt = null;
++
++  async function fetchOne(url) {
++    const {
++      fetchImpl = globalThis.fetch,
++      sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
++      now = Date.now,
++      retryDelaysMs = HORIZONS_RETRY_DELAYS_MS,
++      minIntervalMs = HORIZONS_MIN_INTERVAL_MS,
++      userAgent = horizonsUserAgent(),
++      recordDir = process.env.HORIZONS_RECORD_DIR || null,
++      replayDir = process.env.HORIZONS_REPLAY_DIR || null,
++    } = defaults;
++
++    if (replayDir !== null) {
++      return replay(replayDir, url);
++    }
++    for (let attempt = 0; ; attempt += 1) {
++      if (lastRequestEndedAt !== null && now() - lastRequestEndedAt < minIntervalMs) {
++        await sleep(minIntervalMs - (now() - lastRequestEndedAt));
++      }
++      let response = null;
++      let body = null;
++      let failure = null;
++      try {
++        response = await fetchImpl(url, { headers: { 'User-Agent': userAgent } });
++        body = Buffer.from(await response.arrayBuffer());
++      } catch (error) {
++        failure = error;
++      }
++      lastRequestEndedAt = now();
++      const lastAttempt = attempt >= retryDelaysMs.length;
++      if (failure !== null) {
++        if (lastAttempt) {
++          throw failure;
++        }
++      } else {
++        if (recordDir !== null) {
++          record(recordDir, url, response.status, body, now);
++        }
++        if (!shouldRetry(response.status) || lastAttempt) {
++          return makeResponse(response.status, body);
++        }
++      }
++      const retryAfterSeconds = Number(response?.headers?.get?.('retry-after') ?? NaN);
++      const retryAfterMs = Number.isFinite(retryAfterSeconds) ? Math.min(retryAfterSeconds * 1000, RETRY_AFTER_CAP_MS) : 0;
++      await sleep(Math.max(retryDelaysMs[attempt], retryAfterMs));
++    }
++  }
++
++  return function horizonsFetchQueued(url) {
++    const run = () => fetchOne(url);
++    const result = queue.then(run, run);
++    queue = result.catch(() => {});
++    return result;
++  };
++}
++
++/**
++ * GET one Horizons URL. Resolves to { ok, status, text(), json() }; rejects only when every attempt ended in a
++ * network error. Every build tool of this repository shares this one queue.
++ */
++export const horizonsFetch = createHorizonsFetcher();
++
++/**
++ * `--only=a.json,b.json` on a fetcher's command line limits it to those output files. The refresh job uses it to
++ * ask Horizons only for the series the rolling files are built from. Without the flag every output is wanted.
++ */
++export function wantsOutput(outputPath, argv = process.argv) {
++  const flag = argv.find((argument) => argument.startsWith('--only='));
++  if (flag === undefined) {
++    return true;
++  }
++  return flag.slice('--only='.length).split(',').includes(path.basename(outputPath));
++}
+diff --git a/tools/build/refresh-rolling-sky.mjs b/tools/build/refresh-rolling-sky.mjs
+new file mode 100644
+index 0000000..e1b5a1d
+--- /dev/null
++++ b/tools/build/refresh-rolling-sky.mjs
+@@ -0,0 +1,208 @@
++#!/usr/bin/env node
++// Regenerate the four rolling sky-data files for a new window (S21-R6, S21-R7, LOCK-12).
++//
++//   node tools/build/refresh-rolling-sky.mjs [--today YYYY-MM-DD] [--keep-intermediates]
++//
++// The window is 151 days inclusive (S21-R7) and starts the day before --today (default: today, UTC).
++// What it does, in order, and it stops at the first failure with the tracked files untouched:
++//   1. refuses a tree with uncommitted changes to tracked files;
++//   2. runs the four Horizons fetchers one after another, each limited (--only=) to the series the rolling files
++//      are built from; every request goes through tools/build/horizons-fetch.mjs (one at a time, back-off,
++//      application User-Agent);
++//   3. builds the four files into a temporary folder with the existing builders;
++//   4. checks every series: same bodies as the committed file, first and last sample on the window's dates,
++//      even spacing, the expected number of samples;
++//   5. copies the four files into src/v2/data/ and rewrites tools/slice21-research/sky-roll/provenance.json
++//      (tests/v2-rolling-provenance.test.mjs holds the two together);
++//   6. removes the fetched intermediates.
++// It does not run the tests, commit, push or open a pull request: the workflow that calls it does the first two
++// in its own steps, and a person merges.
++import { spawnSync } from 'node:child_process';
++import { createHash } from 'node:crypto';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { horizonsUserAgent } from './horizons-fetch.mjs';
++
++const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
++export const WINDOW_DAYS_INCLUSIVE = 151;
++const DAY_MS = 86_400_000;
++const UNIX_EPOCH_JD = 2_440_587.5;
++const PROVENANCE_PATH = 'tools/slice21-research/sky-roll/provenance.json';
++
++/** The series each rolling file is built from: fetcher, its flag, the files it must write, the builder. */
++export const ROLLING_FILES = [
++  {
++    out: 'src/v2/data/horizons-inner-system-rolling.json',
++    builder: 'tools/slice2-research/build-fixture.mjs',
++    dataDir: 'tools/slice2-research/data',
++    fetches: [{ fetcher: 'tools/slice2-research/fetch-horizons.mjs', flags: [], only: ['daily-sun.json', 'daily-mercury.json', 'daily-venus.json', 'daily-earth.json', 'daily-moon.json', 'daily-mars.json'] }],
++  },
++  {
++    out: 'src/v2/data/horizons-jupiter-system-rolling.json',
++    builder: 'tools/slice3-research/build-jupiter-system-fixture.mjs',
++    dataDir: 'tools/slice3-research/data',
++    fetches: [
++      { fetcher: 'tools/slice3-research/fetch-horizons.mjs', flags: [], only: ['daily-jupiter.json', '3h-europa.json', '6h-ganymede.json', '12h-callisto.json'] },
++      { fetcher: 'tools/slice3-research/fetch-horizons.mjs', flags: ['--io-extension'], only: ['1h-io.json'] },
++    ],
++  },
++  {
++    out: 'src/v2/data/horizons-mars-system-rolling.json',
++    builder: 'tools/slice6-research/build-mars-system-fixture.mjs',
++    dataDir: 'tools/slice6-research/data',
++    fetches: [{ fetcher: 'tools/slice6-research/fetch-horizons.mjs', flags: [], only: ['mars-1d.json', 'phobos-30m.json', 'deimos-1h.json'] }],
++  },
++  {
++    out: 'src/v2/data/horizons-saturn-system-rolling.json',
++    builder: 'tools/slice4-research/build-saturn-system-fixture.mjs',
++    dataDir: 'tools/slice4-research/data',
++    fetches: [
++      { fetcher: 'tools/slice4-research/fetch-horizons.mjs', flags: [], only: ['daily-saturn.json', '12h-titan.json', '3h-rhea.json', 'daily-iapetus.json', '3h-dione.json'] },
++      { fetcher: 'tools/slice4-research/fetch-horizons.mjs', flags: ['--tethys-extension'], only: ['1h-tethys.json'] },
++      { fetcher: 'tools/slice4-research/fetch-horizons.mjs', flags: ['--mimas-extension'], only: ['1h-mimas.json'] },
++      { fetcher: 'tools/slice4-research/fetch-horizons.mjs', flags: ['--enceladus-extension'], only: ['1h-enceladus.json'] },
++    ],
++  },
++];
++
++const isoDate = (ms) => new Date(ms).toISOString().slice(0, 10);
++const jdOfDate = (date) => Date.parse(`${date}T00:00:00Z`) / DAY_MS + UNIX_EPOCH_JD;
++const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
++
++/** The window for a run on `today` (YYYY-MM-DD, UTC): it starts the day before and is 151 days inclusive. */
++export function windowFor(today) {
++  const todayMs = Date.parse(`${today}T00:00:00Z`);
++  if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || !Number.isFinite(todayMs) || isoDate(todayMs) !== today) {
++    throw new Error(`--today must be a real date as YYYY-MM-DD, got ${today}`);
++  }
++  const startDate = isoDate(todayMs - DAY_MS);
++  const endDate = isoDate(todayMs - DAY_MS + (WINDOW_DAYS_INCLUSIVE - 1) * DAY_MS);
++  return { startDate, endDate, startJd: jdOfDate(startDate), endJd: jdOfDate(endDate), timeScale: 'TDB', daysInclusive: WINDOW_DAYS_INCLUSIVE };
++}
++
++/** Problems with one built file against the window and the file it replaces; an empty list means it is good. */
++export function checkRollingFile(built, previous, window) {
++  const problems = [];
++  const names = Object.keys(built.targets ?? {});
++  const previousNames = Object.keys(previous.targets ?? {});
++  if (names.join(',') !== previousNames.join(',')) {
++    problems.push(`bodies are ${names.join(',') || '(none)'}, the committed file has ${previousNames.join(',')}`);
++  }
++  for (const key of ['source', 'frame', 'timeScale']) {
++    if (built[key] !== previous[key]) {
++      problems.push(`${key} is ${JSON.stringify(built[key])}, the committed file has ${JSON.stringify(previous[key])}`);
++    }
++  }
++  for (const name of names) {
++    const records = built.targets[name].records;
++    if (!Array.isArray(records) || records.length < 2) {
++      problems.push(`${name}: fewer than two samples`);
++      continue;
++    }
++    const first = records[0][0];
++    const last = records.at(-1)[0];
++    if (first !== window.startJd) problems.push(`${name}: first sample JD ${first}, the window starts at ${window.startJd}`);
++    if (last !== window.endJd) problems.push(`${name}: last sample JD ${last}, the window ends at ${window.endJd}`);
++    const previousRecords = previous.targets?.[name]?.records;
++    if (Array.isArray(previousRecords) && previousRecords.length !== records.length) {
++      problems.push(`${name}: ${records.length} samples, the committed file has ${previousRecords.length}`);
++    }
++    const step = (last - first) / (records.length - 1);
++    const uneven = records.findIndex((row, i) => i > 0 && Math.abs(row[0] - records[i - 1][0] - step) > 1e-6);
++    if (uneven !== -1) problems.push(`${name}: uneven spacing at sample ${uneven}`);
++    const bad = records.findIndex((row) => row.length !== 7 || row.some((value) => typeof value !== 'number' || !Number.isFinite(value)));
++    if (bad !== -1) problems.push(`${name}: sample ${bad} is not seven finite numbers`);
++  }
++  return problems;
++}
++
++function run(command, args, options = {}) {
++  const result = spawnSync(command, args, { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28, ...options });
++  return { status: result.status, out: `${result.stdout ?? ''}${result.stderr ?? ''}` };
++}
++
++function main() {
++  const argv = process.argv.slice(2);
++  const todayIndex = argv.indexOf('--today');
++  const today = todayIndex === -1 ? isoDate(Date.now()) : argv[todayIndex + 1];
++  const keepIntermediates = argv.includes('--keep-intermediates');
++  const window = windowFor(today);
++  const startedAt = new Date().toISOString();
++
++  const dirty = run('git', ['status', '--porcelain', '--untracked-files=no']).out.trim();
++  if (dirty !== '') {
++    throw new Error(`Refusing to regenerate from a tree with uncommitted changes:\n${dirty}`);
++  }
++  const generatorCommit = run('git', ['rev-parse', 'HEAD']).out.trim();
++  console.log(`window ${window.startDate} to ${window.endDate} TDB (${window.daysInclusive} days), commit ${generatorCommit.slice(0, 7)}, ${horizonsUserAgent()}`);
++
++  const intermediateDirs = ROLLING_FILES.map((file) => path.join(repoRoot, file.dataDir, `${window.startDate}_${window.endDate}`));
++  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rolling-sky-'));
++  let requests = 0;
++  const fetchedAt = [];
++  try {
++    for (const file of ROLLING_FILES) {
++      for (const fetch of file.fetches) {
++        const args = [fetch.fetcher, window.startDate, window.endDate, ...fetch.flags, `--only=${fetch.only.join(',')}`];
++        console.log(`node ${args.join(' ')}`);
++        const result = run(process.execPath, args);
++        if (result.status !== 0) {
++          throw new Error(`${fetch.fetcher} ${fetch.flags.join(' ')} failed (exit ${result.status}):\n${result.out.slice(-2000)}`);
++        }
++        requests += (result.out.match(/^fetching /gm) ?? []).length;
++      }
++    }
++    const built = [];
++    ROLLING_FILES.forEach((file, index) => {
++      const builtPath = path.join(tempDir, path.basename(file.out));
++      const result = run(process.execPath, [file.builder, builtPath, intermediateDirs[index]]);
++      if (result.status !== 0) {
++        throw new Error(`${file.builder} failed (exit ${result.status}):\n${result.out.slice(-2000)}`);
++      }
++      const bytes = fs.readFileSync(builtPath);
++      const problems = checkRollingFile(JSON.parse(bytes), JSON.parse(fs.readFileSync(path.join(repoRoot, file.out), 'utf8')), window);
++      if (problems.length > 0) {
++        throw new Error(`${file.out} failed its checks:\n  ${problems.join('\n  ')}`);
++      }
++      for (const name of file.fetches.flatMap((fetch) => fetch.only)) {
++        fetchedAt.push(JSON.parse(fs.readFileSync(path.join(intermediateDirs[index], name), 'utf8')).fetchedAtUtc);
++      }
++      built.push({ file, bytes });
++    });
++    // Every file passed: only now do the tracked files change.
++    for (const { file, bytes } of built) {
++      fs.writeFileSync(path.join(repoRoot, file.out), bytes);
++    }
++    fetchedAt.sort();
++    const provenance = {
++      window,
++      retrievedAtUtc: fetchedAt[0],
++      retrievedAtUtcLast: fetchedAt.at(-1),
++      host: { name: os.hostname(), platform: `${process.platform} ${process.arch}`, release: os.release() },
++      node: process.version,
++      generatorCommit,
++      generator: 'tools/build/refresh-rolling-sky.mjs',
++      userAgent: horizonsUserAgent(),
++      horizonsRequests: requests,
++      files: built.map(({ file, bytes }) => ({ path: file.out, bytes: bytes.length, sha256: sha256(bytes) })),
++    };
++    fs.writeFileSync(path.join(repoRoot, PROVENANCE_PATH), `${JSON.stringify(provenance, null, 2)}\n`);
++    console.log(`wrote ${built.length} rolling files and ${PROVENANCE_PATH}; ${requests} Horizons requests; started ${startedAt}, ended ${new Date().toISOString()}`);
++  } finally {
++    fs.rmSync(tempDir, { recursive: true, force: true });
++    if (!keepIntermediates) {
++      for (const dir of intermediateDirs) fs.rmSync(dir, { recursive: true, force: true });
++    }
++  }
++}
++
++if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  try {
++    main();
++  } catch (error) {
++    console.error(error instanceof Error ? error.message : error);
++    process.exit(1);
++  }
++}
+diff --git a/tools/slice2-research/fetch-horizons.mjs b/tools/slice2-research/fetch-horizons.mjs
+index 199c5d9..59342bb 100644
+--- a/tools/slice2-research/fetch-horizons.mjs
++++ b/tools/slice2-research/fetch-horizons.mjs
+@@ -1,6 +1,7 @@
+ import fs from 'node:fs/promises';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
++import { horizonsFetch, wantsOutput } from '../build/horizons-fetch.mjs';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ const dataDir = path.join(__dirname, 'data');
+@@ -111,6 +112,9 @@ function parseSamples(resultText) {
+ }
+ 
+ async function fetchDataset(body, stepSize, outputPath) {
++  if (!wantsOutput(outputPath)) {
++    return;
++  }
+   try {
+     await fs.access(outputPath);
+     console.log(
+@@ -123,9 +127,7 @@ async function fetchDataset(body, stepSize, outputPath) {
+   const url = buildUrl(params);
+   console.log(`fetching ${body.name} ${stepSize}: ${url}`);
+ 
+-  const response = await fetch(url, {
+-    headers: { 'User-Agent': 'aster-mission-planner (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)' },
+-  });
++  const response = await horizonsFetch(url);
+   if (!response.ok) {
+     throw new Error(`Horizons request failed for ${body.name} ${stepSize}: HTTP ${response.status}`);
+   }
+diff --git a/tools/slice3-research/fetch-horizons.mjs b/tools/slice3-research/fetch-horizons.mjs
+index 620d11b..4135b43 100644
+--- a/tools/slice3-research/fetch-horizons.mjs
++++ b/tools/slice3-research/fetch-horizons.mjs
+@@ -1,6 +1,7 @@
+ import fs from 'node:fs/promises';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
++import { horizonsFetch, wantsOutput } from '../build/horizons-fetch.mjs';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ const dataDir = path.join(__dirname, 'data');
+@@ -128,6 +129,9 @@ function parseSamples(resultText) {
+ 
+ async function fetchDataset(body, cadence) {
+   const outputPath = path.join(windowDataDir, `${cadence.label}-${body.name}.json`);
++  if (!wantsOutput(outputPath)) {
++    return;
++  }
+ 
+   if (!refresh) {
+     try {
+@@ -144,9 +148,7 @@ async function fetchDataset(body, cadence) {
+   const startedAt = Date.now();
+   console.log(`fetching ${body.name} ${cadence.label}: ${url}`);
+ 
+-  const response = await fetch(url, {
+-    headers: { 'User-Agent': 'aster-mission-planner (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)' },
+-  });
++  const response = await horizonsFetch(url);
+   const elapsedMs = Date.now() - startedAt;
+   if (elapsedMs > SLOW_FETCH_WARNING_MS) {
+     console.warn(
+diff --git a/tools/slice4-research/fetch-horizons.mjs b/tools/slice4-research/fetch-horizons.mjs
+index b593d18..3fa939f 100644
+--- a/tools/slice4-research/fetch-horizons.mjs
++++ b/tools/slice4-research/fetch-horizons.mjs
+@@ -1,6 +1,7 @@
+ import fs from 'node:fs/promises';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
++import { horizonsFetch, wantsOutput } from '../build/horizons-fetch.mjs';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ const dataDir = path.join(__dirname, 'data');
+@@ -133,6 +134,9 @@ function parseSamples(resultText) {
+ 
+ async function fetchDataset(body, cadence) {
+   const outputPath = path.join(windowDataDir, `${cadence.label}-${body.name}.json`);
++  if (!wantsOutput(outputPath)) {
++    return;
++  }
+ 
+   if (!refresh) {
+     try {
+@@ -149,9 +153,7 @@ async function fetchDataset(body, cadence) {
+   const startedAt = Date.now();
+   console.log(`fetching ${body.name} ${cadence.label}: ${url}`);
+ 
+-  const response = await fetch(url, {
+-    headers: { 'User-Agent': 'aster-mission-planner (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)' },
+-  });
++  const response = await horizonsFetch(url);
+   const elapsedMs = Date.now() - startedAt;
+   if (elapsedMs > SLOW_FETCH_WARNING_MS) {
+     console.warn(
+diff --git a/tools/slice6-research/fetch-horizons.mjs b/tools/slice6-research/fetch-horizons.mjs
+index d01a779..5eecf75 100644
+--- a/tools/slice6-research/fetch-horizons.mjs
++++ b/tools/slice6-research/fetch-horizons.mjs
+@@ -1,6 +1,7 @@
+ import fs from 'node:fs/promises';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
++import { horizonsFetch, wantsOutput } from '../build/horizons-fetch.mjs';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ const dataDir = path.join(__dirname, 'data');
+@@ -172,6 +173,9 @@ function parseSamples(resultText) {
+ 
+ async function fetchDataset(dataset) {
+   const outputPath = path.join(windowDataDir, dataset.output);
++  if (!wantsOutput(outputPath)) {
++    return;
++  }
+ 
+   if (!refresh) {
+     try {
+@@ -188,9 +192,7 @@ async function fetchDataset(dataset) {
+   const startedAt = Date.now();
+   console.log(`fetching ${dataset.body} ${dataset.cadence}: ${url}`);
+ 
+-  const response = await fetch(url, {
+-    headers: { 'User-Agent': 'aster-mission-planner (+https://github.com/hudsonclavin-cloud/asteroid-mining-planner)' },
+-  });
++  const response = await horizonsFetch(url);
+   const elapsedMs = Date.now() - startedAt;
+   if (elapsedMs > SLOW_FETCH_WARNING_MS) {
+     console.warn(

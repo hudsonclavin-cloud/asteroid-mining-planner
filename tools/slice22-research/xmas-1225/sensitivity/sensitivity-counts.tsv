@@ -1,0 +1,12 @@
+variant	what	nea_under_1e5_km	nea_under_1e4_km	nea_under_1e3_km	nea_under_100_km	nea_under_10_km	nea_median_max_km	comets_under_1e3_km	apophis_max_km_through_2029-04-12	apophis_km_at_2029-04-19	apophis_max_km	ue34_max_km	hh_max_km	kp4_max_km
+rung4_as_built	rung 4 unchanged (reference)	16	15	14	13	11	7.62	1	4.790	37.6	129649	14196	1806	205.6
+rung3_as_built	rung 3 unchanged (reference)	16	15	14	11	8	13.30	1	4.966	41.8	145446	11165	1452	206.4
+sun_gm_de440	rung 4 with the Sun's GM of the stored DE440 kernel instead of the repository's constant	16	16	15	14	12	2.27	1	5.769	71.6	252136	1160	208	14.1
+rung3_sun_gm_de440	rung 3 with the DE440 Sun GM (so the asteroids' share can be read under that GM)	16	16	15	12	9	7.92	1	5.945	76.1	267934	4191	562	14.8
+giants_planet_only_gm	rung 4 with planet-only GM for Mars, Jupiter, Saturn, Uranus, Neptune instead of the system GM (planet plus moons)	16	14	7	2	0	1698.83	0	15.726	91.5	319478	52948	1064	114.5
+perturbers_cubic_hermite	rung 4 with the product's two-node cubic Hermite interpolation of the stored perturber series instead of 8-node Lagrange	16	15	14	13	11	7.55	1	4.790	37.3	128565	14153	1801	205.8
+moon_merged_into_earth	rung 4 with the Moon's mass placed at Earth's centre instead of a separate Moon	14	14	12	10	6	24.22	1	10.224	18316.0	71940228	4273581	351676	501.0
+earth_j2	rung 4 plus Earth's oblateness (J2) acting on the body	16	15	14	13	11	7.63	1	4.790	52.1	169827	14671	1943	206.0
+sun_gm_de440_and_earth_j2	rung 4 with the DE440 Sun GM and Earth's J2	16	16	16	15	12	2.27	1	5.769	88.9	292320	686	70	13.3
+without_ceres_pallas_vesta	rung 4 without the three largest asteroids (their share of the asteroid rung)	16	15	14	10	8	14.52	1	4.943	41.1	143014	11184	1492	206.7
+without_mercury	rung 4 without Mercury (the smallest planet of the nine)	11	4	0	0	0	28651.43	0	1798.060	44658.3	160874251	18171828	269165	671989.9

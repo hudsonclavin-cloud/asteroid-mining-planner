@@ -1,0 +1,245 @@
+{
+ "node": "v22.24.0",
+ "compiledFrom": {
+  "clone": "/root/aster-xmas-1225-A/tw/ws1-main",
+  "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+  "srcDirty": false,
+  "entries": [
+   "boundary/horizons.ts",
+   "porkchop/earth-index.ts"
+  ],
+  "node": "v22.24.0"
+ },
+ "bodies": {
+  "sun": {
+   "year": 2058,
+   "fraction": 0.21111111111167702,
+   "position": {
+    "count": 365,
+    "p50": 3.1862996428679584e-7,
+    "p95": 0.0000014897686088181379,
+    "max": 0.0000017199373504187814
+   },
+   "velocity": {
+    "count": 365,
+    "p50": 0.000025567372763318078,
+    "p95": 0.00011966488752154666,
+    "max": 0.00013812147948387665
+   },
+   "midpointMaxKmSameYear": 0.000003875,
+   "ratio": 0.4438548001080726,
+   "expectedRatio": 0.44378625209745964,
+   "predictedVelMaxMmS": 0.0001381006452268461,
+   "velAtMidpointsMaxMmS": 0.000001536,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 5.277777700680718
+  },
+  "mercury": {
+   "year": 2060,
+   "fraction": 0.21111111110803904,
+   "position": {
+    "count": 1460,
+    "p50": 0.006473469084010136,
+    "p95": 0.0338066502986694,
+    "max": 0.03478513011712685
+   },
+   "velocity": {
+    "count": 1460,
+    "p50": 2.077977512516526,
+    "p95": 10.857658644649444,
+    "max": 11.173933900182726
+   },
+   "midpointMaxKmSameYear": 0.07838,
+   "ratio": 0.4438010987130243,
+   "expectedRatio": 0.44378625208625766,
+   "predictedVelMaxMmS": 11.173500462327633,
+   "velAtMidpointsMaxMmS": 0.03544,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 5.140212480400679
+  },
+  "venus": {
+   "year": 2033,
+   "fraction": 0.21111111111122227,
+   "position": {
+    "count": 365,
+    "p50": 0.07767499502059626,
+    "p95": 0.08067604007466854,
+    "max": 0.08072047119487044
+   },
+   "velocity": {
+    "count": 365,
+    "p50": 6.2375463163375295,
+    "p95": 6.478851116565386,
+    "max": 6.482380282102049
+   },
+   "midpointMaxKmSameYear": 0.1819,
+   "ratio": 0.443762898267567,
+   "expectedRatio": 0.4437862520960594,
+   "predictedVelMaxMmS": 6.482711578519539,
+   "velAtMidpointsMaxMmS": 0.01241,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 4.356779327486537
+  },
+  "earth": {
+   "year": 2030,
+   "fraction": 0.21111111111122227,
+   "position": {
+    "count": 365,
+    "p50": 0.02162359373104745,
+    "p95": 0.03638353213374395,
+    "max": 0.04440780347927788
+   },
+   "velocity": {
+    "count": 365,
+    "p50": 1.7358974847419115,
+    "p95": 2.929997025613507,
+    "max": 3.5672926264825158
+   },
+   "midpointMaxKmSameYear": 0.1001,
+   "ratio": 0.4436344003923864,
+   "expectedRatio": 0.4437862520960594,
+   "predictedVelMaxMmS": 3.567451506376063,
+   "velAtMidpointsMaxMmS": 0.05591,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 4.807904458794646
+  },
+  "moon": {
+   "year": 2052,
+   "fraction": 0.21111111111167702,
+   "position": {
+    "count": 732,
+    "p50": 0.07775470717678454,
+    "p95": 0.12928288402916366,
+    "max": 0.1414479963610364
+   },
+   "velocity": {
+    "count": 732,
+    "p50": 12.507917972829842,
+    "p95": 20.77123004443245,
+    "max": 22.72177436858414
+   },
+   "midpointMaxKmSameYear": 0.3188,
+   "ratio": 0.44368882170964996,
+   "expectedRatio": 0.44378625209745964,
+   "predictedVelMaxMmS": 22.723347457196663,
+   "velAtMidpointsMaxMmS": 0.2835,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 5.0376765714621685
+  },
+  "mars": {
+   "year": 2050,
+   "fraction": 0.21111111111167702,
+   "position": {
+    "count": 365,
+    "p50": 0.003017242672933993,
+    "p95": 0.004194317172639103,
+    "max": 0.004372864823085337
+   },
+   "velocity": {
+    "count": 365,
+    "p50": 0.2438186696347112,
+    "p95": 0.3263531360506376,
+    "max": 0.34056998381949405
+   },
+   "midpointMaxKmSameYear": 0.009298,
+   "ratio": 0.4703016587529938,
+   "expectedRatio": 0.44378625209745964,
+   "predictedVelMaxMmS": 0.3313702707920555,
+   "velAtMidpointsMaxMmS": 0.02318,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 4.814335385879319
+  },
+  "jupiter": {
+   "year": 2046,
+   "fraction": 0.21111111111167702,
+   "position": {
+    "count": 1460,
+    "p50": 0.013803624595651461,
+    "p95": 0.0151875096304166,
+    "max": 0.015561626375843593
+   },
+   "velocity": {
+    "count": 1460,
+    "p50": 4.4356841116972765,
+    "p95": 4.88381959560884,
+    "max": 4.96820878414092
+   },
+   "midpointMaxKmSameYear": 0.03489,
+   "ratio": 0.4460196725664544,
+   "expectedRatio": 0.44378625209745964,
+   "predictedVelMaxMmS": 4.973761560737714,
+   "velAtMidpointsMaxMmS": 0.3489,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 4.561159485494747
+  },
+  "saturn": {
+   "year": 2032,
+   "fraction": 0.21111111111122227,
+   "position": {
+    "count": 366,
+    "p50": 0.04439190102596688,
+    "p95": 0.07905833956068758,
+    "max": 0.09950307503829886
+   },
+   "velocity": {
+    "count": 366,
+    "p50": 3.5902595977009115,
+    "p95": 6.419292827972598,
+    "max": 8.257040262381292
+   },
+   "midpointMaxKmSameYear": 0.2331,
+   "ratio": 0.4268686187829209,
+   "expectedRatio": 0.4437862520960594,
+   "predictedVelMaxMmS": 8.30742203932328,
+   "velAtMidpointsMaxMmS": 1.989,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 3.3590710207921286
+  },
+  "uranus": {
+   "year": 2058,
+   "fraction": 0.21111111111167702,
+   "position": {
+    "count": 365,
+    "p50": 0.10848965615418152,
+    "p95": 0.1605054686546363,
+    "max": 0.17620255664166493
+   },
+   "velocity": {
+    "count": 365,
+    "p50": 8.899447595309326,
+    "p95": 13.044577657863428,
+    "max": 14.078304929450551
+   },
+   "midpointMaxKmSameYear": 0.386,
+   "ratio": 0.45648330736182624,
+   "expectedRatio": 0.44378625209745964,
+   "predictedVelMaxMmS": 13.756606208403252,
+   "velAtMidpointsMaxMmS": 2.643,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 3.803231234354947
+  },
+  "neptune": {
+   "year": 2059,
+   "fraction": 0.21111111111167702,
+   "position": {
+    "count": 365,
+    "p50": 0.11308164195518473,
+    "p95": 0.1379558734259782,
+    "max": 0.14559731957885866
+   },
+   "velocity": {
+    "count": 365,
+    "p50": 9.162625178210392,
+    "p95": 11.20844092700144,
+    "max": 11.926663514770421
+   },
+   "midpointMaxKmSameYear": 0.3229,
+   "ratio": 0.4509052944529534,
+   "expectedRatio": 0.44378625209745964,
+   "predictedVelMaxMmS": 11.507793120967381,
+   "velAtMidpointsMaxMmS": 2.321,
+   "knownGoodVelAtNodesMmS": 0,
+   "knownBadVelRatio": 4.422765033435399
+  }
+ }
+}

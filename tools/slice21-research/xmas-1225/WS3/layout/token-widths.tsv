@@ -1,0 +1,44 @@
+state	token	text	tag	cls	box_px	font_px	chars_per_line
+default	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+default	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+default	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+default	[[COPY-LOCK9-01]]	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d	div	porkchop-lowest-c3-accuracy	284.0	12px	39
+custom-range	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+custom-range	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+custom-range	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+refused-edit-after-data	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+refused-edit-after-data	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+refused-edit-after-data	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+refused-edit-after-data	[[COPY-WS3-07]]	[[COPY-WS3-07]] to=2050-01-01 last=2040-12-30	div		312.0	12px	51
+refused-edit-after-data	[[COPY-WS3-11]]	[[COPY-WS3-11]] from=2026-01-01 to=2040-01-01	div		312.0	12px	51
+refused-edit-after-data	[[COPY-LOCK9-01]]	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d	div	porkchop-lowest-c3-accuracy	284.0	12px	39
+refused-edit-two-reasons	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+refused-edit-two-reasons	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+refused-edit-two-reasons	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+refused-edit-two-reasons	[[COPY-WS3-06]]	[[COPY-WS3-06]] from=2019-06-01 first=2026-01-01	div		312.0	12px	51
+refused-edit-two-reasons	[[COPY-WS3-07]]	[[COPY-WS3-07]] to=2050-01-01 last=2040-12-30	div		312.0	12px	51
+refused-edit-two-reasons	[[COPY-WS3-11]]	[[COPY-WS3-11]] from=2026-01-01 to=2040-01-01	div		312.0	12px	51
+refused-edit-two-reasons	[[COPY-LOCK9-01]]	[[COPY-LOCK9-01]] step=25.693 d half=12.847 d	div	porkchop-lowest-c3-accuracy	284.0	12px	39
+refused-url	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+refused-url	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+refused-url	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+refused-url	[[COPY-WS3-05]]	[[COPY-WS3-05]] from=2032-01-01 to=2030-01-01	div		312.0	12px	51
+refused-url	[[COPY-WS3-10]]	[[COPY-WS3-10]]	div		332.0	15px	43
+refused-url	[[COPY-WS3-05]]	[[COPY-WS3-05]] from=2032-01-01 to=2030-01-01	div		332.0	12px	54
+refused-url-not-a-date	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+refused-url-not-a-date	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+refused-url-not-a-date	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+refused-url-not-a-date	[[COPY-WS3-04]]	[[COPY-WS3-04]] from=2031-02-30	div		312.0	12px	51
+refused-url-not-a-date	[[COPY-WS3-10]]	[[COPY-WS3-10]]	div		332.0	15px	43
+refused-url-not-a-date	[[COPY-WS3-04]]	[[COPY-WS3-04]] from=2031-02-30	div		332.0	12px	54
+refused-url-59-days	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+refused-url-59-days	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+refused-url-59-days	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+refused-url-59-days	[[COPY-WS3-08]]	[[COPY-WS3-08]] days=59 minimum=60	div		312.0	12px	51
+refused-url-59-days	[[COPY-WS3-10]]	[[COPY-WS3-10]]	div		332.0	15px	43
+refused-url-59-days	[[COPY-WS3-08]]	[[COPY-WS3-08]] days=59 minimum=60	div		332.0	12px	54
+pin-cleared	[[COPY-WS3-01]]	[[COPY-WS3-01]]	label		134.0	12px	21
+pin-cleared	[[COPY-WS3-02]]	[[COPY-WS3-02]]	label		134.0	12px	21
+pin-cleared	[[COPY-WS3-03]]	[[COPY-WS3-03]]	button		104.7	12px	17
+pin-cleared	[[COPY-WS3-09]]	[[COPY-WS3-09]] departure=2040-01-01	div	porkchop-pin-cleared	312.0	12px	51
+pin-cleared	[[COPY-LOCK9-01]]	[[COPY-LOCK9-01]] step=16.518 d half=8.259 d	div	porkchop-lowest-c3-accuracy	284.0	12px	39

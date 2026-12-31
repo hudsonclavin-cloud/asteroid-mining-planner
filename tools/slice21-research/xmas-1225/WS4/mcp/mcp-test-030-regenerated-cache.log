@@ -1,0 +1,567 @@
+
+> aster-mission-mcp@0.3.0 test
+> npm run build && node --test dist/mcp/test/*.js
+
+
+> aster-mission-mcp@0.3.0 build
+> tsc -p .
+
+
+> aster-mission-mcp@0.3.0 postbuild
+> node scripts/bake-provenance.mjs
+
+TAP version 13
+# Subtest: U1: the span section records the resolved mismatch, and the server accepts the span it names
+ok 1 - U1: the span section records the resolved mismatch, and the server accepts the span it names
+  ---
+  duration_ms: 1213.640041
+  type: 'test'
+  ...
+# Subtest: U2: explain_cell names the RED site verdict it carries; estimate_mission_cost keeps EL-10
+ok 2 - U2: explain_cell names the RED site verdict it carries; estimate_mission_cost keeps EL-10
+  ---
+  duration_ms: 207.570318
+  type: 'test'
+  ...
+# Subtest: U3′: every L0 refusal speaks for this server; the planner keeps its own sentences
+ok 3 - U3′: every L0 refusal speaks for this server; the planner keeps its own sentences
+  ---
+  duration_ms: 478.796488
+  type: 'test'
+  ...
+# Subtest: U4a and V2: at a RED cell dla_feasibility keeps the site verdict among the values when eligible, under diagnostics when not
+ok 4 - U4a and V2: at a RED cell dla_feasibility keeps the site verdict among the values when eligible, under diagnostics when not
+  ---
+  duration_ms: 178.000341
+  type: 'test'
+  ...
+# Subtest: V2: dla_feasibility at a through-Sun cell with a siteId carries no site verdict, among the values or under diagnostics
+ok 5 - V2: dla_feasibility at a through-Sun cell with a siteId carries no site verdict, among the values or under diagnostics
+  ---
+  duration_ms: 86.499483
+  type: 'test'
+  ...
+# Subtest: U5: the disclosure claim is about cell-tool answers that return a value, and no others
+ok 6 - U5: the disclosure claim is about cell-tool answers that return a value, and no others
+  ---
+  duration_ms: 236.148144
+  type: 'test'
+  ...
+# Subtest: U6: the L0 bullet promises a reason that says why, not one that names the body
+ok 7 - U6: the L0 bullet promises a reason that says why, not one that names the body
+  ---
+  duration_ms: 64.578472
+  type: 'test'
+  ...
+# Subtest: U7: every answer of the three single-cell tools carries the eligibility check, except a refusal
+ok 8 - U7: every answer of the three single-cell tools carries the eligibility check, except a refusal
+  ---
+  duration_ms: 1098.57949
+  type: 'test'
+  ...
+# Subtest: U8′: as_of is on estimate_mission_cost answers that use a curve and on curve-domain refusals
+ok 9 - U8′: as_of is on estimate_mission_cost answers that use a curve and on curve-domain refusals
+  ---
+  duration_ms: 518.539181
+  type: 'test'
+  ...
+# Subtest: U9: the dv-stack-model resource names the card and the stack the planner shows today
+ok 10 - U9: the dv-stack-model resource names the card and the stack the planner shows today
+  ---
+  duration_ms: 7.61952
+  type: 'test'
+  ...
+# Subtest: V3: get_body lists an L0 body with its screening fields null, and says why
+ok 11 - V3: get_body lists an L0 body with its screening fields null, and says why
+  ---
+  duration_ms: 18.548764
+  type: 'test'
+  ...
+# Subtest: V3: search_bodies lists an L0 body with its screening fields null, and says why
+ok 12 - V3: search_bodies lists an L0 body with its screening fields null, and says why
+  ---
+  duration_ms: 38.798147
+  type: 'test'
+  ...
+# Subtest: V3: a screeningStatus filter never matches an L0 body
+ok 13 - V3: a screeningStatus filter never matches an L0 body
+  ---
+  duration_ms: 162.033913
+  type: 'test'
+  ...
+# Subtest: V3: a body that is not L0 is unchanged
+ok 14 - V3: a body that is not L0 is unchanged
+  ---
+  duration_ms: 38.43108
+  type: 'test'
+  ...
+# Subtest: R1: 99942 Apophis is not eligible at its cached window, with the reason explain_cell gives at that cell
+ok 15 - R1: 99942 Apophis is not eligible at its cached window, with the reason explain_cell gives at that cell
+  ---
+  duration_ms: 1145.025442
+  type: 'test'
+  ...
+# Subtest: R1: an L1 body whose cached window departs and arrives before its boundary is eligible
+ok 16 - R1: an L1 body whose cached window departs and arrives before its boundary is eligible
+  ---
+  duration_ms: 32.819961
+  type: 'test'
+  ...
+# Subtest: R1: an L2 quiet body is eligible; an L2 Jupiter-crossing body is not
+ok 17 - R1: an L2 quiet body is eligible; an L2 Jupiter-crossing body is not
+  ---
+  duration_ms: 113.072946
+  type: 'test'
+  ...
+# Subtest: R1: a search_bodies row carries the same field as get_body for the same body
+ok 18 - R1: a search_bodies row carries the same field as get_body for the same body
+  ---
+  duration_ms: 268.644269
+  type: 'test'
+  ...
+# Subtest: R1: an L0 body keeps its V3 behaviour and the field is null for it, in both tools
+ok 19 - R1: an L0 body keeps its V3 behaviour and the field is null for it, in both tools
+  ---
+  duration_ms: 229.258063
+  type: 'test'
+  ...
+# Subtest: R1: a body with no screen row or no cached window has no verdict
+ok 20 - R1: a body with no screen row or no cached window has no verdict
+  ---
+  duration_ms: 0.642553
+  type: 'test'
+  ...
+# Subtest: V4: the README says what bestWindowEligibility reports, right after the L0 bullet
+ok 21 - V4: the README says what bestWindowEligibility reports, right after the L0 bullet
+  ---
+  duration_ms: 0.343114
+  type: 'test'
+  ...
+# lambertMultiRev: no solution for M=2; T=1.9170882632140862 < T_min=7.76697003688255
+# Subtest: T12 explain_cell lambert stage matches the pinned fixture
+ok 22 - T12 explain_cell lambert stage matches the pinned fixture
+  ---
+  duration_ms: 1183.170472
+  type: 'test'
+  ...
+# Subtest: T13 explain_cell infeasible M2 inputs return feasible:false without refusal
+ok 23 - T13 explain_cell infeasible M2 inputs return feasible:false without refusal
+  ---
+  duration_ms: 87.854291
+  type: 'test'
+  ...
+# lambertMultiRev: no solution for M=2; T=1.9170882632140862 < T_min=7.76697003688255
+# lambertMultiRev: no solution for M=2; T=5.912531907155782 < T_min=7.7696096447953575
+# lambertMultiRev: no solution for M=2; T=1.9177218704956875 < T_min=7.766986124032619
+# lambertMultiRev: no solution for M=2; T=5.913233155270918 < T_min=7.769632897487077
+# lambertMultiRev: no solution for M=2; T=1.9183491683791196 < T_min=7.767002151525529
+# lambertMultiRev: no solution for M=2; T=5.913909039453559 < T_min=7.76965639720028
+# lambertMultiRev: no solution for M=2; T=1.9189701161509702 < T_min=7.7670181175768835
+# lambertMultiRev: no solution for M=2; T=5.914559521363041 < T_min=7.769680144085124
+# lambertMultiRev: no solution for M=2; T=1.9195846740334972 < T_min=7.767034020414845
+# lambertMultiRev: no solution for M=2; T=5.91518456661526 < T_min=7.769704138250383
+# Subtest: T14 explain_cell returns out_of_envelope when vehicle curve domain is exceeded
+ok 24 - T14 explain_cell returns out_of_envelope when vehicle curve domain is exceeded
+  ---
+  duration_ms: 100.043357
+  type: 'test'
+  ...
+# Subtest: T15 porkchop_scan tiny grid reports coverage, sorted best cells, and infeasible counts
+ok 25 - T15 porkchop_scan tiny grid reports coverage, sorted best cells, and infeasible counts
+  ---
+  duration_ms: 96.306309
+  type: 'test'
+  ...
+# Subtest: DEC-19-1 catalog envelopes carry the structured near-zero-C3 field without changing minC3
+ok 26 - DEC-19-1 catalog envelopes carry the structured near-zero-C3 field without changing minC3
+  ---
+  duration_ms: 20.777904
+  type: 'test'
+  ...
+# Subtest: T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields without changing C3
+ok 27 - T4 DEC-19-1 non-catalog MCP envelopes carry structured near-zero-C3 fields without changing C3
+  ---
+  duration_ms: 586.343507
+  type: 'test'
+  ...
+# Subtest: T16 porkchop_scan grid cap is an input error and ephemeris miss is an out_of_envelope refusal
+ok 28 - T16 porkchop_scan grid cap is an input error and ephemeris miss is an out_of_envelope refusal
+  ---
+  duration_ms: 89.103379
+  type: 'test'
+  ...
+# Subtest: derived Earth span exposes the first and last accepted UTC midnights
+ok 29 - derived Earth span exposes the first and last accepted UTC midnights
+  ---
+  duration_ms: 0.248315
+  type: 'test'
+  ...
+# Subtest: T17 every explain_cell quantity leaf carries confidence and resolving sourceIds
+ok 30 - T17 every explain_cell quantity leaf carries confidence and resolving sourceIds
+  ---
+  duration_ms: 98.088427
+  type: 'test'
+  ...
+# Subtest: T18 dla_feasibility returns a DLA quantity and RED sites as values, not refusals
+ok 31 - T18 dla_feasibility returns a DLA quantity and RED sites as values, not refusals
+  ---
+  duration_ms: 94.805471
+  type: 'test'
+  ...
+# Subtest: T19 dla_feasibility unknown siteId refuses not_found naming the valid ids and dates beyond 2040 refuse out_of_envelope
+ok 32 - T19 dla_feasibility unknown siteId refuses not_found naming the valid ids and dates beyond 2040 refuse out_of_envelope
+  ---
+  duration_ms: 179.912823
+  type: 'test'
+  ...
+# Subtest: T19b dla_feasibility margin comes from core: P9 anchor gives -17.868682593370664 exactly
+ok 33 - T19b dla_feasibility margin comes from core: P9 anchor gives -17.868682593370664 exactly
+  ---
+  duration_ms: 95.837525
+  type: 'test'
+  ...
+# Subtest: T20 estimate_mission_cost happy path keeps measured payload leaves and assumed top-level confidence
+ok 34 - T20 estimate_mission_cost happy path keeps measured payload leaves and assumed top-level confidence
+  ---
+  duration_ms: 107.267759
+  type: 'test'
+  ...
+# Subtest: T21 estimate_mission_cost refuses out_of_envelope beyond a vehicle curve domain
+ok 35 - T21 estimate_mission_cost refuses out_of_envelope beyond a vehicle curve domain
+  ---
+  duration_ms: 97.268071
+  type: 'test'
+  ...
+# Subtest: T21b estimate_mission_cost unknown well-formed ids return structured refusals
+ok 36 - T21b estimate_mission_cost unknown well-formed ids return structured refusals
+  ---
+  duration_ms: 194.881477
+  type: 'test'
+  ...
+# Subtest: T22 estimate_mission_cost flags RED selected sites with the mass math under diagnostics
+ok 37 - T22 estimate_mission_cost flags RED selected sites with the mass math under diagnostics
+  ---
+  duration_ms: 102.010957
+  type: 'test'
+  ...
+# Subtest: T23 get_validation_report(all) keeps all class labels distinct and sourceIds resolvable
+ok 38 - T23 get_validation_report(all) keeps all class labels distinct and sourceIds resolvable
+  ---
+  duration_ms: 31.700011
+  type: 'test'
+  ...
+# Subtest: T24 get_validation_report figures match the committed artifacts
+ok 39 - T24 get_validation_report figures match the committed artifacts
+  ---
+  duration_ms: 31.336119
+  type: 'test'
+  ...
+# Subtest: one-way mission cost refuses a non-finite C3 by throwing, never as a curve-domain null
+ok 40 - one-way mission cost refuses a non-finite C3 by throwing, never as a curve-domain null
+  ---
+  duration_ms: 0.445808
+  type: 'test'
+  ...
+# Subtest: E1: the RECON §3c Apophis cell is feasible:false with EL-1, and its mass, 2,013.98 kg, under diagnostics
+ok 41 - E1: the RECON §3c Apophis cell is feasible:false with EL-1, and its mass, 2,013.98 kg, under diagnostics
+  ---
+  duration_ms: 1235.702298
+  type: 'test'
+  ...
+# Subtest: E1: an eligible cell keeps feasible:true and reports every part
+ok 42 - E1: an eligible cell keeps feasible:true and reports every part
+  ---
+  duration_ms: 296.400721
+  type: 'test'
+  ...
+# Subtest: E1: Falcon Heavy at Vandenberg SFB is unverified (EL-3); at Cape Canaveral it is verified
+ok 43 - E1: Falcon Heavy at Vandenberg SFB is unverified (EL-3); at Cape Canaveral it is verified
+  ---
+  duration_ms: 310.511402
+  type: 'test'
+  ...
+# Subtest: E1: 433 Eros (L2 measured but unbounded) is ineligible with EL-2
+ok 44 - E1: 433 Eros (L2 measured but unbounded) is ineligible with EL-2
+  ---
+  duration_ms: 178.009188
+  type: 'test'
+  ...
+# Subtest: E1: L0 bodies are refused by every cell tool, by name with EL-4; 2015 D1 never throws
+ok 45 - E1: L0 bodies are refused by every cell tool, by name with EL-4; 2015 D1 never throws
+  ---
+  duration_ms: 469.282928
+  type: 'test'
+  ...
+# Subtest: E1: porkchop_scan leaves ineligible cells out by default and counts them; includeIneligible:true includes them
+ok 46 - E1: porkchop_scan leaves ineligible cells out by default and counts them; includeIneligible:true includes them
+  ---
+  duration_ms: 222.579961
+  type: 'test'
+  ...
+# Subtest: E1-01: an included ineligible scan cell puts its computed values under diagnostics, with its reason
+ok 47 - E1-01: an included ineligible scan cell puts its computed values under diagnostics, with its reason
+  ---
+  duration_ms: 195.019454
+  type: 'test'
+  ...
+# Subtest: E1-01: summary.bestCell is the best eligible cell, never an ineligible one, with includeIneligible true or false
+ok 48 - E1-01: summary.bestCell is the best eligible cell, never an ineligible one, with includeIneligible true or false
+  ---
+  duration_ms: 194.874106
+  type: 'test'
+  ...
+# Subtest: E1-01: with no eligible cell, summary.bestCell is null (opt-in or not)
+ok 49 - E1-01: with no eligible cell, summary.bestCell is null (opt-in or not)
+  ---
+  duration_ms: 189.063111
+  type: 'test'
+  ...
+# Subtest: E1-17: a RED launch-geometry cell returns feasible:false, the mass under diagnostics, and the planner's RED headline
+ok 50 - E1-17: a RED launch-geometry cell returns feasible:false, the mass under diagnostics, and the planner's RED headline
+  ---
+  duration_ms: 302.227871
+  type: 'test'
+  ...
+# Subtest: E1-17: with no vehicle, a RED site alone makes explain_cell feasible:false (the planner headline does not depend on the vehicle)
+ok 51 - E1-17: with no vehicle, a RED site alone makes explain_cell feasible:false (the planner headline does not depend on the vehicle)
+  ---
+  duration_ms: 173.384083
+  type: 'test'
+  ...
+# Subtest: E1-10: reason is the failing part's own sentence; with orbit and pairing both failing, orbit comes first
+ok 52 - E1-10: reason is the failing part's own sentence; with orbit and pairing both failing, orbit comes first
+  ---
+  duration_ms: 197.0448
+  type: 'test'
+  ...
+# Subtest: E1-10: an unsolved through-Sun cell reports the through-Sun sentence, not the no-branch one
+ok 53 - E1-10: an unsolved through-Sun cell reports the through-Sun sentence, not the no-branch one
+  ---
+  duration_ms: 279.250126
+  type: 'test'
+  ...
+# Subtest: E1-05: an ineligible dla_feasibility and explain_cell keep dla, vInfDep, sites and stages off the top level
+ok 54 - E1-05: an ineligible dla_feasibility and explain_cell keep dla, vInfDep, sites and stages off the top level
+  ---
+  duration_ms: 266.290311
+  type: 'test'
+  ...
+# Subtest: E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDisclosure; no other body does
+ok 55 - E1-14: an L2 unmeasured body carries fullTierDisclosure(tier) in tierDisclosure; no other body does
+  ---
+  duration_ms: 1084.543054
+  type: 'test'
+  ...
+# Subtest: A4: an unsolved explain_cell returns its stages under diagnostics, never at the top level
+ok 56 - A4: an unsolved explain_cell returns its stages under diagnostics, never at the top level
+  ---
+  duration_ms: 180.886897
+  type: 'test'
+  ...
+# Subtest: A5: when the solver failed, launchCurve is n/a in every tool that reports it; the pairing is still checked
+ok 57 - A5: when the solver failed, launchCurve is n/a in every tool that reports it; the pairing is still checked
+  ---
+  duration_ms: 288.195929
+  type: 'test'
+  ...
+# Subtest: A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d, Cape Canaveral)
+ok 58 - A2: all four cell tools at the same RED cell (2020 FK3, 2027-06-12 + 300 d, Cape Canaveral)
+  ---
+  duration_ms: 831.918983
+  type: 'test'
+  ...
+# Subtest: A3: at a cell both RED and ineligible, every site tool reports the eligibility sentence
+ok 59 - A3: at a cell both RED and ineligible, every site tool reports the eligibility sentence
+  ---
+  duration_ms: 374.715109
+  type: 'test'
+  ...
+# Subtest: L3: dla_feasibility carries C8 once at a RED site, eligible or not, and nowhere else
+ok 60 - L3: dla_feasibility carries C8 once at a RED site, eligible or not, and nowhere else
+  ---
+  duration_ms: 450.053926
+  type: 'test'
+  ...
+# Subtest: T1 (as U4a) and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"
+ok 61 - T1 (as U4a) and T2: dla_feasibility describes the RED refusal; the README says why launchCurve is "n/a"
+  ---
+  duration_ms: 0.446951
+  type: 'test'
+  ...
+# Subtest: quantity rejects non-finite values and empty units
+ok 62 - quantity rejects non-finite values and empty units
+  ---
+  duration_ms: 0.722908
+  type: 'test'
+  ...
+# Subtest: makeEnvelope computes weakest-link confidence and envelope version
+ok 63 - makeEnvelope computes weakest-link confidence and envelope version
+  ---
+  duration_ms: 1.471728
+  type: 'test'
+  ...
+# Subtest: makeEnvelope rejects null value and empty provenance
+ok 64 - makeEnvelope rejects null value and empty provenance
+  ---
+  duration_ms: 0.125541
+  type: 'test'
+  ...
+# Subtest: makeEnvelope rejects non-finite numbers anywhere in the value path
+ok 65 - makeEnvelope rejects non-finite numbers anywhere in the value path
+  ---
+  duration_ms: 0.099102
+  type: 'test'
+  ...
+# Subtest: mixed-provenance envelopes require quantity leaf confidence and sourceIds
+ok 66 - mixed-provenance envelopes require quantity leaf confidence and sourceIds
+  ---
+  duration_ms: 0.162746
+  type: 'test'
+  ...
+# Subtest: validateLeafRefs reports dangling source ids
+ok 67 - validateLeafRefs reports dangling source ids
+  ---
+  duration_ms: 0.14899
+  type: 'test'
+  ...
+# Subtest: makeEnvelope rejects dangling source ids
+ok 68 - makeEnvelope rejects dangling source ids
+  ---
+  duration_ms: 0.118268
+  type: 'test'
+  ...
+# Subtest: refuse returns value null and rejects invalid refusal codes
+ok 69 - refuse returns value null and rejects invalid refusal codes
+  ---
+  duration_ms: 0.117511
+  type: 'test'
+  ...
+# Subtest: infeasibility is a value not a refusal (DEC-15-4 convention g)
+ok 70 - infeasibility is a value not a refusal (DEC-15-4 convention g)
+  ---
+  duration_ms: 0.202704
+  type: 'test'
+  ...
+# Subtest: confidenceMin orders assumed below derived below measured
+ok 71 - confidenceMin orders assumed below derived below measured
+  ---
+  duration_ms: 0.200411
+  type: 'test'
+  ...
+# Subtest: R2: prepublishOnly runs the gate script, and the gate runs clean-tree, build, eval, assert, restore in that order
+ok 72 - R2: prepublishOnly runs the gate script, and the gate runs clean-tree, build, eval, assert, restore in that order
+  ---
+  duration_ms: 2.928278
+  type: 'test'
+  ...
+# Subtest: R2: a report diff with only generatedAt and origin changed is restored
+ok 73 - R2: a report diff with only generatedAt and origin changed is restored
+  ---
+  duration_ms: 0.618477
+  type: 'test'
+  ...
+# Subtest: R2: a report diff with an answer changed fails the publish
+ok 74 - R2: a report diff with an answer changed fails the publish
+  ---
+  duration_ms: 0.667389
+  type: 'test'
+  ...
+# Subtest: R2: a summary diff beyond its Generated and Origin lines fails the publish
+ok 75 - R2: a summary diff beyond its Generated and Origin lines fails the publish
+  ---
+  duration_ms: 0.349613
+  type: 'test'
+  ...
+# Subtest: R2: a report that is not JSON fails the publish
+ok 76 - R2: a report that is not JSON fails the publish
+  ---
+  duration_ms: 0.755165
+  type: 'test'
+  ...
+# Subtest: baked provenance exists with package commit and bake timestamp
+ok 77 - baked provenance exists with package commit and bake timestamp
+  ---
+  duration_ms: 5.338135
+  type: 'test'
+  ...
+# Subtest: initialize reports serverInfo.version as the package.json version
+ok 78 - initialize reports serverInfo.version as the package.json version
+  ---
+  duration_ms: 139.568568
+  type: 'test'
+  ...
+# Subtest: the support data records the sha256 of docs/tier-sizing-per-body.json and equals a fresh trim of it
+ok 79 - the support data records the sha256 of docs/tier-sizing-per-body.json and equals a fresh trim of it
+  ---
+  duration_ms: 195.135417
+  type: 'test'
+  ...
+# Subtest: the generator refuses an untracked file and a modified tracked file, and writes only from a clean tree
+ok 80 - the generator refuses an untracked file and a modified tracked file, and writes only from a clean tree
+  ---
+  duration_ms: 133.906736
+  type: 'test'
+  ...
+# Subtest: a row from a cache made before the supported window says not_computed, never none
+ok 81 - a row from a cache made before the supported window says not_computed, never none
+  ---
+  duration_ms: 0.993531
+  type: 'test'
+  ...
+# Subtest: a row whose four supported fields are null says none
+ok 82 - a row whose four supported fields are null says none
+  ---
+  duration_ms: 0.128834
+  type: 'test'
+  ...
+# Subtest: a row with a supported window returns it with units, confidence and source, and its edge flag
+ok 83 - a row with a supported window returns it with units, confidence and source, and its edge flag
+  ---
+  duration_ms: 0.154724
+  type: 'test'
+  ...
+# Subtest: a row with only part of a supported window is an error, not a guess
+ok 84 - a row with only part of a supported window is an error, not a guess
+  ---
+  duration_ms: 0.330871
+  type: 'test'
+  ...
+# Subtest: the date resolution is the departure step and half of it, and null when there is no step
+ok 85 - the date resolution is the departure step and half of it, and null when there is no step
+  ---
+  duration_ms: 0.214124
+  type: 'test'
+  ...
+# Subtest: get_body adds both fields beside bestWindowEligibility and they are the cache row's own values
+ok 86 - get_body adds both fields beside bestWindowEligibility and they are the cache row's own values
+  ---
+  duration_ms: 745.215012
+  type: 'test'
+  ...
+# Subtest: an L0 body gets null for both added fields, as it does for bestWindowEligibility
+ok 87 - an L0 body gets null for both added fields, as it does for bestWindowEligibility
+  ---
+  duration_ms: 17.724449
+  type: 'test'
+  ...
+# Subtest: search_bodies adds both fields to every result row
+ok 88 - search_bodies adds both fields to every result row
+  ---
+  duration_ms: 39.699494
+  type: 'test'
+  ...
+# Subtest: porkchop_scan states the departure step of the grid it ran, and null for a single column
+ok 89 - porkchop_scan states the departure step of the grid it ran, and null for a single column
+  ---
+  duration_ms: 440.199422
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9698.154217

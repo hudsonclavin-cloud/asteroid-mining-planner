@@ -1,0 +1,23 @@
+433        nea   horizons-reanchor stored vs truth at the anchor 2.84e-7 km 0.00000649 mm/s | max from the stored state 0.804 km | known-good 0.798 | known-bad 2670000
+99942      nea   horizons-reanchor stored vs truth at the anchor 0.0000336 km 0.000781 mm/s | max from the stored state 158000 km | known-good 156000 | known-bad 324000000
+105140     nea   horizons-reanchor stored vs truth at the anchor 3.56 km 0.704 mm/s | max from the stored state 27.8 km | known-good 0.958 | known-bad 8410000
+163693     nea   horizons-reanchor stored vs truth at the anchor 7.44e-7 km 0.0000159 mm/s | max from the stored state 0.534 km | known-good 0.519 | known-bad 4180000
+1979 XB    nea   horizons-reanchor stored vs truth at the anchor 1.37e-7 km 0.00000339 mm/s | max from the stored state 3.01 km | known-good 2.99 | known-bad 4500000
+2017 UR52  nea   horizons-reanchor stored vs truth at the anchor 9.61e-7 km 0.0000051 mm/s | max from the stored state 4.71 km | known-good 4.71 | known-bad 771000
+2025 VP    nea   horizons-reanchor stored vs truth at the anchor 1.9e-7 km 0.0000028 mm/s | max from the stored state 1.61 km | known-good 1.61 | known-bad 3480000
+2022 BG4   nea   horizons-reanchor stored vs truth at the anchor 7.64e-7 km 0.00000553 mm/s | max from the stored state 2.26 km | known-good 2.27 | known-bad 735000
+2014 PP69  nea   horizons-reanchor stored vs truth at the anchor 0.00000105 km 0.00000495 mm/s | max from the stored state 3.91 km | known-good 3.91 | known-bad 509000
+2021 CG6   nea   horizons-reanchor stored vs truth at the anchor 0.00000173 km 0.000039 mm/s | max from the stored state 2.19 km | known-good 2.21 | known-bad 4340000
+2010 KD    nea   horizons-reanchor stored vs truth at the anchor 1e-7 km 0.00000201 mm/s | max from the stored state 0.788 km | known-good 0.791 | known-bad 2760000
+2019 SE9   nea   horizons-reanchor stored vs truth at the anchor 2.46e-7 km 0.00000528 mm/s | max from the stored state 0.676 km | known-good 0.667 | known-bad 3650000
+2024 BB8   nea   horizons-reanchor stored vs truth at the anchor 6.14e-8 km 0.00000188 mm/s | max from the stored state 0.796 km | known-good 0.793 | known-bad 2700000
+2025 KP4   nea   horizons-reanchor stored vs truth at the anchor 8.43e-8 km 0.00000121 mm/s | max from the stored state 2.73 km | known-good 2.34 | known-bad 9930000
+2012 UE34  nea   horizons-reanchor stored vs truth at the anchor 3.07e-7 km 0.0000062 mm/s | max from the stored state 2360 km | known-good 2360 | known-bad 308000000
+2025 HH    nea   horizons-reanchor stored vs truth at the anchor 1.34e-7 km 0.00000406 mm/s | max from the stored state 282 km | known-good 281 | known-bad 14900000
+2026 BX8   nea   sbdb              stored vs truth at the anchor 0.00168 km 0.00273 mm/s | max from the stored state 14.3 km | known-good 15 | known-bad 5460000
+start | band | bodies | under_1e5_km | under_1e4_km | under_1e3_km | under_100_km | median_max_km | largest_max_km
+the catalog's stored state | nea | 17 | 16 | 16 | 15 | 14 | 2.73 | 158231.2
+known-good: the truth carried to the anchor epoch | nea | 17 | 16 | 16 | 15 | 14 | 2.27 | 156348.8
+known-bad: the stored state used one day early | nea | 17 | 0 | 0 | 0 | 0 | 4179334.05 | 324364694.9
+catalog anchor sources over all 41906 bodies: {"horizons-reanchor":41539,"stale-unanchored":58,"sbdb":309}
+known-bad (one day early): NEAs under 1e5 km 0 -> caught

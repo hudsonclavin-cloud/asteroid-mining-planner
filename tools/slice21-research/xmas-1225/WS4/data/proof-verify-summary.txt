@@ -1,0 +1,46 @@
+WS4 proof summary. Host vm, Linux 6.18.44, 4 cores, Node v22.24.0. Each verify ran alone on the machine, one after another (scripts/proof-chain.sh). Base 125cdc51395ac2b161da9423b30d9b26ec13ec4a.
+Full logs stay in the store (logs/ws4-*.log); this file holds their summary lines.
+
+== chain status lines (UTC)
+2026-12-26T06:42:37Z chain start
+2026-12-26T06:42:37Z rolled tree: branch bot/rolling-sky-2026-12-25 at 1461ddf, tracked changes: 0
+2026-12-26T06:54:17Z verify ws4-verify-rolled-tree.log: exit 1
+2026-12-26T06:54:17Z golden rolled: exit 0
+2026-12-26T06:54:19Z fresh clone ws4-proof-01 at 125cdc5, tracked changes: 0
+2026-12-26T07:05:34Z verify ws4-proof-01-verify-before.log: exit 0
+2026-12-26T07:05:34Z 01 apply --check ok
+2026-12-26T07:05:34Z 01 applied, cache unpacked:  M docs/lambert-screen-cache.json; M tests/fixtures/v2/lambert-screen-cache.json; M tools/build/precompute-lambert-screen.mjs;?? tests/v2-screen-cache-supported-window.test.mjs;
+2026-12-26T07:16:44Z verify ws4-proof-01-verify-after.log: exit 0
+2026-12-26T07:16:47Z fresh clone ws4-proof-02 at 125cdc5, tracked changes: 0
+2026-12-26T07:16:47Z 02 apply --check ok
+2026-12-26T07:16:47Z 02 applied:  M mcp/package-lock.json; M mcp/package.json; M mcp/src/tools/catalog-shared.ts; M mcp/src/tools/porkchop-scan.ts; M src/v2/boundary/lambert-screen-cache.ts;?? mcp/src/tools/supported-window.ts;?? mcp/test/supported-window.test.ts;
+2026-12-26T07:16:58Z 02 mcp test: # tests 89 # pass 89 # fail 0  exit 0
+2026-12-26T07:27:23Z verify ws4-proof-02-verify-after.log: exit 0
+2026-12-26T07:27:25Z 02 eval: exit 0 MCP eval: 10/10 PASS (generatedAt 2026-12-26T07:27:24.249Z) assert exit 0 
+2026-12-26T07:27:28Z fresh clone ws4-proof-03 at 125cdc5, tracked changes: 0
+2026-12-26T07:27:28Z 03 apply --check ok
+2026-12-26T07:27:28Z 03 applied: 12 paths
+2026-12-26T07:38:00Z verify ws4-proof-03-verify-after.log: exit 0
+2026-12-26T07:38:00Z 04 apply --check on top of 03 ok
+2026-12-26T07:38:07Z 04 hud test: # tests 4 # pass 4 # fail 0  exit 0
+2026-12-26T07:38:07Z chain end
+
+== npm run verify, summary lines
+rolled tree as drafted (tw/ws4-refresh, branch bot/rolling-sky-2026-12-25 at 1461ddf): files discovered: 177; files passed: 176; files failed: 1; files LOAD-TIMEOUT: 0; tests passed: 770; tests failed: 2 (exit 1)
+  failing tests: not ok 1 - tracking one day past coverage mounts NOT LIVE and the exact clamped-date warning;not ok 4 - coverage line gains a refresh-due notice in the last 14 days of coverage only;
+  golden check on the rolled tree: # tests 11 # pass 11 # fail 0  (exit 0)
+  the tightened new tests on the rolled tree (three files): # tests 25 # pass 25 # fail 0 
+before, base, tw/ws4-proof-01: files discovered: 174; files passed: 174; files failed: 0; files LOAD-TIMEOUT: 0; tests passed: 748; tests failed: 0 (exit 0)
+after patch 01 with the regenerated cache unpacked into tests/fixtures/v2 and docs, tw/ws4-proof-01: files discovered: 175; files passed: 175; files failed: 0; files LOAD-TIMEOUT: 0; tests passed: 756; tests failed: 0 (exit 0)
+after patch 02, tw/ws4-proof-02: files discovered: 174; files passed: 174; files failed: 0; files LOAD-TIMEOUT: 0; tests passed: 748; tests failed: 0 (exit 0)
+  npm --prefix mcp test on the base (tw/ws3-mcp): # tests 80 # pass 80 # fail 0 
+  npm --prefix mcp test after patch 02: # tests 89 # pass 89 # fail 0 
+  eval and pass assertion after patch 02: exit 0 MCP eval: 10/10 PASS (generatedAt 2026-12-26T07:27:24.249Z) assert exit 0 ; the two eval files differed only in generatedAt and origin and were restored
+after patch 03, tw/ws4-proof-03: files discovered: 177; files passed: 177; files failed: 0; files LOAD-TIMEOUT: 0; tests passed: 773; tests failed: 0 (exit 0)
+  patch 04 on top of 03, tests/v2-ephemeris-hud.test.mjs: # tests 4 # pass 4 # fail 0 
+
+== all four patches together (tw/ws4-proof-all, fresh clone at the base, applied in order 01, 02, 03, 04 with git apply --check before each, cache unpacked; 2026-12-26T07:41Z)
+twelve affected test files: # tests 81 # pass 81 # fail 0 
+npm --prefix mcp test: # tests 89 # pass 89 # fail 0 
+npm run typecheck:v2:  (exit 0)
+A full verify of the four together was not run.

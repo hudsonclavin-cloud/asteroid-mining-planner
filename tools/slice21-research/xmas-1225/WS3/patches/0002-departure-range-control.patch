@@ -1,0 +1,1027 @@
+# base 125cdc51395ac2b161da9423b30d9b26ec13ec4a (origin/main, 2026-12-25). Apply after 0001. WS3 date range, part 2: the control on the porkchop page (from/to in the URL, two date inputs and Reset, five refusals, superseding compute, results tagged with the request they answer, pinned cell cleared with a reason, tour on the default range). Every new user-facing string is a [[COPY-WS3-nn]] token. From prototype head 5978c11cbcd5f141554a0ea70a9bff5cef4997fd.
+diff --git a/src/v2/app/porkchop/main.ts b/src/v2/app/porkchop/main.ts
+index 85e69b0..a3617de 100644
+--- a/src/v2/app/porkchop/main.ts
++++ b/src/v2/app/porkchop/main.ts
+@@ -77,6 +77,20 @@ import {
+ } from '../../porkchop/paired-return-controller.js';
+ import { parseHideUnsupported, withHideUnsupported } from '../../porkchop/compare-url.js';
+ import { PORKCHOP_DEPARTURE_END_UTC, PORKCHOP_DEPARTURE_START_UTC } from '../../porkchop/grid-span.js';
++import {
++  DEFAULT_DEPARTURE_RANGE_REQUEST,
++  departureCoverage,
++  gridParamsForDepartureRange,
++  readDepartureRangeRequest,
++  resolveDepartureRange,
++  withDepartureRangeRequest,
++  type DepartureRange,
++  type DepartureRangeRefusal,
++  type DepartureRangeRequest,
++  type DepartureRangeResolution,
++} from '../../porkchop/departure-range.js';
++import type { PorkchopGridParams } from '../../porkchop/grid-compute.js';
++import { serializePorkchopClient } from '../../porkchop/serial-client.js';
+ import {
+   Fk3GuidedTour,
+   hasSeenFk3Tour,
+@@ -109,7 +123,7 @@ import {
+   e8TotalEstimate,
+ } from '../../porkchop/sample-return-copy.js';
+ import { pairedBurns, readSampleReturn, type SampleReturn } from '../../porkchop/sample-return.js';
+-import { formatJdTdb, formatTdbSecondsIsoMinute } from '../../porkchop/format-jd.js';
++import { formatJdTdb, formatJdTdbIsoDate, formatTdbSecondsIsoMinute } from '../../porkchop/format-jd.js';
+ import { RL1_CARD_HEADING, RL2_GREEN_GEOMETRY_BADGE, RL4_DEMO_SCENARIO } from '../../porkchop/relabel-copy.js';
+ import { installGlobalFocusStyle } from '../design/global-style.js';
+ 
+@@ -176,6 +190,8 @@ interface PageState {
+   readonly client: PorkchopClient;
+   /** The Earth series' last sample, TDB seconds since J2000: the paired return's Earth-span limit (DEC-20-3). */
+   readonly earthMaxTdbSeconds: number;
++  /** The Earth series' first sample, TDB seconds since J2000: with the last one, the bounds of the departure range. */
++  readonly earthMinTdbSeconds: number;
+   /** S18 Item 5: the body's fidelity tier from the committed artifact; null if absent. */
+   readonly tier: TierAssignment | null;
+ }
+@@ -479,6 +495,68 @@ const PORKCHOP_C3_GRID_DESCRIPTOR: GridDescriptor = {
+ };
+ export const PORKCHOP_DEPARTURE_SPAN_LABEL = `${jdTdbToUtcDateString(GRID_PARAMS.depStartJD)}–${jdTdbToUtcDateString(GRID_PARAMS.depEndJD)}`;
+ 
++// Slice 21 R-4 (prototype): the page's grid is the departure range in effect, not GRID_PARAMS. Every label below is
++// built from the grid it is given. The default range is GRID_PARAMS itself and keeps the constants above, so the
++// default page prints the same characters as before.
++function gridLabelFor(grid: PorkchopGridParams): string {
++  return grid === GRID_PARAMS ? PORKCHOP_GRID_LABEL : formatJdC3GridLabel(grid);
++}
++
++function c3GridDescriptorFor(grid: PorkchopGridParams, range: DepartureRange): GridDescriptor {
++  return grid === GRID_PARAMS
++    ? PORKCHOP_C3_GRID_DESCRIPTOR
++    : {
++        spanStartUtc: range.fromUtc,
++        spanEndUtc: range.toUtc,
++        nDep: grid.nDep,
++        nTof: grid.nTof,
++        departureStepLabel: `${(grid.depEndJD - grid.depStartJD) / (grid.nDep - 1)} d`,
++        tofStepLabel: `${(grid.tofMaxDays - grid.tofMinDays) / (grid.nTof - 1)} d`,
++      };
++}
++
++function departureSpanLabelFor(grid: PorkchopGridParams, range: DepartureRange): string {
++  return grid === GRID_PARAMS ? PORKCHOP_DEPARTURE_SPAN_LABEL : `${range.fromUtc}–${range.toUtc}`;
++}
++
++// The control's wording is not written yet: each [[COPY-WS3-nn]] stands for a string Nova writes. The values after a
++// token are data (dates, day counts), not wording.
++const RANGE_COPY = {
++  fromLabel: '[[COPY-WS3-01]]',
++  toLabel: '[[COPY-WS3-02]]',
++  reset: '[[COPY-WS3-03]]',
++  malformed: '[[COPY-WS3-04]]',
++  order: '[[COPY-WS3-05]]',
++  beforeData: '[[COPY-WS3-06]]',
++  afterData: '[[COPY-WS3-07]]',
++  spanUnderMinimum: '[[COPY-WS3-08]]',
++  pinCleared: '[[COPY-WS3-09]]',
++  noGridForUrl: '[[COPY-WS3-10]]',
++  earlierRangeKept: '[[COPY-WS3-11]]',
++} as const;
++
++type RefusedResolution = Extract<DepartureRangeResolution, { kind: 'refused' }>;
++
++function refusalLine(refusal: DepartureRangeRefusal, refused: RefusedResolution): string {
++  const dates = `from=${refused.fromText} to=${refused.toText}`;
++  switch (refusal.reason) {
++    case 'malformed-date':
++      return `${RANGE_COPY.malformed} ${refusal.param === 'to' ? `to=${refused.toText}` : refusal.param === 'from' ? `from=${refused.fromText}` : dates}`;
++    case 'from-not-before-to':
++      return `${RANGE_COPY.order} ${dates}`;
++    case 'before-data':
++      return `${RANGE_COPY.beforeData} ${refusal.param}=${refusal.param === 'to' ? refused.toText : refused.fromText} first=${refused.coverage.firstDateUtc}`;
++    case 'after-data':
++      return `${RANGE_COPY.afterData} ${refusal.param}=${refusal.param === 'to' ? refused.toText : refused.fromText} last=${refused.coverage.lastDateUtc}`;
++    case 'span-under-minimum':
++      return `${RANGE_COPY.spanUnderMinimum} days=${refused.spanDays} minimum=${refused.minSpanDays}`;
++  }
++}
++
++const RANGE_INPUT_STYLE =
++  'background:#111827;color:#eef2ff;border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;color-scheme:dark;min-width:0;';
++const RANGE_REFUSAL_STYLE = 'font-size:12px;line-height:1.5;color:#ff8ba7;overflow-wrap:anywhere;';
++
+ /**
+  * S18 Item 5 (DEC-18-8): the body's full fidelity-tier disclosure, visible on
+  * the page near the title — not hover-only. L1 also states the criterion, and
+@@ -596,6 +674,10 @@ function PorkchopDedicatedPage() {
+   const [error, setError] = useState<string | null>(null);
+   const [pinnedReadout, setPinnedReadout] = useState<PorkchopPinnedReadout | null>(null);
+   const [globalMinimumReadout, setGlobalMinimumReadout] = useState<PorkchopPinnedReadout | null>(null);
++  // Slice 21 R-4 (prototype): the departure range. `rangeRequest` is what the URL or the two inputs ask for.
++  const [rangeRequest, setRangeRequest] = useState<DepartureRangeRequest>(() => readDepartureRangeRequest(location.search));
++  // The departure and flight time of a pin that a new range cleared because its date is outside the range.
++  const [pinClearedByRange, setPinClearedByRange] = useState<{ readonly depJD: number; readonly tofDays: number } | null>(null);
+   const [showDlaContours, setShowDlaContours] = useState(true);
+   const [hideNearZeroC3, setHideNearZeroC3] = useState(false);
+   // DEC-20-6 / SS9.11 item 6: the supported-windows filter on the ranked readouts is ON
+@@ -646,7 +728,8 @@ function PorkchopDedicatedPage() {
+         throw new Error(`Body not found for ?body=${requestedBodyId}`);
+       }
+ 
+-      const client = await createPorkchopClient(earthStateSeries);
++      // One compute at a time, in arrival order: a new range can be asked for while a compute is still running.
++      const client = serializePorkchopClient(await createPorkchopClient(earthStateSeries));
+       activeClient = client;
+       if (cancelled) {
+         client.dispose();
+@@ -661,6 +744,7 @@ function PorkchopDedicatedPage() {
+         reanchorEpochTdbJd: body.reanchorEpochTdbJd,
+         client,
+         earthMaxTdbSeconds: earthStateSeries[earthStateSeries.length - 1].tdbSeconds,
++        earthMinTdbSeconds: earthStateSeries[0].tdbSeconds,
+         tier: tierAssignments.get(body.designation) ?? null,
+       });
+       setLoading(false);
+@@ -685,6 +769,59 @@ function PorkchopDedicatedPage() {
+     };
+   }, [requestedBodyId]);
+ 
++  // Slice 21 R-4 (prototype). The bounds are the first and last sample of the Earth series this page loaded.
++  const rangeCoverage = useMemo(
++    () => (pageState === null ? null : departureCoverage(pageState.earthMinTdbSeconds, pageState.earthMaxTdbSeconds)),
++    [pageState],
++  );
++  const rangeResolution = useMemo(
++    () => (rangeCoverage === null ? null : resolveDepartureRange(rangeRequest, rangeCoverage)),
++    [rangeCoverage, rangeRequest],
++  );
++  // The range in effect is the last request the data accepted. A refused request changes nothing that is computed:
++  // the grid, its labels and the URL stay on the range in effect, and the refusal is shown beside the inputs. A page
++  // opened with a refused range has no range in effect, and no grid.
++  const lastAcceptedRange = useRef<DepartureRange | null>(null);
++  if (rangeResolution !== null && rangeResolution.kind === 'range') {
++    lastAcceptedRange.current = rangeResolution.range;
++  }
++  const rangeInEffect = rangeResolution === null ? null : lastAcceptedRange.current;
++  const gridParams: PorkchopGridParams | null = useMemo(
++    () => (rangeInEffect === null
++      ? null
++      : rangeInEffect.isDefault
++        ? GRID_PARAMS
++        : gridParamsForDepartureRange(rangeInEffect, GRID_PARAMS)),
++    // Keyed on the dates, not on the object: asking again for the range in effect is not a new grid.
++    [rangeInEffect === null, rangeInEffect?.isDefault, rangeInEffect?.fromUtc, rangeInEffect?.toUtc],
++  );
++  const requestDepartureRange = useCallback((next: DepartureRangeRequest) => {
++    const resolution = rangeCoverage === null ? null : resolveDepartureRange(next, rangeCoverage);
++    if (resolution !== null && resolution.kind === 'range') {
++      // The URL names the range in effect; the default range is the URL without `from` and `to`.
++      const urlRequest = resolution.range.isDefault
++        ? DEFAULT_DEPARTURE_RANGE_REQUEST
++        : { from: resolution.range.fromUtc, to: resolution.range.toUtc };
++      history.replaceState(history.state, '', `${location.pathname}${withDepartureRangeRequest(location.search, urlRequest)}${location.hash}`);
++      // A new range in effect withdraws the note about a pin the earlier change cleared; a refused edit keeps it.
++      setPinClearedByRange(null);
++      if (resolution.range.fromUtc !== lastAcceptedRange.current?.fromUtc || resolution.range.toUtc !== lastAcceptedRange.current?.toUtc) {
++        // The pinned readout on the page, and the return leg paired with it, belong to the grid being replaced. They
++        // go in this same render, not one frame later when the view reports it; the view pins again on the new grid
++        // if the date is inside it, and the return leg is then computed for that pin.
++        setPinnedReadout(null);
++        setPairedReturnState({ kind: 'empty' });
++      }
++    }
++    setRangeRequest(next);
++  }, [rangeCoverage]);
++  const handlePinnedCellChange = useCallback((readout: PorkchopPinnedReadout | null) => {
++    if (readout !== null) {
++      setPinClearedByRange(null);
++    }
++    setPinnedReadout(readout);
++  }, []);
++
+   // S20 Front D step 2: the paired return for the pinned cell, M = 0 and M = 1. Held in page
+   // state; the Return leg panel renders it and builds the JSON export from it on click.
+   const [pairedReturnState, setPairedReturnState] = useState<PairedReturnState>({ kind: 'empty' });
+@@ -721,10 +858,12 @@ function PorkchopDedicatedPage() {
+     [pairedReturnState, hideUnsupported],
+   );
+ 
++  // Slice 21 R-4: the guided tour always runs on the default range.
+   const isDefaultTourState =
+     requestedBodyId === DEFAULT_BODY_ID &&
+     selectedLaunchSite.name === CAPE_CANAVERAL.name &&
+-    showDlaContours;
++    showDlaContours &&
++    gridParams === GRID_PARAMS;
+ 
+   // SS9.21: sample-return lines read the same paired return, under the same filter, that the
+   // Return leg panel renders.
+@@ -894,6 +1033,9 @@ function PorkchopDedicatedPage() {
+     }
+     setSelectedLaunchSite(CAPE_CANAVERAL);
+     setShowDlaContours(true);
++    if (gridParams !== GRID_PARAMS || rangeRequest.from !== null || rangeRequest.to !== null) {
++      requestDepartureRange(DEFAULT_DEPARTURE_RANGE_REQUEST);
++    }
+     setTourReplayRequestId((current) => current + 1);
+   };
+ 
+@@ -993,6 +1135,12 @@ function PorkchopDedicatedPage() {
+     };
+   }, [costCardState, tourStep]);
+ 
++  // Labels of the grid in effect. A pinned cell exists only while a grid does, so the fallbacks are never printed.
++  const liveGridLabel = gridParams === null ? PORKCHOP_GRID_LABEL : gridLabelFor(gridParams);
++  const liveC3GridDescriptor = gridParams === null || rangeInEffect === null
++    ? PORKCHOP_C3_GRID_DESCRIPTOR
++    : c3GridDescriptorFor(gridParams, rangeInEffect);
++
+   if (loading) {
+     return h(
+       'div',
+@@ -1066,11 +1214,13 @@ function PorkchopDedicatedPage() {
+         },
+         `Compare: ${pageState.bodyId === APOPHIS_BODY_ID ? '2020 FK3' : 'Apophis (99942)'} →`,
+       ),
+-      h(
+-        'div',
+-        { style: 'font-size:13px;line-height:1.6;color:#cbd5e1;margin-bottom:20px;' },
+-        `Transfer search from Earth departure to ${pageState.bodyLabel}, over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans ${PORKCHOP_DEPARTURE_SPAN_LABEL} departures and ${GRID_PARAMS.tofMinDays}–${GRID_PARAMS.tofMaxDays} day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.`,
+-      ),
++      gridParams === null || rangeInEffect === null
++        ? null
++        : h(
++            'div',
++            { class: 'porkchop-span-sentence', style: 'font-size:13px;line-height:1.6;color:#cbd5e1;margin-bottom:20px;' },
++            `Transfer search from Earth departure to ${pageState.bodyLabel}, over both revolution families — M=0 (direct) and M=1 (one revolution). Grid spans ${departureSpanLabelFor(gridParams, rangeInEffect)} departures and ${gridParams.tofMinDays}–${gridParams.tofMaxDays} day flight times. Use the transfer-family control to switch; click a cell to inspect its family, branch and ΔV stack.`,
++          ),
+       h(
+         'section',
+         {
+@@ -1078,8 +1228,78 @@ function PorkchopDedicatedPage() {
+         },
+         h('div', { style: 'font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;' }, 'Grid'),
+         h('div', { style: 'font-size:12px;color:#cbd5e1;line-height:1.6;' }, `Target: ${pageState.bodyLabel}`),
+-        h('div', { style: 'font-size:12px;color:#cbd5e1;line-height:1.6;' }, `Sampling grid: ${PORKCHOP_GRID_LABEL}`),
++        gridParams === null
++          ? null
++          : h('div', { class: 'porkchop-sampling-grid', style: 'font-size:12px;color:#cbd5e1;line-height:1.6;' }, `Sampling grid: ${gridLabelFor(gridParams)}`),
+         h('div', { style: 'font-size:11px;color:#93a4bf;line-height:1.45;font-style:italic;' }, C3_GRID_SAMPLING_DISCLOSURE),
++        // Slice 21 R-4 (prototype): two date inputs plus Reset. A change asks for a new range; the data accepts it
++        // whole or refuses it with its reasons. Nothing is clamped, and no min/max attribute limits the inputs.
++        h(
++          'div',
++          {
++            class: 'porkchop-departure-range',
++            style: 'display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:12px;',
++          },
++          h(
++            'label',
++            { style: 'display:flex;flex-direction:column;gap:4px;font-size:12px;color:#d8e1f1;min-width:0;' },
++            h('span', null, RANGE_COPY.fromLabel),
++            h('input', {
++              type: 'date',
++              id: 'porkchop-departure-from',
++              name: 'from',
++              value: rangeRequest.from ?? PORKCHOP_DEPARTURE_START_UTC,
++              style: RANGE_INPUT_STYLE,
++              onChange: (event: Event) => {
++                const value = (event.target as HTMLInputElement).value;
++                requestDepartureRange({ from: value === '' ? null : value, to: rangeRequest.to });
++              },
++            }),
++          ),
++          h(
++            'label',
++            { style: 'display:flex;flex-direction:column;gap:4px;font-size:12px;color:#d8e1f1;min-width:0;' },
++            h('span', null, RANGE_COPY.toLabel),
++            h('input', {
++              type: 'date',
++              id: 'porkchop-departure-to',
++              name: 'to',
++              value: rangeRequest.to ?? PORKCHOP_DEPARTURE_END_UTC,
++              style: RANGE_INPUT_STYLE,
++              onChange: (event: Event) => {
++                const value = (event.target as HTMLInputElement).value;
++                requestDepartureRange({ from: rangeRequest.from, to: value === '' ? null : value });
++              },
++            }),
++          ),
++          h(
++            'button',
++            {
++              type: 'button',
++              id: 'porkchop-departure-reset',
++              style: 'padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:#172033;color:#eef2ff;font:inherit;font-size:12px;cursor:pointer;',
++              onClick: () => requestDepartureRange(DEFAULT_DEPARTURE_RANGE_REQUEST),
++            },
++            RANGE_COPY.reset,
++          ),
++        ),
++        rangeResolution !== null && rangeResolution.kind === 'refused'
++          ? h(
++              'div',
++              { class: 'porkchop-departure-range-refusal', role: 'alert', style: 'margin-top:8px;display:flex;flex-direction:column;gap:2px;' },
++              ...rangeResolution.refusals.map((refusal) => h('div', { style: RANGE_REFUSAL_STYLE }, refusalLine(refusal, rangeResolution))),
++              rangeInEffect === null
++                ? null
++                : h('div', { style: 'font-size:12px;line-height:1.5;color:#cbd5e1;overflow-wrap:anywhere;' }, `${RANGE_COPY.earlierRangeKept} from=${rangeInEffect.fromUtc} to=${rangeInEffect.toUtc}`),
++            )
++          : null,
++        pinClearedByRange === null
++          ? null
++          : h(
++              'div',
++              { class: 'porkchop-pin-cleared', role: 'status', style: 'margin-top:8px;font-size:12px;line-height:1.5;color:#fbbf24;overflow-wrap:anywhere;' },
++              `${RANGE_COPY.pinCleared} departure=${formatJdTdbIsoDate(pinClearedByRange.depJD)}`,
++            ),
+         h(
+           'label',
+           {
+@@ -1319,7 +1539,7 @@ function PorkchopDedicatedPage() {
+                   null,
+                   isNearZeroC3Degenerate(costCardState.c3) && hideNearZeroC3
+                     ? nearZeroC3HiddenNotice(1)
+-                    : `Launch-vehicle payload at C3 ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: PORKCHOP_C3_GRID_DESCRIPTOR, refusal: 'not computed', includeGrid: false })} (pinned cell, shown to 3 significant figures)`,
++                    : `Launch-vehicle payload at C3 ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: liveC3GridDescriptor, refusal: 'not computed', includeGrid: false })} (pinned cell, shown to 3 significant figures)`,
+                   NearZeroC3Badge({ flagged: isNearZeroC3Degenerate(costCardState.c3) && !hideNearZeroC3 }),
+                 ),
+                 h(
+@@ -1383,7 +1603,7 @@ function PorkchopDedicatedPage() {
+               h(
+                 'div',
+                 { key: 'card-injection-split', style: 'font-size:10px;color:#93a4bf;font-style:italic;margin-top:8px;line-height:1.4;' },
+-                `Launch vehicle provides injection to C3 = ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: PORKCHOP_C3_GRID_DESCRIPTOR, refusal: 'not computed', includeGrid: false })} — embodied in payload-at-C3, not a spacecraft ΔV line.`,
++                `Launch vehicle provides injection to C3 = ${C3Value({ value: costCardState.c3, unit: 'km²/s²', grid: liveC3GridDescriptor, refusal: 'not computed', includeGrid: false })} — embodied in payload-at-C3, not a spacecraft ΔV line.`,
+               ),
+               h(
+                 'div',
+@@ -1501,7 +1721,7 @@ function PorkchopDedicatedPage() {
+                     null,
+                     isNearZeroC3Degenerate(stackState.readout.c3) && hideNearZeroC3
+                       ? nearZeroC3HiddenNotice(1)
+-                      : `${stackState.readout.c3.toFixed(6)} km²/s² (${PORKCHOP_GRID_LABEL})`,
++                      : `${stackState.readout.c3.toFixed(6)} km²/s² (${liveGridLabel})`,
+                     NearZeroC3Badge({ flagged: isNearZeroC3Degenerate(stackState.readout.c3) && !hideNearZeroC3 }),
+                   ),
+                   h('span', null, 'Pinned v∞ arr'),
+@@ -1546,12 +1766,26 @@ function PorkchopDedicatedPage() {
+     h(
+       'main',
+       { class: 'porkchop-main', style: MAIN_STYLE },
+-      h(PorkchopView, {
++      gridParams === null
++        // Opened with a refused range: no grid is computed, and the refusal takes the plot's place.
++        ? h(
++            'div',
++            {
++              class: 'porkchop-range-refused',
++              role: 'alert',
++              style: 'margin:auto;max-width:640px;padding:24px;border:1px solid rgba(255,255,255,0.12);border-radius:16px;background:rgba(255,255,255,0.03);',
++            },
++            h('div', { style: 'font-size:15px;line-height:1.6;color:#ff8ba7;overflow-wrap:anywhere;' }, RANGE_COPY.noGridForUrl),
++            ...(rangeResolution !== null && rangeResolution.kind === 'refused'
++              ? rangeResolution.refusals.map((refusal) => h('div', { style: RANGE_REFUSAL_STYLE }, refusalLine(refusal, rangeResolution)))
++              : []),
++          )
++        : h(PorkchopView, {
+         client: pageState.client,
+         bodyId: pageState.bodyId,
+         bodyLabel: pageState.bodyLabel,
+         bodyElements: pageState.bodyElements,
+-        gridParams: GRID_PARAMS,
++        gridParams,
+         M: 1,
+         // DEC-5 dedicated-view behavior: compute both families, expose the prominent
+         // toggle, default to "both". props.M stays the single-family fallback for the
+@@ -1559,7 +1793,8 @@ function PorkchopDedicatedPage() {
+         showFamilyToggle: true,
+         showGridExtremes: true,
+         onHideNearZeroC3Change: setHideNearZeroC3,
+-        onPinnedCellChange: setPinnedReadout,
++        onPinnedCellChange: handlePinnedCellChange,
++        onPinnedCellOutsideRange: setPinClearedByRange,
+         onGlobalMinimumCellChange: setGlobalMinimumReadout,
+         onGlobalMinimumCellRectChange: handleGlobalMinimumCellRectChange,
+         pinGlobalMinimumRequestId: tourPinRequestId,
+diff --git a/tests/v2-porkchop-date-range.test.mjs b/tests/v2-porkchop-date-range.test.mjs
+new file mode 100644
+index 0000000..a1c44a0
+--- /dev/null
++++ b/tests/v2-porkchop-date-range.test.mjs
+@@ -0,0 +1,450 @@
++// Slice 21 R-4 (prototype): the departure date range on the mounted porkchop page.
++//
++// The harness (fake DOM, fake worker) is tests/helpers/sample-return-total-harness.mjs. The worker here records
++// every outbound compute the page sends and can hold its replies, so a test can change the range while a compute
++// is still running. Expected Julian dates and step labels are worked here from the calendar, not read from the
++// code under test.
++
++import assert from 'node:assert/strict';
++import { before, test } from 'node:test';
++import {
++  FakeWorker, PIN_2040, PIN_EARLY, all, click, document, findByClass, findElements, flushEffects, historyUrls,
++  installHarness, modules, mount, pin, row, stack,
++} from './helpers/sample-return-total-harness.mjs';
++
++installHarness('v2-porkchop-date-range');
++
++// ---------------------------------------------------------------- the recording worker
++
++/** Every outbound compute the page sent, in order. */
++const sent = [];
++/** While true, outbound replies are held; release() lets the oldest held one answer. */
++let hold = false;
++const held = [];
++
++/** When set, the next outbound compute is answered with a worker error carrying this reason. */
++let failNextWith = null;
++
++class RecordingWorker extends FakeWorker {
++  postMessage(message) {
++    if (message.type === 'compute-grid' && message.direction === 'outbound') {
++      sent.push({ M: message.M, gridParams: { ...message.gridParams } });
++      if (failNextWith !== null) {
++        const reason = failNextWith;
++        failNextWith = null;
++        queueMicrotask(() => this.emit({ type: 'error', reason }));
++        return;
++      }
++      if (hold) {
++        held.push(() => super.postMessage(message));
++        return;
++      }
++    }
++    super.postMessage(message);
++  }
++}
++
++async function release() {
++  const answer = held.shift();
++  assert.ok(answer, 'expected a held outbound compute');
++  answer();
++  await flushEffects();
++}
++
++before(() => {
++  globalThis.Worker = RecordingWorker;
++});
++
++async function open(search, outboundDlaDeg = 10) {
++  sent.length = 0;
++  held.length = 0;
++  hold = false;
++  failNextWith = null;
++  historyUrls.length = 0;
++  await mount(search, null, outboundDlaDeg);
++}
++
++// ---------------------------------------------------------------- by hand
++
++const TDB_MINUS_UTC_DAYS = 69.184 / 86_400;
++/** UTC midnight of a calendar date as a Julian date (TDB): days since 1970-01-01 (JD 2440587.5) plus 69.184 s. */
++function jd(utcDate) {
++  const [year, month, day] = utcDate.split('-').map(Number);
++  return Date.UTC(year, month - 1, day) / 86_400_000 + 2_440_587.5 + TDB_MINUS_UTC_DAYS;
++}
++const daysBetween = (from, to) => (Date.UTC(...ymd(to)) - Date.UTC(...ymd(from))) / 86_400_000;
++const ymd = (utcDate) => { const [y, m, d] = utcDate.split('-').map(Number); return [y, m - 1, d]; };
++/** The grid label a 200 x 100 grid over these dates must carry: steps to one decimal, the flight-time step is 16.6 d. */
++const stepLabel = (from, to) => `200\u00D7100 grid \u00B7 ${(daysBetween(from, to) / 199).toFixed(1)} d \u00D7 ${((1826.25 - 182.5) / 99).toFixed(1)} d steps`;
++const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
++const axisDate = (utcDate) => { const [y, m, d] = ymd(utcDate); return `${y} ${MONTHS[m]} ${String(d).padStart(2, '0')}`; };
++
++const DEFAULT_FROM = '2026-01-01';
++const DEFAULT_TO = '2040-01-01';
++const DEFAULT_STEP_LABEL = stepLabel(DEFAULT_FROM, DEFAULT_TO);
++
++const text = () => document.app.textContent;
++const input = (id) => {
++  const node = findElements(document.app, 'input').find((entry) => entry.getAttribute('id') === id);
++  assert.ok(node, `expected the input #${id}`);
++  return node;
++};
++const resetButton = () => findElements(document.app, 'button').find((entry) => entry.getAttribute('id') === 'porkchop-departure-reset');
++async function setDate(id, value) {
++  const node = input(id);
++  node.value = value;
++  node.dispatchEvent({ type: 'change' });
++  await flushEffects();
++}
++const refusalText = () => findByClass(document.app, 'porkchop-departure-range-refusal')?.textContent ?? null;
++const pinnedPanelC3 = () => {
++  const heading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1
++    && node.childNodes[0].nodeType === 3 && node.textContent === 'Pinned cell');
++  assert.ok(heading, 'expected the Pinned cell panel');
++  return row(heading.parentNode, 'C3');
++};
++const pinnedPanelDeparture = () => {
++  const heading = all(document.app).find((node) => node.nodeType === 1 && node.childNodes.length === 1
++    && node.childNodes[0].nodeType === 3 && node.textContent === 'Pinned cell');
++  return row(heading.parentNode, 'Departure');
++};
++
++function assertGrid(message, from, to, M) {
++  assert.equal(message.M, M);
++  assert.ok(Math.abs(message.gridParams.depStartJD - jd(from)) < 1e-9, `depStartJD ${message.gridParams.depStartJD} vs ${jd(from)} (${from})`);
++  assert.ok(Math.abs(message.gridParams.depEndJD - jd(to)) < 1e-9, `depEndJD ${message.gridParams.depEndJD} vs ${jd(to)} (${to})`);
++  assert.deepEqual(
++    [message.gridParams.tofMinDays, message.gridParams.tofMaxDays, message.gridParams.nDep, message.gridParams.nTof],
++    [182.5, 1826.25, 200, 100],
++    'time of flight and the cell counts are fixed',
++  );
++}
++
++/** Every label on the page that states the departure span or step, for a grid over these dates. */
++function assertLabelsState(from, to) {
++  const page = text();
++  const label = stepLabel(from, to);
++  assert.ok(page.includes(`Grid spans ${from}\u2013${to} departures and 182.5\u20131826.25 day flight times.`), 'the sentence under the title');
++  assert.ok(page.includes(`Sampling grid: ${label}`), `the Sampling grid line: ${label}`);
++  assert.ok(page.includes(`${axisDate(from)} \u2192 ${axisDate(to)}`), 'the axis label above the plot');
++  // Grid extremes: both entries carry the grid label of the grid on screen.
++  assert.equal(page.split(`km\u00B2/s\u00B2 (${label}) \u00B7 families M=0 + M=1 \u00B7 Departure `).length - 1, 2, 'both grid extremes carry the live step label');
++}
++
++// ---------------------------------------------------------------- the default URL
++
++// Mutants killed: the default range changed; the URL rewritten on load; a second grid computed for the default page.
++test('no from and no to: the page computes the grid it always did, prints the labels it always did and leaves the URL alone', async () => {
++  await open('?body=99942');
++  assert.equal(sent.length, 2, 'M=0 then M=1, once');
++  assert.deepEqual(sent[0].gridParams, { ...modules.main.GRID_PARAMS });
++  assert.deepEqual(sent[1].gridParams, { ...modules.main.GRID_PARAMS });
++  assertGrid(sent[0], DEFAULT_FROM, DEFAULT_TO, 0);
++  assertGrid(sent[1], DEFAULT_FROM, DEFAULT_TO, 1);
++  assertLabelsState(DEFAULT_FROM, DEFAULT_TO);
++  assert.equal(DEFAULT_STEP_LABEL, '200\u00D7100 grid \u00B7 25.7 d \u00D7 16.6 d steps');
++  assert.deepEqual(historyUrls, [], 'the URL is not rewritten on load');
++  assert.equal(input('porkchop-departure-from').value, DEFAULT_FROM);
++  assert.equal(input('porkchop-departure-to').value, DEFAULT_TO);
++  assert.equal(refusalText(), null);
++
++  await pin(PIN_EARLY);
++  assert.equal(pinnedPanelC3(), `5.000000 km\u00B2/s\u00B2 (${DEFAULT_STEP_LABEL})`);
++  assert.equal(row(stack(), 'Pinned C3'), `5.000000 km\u00B2/s\u00B2 (${DEFAULT_STEP_LABEL})`);
++});
++
++// ---------------------------------------------------------------- a range from the URL
++
++// Mutants killed: the range ignored by the compute; each label read from the constant (sentence, Sampling grid line,
++// axis, extremes, pinned readout, ΔV stack row); time of flight changed with the range.
++test('from and to in the URL: the grid is recomputed over that range and every label states it; nothing states the default', async () => {
++  const from = '2030-01-01';
++  const to = '2032-01-01';
++  // unsupported=show: 99942's supported windows end at its 2029 encounter, and this range lies after it.
++  await open(`?body=99942&unsupported=show&from=${from}&to=${to}`);
++  assert.equal(sent.length, 2);
++  assertGrid(sent[0], from, to, 0);
++  assertGrid(sent[1], from, to, 1);
++  assertLabelsState(from, to);
++  assert.equal(stepLabel(from, to), '200\u00D7100 grid \u00B7 3.7 d \u00D7 16.6 d steps');
++  assert.equal(input('porkchop-departure-from').value, from);
++  assert.equal(input('porkchop-departure-to').value, to);
++  assert.deepEqual(historyUrls, []);
++
++  await pin(PIN_EARLY);
++  assert.equal(pinnedPanelC3(), `5.000000 km\u00B2/s\u00B2 (${stepLabel(from, to)})`);
++  assert.equal(pinnedPanelDeparture(), axisDate(from));
++  assert.equal(row(stack(), 'Pinned C3'), `5.000000 km\u00B2/s\u00B2 (${stepLabel(from, to)})`);
++
++  const page = text();
++  for (const stale of ['25.7 d', DEFAULT_FROM, DEFAULT_TO, axisDate(DEFAULT_FROM), axisDate(DEFAULT_TO)]) {
++    assert.equal(page.includes(stale), false, `the default grid's "${stale}" is printed on a page whose range is ${from} to ${to}`);
++  }
++});
++
++// ---------------------------------------------------------------- the five refusals
++
++const REFUSED_URLS = [
++  // [what, search, the token of the reason, the data printed with it]
++  ['after the data', '?body=99942&from=2035-01-01&to=2040-12-31', '[[COPY-WS3-07]]', 'to=2040-12-31 last=2040-12-30'],
++  ['before the data', '?body=99942&from=2025-12-31&to=2030-01-01', '[[COPY-WS3-06]]', 'from=2025-12-31 first=2026-01-01'],
++  ['span under 60 days', '?body=99942&from=2030-01-01&to=2030-03-01', '[[COPY-WS3-08]]', 'days=59 minimum=60'],
++  ['from not before to', '?body=99942&from=2032-01-01&to=2030-01-01', '[[COPY-WS3-05]]', 'from=2032-01-01 to=2030-01-01'],
++  ['malformed date', '?body=99942&from=2031-02-30&to=2035-01-01', '[[COPY-WS3-04]]', 'from=2031-02-30'],
++];
++
++for (const [what, search, token, data] of REFUSED_URLS) {
++  // Mutants killed (one per refusal): the check bypassed, so a grid is computed for a range the data or the rules refuse;
++  // the refused date replaced by the nearest valid one.
++  test(`refused, ${what}: no grid is computed, the reason and its dates are stated, and Reset returns the default page`, async () => {
++    await open(search);
++    assert.equal(sent.length, 0, `no compute may be sent for a refused range; sent ${JSON.stringify(sent)}`);
++    assert.equal(findElements(document.app, 'canvas').length, 0, 'no plot');
++    const refused = findByClass(document.app, 'porkchop-range-refused');
++    assert.ok(refused, 'the refusal takes the plot\'s place');
++    assert.ok(refused.textContent.includes('[[COPY-WS3-10]]'));
++    assert.ok(refused.textContent.includes(`${token} ${data}`), refused.textContent);
++    assert.ok(refusalText().includes(`${token} ${data}`), refusalText());
++    assert.equal(text().includes('Grid spans'), false, 'no sentence about a grid that does not exist');
++    assert.equal(text().includes('Sampling grid:'), false);
++    assert.deepEqual(historyUrls, [], 'a refused URL is left as it was written');
++
++    await click(resetButton());
++    assert.equal(historyUrls.at(-1), '/v2/porkchop/?body=99942', 'Reset removes from and to and keeps the rest');
++    assert.equal(sent.length, 2);
++    assertGrid(sent[0], DEFAULT_FROM, DEFAULT_TO, 0);
++    assertLabelsState(DEFAULT_FROM, DEFAULT_TO);
++    assert.equal(refusalText(), null);
++    assert.equal(findByClass(document.app, 'porkchop-range-refused'), null);
++  });
++}
++
++// ---------------------------------------------------------------- the two inputs
++
++// Mutants killed: an input change not recomputing; the URL not written, or written without the other parameters;
++// a refused input changing the grid, the labels or the URL; the refused date clamped to the last valid date.
++test('the inputs: a valid change recomputes and writes the URL; a refused change states its reason and changes nothing that is computed', async () => {
++  await open('?body=99942&unsupported=show');
++  await setDate('porkchop-departure-to', '2030-01-01');
++  assert.equal(historyUrls.at(-1), '/v2/porkchop/?body=99942&unsupported=show&from=2026-01-01&to=2030-01-01');
++  assert.equal(sent.length, 4, 'the default grid, then the new one');
++  assertGrid(sent[2], '2026-01-01', '2030-01-01', 0);
++  assertGrid(sent[3], '2026-01-01', '2030-01-01', 1);
++  assertLabelsState('2026-01-01', '2030-01-01');
++  assert.equal(text().includes('25.7 d'), false);
++
++  // A date after the data: refused. The grid in effect, its labels and the URL stay where they were.
++  const urlsBefore = historyUrls.length;
++  await setDate('porkchop-departure-to', '2050-01-01');
++  assert.equal(sent.length, 4, 'nothing is computed for a refused range');
++  assert.equal(historyUrls.length, urlsBefore, 'the URL still names the range in effect');
++  assertLabelsState('2026-01-01', '2030-01-01');
++  assert.ok(refusalText().includes('[[COPY-WS3-07]] to=2050-01-01 last=2040-12-30'), refusalText());
++  assert.ok(refusalText().includes('[[COPY-WS3-11]] from=2026-01-01 to=2030-01-01'), refusalText());
++  assert.equal(input('porkchop-departure-to').value, '2050-01-01', 'the input keeps what was typed: nothing is clamped');
++  assert.equal(sent.some((message) => Math.abs(message.gridParams.depEndJD - jd('2040-12-30')) < 1e-6), false, 'no grid was computed to the last valid date in place of the refused one');
++
++  // The last valid date itself is accepted.
++  await setDate('porkchop-departure-to', '2040-12-30');
++  assert.equal(sent.length, 6);
++  assertGrid(sent[4], '2026-01-01', '2040-12-30', 0);
++  assert.equal(refusalText(), null);
++  assert.equal(historyUrls.at(-1), '/v2/porkchop/?body=99942&unsupported=show&from=2026-01-01&to=2040-12-30');
++
++  // Reset: the default range, and the URL without from and to.
++  await click(resetButton());
++  assert.equal(historyUrls.at(-1), '/v2/porkchop/?body=99942&unsupported=show');
++  assertGrid(sent.at(-1), DEFAULT_FROM, DEFAULT_TO, 1);
++  assert.deepEqual(sent.at(-1).gridParams, { ...modules.main.GRID_PARAMS });
++  assertLabelsState(DEFAULT_FROM, DEFAULT_TO);
++});
++
++// ---------------------------------------------------------------- the pinned cell
++
++// Mutants killed: a pin outside the new range kept (a stale readout under a new grid); no reason stated; a pin inside
++// the new range dropped.
++test('a pinned cell outside a new range is cleared with its reason; one inside it stays pinned on the new grid', async () => {
++  await open('?body=99942');
++  await pin(PIN_2040); // the last departure column: 2040-01-01
++  assert.equal(pinnedPanelDeparture(), axisDate('2040-01-01'));
++  assert.ok(row(stack(), 'Pinned C3'), 'the ΔV stack prices the pin');
++
++  await setDate('porkchop-departure-to', '2035-01-01');
++  const cleared = findByClass(document.app, 'porkchop-pin-cleared');
++  assert.ok(cleared, 'the reason is stated');
++  assert.equal(cleared.textContent, '[[COPY-WS3-09]] departure=2040-01-01');
++  assert.ok(text().includes('Click a cell to pin departure/arrival values.'), 'the plot has no pin');
++  assert.ok(text().includes('Pin a cell to see the \u0394V stack.'), 'the page has no pinned readout either');
++  assert.equal(text().includes(axisDate('2040-01-01')), false, 'nothing on the page still states the cleared cell\'s date');
++
++  // A refused edit changes nothing, so the reason stays on screen.
++  await setDate('porkchop-departure-to', '2050-01-01');
++  assert.equal(findByClass(document.app, 'porkchop-pin-cleared')?.textContent, '[[COPY-WS3-09]] departure=2040-01-01');
++  // The cleared pin stays cleared: a later range that holds its date again does not bring it back, and the note
++  // about the earlier change is withdrawn with the new range.
++  await setDate('porkchop-departure-to', '2040-01-01');
++  assertLabelsState(DEFAULT_FROM, DEFAULT_TO);
++  assert.ok(text().includes('Click a cell to pin departure/arrival values.'), 'the cleared pin does not return');
++  assert.ok(text().includes('Pin a cell to see the \u0394V stack.'), 'and the page prices nothing');
++  assert.equal(findByClass(document.app, 'porkchop-pin-cleared'), null);
++  await pin(PIN_2040);
++  await setDate('porkchop-departure-to', '2035-01-01');
++  assert.equal(findByClass(document.app, 'porkchop-pin-cleared')?.textContent, '[[COPY-WS3-09]] departure=2040-01-01');
++
++  // A new pin withdraws the notice.
++  await pin(PIN_EARLY);
++  assert.equal(findByClass(document.app, 'porkchop-pin-cleared'), null);
++  assert.equal(pinnedPanelDeparture(), axisDate('2026-01-01'));
++
++  // This pin (2026-01-01) is inside the next range: it stays, on the new grid's own cell and under its label.
++  await setDate('porkchop-departure-to', '2030-01-01');
++  assert.equal(findByClass(document.app, 'porkchop-pin-cleared'), null);
++  assert.equal(pinnedPanelDeparture(), axisDate('2026-01-01'));
++  assert.equal(pinnedPanelC3(), `5.000000 km\u00B2/s\u00B2 (${stepLabel('2026-01-01', '2030-01-01')})`);
++  assert.equal(row(stack(), 'Pinned C3'), `5.000000 km\u00B2/s\u00B2 (${stepLabel('2026-01-01', '2030-01-01')})`);
++});
++
++// ---------------------------------------------------------------- superseding
++
++// Mutants killed: the second request refused ("already has a compute in flight"); the replaced request's result put
++// on screen after the newer request; the replaced request's M=1 still sent; the old extremes left under new labels.
++test('a new range during a running compute supersedes it: no refusal, the replaced result is never shown, and its M=1 is never sent', async () => {
++  await open('?body=99942');
++  assertLabelsState(DEFAULT_FROM, DEFAULT_TO);
++  sent.length = 0;
++  hold = true;
++
++  // Range A: its M=0 is sent and held.
++  await setDate('porkchop-departure-to', '2034-01-01');
++  assert.equal(sent.length, 1);
++  assertGrid(sent[0], '2026-01-01', '2034-01-01', 0);
++  // Nothing computed for the earlier range stays on screen under range A's labels.
++  assert.ok(text().includes('Loading screening data\u2026'));
++  assert.ok(text().includes('Computing\u2026'), 'the grid extremes wait for the new grid');
++  assert.equal(text().includes(`km\u00B2/s\u00B2 (`), false, 'no C3 readout of the earlier grid is shown while the new one is computed');
++
++  // Range B arrives while A's M=0 is still running.
++  await setDate('porkchop-departure-to', '2030-01-01');
++  assert.equal(sent.length, 1, 'B waits for the compute in flight; it is not sent beside it');
++  assert.equal(text().includes('already has a compute in flight'), false, 'the second request is not refused');
++  assert.ok(text().includes('Loading screening data\u2026'));
++
++  // A's M=0 answers. Its result must not reach the screen, and A's M=1 must not be sent: B's M=0 is next.
++  await release();
++  assert.equal(sent.length, 2);
++  assertGrid(sent[1], '2026-01-01', '2030-01-01', 0);
++  assert.ok(text().includes('Loading screening data\u2026'), 'still computing: A\'s result was dropped');
++  assert.equal(findElements(document.app, 'canvas').length, 0, 'A\'s grid is not drawn');
++  assert.equal(text().includes(`km\u00B2/s\u00B2 (`), false, 'A\'s numbers are not shown under B\'s labels');
++
++  await release(); // B, M=0
++  assert.equal(sent.length, 3);
++  assertGrid(sent[2], '2026-01-01', '2030-01-01', 1);
++  await release(); // B, M=1
++  assert.equal(held.length, 0);
++  assert.equal(sent.length, 3, 'three messages in all: A M=0, B M=0, B M=1');
++  assertLabelsState('2026-01-01', '2030-01-01');
++  assert.equal(findElements(document.app, 'canvas').length, 1);
++  assert.equal(text().includes('already has a compute in flight'), false);
++  assert.equal(historyUrls.at(-1), '/v2/porkchop/?body=99942&from=2026-01-01&to=2030-01-01');
++});
++
++// ---------------------------------------------------------------- the first render after a change
++
++/** Microtasks only: Preact's render runs, and no timer does, so no effect has run yet (effects wait for a frame). */
++async function renderOnly() {
++  for (let index = 0; index < 50; index += 1) await Promise.resolve();
++}
++
++// Preact runs effects after the next paint, so a clear made in an effect is one frame late. Measured in a real
++// browser before this test existed: for that frame the earlier grid's lowest C3 stood under the new range's step.
++// Mutants killed: the earlier cells shown until the effect drops them; the earlier plot left under the new axis dates;
++// the earlier pin's C3 left in the view, or in the page's own readout, until the view reports the change.
++test('the first render after a range change shows nothing computed for the earlier range, before any effect has run', async () => {
++  await open('?body=99942');
++  await pin(PIN_EARLY);
++  assert.equal(pinnedPanelC3(), `5.000000 km\u00B2/s\u00B2 (${DEFAULT_STEP_LABEL})`);
++  assert.equal(row(stack(), 'Pinned C3'), `5.000000 km\u00B2/s\u00B2 (${DEFAULT_STEP_LABEL})`);
++  assert.equal(findElements(document.app, 'canvas').length, 1);
++  sent.length = 0;
++  hold = true;
++
++  const to = input('porkchop-departure-to');
++  to.value = '2035-01-01';
++  to.dispatchEvent({ type: 'change' });
++  await renderOnly();
++
++  // The render has happened and no effect has: the labels are the new range's, and the new compute is not yet sent.
++  const label = stepLabel(DEFAULT_FROM, '2035-01-01');
++  assert.ok(text().includes(`Sampling grid: ${label}`), 'the render after the change is on the page');
++  assert.ok(text().includes(`Grid spans ${DEFAULT_FROM}\u20132035-01-01 departures`));
++  assert.equal(sent.length, 0, 'no effect has run: the new compute is not sent yet');
++  // Nothing computed for the earlier range stands under them.
++  assert.equal(text().includes('km\u00B2/s\u00B2 ('), false, 'no C3 of the earlier grid: not in the extremes, the pinned cell or the \u0394V stack');
++  assert.equal(findElements(document.app, 'canvas').length, 0, 'the earlier plot is not under the new axis dates');
++  assert.ok(text().includes('Loading screening data\u2026'));
++  assert.ok(text().includes('Pin a cell to see the \u0394V stack.'), 'the page prices nothing');
++  assert.equal(text().includes(DEFAULT_STEP_LABEL), false, 'and nothing states the earlier step');
++
++  // Then the effects run, the new grid is computed, and the pin (2026-01-01, inside the new range) is back on it.
++  await flushEffects();
++  assert.equal(sent.length, 1);
++  assertGrid(sent[0], DEFAULT_FROM, '2035-01-01', 0);
++  await release();
++  await release();
++  assertLabelsState(DEFAULT_FROM, '2035-01-01');
++  assert.equal(pinnedPanelC3(), `5.000000 km\u00B2/s\u00B2 (${label})`);
++  assert.equal(row(stack(), 'Pinned C3'), `5.000000 km\u00B2/s\u00B2 (${label})`);
++
++  // Asking again for the range in effect computes nothing and keeps the pin.
++  sent.length = 0;
++  await setDate('porkchop-departure-to', '2035-01-01');
++  assert.equal(sent.length, 0, 'the same dates are not a new grid');
++  assertLabelsState(DEFAULT_FROM, '2035-01-01');
++  assert.equal(pinnedPanelC3(), `5.000000 km\u00B2/s\u00B2 (${label})`);
++  assert.equal(row(stack(), 'Pinned C3'), `5.000000 km\u00B2/s\u00B2 (${label})`);
++});
++
++// Mutants killed: a compute error never shown (the page waits for ever); the earlier range's error left under the new
++// range's labels until the effect clears it.
++test('a compute error is shown for the range that failed, and not under the next range\'s labels', async () => {
++  await open('?body=99942');
++  failNextWith = 'the worker could not compute this grid (test)';
++  await setDate('porkchop-departure-to', '2034-01-01');
++  assert.ok(text().includes('the worker could not compute this grid (test)'), 'the error takes the plot\'s place');
++  assert.ok(text().includes(`Sampling grid: ${stepLabel(DEFAULT_FROM, '2034-01-01')}`), 'under the labels of the range that failed');
++  assert.equal(text().includes('Loading screening data\u2026'), false, 'the page is not left waiting');
++  assert.equal(findElements(document.app, 'canvas').length, 0);
++  assert.equal(text().includes('km\u00B2/s\u00B2 ('), false, 'and no C3 of the earlier grid is shown beside it');
++
++  // The next range: in its first render the error is gone, before any effect has run.
++  sent.length = 0;
++  const to = input('porkchop-departure-to');
++  to.value = '2031-01-01';
++  to.dispatchEvent({ type: 'change' });
++  await renderOnly();
++  assert.ok(text().includes(`Sampling grid: ${stepLabel(DEFAULT_FROM, '2031-01-01')}`), 'the render after the change is on the page');
++  assert.equal(sent.length, 0, 'no effect has run');
++  assert.equal(text().includes('the worker could not compute this grid (test)'), false, 'the earlier range\'s error is not under the new labels');
++  assert.ok(text().includes('Loading screening data\u2026'));
++  await flushEffects();
++  assertLabelsState(DEFAULT_FROM, '2031-01-01');
++  assert.equal(findElements(document.app, 'canvas').length, 1);
++});
++
++// ---------------------------------------------------------------- the guided tour
++
++// Mutant killed: the tour allowed to start on a custom range.
++test('the guided tour runs on the default range only', async () => {
++  // Known-good control: a replay request on the default page starts the tour.
++  globalThis.sessionStorage.setItem('aster.fk3TourReplay', '1');
++  await open('', 40);
++  assert.ok(text().includes('Step 1 of 4'), 'control: the tour starts on the default range');
++
++  // The same request on a custom range does not start it.
++  globalThis.sessionStorage.setItem('aster.fk3TourReplay', '1');
++  await open('?from=2030-01-01&to=2032-01-01', 40);
++  assertLabelsState('2030-01-01', '2032-01-01');
++  assert.equal(text().includes('Step 1 of 4'), false, 'no tour on a custom range');
++  globalThis.sessionStorage.removeItem('aster.fk3TourReplay');
++});
+diff --git a/src/v2/porkchop/porkchop-view.ts b/src/v2/porkchop/porkchop-view.ts
+index 573e00b..7b60185 100644
+--- a/src/v2/porkchop/porkchop-view.ts
++++ b/src/v2/porkchop/porkchop-view.ts
+@@ -2,6 +2,7 @@ import { h } from 'preact';
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
+ import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../core/units.js';
+ import { formatJdC3GridLabel } from '../boundary/c3-grid.js';
++import { isDepartureInsideGrid } from './departure-range.js';
+ import {
+   isNearZeroC3Degenerate,
+   nearZeroC3HiddenNotice,
+@@ -205,6 +206,13 @@ export interface PorkchopViewProps {
+    */
+   readonly m1ContourLayer?: boolean | undefined;
+   readonly onPinnedCellChange?: ((readout: PorkchopPinnedReadout | null) => void) | undefined;
++  /**
++   * Slice 21 R-4 (prototype): `gridParams` changed while a cell was pinned and the pinned cell's departure date is
++   * not inside the new departure span, so the pin was cleared. Called with the cleared cell's departure and flight
++   * time; the page states the reason. A pin whose date is inside the new span moves to the nearest cell of the new
++   * grid instead (same flight-time row) and is reported through onPinnedCellChange.
++   */
++  readonly onPinnedCellOutsideRange?: ((cleared: { readonly depJD: number; readonly tofDays: number }) => void) | undefined;
+   readonly onGlobalMinimumCellChange?: ((readout: PorkchopPinnedReadout | null) => void) | undefined;
+   readonly onGlobalMinimumCellRectChange?: ((rect: PorkchopViewportRect | null) => void) | undefined;
+   readonly pinGlobalMinimumRequestId?: number | undefined;
+@@ -642,11 +650,11 @@ export function buildContourSegments(
+ 
+ export function PorkchopView(props: PorkchopViewProps) {
+   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+-  const [cells, setCells] = useState<readonly PorkchopWorkerCell[] | null>(null);
++  const [cellsState, setCells] = useState<readonly PorkchopWorkerCell[] | null>(null);
+   const [computeMs, setComputeMs] = useState<number | null>(null);
+-  const [loading, setLoading] = useState(true);
++  const [loadingState, setLoading] = useState(true);
+   const [error, setError] = useState<string | null>(null);
+-  const [pinnedCell, setPinnedCell] = useState<PorkchopWorkerCell | null>(null);
++  const [pinnedCellState, setPinnedCell] = useState<PorkchopWorkerCell | null>(null);
+   const [hoverCell, setHoverCell] = useState<PorkchopWorkerCell | null>(null);
+   const [hoverTooltipPosition, setHoverTooltipPosition] = useState<HoverTooltipPosition | null>(null);
+   const [showContours, setShowContours] = useState(false);
+@@ -659,14 +667,57 @@ export function PorkchopView(props: PorkchopViewProps) {
+   const [familyMode, setFamilyMode] = useState<PorkchopFamilyMode>('both');
+   const [familyGrids, setFamilyGrids] = useState<DualFamilyGrids | null>(null);
+   const familyToggleEnabled = props.showFamilyToggle === true;
++  // Slice 21 R-4 (prototype): one token per compute request. What the view renders from a compute (cells, pin, and
++  // through `loading` the plot and the error text) is shown only while the request it answered is still the current one. A change of gridParams makes all of it
++  // stale in the same render. Clearing it in the effect was one frame late, because Preact runs effects after the
++  // next paint: for that frame the earlier grid's plot, extremes and pinned C3 stood under the new span's dates and
++  // step (measured in a real browser, WS3 supersede measurement). Not tagged: familyGrids, which only feeds the effect
++  // that sets `cells` and must keep that effect's timing (tests/v2-porkchop-view-survivors S5); the hover cell and
++  // the M=1 contour cells, which reach the screen only through the plot, and the plot is not rendered while `loading`
++  // is true; the error text, for the same reason (a mutant that tagged it survived every test: the line was
++  // redundant); the compute time, which this page does not print.
++  const requestToken = useMemo(
++    () => ({}),
++    [props.client, props.bodyId, props.bodyElements, props.gridParams, props.M, familyToggleEnabled, m1ContourLayerEnabled],
++  );
++  const [answeredToken, setAnsweredToken] = useState<object | null>(null);
++  const answered = answeredToken === requestToken;
++  const cells = answered ? cellsState : null;
++  const loading = answered ? loadingState : true;
++  const pinnedCell = answered ? pinnedCellState : null;
+   const launchSite = props.launchSite ?? CAPE_CANAVERAL;
++  // Slice 21 R-4 (prototype): the pinned cell's departure and flight time, kept so that a change of gridParams can
++  // restore the pin on the new grid or clear it with a reason. pendingRepin is set while the new grid is computed.
++  const pinIntentRef = useRef<{ depJD: number; tofDays: number } | null>(null);
++  const pendingRepinRef = useRef<{ depJD: number; tofDays: number } | null>(null);
+   const pinCell = useCallback(
+     (cell: PorkchopWorkerCell | null) => {
++      pinIntentRef.current = cell === null ? null : { depJD: cell.depJD, tofDays: cell.tofDays };
+       props.onPinnedCellChange?.(cell === null ? null : buildPinnedReadout(cell, launchSite));
+       setPinnedCell(cell);
+     },
+     [launchSite, props.onPinnedCellChange],
+   );
++  /**
++   * After a recompute for new gridParams: a pin whose departure date lies inside the new span moves to the nearest
++   * cell of the new grid; one outside it stays cleared and the page is told. Returns false when no pin was waiting.
++   */
++  const restorePinAfterRecompute = (nextCells: readonly PorkchopWorkerCell[]): boolean => {
++    const repin = pendingRepinRef.current;
++    pendingRepinRef.current = null;
++    if (repin === null) {
++      return false;
++    }
++    if (!isDepartureInsideGrid(repin.depJD, props.gridParams)) {
++      props.onPinnedCellOutsideRange?.(repin);
++      return true;
++    }
++    const cell = getNearestCellForTarget(repin.depJD, repin.tofDays, nextCells, props.gridParams);
++    if (cell !== null) {
++      pinCell(cell);
++    }
++    return true;
++  };
+   const nearZeroC3HiddenCount = useMemo(
+     () =>
+       cells === null
+@@ -737,7 +788,13 @@ export function PorkchopView(props: PorkchopViewProps) {
+     let cancelled = false;
+     setLoading(true);
+     setError(null);
+-    setPinnedCell(null);
++    // Slice 21 R-4 (prototype): a change of gridParams replaces the grid. Nothing computed for the old span is shown
++    // under the new span's labels: the render already hides it (requestToken above); here the held state is dropped
++    // and the page is told the pin is gone until the new grid arrives (restorePinAfterRecompute then restores it from
++    // its dates or leaves it cleared).
++    pendingRepinRef.current = pinIntentRef.current;
++    pinCell(null);
++    setCells(null);
+     setHoverCell(null);
+     setHoverTooltipPosition(null);
+     setFamilyGrids(null);
+@@ -761,8 +818,10 @@ export function PorkchopView(props: PorkchopViewProps) {
+     // DEC-5 "both" needs both families; AMD-1 rules two messages, one M each, and
+     // computeDualFamilyGrids awaits them sequentially behind the client's
+     // single-in-flight guard. Without the toggle this is the historical single call.
++    // A newer request (a later run of this effect) supersedes this one: its pair stops after the message in flight.
++    const isCurrent = () => !cancelled;
+     const pending = familyToggleEnabled
+-      ? computeDualFamilyGrids(props.client, request).then((grids) => {
++      ? computeDualFamilyGrids(props.client, request, isCurrent).then((grids) => {
+           if (!cancelled) {
+             setFamilyGrids(grids);
+           }
+@@ -771,7 +830,7 @@ export function PorkchopView(props: PorkchopViewProps) {
+       : m1ContourLayerEnabled
+         // S18 Item 7 (DEC-5 overlay ruling): same two-message path as the dedicated
+         // view, but only the M=0 grid becomes the heatmap; M=1 feeds the contour layer.
+-        ? computeDualFamilyGrids(props.client, request).then((grids) => {
++        ? computeDualFamilyGrids(props.client, request, isCurrent).then((grids) => {
+             if (!cancelled) {
+               setM1Cells(grids.m1.cells);
+             }
+@@ -783,13 +842,18 @@ export function PorkchopView(props: PorkchopViewProps) {
+       if (cancelled) {
+         return;
+       }
++      setAnsweredToken(requestToken);
+       setCells(result.cells);
+       setComputeMs(result.compute_ms);
+       setLoading(false);
++      if (!familyToggleEnabled) {
++        restorePinAfterRecompute(result.cells);
++      }
+     }).catch((nextError: Error) => {
+       if (cancelled) {
+         return;
+       }
++      setAnsweredToken(requestToken);
+       setError(nextError.message);
+       setLoading(false);
+     });
+@@ -812,7 +876,11 @@ export function PorkchopView(props: PorkchopViewProps) {
+         : familyMode === 'm1' ? familyGrids.m1.cells
+           : familyComposite.cells;
+     setCells(next);
+-    setPinnedCell(null);
++    if (!restorePinAfterRecompute(next)) {
++      // A family switch (no recompute): the view's pin is cleared as before, and it is not carried to a later span.
++      pinIntentRef.current = null;
++      setPinnedCell(null);
++    }
+     setHoverCell(null);
+     setHoverTooltipPosition(null);
+   }, [familyToggleEnabled, familyGrids, familyComposite, familyMode]);

@@ -1,0 +1,1245 @@
+{
+ "run": {
+  "script": "sweep-curve.mjs",
+  "measuredAtUtc": "2026-12-26T04:32:59.127Z",
+  "host": "vm",
+  "cpus": 4,
+  "platform": "linux 6.18.44-fc-v5705",
+  "node": "v22.24.0",
+  "buildDir": "/root/aster-xmas-1225-A/tw/ws3-final",
+  "build": {
+   "stamped": true,
+   "commit": "5978c11cbcd5f141554a0ea70a9bff5cef4997fd",
+   "commitShort": "5978c11",
+   "branch": "HEAD",
+   "uncommittedSourceLines": 0,
+   "deliberateChange": "",
+   "builtAtUtc": "2026-12-26T03:47:24Z",
+   "host": "vm",
+   "node": "v22.24.0",
+   "command": "npm run build",
+   "log": "/root/aster-xmas-1225-A/logs/ws3-final-build.log",
+   "docsFiles": 57,
+   "docsSha256OfSortedFileHashes": "fd3bbe1e02c4b28f769e216e9407e94117c647438605396cb80f10e7196ddb2e"
+  },
+  "served": "production build (vite build), served from docs/ under /asteroid-mining-planner/, cache disabled",
+  "timing": "CLOUD-RELATIVE (cloud host, software renderer)",
+  "browser": "chromium 159.0.8154.112",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36"
+ },
+ "clone": "/root/aster-xmas-1225-A/tw/ws3-final",
+ "browser": "159.0.8154.112",
+ "pages": [
+  {
+   "body": "99942",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 32,
+    "controlPoints": 32,
+    "on215": 29,
+    "on150": 29,
+    "off215": 6,
+    "off150": 11,
+    "brightControlPoints": [
+     [
+      17.5,
+      319,
+      241
+     ],
+     [
+      22.5,
+      326.7,
+      237
+     ],
+     [
+      27.5,
+      334.5,
+      242
+     ],
+     [
+      47.5,
+      365.4,
+      241
+     ],
+     [
+      52.5,
+      373.2,
+      240
+     ],
+     [
+      62.5,
+      388.6,
+      238
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 32,
+    "controlPoints": 32,
+    "on215": 32,
+    "on150": 32,
+    "off215": 6,
+    "off150": 14,
+    "brightControlPoints": [
+     [
+      17.5,
+      319,
+      241
+     ],
+     [
+      22.5,
+      326.7,
+      237
+     ],
+     [
+      27.5,
+      334.5,
+      242
+     ],
+     [
+      47.5,
+      365.4,
+      241
+     ],
+     [
+      52.5,
+      373.2,
+      248
+     ],
+     [
+      62.5,
+      388.6,
+      238
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "99942",
+   "range": "R3-first-60-days",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 173,
+    "on150": 200,
+    "off215": 0,
+    "off150": 48,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 173,
+    "on150": 200,
+    "off215": 0,
+    "off150": 100,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "99942",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 30,
+    "controlPoints": 30,
+    "on215": 28,
+    "on150": 28,
+    "off215": 2,
+    "off150": 4,
+    "brightControlPoints": [
+     [
+      32.5,
+      345.5,
+      239
+     ],
+     [
+      37.5,
+      353.8,
+      238
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 30,
+    "controlPoints": 30,
+    "on215": 30,
+    "on150": 30,
+    "off215": 2,
+    "off150": 8,
+    "brightControlPoints": [
+     [
+      32.5,
+      345.5,
+      237
+     ],
+     [
+      37.5,
+      353.8,
+      235
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "99942",
+   "range": "R6-six-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 2,
+    "controlPoints": 2,
+    "on215": 2,
+    "on150": 2,
+    "off215": 0,
+    "off150": 0,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 2,
+    "controlPoints": 2,
+    "on215": 2,
+    "on150": 2,
+    "off215": 0,
+    "off150": 0,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "101955",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 48,
+    "on150": 54,
+    "off215": 3,
+    "off150": 20,
+    "brightControlPoints": [
+     [
+      617.5,
+      321.7,
+      241
+     ],
+     [
+      627.5,
+      337.1,
+      248
+     ],
+     [
+      632.5,
+      344.9,
+      218
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 64,
+    "on150": 64,
+    "off215": 2,
+    "off150": 29,
+    "brightControlPoints": [
+     [
+      617.5,
+      321.7,
+      241
+     ],
+     [
+      627.5,
+      337.1,
+      248
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "101955",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 59,
+    "controlPoints": 59,
+    "on215": 42,
+    "on150": 51,
+    "off215": 1,
+    "off150": 12,
+    "brightControlPoints": [
+     [
+      597.5,
+      356.3,
+      238
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 59,
+    "controlPoints": 59,
+    "on215": 59,
+    "on150": 59,
+    "off215": 1,
+    "off150": 22,
+    "brightControlPoints": [
+     [
+      597.5,
+      356.3,
+      247
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "101955",
+   "range": "R6-six-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 74,
+    "controlPoints": 74,
+    "on215": 64,
+    "on150": 71,
+    "off215": 0,
+    "off150": 30,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 74,
+    "controlPoints": 74,
+    "on215": 74,
+    "on150": 74,
+    "off215": 0,
+    "off150": 39,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "25143",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 47,
+    "on150": 55,
+    "off215": 0,
+    "off150": 16,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 64,
+    "on150": 64,
+    "off215": 0,
+    "off150": 19,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "25143",
+   "range": "R2-two-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 148,
+    "on150": 165,
+    "off215": 0,
+    "off150": 41,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 198,
+    "on150": 200,
+    "off215": 0,
+    "off150": 45,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "25143",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 47,
+    "on150": 51,
+    "off215": 0,
+    "off150": 12,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 60,
+    "on150": 60,
+    "off215": 0,
+    "off150": 16,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "25143",
+   "range": "R6-six-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 144,
+    "controlPoints": 144,
+    "on215": 111,
+    "on150": 123,
+    "off215": 0,
+    "off150": 39,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 144,
+    "controlPoints": 144,
+    "on215": 144,
+    "on150": 144,
+    "off215": 0,
+    "off150": 44,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "162173",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 45,
+    "on150": 52,
+    "off215": 0,
+    "off150": 19,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 64,
+    "on150": 64,
+    "off215": 0,
+    "off150": 22,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "162173",
+   "range": "R2-two-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 164,
+    "on150": 182,
+    "off215": 0,
+    "off150": 75,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 196,
+    "on150": 200,
+    "off215": 0,
+    "off150": 85,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "162173",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 39,
+    "on150": 49,
+    "off215": 0,
+    "off150": 19,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 60,
+    "on150": 60,
+    "off215": 0,
+    "off150": 22,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "162173",
+   "range": "R6-six-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 143,
+    "controlPoints": 143,
+    "on215": 112,
+    "on150": 131,
+    "off215": 3,
+    "off150": 48,
+    "brightControlPoints": [
+     [
+      152.5,
+      57.3,
+      246
+     ],
+     [
+      157.5,
+      60.8,
+      240
+     ],
+     [
+      167.5,
+      67.7,
+      254
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 143,
+    "controlPoints": 143,
+    "on215": 142,
+    "on150": 142,
+    "off215": 3,
+    "off150": 52,
+    "brightControlPoints": [
+     [
+      152.5,
+      57.3,
+      247
+     ],
+     [
+      157.5,
+      60.8,
+      239
+     ],
+     [
+      167.5,
+      67.7,
+      254
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "469219",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 5,
+    "controlPoints": 5,
+    "on215": 3,
+    "on150": 3,
+    "off215": 0,
+    "off150": 2,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 5,
+    "controlPoints": 5,
+    "on215": 5,
+    "on150": 5,
+    "off215": 0,
+    "off150": 2,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "469219",
+   "range": "R3-first-60-days",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 28,
+    "on150": 153,
+    "off215": 0,
+    "off150": 99,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 162,
+    "on150": 200,
+    "off215": 0,
+    "off150": 99,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "469219",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 5,
+    "controlPoints": 5,
+    "on215": 4,
+    "on150": 4,
+    "off215": 0,
+    "off150": 2,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 5,
+    "controlPoints": 5,
+    "on215": 5,
+    "on150": 5,
+    "off215": 0,
+    "off150": 2,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2017 LD",
+   "range": "R4-last-60-days",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 166,
+    "on150": 200,
+    "off215": 0,
+    "off150": 102,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 166,
+    "on150": 200,
+    "off215": 0,
+    "off150": 102,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2017 LD",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 8,
+    "controlPoints": 8,
+    "on215": 8,
+    "on150": 8,
+    "off215": 0,
+    "off150": 5,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 8,
+    "controlPoints": 8,
+    "on215": 8,
+    "on150": 8,
+    "off215": 0,
+    "off150": 5,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2062",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 45,
+    "on150": 53,
+    "off215": 3,
+    "off150": 15,
+    "brightControlPoints": [
+     [
+      257.5,
+      376,
+      239
+     ],
+     [
+      262.5,
+      383.8,
+      240
+     ],
+     [
+      267.5,
+      391.5,
+      238
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 64,
+    "on150": 64,
+    "off215": 3,
+    "off150": 26,
+    "brightControlPoints": [
+     [
+      257.5,
+      376,
+      248
+     ],
+     [
+      262.5,
+      383.8,
+      247
+     ],
+     [
+      267.5,
+      391.5,
+      238
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2062",
+   "range": "R2-two-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 106,
+    "controlPoints": 106,
+    "on215": 75,
+    "on150": 85,
+    "off215": 4,
+    "off150": 18,
+    "brightControlPoints": [
+     [
+      157.5,
+      455.6,
+      240
+     ],
+     [
+      167.5,
+      457.9,
+      240
+     ],
+     [
+      177.5,
+      460.1,
+      254
+     ],
+     [
+      182.5,
+      461.2,
+      240
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 106,
+    "controlPoints": 106,
+    "on215": 103,
+    "on150": 105,
+    "off215": 4,
+    "off150": 21,
+    "brightControlPoints": [
+     [
+      157.5,
+      455.6,
+      239
+     ],
+     [
+      167.5,
+      457.9,
+      239
+     ],
+     [
+      177.5,
+      460.1,
+      254
+     ],
+     [
+      182.5,
+      461.2,
+      239
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2062",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 42,
+    "on150": 51,
+    "off215": 4,
+    "off150": 17,
+    "brightControlPoints": [
+     [
+      42.5,
+      47.7,
+      246
+     ],
+     [
+      47.5,
+      56,
+      244
+     ],
+     [
+      227.5,
+      354.4,
+      240
+     ],
+     [
+      232.5,
+      362.7,
+      240
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 60,
+    "on150": 60,
+    "off215": 4,
+    "off150": 31,
+    "brightControlPoints": [
+     [
+      42.5,
+      47.7,
+      246
+     ],
+     [
+      47.5,
+      56,
+      244
+     ],
+     [
+      227.5,
+      354.4,
+      238
+     ],
+     [
+      232.5,
+      362.7,
+      247
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2062",
+   "range": "R6-six-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 93,
+    "controlPoints": 93,
+    "on215": 66,
+    "on150": 79,
+    "off215": 0,
+    "off150": 15,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 93,
+    "controlPoints": 93,
+    "on215": 93,
+    "on150": 93,
+    "off215": 0,
+    "off150": 34,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "4947",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 63,
+    "on150": 64,
+    "off215": 0,
+    "off150": 19,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 64,
+    "controlPoints": 64,
+    "on215": 64,
+    "on150": 64,
+    "off215": 0,
+    "off150": 23,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "4947",
+   "range": "R2-two-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 80,
+    "controlPoints": 80,
+    "on215": 78,
+    "on150": 79,
+    "off215": 5,
+    "off150": 12,
+    "brightControlPoints": [
+     [
+      57.5,
+      461.7,
+      246
+     ],
+     [
+      62.5,
+      462.8,
+      254
+     ],
+     [
+      67.5,
+      463.9,
+      238
+     ],
+     [
+      72.5,
+      465,
+      238
+     ],
+     [
+      82.5,
+      467.2,
+      237
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 80,
+    "controlPoints": 80,
+    "on215": 78,
+    "on150": 79,
+    "off215": 5,
+    "off150": 12,
+    "brightControlPoints": [
+     [
+      57.5,
+      461.7,
+      246
+     ],
+     [
+      62.5,
+      462.8,
+      254
+     ],
+     [
+      67.5,
+      463.9,
+      237
+     ],
+     [
+      72.5,
+      465,
+      237
+     ],
+     [
+      82.5,
+      467.2,
+      237
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "4947",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 58,
+    "on150": 59,
+    "off215": 0,
+    "off150": 12,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 60,
+    "on150": 60,
+    "off215": 0,
+    "off150": 15,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "4947",
+   "range": "R6-six-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 84,
+    "controlPoints": 84,
+    "on215": 82,
+    "on150": 82,
+    "off215": 1,
+    "off150": 19,
+    "brightControlPoints": [
+     [
+      82.5,
+      302.8,
+      241
+     ]
+    ]
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 84,
+    "controlPoints": 84,
+    "on215": 84,
+    "on150": 84,
+    "off215": 1,
+    "off150": 21,
+    "brightControlPoints": [
+     [
+      82.5,
+      302.8,
+      241
+     ]
+    ]
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2008 DB",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 63,
+    "controlPoints": 63,
+    "on215": 55,
+    "on150": 57,
+    "off215": 0,
+    "off150": 23,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 63,
+    "controlPoints": 63,
+    "on215": 63,
+    "on150": 63,
+    "off215": 0,
+    "off150": 24,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2008 DB",
+   "range": "R2-two-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 150,
+    "on150": 165,
+    "off215": 0,
+    "off150": 36,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 197,
+    "on150": 200,
+    "off215": 0,
+    "off150": 38,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2008 DB",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 55,
+    "on150": 56,
+    "off215": 0,
+    "off150": 17,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 60,
+    "controlPoints": 60,
+    "on215": 60,
+    "on150": 60,
+    "off215": 0,
+    "off150": 19,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2008 DB",
+   "range": "R6-six-years",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 126,
+    "controlPoints": 126,
+    "on215": 109,
+    "on150": 119,
+    "off215": 0,
+    "off150": 39,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 126,
+    "controlPoints": 126,
+    "on215": 126,
+    "on150": 126,
+    "off215": 0,
+    "off150": 43,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2020 CD3",
+   "range": "R1-default",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 12,
+    "controlPoints": 12,
+    "on215": 11,
+    "on150": 12,
+    "off215": 0,
+    "off150": 7,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 12,
+    "controlPoints": 12,
+    "on215": 12,
+    "on150": 12,
+    "off215": 0,
+    "off150": 7,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2020 CD3",
+   "range": "R4-last-60-days",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 167,
+    "on150": 200,
+    "off215": 0,
+    "off150": 102,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 200,
+    "controlPoints": 200,
+    "on215": 167,
+    "on150": 200,
+    "off215": 0,
+    "off150": 102,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  },
+  {
+   "body": "2020 CD3",
+   "range": "R5-whole-coverage",
+   "outcome": "settled",
+   "dlaOn": {
+    "points": 24,
+    "controlPoints": 24,
+    "on215": 23,
+    "on150": 24,
+    "off215": 0,
+    "off150": 16,
+    "brightControlPoints": []
+   },
+   "dlaBoxChecked": false,
+   "dlaOff": {
+    "points": 24,
+    "controlPoints": 24,
+    "on215": 24,
+    "on150": 24,
+    "off215": 0,
+    "off150": 16,
+    "brightControlPoints": []
+   },
+   "verdict": "match"
+  }
+ ]
+}

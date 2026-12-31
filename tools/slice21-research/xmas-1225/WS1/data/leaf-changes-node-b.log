@@ -1,0 +1,4 @@
+scrub 3 h              step   10800 s  replies 200  need rebuild 200 (100.0%)  bodies changed per reply p50 358 p95 530 max 578  leaf cells 2934-3096
+scrub 6 h              step   21600 s  replies 200  need rebuild 200 (100.0%)  bodies changed per reply p50 718 p95 925 max 1131  leaf cells 2934-3097
+scrub 1 d              step   86400 s  replies 200  need rebuild 200 (100.0%)  bodies changed per reply p50 2830 p95 3090 max 3258  leaf cells 2881-3093
+scrub 7 d              step  604800 s  replies 200  need rebuild 200 (100.0%)  bodies changed per reply p50 16986 p95 17308 max 17404  leaf cells 2753-3092

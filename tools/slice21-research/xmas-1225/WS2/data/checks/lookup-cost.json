@@ -1,0 +1,144 @@
+{
+ "node": "v22.24.0",
+ "compiledFrom": {
+  "clone": "/root/aster-xmas-1225-A/tw/ws1-main",
+  "commit": "125cdc51395ac2b161da9423b30d9b26ec13ec4a",
+  "srcDirty": false,
+  "entries": [
+   "boundary/horizons.ts",
+   "porkchop/earth-index.ts"
+  ],
+  "node": "v22.24.0"
+ },
+ "lookups": [
+  {
+   "series": "earth, 151 nodes (today's 150-day rolling span)",
+   "nodes": 151,
+   "lookups": 2000,
+   "identical": 2000,
+   "knownBadDetected": 2000,
+   "linearMicroseconds": {
+    "count": 2000,
+    "p50": 0.5173999999897205,
+    "p95": 7.541199999991477,
+    "max": 260.6301999999914
+   },
+   "bisectionMicroseconds": {
+    "count": 2000,
+    "p50": 0.1743999999916923,
+    "p95": 1.4114000000063243,
+    "max": 37.33799999999974
+   }
+  },
+  {
+   "series": "earth, 12,784 nodes (1 d, 2026-2060)",
+   "nodes": 12784,
+   "lookups": 2000,
+   "identical": 2000,
+   "knownBadDetected": 2000,
+   "linearMicroseconds": {
+    "count": 2000,
+    "p50": 50.822199999993245,
+    "p95": 91.10379999999623,
+    "max": 243.70499999999993
+   },
+   "bisectionMicroseconds": {
+    "count": 2000,
+    "p50": 0.30739999997422274,
+    "p95": 0.5378000000064276,
+    "max": 11.350199999992583
+   }
+  },
+  {
+   "series": "mercury, 51,133 nodes (6 h, 2026-2060)",
+   "nodes": 51133,
+   "lookups": 2000,
+   "identical": 2000,
+   "knownBadDetected": 2000,
+   "linearMicroseconds": {
+    "count": 2000,
+    "p50": 457.5187999999798,
+    "p95": 629.2113999999856,
+    "max": 775.3109999999651
+   },
+   "bisectionMicroseconds": {
+    "count": 2000,
+    "p50": 0.5222000001595006,
+    "p95": 0.7096000000274216,
+    "max": 9.954000000016094
+   }
+  }
+ ],
+ "nodeTimes": [
+  {
+   "body": "sun",
+   "nodes": 12784,
+   "integerTdbSeconds": 12784,
+   "exactSpacing": 12783,
+   "expectedSpacings": 12783
+  },
+  {
+   "body": "mercury",
+   "nodes": 51133,
+   "integerTdbSeconds": 51133,
+   "exactSpacing": 51132,
+   "expectedSpacings": 51132
+  },
+  {
+   "body": "venus",
+   "nodes": 12784,
+   "integerTdbSeconds": 12784,
+   "exactSpacing": 12783,
+   "expectedSpacings": 12783
+  },
+  {
+   "body": "earth",
+   "nodes": 12784,
+   "integerTdbSeconds": 12784,
+   "exactSpacing": 12783,
+   "expectedSpacings": 12783
+  },
+  {
+   "body": "moon",
+   "nodes": 25567,
+   "integerTdbSeconds": 25567,
+   "exactSpacing": 25566,
+   "expectedSpacings": 25566
+  },
+  {
+   "body": "mars",
+   "nodes": 12784,
+   "integerTdbSeconds": 12784,
+   "exactSpacing": 12783,
+   "expectedSpacings": 12783
+  },
+  {
+   "body": "jupiter",
+   "nodes": 51133,
+   "integerTdbSeconds": 51133,
+   "exactSpacing": 51132,
+   "expectedSpacings": 51132
+  },
+  {
+   "body": "saturn",
+   "nodes": 12784,
+   "integerTdbSeconds": 12784,
+   "exactSpacing": 12783,
+   "expectedSpacings": 12783
+  },
+  {
+   "body": "uranus",
+   "nodes": 12784,
+   "integerTdbSeconds": 12784,
+   "exactSpacing": 12783,
+   "expectedSpacings": 12783
+  },
+  {
+   "body": "neptune",
+   "nodes": 12784,
+   "integerTdbSeconds": 12784,
+   "exactSpacing": 12783,
+   "expectedSpacings": 12783
+  }
+ ]
+}

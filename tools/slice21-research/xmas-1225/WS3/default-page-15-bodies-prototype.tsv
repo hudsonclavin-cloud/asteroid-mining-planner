@@ -1,0 +1,171 @@
+comparison	page	verdict	text_lines_base	text_lines_prototype	lines_removed	lines_added	added_lines_that_are_not_tokens	numbers_in_base_text	numbers_identical_after_token_lines	remaining_lines_in_same_order	canvases	canvases_identical	first_removed_or_non_token
+base vs prototype	default 2020 FK3	same	95	99	0	4	0	142	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 0,0	same	174	178	0	4	0	241	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 37,61	same	174	178	0	4	0	241	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 100,50	same	175	179	0	4	0	247	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 163,12	same	178	182	0	4	0	253	true	true	1 / 1	true	
+base vs prototype	default 2020 FK3 pinned 199,99	same	162	166	0	4	0	219	true	true	1 / 1	true	
+base vs prototype	default 99942	same	98	102	0	4	0	182	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 0,0	same	177	181	0	4	0	283	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 37,61	same	171	175	0	4	0	266	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 100,50	same	172	176	0	4	0	272	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 163,12	same	172	176	0	4	0	272	true	true	1 / 1	true	
+base vs prototype	default 99942 pinned 199,99	same	170	174	0	4	0	269	true	true	1 / 1	true	
+base vs prototype	default 101955	same	98	102	0	4	0	177	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 0,0	same	177	181	0	4	0	278	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 37,61	same	179	183	0	4	0	279	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 100,50	same	179	183	0	4	0	288	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 163,12	same	173	177	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 101955 pinned 199,99	same	171	175	0	4	0	265	true	true	1 / 1	true	
+base vs prototype	default 25143	same	98	102	0	4	0	181	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 0,0	same	176	180	0	4	0	280	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 37,61	same	177	181	0	4	0	286	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 100,50	same	172	176	0	4	0	271	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 163,12	same	172	176	0	4	0	271	true	true	1 / 1	true	
+base vs prototype	default 25143 pinned 199,99	same	170	174	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 162173	same	98	102	0	4	0	178	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 0,0	same	176	180	0	4	0	277	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 37,61	same	176	180	0	4	0	279	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 100,50	same	172	176	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 163,12	same	172	176	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 162173 pinned 199,99	same	171	175	0	4	0	266	true	true	1 / 1	true	
+base vs prototype	default 433	same	95	99	0	4	0	143	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 0,0	same	178	182	0	4	0	240	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 37,61	same	178	182	0	4	0	238	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 100,50	same	178	182	0	4	0	245	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 163,12	same	178	182	0	4	0	245	true	true	1 / 1	true	
+base vs prototype	default 433 pinned 199,99	same	166	170	0	4	0	218	true	true	1 / 1	true	
+base vs prototype	default 3200	same	95	99	0	4	0	146	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 0,0	same	174	178	0	4	0	246	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 37,61	same	176	180	0	4	0	247	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 100,50	same	177	181	0	4	0	253	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 163,12	same	175	179	0	4	0	252	true	true	1 / 1	true	
+base vs prototype	default 3200 pinned 199,99	same	164	168	0	4	0	225	true	true	1 / 1	true	
+base vs prototype	default 469219	same	98	102	0	4	0	181	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 0,0	same	180	184	0	4	0	289	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 37,61	same	171	175	0	4	0	265	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 100,50	same	173	177	0	4	0	272	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 163,12	same	173	177	0	4	0	269	true	true	1 / 1	true	
+base vs prototype	default 469219 pinned 199,99	same	171	175	0	4	0	269	true	true	1 / 1	true	
+base vs prototype	default 2017 LD	same	97	101	0	4	0	152	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 0,0	same	175	179	0	4	0	248	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 37,61	same	175	179	0	4	0	248	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 100,50	same	176	180	0	4	0	256	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 163,12	same	176	180	0	4	0	256	true	true	1 / 1	true	
+base vs prototype	default 2017 LD pinned 199,99	same	164	168	0	4	0	228	true	true	1 / 1	true	
+base vs prototype	default 2062	same	98	102	0	4	0	173	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 0,0	same	177	181	0	4	0	273	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 37,61	same	171	175	0	4	0	256	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 100,50	same	172	176	0	4	0	262	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 163,12	same	173	177	0	4	0	263	true	true	1 / 1	true	
+base vs prototype	default 2062 pinned 199,99	same	171	175	0	4	0	258	true	true	1 / 1	true	
+base vs prototype	default 4947	same	98	102	0	4	0	177	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 0,0	same	177	181	0	4	0	280	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 37,61	same	171	175	0	4	0	261	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 100,50	same	172	176	0	4	0	267	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 163,12	same	172	176	0	4	0	267	true	true	1 / 1	true	
+base vs prototype	default 4947 pinned 199,99	same	170	174	0	4	0	264	true	true	1 / 1	true	
+base vs prototype	default 2008 DB	same	98	102	0	4	0	170	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 0,0	same	177	181	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 37,61	same	178	182	0	4	0	272	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 100,50	same	172	176	0	4	0	257	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 163,12	same	173	177	0	4	0	258	true	true	1 / 1	true	
+base vs prototype	default 2008 DB pinned 199,99	same	170	174	0	4	0	254	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3	same	98	102	0	4	0	169	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 0,0	same	176	180	0	4	0	266	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 37,61	same	176	180	0	4	0	268	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 100,50	same	177	181	0	4	0	274	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 163,12	same	177	181	0	4	0	272	true	true	1 / 1	true	
+base vs prototype	default 2020 CD3 pinned 199,99	same	170	174	0	4	0	254	true	true	1 / 1	true	
+base vs prototype	default 2015 D1	same	83	86	0	3	0	116	true	true	0 / 0	true	
+base vs prototype	default 2024 XA1	same	95	99	0	4	0	146	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 0,0	same	157	161	0	4	0	223	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 37,61	same	157	161	0	4	0	223	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 100,50	same	158	162	0	4	0	229	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 163,12	same	158	162	0	4	0	229	true	true	1 / 1	true	
+base vs prototype	default 2024 XA1 pinned 199,99	same	145	149	0	4	0	203	true	true	1 / 1	true	
+KNOWN-BAD control: base vs a different page set	default 2020 FK3	DIFFERENT	95	99	5	9	5	142	false	true	1 / 1	false	Transfer search from Earth departure to 2020 FK3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 FK3 pinned 0,0	DIFFERENT	174	178	7	11	7	241	false	true	1 / 1	false	Transfer search from Earth departure to 2020 FK3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 FK3 pinned 37,61	DIFFERENT	174	178	33	37	33	241	false	true	1 / 1	false	Transfer search from Earth departure to 2020 FK3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 FK3 pinned 100,50	DIFFERENT	175	180	39	44	40	247	false	false	1 / 1	false	Transfer search from Earth departure to 2020 FK3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 FK3 pinned 163,12	DIFFERENT	178	179	45	46	42	253	false	false	1 / 1	false	Aster has not measured the screening error for this object. Two-body propagation over the screening window drifted 0.46 
+KNOWN-BAD control: base vs a different page set	default 2020 FK3 pinned 199,99	DIFFERENT	162	166	29	33	29	219	false	false	1 / 1	false	Transfer search from Earth departure to 2020 FK3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 99942	DIFFERENT	98	102	6	10	6	182	false	true	1 / 1	false	Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 99942 pinned 0,0	DIFFERENT	177	181	8	12	8	283	false	true	1 / 1	false	Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 99942 pinned 37,61	DIFFERENT	171	175	26	30	26	266	false	true	1 / 1	false	Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 99942 pinned 100,50	DIFFERENT	172	176	28	32	28	272	false	true	1 / 1	false	Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 99942 pinned 163,12	DIFFERENT	172	176	27	31	27	272	false	true	1 / 1	false	Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 99942 pinned 199,99	DIFFERENT	170	174	24	28	24	269	false	true	1 / 1	false	Transfer search from Earth departure to 99942 Apophis (2004 MN4) (99942), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 101955	DIFFERENT	98	102	6	10	6	177	false	true	1 / 1	false	Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 101955 pinned 0,0	DIFFERENT	177	181	8	12	8	278	false	true	1 / 1	false	Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 101955 pinned 37,61	DIFFERENT	179	183	35	39	35	279	false	true	1 / 1	false	Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 101955 pinned 100,50	DIFFERENT	179	185	41	47	43	288	false	true	1 / 1	false	Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 101955 pinned 163,12	DIFFERENT	173	177	28	32	28	268	false	true	1 / 1	false	Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 101955 pinned 199,99	DIFFERENT	171	175	31	35	31	265	false	false	1 / 1	false	Transfer search from Earth departure to 101955 Bennu (1999 RQ36) (101955), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 25143	DIFFERENT	98	102	6	10	6	181	false	true	1 / 1	false	Transfer search from Earth departure to 25143 Itokawa (1998 SF36) (25143), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 25143 pinned 0,0	DIFFERENT	176	180	8	12	8	280	false	true	1 / 1	false	Transfer search from Earth departure to 25143 Itokawa (1998 SF36) (25143), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 25143 pinned 37,61	DIFFERENT	177	182	37	42	38	286	false	true	1 / 1	false	Transfer search from Earth departure to 25143 Itokawa (1998 SF36) (25143), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 25143 pinned 100,50	DIFFERENT	172	176	31	35	31	271	false	false	1 / 1	false	Transfer search from Earth departure to 25143 Itokawa (1998 SF36) (25143), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 25143 pinned 163,12	DIFFERENT	172	177	33	38	34	271	false	false	1 / 1	false	Transfer search from Earth departure to 25143 Itokawa (1998 SF36) (25143), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 25143 pinned 199,99	DIFFERENT	170	174	25	29	25	268	false	true	1 / 1	false	Transfer search from Earth departure to 25143 Itokawa (1998 SF36) (25143), over both revolution families — M=0 (direct) 
+KNOWN-BAD control: base vs a different page set	default 162173	DIFFERENT	98	102	6	10	6	178	false	true	1 / 1	false	Transfer search from Earth departure to 162173 Ryugu (1999 JU3) (162173), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 162173 pinned 0,0	DIFFERENT	176	180	8	12	8	277	false	true	1 / 1	false	Transfer search from Earth departure to 162173 Ryugu (1999 JU3) (162173), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 162173 pinned 37,61	DIFFERENT	176	181	36	41	37	279	false	true	1 / 1	false	Transfer search from Earth departure to 162173 Ryugu (1999 JU3) (162173), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 162173 pinned 100,50	DIFFERENT	172	177	31	36	32	268	false	true	1 / 1	false	Transfer search from Earth departure to 162173 Ryugu (1999 JU3) (162173), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 162173 pinned 163,12	DIFFERENT	172	177	34	39	35	268	false	false	1 / 1	false	Transfer search from Earth departure to 162173 Ryugu (1999 JU3) (162173), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 162173 pinned 199,99	DIFFERENT	171	175	25	29	25	266	false	true	1 / 1	false	Transfer search from Earth departure to 162173 Ryugu (1999 JU3) (162173), over both revolution families — M=0 (direct) a
+KNOWN-BAD control: base vs a different page set	default 433	DIFFERENT	95	99	5	9	5	143	false	true	1 / 1	false	Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (
+KNOWN-BAD control: base vs a different page set	default 433 pinned 0,0	DIFFERENT	178	182	7	11	7	240	false	true	1 / 1	false	Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (
+KNOWN-BAD control: base vs a different page set	default 433 pinned 37,61	DIFFERENT	178	182	37	41	37	238	false	false	1 / 1	false	Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (
+KNOWN-BAD control: base vs a different page set	default 433 pinned 100,50	DIFFERENT	178	183	37	42	38	245	false	true	1 / 1	false	Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (
+KNOWN-BAD control: base vs a different page set	default 433 pinned 163,12	DIFFERENT	178	182	33	37	33	245	false	true	1 / 1	false	Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (
+KNOWN-BAD control: base vs a different page set	default 433 pinned 199,99	DIFFERENT	166	170	30	34	30	218	false	false	1 / 1	false	Transfer search from Earth departure to 433 Eros (A898 PA) (433), over both revolution families — M=0 (direct) and M=1 (
+KNOWN-BAD control: base vs a different page set	default 3200	DIFFERENT	95	99	5	9	5	146	false	true	1 / 1	false	Transfer search from Earth departure to 3200 Phaethon (1983 TB) (3200), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 3200 pinned 0,0	DIFFERENT	174	178	7	11	7	246	false	true	1 / 1	false	Transfer search from Earth departure to 3200 Phaethon (1983 TB) (3200), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 3200 pinned 37,61	DIFFERENT	176	178	38	40	36	247	false	true	1 / 1	false	Transfer search from Earth departure to 3200 Phaethon (1983 TB) (3200), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 3200 pinned 100,50	DIFFERENT	177	181	38	42	38	253	false	false	1 / 1	false	Transfer search from Earth departure to 3200 Phaethon (1983 TB) (3200), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 3200 pinned 163,12	DIFFERENT	175	180	39	44	40	252	false	true	1 / 1	false	Transfer search from Earth departure to 3200 Phaethon (1983 TB) (3200), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 3200 pinned 199,99	DIFFERENT	164	168	29	33	29	225	false	false	1 / 1	false	Transfer search from Earth departure to 3200 Phaethon (1983 TB) (3200), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 469219	DIFFERENT	98	102	6	10	6	181	false	true	1 / 1	false	Transfer search from Earth departure to 469219 Kamo`oalewa (2016 HO3) (469219), over both revolution families — M=0 (dir
+KNOWN-BAD control: base vs a different page set	default 469219 pinned 0,0	DIFFERENT	180	184	8	12	8	289	false	true	1 / 1	false	Transfer search from Earth departure to 469219 Kamo`oalewa (2016 HO3) (469219), over both revolution families — M=0 (dir
+KNOWN-BAD control: base vs a different page set	default 469219 pinned 37,61	DIFFERENT	171	175	25	29	25	265	false	true	1 / 1	false	Transfer search from Earth departure to 469219 Kamo`oalewa (2016 HO3) (469219), over both revolution families — M=0 (dir
+KNOWN-BAD control: base vs a different page set	default 469219 pinned 100,50	DIFFERENT	173	177	28	32	28	272	false	true	1 / 1	false	Transfer search from Earth departure to 469219 Kamo`oalewa (2016 HO3) (469219), over both revolution families — M=0 (dir
+KNOWN-BAD control: base vs a different page set	default 469219 pinned 163,12	DIFFERENT	173	177	36	40	36	269	false	false	1 / 1	false	Transfer search from Earth departure to 469219 Kamo`oalewa (2016 HO3) (469219), over both revolution families — M=0 (dir
+KNOWN-BAD control: base vs a different page set	default 469219 pinned 199,99	DIFFERENT	171	175	24	28	24	269	false	true	1 / 1	false	Transfer search from Earth departure to 469219 Kamo`oalewa (2016 HO3) (469219), over both revolution families — M=0 (dir
+KNOWN-BAD control: base vs a different page set	default 2017 LD	DIFFERENT	97	102	9	14	10	152	false	true	1 / 1	false	Transfer search from Earth departure to 2017 LD, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2017 LD pinned 0,0	DIFFERENT	175	180	11	16	12	248	false	true	1 / 1	false	Transfer search from Earth departure to 2017 LD, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2017 LD pinned 37,61	DIFFERENT	175	181	37	43	39	248	false	true	1 / 1	false	Transfer search from Earth departure to 2017 LD, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2017 LD pinned 100,50	DIFFERENT	176	181	42	47	43	256	false	true	1 / 1	false	Transfer search from Earth departure to 2017 LD, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2017 LD pinned 163,12	DIFFERENT	176	182	42	48	44	256	false	true	1 / 1	false	Transfer search from Earth departure to 2017 LD, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2017 LD pinned 199,99	DIFFERENT	164	174	32	42	38	228	false	false	1 / 1	false	Transfer search from Earth departure to 2017 LD, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2062	DIFFERENT	98	102	6	10	6	173	false	true	1 / 1	false	Transfer search from Earth departure to 2062 Aten (1976 AA) (2062), over both revolution families — M=0 (direct) and M=1
+KNOWN-BAD control: base vs a different page set	default 2062 pinned 0,0	DIFFERENT	177	181	8	12	8	273	false	true	1 / 1	false	Transfer search from Earth departure to 2062 Aten (1976 AA) (2062), over both revolution families — M=0 (direct) and M=1
+KNOWN-BAD control: base vs a different page set	default 2062 pinned 37,61	DIFFERENT	171	175	25	29	25	256	false	true	1 / 1	false	Transfer search from Earth departure to 2062 Aten (1976 AA) (2062), over both revolution families — M=0 (direct) and M=1
+KNOWN-BAD control: base vs a different page set	default 2062 pinned 100,50	DIFFERENT	172	177	30	35	31	262	false	true	1 / 1	false	Transfer search from Earth departure to 2062 Aten (1976 AA) (2062), over both revolution families — M=0 (direct) and M=1
+KNOWN-BAD control: base vs a different page set	default 2062 pinned 163,12	DIFFERENT	173	177	27	31	27	263	false	true	1 / 1	false	Transfer search from Earth departure to 2062 Aten (1976 AA) (2062), over both revolution families — M=0 (direct) and M=1
+KNOWN-BAD control: base vs a different page set	default 2062 pinned 199,99	DIFFERENT	171	175	25	29	25	258	false	true	1 / 1	false	Transfer search from Earth departure to 2062 Aten (1976 AA) (2062), over both revolution families — M=0 (direct) and M=1
+KNOWN-BAD control: base vs a different page set	default 4947	DIFFERENT	98	102	6	10	6	177	false	true	1 / 1	false	Transfer search from Earth departure to 4947 Ninkasi (1988 TJ1) (4947), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 4947 pinned 0,0	DIFFERENT	177	181	8	12	8	280	false	true	1 / 1	false	Transfer search from Earth departure to 4947 Ninkasi (1988 TJ1) (4947), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 4947 pinned 37,61	DIFFERENT	171	176	30	35	31	261	false	true	1 / 1	false	Transfer search from Earth departure to 4947 Ninkasi (1988 TJ1) (4947), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 4947 pinned 100,50	DIFFERENT	172	176	30	34	30	267	false	false	1 / 1	false	Transfer search from Earth departure to 4947 Ninkasi (1988 TJ1) (4947), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 4947 pinned 163,12	DIFFERENT	172	176	30	34	30	267	false	false	1 / 1	false	Transfer search from Earth departure to 4947 Ninkasi (1988 TJ1) (4947), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 4947 pinned 199,99	DIFFERENT	170	174	26	30	26	264	false	true	1 / 1	false	Transfer search from Earth departure to 4947 Ninkasi (1988 TJ1) (4947), over both revolution families — M=0 (direct) and
+KNOWN-BAD control: base vs a different page set	default 2008 DB	DIFFERENT	98	102	6	10	6	170	false	true	1 / 1	false	Transfer search from Earth departure to 2008 DB, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2008 DB pinned 0,0	DIFFERENT	177	181	8	12	8	268	false	true	1 / 1	false	Transfer search from Earth departure to 2008 DB, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2008 DB pinned 37,61	DIFFERENT	178	182	36	40	36	272	false	false	1 / 1	false	Transfer search from Earth departure to 2008 DB, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2008 DB pinned 100,50	DIFFERENT	172	176	27	31	27	257	false	true	1 / 1	false	Transfer search from Earth departure to 2008 DB, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2008 DB pinned 163,12	DIFFERENT	173	176	32	35	31	258	false	true	1 / 1	false	Transfer search from Earth departure to 2008 DB, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2008 DB pinned 199,99	DIFFERENT	170	174	24	28	24	254	false	true	1 / 1	false	Transfer search from Earth departure to 2008 DB, over both revolution families — M=0 (direct) and M=1 (one revolution). 
+KNOWN-BAD control: base vs a different page set	default 2020 CD3	DIFFERENT	98	102	6	10	6	169	false	true	1 / 1	false	Transfer search from Earth departure to 2020 CD3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 CD3 pinned 0,0	DIFFERENT	176	180	8	12	8	266	false	true	1 / 1	false	Transfer search from Earth departure to 2020 CD3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 CD3 pinned 37,61	DIFFERENT	176	180	37	41	37	268	false	true	1 / 1	false	Transfer search from Earth departure to 2020 CD3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 CD3 pinned 100,50	DIFFERENT	177	181	38	42	38	274	false	true	1 / 1	false	Transfer search from Earth departure to 2020 CD3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 CD3 pinned 163,12	DIFFERENT	177	181	36	40	36	272	false	true	1 / 1	false	Transfer search from Earth departure to 2020 CD3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2020 CD3 pinned 199,99	DIFFERENT	170	174	25	29	25	254	false	true	1 / 1	false	Transfer search from Earth departure to 2020 CD3, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2015 D1	DIFFERENT	83	86	2	5	2	116	false	true	0 / 0	true	Transfer search from Earth departure to C/2015 D1 (SOHO) (2015 D1), over both revolution families — M=0 (direct) and M=1
+KNOWN-BAD control: base vs a different page set	default 2024 XA1	DIFFERENT	95	99	5	9	5	146	false	true	1 / 1	false	Transfer search from Earth departure to 2024 XA1, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2024 XA1 pinned 0,0	DIFFERENT	157	161	7	11	7	223	false	true	1 / 1	false	Transfer search from Earth departure to 2024 XA1, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2024 XA1 pinned 37,61	DIFFERENT	157	161	25	29	25	223	false	false	1 / 1	false	Transfer search from Earth departure to 2024 XA1, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2024 XA1 pinned 100,50	DIFFERENT	158	162	28	32	28	229	false	true	1 / 1	false	Transfer search from Earth departure to 2024 XA1, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2024 XA1 pinned 163,12	DIFFERENT	158	162	27	31	27	229	false	true	1 / 1	false	Transfer search from Earth departure to 2024 XA1, over both revolution families — M=0 (direct) and M=1 (one revolution).
+KNOWN-BAD control: base vs a different page set	default 2024 XA1 pinned 199,99	DIFFERENT	145	149	19	23	19	203	false	true	1 / 1	false	Transfer search from Earth departure to 2024 XA1, over both revolution families — M=0 (direct) and M=1 (one revolution).

@@ -1,0 +1,7 @@
+range	pages	settled	not_settled	settle_ms_p50	settle_ms_p95	settle_ms_max	build_commit	label
+R1-default	15	15	0	2718	3283	3283	5978c11	CLOUD-RELATIVE
+R2-two-years	15	15	0	2749	3229	3229	5978c11	CLOUD-RELATIVE
+R3-first-60-days	15	15	0	2798	3762	3762	5978c11	CLOUD-RELATIVE
+R4-last-60-days	15	15	0	2754	3037	3037	5978c11	CLOUD-RELATIVE
+R5-whole-coverage	15	15	0	2750	3229	3229	5978c11	CLOUD-RELATIVE
+R6-six-years	15	15	0	2848	3541	3541	5978c11	CLOUD-RELATIVE

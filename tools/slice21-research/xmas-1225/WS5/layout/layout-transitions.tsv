@@ -1,0 +1,9 @@
+from	to	window_px	rows_in_both	rows_only_in_from	rows_only_in_to	fit_then_not	not_then_fit	not_fitting_in_both	overflow_grew	overflow_shrank	largest_overflow_growth_px	of_the_rows_flagged_in_to__fit_then_not	of_the_rows_flagged_in_to__not_fitting_in_both	flag_whole_then_broken	flag_width_change_px_max	examples_fit_then_not
+base	tip	382	1157	0	0	0	0	80	30	1	4	0	31	0	0	
+base	tip	1150	1166	0	0	0	0	0	0	0	0	0	0	0	0	
+tip	R11	382	1157	0	0	1	0	80	32	0	3	1	31	0	0	73P/Schwassmann-Wachmann 3 (73P) (+3 px)
+tip	R11	1150	1166	0	0	1	0	0	1	0	3	1	0	0	0	2017 HU49 (+3 px)
+tip	R15	382	1157	0	0	0	0	80	32	0	1	0	31	0	9.5	
+tip	R15	1150	1166	0	0	0	0	0	0	0	0	0	0	0	9.5	
+tip	R17	382	1157	0	0	0	0	80	0	0	0	0	31	203	138.5	
+tip	R17	1150	1166	0	0	0	0	0	0	0	0	0	0	0	0	

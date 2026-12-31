@@ -1,0 +1,349 @@
+// Supported-windows filter core (DEC-20-6; SLICE_20 SS9.11 items 3, 4, 5, 9).
+//
+// Mechanism "mask, then segment": with the filter on, a cell that arrives at or
+// after the support date becomes a hole BEFORE segmentation, so the live
+// minimum, the relative threshold, the best practical window, the window
+// counts and everything downstream come from supported cells only. The hidden
+// count is measured on the UNFILTERED pass.
+//
+// Hidden-count accounting (G-1 fix, 2026-12-03 addendum: SS9.11): an unfiltered
+// practical window's argmin cell, if itself supported, is checked for MEMBERSHIP
+// in any post-mask practical component — NOT for being that component's argmin.
+// Masking can raise the live minimum (supported cells only), which shifts the
+// relative threshold, which can merge two unfiltered windows into one masked
+// component whose argmin is a different cell than either original argmin; a
+// supported argmin cell that lost none of its own membership must not be
+// reported hidden just because the merged component's argmin moved.
+//
+// Pure module: no app/ or view imports. The outbound edge is NOT re-implemented
+// here; it is isArrivalAfterEncounter (support-boundary.ts), the same predicate
+// the return leg's isReturnDepartureAfterSupport mirrors.
+import { toSegmentGrid } from './segment-grid.js';
+import { classifyComponents, compareByMinC3, liveGridMin, resolveThreshold, segmentWindows, } from './segment-windows.js';
+import { isArrivalAfterEncounter } from './support-boundary.js';
+function finiteOrNull(value) {
+    return Number.isFinite(value) ? value : null;
+}
+/** Segment-layout index of every cell that arrives at or after the encounter (cells are in grid-compute layout). */
+function unsupportedSegmentIndices(cells, geometry, boundary) {
+    const { nDep, nTof } = geometry;
+    const mask = new Uint8Array(nDep * nTof);
+    for (let depIdx = 0; depIdx < nDep; depIdx += 1) {
+        for (let tofIdx = 0; tofIdx < nTof; tofIdx += 1) {
+            if (isArrivalAfterEncounter(cells[depIdx * nTof + tofIdx], boundary)) {
+                mask[depIdx + nDep * tofIdx] = 1;
+            }
+        }
+    }
+    return mask;
+}
+function indexOfArgmin(argmin, geometry) {
+    const depIdx = geometry.depCellDays === 0 ? 0 : Math.round((argmin.depJd - geometry.depStartJd) / geometry.depCellDays);
+    const tofIdx = geometry.tofCellDays === 0 ? 0 : Math.round((argmin.tofDays - geometry.tofMinDays) / geometry.tofCellDays);
+    return { depIdx, tofIdx };
+}
+/** Does the window's argmin cell arrive at or after the encounter? Uses the cell's own epochs. */
+function argminIsUnsupported(argmin, cells, geometry, boundary) {
+    const { depIdx, tofIdx } = indexOfArgmin(argmin, geometry);
+    return isArrivalAfterEncounter(cells[depIdx * geometry.nTof + tofIdx], boundary);
+}
+export function segmentWithSupportFilter(cells, geometry, segmentParams, boundary, hideUnsupported) {
+    const grid = toSegmentGrid(cells, geometry);
+    const unfiltered = segmentWindows(grid, segmentParams);
+    const unfilteredLiveMin = finiteOrNull(liveGridMin(grid.cells));
+    if (boundary === undefined) {
+        return {
+            filtered: unfiltered,
+            unfiltered,
+            hiddenWindowCount: 0,
+            unfilteredPracticalWindowCount: unfiltered.practical.length,
+            filterApplied: false,
+            noSupportedWindow: false,
+            allUnsupportedNoWindow: false,
+            supportedLiveMin: unfilteredLiveMin,
+            unfilteredLiveMin,
+        };
+    }
+    // Mask: an excluded cell becomes { c3: null, converged: false } BEFORE segmentation.
+    // Computed before the hiddenWindowCount loop below (moved up from its original
+    // position after that loop) because the loop's second case (2026-12-03 addendum,
+    // F-1 fix) needs `filtered.components` to tell a window whose argmin cell is
+    // itself supported, but whose breadth shrank below bMinCells once the rest of its
+    // component was masked away, from one that survived masking intact.
+    const mask = unsupportedSegmentIndices(cells, geometry, boundary);
+    const maskedGrid = {
+        ...grid,
+        cells: grid.cells.map((cell, index) => (mask[index] === 1 ? { c3: null, converged: false } : cell)),
+    };
+    const supportedLiveMin = finiteOrNull(liveGridMin(maskedGrid.cells));
+    const filterApplied = hideUnsupported;
+    // H-3 fix (2026-12-04 addendum, round 3): the masked segmentation is computed
+    // UNCONDITIONALLY, regardless of filterApplied/hideUnsupported. Previously
+    // `filtered` was `unfiltered` itself when the UI filter was off, which made the
+    // membership check below vacuous (a window's argmin cell trivially "is a member
+    // of unfiltered.practical" since that's the exact same list) — collapsing the
+    // hidden-count mechanism to the old, cruder "argmin itself unsupported" check
+    // only in that state. That let toggling the filter change the reported count for
+    // the identical underlying grid (the H-3 on/off mismatch; re-derived example:
+    // body 8566 reporting 2 windows hidden with the filter on but 1 with it off).
+    // `maskedSegmentation` is the ONE shared definition both the on-path (`filtered`,
+    // what's actually rendered) and the hidden-count loop use — not two definitions
+    // kept in sync by hand.
+    const maskedSegmentation = segmentWindows(maskedGrid, segmentParams);
+    const filtered = filterApplied ? maskedSegmentation : unfiltered;
+    // F-1 fix (2026-12-03 addendum): a window is "hidden" when EITHER its argmin cell
+    // is itself unsupported (original case), OR its argmin cell is supported but the
+    // masked re-segmentation no longer carries it as a practical window — i.e. masking
+    // away the rest of its unfiltered component left a remnant too narrow to meet
+    // bMinCells (DEC-17-3/DEC-17-8 B_min stays exactly as-is: a breadth-1 remnant is
+    // still correctly excluded from `practical`; it is the HIDDEN-COUNT accounting that
+    // was blind to this case, undercounting by exactly one such window per body in the
+    // audit's five F-1 samples).
+    //
+    // G-1 fix (2026-12-03 addendum): "survives as practical" is MEMBERSHIP, not argmin
+    // identity. A still-supported argmin cell keeps its own c3 unchanged by masking, but
+    // it does not follow that it remains the ARGMIN of whatever masked component it ends
+    // up in — masking can raise the live minimum and merge two unfiltered windows into one
+    // masked component with a different (lower-c3) argmin. The exact-identity check G-1's
+    // audit found reported such a window hidden even though its argmin cell is present,
+    // still supported, and still part of a practical component — a false positive. The
+    // correct test is: does the cell at this argmin's own epochs appear as a MEMBER of any
+    // component in `maskedSegmentation.practical` — regardless of whether it is that
+    // component's own argmin? This is computed against `maskedSegmentation` directly (H-3
+    // fix), not `filtered`, so the result is identical whether the UI filter is on or off.
+    let hiddenWindowCount = 0;
+    for (const window of unfiltered.practical) {
+        if (argminIsUnsupported(window.argmin, cells, geometry, boundary)) {
+            hiddenWindowCount += 1;
+            continue;
+        }
+        const survivesAsPractical = maskedSegmentation.practical.some((component) => (component.members ?? []).some((cell) => cell.depJd === window.argmin.depJd && cell.tofDays === window.argmin.tofDays));
+        if (!survivesAsPractical) {
+            hiddenWindowCount += 1;
+        }
+    }
+    return {
+        filtered,
+        unfiltered,
+        hiddenWindowCount,
+        unfilteredPracticalWindowCount: unfiltered.practical.length,
+        filterApplied,
+        noSupportedWindow: filterApplied && filtered.bestPractical === null && hiddenWindowCount >= 1,
+        // B-1 fix (2026-12-03 addendum): zero supported converged cells at all — distinct
+        // from, and not implied by, noSupportedWindow (see the field's own doc comment).
+        allUnsupportedNoWindow: filterApplied && supportedLiveMin === null,
+        supportedLiveMin,
+        unfilteredLiveMin,
+    };
+}
+// --- The two evidence-only methods (SLICE_20 SS9.11 item 3). Unused by any UI. ---
+/** Method B: segment unfiltered, then drop windows whose argmin arrives at or after the encounter. */
+export function bestWindowDropUnsupportedBest(cells, geometry, segmentParams, boundary) {
+    const unfiltered = segmentWindows(toSegmentGrid(cells, geometry), segmentParams);
+    const kept = unfiltered.practical.filter((window) => !argminIsUnsupported(window.argmin, cells, geometry, boundary));
+    const best = [...kept].sort(compareByMinC3)[0];
+    return best === undefined ? null : { c3: best.minC3, argmin: best.argmin };
+}
+function isoDateOfJd(jd) {
+    return new Date((jd - 2440587.5) * 86_400_000).toISOString().slice(0, 10);
+}
+const NEIGHBORS_8 = [
+    [-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1],
+];
+/**
+ * Own conn8 labelling (segment-windows.ts does not expose members). Membership
+ * is the UNFILTERED rule: converged, finite c3, c3 <= live minimum + delta
+ * (or the absolute threshold). `unsupportedMask` is in segment layout.
+ */
+export function labelWindowsWithSupport(grid, segmentParams, unsupportedMask) {
+    const { nDep, nTof, cells } = grid;
+    const threshold = resolveThreshold(liveGridMin(cells), segmentParams).valueKm2S2;
+    const member = new Uint8Array(cells.length);
+    for (let i = 0; i < cells.length; i += 1) {
+        const cell = cells[i];
+        if (cell.converged && cell.c3 !== null && Number.isFinite(cell.c3) && cell.c3 <= threshold)
+            member[i] = 1;
+    }
+    const visited = new Uint8Array(cells.length);
+    const windows = [];
+    for (let seed = 0; seed < cells.length; seed += 1) {
+        if (member[seed] === 0 || visited[seed] === 1)
+            continue;
+        visited[seed] = 1;
+        const stack = [seed];
+        let minC3 = Infinity;
+        let argDep = -1;
+        let argTof = -1;
+        let minDep = Infinity;
+        let maxDep = -Infinity;
+        let minTof = Infinity;
+        let maxTof = -Infinity;
+        let cellCount = 0;
+        let touches = false;
+        while (stack.length > 0) {
+            const idx = stack.pop();
+            const depIdx = idx % nDep;
+            const tofIdx = (idx - depIdx) / nDep;
+            cellCount += 1;
+            if (unsupportedMask[idx] === 1)
+                touches = true;
+            const c3 = cells[idx].c3;
+            if (c3 < minC3 || (c3 === minC3 && (depIdx < argDep || (depIdx === argDep && tofIdx < argTof)))) {
+                minC3 = c3;
+                argDep = depIdx;
+                argTof = tofIdx;
+            }
+            if (depIdx < minDep)
+                minDep = depIdx;
+            if (depIdx > maxDep)
+                maxDep = depIdx;
+            if (tofIdx < minTof)
+                minTof = tofIdx;
+            if (tofIdx > maxTof)
+                maxTof = tofIdx;
+            for (const [dDep, dTof] of NEIGHBORS_8) {
+                const nd = depIdx + dDep;
+                const nt = tofIdx + dTof;
+                if (nd < 0 || nd >= nDep || nt < 0 || nt >= nTof)
+                    continue;
+                const nIdx = nd + nDep * nt;
+                if (member[nIdx] === 1 && visited[nIdx] === 0) {
+                    visited[nIdx] = 1;
+                    stack.push(nIdx);
+                }
+            }
+        }
+        const breadthCells = maxDep - minDep + 1;
+        const depJd = grid.depStartJd + argDep * grid.depCellDays;
+        windows.push({
+            minC3,
+            argmin: { depJd, dateIso: isoDateOfJd(depJd), tofDays: grid.tofMinDays + argTof * grid.tofCellDays },
+            breadthCells,
+            breadthDays: (breadthCells - 1) * grid.depCellDays,
+            cellCount,
+            tofSpanDays: (maxTof - minTof) * grid.tofCellDays,
+            touchesUnsupported: touches,
+        });
+    }
+    windows.sort(compareByMinC3);
+    return windows;
+}
+/** Method C: segment unfiltered, drop any window with at least one member cell arriving at or after the encounter. */
+export function bestWindowDropTouching(cells, geometry, segmentParams, boundary) {
+    const grid = toSegmentGrid(cells, geometry);
+    const mask = unsupportedSegmentIndices(cells, geometry, boundary);
+    const kept = labelWindowsWithSupport(grid, segmentParams, mask).filter((window) => !window.touchesUnsupported);
+    return classifyComponents(kept, segmentParams.bMinCells ?? 2).bestPractical;
+}
+function isSolvable(cell) {
+    return cell.status === 'ok' && cell.selectedBranch !== null;
+}
+export function filterCellsForReadouts(cells, boundary, hideUnsupported) {
+    if (boundary === undefined) {
+        return { cells, hiddenSolvableCellCount: 0, noPreDateCell: false, noPreDateSolution: false };
+    }
+    let hidden = 0;
+    let supportedSolvable = 0;
+    // G-2 fix: over EVERY cell, not just solvable ones — isArrivalAfterEncounter is a
+    // pure arrival-epoch predicate; whether a cell solved is a separate question (see
+    // noPreDateSolution below).
+    let anyPreDateCell = false;
+    for (const cell of cells) {
+        if (!isArrivalAfterEncounter(cell, boundary))
+            anyPreDateCell = true;
+        if (!isSolvable(cell))
+            continue;
+        if (isArrivalAfterEncounter(cell, boundary))
+            hidden += 1;
+        else
+            supportedSolvable += 1;
+    }
+    if (!hideUnsupported) {
+        return { cells, hiddenSolvableCellCount: hidden, noPreDateCell: false, noPreDateSolution: false };
+    }
+    return {
+        cells: cells.filter((cell) => !isArrivalAfterEncounter(cell, boundary)),
+        hiddenSolvableCellCount: hidden,
+        noPreDateCell: !anyPreDateCell,
+        noPreDateSolution: anyPreDateCell && supportedSolvable === 0,
+    };
+}
+function isSelectable(branch) {
+    return branch.converged && branch.refusalReason === undefined;
+}
+/**
+ * Objective: minimum asteroid-departure |v_inf| over every selectable branch of
+ * every cell of every grid. Ties: lower M, then earlier asteroid departure, then
+ * shorter TOF. With the filter on, a branch whose departureAfterSupport is true
+ * is not selectable; a cell counts ONCE in hiddenCount when it had at least one
+ * otherwise-selectable branch and every such branch was hidden. hiddenCount is
+ * reported with the filter off too (the number the filter would hide).
+ */
+export function selectPairedReturn(grids, hideUnsupported) {
+    let earthSpanRefusedCount = 0;
+    let totalCells = 0;
+    let earthSpanCells = 0;
+    let throughSunCount = 0;
+    let hiddenCount = 0;
+    let best = null;
+    for (const [gridIndex, grid] of grids.entries()) {
+        earthSpanRefusedCount += grid.earthSpanRefusedCount;
+        for (const [cellIndex, cell] of grid.cells.entries()) {
+            totalCells += 1;
+            if (cell.status === 'earth-span')
+                earthSpanCells += 1;
+            if (cell.status === 'through-sun')
+                throughSunCount += 1;
+            let otherwiseSelectable = 0;
+            let afterSupportInCell = 0;
+            for (const [branchIndex, branch] of cell.branches.entries()) {
+                if (!isSelectable(branch))
+                    continue;
+                otherwiseSelectable += 1;
+                if (branch.departureAfterSupport === true) {
+                    afterSupportInCell += 1;
+                    if (hideUnsupported)
+                        continue;
+                }
+                const candidate = {
+                    gridIndex,
+                    cellIndex,
+                    branchIndex,
+                    speed: branch.vInfAsteroidDepartureKmps,
+                    M: branch.M,
+                    departure: branch.asteroidDepartureTdbSeconds,
+                    tof: cell.tofDays,
+                };
+                if (best === null ||
+                    candidate.speed < best.speed ||
+                    (candidate.speed === best.speed &&
+                        (candidate.M < best.M ||
+                            (candidate.M === best.M &&
+                                (candidate.departure < best.departure ||
+                                    (candidate.departure === best.departure && candidate.tof < best.tof)))))) {
+                    best = candidate;
+                }
+            }
+            if (otherwiseSelectable >= 1 && afterSupportInCell === otherwiseSelectable)
+                hiddenCount += 1;
+        }
+    }
+    if (best !== null) {
+        return {
+            kind: 'selected',
+            gridIndex: best.gridIndex,
+            cellIndex: best.cellIndex,
+            branchIndex: best.branchIndex,
+            hiddenCount,
+            earthSpanRefusedCount,
+            throughSunCount,
+        };
+    }
+    if (hideUnsupported && hiddenCount >= 1) {
+        return { kind: 'no-supported', hiddenCount, earthSpanRefusedCount };
+    }
+    if (totalCells > 0 && earthSpanCells === totalCells) {
+        return { kind: 'all-earth-span', earthSpanRefusedCount };
+    }
+    return { kind: 'none-converged', earthSpanRefusedCount };
+}

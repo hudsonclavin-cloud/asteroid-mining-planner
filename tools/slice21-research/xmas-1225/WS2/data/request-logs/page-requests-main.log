@@ -1,0 +1,11 @@
+solar-system: 26 requests, 155.0 MB (uncompressed file bytes), fetched more than once: assets/nea-catalog-slice9-BkYibDG0.json x2, tier-sizing-per-body.json x2
+porkchop: 12 requests, 71.3 MB (uncompressed file bytes), fetched more than once: none
+porkchop-body: 12 requests, 71.3 MB (uncompressed file bytes), fetched more than once: none
+compare: 7 requests, 0.1 MB (uncompressed file bytes), fetched more than once: none
+compare-bodies: 11 requests, 79.3 MB (uncompressed file bytes), fetched more than once: none
+about: 5 requests, 0.0 MB (uncompressed file bytes), fetched more than once: none
+earth-moon: 27 requests, 155.0 MB (uncompressed file bytes), fetched more than once: assets/nea-catalog-slice9-BkYibDG0.json x2, tier-sizing-per-body.json x2
+inner-solar-system: 27 requests, 155.0 MB (uncompressed file bytes), fetched more than once: assets/nea-catalog-slice9-BkYibDG0.json x2, tier-sizing-per-body.json x2
+v2-index: 27 requests, 155.0 MB (uncompressed file bytes), fetched more than once: assets/nea-catalog-slice9-BkYibDG0.json x2, tier-sizing-per-body.json x2
+root: 27 requests, 155.0 MB (uncompressed file bytes), fetched more than once: assets/nea-catalog-slice9-BkYibDG0.json x2, tier-sizing-per-body.json x2
+legacy: 19 requests, 9.3 MB (uncompressed file bytes), fetched more than once: none

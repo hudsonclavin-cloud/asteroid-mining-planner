@@ -1,0 +1,39 @@
+asteroid tables: 13 bodies, 1234038 force calls, 722 ms (one-time cost, not per body)
+433        nea   max km: r1 1620000  r2 1580  r3 9.67  r4 8.39 | route gap r4: gbs15 2.8e-3 dp15 3.0e-3 | closure r4 2.2e-3 km | 57 ms
+99942      nea   max km: r1 326000000  r2 35800000  r3 145000  r4 130000 | route gap r4: gbs15 6.3e+1 dp15 5.3e+1 | closure r4 1.8e-1 km | 114 ms
+105140     nea   max km: r1 1840000  r2 3180  r3 4.29  r4 7.62 | route gap r4: gbs15 4.1e-2 dp15 1.2e-2 | closure r4 5.3e-3 km | 111 ms
+163693     nea   max km: r1 1800000  r2 1640  r3 6.12  r4 6.53 | route gap r4: gbs15 3.6e-5 dp15 3.2e-3 | closure r4 1.6e-4 km | 44 ms
+1979 XB    nea   max km: r1 27900000  r2 522  r3 96.9  r4 3.78 | route gap r4: gbs15 3.5e-2 dp15 3.1e-2 | closure r4 2.5e-3 km | 52 ms
+2017 UR52  nea   max km: r1 8260000  r2 4  r3 4.52  r4 5.05 | route gap r4: gbs15 2.0e-4 dp15 4.0e-4 | closure r4 1.2e-7 km | 36 ms
+12P        comet max km: r1 9240000  r2 56.6  r3 4.59  r4 5.15 | route gap r4: gbs15 9.1e-4 dp15 6.2e-4 | closure r4 5.8e-5 km | 38 ms
+2025 VP    nea   max km: r1 43500000  r2 5960  r3 66.8  r4 21.1 | route gap r4: gbs15 1.3e-2 dp15 1.7e-2 | closure r4 3.5e-5 km | 39 ms
+2022 BG4   nea   max km: r1 29400000  r2 19.9  r3 8.14  r4 2.66 | route gap r4: gbs15 1.4e-3 dp15 1.1e-3 | closure r4 4.8e-7 km | 40 ms
+2014 PP69  nea   max km: r1 9220000  r2 2.57  r3 2.8  r4 3.9 | route gap r4: gbs15 2.7e-4 dp15 2.8e-4 | closure r4 7.9e-6 km | 42 ms
+2021 CG6   nea   max km: r1 15200000  r2 599  r3 328  r4 4.38 | route gap r4: gbs15 2.5e-2 dp15 2.8e-2 | closure r4 2.3e-4 km | 34 ms
+2010 KD    nea   max km: r1 1090000  r2 1830  r3 3.23  r4 8.27 | route gap r4: gbs15 1.2e-2 dp15 1.2e-2 | closure r4 9.6e-5 km | 29 ms
+2019 SE9   nea   max km: r1 6290000  r2 652  r3 3.94  r4 5.16 | route gap r4: gbs15 8.3e-3 dp15 4.8e-3 | closure r4 5.5e-5 km | 29 ms
+2024 BB8   nea   max km: r1 4770000  r2 694  r3 13.3  r4 5.17 | route gap r4: gbs15 7.5e-3 dp15 6.2e-3 | closure r4 5.2e-5 km | 29 ms
+2025 KP4   nea   max km: r1 9530000  r2 401000  r3 206  r4 206 | route gap r4: gbs15 4.9e-1 dp15 4.7e-1 | closure r4 7.5e-1 km | 74 ms
+3D         comet max km: r1 21400000  r2 866000  r3 867000  r4 867000 | route gap r4: gbs15 3.6e-3 dp15 6.6e-3 | closure r4 2.8e-3 km | 35 ms
+323P       comet max km: r1 410000000  r2 5770000  r3 5770000  r4 5770000 | route gap r4: gbs15 5.6e-1 dp15 6.1e-1 | closure r4 2.3e-1 km | 61 ms
+2012 UE34  nea   max km: r1 164000000  r2 2760000  r3 11200  r4 14200 | route gap r4: gbs15 1.0e+0 dp15 9.5e-1 | closure r4 1.3e-2 km | 38 ms
+2025 HH    nea   max km: r1 19000000  r2 435000  r3 1450  r4 1810 | route gap r4: gbs15 2.9e-1 dp15 1.2e-1 | closure r4 3.4e-2 km | 38 ms
+2026 BX8   nea   max km: r1 278000000  r2 17500  r3 206  r4 69 | route gap r4: gbs15 2.5e-2 dp15 2.2e-2 | closure r4 1.4e-3 km | 45 ms
+known-good: rung 1 against Kepler, worst 7.29e-1 km (323P)
+known-bad: wrong sign of the indirect term: NEAs under 1e5 km 0 (as built 13); median ratio of largest errors 5949, smallest 9.1 -> caught
+second routes: worst gap share 1.67e-2 (105140 rung 3, 7.18e-2 km); cells at or over 1%: 1 of 80; largest gap 6.61e+1 km (99942 rung 2)
+closure worst 8.64e-1 km; step-floor hits 0
+rung | rung_name | band | bodies | measure | under_1e5_km | under_1e4_km | under_1e3_km | p50_km | p95_km | largest_km
+1 | sun_only | nea | 17 | max over the window | 0 | 0 | 0 | 9528143.0 | 287679285.4 | 325800622.4
+1 | sun_only | comet | 3 | max over the window | 0 | 0 | 0 | 21377855.9 | 370816620.6 | 409643150.0
+2 | plus_planets_and_moon | nea | 17 | max over the window | 13 | 12 | 7 | 1642.6 | 9359580.3 | 35763225.7
+2 | plus_planets_and_moon | comet | 3 | max over the window | 1 | 1 | 1 | 866150.6 | 5278573.3 | 5768842.5
+3 | plus_solar_relativity | nea | 17 | max over the window | 16 | 15 | 14 | 13.3 | 38021.6 | 145446.3
+3 | plus_solar_relativity | comet | 3 | max over the window | 1 | 1 | 1 | 866874.9 | 5281887.1 | 5772444.0
+4 | plus_13_large_asteroids | nea | 17 | max over the window | 16 | 15 | 14 | 7.6 | 37286.7 | 129649.4
+4 | plus_13_large_asteroids | comet | 3 | max over the window | 1 | 1 | 1 | 866701.5 | 5282054.3 | 5772649.1
+rung | rung_name | bodies | ms_per_body_year_p50 | ms_per_body_year_p95 | ms_per_body_year_max | ms_per_body_year_mean | force_calls_per_body_mean | projected_hours_41906_bodies_20_years_one_core_from_the_mean | projected_hours_from_the_slowest_body | ms_per_body_year_mean_at_tol_1e-13
+1 | sun_only | 20 | 0.0744 | 0.1885 | 0.2725 | 0.0887 | 32451 | 0.021 | 0.063 | 0.0816
+2 | plus_planets_and_moon | 20 | 0.8956 | 2.3841 | 2.4338 | 1.0936 | 45226 | 0.255 | 0.567 | 0.7996
+3 | plus_solar_relativity | 20 | 0.9815 | 2.3939 | 2.3967 | 1.1365 | 45224 | 0.265 | 0.558 | 0.8431
+4 | plus_13_large_asteroids | 20 | 1.9714 | 5.5703 | 5.7218 | 2.4660 | 45226 | 0.574 | 1.332 | 1.8994

@@ -1,0 +1,4 @@
+not ok 1 - DLA disclosure, site picker, and band legend render with contours off and on
+# tests 1
+# pass 0
+# fail 1

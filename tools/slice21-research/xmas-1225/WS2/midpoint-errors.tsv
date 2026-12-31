@@ -1,0 +1,11 @@
+body	step_h	midpoints	p50_km	p95_km	max_km	over_0.5_km	over_1_km	max_at_tdb	exactly_half_step	midpoints_outside_2027_2043_2059	max_km_outside	over_0.5_km_outside	vel_p95_mm_s	vel_max_mm_s	passes_0.5_km	earlier_headline	agrees
+sun	24	12783	7.978e-7	3.283e-6	3.875e-6	0	0	2058-11-22 12:00	12783	11688	3.875e-6	0	1.438e-6	1.543e-6	yes	pass (10 of 10 reported)	yes
+mercury	6	51132	1.562e-2	7.629e-2	7.838e-2	0	0	2060-02-05 03:00	51132	46752	7.838e-2	0	3.430e-2	3.544e-2	yes	pass (10 of 10 reported)	yes
+venus	24	12783	1.723e-1	1.817e-1	1.819e-1	0	0	2033-10-01 12:00	12783	11688	1.819e-1	0	1.239e-2	1.241e-2	yes	pass (10 of 10 reported)	yes
+earth	24	12783	4.800e-2	8.226e-2	1.001e-1	0	0	2030-12-24 12:00	12783	11688	1.001e-1	0	4.760e-2	5.633e-2	yes	pass (10 of 10 reported)	yes
+moon	12	25566	1.741e-1	2.914e-1	3.188e-1	0	0	2052-12-06 06:00	25566	23376	3.188e-1	0	2.447e-1	2.835e-1	yes	pass (10 of 10 reported)	yes
+mars	24	12783	4.256e-3	8.716e-3	9.298e-3	0	0	2050-09-07 12:00	12783	11688	9.298e-3	0	2.270e-2	2.318e-2	yes	pass (10 of 10 reported)	yes
+jupiter	6	51132	3.108e-2	3.425e-2	3.489e-2	0	0	2046-12-18 21:00	51132	46752	3.489e-2	0	3.080e-1	3.533e-1	yes	pass (10 of 10 reported)	yes
+saturn	24	12783	1.006e-1	1.773e-1	2.331e-1	0	0	2032-10-08 12:00	12783	11688	2.331e-1	0	1.669e+0	2.012e+0	yes	pass (10 of 10 reported)	yes
+uranus	24	12783	2.564e-1	3.533e-1	3.860e-1	0	0	2058-10-09 12:00	12783	11688	3.860e-1	0	2.370e+0	2.643e+0	yes	pass (10 of 10 reported)	yes
+neptune	24	12783	2.560e-1	3.117e-1	3.229e-1	0	0	2059-02-07 12:00	12783	11688	3.227e-1	0	2.004e+0	2.376e+0	yes	pass (10 of 10 reported)	yes

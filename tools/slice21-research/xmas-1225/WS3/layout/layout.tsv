@@ -1,0 +1,26 @@
+width	state	outcome	control_present	fits	parts_outside_viewport	parts_overlapping	overlaps_a_neighbour	parts_with_cut_text	block_width_px	block_height_px	page_scroll_width_px	base_page_scroll_width_px	viewport_px	detail	screenshot
+382	default	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-default.png
+382	custom-range	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-custom-range.png
+382	refused-edit-after-data	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-refused-edit-after-data.png
+382	KNOWN-BAD control (a 900 px line added to the block)	settled	true	false	1						382	382	382	control's right edge at 935 px	
+382	refused-edit-two-reasons	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-refused-edit-two-reasons.png
+382	refused-url	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-refused-url.png
+382	refused-url-not-a-date	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-refused-url-not-a-date.png
+382	refused-url-59-days	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-refused-url-59-days.png
+382	pin-cleared	settled	true	true	0	0	0	0	312.0	87.0	382	382	382		layout-382-pin-cleared.png
+1024	default	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-default.png
+1024	custom-range	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-custom-range.png
+1024	refused-edit-after-data	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-refused-edit-after-data.png
+1024	refused-edit-two-reasons	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-refused-edit-two-reasons.png
+1024	refused-url	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-refused-url.png
+1024	refused-url-not-a-date	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-refused-url-not-a-date.png
+1024	refused-url-59-days	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-refused-url-59-days.png
+1024	pin-cleared	settled	true	true	0	0	0	0	249.0	145.0	1024	1024	1024		layout-1024-pin-cleared.png
+1440	default	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-default.png
+1440	custom-range	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-custom-range.png
+1440	refused-edit-after-data	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-refused-edit-after-data.png
+1440	refused-edit-two-reasons	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-refused-edit-two-reasons.png
+1440	refused-url	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-refused-url.png
+1440	refused-url-not-a-date	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-refused-url-not-a-date.png
+1440	refused-url-59-days	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-refused-url-59-days.png
+1440	pin-cleared	settled	true	true	0	0	0	0	249.0	145.0	1440	1440	1440		layout-1440-pin-cleared.png

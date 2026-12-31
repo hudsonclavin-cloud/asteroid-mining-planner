@@ -1,0 +1,15 @@
+clone: HEAD 125cdc51395ac2b161da9423b30d9b26ec13ec4a dirty-lines 0 2026-12-26T04:35:10Z host vm node v22.24.0 cores 4
+npm ci exit 0
+before exit 0 2026-12-26T04:47:19Z
+files discovered:    174;files passed:        174;files failed:        0;files LOAD-TIMEOUT:  0;tests passed:        748;tests failed:        0;
+dirty-lines after the before run: 0
+sha256 30ed39fb191206ba672c1f37a310223a0579ded5ebcd7c95b7b3b1a36749b1a5 0001-departure-range-rules.patch
+check ok, applied 0001
+sha256 7a6ed2504eb9686e14afb6416c0c49ca63e017cea81b8d953edb3af94fd45fec 0002-departure-range-control.patch
+check ok, applied 0002
+sha256 82d4b22045294b42bae87c3b2c086d07d6ab25158850d484077b9e587bcbf974 0003-lowest-c3-half-step.patch
+check ok, applied 0003
+after apply: dirty-lines 8
+tree equals prototype head 5978c11 on every file it changed: yes
+after exit 0 2026-12-26T04:59:41Z
+files discovered:    177;files passed:        177;files failed:        0;files LOAD-TIMEOUT:  0;tests passed:        774;tests failed:        0;

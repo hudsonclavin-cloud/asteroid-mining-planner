@@ -1,0 +1,4 @@
+adapter calls 4 max |v1(izzo) - v1(multi-rev)| km/s 0
+kernel dep JD 2464646.500800741 tof days 332 tof seconds given 28684800 against 28684800 difference s 0
+target position difference km 0.00044100891802444146
+departure TDB seconds: from the date string 1131969669.184 from the JD 1131969669.1840143 difference s 0.00001430511474609375
