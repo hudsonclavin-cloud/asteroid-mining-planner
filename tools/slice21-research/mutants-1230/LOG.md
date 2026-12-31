@@ -69,3 +69,13 @@ Started 06:56 with the dispatch's command (`--out` this folder; the input is thi
 | 10:55 | 114 | killed 95, survived 18, timeout 1 | slice 10:28 to 10:39; running (125 result lines) |
 | 11:11 | 126 | killed 105, survived 20, timeout 1 | slice 10:39 to 11:01; running (128 result lines) |
 | 11:27 | 130 | killed 107, survived 22, timeout 1 | slice 11:01 to 11:15; running (132 result lines) |
+| 11:40 | 143 | killed 116, survived 26, timeout 1 | DONE (turn script exit 0); no clone ever needed restoring |
+
+The other worker's quiet turns held the run 06:56 to 07:29 and 07:41 to 08:17; no other wait is in `slices.log`.
+
+## Steps 7 and 8
+
+- Timeout rerun alone in c0 (11:40 to 11:43): `porkchop-view.ts#376` timed out again. `timeouts-rerun.ndjson`.
+- Extra, not asked: `#742` with its full replacement (`full-742.ndjson`): killed by a test. The 143-mutant results are unchanged.
+- c0 and c1 afterwards: only the marker.
+- `make-summary.mjs` wrote the tables and `survivors-1230.csv`; `SUMMARY.md` is the hand-written part followed by the tables.
