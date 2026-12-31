@@ -228,6 +228,16 @@ export interface EphemerisChunkLoader {
   loadBodyStates(bodyId: string, startJd: number, endJd: number): Promise<CanonicalState[]>;
 }
 
+/** The file's sha256 in hex, or null where the browser does not offer it (it does on https and on localhost). */
+async function sha256Hex(bytes: Uint8Array): Promise<string | null> {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) {
+    return null;
+  }
+  const digest = new Uint8Array(await subtle.digest('SHA-256', new Uint8Array(bytes)));
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 function sameRecord(a: HorizonsTupleRecord, b: HorizonsTupleRecord): boolean {
   for (let i = 0; i < 7; i += 1) {
     if (!Object.is(a[i], b[i])) {
@@ -264,14 +274,18 @@ export function createEphemerisChunkLoader(source: EphemerisChunkSource): Epheme
     if (existing) {
       return existing;
     }
-    const started = source.loadChunk(entry.file).then((bytes) => {
+    const started = source.loadChunk(entry.file).then(async (bytes) => {
       const decoded = decodeEphemerisChunk(bytes);
       const last = decoded.records[decoded.records.length - 1];
+      // A chunk file does not name its body, and the shared-node check below cannot see damage in the last chunk of
+      // a range. The manifest's sha256 covers both.
+      const digest = await sha256Hex(bytes);
       if (
         decoded.records.length !== entry.records ||
         decoded.firstJd !== span.startJd ||
         last === undefined ||
-        last[0] !== span.endJd
+        last[0] !== span.endJd ||
+        (digest !== null && digest !== entry.sha256)
       ) {
         throw new EphemerisChunkIntegrityError(`Ephemeris chunk '${entry.file}' does not match its manifest entry`);
       }

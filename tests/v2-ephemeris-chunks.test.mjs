@@ -271,18 +271,51 @@ test('a damaged chunk or a chunk that does not match its manifest entry is an er
     },
   });
   await assert.rejects(chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), integrity);
-  // The later chunk's first node no longer equals the earlier chunk's last node.
+  // The later chunk's first node no longer equals the earlier chunk's last node, in a file the manifest does name.
+  const altered = (bytes) => {
+    const copy = bytes.slice();
+    copy[32 + 7 * 3653] ^= 0x01; // lowest byte of the first x value
+    return copy;
+  };
   damaged = recordingSource({
-    alter: (file, bytes) => {
-      if (file !== 'earth-2030-2039.bin') return bytes;
-      const copy = bytes.slice();
-      copy[32 + 7 * 3653] ^= 0x01; // lowest byte of the first x value
-      return copy;
+    alter: (file, bytes) => (file === 'earth-2030-2039.bin' ? altered(bytes) : bytes),
+    alterManifest: (manifest) => {
+      const bytes = altered(new Uint8Array(fs.readFileSync(path.join(chunkDir, 'earth-2030-2039.bin'))));
+      manifest.bodies.earth.chunks['2030-2039'].sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+      return manifest;
     },
   });
-  await assert.rejects(chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', SHARED_NODE_JD - 5, SHARED_NODE_JD + 5), integrity);
+  await assert.rejects(
+    chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', SHARED_NODE_JD - 5, SHARED_NODE_JD + 5),
+    (error) => integrity(error) && /disagree at their shared node/.test(error.message),
+  );
   // An unknown encoding is refused before any chunk is read.
   damaged = recordingSource({ alterManifest: (manifest) => ({ ...manifest, encoding: 'something-else' }) });
   await assert.rejects(chunks.createEphemerisChunkLoader(damaged.source).loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), integrity);
   assert.deepEqual(damaged.log.chunks, []);
+});
+
+test('a file that is not the one the manifest names is refused, even when its shape and its shared nodes fit', async () => {
+  const notTheFile = (error) => {
+    assert.ok(error instanceof chunks.EphemerisChunkIntegrityError, `expected an integrity error, got ${error}`);
+    assert.match(error.message, /does not match its manifest entry/);
+    return true;
+  };
+  const load = (options) => chunks.createEphemerisChunkLoader(recordingSource(options).source)
+    .loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_LAST_JD);
+  // Control: the committed files load.
+  assert.equal((await load({})).length, 5479);
+  // One bit in the last chunk of the range moves Earth from 2040-07-19 on, and no later chunk is there to disagree.
+  await assert.rejects(load({
+    alter: (file, bytes) => {
+      if (file !== 'earth-2040-2049.bin') return bytes;
+      const copy = bytes.slice();
+      copy[32 + 3 * 3654 + 200] ^= 0x01;
+      return copy;
+    },
+  }), notTheFile);
+  // Venus in every Earth file: same step, same dates, same record counts, and the shared nodes agree.
+  await assert.rejects(load({
+    alter: (file) => new Uint8Array(fs.readFileSync(path.join(chunkDir, file.replace('earth-', 'venus-')))),
+  }), notTheFile);
 });
