@@ -33,3 +33,25 @@ Run through `guarded.mjs` (the QUIET / IDLE order of `laptop-turns.mjs`), both c
   181 is the dispatch's count. Total test time 3,782 s (c0) and 3,781 s (c1).
 - A QUIET request (stamped 05:53:04) arrived while the baselines ran. A baseline is not paused; the other worker had to
   wait until 06:34:00, about 41 minutes.
+
+## Step 4: controls (clone c0, one after the other, through `guarded.mjs`)
+
+- Waited for the other worker's quiet turn (06:34:33 to 06:44:18).
+- Positive: `porkchop-view.ts#185` **killed** by `tests/v2-porkchop-honesty.test.mjs` (`killKind` test, 15 s). Still at its
+  stored place (line 323); it did not have to be moved. `control-positive.ndjson`.
+- Identity (same mutant, replacement equal to original): **survived** all 9 test files that execute the function (688 s).
+  `control-identity.ndjson`.
+- c0 afterwards: only the marker.
+- A surviving mutant of `porkchop-view.ts` can therefore take over 11 minutes. The runner looks at `--max-seconds` between
+  mutants only, so a slice (and the other worker's wait) can run well past ten minutes.
+
+## Step 5: run
+
+Started 06:56 with the dispatch's command (`--out` this folder; the input is this folder's copy, same sha256).
+`full-742.mjs` built the full-length `#742` meanwhile (no test run): the runner's 200 characters are the start of the 5,453.
+
+| time (UTC) | done / 143 | outcomes | notes |
+|---|---|---|---|
+| 07:12 | 0 | none | waiting since 06:56: a quiet turn is on (requested 06:48) |
+| 07:28 | 0 | none | still waiting on the quiet turn requested 06:48 (40 min) |
+| 07:44 | 10 | killed 9, survived 1 | quiet turn over 07:29; first slice 07:29 to 07:41 (both time-box); quiet again (requested 07:34) |
