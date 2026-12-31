@@ -1,0 +1,67 @@
+{
+  "generator": "tools/ephemeris-chunks/measure-errors.mjs",
+  "truth": "tools/slice21-research/xmas-1225/WS2/data/midpoint-truth",
+  "what": "Largest distance between the interpolated position and JPL Horizons at the middle of any step, km",
+  "bodies": {
+    "sun": {
+      "stepHours": 24,
+      "midpoints": 12783,
+      "maxKm": 0.000003875065585326216,
+      "maxAt": "2058-11-22 12:00 TDB"
+    },
+    "mercury": {
+      "stepHours": 6,
+      "midpoints": 51132,
+      "maxKm": 0.07838296152568984,
+      "maxAt": "2060-02-05 03:00 TDB"
+    },
+    "venus": {
+      "stepHours": 24,
+      "midpoints": 12783,
+      "maxKm": 0.18189064027984922,
+      "maxAt": "2033-10-01 12:00 TDB"
+    },
+    "earth": {
+      "stepHours": 24,
+      "midpoints": 12783,
+      "maxKm": 0.10009847714073689,
+      "maxAt": "2030-12-24 12:00 TDB"
+    },
+    "moon": {
+      "stepHours": 12,
+      "midpoints": 25566,
+      "maxKm": 0.31879415547393486,
+      "maxAt": "2052-12-06 06:00 TDB"
+    },
+    "mars": {
+      "stepHours": 24,
+      "midpoints": 12783,
+      "maxKm": 0.00929795658343792,
+      "maxAt": "2050-09-07 12:00 TDB"
+    },
+    "jupiter": {
+      "stepHours": 6,
+      "midpoints": 51132,
+      "maxKm": 0.03488874034205385,
+      "maxAt": "2046-12-18 21:00 TDB"
+    },
+    "saturn": {
+      "stepHours": 24,
+      "midpoints": 12783,
+      "maxKm": 0.23314574477080982,
+      "maxAt": "2032-10-08 12:00 TDB"
+    },
+    "uranus": {
+      "stepHours": 24,
+      "midpoints": 12783,
+      "maxKm": 0.3859914965310645,
+      "maxAt": "2058-10-09 12:00 TDB"
+    },
+    "neptune": {
+      "stepHours": 24,
+      "midpoints": 12783,
+      "maxKm": 0.3228919136748037,
+      "maxAt": "2059-02-07 12:00 TDB"
+    }
+  }
+}
