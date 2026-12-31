@@ -13,6 +13,7 @@ import {
   type CanonicalState,
   type FrameId,
 } from '../core/index.js';
+import { loadOnce } from './resource-once.js';
 
 export type Slice9Inv014Tier = 'visualization-tier' | 'planning-tier' | 'not-kepler-safe';
 export type Slice9AnchorSource = 'sbdb' | 'horizons-reanchor' | 'stale-unanchored';
@@ -485,12 +486,14 @@ export function ingestSlice9Fixture(fixture: Slice9Fixture): Slice9CanonicalFixt
   };
 }
 
-export async function loadSlice9NeaCatalogFixture(): Promise<Slice9CanonicalFixture> {
-  const response = await fetch(slice9NeaCatalogFixtureUrl);
-  if (!response.ok) {
-    throw new Error(`Failed to load Slice 9 NEA catalog fixture: ${response.status} ${response.statusText}`);
-  }
+export function loadSlice9NeaCatalogFixture(): Promise<Slice9CanonicalFixture> {
+  return loadOnce(String(slice9NeaCatalogFixtureUrl), async () => {
+    const response = await fetch(slice9NeaCatalogFixtureUrl);
+    if (!response.ok) {
+      throw new Error(`Failed to load Slice 9 NEA catalog fixture: ${response.status} ${response.statusText}`);
+    }
 
-  const fixture = await response.json() as Slice9Fixture;
-  return ingestSlice9Fixture(fixture);
+    const fixture = await response.json() as Slice9Fixture;
+    return ingestSlice9Fixture(fixture);
+  });
 }
