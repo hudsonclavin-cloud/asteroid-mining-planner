@@ -1,7 +1,7 @@
 # STATUS.md — Aster Project Current State
 
 > Updated at the end of each session. Keep it short; agents read this before acting.
-> **Refreshed 2026-12-30 on branch `s21-lock`, cut from `origin/main` at `eba8f36` (PR #69, `s22-evidence-1227`). This branch carries the Slice 21 founding document, locked by Hudson on 2026-12-30, then this STATUS commit, last. It is 0 commits behind `origin/main`. No product file changes.**
+> **Refreshed 2026-12-31 on branch `s21-mutants-1230`, cut from `origin/main` at `7d844e3` (PR #70, `s21-lock`). This branch carries the results of the last 143 mutants, evidence only, then this STATUS commit, last. It is 0 commits behind `origin/main`. No product file changes.**
 > **Rewritten 2026-08-02 (`S16-CLOSE-2026-08-02-A`); current state corrected 2026-08-04 (`S-STATUS-TRUTHFIX-2026-08-04-A`); truth-refreshed 2026-08-07 (`S-HYGIENE-2026-08-07-A`); truth-refreshed 2026-08-10 after Front A close; truth-refreshed 2026-08-12 after the Front B batch run (`S-S17-FRONTB-BATCH-2026-08-11-A`); truth-refreshed 2026-08-13 after Batch 2 ship (`S-S17-BATCH2-2026-08-12-A`).** If HEAD does not match the table below,
 > update this file before believing it. A stale STATUS forced a session-start stop-gate once
 > already (audit L3-1) — that is why this section exists.
@@ -31,13 +31,13 @@ git diff e574724 s21-carried-partc -- src/v2/core   (comment lines only)
 
 | Item | Commit | State |
 |---|---|---|
-| origin/main before this record | `eba8f36` | `eba8f36 Merge pull request #69 from hudsonclavin-cloud/s22-evidence-1227` |
-| This record | branch `s21-lock` | Merge-base with `origin/main`: `eba8f36`; 0 commits behind. The commit that adds `src/v2/SLICE_21_FOUNDING.md` (made by Hudson, so its SHA is not known here), then this STATUS commit, last |
-| Previous record | branch `s22-evidence-1227` | From merge-base `0555bd6`: the evidence of the burn, the JPL pull and the porkchop sweep, then STATUS `65d2695`; merged as PR #69 |
+| origin/main before this record | `7d844e3` | `7d844e3 Merge pull request #70 from hudsonclavin-cloud/s21-lock` |
+| This record | branch `s21-mutants-1230` | Merge-base with `origin/main`: `7d844e3`; 0 commits behind. `4722661` to `f3264ae`: the 143 mutants left from 2026-12-10 (`tools/slice21-research/mutants-1230/`), then this STATUS commit, last |
+| Previous record | branch `s21-lock` | From merge-base `eba8f36`: `124ce53` adds `src/v2/SLICE_21_FOUNDING.md`, then STATUS `da6f10a`; merged as PR #70 |
 
 **Session-start match rule (worktrees, SLICE_20 §9.6).** Run the AGENTS.md §2 gate in the canonical tree after `git fetch origin`. `origin/main` matches this record when it is (i) the SHA in the first row, (ii) the last commit of the branch in the second row, or (iii) a merge commit whose first parent is the first-row SHA and whose second parent is a commit on the branch named in the second row whose subject begins `docs(status):` (a STATUS commit cannot name its own SHA). A feature worktree is created from that `origin/main`; its own HEAD is not compared with this file. Every branch that merges to main ends with a STATUS commit, so the record stays current across merges. A merge without one makes the next session stop; the remedy is a STATUS refresh, never a waived gate.
-**Merged since the prior record (`origin/main` was `0555bd6`), oldest first:** `eba8f36` PR #69 s22-evidence-1227: research evidence only, and its STATUS commit `65d2695`.
-**Open work not on main:** branch `s21-lock` (this record). Then, in Slice 21's order: dispatch `S21_3A_POSITION_DATA_2026-12-30` (Front 3: position data to 2060, the loader, one fetch per file, the Sun's place on the 3D page), its four-lens audit (3b), the porkchop date range (Front 4), catalog identity (Front 5), the slice end (Front 6). Beside it, `S21_MUTANTS_REST_2026-12-30`: the 143 mutants left from 2026-12-10. WS2-R7 waits on Hudson's answer about the Slice 13 Phase F reports.
+**Merged since the prior record (`origin/main` was `eba8f36`), oldest first:** `7d844e3` PR #70 s21-lock: the Slice 21 founding document and its STATUS commit `da6f10a`.
+**Open work not on main:** branch `s21-mutants-1230` (this record) and branch `s21-3a` (Front 3: position data to 2060, the loader, one fetch per file, the Sun's place on the 3D page), built and pushed for CI, **not to be merged before its audit** (dispatch `S21_3B_AUDIT_2026-12-31`). Then the porkchop date range (Front 4), catalog identity (Front 5) and the slice end (Front 6). WS2-R7 waits on Hudson's answer about the Slice 13 Phase F reports.
 **Deploy boundary:** the checked-in `docs/` tree is the deploy payload. Entry bundles in `docs/` since `e672c6f` (built from `3695966`, whose short SHA is the porkchop bundle's `buildId`), on `main` since PR #68 (the live bundle name is not yet confirmed in a browser): `aboutV2-Bem8ItyB.js`, `compareV2-mpDsbPw6.js`, `porkchopV2-f97AYgQz.js`, `solarSystemV2-Dq_-KAMU.js`. The legacy page loads `legacy-CyowyAVI.js` and `physics.worker.js?v=11`, and `docs/legacy/` now holds `nhats-snapshot.json` (2,607,102 bytes) and `nhats-snapshot.provenance.json`. `docs/lambert-screen-cache.json` is schemaVersion 2 (no `bestWindows`): 8,081,586 bytes raw, 1,112,999 gzipped. On the wire (GitHub Pages, measured 2026-11-19): 1,167,454 bytes.
 Solar-system ephemeris window 2026-12-15..2027-05-14 TDB (JD 2461389.5..2461539.5), rolled by `S21_0A` (PR #55); refresh due before 2027-05-14. A refresh must update `tools/slice21-research/sky-roll/provenance.json` in the same commit as the data, or `tests/v2-rolling-provenance.test.mjs` fails.
 **Root/legacy boundary:** `docs/index.html` redirects to `/v2/solar-system/`; `docs/legacy/index.html` has `noindex, nofollow` and the Slice 19.5 legacy banner linking to the current v2 tool.
@@ -779,4 +779,14 @@ Written by Nova. This record is the newer one where it differs from the records 
 - **Checked for the lock (Nova, cloud).** The burn's four loader patches apply to `eba8f36`. All 40 data chunks rebuilt from Night A's raw answers equal the burn's, which came from a separate pull.
 - **Found while preparing.** The 3D page draws the Sun relative to the solar system's barycentre and everything else relative to the Sun's centre: 747,027 km off on the first day of the current sky data. No test covers it. It is fixed in dispatch 3a.
 - **Mutants.** Of the 151 left from 2026-12-10, 8 no longer exist and 143 were moved to today's source by their full text.
+- **Not changed here:** product code, tests, `docs/`. CI on the pull request is the check.
+
+## Record 2026-12-31 — the last 143 mutants (branch `s21-mutants-1230`)
+
+Written by Nova. This record is the newer one where it differs from the records above. Evidence only; no product file changes and nothing is ruled by it.
+
+- **Run.** Dispatch `S21_MUTANTS_REST_2026-12-30B`, one Sonnet worker on Hudson's laptop, started by an advisor session under the AGENTS §2.1 amendment of 2026-12-06. Both controls were right. Nova recounted the raw results: 143 of 143, 116 killed (53 by the compiler, 63 by a test), 26 survived, 1 timeout that timed out again alone. OQ-21-11 is closed; judging the survivors stays with Slice 22.
+- **Real gaps, in the worker's view (7, all in `src/v2/porkchop/porkchop-view.ts`):** `#503`, `#424`, `#219`, `#278`, `#799`, `#677`, `#632`. They are drawing code: for example, no test notices the heatmap drawn with width and height swapped (`#503`). The other 19 change nothing a user could see.
+- **A fault in the runner.** It keeps 200 characters of a replacement text, so a longer argument swap is applied as broken code and counted as a compiler kill. 59 of the 539 kills over the three runs are of that kind, and 58 of them were not rerun. They say nothing about the tests. Fix the runner before its next use, then rerun the 58.
+- **Combined, 1,036 mutants over three runs:** 539 killed (59 of them invalid, see above), 494 survived, 3 timeouts. The older survivors were measured against the tests of their day.
 - **Not changed here:** product code, tests, `docs/`. CI on the pull request is the check.
