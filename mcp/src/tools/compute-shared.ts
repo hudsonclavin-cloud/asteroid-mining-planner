@@ -9,6 +9,7 @@ import { interpolateBodyStateSeries } from '../../../src/v2/core/interpolators/h
 import { propagateKeplerianStateVectors } from '../../../src/v2/core/propagators/keplerian.js';
 import { type CanonicalState } from '../../../src/v2/core/types.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../../src/v2/core/units.js';
+import { TDB_MINUS_UTC_SECONDS } from '../../../src/v2/core/units/utc-to-tdb.js';
 import {
   type LaunchVehicle,
   deliveredMassKg,
@@ -134,16 +135,14 @@ export function utcMidnightToJdTdb(utcDate: string): number {
   }
   const utcSecondsSinceUnix = utcMillis / 1000;
   const unixToJ2000Seconds = 946_728_000;
-  const tdbMinusUtcSeconds = 69.184;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + tdbMinusUtcSeconds;
+  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
   return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
 }
 
 export function jdTdbToUtcDateString(jdTdb: number): string {
   const tdbSecondsSinceJ2000 = (jdTdb - J2000_TDB_JULIAN_DATE) * SECONDS_PER_DAY;
   const unixToJ2000Seconds = 946_728_000;
-  const tdbMinusUtcSeconds = 69.184;
-  const utcMillis = (tdbSecondsSinceJ2000 - tdbMinusUtcSeconds + unixToJ2000Seconds) * 1000;
+  const utcMillis = (tdbSecondsSinceJ2000 - TDB_MINUS_UTC_SECONDS + unixToJ2000Seconds) * 1000;
   return new Date(utcMillis).toISOString().slice(0, 10);
 }
 

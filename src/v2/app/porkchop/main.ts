@@ -1,6 +1,6 @@
 import { h, render } from 'preact';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
+import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import { C3_GRID_SAMPLING_DISCLOSURE, formatJdC3GridLabel } from '../../boundary/c3-grid.js';
 import type { AsteroidOrbitalElements } from '../../core/constants/asteroids.js';
 import {
@@ -26,6 +26,7 @@ import {
   type SpacecraftDvBudget,
 } from '../../porkchop/launch-vehicles.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
 import { C3Value, type GridDescriptor } from '../design/components/C3Value.js';
 import { FeasibilityBadge } from '../design/components/FeasibilityBadge.js';
 import { NearZeroC3Badge } from '../design/components/NearZeroC3Badge.js';
@@ -127,10 +128,6 @@ if (!(mount instanceof HTMLElement)) {
 const DEFAULT_BODY_ID = 'asteroid-2020 FK3';
 // Recognizable numbered comparison, one click away (Hudson's option-3 call).
 const APOPHIS_BODY_ID = 'asteroid-99942';
-const HORIZONS_FIXTURE_URL = new URL(
-  '../../data/horizons-inner-solar-system-2026-2040.json',
-  import.meta.url,
-);
 const ABOUT_ROUTE = '../about/';
 const FK3_TOUR_REPLAY_SESSION_KEY = 'aster.fk3TourReplay';
 
@@ -429,7 +426,7 @@ const vehicleKey = (vehicle: LaunchVehicle): string => `${vehicle.name} — ${ve
 
 function jdTdbToUtcDateString(jdTdb: number): string {
   const tdbSecondsSinceJ2000 = (jdTdb - J2000_TDB_JULIAN_DATE) * SECONDS_PER_DAY;
-  const utcMillis = (tdbSecondsSinceJ2000 - 69.184 + 946_728_000) * 1000;
+  const utcMillis = (tdbSecondsSinceJ2000 - TDB_MINUS_UTC_SECONDS + 946_728_000) * 1000;
   return new Date(utcMillis).toISOString().slice(0, 10);
 }
 
@@ -455,8 +452,7 @@ function utcMidnightToJdTdb(utcDate: string): number {
   }
   const utcSecondsSinceUnix = utcMillis / 1000;
   const unixToJ2000Seconds = 946_728_000;
-  const tdbMinusUtcSeconds = 69.184;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + tdbMinusUtcSeconds;
+  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
   return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
 }
 
@@ -575,17 +571,8 @@ function sameTourAnchorRect(left: TourAnchorRect | null, right: TourAnchorRect |
   );
 }
 
-async function loadLongWindowEarthSeries() {
-  const response = await fetch(HORIZONS_FIXTURE_URL);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to load long-window Horizons fixture: ${response.status} ${response.statusText}`,
-    );
-  }
-
-  const fixture = (await response.json()) as HorizonsFixture;
-  const horizonsStates = ingestSlice2Fixture(fixture);
-  return horizonsStates.earth.map((sample) => sample.state);
+function loadLongWindowEarthSeries() {
+  return loadEarthLongWindowStates();
 }
 
 function PorkchopDedicatedPage() {

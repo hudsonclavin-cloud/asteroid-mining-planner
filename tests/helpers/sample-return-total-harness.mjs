@@ -16,6 +16,7 @@ import { after, before } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { render } from 'preact';
 import { runTsc } from './run-tsc.mjs';
+import { ephemerisChunkResponse } from './ephemeris-chunk-fetch.mjs';
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export let tempOutDir;
@@ -692,6 +693,8 @@ export function installHarness(tempName) {
     globalThis.fetch = async (input) => {
       const url = String(input);
       if (url.includes('horizons-inner-solar-system-2026-2040')) return jsonResponse(fixtures.earth);
+      const ephemerisChunk = ephemerisChunkResponse(url);
+      if (ephemerisChunk) return ephemerisChunk;
       if (url.includes('nea-catalog-slice9')) return jsonResponse(fixtures.catalog);
       if (url.includes('tier-sizing-per-body')) return jsonResponse(fixtures.tiers);
       if (url.includes('validation-provenance')) return jsonResponse(fixtures.provenance);

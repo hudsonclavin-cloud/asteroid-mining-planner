@@ -2,6 +2,7 @@ import { h, render, type ComponentChildren, type VNode } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { SLICE9_NEA_CATALOG_TOTAL_BODIES } from '../../boundary/slice9-nea-catalog.js';
 import { renderAboutAuditItems, type ArtifactLink } from './audit-copy.js';
+import { positionErrorList, type PositionErrorDoc } from './position-error-copy.js';
 import { installGlobalFocusStyle } from '../design/global-style.js';
 
 installGlobalFocusStyle();
@@ -13,6 +14,7 @@ if (!(mount instanceof HTMLElement)) {
 }
 
 const PROVENANCE_URL = new URL('../../data/validation-provenance.json', import.meta.url);
+const POSITION_ERRORS_URL = new URL('../../data/ephemeris-chunks/errors.json', import.meta.url);
 const ROUTES = {
   '/v2/porkchop/': '../porkchop/',
   '/v2/solar-system/': '../solar-system/',
@@ -249,7 +251,13 @@ function firstPercent(value: string): string {
   return value.split(' ')[0] ?? value;
 }
 
-function ValidationSection({ doc }: { readonly doc: ProvenanceDoc | null }): VNode {
+function ValidationSection({
+  doc,
+  positionErrors,
+}: {
+  readonly doc: ProvenanceDoc | null;
+  readonly positionErrors: string | null;
+}): VNode {
   const singleRevPrecision = noteById(doc, 'lambert-m0').split(' — ')[0].toLowerCase();
   const multiRevMagnitude = compactScientific(valueById(doc, 'lambert-multirev-magnitude'));
   const strictMax = firstPercent(valueById(doc, 'cost-oracle-strict'));
@@ -274,6 +282,13 @@ function ValidationSection({ doc }: { readonly doc: ProvenanceDoc | null }): VNo
       observedScope,
       ' — a figure the tool discloses rather than hides.',
     ),
+    positionErrors === null
+      ? null
+      : paragraph(
+          'Planet positions come from JPL Horizons. Aster stores the Sun, the Moon and the eight planets at fixed steps from 2026 to 2060 and interpolates between them. Largest difference from JPL at the middle of any step, in km: ',
+          positionErrors,
+          '. The launch search uses Earth.',
+        ),
     paragraph(
       'Every number here carries its source file and commit in the validation panel beside the porkchop, and in the held-out validation report.',
     ),
@@ -314,6 +329,31 @@ function AboutPage(): VNode {
         if (!cancelled) {
           setDoc(json);
         }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Without the measured errors the paragraph that states them is left out.
+  const [positionErrors, setPositionErrors] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(POSITION_ERRORS_URL.href)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`position errors fetch failed: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((json: PositionErrorDoc) => {
+        if (!cancelled) {
+          setPositionErrors(positionErrorList(json));
+        }
+      })
+      .catch((error) => {
+        console.error('Failed to load the measured position errors:', error);
       });
     return () => {
       cancelled = true;
@@ -449,7 +489,7 @@ function AboutPage(): VNode {
           h('a', { href: REPO_ROOT_URL, style: INLINE_LINK_STYLE }, 'Browse the full repository →'),
         ),
       ),
-      h(ValidationSection, { doc }),
+      h(ValidationSection, { doc, positionErrors }),
     ),
   );
 }

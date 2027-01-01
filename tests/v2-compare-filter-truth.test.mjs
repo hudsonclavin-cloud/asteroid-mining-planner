@@ -12,6 +12,7 @@ import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { render } from 'preact';
 import { runTsc } from './helpers/run-tsc.mjs';
+import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -547,6 +548,8 @@ test('mounted compare page: the checkbox flips the URL and the rows', async () =
     requestAnimationFrame: (callback) => setTimeout(() => callback(Date.now()), 0),
     cancelAnimationFrame: clearTimeout,
     fetch: async (url) => {
+      const ephemerisChunk = ephemerisChunkResponse(url);
+      if (ephemerisChunk) return ephemerisChunk;
       const key = Object.keys(files).find((name) => String(url).includes(name));
       if (!key) throw new Error(`unexpected fetch ${url}`);
       return jsonResponse(files[key]);
@@ -611,6 +614,8 @@ async function mountComparePage(m, search, tag) {
     requestAnimationFrame: (callback) => setTimeout(() => callback(Date.now()), 0),
     cancelAnimationFrame: clearTimeout,
     fetch: async (url) => {
+      const ephemerisChunk = ephemerisChunkResponse(url);
+      if (ephemerisChunk) return ephemerisChunk;
       const key = Object.keys(files).find((name) => String(url).includes(name));
       if (!key) throw new Error(`unexpected fetch ${url}`);
       return jsonResponse(files[key]);

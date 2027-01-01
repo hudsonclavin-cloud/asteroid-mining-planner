@@ -8,10 +8,10 @@
 import type { LambertScreenResult } from '../boundary/lambert-screen-cache.js';
 import type { TierAssignment } from '../boundary/tier-assignments.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../core/units.js';
+import { TDB_MINUS_UTC_SECONDS } from '../core/units/utc-to-tdb.js';
 import { type EligibilityPart, isFailing, isNotAValidTarget, orbitSupportPart } from './eligibility.js';
 
 const UNIX_TO_J2000_SECONDS = 946_728_000;
-const TDB_MINUS_UTC_SECONDS = 69.184;
 
 /** UTC midnight of 'YYYY-MM-DD' as a TDB Julian date, by the arithmetic the MCP uses. */
 function utcMidnightToJdTdb(utcDate: string): number {

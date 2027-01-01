@@ -1,9 +1,10 @@
 import { h, render } from 'preact';
 import { loadSlice9NeaCatalogFixture } from '../solar-system/loader.js';
-import { ingestSlice2Fixture, type HorizonsFixture } from '../../boundary/horizons.js';
+import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import { createPorkchopClient } from '../../porkchop/porkchop-client.js';
 import { PorkchopView } from '../../porkchop/porkchop-view.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 
 const mount = document.getElementById('app');
@@ -19,10 +20,6 @@ const VALIDATED_TARGET = {
   tofDays: 1095.75,
   expectedC3: 1781.29,
 } as const;
-const HORIZONS_FIXTURE_URL = new URL(
-  '../../data/horizons-inner-solar-system-2026-2040.json',
-  import.meta.url,
-);
 
 function utcMidnightToJdTdb(utcDate: string): number {
   const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
@@ -31,22 +28,12 @@ function utcMidnightToJdTdb(utcDate: string): number {
   }
   const utcSecondsSinceUnix = utcMillis / 1000;
   const unixToJ2000Seconds = 946_728_000;
-  const tdbMinusUtcSeconds = 69.184;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + tdbMinusUtcSeconds;
+  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
   return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
 }
 
-async function loadLongWindowEarthSeries() {
-  const response = await fetch(HORIZONS_FIXTURE_URL);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to load long-window Horizons fixture: ${response.status} ${response.statusText}`,
-    );
-  }
-
-  const fixture = (await response.json()) as HorizonsFixture;
-  const horizonsStates = ingestSlice2Fixture(fixture);
-  return horizonsStates.earth.map((sample) => sample.state);
+function loadLongWindowEarthSeries() {
+  return loadEarthLongWindowStates();
 }
 
 async function mountPorkchopSmoke(): Promise<void> {

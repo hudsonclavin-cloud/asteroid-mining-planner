@@ -22,6 +22,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { h, render } from 'preact';
 import { runTsc } from './helpers/run-tsc.mjs';
+import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tempOutDir = path.join(repoRoot, '.tmp-tests', 'v2-return-leg-panel');
@@ -486,6 +487,8 @@ before(async () => {
   globalThis.fetch = async (input) => {
     const url = String(input);
     if (url.includes('horizons-inner-solar-system-2026-2040')) return jsonResponse(fixtures.earth);
+    const ephemerisChunk = ephemerisChunkResponse(url);
+    if (ephemerisChunk) return ephemerisChunk;
     if (url.includes('nea-catalog-slice9')) return jsonResponse(fixtures.catalog);
     if (url.includes('tier-sizing-per-body')) return jsonResponse(fixtures.tiers);
     if (url.includes('validation-provenance')) return jsonResponse(fixtures.provenance);

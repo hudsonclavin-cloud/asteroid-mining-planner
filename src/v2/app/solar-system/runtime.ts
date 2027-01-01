@@ -1548,6 +1548,17 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
   function getHeliocentricState(bodyId: BodyId, tdbSeconds: number): CanonicalState {
     const nativeState = getNativeState(bodyId, tdbSeconds);
 
+    if (bodyId === 'sun') {
+      // A heliocentric scene has the Sun at its origin. The stored Sun series is relative to the solar system's
+      // barycentre (Slice 2), so it is not a position in this scene; it still bounds the page's time range above.
+      return {
+        positionM: { x: 0, y: 0, z: 0 },
+        velocityMps: { x: 0, y: 0, z: 0 },
+        frame: FRAME_HELIO_J2000_ICRF,
+        tdbSeconds,
+      };
+    }
+
     if (bodyId === 'moon') {
       // INV-004 is asserted in unit tests on heliocentric-frame inputs where the bound is
       // meaningful; asserting it on native-frame inputs would fail by floating-point
