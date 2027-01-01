@@ -132,3 +132,12 @@ test('yearly files join on the day they share, and stop when they disagree there
   const gap = { id: 'd', records: [record(3.5, 12)] };
   assert.throws(() => joinFiles([early, gap], 'body'), /does not start on the day/);
 });
+
+test('the regenerated files are the committed ones, byte for byte', () => {
+  const committed = path.join(repoRoot, 'src', 'v2', 'data', 'ephemeris-chunks');
+  const names = fs.readdirSync(first).filter((name) => name !== 'PROVENANCE.json').sort();
+  assert.equal(names.filter((name) => name.endsWith('.bin')).length, 40);
+  for (const name of names) {
+    assert.ok(fs.readFileSync(path.join(first, name)).equals(fs.readFileSync(path.join(committed, name))), `${name} differs`);
+  }
+});

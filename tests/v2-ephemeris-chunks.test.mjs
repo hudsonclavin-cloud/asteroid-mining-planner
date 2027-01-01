@@ -324,3 +324,96 @@ test('a file that is not the one the manifest names is refused, even when its sh
     alter: (file) => new Uint8Array(fs.readFileSync(path.join(chunkDir, file.replace('earth-', 'venus-')))),
   }), notTheFile);
 });
+
+test('one second before the first node is refused', async () => {
+  const { source, log } = recordingSource();
+  const loader = chunks.createEphemerisChunkLoader(source);
+  await assert.rejects(loader.loadBodyRecords('earth', FIXTURE_FIRST_JD - 1 / 86_400, FIXTURE_FIRST_JD + 5), (error) => {
+    assert.equal(error.refusal?.reason, 'before-data');
+    return true;
+  });
+  assert.deepEqual(log.chunks, []);
+});
+
+test('a browser that offers no hash still loads the committed files', async () => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+  Object.defineProperty(globalThis, 'crypto', { value: {}, configurable: true });
+  try {
+    assert.equal(globalThis.crypto.subtle, undefined);
+    const loader = chunks.createEphemerisChunkLoader(recordingSource().source);
+    await assert.doesNotReject(async () => {
+      assert.equal((await loader.loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_LAST_JD)).length, 5479);
+    });
+  } finally {
+    Object.defineProperty(globalThis, 'crypto', descriptor);
+  }
+});
+
+test('a manifest fetch that failed is tried again', async () => {
+  const { source } = recordingSource();
+  let calls = 0;
+  const loader = chunks.createEphemerisChunkLoader({
+    ...source,
+    loadManifest: async () => {
+      calls += 1;
+      if (calls === 1) throw new Error('test refusal of the manifest');
+      return source.loadManifest();
+    },
+  });
+  await assert.rejects(loader.loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), /test refusal/);
+  await assert.doesNotReject(loader.loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5));
+  assert.equal(calls, 2);
+});
+
+test('a manifest this loader would misread is refused before any data file is asked for', async () => {
+  const cases = {
+    'an ecliptic frame': (m) => { m.frame = 'ECLIPTIC/J2000'; },
+    'another time scale': (m) => { m.timeScale = 'UTC'; },
+    'positions in au': (m) => { m.units.position = 'au'; },
+    'velocities in au/d': (m) => { m.units.velocity = 'au/d'; },
+    'times that are not TDB Julian dates': (m) => { m.units.time = 'Unix seconds'; },
+    'a missing middle span': (m) => { m.spans.splice(1, 1); },
+    'a body without a file for a span': (m) => { delete m.bodies.earth.chunks['2030-2039']; },
+    'a body that names another body\'s file': (m) => { m.bodies.earth.chunks['2030-2039'] = { ...m.bodies.venus.chunks['2030-2039'] }; },
+  };
+  for (const [label, alter] of Object.entries(cases)) {
+    const { source, log } = recordingSource({ alterManifest: (manifest) => { alter(manifest); return manifest; } });
+    await assert.rejects(
+      chunks.createEphemerisChunkLoader(source).loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_LAST_JD),
+      (error) => error instanceof chunks.EphemerisChunkIntegrityError,
+      label,
+    );
+    assert.deepEqual(log.chunks, [], `${label}: a data file was asked for`);
+  }
+});
+
+test('a refused manifest is fetched again, and a name every object has is not a body', async () => {
+  let bad = true;
+  const { source, log } = recordingSource({ alterManifest: (manifest) => (bad ? { ...manifest, frame: 'ECLIPTIC' } : manifest) });
+  const loader = chunks.createEphemerisChunkLoader(source);
+  await assert.rejects(loader.loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), /frame/);
+  bad = false;
+  await assert.doesNotReject(loader.loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5));
+  assert.equal(log.manifest, 2);
+  for (const name of ['constructor', '__proto__', 'toString']) {
+    await assert.rejects(loader.loadBodyStates(name, FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), (error) => {
+      assert.equal(error.refusal?.reason, 'unknown-body', `${name}: ${error}`);
+      return true;
+    });
+  }
+});
+
+test('a caller\'s write into the records or the manifest does not reach the next caller', async () => {
+  const loader = chunks.createEphemerisChunkLoader(recordingSource().source);
+  const first = await loader.loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5);
+  const original = first.map((record) => record.slice());
+  try {
+    first[0][1] = 0;
+    first.length = 1;
+  } catch {
+    // Frozen records would be as good as copies.
+  }
+  assert.deepEqual(await loader.loadBodyRecords('earth', FIXTURE_FIRST_JD, FIXTURE_FIRST_JD + 5), original);
+  const manifest = await loader.manifest();
+  assert.throws(() => { manifest.bodies.earth.origin = 'ssb'; }, TypeError);
+});
