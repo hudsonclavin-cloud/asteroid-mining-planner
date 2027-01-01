@@ -45,7 +45,7 @@ import {
 import { interpolateIndexedBodyStateSeries } from '../../porkchop/earth-index.js';
 import { propagateKeplerianStateVectors } from '../../core/propagators/keplerian.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
-import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
+import { utcDateToJdTdb } from '../../boundary/utc-date-to-jd-tdb.js';
 import type { CanonicalState } from '../../core/types.js';
 import { colorForPorkchopCell } from '../../porkchop/colormap.js';
 import {
@@ -143,21 +143,6 @@ import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 
 installGlobalFocusStyle();
 
-
-/** UTC calendar midnight -> JD (TDB). Derived, never a literal: this is the
- * D-02-required `span.requested.start` anchor. Feeding the fixture's first
- * SAMPLE instead (69.184 s earlier) shifts departure dates by a day at the
- * span edges. */
-function utcMidnightToJdTdb(utcDate: string): number {
-  const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
-  if (!Number.isFinite(utcMillis)) {
-    throw new Error(`Invalid UTC date '${utcDate}'`);
-  }
-  const unixToJ2000Seconds = 946_728_000;
-  const tdbSecondsSinceJ2000 =
-    utcMillis / 1000 - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
-  return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
-}
 
 function tdbSecondsToJd(tdbSeconds: number): number {
   return J2000_TDB_JULIAN_DATE + tdbSeconds / SECONDS_PER_DAY;
@@ -1582,8 +1567,10 @@ function ComparePage() {
         const results = computeCompareData(
           sources.bodies,
           {
-            depStartJdTdb: utcMidnightToJdTdb(DEPARTURE_WINDOW_START_UTC),
-            depEndJdTdb: utcMidnightToJdTdb(DEPARTURE_WINDOW_END_UTC),
+            // The D-02 'span.requested.start' anchor is UTC midnight of the window, derived and never a literal: the
+            // fixture's first SAMPLE is 69.184 s earlier and shifts departure dates by a day at the span edges.
+            depStartJdTdb: utcDateToJdTdb(DEPARTURE_WINDOW_START_UTC),
+            depEndJdTdb: utcDateToJdTdb(DEPARTURE_WINDOW_END_UTC),
             nDep: N_DEP,
             nTof: N_TOF,
             tofMinDays: TOF_MIN_DAYS,

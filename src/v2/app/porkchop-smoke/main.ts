@@ -3,8 +3,7 @@ import { loadSlice9NeaCatalogFixture } from '../solar-system/loader.js';
 import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import { createPorkchopClient } from '../../porkchop/porkchop-client.js';
 import { PorkchopView } from '../../porkchop/porkchop-view.js';
-import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
-import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
+import { utcDateToJdTdb } from '../../boundary/utc-date-to-jd-tdb.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
 
 const mount = document.getElementById('app');
@@ -20,17 +19,6 @@ const VALIDATED_TARGET = {
   tofDays: 1095.75,
   expectedC3: 1781.29,
 } as const;
-
-function utcMidnightToJdTdb(utcDate: string): number {
-  const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
-  if (!Number.isFinite(utcMillis)) {
-    throw new Error(`Invalid UTC date '${utcDate}'`);
-  }
-  const utcSecondsSinceUnix = utcMillis / 1000;
-  const unixToJ2000Seconds = 946_728_000;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
-  return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
-}
 
 function loadLongWindowEarthSeries() {
   return loadEarthLongWindowStates();
@@ -50,8 +38,8 @@ async function mountPorkchopSmoke(): Promise<void> {
   const client = await createPorkchopClient(earthStateSeries);
 
   const gridParams = {
-    depStartJD: utcMidnightToJdTdb('2026-01-01'),
-    depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+    depStartJD: utcDateToJdTdb('2026-01-01'),
+    depEndJD: utcDateToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
     tofMinDays: 182.5,
     tofMaxDays: 1826.25,
     nDep: 200,

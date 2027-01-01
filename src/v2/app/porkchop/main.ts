@@ -27,6 +27,7 @@ import {
   type SpacecraftDvBudget,
 } from '../../porkchop/launch-vehicles.js';
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
+import { utcDateToJdTdb } from '../../boundary/utc-date-to-jd-tdb.js';
 import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
 import { C3Value, type GridDescriptor } from '../design/components/C3Value.js';
 import { FeasibilityBadge } from '../design/components/FeasibilityBadge.js';
@@ -446,20 +447,9 @@ function formatMps(valueMps: number): string {
   return `${Math.round(valueMps).toLocaleString('en-US')} m/s`;
 }
 
-function utcMidnightToJdTdb(utcDate: string): number {
-  const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
-  if (!Number.isFinite(utcMillis)) {
-    throw new Error(`Invalid UTC date '${utcDate}'`);
-  }
-  const utcSecondsSinceUnix = utcMillis / 1000;
-  const unixToJ2000Seconds = 946_728_000;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
-  return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
-}
-
 export const GRID_PARAMS = {
-  depStartJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_START_UTC),
-  depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+  depStartJD: utcDateToJdTdb(PORKCHOP_DEPARTURE_START_UTC),
+  depEndJD: utcDateToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
   tofMinDays: 182.5,
   tofMaxDays: 1826.25,
   nDep: 200,
