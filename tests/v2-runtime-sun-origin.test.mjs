@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test, { after } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ephemerisChunkResponse } from './helpers/ephemeris-chunk-fetch.mjs';
 import { runTsc } from './helpers/run-tsc.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -105,7 +106,6 @@ class FakeElement extends FakeNode {
 }
 
 const files = [
-  'src/v2/data/horizons-inner-system-rolling.json',
   'src/v2/data/horizons-jupiter-system-rolling.json',
   'src/v2/data/horizons-saturn-system-rolling.json',
   'src/v2/data/horizons-mars-system-rolling.json',
@@ -116,6 +116,8 @@ const files = [
 ];
 const bytesOf = new Map(files.map((file) => [path.basename(file), fs.readFileSync(path.join(repoRoot, file))]));
 async function fakeFetch(input) {
+  const chunk = ephemerisChunkResponse(input);
+  if (chunk) return chunk;
   const name = String(input).split('/').pop();
   const bytes = bytesOf.get(name);
   if (!bytes) throw new Error(`unexpected fetch ${input}`);
@@ -233,5 +235,22 @@ test('the drawn Sun and the drawn Earth are Earth\'s heliocentric distance apart
       // The focused body is the one at the scene's origin, so the focus key did what the test says it did.
       assert.ok(focused.position.length() < 1, `${focusName} focused, ${label}: the focused body is not at the origin`);
     }
+  }
+});
+
+test('the 3D page draws from the files whose errors the About page states', async () => {
+  // The About page lists the measured error of each body in data/ephemeris-chunks. Coarser files have larger errors
+  // (Mercury at one day a step: 20 km, not 0.08), so the page's own series must have those files' step for each body.
+  const { loadSolarSystemStatesBrowser } = await load('app/solar-system/loader.js');
+  const chunkDir = path.join(repoRoot, 'src', 'v2', 'data', 'ephemeris-chunks');
+  const manifest = JSON.parse(fs.readFileSync(path.join(chunkDir, 'manifest.json'), 'utf8'));
+  const errors = JSON.parse(fs.readFileSync(path.join(chunkDir, 'errors.json'), 'utf8'));
+  const states = await loadSolarSystemStatesBrowser();
+  const drawn = Object.keys(errors.bodies).filter((bodyId) => states[bodyId]);
+  assert.deepEqual(drawn.sort(), ['earth', 'jupiter', 'mars', 'mercury', 'moon', 'saturn', 'venus']);
+  for (const bodyId of drawn) {
+    const times = states[bodyId].map((sample) => sample.state.tdbSeconds);
+    const steps = new Set(times.slice(1).map((time, i) => (time - times[i]) / 86_400));
+    assert.deepEqual([...steps], [manifest.bodies[bodyId].stepDays], `${bodyId}: days between stored positions`);
   }
 });

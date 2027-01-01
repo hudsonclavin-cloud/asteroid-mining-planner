@@ -925,6 +925,10 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
   const asteroidIndex = createAsteroidCatalogIndex(asteroidBodies);
 
   for (const bodyId of BODY_IDS) {
+    if (bodyId === 'sun') {
+      // The scene is heliocentric: the Sun is its origin (getHeliocentricState), so there is no series to load.
+      continue;
+    }
     const samples = allStates[bodyId];
     if (!samples || samples.length === 0) {
       throw new Error(`Missing state series for body '${bodyId}'`);
@@ -1546,11 +1550,9 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
   }
 
   function getHeliocentricState(bodyId: BodyId, tdbSeconds: number): CanonicalState {
-    const nativeState = getNativeState(bodyId, tdbSeconds);
-
     if (bodyId === 'sun') {
-      // A heliocentric scene has the Sun at its origin. The stored Sun series is relative to the solar system's
-      // barycentre (Slice 2), so it is not a position in this scene; it still bounds the page's time range above.
+      // A heliocentric scene has the Sun at its origin. JPL's Sun series is relative to the solar system's
+      // barycentre, so it is not a position in this scene, and the page does not load it.
       return {
         positionM: { x: 0, y: 0, z: 0 },
         velocityMps: { x: 0, y: 0, z: 0 },
@@ -1558,6 +1560,8 @@ export async function mountSolarSystem(mount: HTMLElement): Promise<() => void> 
         tdbSeconds,
       };
     }
+
+    const nativeState = getNativeState(bodyId, tdbSeconds);
 
     if (bodyId === 'moon') {
       // INV-004 is asserted in unit tests on heliocentric-frame inputs where the bound is
