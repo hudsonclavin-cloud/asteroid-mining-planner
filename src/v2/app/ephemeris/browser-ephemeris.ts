@@ -1,13 +1,12 @@
 /**
- * The page-side source of ephemeris chunks: one fetch per manifest and per chunk file per page load (loadOnce),
- * and the Earth series the porkchop, Compare and mission-overlay code read.
+ * The page-side source of ephemeris chunks: one loader per page, which fetches the manifest
+ * and each chunk file once and forgets one that failed, and the Earth series the porkchop, Compare and mission-overlay code read.
  */
 import {
   createEphemerisChunkLoader,
   type EphemerisChunkLoader,
   type EphemerisChunkManifest,
 } from '../../boundary/ephemeris-chunks.js';
-import { loadOnce } from '../../boundary/resource-once.js';
 import type { CanonicalState } from '../../core/index.js';
 
 const manifestUrl = new URL('../../data/ephemeris-chunks/manifest.json', import.meta.url);
@@ -26,14 +25,10 @@ async function fetchOk(url: URL, label: string): Promise<Response> {
 }
 
 const browserLoader: EphemerisChunkLoader = createEphemerisChunkLoader({
-  loadManifest: () =>
-    loadOnce(String(manifestUrl), async () =>
-      (await (await fetchOk(manifestUrl, 'ephemeris chunk manifest')).json()) as EphemerisChunkManifest),
-  loadChunk: (file) => {
-    const url = chunkUrl(file);
-    return loadOnce(String(url), async () =>
-      new Uint8Array(await (await fetchOk(url, `ephemeris chunk ${file}`)).arrayBuffer()));
-  },
+  loadManifest: async () =>
+    (await (await fetchOk(manifestUrl, 'ephemeris chunk manifest')).json()) as EphemerisChunkManifest,
+  loadChunk: async (file) =>
+    new Uint8Array(await (await fetchOk(chunkUrl(file), `ephemeris chunk ${file}`)).arrayBuffer()),
 });
 
 /**

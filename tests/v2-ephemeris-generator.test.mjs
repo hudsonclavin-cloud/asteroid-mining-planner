@@ -73,13 +73,18 @@ test('the frame of all ten bodies, as the loader serves them', async () => {
     loadChunk: async (file) => new Uint8Array(fs.readFileSync(path.join(first, file))),
   });
   const frames = {};
-  for (const { name } of BODIES) {
+  // The Sun is stored relative to the barycentre (S21 3c, audit finding 4): no reader gets it as a state.
+  await assert.rejects(loader.loadBodyStates('sun', 2461041.5, 2461043.5), (error) => {
+    assert.equal(error.refusal?.reason, 'barycentric-origin');
+    return true;
+  });
+  for (const { name } of BODIES.filter((body) => body.name !== 'sun')) {
     const states = await loader.loadBodyStates(name, 2461041.5, 2461043.5);
     frames[name] = [...new Set(states.map((state) => state.frame))].join();
   }
   const helio = core.FRAME_HELIO_J2000_ICRF;
   assert.deepEqual(frames, {
-    sun: helio, mercury: helio, venus: helio, earth: helio, moon: core.FRAME_GCRS_EARTH,
+    mercury: helio, venus: helio, earth: helio, moon: core.FRAME_GCRS_EARTH,
     mars: helio, jupiter: helio, saturn: helio, uranus: helio, neptune: helio,
   });
 });

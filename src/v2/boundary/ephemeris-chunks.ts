@@ -57,7 +57,7 @@ export interface EphemerisChunkManifest {
   readonly bodies: Readonly<Record<string, EphemerisChunkBody>>;
 }
 
-export type EphemerisRefusalReason = 'unknown-body' | 'before-data' | 'after-data' | 'empty-range';
+export type EphemerisRefusalReason = 'unknown-body' | 'before-data' | 'after-data' | 'empty-range' | 'barycentric-origin';
 
 export interface EphemerisRefusalDetail {
   readonly reason: EphemerisRefusalReason;
@@ -69,7 +69,10 @@ export interface EphemerisRefusalDetail {
   readonly dataEndJd: number | null;
 }
 
-/** Thrown, never swallowed: the requested range is not wholly inside the data. Carries the data's own bounds. */
+/**
+ * Thrown, never swallowed: the request cannot be served. The range is not wholly inside the data, the body is not in
+ * it, or canonical states were asked of a body stored relative to the barycentre. Carries the data's own bounds.
+ */
 export class EphemerisRangeRefusal extends Error {
   readonly refusal: EphemerisRefusalDetail;
 
@@ -150,12 +153,55 @@ export function decodeEphemerisChunk(bytes: Uint8Array): DecodedEphemerisChunk {
   return { firstJd, stepDays, records };
 }
 
+/** The manifest's entry for a body. Own entries only, so a name such as 'constructor' is not a body. */
+function bodyEntry(manifest: EphemerisChunkManifest, bodyId: string): EphemerisChunkBody | undefined {
+  return Object.prototype.hasOwnProperty.call(manifest.bodies, bodyId) ? manifest.bodies[bodyId] : undefined;
+}
+
+/**
+ * Refuses, before any chunk is asked for, a manifest this loader would misread: another frame, time scale, units or
+ * encoding, spans that leave a gap, or a body that lacks a file for a span or names one that is not its own.
+ */
+function assertEphemerisManifest(manifest: EphemerisChunkManifest): void {
+  const fail = (what: string): never => {
+    throw new EphemerisChunkIntegrityError(`Ephemeris chunk manifest refused: ${what}`);
+  };
+  if (manifest.encoding !== EPHEMERIS_CHUNK_ENCODING) {
+    throw new EphemerisChunkIntegrityError(`Unsupported ephemeris chunk encoding '${manifest.encoding}'`);
+  }
+  if (manifest.frame !== 'ICRF/J2000') fail(`frame '${manifest.frame}'`);
+  if (manifest.timeScale !== 'TDB') fail(`time scale '${manifest.timeScale}'`);
+  const units = manifest.units;
+  if (units?.position !== 'km' || units.velocity !== 'km/s' || units.time !== 'TDB Julian Date') fail('units');
+  const spans = manifest.spans;
+  if (!Array.isArray(spans) || spans.length === 0) fail('no spans');
+  spans.forEach((span, i) => {
+    if (!(span.startJd < span.endJd)) fail(`span '${span.key}' is empty`);
+    if (i > 0 && span.startJd !== spans[i - 1].endJd) fail(`a gap or overlap before span '${span.key}'`);
+  });
+  for (const [bodyId, body] of Object.entries(manifest.bodies ?? {})) {
+    for (const span of spans) {
+      if (body.chunks?.[span.key]?.file !== `${bodyId}-${span.key}.bin`) {
+        fail(`'${bodyId}' has no file '${bodyId}-${span.key}.bin' for span '${span.key}'`);
+      }
+    }
+  }
+}
+
+function deepFreeze<T>(value: T): T {
+  if (value !== null && typeof value === 'object') {
+    Object.values(value).forEach(deepFreeze);
+    Object.freeze(value);
+  }
+  return value;
+}
+
 /** First and last node of a body's data, read from the manifest. */
 export function ephemerisCoverage(
   manifest: EphemerisChunkManifest,
   bodyId: string,
 ): { readonly startJd: number; readonly endJd: number } | null {
-  const body = manifest.bodies[bodyId];
+  const body = bodyEntry(manifest, bodyId);
   if (!body) {
     return null;
   }
@@ -224,7 +270,11 @@ export interface EphemerisChunkLoader {
    * first node at or after endJd. Rejects with EphemerisRangeRefusal when the range is not inside the data.
    */
   loadBodyRecords(bodyId: string, startJd: number, endJd: number): Promise<HorizonsTupleRecord[]>;
-  /** The same range as canonical states, converted by the boundary's own Horizons ingestion. */
+  /**
+   * The same range as canonical states, converted by the boundary's own Horizons ingestion. Refused for a body whose
+   * stored origin is the barycentre (the Sun): a canonical state would call it heliocentric. loadBodyRecords gives
+   * its records.
+   */
   loadBodyStates(bodyId: string, startJd: number, endJd: number): Promise<CanonicalState[]>;
 }
 
@@ -254,10 +304,8 @@ export function createEphemerisChunkLoader(source: EphemerisChunkSource): Epheme
   function manifest(): Promise<EphemerisChunkManifest> {
     if (manifestPromise === null) {
       const started = source.loadManifest().then((loaded) => {
-        if (loaded.encoding !== EPHEMERIS_CHUNK_ENCODING) {
-          throw new EphemerisChunkIntegrityError(`Unsupported ephemeris chunk encoding '${loaded.encoding}'`);
-        }
-        return loaded;
+        assertEphemerisManifest(loaded);
+        return deepFreeze(loaded);
       });
       manifestPromise = started;
       started.catch(() => {
@@ -330,13 +378,26 @@ export function createEphemerisChunkLoader(source: EphemerisChunkSource): Epheme
     while (last - 1 >= 0 && merged[last - 1][0] >= endJd) {
       last -= 1;
     }
-    return merged.slice(first, last + 1);
+    // Copies: the decoded records are cached, and a caller's write must not reach the next caller.
+    return merged.slice(first, last + 1).map((record) => record.slice() as HorizonsTupleRecord);
   }
 
   async function loadBodyStates(bodyId: string, startJd: number, endJd: number): Promise<CanonicalState[]> {
-    const records = await loadBodyRecords(bodyId, startJd, endJd);
     const loaded = await manifest();
+    ephemerisSpansForRange(loaded, bodyId, startJd, endJd);
     const body = loaded.bodies[bodyId];
+    if (/^ssb$|barycent/i.test(body.origin)) {
+      const coverage = ephemerisCoverage(loaded, bodyId);
+      throw new EphemerisRangeRefusal({
+        reason: 'barycentric-origin',
+        bodyId,
+        requestedStartJd: startJd,
+        requestedEndJd: endJd,
+        dataStartJd: coverage ? coverage.startJd : null,
+        dataEndJd: coverage ? coverage.endJd : null,
+      });
+    }
+    const records = await loadBodyRecords(bodyId, startJd, endJd);
     return ingestHorizonsTarget(
       bodyId,
       { targetId: body.targetId, center: body.center, origin: body.origin, records },

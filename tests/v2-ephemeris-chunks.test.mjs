@@ -94,7 +94,12 @@ test('Sun, Venus, Earth and Mars from the chunks are the committed 2026-2040 fix
   }
   // The states the pages compute with are the states the fixture gives, field for field.
   const fromFixture = ingestSlice2Fixture(fixture);
-  for (const bodyId of ['sun', 'venus', 'earth', 'mars']) {
+  // The Sun is stored relative to the barycentre, so it has records (above) and no states.
+  await assert.rejects(loader.loadBodyStates('sun', FIXTURE_FIRST_JD, FIXTURE_LAST_JD), (error) => {
+    assert.equal(error.refusal?.reason, 'barycentric-origin');
+    return true;
+  });
+  for (const bodyId of ['venus', 'earth', 'mars']) {
     const states = await loader.loadBodyStates(bodyId, FIXTURE_FIRST_JD, FIXTURE_LAST_JD);
     assert.deepStrictEqual(states, fromFixture[bodyId].map((sample) => sample.state), `${bodyId}: canonical states`);
   }
