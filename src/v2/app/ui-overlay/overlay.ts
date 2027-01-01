@@ -105,12 +105,15 @@ const porkchopComputeBusySignal = signal(false);
 const porkchopModalBodyIdSignal = signal<string | null>(null);
 // DEC-21-3: set when the loaded Earth series does not cover the grid; the window then shows this and computes nothing.
 const porkchopSpanRefusalSignal = signal<string | null>(null);
-const porkchopLoadFailedSignal = signal(false);
+/** Why the porkchop cannot open on this page, for good; null while it may still. */
+const porkchopFailureSignal = signal<string | null>(null);
+const PORKCHOP_NO_EARTH_DATA = 'Porkchop unavailable: Earth position data did not load. Reload the page to try again.';
+const PORKCHOP_NO_CALCULATION = 'Porkchop unavailable: the grid calculation did not start. Reload the page to try again.';
 
 /** The disabled "PC" button's title: still loading, failed for good, or busy. */
 function porkchopDisabledTitle(): string {
-  if (porkchopLoadFailedSignal.value) {
-    return 'Porkchop unavailable: Earth position data did not load. Reload the page to try again.';
+  if (porkchopFailureSignal.value !== null) {
+    return porkchopFailureSignal.value;
   }
   return porkchopClientSignal.value === null ? 'Loading porkchop data' : 'Porkchop busy';
 }
@@ -414,11 +417,13 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
   porkchopComputeBusySignal.value = false;
   porkchopModalBodyIdSignal.value = null;
   porkchopSpanRefusalSignal.value = null;
-  porkchopLoadFailedSignal.value = false;
+  porkchopFailureSignal.value = null;
   let porkchopClient: PorkchopClient | null = null;
   let porkchopClientDisposed = false;
+  let porkchopFailure = PORKCHOP_NO_EARTH_DATA;
   const porkchopClientPromise = loadPorkchopEarthStateSeries()
     .then((earthStateSeries) => {
+      porkchopFailure = PORKCHOP_NO_CALCULATION;
       porkchopSpanRefusalSignal.value = earthSpanRefusal(PHASE_C_PORKCHOP_GRID_PARAMS, earthStateSeries);
       return createPorkchopClient(earthStateSeries);
     })
@@ -435,7 +440,7 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
     .catch((error) => {
       console.error('Phase C failed to initialize porkchop client for overlay', error);
       if (!porkchopClientDisposed) {
-        porkchopLoadFailedSignal.value = true;
+        porkchopFailureSignal.value = porkchopFailure;
       }
       return null;
     });
@@ -448,7 +453,7 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
     porkchopClientSignal.value;
     porkchopComputeBusySignal.value;
     porkchopModalBodyIdSignal.value;
-    porkchopLoadFailedSignal.value;
+    porkchopFailureSignal.value;
     trackPanelSignals();
     render(h(PhaseCOverlay, {}), host);
   });

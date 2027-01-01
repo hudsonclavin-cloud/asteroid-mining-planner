@@ -80,6 +80,28 @@ test('the "PC" button says it is loading, then that the Earth data did not load'
   }
 });
 
+test('the button names the calculation when that is what did not start', async () => {
+  const realWorker = globalThis.Worker;
+  const realError = console.error;
+  console.error = () => {};
+  globalThis.Worker = class extends realWorker {
+    postMessage(message) {
+      if (message.type === 'init') {
+        queueMicrotask(() => this.listeners.get('message')?.({ data: { type: 'error', reason: 'no worker here' } }));
+      }
+    }
+  };
+  const { mount, dispose } = await mountOverlay(`${pathToFileURL(path.join(outDir, 'app', 'ui-overlay', 'overlay.js')).href}?worker`);
+  try {
+    await until(() => pcButtons(mount).length > 0 && titleOf(mount) !== LOADING, 'the failed start');
+    assert.equal(titleOf(mount), 'Porkchop unavailable: the grid calculation did not start. Reload the page to try again.');
+  } finally {
+    globalThis.Worker = realWorker;
+    console.error = realError;
+    dispose();
+  }
+});
+
 test('the button says busy while a porkchop window is open', async () => {
   const { mount, dispose } = await mountOverlay(`${pathToFileURL(path.join(outDir, 'app', 'ui-overlay', 'overlay.js')).href}?good`);
   try {
