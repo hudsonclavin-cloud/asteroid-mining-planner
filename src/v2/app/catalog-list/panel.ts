@@ -45,6 +45,7 @@ import { renderLowC3ThresholdLegend } from './threshold-disclosure.js';
 export interface RenderPanelOptions {
   readonly onOpenPorkchop?: ((bodyId: string) => void) | undefined;
   readonly porkchopDisabled?: boolean | undefined;
+  readonly porkchopDisabledTitle?: string | undefined;
 }
 
 const ORBIT_CLASSES: ReadonlyArray<'ALL' | OrbitClass> = ['ALL', 'ATE', 'APO', 'AMO', 'IEO'];
@@ -574,6 +575,7 @@ export function renderPanel(options: RenderPanelOptions = {}): VNode {
             renderRow(row, (startIdx + index) * CATALOG_LIST_ROW_HEIGHT_PX, {
               onOpenPorkchop: options.onOpenPorkchop,
               porkchopDisabled: options.porkchopDisabled,
+              porkchopDisabledTitle: options.porkchopDisabledTitle,
               hideNearZeroC3,
               nearZeroC3HiddenCount,
             }),

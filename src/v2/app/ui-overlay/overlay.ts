@@ -106,6 +106,15 @@ const porkchopComputeBusySignal = signal(false);
 const porkchopModalBodyIdSignal = signal<string | null>(null);
 // DEC-21-3: set when the loaded Earth series does not cover the grid; the window then shows this and computes nothing.
 const porkchopSpanRefusalSignal = signal<string | null>(null);
+const porkchopLoadFailedSignal = signal(false);
+
+/** The disabled "PC" button's title: still loading, failed for good, or busy. */
+function porkchopDisabledTitle(): string {
+  if (porkchopLoadFailedSignal.value) {
+    return 'Porkchop unavailable: Earth position data did not load. Reload the page to try again.';
+  }
+  return porkchopClientSignal.value === null ? 'Loading porkchop data' : 'Porkchop busy';
+}
 
 function ensureCatalogLoaded(): void {
   if (readCatalog() !== null || catalogLoadPromise !== null) {
@@ -398,6 +407,7 @@ function PhaseCOverlay() {
     renderPanel({
       onOpenPorkchop: openPorkchopModal,
       porkchopDisabled: !clientReady || porkchopBusy || porkchopOpenBodyId !== null,
+      porkchopDisabledTitle: porkchopDisabledTitle(),
     }),
     renderPorkchopModal(),
   );
@@ -416,6 +426,7 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
   porkchopComputeBusySignal.value = false;
   porkchopModalBodyIdSignal.value = null;
   porkchopSpanRefusalSignal.value = null;
+  porkchopLoadFailedSignal.value = false;
   let porkchopClient: PorkchopClient | null = null;
   let porkchopClientDisposed = false;
   const porkchopClientPromise = loadPorkchopEarthStateSeries()
@@ -435,6 +446,9 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
     })
     .catch((error) => {
       console.error('Phase C failed to initialize porkchop client for overlay', error);
+      if (!porkchopClientDisposed) {
+        porkchopLoadFailedSignal.value = true;
+      }
       return null;
     });
   const disposeRenderEffect = effect(() => {
@@ -446,6 +460,7 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
     porkchopClientSignal.value;
     porkchopComputeBusySignal.value;
     porkchopModalBodyIdSignal.value;
+    porkchopLoadFailedSignal.value;
     trackPanelSignals();
     render(h(PhaseCOverlay, {}), host);
   });

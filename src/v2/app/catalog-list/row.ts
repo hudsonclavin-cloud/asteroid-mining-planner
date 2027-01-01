@@ -17,6 +17,8 @@ import { displayBodyLabel } from '../../boundary/display-body-label.js';
 export interface CatalogRowRenderOptions {
   readonly onOpenPorkchop?: ((bodyId: string) => void) | undefined;
   readonly porkchopDisabled?: boolean | undefined;
+  /** Why the button is disabled; 'Porkchop busy' when the caller does not say. */
+  readonly porkchopDisabledTitle?: string | undefined;
   readonly hideNearZeroC3?: boolean | undefined;
   readonly nearZeroC3HiddenCount?: number | undefined;
 }
@@ -279,7 +281,7 @@ export function renderRow(
           {
             type: 'button',
             disabled: affordanceDisabled,
-            title: affordanceDisabled ? 'Porkchop busy' : 'Open porkchop view',
+            title: affordanceDisabled ? (options.porkchopDisabledTitle ?? 'Porkchop busy') : 'Open porkchop view',
             'aria-label': 'Open porkchop view',
             style: {
               position: 'absolute',
