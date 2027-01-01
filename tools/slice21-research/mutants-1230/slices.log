@@ -1,0 +1,22 @@
+2026-12-31T06:56:16.501Z waiting: a quiet turn is on
+2026-12-31T07:29:18.078Z quiet turn over, going on
+2026-12-31T07:41:16.601Z slice: w0 time-box, w1 time-box; 10 of 143; {"killed":9,"survived":1}
+2026-12-31T07:41:16.602Z waiting: a quiet turn is on
+2026-12-31T08:17:48.239Z quiet turn over, going on
+2026-12-31T08:30:02.956Z slice: w0 time-box, w1 time-box; 25 of 143; {"killed":23,"survived":2}
+2026-12-31T08:43:11.243Z slice: w0 time-box, w1 time-box; 33 of 143; {"killed":29,"survived":4}
+2026-12-31T08:54:31.814Z slice: w0 time-box, w1 time-box; 41 of 143; {"killed":36,"survived":5}
+2026-12-31T09:10:12.662Z slice: w0 time-box, w1 time-box; 54 of 143; {"killed":47,"survived":7}
+2026-12-31T09:21:53.566Z slice: w0 time-box, w1 time-box; 63 of 143; {"killed":55,"survived":8}
+2026-12-31T09:32:37.407Z slice: w0 time-box, w1 time-box; 71 of 143; {"killed":61,"survived":10}
+2026-12-31T09:44:43.041Z slice: w0 time-box, w1 time-box; 81 of 143; {"killed":70,"survived":11}
+2026-12-31T09:57:03.302Z slice: w0 time-box, w1 time-box; 93 of 143; {"killed":81,"survived":12}
+2026-12-31T10:13:04.990Z slice: w0 time-box, w1 time-box; 98 of 143; {"killed":83,"survived":15}
+2026-12-31T10:28:30.077Z slice: w0 time-box, w1 time-box; 109 of 143; {"killed":92,"survived":16,"timeout":1}
+2026-12-31T10:39:59.881Z slice: w0 time-box, w1 time-box; 114 of 143; {"killed":95,"survived":18,"timeout":1}
+2026-12-31T11:01:08.645Z slice: w0 time-box, w1 time-box; 126 of 143; {"killed":105,"survived":20,"timeout":1}
+2026-12-31T11:15:42.942Z slice: w0 time-box, w1 time-box; 130 of 143; {"killed":107,"survived":22,"timeout":1}
+2026-12-31T11:27:50.127Z slice: w0 time-box, w1 time-box; 134 of 143; {"killed":109,"survived":24,"timeout":1}
+2026-12-31T11:39:25.932Z slice: w0 time-box, w1 complete; 138 of 143; {"killed":112,"survived":25,"timeout":1}
+2026-12-31T11:40:30.475Z slice: w0 complete, w1 complete; 143 of 143; {"killed":116,"survived":26,"timeout":1}
+2026-12-31T11:40:30.476Z DONE 143 of 143
