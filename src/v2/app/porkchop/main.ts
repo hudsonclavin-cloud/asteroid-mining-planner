@@ -1,6 +1,7 @@
 import { h, render } from 'preact';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
+import { earthSpanRefusal } from '../../porkchop/earth-span-refusal.js';
 import { C3_GRID_SAMPLING_DISCLOSURE, formatJdC3GridLabel } from '../../boundary/c3-grid.js';
 import type { AsteroidOrbitalElements } from '../../core/constants/asteroids.js';
 import {
@@ -631,6 +632,11 @@ function PorkchopDedicatedPage() {
       const body = resolveSlice9CatalogBody(catalog, requestedBodyId);
       if (!body) {
         throw new Error(`Body not found for ?body=${requestedBodyId}`);
+      }
+
+      const refusal = earthSpanRefusal(GRID_PARAMS, earthStateSeries);
+      if (refusal !== null) {
+        throw new Error(refusal);
       }
 
       const client = await createPorkchopClient(earthStateSeries);

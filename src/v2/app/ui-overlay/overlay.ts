@@ -7,6 +7,7 @@ import { loadSlice9NeaCatalogFixture } from '../../boundary/slice9-nea-catalog.j
 import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
 import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+import { earthSpanRefusal } from '../../porkchop/earth-span-refusal.js';
 import { createPorkchopClient } from '../../porkchop/porkchop-client.js';
 import type { PorkchopClient } from '../../porkchop/porkchop-client.js';
 import { PorkchopView } from '../../porkchop/porkchop-view.js';
@@ -103,6 +104,8 @@ let catalogLoadPromise: Promise<void> | null = null;
 const porkchopClientSignal = signal<PorkchopClient | null>(null);
 const porkchopComputeBusySignal = signal(false);
 const porkchopModalBodyIdSignal = signal<string | null>(null);
+// DEC-21-3: set when the loaded Earth series does not cover the grid; the window then shows this and computes nothing.
+const porkchopSpanRefusalSignal = signal<string | null>(null);
 
 function ensureCatalogLoaded(): void {
   if (readCatalog() !== null || catalogLoadPromise !== null) {
@@ -212,7 +215,8 @@ function renderPorkchopModal(): ReturnType<typeof h> | null {
   const catalog = catalogSignal.value;
   const client = porkchopClientSignal.value;
   const body = catalog?.asteroids[openBodyId] ?? null;
-  if (body === null) {
+  const spanRefusal = porkchopSpanRefusalSignal.value;
+  if (body === null || spanRefusal !== null) {
     return h(
       'div',
       {
@@ -248,7 +252,7 @@ function renderPorkchopModal(): ReturnType<typeof h> | null {
           {
             style: 'padding:20px;color:#cbd5e1;font-family:system-ui,-apple-system,sans-serif;',
           },
-          'The selected body is not available in the current catalog snapshot.',
+          spanRefusal ?? 'The selected body is not available in the current catalog snapshot.',
         ),
       ),
     );
@@ -411,10 +415,14 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
   porkchopClientSignal.value = null;
   porkchopComputeBusySignal.value = false;
   porkchopModalBodyIdSignal.value = null;
+  porkchopSpanRefusalSignal.value = null;
   let porkchopClient: PorkchopClient | null = null;
   let porkchopClientDisposed = false;
   const porkchopClientPromise = loadPorkchopEarthStateSeries()
-    .then((earthStateSeries) => createPorkchopClient(earthStateSeries))
+    .then((earthStateSeries) => {
+      porkchopSpanRefusalSignal.value = earthSpanRefusal(PHASE_C_PORKCHOP_GRID_PARAMS, earthStateSeries);
+      return createPorkchopClient(earthStateSeries);
+    })
     .then((client) => {
       const trackedClient = createTrackedPorkchopClient(client);
       if (porkchopClientDisposed) {
