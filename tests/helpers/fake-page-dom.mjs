@@ -88,9 +88,11 @@ const bytesOf = new Map(FILES.map((file) => [path.basename(file), fs.readFileSyn
 
 /**
  * Puts a stand-in browser on globalThis for the life of the test file. `chunk(url)` may replace the answer for a
- * position file: return a response, a promise of one, or undefined for the committed file.
+ * position file: return a response, a promise of one, or undefined for the committed file. `files` are further
+ * committed files to serve, by path from the repository's root.
  */
-export function installFakeBrowser({ search = '', chunk = () => undefined } = {}) {
+export function installFakeBrowser({ search = '', chunk = () => undefined, files = [] } = {}) {
+  for (const file of files) bytesOf.set(path.basename(file), fs.readFileSync(path.join(repoRoot, file)));
   const app = new FakeElement('div');
   const document = {
     nodeType: 9,
@@ -109,7 +111,13 @@ export function installFakeBrowser({ search = '', chunk = () => undefined } = {}
     if (chunkResponse) return (await chunk(url)) ?? chunkResponse;
     const bytes = bytesOf.get(url.split('/').pop());
     if (!bytes) return { ok: false, status: 404, statusText: 'Not Found' };
-    return { ok: true, status: 200, statusText: 'OK', json: async () => JSON.parse(bytes.toString('utf8')) };
+    return {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      json: async () => JSON.parse(bytes.toString('utf8')),
+      arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+    };
   };
   class Worker {
     listeners = new Map();
