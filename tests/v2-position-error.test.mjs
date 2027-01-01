@@ -14,7 +14,7 @@ const outDir = path.join(repoRoot, '.tmp-tests', 'v2-position-error');
 const committed = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'data', 'ephemeris-chunks', 'errors.json'), 'utf8'));
 const provenance = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'data', 'validation-provenance.json'), 'utf8'));
 const PARAGRAPH =
-  'Planet positions come from JPL Horizons. Aster stores the Sun, the Moon and the eight planets at fixed steps from 2026 to 2060 and interpolates between them. Largest difference from JPL at the middle of any step, in km: Sun under 0.01, Mercury 0.08, Venus 0.19, Earth 0.11, Moon 0.32, Mars under 0.01, Jupiter 0.04, Saturn 0.24, Uranus 0.39, Neptune 0.33. The launch search uses Earth.';
+  'Planet positions come from JPL Horizons. Aster stores the Sun, the Moon and the eight planets at fixed steps from 2026 to 2060 and interpolates between them. Largest difference from JPL at the middle of any step, in km: Sun under 0.01, Mercury 0.08, Venus 0.19, Earth 0.11, Moon 0.32, Mars under 0.01, Jupiter 0.04, Saturn 0.24, Uranus 0.39, Neptune 0.33. Aster\'s limit for each of them is 1 km. The 3D page draws the Moon and the planets out to Saturn from these positions, and the launch search uses Earth\'s.';
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });

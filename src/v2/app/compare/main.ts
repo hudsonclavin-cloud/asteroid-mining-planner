@@ -1387,7 +1387,7 @@ function MethodBadge(props: {
   }
   lines.push(
     `Departure window — ${DEPARTURE_WINDOW_START_UTC} to ${DEPARTURE_WINDOW_END_UTC} (UTC).`,
-    `Ephemeris — Horizons inner-solar-system series, covering JD ${props.ephemerisSpan.firstJd.toFixed(1)} to ${props.ephemerisSpan.lastJd.toFixed(1)} (TDB).`,
+    `Ephemeris — JPL Horizons Earth positions, covering JD ${props.ephemerisSpan.firstJd.toFixed(1)} to ${props.ephemerisSpan.lastJd.toFixed(1)} (TDB).`,
     'Status — screening-grade. These are first-cut transfer energies, not refined mission designs.',
   );
   if (echo) {
