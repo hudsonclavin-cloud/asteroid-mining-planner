@@ -8,9 +8,10 @@ import type { PorkchopGridParams } from './grid-compute.js';
 
 const J2000_UNIX_SECONDS = 946_728_000;
 
-/** The calendar date (TDB) of a time in TDB seconds since J2000. */
-function tdbDate(tdbSeconds: number): string {
-  return new Date((tdbSeconds + J2000_UNIX_SECONDS) * 1000).toISOString().slice(0, 10);
+/** The calendar date (TDB) at or before (floor), or at or after (ceil), a time in TDB seconds since J2000. */
+function tdbDate(tdbSeconds: number, round: (days: number) => number): string {
+  const days = round((tdbSeconds + J2000_UNIX_SECONDS) / SECONDS_PER_DAY);
+  return new Date(days * SECONDS_PER_DAY * 1000).toISOString().slice(0, 10);
 }
 
 /** The sentence a page shows in place of the grid, or null when the series covers every departure. */
@@ -28,6 +29,8 @@ export function earthSpanRefusal(
   if (needFirst >= first && needLast <= last) {
     return null;
   }
-  return `Earth position data runs from ${tdbDate(first)} to ${tdbDate(last)} (TDB). `
-    + `These launch dates need ${tdbDate(needFirst)} to ${tdbDate(needLast)}.`;
+  // Whole days the data covers, against whole days the grid reaches into: a shortage of seconds still shows as dates
+  // that differ. The grid's last departure is 69 s into its day (TDB).
+  return `Earth position data runs from ${tdbDate(first, Math.ceil)} to ${tdbDate(last, Math.floor)} (TDB). `
+    + `These launch dates need ${tdbDate(needFirst, Math.floor)} to ${tdbDate(needLast, Math.ceil)}.`;
 }

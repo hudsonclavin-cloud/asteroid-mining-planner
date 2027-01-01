@@ -38,7 +38,7 @@ function withShortEarth(relative, copy) {
   return pathToFileURL(out).href;
 }
 
-const REFUSAL = 'Earth position data runs from 2026-01-01 to 2040-01-01 (TDB). These launch dates need 2026-01-01 to 2040-01-01.';
+const REFUSAL = 'Earth position data runs from 2026-01-01 to 2040-01-01 (TDB). These launch dates need 2026-01-01 to 2040-01-02.';
 const LOADING = 'Loading porkchop data';
 const UNAVAILABLE = 'Porkchop unavailable: Earth position data did not load. Reload the page to try again.';
 
