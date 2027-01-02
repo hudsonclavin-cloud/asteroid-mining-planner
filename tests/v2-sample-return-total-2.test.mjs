@@ -13,7 +13,7 @@ test('all-earth-span: D-30 and E-10, no estimate', async () => {
   await sampleReturnAt('?body=99942&unsupported=show', PIN_2040);
   assert.equal(kernelDerivation(false).selection.kind, 'all-earth-span');
   assertRefused('Sample-return total not computed: arrives after 2040-12-31 00:00 TDB');
-  assert.equal(byAttr(card(), 'data-sample-return', 'no-estimate')[0].textContent, modules.sampleCopy.e10NoEarthPositions('2040-12-31 00:00 TDB'));
+  assert.equal(byAttr(card(), 'data-sample-return', 'no-estimate')[0].textContent, 'No estimate: this search uses Earth positions only up to 2040-12-31 00:00 TDB. A cell that arrives at the asteroid earlier might return by then.');
   assert.equal(estimateControls().length, 0);
 });
 

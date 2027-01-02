@@ -140,11 +140,11 @@ export const RETURN_LEG_VECTOR_UNIT_FRAME = 'km/s, ICRF equatorial';
 export const RETURN_LEG_DOWNLOAD =
   'Download this return grid (machine-readable JSON with every cell of both families; a large file meant for scripts, not for reading)';
 
-/** D-18; singular ratified in SS9.17 item 5.1; {earthEnd} per SS9.19 item 1. */
+/** D-18; singular ratified in SS9.17 item 5.1; {earthEnd} per SS9.19 item 1; its end per SLICE_21_FOUNDING.md SS9.2. */
 export function earthSpanRefusedText(n: number, earthEnd: string): string {
   return n === 1
-    ? `1 return cell refused: it arrives at Earth after ${earthEnd}, beyond Aster's Earth positions.`
-    : `${n} return cells refused: they arrive at Earth after ${earthEnd}, beyond Aster's Earth positions.`;
+    ? `1 return cell refused: it arrives at Earth after ${earthEnd}, beyond the Earth positions this search uses.`
+    : `${n} return cells refused: they arrive at Earth after ${earthEnd}, beyond the Earth positions this search uses.`;
 }
 
 /** D-19 (filter on); singular ratified in SS9.17 item 5.1. */
@@ -176,9 +176,9 @@ export function noSupportedReturnNotice(date: string, body: string): ReturnLegNo
   };
 }
 
-/** D-23 (selection kind 'all-earth-span'); {earthEnd} per SS9.19 item 1. */
+/** D-23 (selection kind 'all-earth-span'); {earthEnd} per SS9.19 item 1; its end per SLICE_21_FOUNDING.md SS9.2. */
 export function returnAllEarthSpanText(earthEnd: string): string {
-  return `Every return in the search window arrives at Earth after ${earthEnd}, beyond Aster's Earth positions.`;
+  return `Every return in the search window arrives at Earth after ${earthEnd}, beyond the Earth positions this search uses.`;
 }
 
 /** D-24 (selection kind 'none-converged'). */
