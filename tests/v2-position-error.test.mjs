@@ -142,7 +142,10 @@ test('the validation panel has a row for the position errors: each of them, the 
   const row = provenance.rows.find((candidate) => candidate.id === 'planet-positions');
   assert.ok(row, 'the row');
   assert.equal(row.sourceArtifact, 'src/v2/data/ephemeris-chunks/errors.json');
-  assert.match(row.sourceCommit, /^[0-9a-f]{7}$/);
+  assert.equal(row.sourceCommit, '512182d');
+  assert.equal(row.label, 'Planet positions vs JPL Horizons');
+  // A class would make the panel draw this row as one of its two worst cases.
+  assert.equal(row.class, null);
   assert.equal(row.sourceValue, `bodies.${name}.maxKm ${largest.maxKm}`);
   assert.equal(row.value, `${(Math.ceil(largest.maxKm * 100) / 100).toFixed(2)} km`);
   assert.equal(row.format, 'largest difference, at Uranus (limit: 1 km)');
