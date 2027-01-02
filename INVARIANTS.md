@@ -59,6 +59,9 @@ draw a planet or the Moon from a rolling file. Do not read the stored Sun series
 to the solar system's barycentre, and the 3D scene puts the Sun at its origin. The MCP server reads
 `src/v2/data/horizons-inner-solar-system-2026-2040.json` until its 0.3.0 release.
 
+One more reader of that old file: `tools/build/precompute-lambert-screen.mjs`, which builds the screening cache behind
+the 3D page's catalog. Tests read it too. So do not delete it when MCP 0.3.0 ships; first move each reader to the chunks.
+
 **The rule before that date, kept for the record and no longer in force:**
 
 Two-span split: the **porkchop worker** uses its OWN long-span Earth fixture at `src/v2/data/`
