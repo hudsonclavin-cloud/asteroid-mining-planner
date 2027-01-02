@@ -14,7 +14,7 @@ const outDir = path.join(repoRoot, '.tmp-tests', 'v2-position-error');
 const committed = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'data', 'ephemeris-chunks', 'errors.json'), 'utf8'));
 const provenance = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src', 'v2', 'data', 'validation-provenance.json'), 'utf8'));
 const PARAGRAPH =
-  'Planet positions come from JPL Horizons. Aster stores the Sun, the Moon and the eight planets at fixed steps from 2026 to 2060 and interpolates between them. Largest difference from JPL at the middle of any step, in km: Sun under 0.01, Mercury 0.08, Venus 0.19, Earth 0.11, Moon 0.32, Mars under 0.01, Jupiter 0.04, Saturn 0.24, Uranus 0.39, Neptune 0.33. The launch search uses Earth.';
+  'Planet positions come from JPL Horizons. Aster stores the Sun, the Moon and the eight planets at fixed steps from 2026 to 2060 and interpolates between them. Largest difference from JPL at the middle of any step, in km: Sun under 0.01, Mercury 0.08, Venus 0.19, Earth 0.11, Moon 0.32, Mars under 0.01, Jupiter 0.04, Saturn 0.24, Uranus 0.39, Neptune 0.33. Aster\'s limit for each of them is 1 km. The 3D page draws the Moon and the planets out to Saturn from these positions, and the launch search uses Earth\'s.';
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
@@ -132,7 +132,30 @@ test('the About page states the errors in the paragraph directly after the valid
     const validation = paragraphs.findIndex((text) => text.startsWith('The trajectory solver is validated against poliastro'));
     assert.ok(validation >= 0);
     assert.equal(paragraphs[validation + 1], PARAGRAPH);
+    assert.equal(paragraphs[validation + 2], 'Every number here carries its source file and commit in the validation panel beside the porkchop.');
   });
+});
+
+test('the validation panel has a row for the position errors: each of them, the largest rounded up, and the file they are in', async () => {
+  const { positionErrorList } = await load('app/about/position-error-copy.js');
+  const [name, largest] = Object.entries(committed.bodies).reduce((a, b) => (b[1].maxKm > a[1].maxKm ? b : a));
+  const row = provenance.rows.find((candidate) => candidate.id === 'planet-positions');
+  assert.ok(row, 'the row');
+  assert.equal(row.sourceArtifact, 'src/v2/data/ephemeris-chunks/errors.json');
+  assert.equal(row.sourceCommit, '512182d');
+  assert.equal(row.label, 'Planet positions vs JPL Horizons');
+  // A class would make the panel draw this row as one of its two worst cases.
+  assert.equal(row.class, null);
+  assert.equal(row.sourceValue, `bodies.${name}.maxKm ${largest.maxKm}`);
+  assert.equal(row.value, `${(Math.ceil(largest.maxKm * 100) / 100).toFixed(2)} km`);
+  assert.equal(row.format, 'largest difference, at Uranus (limit: 1 km)');
+  assert.equal(name, 'uranus');
+  const steps = Object.values(committed.bodies).map((body) => body.stepHours);
+  assert.equal(row.solverConfig, `Stored at fixed steps of ${Math.min(...steps)} to ${Math.max(...steps)} hours, interpolated between them.`);
+  assert.equal(row.measures, "Largest distance between Aster's interpolated position and JPL's own at the middle of any step, for the Sun, the Moon and the eight planets, 2026 to 2060");
+  // The same list, from the same file, as the About paragraph above it.
+  assert.equal(row.note, `By body, in km: ${positionErrorList(committed)}. The source file gives the date of each.`);
+  assert.ok(PARAGRAPH.includes(positionErrorList(committed)));
 });
 
 test('without errors.json the page leaves the paragraph out', async () => {

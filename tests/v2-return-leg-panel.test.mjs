@@ -640,10 +640,10 @@ test('refusal all-earth-span: D-23 and the D-18 count', async () => {
   const { selection } = kernelDerivation(false);
   assert.equal(selection.kind, 'all-earth-span');
   const text = panelText();
-  assert.ok(text.includes("Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
+  assert.ok(text.includes("Every return in the search window arrives at Earth after 2040-12-31 00:00 TDB, beyond the Earth positions this search uses."), text);
   assert.ok(ownCounts().earthSpan >= 2);
   assert.ok(
-    text.includes(`${ownCounts().earthSpan} return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions.`),
+    text.includes(`${ownCounts().earthSpan} return cells refused: they arrive at Earth after 2040-12-31 00:00 TDB, beyond the Earth positions this search uses.`),
     text,
   );
 });
@@ -871,7 +871,7 @@ test('counts, singular forms: one earth-span cell (D-18), one hidden cell (D-19,
   await mount('?body=99942', syntheticReturn(cells, earthSpan));
   await pin(PIN_EARLY);
   let text = panelText();
-  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
+  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond the Earth positions this search uses."), text);
   assert.ok(text.includes('1 return cell hidden: it departs the asteroid at or after the 2028-09-12 Earth encounter \u2014 show it'), text);
   assert.ok(text.includes('1 return transfer refused: its arc passes within one solar radius of the Sun.'), text);
 
@@ -954,7 +954,7 @@ test('distinct cells (SS9.17 item 2): an earth-span cell and a hidden cell in bo
   await mount('?body=99942', syntheticReturn(cells, earthSpan));
   await pin(PIN_EARLY);
   let text = panelText();
-  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
+  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond the Earth positions this search uses."), text);
   assert.ok(text.includes('1 return cell hidden: it departs the asteroid at or after the 2028-09-12 Earth encounter — show it'), text);
   panelButton('show it').dispatchEvent({ type: 'click' });
   await flushEffects();
@@ -1191,10 +1191,10 @@ test('SS9.19 item 1: D-18 and D-23 state the cutoff read from the data (real ser
   for (const [max, end] of [[realMax, '2040-12-31 00:00 TDB'], [syntheticMax, '2035-06-15 06:30 TDB']]) {
     const plural = drawComputed({ m0: allEarthSpan(0), m1: allEarthSpan(1) }, gp, max);
     assert.equal(plural.derivation.selection.kind, 'all-earth-span');
-    assert.ok(plural.text.includes(`Every return in the search window arrives at Earth after ${end}, beyond Aster's Earth positions.`), plural.text);
-    assert.ok(plural.text.includes(`2 return cells refused: they arrive at Earth after ${end}, beyond Aster's Earth positions.`), plural.text);
+    assert.ok(plural.text.includes(`Every return in the search window arrives at Earth after ${end}, beyond the Earth positions this search uses.`), plural.text);
+    assert.ok(plural.text.includes(`2 return cells refused: they arrive at Earth after ${end}, beyond the Earth positions this search uses.`), plural.text);
     const singular = drawComputed({ m0: oneEarthSpan(0), m1: oneEarthSpan(1) }, gp, max);
-    assert.ok(singular.text.includes(`1 return cell refused: it arrives at Earth after ${end}, beyond Aster's Earth positions.`), singular.text);
+    assert.ok(singular.text.includes(`1 return cell refused: it arrives at Earth after ${end}, beyond the Earth positions this search uses.`), singular.text);
     if (max === syntheticMax) {
       assert.doesNotMatch(plural.text, /2040-12-31/);
       assert.doesNotMatch(singular.text, /2040-12-31/);
@@ -1234,7 +1234,7 @@ test('SS9.19 item 1: a return cell arriving 2040-12-31 12:00 TDB is refused by t
     assert.equal(result.earthSpanRefusedCount, 1);
   }
   const { text } = drawComputed({ m0: results[0], m1: results[1] }, gp, realMax);
-  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond Aster's Earth positions."), text);
+  assert.ok(text.includes("1 return cell refused: it arrives at Earth after 2040-12-31 00:00 TDB, beyond the Earth positions this search uses."), text);
 });
 
 // ---------------------------------------------------------------- SS9.19 item 2: the export's distinct counts

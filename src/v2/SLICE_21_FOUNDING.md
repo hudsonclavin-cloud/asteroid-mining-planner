@@ -381,3 +381,39 @@ for its charter.
   pull's manifest). They equal the burn's 40 chunks, made from a separate pull a day later, byte for byte.
 - STATUS: this founding document is LOCKED as of 2026-12-30. This line supersedes the DRAFT header, which stays unedited
   under the additive rule.
+
+### §9.2 Front 3 record: what the audit and its re-check changed — 2027-01-01 (Nova; words approved by Hudson when he pushes)
+
+- **The planner's pages keep the order of §9.1.** They load Earth to 2040-12-31 and the files reach 2060. What changes
+  here is how the pages say so: once the files reached 2060, "Aster has no Earth positions after 2040-12-31" was no
+  longer true.
+- **Words amended** (`SLICE_20_FOUNDING.md` §9.19 item 1 and §9.21 E-10; that document is not edited). `{earthEnd}` is
+  still the last epoch the page has loaded:
+  - D-18 `{n} return cells refused: they arrive at Earth after {earthEnd}, beyond the Earth positions this search uses.`
+    (singular `1 return cell refused: it arrives at Earth after {earthEnd}, beyond the Earth positions this search uses.`)
+  - D-23 `Every return in the search window arrives at Earth after {earthEnd}, beyond the Earth positions this search uses.`
+  - E-10 `No estimate: this search uses Earth positions only up to {earthEnd}. A cell that arrives at the asteroid earlier might return by then.`
+    The rule that the line says what would find the answer (§9.21 E-R1.2) is kept: the return search starts from the
+    pinned cell's arrival at the asteroid.
+- **The sources of the About page's numbers.** The validation panel has a row for the planet positions, with the error
+  of each body, read from `errors.json`. So "Every number here carries its source file and commit in the validation
+  panel beside the porkchop." is true of the new numbers. The sentence no longer names the held-out report, which
+  covers launch-vehicle payload only.
+- **Rulings of the fix dispatch** (S21 3c, started by Hudson 2027-01-01):
+  - The 3D page reads the planets and the Moon from the same files as the planner. This ends the two-source rule of
+    DEC-11C-5 for the planets and the Moon. The moons of Mars, Jupiter and Saturn still come from the monthly files.
+    `INVARIANTS.md` gets the matching amendment by Hudson's hand.
+  - The Sun's stored series is relative to the solar system's barycentre. No reader gets it as a heliocentric one.
+  - A page refuses launch dates that the loaded Earth data does not cover, and says which dates it has and needs.
+  - The 3D page says why when it cannot start. Without WebGL it says that it needs WebGL and does not advise a reload.
+  - A browser that offers no hash function still loads the data. The live site is on https, where one is always offered.
+  - "Light time from Earth" on the 3D page reads 0.98 AU where it read 0.99, because the Sun is now in its right place.
+- **Standing check from here:** a front that changes the data behind a page re-reads every sentence on every page that
+  names that data, in every mode, before its audit. Both failures of this front were a true sentence made false by new data.
+- **Two corrections to this record** (the master audit of 2027-01-01, S21 3f). The sentence that failed audit 3b was new
+  with 3a and had never been true of the 3D page; the two that failed the re-check had been true until the data changed.
+  So the standing check covers new sentences as well as old ones. And the dates of a refused launch window are calendar
+  dates on the porkchop page and in the 3D page's porkchop window, and Julian dates on Compare.
+- **A finding that is already live** (ruling of 2027-01-02, S21 3f). A fault that `main` already shows, and that a branch
+  neither causes nor makes worse, does not hold that branch back. It is fixed in the next build of the site, and a HIGH
+  one at once. The first case: the last card of the porkchop page's guided tour, which does not fit the AMBER verdict.

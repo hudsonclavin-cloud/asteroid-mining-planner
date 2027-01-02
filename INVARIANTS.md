@@ -49,6 +49,21 @@ C3=0 / sub-floor: clamp to t=0 (darkest), never NaN.
 
 ### Earth-departure Earth-state source (DEC-11C-5, `src/v2/SLICE_11_FOUNDING.md`)
 
+**In force since 2027-01-01 (`src/v2/SLICE_21_FOUNDING.md` §9.2): one source for planet positions.** It is
+`src/v2/data/ephemeris-chunks/` (JPL Horizons, 2026-01-01 to 2060-12-31), read through
+`src/v2/boundary/ephemeris-chunks.ts`. The porkchop page, Compare and the 3D page's porkchop window read Earth from
+it, to 2040-12-31 only (§9.1). The **3D scene** reads Mercury, Venus, Earth, the Moon, Mars, Jupiter and Saturn from
+it. The moons of Mars, Jupiter and Saturn come from
+`src/v2/data/horizons-{mars,jupiter,saturn}-system-rolling.json`, and those three files set the 3D page's dates. Do not
+draw a planet or the Moon from a rolling file. Do not read the stored Sun series as a heliocentric one: it is relative
+to the solar system's barycentre, and the 3D scene puts the Sun at its origin. The MCP server reads
+`src/v2/data/horizons-inner-solar-system-2026-2040.json` until its 0.3.0 release.
+
+One more reader of that old file: `tools/build/precompute-lambert-screen.mjs`, which builds the screening cache behind
+the 3D page's catalog. Tests read it too. So do not delete it when MCP 0.3.0 ships; first move each reader to the chunks.
+
+**The rule before that date, kept for the record and no longer in force:**
+
 Two-span split: the **porkchop worker** uses its OWN long-span Earth fixture at `src/v2/data/`
 (2026–2040 departure window). The **3D scene** uses the rolling runtime fixtures
 (`loadSolarSystemStatesBrowser`; `src/v2/data/horizons-*-rolling.json`, regenerated in November 2026 to span 2026-11-01 to 2027-03-31 TDB). Do not merge these two sources.

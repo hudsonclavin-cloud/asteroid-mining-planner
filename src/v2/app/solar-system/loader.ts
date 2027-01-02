@@ -1,5 +1,4 @@
 import {
-  ingestSlice2Fixture,
   ingestSlice3Fixture,
   ingestSlice4Fixture,
   ingestSlice6Fixture,
@@ -7,11 +6,7 @@ import {
 import type { CanonicalStateSample, HorizonsFixture } from '../../boundary/horizons.js';
 export { loadSlice9NeaCatalogFixture } from '../../boundary/slice9-nea-catalog.js';
 import type { BodyId } from '../../core/constants/bodies.js';
-
-const slice2FixtureUrl = new URL(
-  '../../data/horizons-inner-system-rolling.json',
-  import.meta.url,
-);
+import { browserEphemerisLoader } from '../ephemeris/browser-ephemeris.js';
 
 const slice3FixtureUrl = new URL(
   '../../data/horizons-jupiter-system-rolling.json',
@@ -37,23 +32,33 @@ async function fetchFixture(fixtureUrl: URL, label: string): Promise<HorizonsFix
   return (await response.json()) as HorizonsFixture;
 }
 
+const CHUNK_BODY_IDS = ['mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn'] as const;
+
 export async function loadSolarSystemStatesBrowser(): Promise<Record<BodyId, CanonicalStateSample[]>> {
-  const [slice2Fixture, slice3Fixture, slice4Fixture, slice6Fixture] = await Promise.all([
-    fetchFixture(slice2FixtureUrl, 'Slice 2 inner-system fixture'),
+  const [slice3Fixture, slice4Fixture, slice6Fixture] = await Promise.all([
     fetchFixture(slice3FixtureUrl, 'Slice 3 Jupiter-system fixture'),
     fetchFixture(slice4FixtureUrl, 'Slice 4 Saturn-system fixture'),
     fetchFixture(slice6FixtureUrl, 'Slice 6 Mars-system fixture'),
   ]);
-
-  const slice2States = ingestSlice2Fixture(slice2Fixture);
-  const slice3States = ingestSlice3Fixture(slice3Fixture);
-  const slice4States = ingestSlice4Fixture(slice4Fixture);
-  const slice6States = ingestSlice6Fixture(slice6Fixture);
-
-  return {
-    ...(slice2States as Record<BodyId, CanonicalStateSample[]>),
-    ...(slice3States as Record<BodyId, CanonicalStateSample[]>),
-    ...(slice4States as Record<BodyId, CanonicalStateSample[]>),
-    ...(slice6States as Record<BodyId, CanonicalStateSample[]>),
+  const system = {
+    ...(ingestSlice3Fixture(slice3Fixture) as Record<BodyId, CanonicalStateSample[]>),
+    ...(ingestSlice4Fixture(slice4Fixture) as Record<BodyId, CanonicalStateSample[]>),
+    ...(ingestSlice6Fixture(slice6Fixture) as Record<BodyId, CanonicalStateSample[]>),
   };
+  // The moons of Mars, Jupiter and Saturn set the page's dates; the planets and our Moon are read over exactly
+  // those dates, from the files whose errors the About page states. The Sun is the scene's origin: no series.
+  let startJd = Number.NEGATIVE_INFINITY;
+  let endJd = Number.POSITIVE_INFINITY;
+  for (const fixture of [slice3Fixture, slice4Fixture, slice6Fixture]) {
+    for (const target of Object.values(fixture.targets)) {
+      startJd = Math.max(startJd, target.records[0][0]);
+      endJd = Math.min(endJd, target.records[target.records.length - 1][0]);
+    }
+  }
+  const loader = browserEphemerisLoader();
+  const planets = await Promise.all(CHUNK_BODY_IDS.map(async (bodyId) => {
+    const states = await loader.loadBodyStates(bodyId, startJd, endJd);
+    return [bodyId, states.map((state) => ({ bodyId, state }))] as const;
+  }));
+  return { ...system, ...Object.fromEntries(planets) } as Record<BodyId, CanonicalStateSample[]>;
 }

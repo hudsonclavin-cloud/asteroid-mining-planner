@@ -48,7 +48,11 @@ export async function measureErrors() {
   for (const name of BODY_ORDER) {
     const body = manifest.bodies[name];
     const coverage = chunks.ephemerisCoverage(manifest, name);
-    const states = await loader.loadBodyStates(name, coverage.startJd, coverage.endJd);
+    // The records, not loadBodyStates: that refuses the Sun, whose stored origin is the barycentre. The Sun's error is
+    // still measured, against truth converted the same way.
+    const records = await loader.loadBodyRecords(name, coverage.startJd, coverage.endJd);
+    const target = { targetId: body.targetId, center: body.center, origin: body.origin, records };
+    const states = horizons.ingestHorizonsTarget(name, target, { frame: manifest.frame }).map((sample) => sample.state);
     const truth = chunks.decodeEphemerisChunk(new Uint8Array(fs.readFileSync(path.join(truthDir, `${name}.bin`)))).records;
     if (truth.length !== states.length - 1) throw new Error(`${name}: ${truth.length} truth values for ${states.length - 1} steps`);
     let worst = { km: -1, at: '' };

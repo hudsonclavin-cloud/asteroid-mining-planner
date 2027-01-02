@@ -50,6 +50,9 @@ test('catalog and porkchop span labels derive full dates from their own paramete
   assert.equal(disclosure.screeningWindowLabel({ startUtc: '2026-01-01', endUtc: '2040-12-31' }), '2026-01-01–2040-12-31');
   assert.equal(porkchop.PORKCHOP_DEPARTURE_SPAN_LABEL, '2026-01-01–2040-01-01');
   assert.match(`Grid spans ${porkchop.PORKCHOP_DEPARTURE_SPAN_LABEL}`, /Grid spans 2026-01-01–2040-01-01/);
+  // 2026-01-01 and 2040-01-01 at 00:00 are JD 2461041.5 and 2466154.5; TDB is 69.184 s ahead of UTC.
+  assert.ok(Math.abs(porkchop.GRID_PARAMS.depStartJD - 2461041.5008007407) < 6e-9, String(porkchop.GRID_PARAMS.depStartJD));
+  assert.ok(Math.abs(porkchop.GRID_PARAMS.depEndJD - 2466154.5008007407) < 6e-9, String(porkchop.GRID_PARAMS.depEndJD));
 });
 
 test('catalog footer quotes the cache end and the porkchop grid end from their own constants', async () => {

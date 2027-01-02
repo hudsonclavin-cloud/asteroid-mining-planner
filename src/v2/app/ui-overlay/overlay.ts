@@ -4,9 +4,9 @@ import { effect, signal } from '@preact/signals';
 import type { CanonicalStateSample } from '../../boundary/horizons.js';
 import { loadEarthLongWindowStates } from '../ephemeris/browser-ephemeris.js';
 import { loadSlice9NeaCatalogFixture } from '../../boundary/slice9-nea-catalog.js';
-import { J2000_TDB_JULIAN_DATE, SECONDS_PER_DAY } from '../../core/units.js';
-import { TDB_MINUS_UTC_SECONDS } from '../../core/units/utc-to-tdb.js';
+import { utcDateToJdTdb } from '../../boundary/utc-date-to-jd-tdb.js';
 import { PORKCHOP_DEPARTURE_END_UTC } from '../../porkchop/grid-span.js';
+import { earthSpanRefusal } from '../../porkchop/earth-span-refusal.js';
 import { createPorkchopClient } from '../../porkchop/porkchop-client.js';
 import type { PorkchopClient } from '../../porkchop/porkchop-client.js';
 import { PorkchopView } from '../../porkchop/porkchop-view.js';
@@ -103,6 +103,20 @@ let catalogLoadPromise: Promise<void> | null = null;
 const porkchopClientSignal = signal<PorkchopClient | null>(null);
 const porkchopComputeBusySignal = signal(false);
 const porkchopModalBodyIdSignal = signal<string | null>(null);
+// DEC-21-3: set when the loaded Earth series does not cover the grid; the window then shows this and computes nothing.
+const porkchopSpanRefusalSignal = signal<string | null>(null);
+/** Why the porkchop cannot open on this page, for good; null while it may still. */
+const porkchopFailureSignal = signal<string | null>(null);
+const PORKCHOP_NO_EARTH_DATA = 'Porkchop unavailable: Earth position data did not load. Reload the page to try again.';
+const PORKCHOP_NO_CALCULATION = 'Porkchop unavailable: the grid calculation did not start. Reload the page to try again.';
+
+/** The disabled "PC" button's title: still loading, failed for good, or busy. */
+function porkchopDisabledTitle(): string {
+  if (porkchopFailureSignal.value !== null) {
+    return porkchopFailureSignal.value;
+  }
+  return porkchopClientSignal.value === null ? 'Loading porkchop data' : 'Porkchop busy';
+}
 
 function ensureCatalogLoaded(): void {
   if (readCatalog() !== null || catalogLoadPromise !== null) {
@@ -132,21 +146,10 @@ function loadPorkchopEarthStateSeries(): Promise<readonly CanonicalStateSample['
   return loadEarthLongWindowStates();
 }
 
-function utcMidnightToJdTdb(utcDate: string): number {
-  const utcMillis = Date.parse(`${utcDate}T00:00:00Z`);
-  if (!Number.isFinite(utcMillis)) {
-    throw new Error(`Invalid UTC date '${utcDate}'`);
-  }
-  const utcSecondsSinceUnix = utcMillis / 1000;
-  const unixToJ2000Seconds = 946_728_000;
-  const tdbSecondsSinceJ2000 = utcSecondsSinceUnix - unixToJ2000Seconds + TDB_MINUS_UTC_SECONDS;
-  return J2000_TDB_JULIAN_DATE + tdbSecondsSinceJ2000 / SECONDS_PER_DAY;
-}
-
 function buildPorkchopGridParams() {
   return {
-    depStartJD: utcMidnightToJdTdb('2026-01-01'),
-    depEndJD: utcMidnightToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
+    depStartJD: utcDateToJdTdb('2026-01-01'),
+    depEndJD: utcDateToJdTdb(PORKCHOP_DEPARTURE_END_UTC),
     tofMinDays: 182.5,
     tofMaxDays: 1826.25,
     nDep: 200,
@@ -212,7 +215,8 @@ function renderPorkchopModal(): ReturnType<typeof h> | null {
   const catalog = catalogSignal.value;
   const client = porkchopClientSignal.value;
   const body = catalog?.asteroids[openBodyId] ?? null;
-  if (body === null) {
+  const spanRefusal = porkchopSpanRefusalSignal.value;
+  if (body === null || spanRefusal !== null) {
     return h(
       'div',
       {
@@ -248,7 +252,7 @@ function renderPorkchopModal(): ReturnType<typeof h> | null {
           {
             style: 'padding:20px;color:#cbd5e1;font-family:system-ui,-apple-system,sans-serif;',
           },
-          'The selected body is not available in the current catalog snapshot.',
+          spanRefusal ?? 'The selected body is not available in the current catalog snapshot.',
         ),
       ),
     );
@@ -394,6 +398,7 @@ function PhaseCOverlay() {
     renderPanel({
       onOpenPorkchop: openPorkchopModal,
       porkchopDisabled: !clientReady || porkchopBusy || porkchopOpenBodyId !== null,
+      porkchopDisabledTitle: porkchopDisabledTitle(),
     }),
     renderPorkchopModal(),
   );
@@ -411,10 +416,17 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
   porkchopClientSignal.value = null;
   porkchopComputeBusySignal.value = false;
   porkchopModalBodyIdSignal.value = null;
+  porkchopSpanRefusalSignal.value = null;
+  porkchopFailureSignal.value = null;
   let porkchopClient: PorkchopClient | null = null;
   let porkchopClientDisposed = false;
+  let porkchopFailure = PORKCHOP_NO_EARTH_DATA;
   const porkchopClientPromise = loadPorkchopEarthStateSeries()
-    .then((earthStateSeries) => createPorkchopClient(earthStateSeries))
+    .then((earthStateSeries) => {
+      porkchopFailure = PORKCHOP_NO_CALCULATION;
+      porkchopSpanRefusalSignal.value = earthSpanRefusal(PHASE_C_PORKCHOP_GRID_PARAMS, earthStateSeries);
+      return createPorkchopClient(earthStateSeries);
+    })
     .then((client) => {
       const trackedClient = createTrackedPorkchopClient(client);
       if (porkchopClientDisposed) {
@@ -427,6 +439,9 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
     })
     .catch((error) => {
       console.error('Phase C failed to initialize porkchop client for overlay', error);
+      if (!porkchopClientDisposed) {
+        porkchopFailureSignal.value = porkchopFailure;
+      }
       return null;
     });
   const disposeRenderEffect = effect(() => {
@@ -438,6 +453,7 @@ export function mountPhaseCOverlay(mount: HTMLElement): () => void {
     porkchopClientSignal.value;
     porkchopComputeBusySignal.value;
     porkchopModalBodyIdSignal.value;
+    porkchopFailureSignal.value;
     trackPanelSignals();
     render(h(PhaseCOverlay, {}), host);
   });

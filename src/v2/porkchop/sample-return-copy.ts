@@ -42,9 +42,9 @@ export function e8MassEstimate(mass: string): string {
   return `Estimate, not certified: ${mass}, on the same return.`;
 }
 
-/** E-10 */
+/** E-10, as amended by SLICE_21_FOUNDING.md SS9.2: the stored positions reach 2060, the search stops earlier. */
 export function e10NoEarthPositions(earthEnd: string): string {
-  return `No estimate: Aster has no Earth positions after ${earthEnd}. Earth positions from JPL Horizons beyond that date would let it be computed.`;
+  return `No estimate: this search uses Earth positions only up to ${earthEnd}. A cell that arrives at the asteroid earlier might return by then.`;
 }
 
 /** E-11 */

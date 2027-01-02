@@ -41,6 +41,18 @@ on Aster v2's MIT-licensed source code.
 - Distribution: src/v2/data/horizons-inner-solar-system-2026-2040.json
 - Generator: tools/slice10-research/extend-horizons-fixture.mjs
 
+Since 2027-01-01 the pages read these files, from the same source:
+
+- src/v2/data/ephemeris-chunks/: the Sun, the Moon and the eight planets,
+  2026-01-01 to 2060-12-31, in steps of 6 to 24 hours. Generator:
+  tools/ephemeris-chunks/build-chunks.mjs. Its record: PROVENANCE.json there.
+- src/v2/data/horizons-{mars,jupiter,saturn}-system-rolling.json: the moons of
+  those planets, for the dates that the 3D page shows. Their record:
+  tools/slice21-research/sky-roll/
+
+The 2026-2040 file above is still read by the MCP server, by
+tools/build/precompute-lambert-screen.mjs and by tests.
+
 ## Historical reference: PyKEP vendor attempt (abandoned)
 
 A vendoring attempt of PyKEP's C++ Lambert solver was investigated and
