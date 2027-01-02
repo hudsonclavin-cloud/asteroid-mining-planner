@@ -410,3 +410,10 @@ for its charter.
   - "Light time from Earth" on the 3D page reads 0.98 AU where it read 0.99, because the Sun is now in its right place.
 - **Standing check from here:** a front that changes the data behind a page re-reads every sentence on every page that
   names that data, in every mode, before its audit. Both failures of this front were a true sentence made false by new data.
+- **Two corrections to this record** (the master audit of 2027-01-01, S21 3f). The sentence that failed audit 3b was new
+  with 3a and had never been true of the 3D page; the two that failed the re-check had been true until the data changed.
+  So the standing check covers new sentences as well as old ones. And the dates of a refused launch window are calendar
+  dates on the porkchop page and in the 3D page's porkchop window, and Julian dates on Compare.
+- **A finding that is already live** (ruling of 2027-01-02, S21 3f). A fault that `main` already shows, and that a branch
+  neither causes nor makes worse, does not hold that branch back. It is fixed in the next build of the site, and a HIGH
+  one at once. The first case: the last card of the porkchop page's guided tour, which does not fit the AMBER verdict.
