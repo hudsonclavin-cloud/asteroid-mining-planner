@@ -102,16 +102,41 @@ test('the button names the calculation when that is what did not start', async (
   }
 });
 
-test('the button says busy while a porkchop window is open', async () => {
+test('the button says busy while a porkchop window is open, and the window asks for 00:00 UTC of its dates', async () => {
+  const realWorker = globalThis.Worker;
+  const asked = [];
+  globalThis.Worker = class extends realWorker {
+    postMessage(message) {
+      if (message.type === 'compute-grid') asked.push(message.gridParams);
+      super.postMessage(message);
+    }
+  };
   const { mount, dispose } = await mountOverlay(`${pathToFileURL(path.join(outDir, 'app', 'ui-overlay', 'overlay.js')).href}?good`);
   try {
     await until(() => titleOf(mount) === 'Open porkchop view', 'the porkchop client');
     pcButtons(mount)[0].click();
     await until(() => titleOf(mount) !== 'Open porkchop view', 'the window');
     assert.equal(titleOf(mount), 'Porkchop busy');
+    await until(() => asked.length > 0, 'the request for a grid');
+    // 2026-01-01 and 2040-01-01 at 00:00 are JD 2461041.5 and 2466154.5; TDB is 69.184 s ahead of UTC.
+    assert.ok(Math.abs(asked[0].depStartJD - 2461041.5008007407) < 6e-9, String(asked[0].depStartJD));
+    assert.ok(Math.abs(asked[0].depEndJD - 2466154.5008007407) < 6e-9, String(asked[0].depEndJD));
   } finally {
+    globalThis.Worker = realWorker;
     dispose();
   }
+});
+
+test('the refusal counts whole days: data that starts at noon covers from the next day', async () => {
+  const { earthSpanRefusal } = await load(path.join('porkchop', 'earth-span-refusal.js'));
+  const at = (jd) => ({ tdbSeconds: (jd - 2451545) * 86400 });
+  const grid = { depStartJD: 2461041.5008007407, depEndJD: 2466154.5008007407, nDep: 200 };
+  // JD 2461042.0 is 2026-01-01 12:00 TDB, and JD 2466519.0 is 2040-12-30 12:00 TDB.
+  assert.equal(
+    earthSpanRefusal(grid, [at(2461042), at(2466519)]),
+    'Earth position data runs from 2026-01-02 to 2040-12-30 (TDB). These launch dates need 2026-01-01 to 2040-01-02.',
+  );
+  assert.equal(earthSpanRefusal(grid, [at(2461041.5), at(2466519)]), null);
 });
 
 test('the porkchop window on the 3D page refuses launch dates the Earth data does not cover', async () => {

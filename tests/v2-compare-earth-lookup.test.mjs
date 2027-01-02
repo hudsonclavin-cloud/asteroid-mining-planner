@@ -33,11 +33,23 @@ export async function loadEarthLongWindowStates() {
   });
 }
 `);
+// The page's search is the real one, with the launch window it was asked for written down.
+fs.writeFileSync(path.join(outDir, 'noted-search.js'), `
+export * from './porkchop/compare-data.js';
+import { computeCompareData as real } from './porkchop/compare-data.js';
+export function computeCompareData(bodies, params, ...rest) {
+  globalThis.__asterCompareWindow = { first: params.depStartJdTdb, last: params.depEndJdTdb };
+  return real(bodies, params, ...rest);
+}
+`);
 globalThis.__asterEarthReads = 0;
 const page = path.join(outDir, 'app', 'compare', 'main.js');
 const compiled = fs.readFileSync(page, 'utf8');
 assert.match(compiled, /'\.\.\/ephemeris\/browser-ephemeris\.js'/);
-fs.writeFileSync(page, compiled.replace("'../ephemeris/browser-ephemeris.js'", "'../../counted-earth.js'"));
+assert.match(compiled, /'\.\.\/\.\.\/porkchop\/compare-data\.js'/);
+fs.writeFileSync(page, compiled
+  .replace("'../ephemeris/browser-ephemeris.js'", "'../../counted-earth.js'")
+  .replace("'../../porkchop/compare-data.js'", "'../../noted-search.js'"));
 
 const browser = installFakeBrowser({ search: '?bodies=asteroid-99942' });
 
@@ -52,4 +64,11 @@ test('Compare looks Earth up without walking the series, and names the positions
   // reads about half the series each time: millions of reads.
   assert.ok(globalThis.__asterEarthReads > 731, `the counter saw ${globalThis.__asterEarthReads} reads`);
   assert.ok(globalThis.__asterEarthReads < 600_000, `${globalThis.__asterEarthReads} reads of the Earth series`);
+});
+
+test('Compare searches from 00:00 UTC of its first launch date to 00:00 UTC of its last', () => {
+  // 2026-01-01 and 2040-01-01 at 00:00 are JD 2461041.5 and 2466154.5; TDB is 69.184 s ahead of UTC.
+  const { first, last } = globalThis.__asterCompareWindow;
+  assert.ok(Math.abs(first - 2461041.5008007407) < 6e-9, String(first));
+  assert.ok(Math.abs(last - 2466154.5008007407) < 6e-9, String(last));
 });
