@@ -290,7 +290,7 @@ function ValidationSection({
           '. Aster\'s limit for each of them is 1 km. The 3D page draws the Moon and the planets out to Saturn from these positions, and the launch search uses Earth\'s.',
         ),
     paragraph(
-      'Every number here carries its source file and commit in the validation panel beside the porkchop, and in the held-out validation report.',
+      'Every number here carries its source file and commit in the validation panel beside the porkchop.',
     ),
     h(
       'ul',

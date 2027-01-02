@@ -132,7 +132,27 @@ test('the About page states the errors in the paragraph directly after the valid
     const validation = paragraphs.findIndex((text) => text.startsWith('The trajectory solver is validated against poliastro'));
     assert.ok(validation >= 0);
     assert.equal(paragraphs[validation + 1], PARAGRAPH);
+    assert.equal(paragraphs[validation + 2], 'Every number here carries its source file and commit in the validation panel beside the porkchop.');
   });
+});
+
+test('the validation panel has a row for the position errors: each of them, the largest rounded up, and the file they are in', async () => {
+  const { positionErrorList } = await load('app/about/position-error-copy.js');
+  const [name, largest] = Object.entries(committed.bodies).reduce((a, b) => (b[1].maxKm > a[1].maxKm ? b : a));
+  const row = provenance.rows.find((candidate) => candidate.id === 'planet-positions');
+  assert.ok(row, 'the row');
+  assert.equal(row.sourceArtifact, 'src/v2/data/ephemeris-chunks/errors.json');
+  assert.match(row.sourceCommit, /^[0-9a-f]{7}$/);
+  assert.equal(row.sourceValue, `bodies.${name}.maxKm ${largest.maxKm}`);
+  assert.equal(row.value, `${(Math.ceil(largest.maxKm * 100) / 100).toFixed(2)} km`);
+  assert.equal(row.format, 'largest difference, at Uranus (limit: 1 km)');
+  assert.equal(name, 'uranus');
+  const steps = Object.values(committed.bodies).map((body) => body.stepHours);
+  assert.equal(row.solverConfig, `Stored at fixed steps of ${Math.min(...steps)} to ${Math.max(...steps)} hours, interpolated between them.`);
+  assert.equal(row.measures, "Largest distance between Aster's interpolated position and JPL's own at the middle of any step, for the Sun, the Moon and the eight planets, 2026 to 2060");
+  // The same list, from the same file, as the About paragraph above it.
+  assert.equal(row.note, `By body, in km: ${positionErrorList(committed)}. The source file gives the date of each.`);
+  assert.ok(PARAGRAPH.includes(positionErrorList(committed)));
 });
 
 test('without errors.json the page leaves the paragraph out', async () => {

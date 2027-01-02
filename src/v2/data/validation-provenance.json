@@ -68,6 +68,19 @@
       "note": "Closes the magnitude-only gap above: the vector directions the declination overlay depends on are validated, far inside the 1e-6 deg acceptance bar."
     },
     {
+      "id": "planet-positions",
+      "label": "Planet positions vs JPL Horizons",
+      "measures": "Largest distance between Aster's interpolated position and JPL's own at the middle of any step, for the Sun, the Moon and the eight planets, 2026 to 2060",
+      "value": "0.39 km",
+      "sourceValue": "bodies.uranus.maxKm 0.3859914965310645",
+      "format": "largest difference, at Uranus (limit: 1 km)",
+      "solverConfig": "Stored at fixed steps of 6 to 24 hours, interpolated between them.",
+      "sourceArtifact": "src/v2/data/ephemeris-chunks/errors.json",
+      "sourceCommit": "512182d",
+      "class": null,
+      "note": "By body, in km: Sun under 0.01, Mercury 0.08, Venus 0.19, Earth 0.11, Moon 0.32, Mars under 0.01, Jupiter 0.04, Saturn 0.24, Uranus 0.39, Neptune 0.33. The source file gives the date of each."
+    },
+    {
       "id": "cost-oracle-strict",
       "label": "Payload interpolation vs NASA LSP (well-behaved segments)",
       "measures": "Interpolated payload-at-C3 vs the tool's own published values at held-out C3 points",
