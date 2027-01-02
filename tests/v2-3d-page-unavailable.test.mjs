@@ -34,13 +34,13 @@ const browser = installFakeBrowser({
 });
 
 /** Opens the page afresh and returns what it shows once it has given up. */
-async function open(tag) {
+async function open(tag, shows = /./) {
   browser.app.replaceChildren();
   const realError = console.error;
   console.error = () => {};
   try {
     await import(`${pathToFileURL(path.join(outDir, 'app', 'solar-system', 'main.js')).href}?${tag}`);
-    await until(() => browser.app.textContent !== '', 'the page');
+    await until(() => shows.test(browser.app.textContent), 'the page');
     return browser.app.textContent;
   } finally {
     console.error = realError;
@@ -57,6 +57,19 @@ test('a missing planet file: the page names it and says what to do', async () =>
   assert.equal(elements(browser.app, (el) => el.localName === 'canvas').length, 0);
 });
 
+test('a page that had begun to draw: the panel takes its place', async () => {
+  answer = () => {
+    const canvas = browser.element('canvas');
+    const label = browser.element('div');
+    label.textContent = 'half a page';
+    browser.app.replaceChildren(canvas, label);
+    return { ok: false, status: 404, statusText: 'Not Found' };
+  };
+  await open('half-drawn', /^3D page unavailable/);
+  assert.equal(browser.app.childNodes.length, 1);
+  assert.equal(elements(browser.app, (el) => el.localName === 'canvas').length, 0);
+});
+
 test('a damaged planet file: the page says it does not match', async () => {
   answer = () => {
     const bytes = new Uint8Array(fs.readFileSync(mercury));
@@ -67,4 +80,20 @@ test('a damaged planet file: the page says it does not match', async () => {
     await open('damaged'),
     /^3D page unavailable.*mercury-2026-2029\.bin.*does not match its manifest entry\. Reload the page to try again\.$/,
   );
+});
+
+// Last, because this load succeeds and a page keeps a good file.
+test('no WebGL: the page says what it needs, and does not advise a reload', async () => {
+  answer = () => undefined;
+  const element = Object.getPrototypeOf(browser.app);
+  const { getContext } = element;
+  element.getContext = function (kind) { return /webgl/.test(kind) ? null : getContext.call(this, kind); };
+  try {
+    assert.equal(
+      await open('no-webgl'),
+      '3D page unavailableError creating WebGL context. The 3D page needs WebGL, which this browser could not start. The porkchop and Compare pages do not need it.',
+    );
+  } finally {
+    element.getContext = getContext;
+  }
 });
